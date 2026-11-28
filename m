@@ -1,261 +1,718 @@
-Received: from aer-iport-7.cisco.com (aer-iport-7.cisco.com [173.38.203.69])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2399.1795842057748874330
+Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.4772.1795905276661747524
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 27 Nov 2026 21:00:59 -0800
+ Sat, 28 Nov 2026 14:34:38 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=AvgegYIX;
- spf=pass (domain: cisco.com, ip: 173.38.203.69, mailfrom: yurade@cisco.com)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=8507; q=dns/txt;
-  s=iport01; t=1795842058; x=1797051658;
-  h=from:to:subject:date:message-id:in-reply-to:references:
-   mime-version:content-transfer-encoding;
-  bh=lH8gElojZIi+oJxyoQ8TQsV5LInhsuxND1zTfTqbDb0=;
-  b=AvgegYIXS+ASiCZxQUc71XA5akoU9gpTI0AxD/ReSmZtKk0VhsLPm+Fm
-   tpaaMzX6OOc/vKy3+5k4V9K3h3x1jh/ieM0VOd5+QTqXpiZfe3s5juMYp
-   8XbuzUGKCAt76kH3Y+zV2aSjgvajPyu2kXate+imwvVnL/M8Bmaj95QM9
-   MH/smAirISgg5I+t7oqwfg+J7/+++TpPeRfuRq/6QSZqh+Zd8FYxe1UTj
-   rDa4jrr9lJMC3aqgr30dt2Lw2WyZmTcwA2g+ozCjafdyGi6oa3Gg4y1O1
-   5ZN8mmAZiJnAysZIwv/RtgGmuYoyWhPI+fwtFP7TAc6Bkn+M37PhtzfAx
-   Q==;
-X-CSE-ConnectionGUID: Vw3Dl0TgShapcD3Cf4mnGA==
-X-CSE-MsgGUID: V7Bd1RbsREWxF0B6aq/M8w==
-X-IPAS-Result: =?us-ascii?q?A0CgAgAEXwpr/9FK/pA+HIJZgld1YENJlCqCIQOBE4pTh?=
- =?us-ascii?q?z6LBYF+DwEBAQ89FAQBAYUFAo4jAiY0CQ4BAgQDAgMBAQEBAQEBAQEBAQEKA?=
- =?us-ascii?q?QEFAQEBAgEHBYEOE4ZPDZASAQIBAycLARgBPRwDAQIvIAsjCBmDAgGCOgM3A?=
- =?us-ascii?q?xEGQrk2gXkzgQGDKQGBVNhMDXKBaAELFAGBOIVCgwCFJV0YAYR+JxuBSUSBF?=
- =?us-ascii?q?YJ0doIfNgwEgSWGfwSCInoSgVQejHMCgUiIV0iBHgNZLAFVEw0KCwcFgWgDN?=
- =?us-ascii?q?RIqFW4yHYEjOxeBBxsGBYEcgR6BEoEDW4ErJl4hgQaBdgKCUYIAAgFGQQ4HR?=
- =?us-ascii?q?VMJJUMSRyQiCBIJARMaLAqBGjU8CSY/FQxnCxoFYQgCDQxyORAwHCQvBRcmP?=
- =?us-ascii?q?BsHgQwnHRsXDgIoBhUhC0MYDUgRLDcVGQQ+bgeUEoMcAYENASuBG4ERkz88k?=
- =?us-ascii?q?XqLeJQocYQrjCSPPoV8GjOFW6UYmQiOCoQKkkiEaoFoPDiBITMaCBsVgyIJS?=
- =?us-ascii?q?hkPkBWGZ8oDJjICAQE5AgcCBw4DC5FogX4BAQ?=
-IronPort-Data: A9a23:D9xJHK+8iTvr8WFUQPZUDrUD1X+TJUtcMsCJ2f8bNWPcYEJGY0x3y
- mVJXmGDOfyONDfyfY92bdyyoR9QusXczNI3HAZk+HtEQiMRo6IpJzg2wmQcns+2BpeeJK6yx
- 5xGMrEsFOhtEDmB4E/rYuK8xZVF/fngbqLmD+LZMTxGSwZhSSMw4TpugOdRbrRA2bBVOCvT/
- 4mtyyHjEAX9gWAtazhEs/vrRC5H5ZwehhtJ5jTSWtgT1LPuvyF9JI4SI6i3M0z5TuF8dsamR
- /zOxa2O5WjQ+REgELuNyt4XpWVTH9Y+lSDX4pZnc/DKbipq/0Te4Y5nXBYoUnq7vh3S9zxHJ
- HqhgrTrIeshFvWkdO3wyHC0GQkmVUFN0OevzXRSLaV/wmWeG0YAzcmCA2kIItY0/r5LDlpO/
- OQTBGsmYEyGgc2flefTpulE3qzPLeHiMZlavjRryivUSK52B5vCWK7No9Rf2V/chOgXQaqYP
- ZdFL2UzKk6YMnWjOX9PYH46tPa1nHDzfhVTqUmeouw85G27IAlZjuS0a4qLI4TiqcN9oBmyq
- jv89X/DLy4KGoS1lzOctVf8mbqa9c/8cMdIfFGizdZtmFCVy2kZBREaWFf+rfSnh0qWX9NEN
- 1dS/TIjq6U3/kGnQtTxGRqirxa5UgU0UtdKVul/4waXx++Ms0CSB3MPSXhKb9lOWNIKeAHGH
- 2Shx7vBbQGDepXMIZ5B3t94dQ+PBBU=
-IronPort-HdrOrdr: A9a23:4OH+ua28BKVYWkO8tQucoQqjBJ4kLtp133Aq2lEZdPUzSL39qy
- nAppomPHPP5Qr5HUtQ+uxoW5PwJE80i6QV3WB5B97LN2PbUSmTXeNfBODZrAEIdReTygck78
- ddWpk7LsHsBl5nisu/ygy5H9E8hOSjysmT9IDjJ7MHd3ASV0mmhD0JbDqmLg==
-X-Talos-CUID: =?us-ascii?q?9a23=3APjpVYmkt6ph9B8u2FHxcDLtHQcLXOUPCl1vUe3O?=
- =?us-ascii?q?3MmZgULa5EnSepKZivOM7zg=3D=3D?=
-X-Talos-MUID: 9a23:0I1GswoeCMMWn++bzlMezw89Hssx2a61Mm0ygbtekZeNLGtVayjI2Q==
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-AV: E=Sophos;i="6.27,238,1787011200"; 
-   d="scan'208";a="64138610"
-Received: from aer-l-core-08.cisco.com ([144.254.74.209])
-  by aer-iport-7.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 28 Nov 2026 05:00:55 +0000
-Received: from sjc-ads-7871.cisco.com (sjc-ads-7871.cisco.com [10.30.222.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by aer-l-core-08.cisco.com (Postfix) with ESMTPS id 2A98318000581
-	for <openembedded-devel@lists.openembedded.org>; Sat, 28 Nov 2026 05:00:55 +0000 (GMT)
-Received: by sjc-ads-7871.cisco.com (Postfix, from userid 1889728)
-	id D7FA2CBF201; Fri, 27 Nov 2026 21:00:53 -0800 (PST)
-From: Yogita Urade <yurade@cisco.com>
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=kluw//O/;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.227, mailfrom: fm-256628-2026112822343344854bc76f000207e7-jnrniz@rts-flowmailer.siemens.com)
+Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 2026112822343344854bc76f000207e7
+        for <openembedded-devel@lists.openembedded.org>;
+        Sat, 28 Nov 2026 23:34:34 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=peter.marko@siemens.com;
+ h=Date:From:Subject:To:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:Cc;
+ bh=Uv/MYYjGaKN0MtI2S67S3x4aGSvNfz/H/O4jRr/qa8g=;
+ b=kluw//O/qFLAiRUMko+jyZMpU40dy0L3M/nsbA8PAHiD32N66npqZxLCOwEuJTvt1kDASY
+ 7IBAhOhBCd5g1Xa4nr+pk9pRPXs3zkMf0anbz9DCne0BfavfG8c4VfJvoAp6g93OPyKr1ulz
+ AtTRsnABo51i8k0FJF8a7dohLKQJa8F7CEfC3HmHXIRXjuT13ypYRqsrEnimwCUW31nrfm+P
+ yhW6yiRzvMwGZnk3PqZYVlxrP7KbQUNPiccq0YcGk5+rWZxAXKp2Eued9gdPI/czwOIfc6YR
+ bwWAQ3lQ8BhQuxoLTMPZR6NpBGO5/EgBG8e4v4lRF+Qq5e7/jqCG55dg==;
+From: Peter Marko <peter.marko@siemens.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [oe][meta-oe][wrynose][PATCH 1/1] php: upgrade 8.5.12 -> 8.5.13
-Date: Fri, 27 Nov 2026 21:00:53 -0800
-Message-Id: <20261128050053.4132503-2-yurade@cisco.com>
-X-Mailer: git-send-email 2.35.6
-In-Reply-To: <20261128050053.4132503-1-yurade@cisco.com>
-References: <20261128050053.4132503-1-yurade@cisco.com>
+Cc: Peter Marko <peter.marko@siemens.com>
+Subject: [meta-oe][scarthgap][PATCH v2] zchunk: patch CVE-2026-117556
+Date: Sat, 28 Nov 2026 23:34:26 +0100
+Message-ID: <20261128223426.1873262-1-peter.marko@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-7871.cisco.com [10.30.222.158];TLSv1.3;TLS_AES_256_GCM_SHA384;256
-X-Outbound-SMTP-Client: 10.30.222.158, sjc-ads-7871.cisco.com
-X-Outbound-Node: aer-l-core-08.cisco.com
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 28 Nov 2026 05:01:00 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133398
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 28 Nov 2026 22:34:47 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133399
 Content-Type: text/plain; charset="utf-8"
 
-From: Jason Schonberg <schonm@gmail.com>
+From: Peter Marko <peter.marko@siemens.com>
 
-This is a security release.
+Pick patch per [1].
+Also pick related patch to apply it correctly.
+Also pick additional related patch as requested.
 
-Patches updated with devtool.
+[1] https://security-tracker.debian.org/tracker/CVE-2026-117556
 
-CVE-2026-15353  CVE-2026-48841  CVE-2026-115560 CVE-2026-126714 CVE-2026-127960 CVE-2026-128064 CVE-2026-129182
-CVE-2026-129289 CVE-2026-129291 CVE-2026-129292 CVE-2026-129438 CVE-2026-129474 CVE-2026-129481 CVE-2026-129496
-CVE-2026-129501 CVE-2026-129506
-
-Changelog: https://www.php.net/ChangeLog-8.php#8.5.13
-
-Signed-off-by: Jason Schonberg <schonm@gmail.com>
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit eae5b750c20747cd1001864e63c6e0f8f9258d8f)
-Signed-off-by: Yogita Urade <yurade@cisco.com>
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
 ---
- ...onfigure.ac-don-t-include-build-libtool.m4.patch |  9 +++------
- ...-ext-phar-Makefile.frag-Fix-phar-packaging.patch |  9 +++------
- .../php/php/0003-iconv-fix-detection.patch          |  6 +++---
- .../php/0004-pear-fix-Makefile.frag-for-Yocto.patch | 13 +++++--------
- ...-not-generate-phar.php-during-cross-compil.patch |  5 +----
- .../php/{php_8.5.12.bb => php_8.5.13.bb}            |  2 +-
- 6 files changed, 16 insertions(+), 28 deletions(-)
- rename meta-oe/recipes-devtools/php/{php_8.5.12.bb => php_8.5.13.bb} (99%)
+ .../zchunk/zchunk/CVE-2026-117556-01.patch    | 150 ++++++++
+ .../zchunk/zchunk/CVE-2026-117556-02.patch    | 329 ++++++++++++++++++
+ .../zchunk/zchunk/CVE-2026-117556-03.patch    | 150 ++++++++
+ .../recipes-support/zchunk/zchunk_1.4.0.bb    |   7 +-
+ 4 files changed, 635 insertions(+), 1 deletion(-)
+ create mode 100644 meta-oe/recipes-support/zchunk/zchunk/CVE-2026-117556-01.patch
+ create mode 100644 meta-oe/recipes-support/zchunk/zchunk/CVE-2026-117556-02.patch
+ create mode 100644 meta-oe/recipes-support/zchunk/zchunk/CVE-2026-117556-03.patch
 
-diff --git a/meta-oe/recipes-devtools/php/php/0001-configure.ac-don-t-include-build-libtool.m4.patch b/meta-oe/recipes-devtools/php/php/0001-configure.ac-don-t-include-build-libtool.m4.patch
-index fae8697fd4..ae57c012ff 100644
---- a/meta-oe/recipes-devtools/php/php/0001-configure.ac-don-t-include-build-libtool.m4.patch
-+++ b/meta-oe/recipes-devtools/php/php/0001-configure.ac-don-t-include-build-libtool.m4.patch
-@@ -1,7 +1,7 @@
--From 6da78888b934dc10720a6e0e520536077cc2aac2 Mon Sep 17 00:00:00 2001
-+From 18ab3bb29863f639c6f69d8464f5e31223425f63 Mon Sep 17 00:00:00 2001
- From: Claude Bing <cbing@cybernetics.com>
- Date: Tue, 9 Nov 2021 13:03:46 -0500
--Subject: [PATCH 1/5] configure.ac: don't include build/libtool.m4
-+Subject: [PATCH] configure.ac: don't include build/libtool.m4
+diff --git a/meta-oe/recipes-support/zchunk/zchunk/CVE-2026-117556-01.patch b/meta-oe/recipes-support/zchunk/zchunk/CVE-2026-117556-01.patch
+new file mode 100644
+index 00000000000..01ac3cca92f
+--- /dev/null
++++ b/meta-oe/recipes-support/zchunk/zchunk/CVE-2026-117556-01.patch
+@@ -0,0 +1,150 @@
++From ab6aedbe5a1e9597ba9b9e50462af476a0655f7a Mon Sep 17 00:00:00 2001
++From: Jonathan Dieter <jonathan@dieter.ie>
++Date: Thu, 30 Jul 2026 20:51:11 +0100
++Subject: [PATCH] Fix a number of memory related bugs in zchunk
++
++Credit for this patch and for bringing these bugs to my attention goes to
++glitchfox.  Additionally, after glitchfox brought this to my attention, I
++received a PR to fix the optional element bug from lilu5458.
++
++Authored-by: glitchfox@benjaminali.com
++Signed-off-by: Jonathan Dieter <jonathan@dieter.ie>
++
++CVE: CVE-2026-117556
++Upstream-Status: Backport [https://github.com/zchunk/zchunk/commit/ab6aedbe5a1e9597ba9b9e50462af476a0655f7a]
++Signed-off-by: Peter Marko <peter.marko@siemens.com>
++---
++ src/lib/comp/comp.c        |  8 +++++---
++ src/lib/dl/range.c         |  3 +++
++ src/lib/header.c           |  4 ++++
++ src/lib/index/index_read.c | 20 +++++++++++++++-----
++ 4 files changed, 27 insertions(+), 8 deletions(-)
++
++diff --git a/src/lib/comp/comp.c b/src/lib/comp/comp.c
++index 414727d..1c116a6 100644
++--- a/src/lib/comp/comp.c
+++++ b/src/lib/comp/comp.c
++@@ -101,7 +101,8 @@ static size_t comp_read_from_dc(zckCtx *zck, zckComp *comp, char *dst,
++     size_t dl_size = dst_size;
++     if(dl_size > comp->dc_data_size - comp->dc_data_loc)
++         dl_size = comp->dc_data_size - comp->dc_data_loc;
++-    memcpy(dst, comp->dc_data+comp->dc_data_loc, dl_size);
+++    if(dl_size > 0)
+++        memcpy(dst, comp->dc_data+comp->dc_data_loc, dl_size);
++     comp->dc_data_loc += dl_size;
++     if(dl_size > 0)
++         zck_log(ZCK_LOG_DEBUG, "Reading %llu bytes from decompressed buffer",
++@@ -414,8 +415,9 @@ bool comp_add_to_dc(zckCtx *zck, zckComp *comp, const char *src,
++                 (long long unsigned) comp->dc_data_loc);
++     zck_log(ZCK_LOG_DEBUG, "Adding %llu bytes to decompressed buffer",
++             (long long unsigned) src_size);
++-    memcpy(temp, comp->dc_data + comp->dc_data_loc,
++-           comp->dc_data_size - comp->dc_data_loc);
+++    if(comp->dc_data_size > comp->dc_data_loc)
+++        memcpy(temp, comp->dc_data + comp->dc_data_loc,
+++               comp->dc_data_size - comp->dc_data_loc);
++     free(comp->dc_data);
++     comp->dc_data_size -= comp->dc_data_loc;
++     comp->dc_data_loc = 0;
++diff --git a/src/lib/dl/range.c b/src/lib/dl/range.c
++index d4f7426..d786551 100644
++--- a/src/lib/dl/range.c
+++++ b/src/lib/dl/range.c
++@@ -153,6 +153,9 @@ void ZCK_PUBLIC_API zck_range_free(zckRange **info) {
++ }
++ 
++ char ZCK_PUBLIC_API *zck_get_range_char(zckCtx *zck, zckRange *range) {
+++    if(range == NULL || range->first == NULL)
+++        return zmalloc(1);
+++
++     int buf_size = BUF_SIZE;
++     char *output = zmalloc(buf_size);
++     if (!output) {
++diff --git a/src/lib/header.c b/src/lib/header.c
++index 57adc31..e28935d 100644
++--- a/src/lib/header.c
+++++ b/src/lib/header.c
++@@ -195,6 +195,10 @@ static bool read_preface(zckCtx *zck) {
++             if(!compint_to_size(zck, &data_size, header+length, &length,
++                                 max_length))
++                 return false;
+++            if(data_size > max_length - length) {
+++                set_fatal_error(zck, "Optional element exceeds header size");
+++                return false;
+++            }
++             if(!read_optional_element(zck, id, data_size, header+length))
++                 return false;
++             length += data_size;
++diff --git a/src/lib/index/index_read.c b/src/lib/index/index_read.c
++index 6ec0a8d..8f57f23 100644
++--- a/src/lib/index/index_read.c
+++++ b/src/lib/index/index_read.c
++@@ -47,7 +47,7 @@ bool index_read(zckCtx *zck, char *data, size_t size, size_t max_length) {
++ 
++     /* Read and configure hash type */
++     int hash_type = 0;
++-    if(!compint_to_int(zck, &hash_type, data + length, &length, max_length)) {
+++    if(!compint_to_int(zck, &hash_type, data + length, &length, size)) {
++         set_fatal_error(zck, "Unable to read hash type");
++         return false;
++     }
++@@ -59,7 +59,7 @@ bool index_read(zckCtx *zck, char *data, size_t size, size_t max_length) {
++     /* Read number of index entries */
++     size_t index_count;
++     if(!compint_to_size(zck, &index_count, data + length, &length,
++-                        max_length)) {
+++                        size)) {
++         set_fatal_error(zck, "Unable to read index count");
++         return false;
++     }
++@@ -69,7 +69,7 @@ bool index_read(zckCtx *zck, char *data, size_t size, size_t max_length) {
++     size_t idx_loc = 0;
++     int count = 0;
++     while(length < size) {
++-        if(length + zck->index.digest_size > max_length) {
+++        if(zck->index.digest_size > size - length) {
++             set_fatal_error(zck, "Read past end of header");
++             return false;
++         }
++@@ -99,6 +99,12 @@ bool index_read(zckCtx *zck, char *data, size_t size, size_t max_length) {
++         /* Read uncompressed entry digest, if any */
++         if (zck->has_uncompressed_source) {
++             /* same size for digest as compressed */
+++            if(zck->index.digest_size > size - length) {
+++                set_fatal_error(zck, "Read past end of index");
+++                free(new->digest);
+++                free(new);
+++                return false;
+++            }
++             new->digest_uncompressed = zmalloc(zck->index.digest_size);
++             if (!new->digest_uncompressed) {
++                 free(new->digest);
++@@ -116,7 +122,7 @@ bool index_read(zckCtx *zck, char *data, size_t size, size_t max_length) {
++         /* Read and store entry length */
++         size_t chunk_length = 0;
++         if(!compint_to_size(zck, &chunk_length, data+length, &length,
++-                            max_length)) {
+++                            size)) {
++             set_fatal_error(zck, "Unable to read chunk %i compressed size",
++                             count);
++             return false;
++@@ -127,7 +133,7 @@ bool index_read(zckCtx *zck, char *data, size_t size, size_t max_length) {
++         /* Read and store uncompressed entry length */
++         chunk_length = 0;
++         if(!compint_to_size(zck, &chunk_length, data+length, &length,
++-                            max_length)) {
+++                            size)) {
++             set_fatal_error(zck, "Unable to read chunk %i uncompressed size",
++                             count);
++             return false;
++@@ -146,6 +152,10 @@ bool index_read(zckCtx *zck, char *data, size_t size, size_t max_length) {
++             zck->index.first = new;
++         prev = new;
++     }
+++    if(count == 0 || (size_t)count != index_count) {
+++        set_fatal_error(zck, "Index entry count does not match index data");
+++        return false;
+++    }
++     free(zck->index_string);
++     zck->index_string = NULL;
++     return true;
+diff --git a/meta-oe/recipes-support/zchunk/zchunk/CVE-2026-117556-02.patch b/meta-oe/recipes-support/zchunk/zchunk/CVE-2026-117556-02.patch
+new file mode 100644
+index 00000000000..968632cbeb8
+--- /dev/null
++++ b/meta-oe/recipes-support/zchunk/zchunk/CVE-2026-117556-02.patch
+@@ -0,0 +1,329 @@
++From 02b371a64bf98245df97315d07c684a0ca5ea1df Mon Sep 17 00:00:00 2001
++From: Jonathan Dieter <jonathan@dieter.ie>
++Date: Mon, 26 Oct 2026 18:07:06 +0000
++Subject: [PATCH] Fix out-of-bounds read
++
++Also, add a flag for doing memory tests.
++
++Thanks to HaiND (Nguyen Dinh Hai), Post and Telecommunication Institute
++of Technology, github.com/Haind03 for flagging up this issue
++
++Signed-off-by: Jonathan Dieter <jonathan@dieter.ie>
++
++CVE: CVE-2026-117556
++Upstream-Status: Backport [https://github.com/zchunk/zchunk/commit/02b371a64bf98245df97315d07c684a0ca5ea1df]
++Signed-off-by: Peter Marko <peter.marko@siemens.com>
++---
++ src/lib/compint.c         |   4 +
++ src/lib/header.c          |  16 +--
++ test/meson.build          |  10 ++
++ test/read_header_bounds.c | 203 ++++++++++++++++++++++++++++++++++++++
++ 4 files changed, 227 insertions(+), 6 deletions(-)
++ create mode 100644 test/read_header_bounds.c
++
++diff --git a/src/lib/compint.c b/src/lib/compint.c
++index 5178559..7324d12 100644
++--- a/src/lib/compint.c
+++++ b/src/lib/compint.c
++@@ -48,6 +48,10 @@ int compint_to_size(zckCtx *zck, size_t *val, const char *compint,
++     VALIDATE_BOOL(zck);
++ 
++     *val = 0;
+++    if(max_length == 0) {
+++        set_fatal_error(zck, "Read past end of header");
+++        return false;
+++    }
++     size_t old_val = 0;
++     const unsigned char *i = (unsigned char *)compint;
++     int count = 0;
++diff --git a/src/lib/header.c b/src/lib/header.c
++index e28935d..05f8895 100644
++--- a/src/lib/header.c
+++++ b/src/lib/header.c
++@@ -164,7 +164,8 @@ static bool read_preface(zckCtx *zck) {
++ 
++     /* Read flags */
++     size_t flags = 0;
++-    if(!compint_to_size(zck, &flags, header+length, &length, max_length))
+++    if(!compint_to_size(zck, &flags, header+length, &length,
+++                        max_length - length))
++         return false;
++     if(!check_flags(zck, flags))
++         return false;
++@@ -174,7 +175,8 @@ static bool read_preface(zckCtx *zck) {
++     int tmp = 0;
++ 
++     /* Read and initialize compression type */
++-    if(!compint_to_int(zck, &tmp, header+length, &length, max_length))
+++    if(!compint_to_int(zck, &tmp, header+length, &length,
+++                       max_length - length))
++         return false;
++     if(!comp_ioption(zck, ZCK_COMP_TYPE, tmp))
++         return false;
++@@ -185,15 +187,16 @@ static bool read_preface(zckCtx *zck) {
++     if(zck->has_optional_elems) {
++         size_t opt_count = 0;
++         if(!compint_to_size(zck, &opt_count, header+length, &length,
++-                            max_length))
+++                            max_length - length))
++             return false;
++         for(size_t i=0; i<opt_count; i++) {
++             size_t id = 0;
++             size_t data_size = 0;
++-            if(!compint_to_size(zck, &id, header+length, &length, max_length))
+++            if(!compint_to_size(zck, &id, header+length, &length,
+++                                max_length - length))
++                 return false;
++             if(!compint_to_size(zck, &data_size, header+length, &length,
++-                                max_length))
+++                                max_length - length))
++                 return false;
++             if(data_size > max_length - length) {
++                 set_fatal_error(zck, "Optional element exceeds header size");
++@@ -206,7 +209,8 @@ static bool read_preface(zckCtx *zck) {
++     }
++ 
++     /* Read and initialize index size */
++-    if(!compint_to_int(zck, &tmp, header+length, &length, max_length))
+++    if(!compint_to_int(zck, &tmp, header+length, &length,
+++                       max_length - length))
++         return false;
++     zck->index_size = tmp;
++ 
++diff --git a/test/meson.build b/test/meson.build
++index 66a1820..fc7a35f 100644
++--- a/test/meson.build
+++++ b/test/meson.build
++@@ -52,6 +52,11 @@ exitcodecheck = executable('exitcodecheck',
++                       include_directories: incdir,
++                       dependencies: [zstd_dep, openssl_dep],
++                       c_args: preprocessor_defines)
+++read_header_bounds = executable('read_header_bounds',
+++                      ['read_header_bounds.c'] + util_sources,
+++                      include_directories: incdir,
+++                      dependencies: [zstd_dep, openssl_dep],
+++                      c_args: preprocessor_defines)
++ zck_cmp_uncomp = executable(
++     'zck_cmp_uncomp',
++     ['zck_cmp_uncomp.c'],
++@@ -73,6 +78,11 @@ test(
++     empty,
++     is_parallel: false
++ )
+++test(
+++    'rejects truncated preface without over-reading',
+++    read_header_bounds,
+++    is_parallel: false
+++)
++ test(
++     'check version info in zck',
++     zck,
++diff --git a/test/read_header_bounds.c b/test/read_header_bounds.c
++new file mode 100644
++index 0000000..2162de6
++--- /dev/null
+++++ b/test/read_header_bounds.c
++@@ -0,0 +1,203 @@
+++/*
+++ * Copyright 2026 Jonathan Dieter <jonathan@dieter.ie>
+++ *
+++ * Redistribution and use in source and binary forms, with or without
+++ * modification, are permitted provided that the following conditions are met:
+++ *
+++ *  1. Redistributions of source code must retain the above copyright notice,
+++ *     this list of conditions and the following disclaimer.
+++ *
+++ *  2. Redistributions in binary form must reproduce the above copyright notice,
+++ *     this list of conditions and the following disclaimer in the documentation
+++ *     and/or other materials provided with the distribution.
+++ *
+++ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+++ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+++ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+++ * ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+++ * LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+++ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+++ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+++ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+++ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+++ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+++ * POSSIBILITY OF SUCH DAMAGE.
+++ */
+++
+++/* Regression test for the read_preface() out-of-bounds read - Only will
+++ * report an issue when run under a sanitizer */
+++
+++#include <stdlib.h>
+++#include <stdio.h>
+++#include <string.h>
+++#include <stdbool.h>
+++#include <unistd.h>
+++#include <sys/types.h>
+++#include <sys/stat.h>
+++#include <fcntl.h>
+++#include <zck.h>
+++#include "zck_private.h"
+++#include "util.h"
+++
+++#ifndef O_BINARY
+++#define O_BINARY 0
+++#endif
+++
+++#define TEST_FILE "read_header_bounds.zck"
+++
+++/* Exit code that tells meson the test was skipped */
+++#define SKIP 77
+++
+++/* The over-read is only caught by a memory checker, so only run under
+++ * valgrind (which preloads its own libraries) or AddressSanitizer */
+++static bool memory_checked(void) {
+++#ifdef __SANITIZE_ADDRESS__
+++    return true;
+++#else
+++    const char *preload = getenv("LD_PRELOAD");
+++    return preload != NULL && strstr(preload, "vgpreload") != NULL;
+++#endif
+++}
+++
+++/* Compute the SHA-256 header digest over the given bytes, using libzck's own
+++ * hashing so it matches what read_header_from_file() will calculate. */
+++static char *header_digest(const char *buf, size_t size) {
+++    zckCtx *zck = zck_create();
+++    if(zck == NULL)
+++        return NULL;
+++
+++    zckHashType ht;
+++    zckHash hash;
+++    memset(&hash, 0, sizeof(hash));  /* hash_init() closes it before use */
+++    if(!hash_setup(zck, &ht, ZCK_HASH_SHA256) ||
+++       !hash_init(zck, &hash, &ht) ||
+++       !hash_update(zck, &hash, buf, size)) {
+++        zck_free(&zck);
+++        return NULL;
+++    }
+++    char *digest = hash_finalize(zck, &hash);
+++    zck_free(&zck);
+++    return digest;
+++}
+++
+++int main(void) {
+++    if(!memory_checked()) {
+++        printf("Skipping: needs valgrind or AddressSanitizer\n");
+++        return SKIP;
+++    }
+++
+++    char cibuf[MAX_COMP_SIZE];
+++    size_t cilen;
+++
+++    /* SHA-256 digest size, read from libzck rather than hard-coded. */
+++    zckHashType ht;
+++    if(!hash_setup(NULL, &ht, ZCK_HASH_SHA256)) {
+++        printf("ERROR: unable to set up SHA-256\n");
+++        exit(1);
+++    }
+++    size_t digest_size = ht.digest_size;
+++
+++    /* --- Header body (the preface) ---
+++     * full data digest (zero bytes) + flags(0) + a truncated compression-type
+++     * compint.  The final byte has its high bit clear, so the reader believes
+++     * the integer continues past the end of the header. */
+++    char body[64];
+++    size_t body_len = 0;
+++
+++    memset(body + body_len, 0, digest_size);         /* data digest */
+++    body_len += digest_size;
+++
+++    cilen = 0;
+++    compint_from_size(cibuf, 0, &cilen);             /* flags = 0 */
+++    memcpy(body + body_len, cibuf, cilen);
+++    body_len += cilen;
+++
+++    body[body_len++] = 0x00;  /* unterminated compression-type compint */
+++
+++    /* --- Lead ---
+++     * "\0ZCK1" + compint(hash type) + compint(header length).  The header
+++     * digest that follows is computed over the lead prefix plus the body,
+++     * which is exactly the range read_header_from_file() hashes. */
+++    char lead[16];
+++    size_t lead_len = 0;
+++
+++    memcpy(lead, "\0ZCK1", 5);
+++    lead_len = 5;
+++
+++    cilen = 0;
+++    compint_from_size(cibuf, ZCK_HASH_SHA256, &cilen);
+++    memcpy(lead + lead_len, cibuf, cilen);
+++    lead_len += cilen;
+++
+++    cilen = 0;
+++    compint_from_size(cibuf, body_len, &cilen);
+++    memcpy(lead + lead_len, cibuf, cilen);
+++    lead_len += cilen;
+++
+++    /* digest = SHA256(lead prefix + body) */
+++    char *to_hash = zmalloc(lead_len + body_len);
+++    if(to_hash == NULL)
+++        exit(1);
+++    memcpy(to_hash, lead, lead_len);
+++    memcpy(to_hash + lead_len, body, body_len);
+++    char *digest = header_digest(to_hash, lead_len + body_len);
+++    free(to_hash);
+++    if(digest == NULL) {
+++        printf("ERROR: unable to compute header digest\n");
+++        exit(1);
+++    }
+++
+++    /* Write the file: lead, digest, body */
+++    int out = open(TEST_FILE, O_WRONLY | O_CREAT | O_TRUNC | O_BINARY, 0666);
+++    if(out < 0) {
+++        perror("Unable to open " TEST_FILE " for writing");
+++        free(digest);
+++        exit(1);
+++    }
+++    if(write(out, lead, lead_len) != (ssize_t)lead_len ||
+++       write(out, digest, digest_size) != (ssize_t)digest_size ||
+++       write(out, body, body_len) != (ssize_t)body_len) {
+++        perror("Short write");
+++        close(out);
+++        free(digest);
+++        exit(1);
+++    }
+++    close(out);
+++    free(digest);
+++
+++    /* Read it back: the header must be rejected, not over-read */
+++    int in = open(TEST_FILE, O_RDONLY | O_BINARY);
+++    if(in < 0) {
+++        perror("Unable to open " TEST_FILE " for reading");
+++        exit(1);
+++    }
+++
+++    /* Drive the read stages individually so the test targets the preface */
+++    zckCtx *zck = zck_create();
+++    if(zck == NULL) {
+++        close(in);
+++        exit(1);
+++    }
+++    if(!zck_init_adv_read(zck, in) || !zck_read_lead(zck)) {
+++        printf("ERROR: lead parse failed unexpectedly: %s\n",
+++               zck_get_error(zck));
+++        zck_free(&zck);
+++        close(in);
+++        unlink(TEST_FILE);
+++        exit(1);
+++    }
+++
+++    int rc = 0;
+++    if(zck_read_header(zck)) {
+++        printf("ERROR: zck_read_header accepted a truncated preface\n");
+++        rc = 1;
+++    } else {
+++        printf("zck_read_header correctly rejected truncated preface: %s\n",
+++               zck_get_error(zck));
+++    }
+++
+++    zck_free(&zck);
+++    close(in);
+++    unlink(TEST_FILE);
+++    return rc;
+++}
+diff --git a/meta-oe/recipes-support/zchunk/zchunk/CVE-2026-117556-03.patch b/meta-oe/recipes-support/zchunk/zchunk/CVE-2026-117556-03.patch
+new file mode 100644
+index 00000000000..62f926c7b61
+--- /dev/null
++++ b/meta-oe/recipes-support/zchunk/zchunk/CVE-2026-117556-03.patch
+@@ -0,0 +1,150 @@
++From 99c504a1905d8b1f2e0b89f79bfd8746520076e1 Mon Sep 17 00:00:00 2001
++From: Jonathan Dieter <jonathan@dieter.ie>
++Date: Thu, 30 Jul 2026 21:06:38 +0100
++Subject: [PATCH] Move main hash addition after uncompressed hash addition
++
++This closes a potential memory leak.  Also, add more checks to ensure we're
++not reading from freed memory.
++
++Signed-off-by: Jonathan Dieter <jonathan@dieter.ie>
++
++CVE: CVE-2026-117556
++Upstream-Status: Backport [https://github.com/zchunk/zchunk/commit/99c504a1905d8b1f2e0b89f79bfd8746520076e1]
++Signed-off-by: Peter Marko <peter.marko@siemens.com>
++---
++ src/lib/index/index_read.c | 66 ++++++++++++++++++++++++++------------
++ 1 file changed, 46 insertions(+), 20 deletions(-)
++
++diff --git a/src/lib/index/index_read.c b/src/lib/index/index_read.c
++index 8f57f23..836b771 100644
++--- a/src/lib/index/index_read.c
+++++ b/src/lib/index/index_read.c
++@@ -41,13 +41,30 @@
++ 
++ #include "zck_private.h"
++ 
+++static void index_read_free_chunk(zckChunk **chunk) {
+++    if(*chunk == NULL)
+++        return;
+++
+++    free((*chunk)->digest);
+++    free((*chunk)->digest_uncompressed);
+++    free(*chunk);
+++    *chunk = NULL;
+++}
+++
++ bool index_read(zckCtx *zck, char *data, size_t size, size_t max_length) {
++     VALIDATE_BOOL(zck);
+++    if(size > max_length) {
+++        set_fatal_error(zck, "Index exceeds header size");
+++        return false;
+++    }
+++
++     size_t length = 0;
++ 
++     /* Read and configure hash type */
++     int hash_type = 0;
++-    if(!compint_to_int(zck, &hash_type, data + length, &length, size)) {
+++    if(length >= size ||
+++       !compint_to_int(zck, &hash_type, data + length, &length,
+++                       size - length)) {
++         set_fatal_error(zck, "Unable to read hash type");
++         return false;
++     }
++@@ -58,8 +75,9 @@ bool index_read(zckCtx *zck, char *data, size_t size, size_t max_length) {
++ 
++     /* Read number of index entries */
++     size_t index_count;
++-    if(!compint_to_size(zck, &index_count, data + length, &length,
++-                        size)) {
+++    if(length >= size ||
+++       !compint_to_size(zck, &index_count, data + length, &length,
+++                        size - length)) {
++         set_fatal_error(zck, "Unable to read index count");
++         return false;
++     }
++@@ -90,10 +108,6 @@ bool index_read(zckCtx *zck, char *data, size_t size, size_t max_length) {
++         }
++         memcpy(new->digest, data+length, zck->index.digest_size);
++         new->digest_size = zck->index.digest_size;
++-        HASH_FIND(hh, zck->index.ht, new->digest, new->digest_size, tmp);
++-        if(!tmp)
++-            HASH_ADD_KEYPTR(hh, zck->index.ht, new->digest, new->digest_size,
++-                            new);
++         length += zck->index.digest_size;
++ 
++         /* Read uncompressed entry digest, if any */
++@@ -101,30 +115,27 @@ bool index_read(zckCtx *zck, char *data, size_t size, size_t max_length) {
++             /* same size for digest as compressed */
++             if(zck->index.digest_size > size - length) {
++                 set_fatal_error(zck, "Read past end of index");
++-                free(new->digest);
++-                free(new);
+++                index_read_free_chunk(&new);
++                 return false;
++             }
++             new->digest_uncompressed = zmalloc(zck->index.digest_size);
++             if (!new->digest_uncompressed) {
++-                free(new->digest);
++-                free(new);
++                 zck_log(ZCK_LOG_ERROR, "OOM in %s", __func__);
+++                index_read_free_chunk(&new);
++                 return false;
++             }
++             memcpy(new->digest_uncompressed, data+length, zck->index.digest_size);
++-            HASH_FIND(hhuncomp, zck->index.htuncomp, new->digest_uncompressed, new->digest_size, tmp);
++-            if(!tmp)
++-               HASH_ADD_KEYPTR(hhuncomp, zck->index.htuncomp, new->digest_uncompressed, new->digest_size,
++-                               new);
++             length += zck->index.digest_size;
++-	}
+++        }
+++
++         /* Read and store entry length */
++         size_t chunk_length = 0;
++-        if(!compint_to_size(zck, &chunk_length, data+length, &length,
++-                            size)) {
+++        if(length >= size ||
+++           !compint_to_size(zck, &chunk_length, data+length, &length,
+++                            size - length)) {
++             set_fatal_error(zck, "Unable to read chunk %i compressed size",
++                             count);
+++            index_read_free_chunk(&new);
++             return false;
++         }
++         new->start = idx_loc;
++@@ -132,10 +143,12 @@ bool index_read(zckCtx *zck, char *data, size_t size, size_t max_length) {
++ 
++         /* Read and store uncompressed entry length */
++         chunk_length = 0;
++-        if(!compint_to_size(zck, &chunk_length, data+length, &length,
++-                            size)) {
+++        if(length >= size ||
+++           !compint_to_size(zck, &chunk_length, data+length, &length,
+++                            size - length)) {
++             set_fatal_error(zck, "Unable to read chunk %i uncompressed size",
++                             count);
+++            index_read_free_chunk(&new);
++             return false;
++         }
++         new->length = chunk_length;
++@@ -151,6 +164,19 @@ bool index_read(zckCtx *zck, char *data, size_t size, size_t max_length) {
++         else
++             zck->index.first = new;
++         prev = new;
+++
+++        HASH_FIND(hh, zck->index.ht, new->digest, new->digest_size, tmp);
+++        if(!tmp)
+++            HASH_ADD_KEYPTR(hh, zck->index.ht, new->digest, new->digest_size,
+++                            new);
+++        if(zck->has_uncompressed_source) {
+++            HASH_FIND(hhuncomp, zck->index.htuncomp, new->digest_uncompressed,
+++                      new->digest_size, tmp);
+++            if(!tmp)
+++                HASH_ADD_KEYPTR(hhuncomp, zck->index.htuncomp,
+++                                new->digest_uncompressed, new->digest_size,
+++                                new);
+++        }
++     }
++     if(count == 0 || (size_t)count != index_count) {
++         set_fatal_error(zck, "Index entry count does not match index data");
+diff --git a/meta-oe/recipes-support/zchunk/zchunk_1.4.0.bb b/meta-oe/recipes-support/zchunk/zchunk_1.4.0.bb
+index 0c8a9c7a5f0..99f905f724e 100644
+--- a/meta-oe/recipes-support/zchunk/zchunk_1.4.0.bb
++++ b/meta-oe/recipes-support/zchunk/zchunk_1.4.0.bb
+@@ -3,7 +3,12 @@ DESCRIPTION = "A file format designed for highly efficient deltas while maintain
+ LICENSE = "BSD-2-Clause"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=daf6e68539f564601a5a5869c31e5242"
  
- we delete build/libtool.m4 before do_configure,
- we will use libtool.m4 under ACLOCALDIR
-@@ -17,7 +17,7 @@ Signed-off-by: Claude Bing <cbing@cybernetics.com>
-  1 file changed, 1 deletion(-)
+-SRC_URI = "git://github.com/zchunk/zchunk.git;protocol=https;branch=main"
++SRC_URI = " \
++    git://github.com/zchunk/zchunk.git;protocol=https;branch=main \
++    file://CVE-2026-117556-01.patch \
++    file://CVE-2026-117556-02.patch \
++    file://CVE-2026-117556-03.patch \
++"
  
- diff --git a/configure.ac b/configure.ac
--index 9d79720a2..9353e2f6e 100644
-+index b0ea82bf..31933cca 100644
- --- a/configure.ac
- +++ b/configure.ac
- @@ -6,7 +6,6 @@ dnl ----------------------------------------------------------------------------
-@@ -28,6 +28,3 @@ index 9d79720a2..9353e2f6e 100644
-  m4_include([build/php_cxx_compile_stdcxx.m4])
-  m4_include([build/php.m4])
-  m4_include([build/pkg.m4])
---- 
--2.25.1
--
-diff --git a/meta-oe/recipes-devtools/php/php/0002-ext-phar-Makefile.frag-Fix-phar-packaging.patch b/meta-oe/recipes-devtools/php/php/0002-ext-phar-Makefile.frag-Fix-phar-packaging.patch
-index b2c4f8840f..fe1393cc6f 100644
---- a/meta-oe/recipes-devtools/php/php/0002-ext-phar-Makefile.frag-Fix-phar-packaging.patch
-+++ b/meta-oe/recipes-devtools/php/php/0002-ext-phar-Makefile.frag-Fix-phar-packaging.patch
-@@ -1,7 +1,7 @@
--From f7724d7ccd157058630e6a887798ab6d3e34c6b7 Mon Sep 17 00:00:00 2001
-+From 36809a52857fd60f2a4707d4db2514072ceffe61 Mon Sep 17 00:00:00 2001
- From: Claude Bing <cbing@cybernetics.com>
- Date: Tue, 9 Nov 2021 13:07:25 -0500
--Subject: [PATCH 2/5] ext/phar/Makefile.frag: Fix phar packaging
-+Subject: [PATCH] ext/phar/Makefile.frag: Fix phar packaging
- 
- Inherited from OE-Classic, with some additions to fix host paths leaking
- into the target package.
-@@ -19,7 +19,7 @@ Signed-off-by: Claude Bing <cbing@cybernetics.com>
-  1 file changed, 3 insertions(+), 14 deletions(-)
- 
- diff --git a/ext/phar/Makefile.frag b/ext/phar/Makefile.frag
--index cedde76df..09d577d73 100644
-+index cedde76d..09d577d7 100644
- --- a/ext/phar/Makefile.frag
- +++ b/ext/phar/Makefile.frag
- @@ -10,20 +10,9 @@ pharcmd: $(builddir)/phar.php $(builddir)/phar.phar
-@@ -46,6 +46,3 @@ index cedde76df..09d577d73 100644
-  
-  $(builddir)/phar/phar.inc: $(srcdir)/phar/phar.inc
-  	-@test -d $(builddir)/phar || mkdir $(builddir)/phar
---- 
--2.25.1
--
-diff --git a/meta-oe/recipes-devtools/php/php/0003-iconv-fix-detection.patch b/meta-oe/recipes-devtools/php/php/0003-iconv-fix-detection.patch
-index 745bc2140d..91e4563292 100644
---- a/meta-oe/recipes-devtools/php/php/0003-iconv-fix-detection.patch
-+++ b/meta-oe/recipes-devtools/php/php/0003-iconv-fix-detection.patch
-@@ -1,4 +1,4 @@
--From d9fc6b314cefe010a0deb6e591719cfb0ff226a5 Mon Sep 17 00:00:00 2001
-+From 4f65f373989fab85328be28423e97c70bce3ec08 Mon Sep 17 00:00:00 2001
- From: Claude Bing <cbing@cybernetics.com>
- Date: Tue, 9 Nov 2021 13:10:33 -0500
- Subject: [PATCH] iconv: fix detection
-@@ -20,10 +20,10 @@ Signed-off-by: Chen Qi <Qi.Chen@windriver.com>
-  1 file changed, 2 insertions(+), 1 deletion(-)
- 
- diff --git a/build/php.m4 b/build/php.m4
--index d8a5cbf0..aee21924 100644
-+index 0a2169f6..a93ce1f5 100644
- --- a/build/php.m4
- +++ b/build/php.m4
--@@ -1829,7 +1829,8 @@ AC_DEFUN([PHP_SETUP_ICONV], [
-+@@ -1786,7 +1786,8 @@ AC_DEFUN([PHP_SETUP_ICONV], [
-      [Define to 1 if you have the 'libiconv' function.])
-  
-    dnl Check libc first if no path is provided in --with-iconv.
-diff --git a/meta-oe/recipes-devtools/php/php/0004-pear-fix-Makefile.frag-for-Yocto.patch b/meta-oe/recipes-devtools/php/php/0004-pear-fix-Makefile.frag-for-Yocto.patch
-index 23641be2c6..635f19b744 100644
---- a/meta-oe/recipes-devtools/php/php/0004-pear-fix-Makefile.frag-for-Yocto.patch
-+++ b/meta-oe/recipes-devtools/php/php/0004-pear-fix-Makefile.frag-for-Yocto.patch
-@@ -1,7 +1,7 @@
--From 35d7d40ac49c96b7a9a19b2f6593abb9f18ade2b Mon Sep 17 00:00:00 2001
-+From c4bb3b277abe7867e0eb9f5170195a865a3876b2 Mon Sep 17 00:00:00 2001
- From: Claude Bing <cbing@cybernetics.com>
- Date: Tue, 9 Nov 2021 13:04:29 -0500
--Subject: [PATCH 4/5] pear: fix Makefile.frag for Yocto
-+Subject: [PATCH] pear: fix Makefile.frag for Yocto
- 
- Upstream-Status: Pending
- 
-@@ -14,11 +14,11 @@ Signed-off-by: Claude Bing <cbing@cybernetics.com>
-  1 file changed, 1 insertion(+), 1 deletion(-)
- 
- diff --git a/pear/Makefile.frag b/pear/Makefile.frag
--index 9408757a3..69072f39e 100644
-+index fc56dfcb..e39472b4 100644
- --- a/pear/Makefile.frag
- +++ b/pear/Makefile.frag
--@@ -10,7 +10,7 @@ PEAR_SUFFIX = -ds a$(program_suffix)
-- PEAR_INSTALLER_URL = https://pear.php.net/install-pear-nozlib.phar
-+@@ -7,7 +7,7 @@ PEAR_PREFIX = -dp a${program_prefix}
-+ PEAR_SUFFIX = -ds a$(program_suffix)
-  
-  install-pear-installer: $(SAPI_CLI_PATH)
- -	@$(top_builddir)/sapi/cli/php $(PEAR_INSTALL_FLAGS) pear/install-pear-nozlib.phar -d "$(peardir)" -b "$(bindir)" ${PEAR_PREFIX} ${PEAR_SUFFIX}
-@@ -26,6 +26,3 @@ index 9408757a3..69072f39e 100644
-  
-  install-pear:
-  	@echo "Installing PEAR environment:      $(INSTALL_ROOT)$(peardir)/"
---- 
--2.25.1
--
-diff --git a/meta-oe/recipes-devtools/php/php/0005-explicitly-not-generate-phar.php-during-cross-compil.patch b/meta-oe/recipes-devtools/php/php/0005-explicitly-not-generate-phar.php-during-cross-compil.patch
-index 469d26e06b..de2b5dcdce 100644
---- a/meta-oe/recipes-devtools/php/php/0005-explicitly-not-generate-phar.php-during-cross-compil.patch
-+++ b/meta-oe/recipes-devtools/php/php/0005-explicitly-not-generate-phar.php-during-cross-compil.patch
-@@ -1,4 +1,4 @@
--From 41c8c5821fc74efea8b086927a17aa3bc7aef6bb Mon Sep 17 00:00:00 2001
-+From c99cba1ddfaea0839240220129727c8411ee46f0 Mon Sep 17 00:00:00 2001
- From: Hongxu Jia <hongxu.jia@windriver.com>
- Date: Tue, 18 Nov 2025 16:25:28 +0800
- Subject: [PATCH] explicitly not generate phar.php during cross-compile
-@@ -30,6 +30,3 @@ index 09d577d7..2f85847c 100644
-  
-  $(builddir)/phar.php: $(srcdir)/build_precommand.php $(srcdir)/phar/*.inc $(srcdir)/phar/*.php $(SAPI_CLI_PATH)
-  	-@(echo "Generating phar.php"; \
---- 
--2.34.1
--
-diff --git a/meta-oe/recipes-devtools/php/php_8.5.12.bb b/meta-oe/recipes-devtools/php/php_8.5.13.bb
-similarity index 99%
-rename from meta-oe/recipes-devtools/php/php_8.5.12.bb
-rename to meta-oe/recipes-devtools/php/php_8.5.13.bb
-index f9759cf7a5..0fbcfd6ea2 100644
---- a/meta-oe/recipes-devtools/php/php_8.5.12.bb
-+++ b/meta-oe/recipes-devtools/php/php_8.5.13.bb
-@@ -32,7 +32,7 @@ UPSTREAM_CHECK_REGEX = "releases/tag/php-(?P<pver>\d+(\.\d+)+)"
- 
- S = "${UNPACKDIR}/php-${PV}"
- 
--SRC_URI[sha256sum] = "ffb60edc437ced63b5137e4984db379a8111c50049c711510d8b958277efc1a8"
-+SRC_URI[sha256sum] = "47d50c36016784a4a71f019cd7bfa29c31e4be0de22d3fa06095b280a6299e2f"
- 
- CVE_PRODUCT = "php:php php_group:php"
- 
--- 
-2.55.0
-
+ SRCREV = "4dd91d31157ede4a1b092721d944ae2fdd161cd9"
+ S = "${WORKDIR}/git"
