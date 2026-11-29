@@ -1,145 +1,127 @@
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.18111.1795980585322133157
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.18112.1795980586964206305
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 29 Nov 2026 11:29:45 -0800
+ Sun, 29 Nov 2026 11:29:47 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=DWohFzd7;
- spf=pass (domain: konsulko.com, ip: 209.85.215.170, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cdece95eca4so919565a12.1
-        for <openembedded-devel@lists.openembedded.org>; Sun, 29 Nov 2026 11:29:45 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=YwoBHTA1;
+ spf=pass (domain: konsulko.com, ip: 209.85.215.178, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cdebab6fdb3so1715779a12.2
+        for <openembedded-devel@lists.openembedded.org>; Sun, 29 Nov 2026 11:29:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1795980585; x=1796585385; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1795980586; x=1796585386; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=r9A2r+cCmH9QjANpUVIX30MHlCcnsFc7LBt/0fb6ZzE=;
-        b=DWohFzd7PrKmrpJI0wDdEV/QE84JwpQgWWXO1v4eK1q9J6x9NddiT42by8CcV5CP1e
-         dhkCfaI8rSHnbJV3Rt+xCqymE2DNWMaqigBlL4rEBlBGWZxz8nNt3Ao6JDheY7bz9g7o
-         lPbDhX1ptZ2MF7lXTa3nIueol+tL/JiEgA8Cc=
+        bh=GduCjUEDq8429E3d0NEh5lkU4QYR+uJd3xZ54WoQvC0=;
+        b=YwoBHTA1YgPaoDiuxKHz4wCkfx0jXl8ejv7/xqR0/PYRS8YKGm8+7IAdDpGRQttCtI
+         Aws3IeTARrVuL+YeFKeJln3KKn965LdRsCn9XkEpFr6u6Tmzwv/sEHcs7wzNqKrmOw28
+         NcfwWhGzajI2Hgk/NzbEriRX/IVgpDfIy3uMo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795980585; x=1796585385;
+        d=1e100.net; s=20260707; t=1795980586; x=1796585386;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r9A2r+cCmH9QjANpUVIX30MHlCcnsFc7LBt/0fb6ZzE=;
-        b=ijYAQNzXNzoIrWWMO/zFlLUzx8O+aFPnrhleinXcKPMcPDdLDUYAyhtfzcgBVicxjv
-         X94MDGgfIUVdcvSe1COgwB0lsKTgapCjgEx3nfBAZcIYVSdmKp2uEvku+Y67kso0ogYo
-         FZGpcOlRm/pLBE+sSdmjiRbLgiaYQ7VplMw/AlhfeUe3RGWo8l4lcB+tQNStHt/kH5FX
-         axf39LTtiOhIjNIdWlvou7Kab0At6hGgk41x/ETPWla1bcO/fyj9JFTDWYj3U0Vr+ehK
-         SV/455U3UiUEU85+NvTkDmPQFZV15gffirqsR4lyR3uk47OB+zuNAZ1S/nzDKRo+RSaD
-         ISsA==
-X-Gm-Message-State: APuU4Z+qtc8CqCETZIMKxqGugqvkyK9Xhxzj+MyG4RkW3+N+ggBnuiG/
-	Uo0KzekIfxhNd9OiwGZ+UscUumAq7te4n+SWhzi2jYFEMfAHv+X8C15X15tGHzMKUZnOou+AFhf
-	Wg1Zp
-X-Gm-Gg: AZFdTZc5J+pxJw2Gxq1myjF6TUOXHjnBYV0+CxLTJVwh3c1lUGzXYLUcQqV06c+mnh2
-	HCiTtheIxCHkAsrSV5hJPk+7xe44wwfL1XKFdL5EqCZzsSMT4CHotJ8tHo8DuAUaz9G2TKhGjz3
-	+M2rc1K0eD2SKrlj480bKGHAwZvyjy3WL+H7g8p9zRbtHisoVX5ZukE2SR19vbXuJG0Ogkr6PZ/
-	btqBJgseAJ8hRFiz+pq6DkAfUwWVIb2hhU5wQEDYGyPXoRCIQBs8hva038tq6UdMDrxMi0+Ky4A
-	w8KGrXpJwealHtDOUd5nDiiscb+RlNsD63dQ2cd0a6lVNG/Ap6OwQw7NO8r5r+GYmt1QWBBYDK6
-	8VLp9n7PeNV2t5UJZ27f3ba+CBjLbs0KMW0W8D1djjEM8Ttz5WnW9natuVkmBVPj+f3n39U93cE
-	1BZq4r+Hu22BU+qbAKJ/fqdUiv9aE4ROYCW0taTyyZaripHBgBTjHMY0Vpoq8bq94di7MwM+PGS
-	HKcz/IkQUEvTlZkmuN9Y1f59WQXjU9f699G3OIwhq+shRZRldl/C0GB6/GJYp8MbUPfG4yiWzCv
-	ULCW+kHNhNrz8Qgv3sf2tlsWVzBhHnIcEUXPd3HIPnV8dCs9os9Du4A5D3XvDEB5TqdNjU3bBIO
-	X7PW2H5XcI3oXwY+q9KDoHHtmgJ3AyP7Z1LuMXXyb6qyyjie57IwAPQrh1GAmMOqcr6fIeiZoCv
-	PBa6elrDi3L4Ku
-X-Received: by 2002:a17:90b:2407:b0:3b5:728d:2d20 with SMTP id 98e67ed59e1d1-3b5728d2ed0mr1736041a91.50.1795980584685;
-        Sun, 29 Nov 2026 11:29:44 -0800 (PST)
+        bh=GduCjUEDq8429E3d0NEh5lkU4QYR+uJd3xZ54WoQvC0=;
+        b=lL7SeN9WF7Xih/qjko2CgRm0NT43YAtTUL4IAynnM6/mRMofd1WCdIFBO2YWDBbKez
+         ykmN44HpRagPhy7CnDwYfrC8q+Qj2KI0Nf2XiVCcPadKaBYQET9XnJHxnWdSZObRLFD7
+         k6urnei/5vIbO3zwTlm9aBowNInYxggcySnv7A3eT8ef2UtDBrVdFFaN06S+2gRjNgQ/
+         MSAw1NljGGWNEYmrzNAyFXh3t63VClCIJylCr3A4H6VLqIdX4tJTrKcqdHFdWGqCSQWD
+         0LyK8E3OwkE9m6/PtxFfDf++no7I+l7DAUmt5LJYYAtc1wQ3KHLrqgg2/hxakvT9i4eW
+         UEbA==
+X-Gm-Message-State: APuU4Z+FdfpZeLiDNz2LYLSnhAcDcsgGd8crcw+MtOwj4zG8RjrXhtjn
+	RLj3u8PBf2SR34o1xVY62dTuIpyy2a17OcQkzB/JIh/xf/KOEjxvgB7SuLdbDZQ44Cs3OP/v1oV
+	zS7fB
+X-Gm-Gg: AZFdTZeId6aK0rQg50ad1XmCnI/78DPzISru/Pzb25PaBYzqUgxgZkK7pTIGDVUY2qb
+	RHjJL35pGDhZG/OXIq5QAisLSAl/ougWQ4qgVAOYbB1iFViBJYOU3XvRo3Xbp/IRc7I8wBxc2u/
+	7SKSBJv25XHZHp+ke6xYOClh8qgiJb0s6vXT5y17Ip0EXfL1no78zjKe7TetGucSm339uZO39lb
+	nGOV2gUBswNBM9xc7E6Tu+85su0zQCz3QR6txB4EULWsksGLZDjS0WvScFCocMUgXYAADr1yfWB
+	/iEHmYa1e84Ha+5jByo6aylXJLvpWygXtZkiN91DS0kqaQFlrhpxwumz3w/gLJ9eP8dua22b+2F
+	LIvdMea+8a8H+xX3Lu70j0ABipkiizcrWlePAKDNB5H34SK8S8FWzuPSHuSvfAAkLwwYzmNhsQq
+	N5E9sfaRgj/9SIQRLXbs+ugGREG9d5GSpKYyqvY+ydiJLtY0H6R87qs3sKil7qjBgH4G2HunybA
+	nhhBU+Fxxv4hsfNNbXjiZiNmlsjpngqGc3K5slU4EJOrx9TULfphmluyCl1p3izkVyoA2MP+hGp
+	DWhUGT0MhPhRUwgyIPBlzwP7uZfyfxrFpgL/MKc9hFzUJCutLhCdNu/HkfgdNcJ3mcF8aLWrZQq
+	w/J+Ms/zGbqNf/AwuypcCZvXCOLNHOPz2CVqICJHsqLpd+JiwybsNHYHv5IxAlcksnZPY8qc9FQ
+	Enaam+HvIAN3rGyw==
+X-Received: by 2002:a17:90b:4b8b:b0:3b3:b9e4:e3ed with SMTP id 98e67ed59e1d1-3b41cb47a0cmr28908152a91.63.1795980586395;
+        Sun, 29 Nov 2026 11:29:46 -0800 (PST)
 Return-Path: <tim.orling@konsulko.com>
 Received: from localhost (c-24-20-171-118.hsd1.or.comcast.net. [24.20.171.118])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d96bd3sm51683098a91.12.2026.11.29.11.29.43
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b409330ae8sm51773320a91.7.2026.11.29.11.29.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:29:44 -0800 (PST)
+        Sun, 29 Nov 2026 11:29:46 -0800 (PST)
 From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [meta-python][PATCH 05/26] python3-backcall: allow building with flit_core 4
-Date: Sun, 29 Nov 2026 11:28:48 -0800
-Message-ID: <20261129192919.14731-6-tim.orling@konsulko.com>
+Subject: [meta-python][PATCH 06/26] python3-blinker: allow building with flit_core 4
+Date: Sun, 29 Nov 2026 11:28:49 -0800
+Message-ID: <20261129192919.14731-7-tim.orling@konsulko.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261129192919.14731-1-tim.orling@konsulko.com>
 References: <20261129192919.14731-1-tim.orling@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sun, 29 Nov 2026 19:29:51 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133405
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sun, 29 Nov 2026 19:29:52 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133406
 Content-Type: text/plain; charset="utf-8"
 
-flit_core 4 no longer reads the [tool.flit.metadata] table, so move the
-metadata to the standard [project] table and allow flit_core <5.
-Upstream has been inactive since 2020.
+Relax the flit_core <4 build requirement to <5. The project already uses
+the [project] table, so nothing flit_core 4 removed affects it. Upstream
+declined the same change, as for the other pallets projects.
 
 Tested by building with flit_core 3.12.0 and 4.2.0.
 
 AI-Generated: Uses Claude Code (Claude Opus 5.5)
 Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 ---
- ...use-PEP-621-metadata-for-flit_core-4.patch | 43 +++++++++++++++++++
- .../python/python3-backcall_0.2.0.bb          |  1 +
- 2 files changed, 44 insertions(+)
- create mode 100644 meta-python/recipes-devtools/python/python3-backcall/0001-pyproject.toml-use-PEP-621-metadata-for-flit_core-4.patch
+ ...toml-allow-building-with-flit_core-4.patch | 25 +++++++++++++++++++
+ .../python/python3-blinker_1.9.0.bb           |  1 +
+ 2 files changed, 26 insertions(+)
+ create mode 100644 meta-python/recipes-devtools/python/python3-blinker/0001-pyproject.toml-allow-building-with-flit_core-4.patch
 
-diff --git a/meta-python/recipes-devtools/python/python3-backcall/0001-pyproject.toml-use-PEP-621-metadata-for-flit_core-4.patch b/meta-python/recipes-devtools/python/python3-backcall/0001-pyproject.toml-use-PEP-621-metadata-for-flit_core-4.patch
+diff --git a/meta-python/recipes-devtools/python/python3-blinker/0001-pyproject.toml-allow-building-with-flit_core-4.patch b/meta-python/recipes-devtools/python/python3-blinker/0001-pyproject.toml-allow-building-with-flit_core-4.patch
 new file mode 100644
-index 0000000000..5c86baa316
+index 0000000000..4eb1085986
 --- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-backcall/0001-pyproject.toml-use-PEP-621-metadata-for-flit_core-4.patch
-@@ -0,0 +1,43 @@
++++ b/meta-python/recipes-devtools/python/python3-blinker/0001-pyproject.toml-allow-building-with-flit_core-4.patch
+@@ -0,0 +1,25 @@
 +From: Tim Orling <tim.orling@konsulko.com>
-+Subject: [PATCH] pyproject.toml: use PEP 621 metadata for flit_core 4
++Subject: [PATCH] pyproject.toml: allow building with flit_core 4
 +
-+flit_core 4 no longer reads the [tool.flit.metadata] table, so move the
-+metadata to the standard [project] table and allow flit_core <5, as
-+upstream ptyprocess and cloudpickle did.
++flit_core 4 only drops features this project does not use (the
++[tool.flit.metadata] table, sdists from VCS and --setup-py), so
++raise the upper bound to <5, as the flit 4.0 release notes suggest:
++https://flit.pypa.io/en/stable/history.html#version-4-0
 +
-+Upstream-Status: Inactive-Upstream [lastcommit: 2020]
++Upstream-Status: Denied [https://github.com/pallets-eco/blinker/pull/192]
 +AI-Generated: Uses Claude Code (Claude Opus 5.5)
 +Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 +---
 +diff --git a/pyproject.toml b/pyproject.toml
-+index 21c0b58..550405e 100644
++index c98fb02..2218dca 100644
 +--- a/pyproject.toml
 ++++ b/pyproject.toml
-+@@ -1,16 +1,20 @@
++@@ -20,7 +20,7 @@ Source = "https://github.com/pallets-eco/blinker/"
++ Chat = "https://discord.gg/pallets"
++ 
 + [build-system]
-+-requires = ["flit_core >=2,<4"]
-++requires = ["flit_core >=3.2,<5"]
++-requires = ["flit_core<4"]
+++requires = ["flit_core<5"]
 + build-backend = "flit_core.buildapi"
 + 
-+-[tool.flit.metadata]
-+-module = "backcall"
-+-author = "Thomas Kluyver"
-+-author-email = "thomas@kluyver.me.uk"
-+-home-page = "https://github.com/takluyver/backcall"
-+-description-file = "README.rst"
-++[project]
-++name = "backcall"
-++authors = [
-++    { name = "Thomas Kluyver", email = "thomas@kluyver.me.uk" },
-++]
-++readme = "README.rst"
-++dynamic = ["version", "description"]
-+ classifiers = [
-+         'License :: OSI Approved :: BSD License',
-+         'Programming Language :: Python :: 2',
-+         'Programming Language :: Python :: 2.7',
-+         'Programming Language :: Python :: 3',
-+     ]
-++
-++[project.urls]
-++Homepage = "https://github.com/takluyver/backcall"
-diff --git a/meta-python/recipes-devtools/python/python3-backcall_0.2.0.bb b/meta-python/recipes-devtools/python/python3-backcall_0.2.0.bb
-index 18f52dd06c..fe6d34d30c 100644
---- a/meta-python/recipes-devtools/python/python3-backcall_0.2.0.bb
-+++ b/meta-python/recipes-devtools/python/python3-backcall_0.2.0.bb
-@@ -4,6 +4,7 @@ LICENSE = "BSD-3-Clause"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=40e56b724d016484a7f790ec826d3ffc"
++ [tool.flit.sdist]
+diff --git a/meta-python/recipes-devtools/python/python3-blinker_1.9.0.bb b/meta-python/recipes-devtools/python/python3-blinker_1.9.0.bb
+index 7ddcd04b62..5812b6b211 100644
+--- a/meta-python/recipes-devtools/python/python3-blinker_1.9.0.bb
++++ b/meta-python/recipes-devtools/python/python3-blinker_1.9.0.bb
+@@ -3,6 +3,7 @@ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=42cd19c88fc13d1307a4efd64ee90e4e"
  
+ SRC_URI += "file://0001-Add-asyncio-fixture-to-test_async_receiver.patch"
++SRC_URI += "file://0001-pyproject.toml-allow-building-with-flit_core-4.patch"
+ SRC_URI[sha256sum] = "b4ce2265a7abece45e7cc896e98dbebe6cead56bcf805a3d23136d145f5445bf"
  
-+SRC_URI += "file://0001-pyproject.toml-use-PEP-621-metadata-for-flit_core-4.patch"
- SRC_URI[sha256sum] = "5cbdbf27be5e7cfadb448baf0aa95508f91f2bbc6c6437cd9cd06e2a4c215e1e"
- 
- inherit pypi python_flit_core
+ inherit pypi python_flit_core ptest-python-pytest
 -- 
 2.47.3
 
