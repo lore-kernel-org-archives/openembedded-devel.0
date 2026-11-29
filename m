@@ -1,210 +1,124 @@
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.18099.1795980571180777888
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.18106.1795980580611558914
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 29 Nov 2026 11:29:31 -0800
+ Sun, 29 Nov 2026 11:29:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=WQatmrkG;
- spf=pass (domain: konsulko.com, ip: 209.85.216.54, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b439e37813so4972168a91.3
-        for <openembedded-devel@lists.openembedded.org>; Sun, 29 Nov 2026 11:29:31 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=A8pJtyIW;
+ spf=pass (domain: konsulko.com, ip: 209.85.215.176, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cded3aee68bso942364a12.0
+        for <openembedded-devel@lists.openembedded.org>; Sun, 29 Nov 2026 11:29:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1795980570; x=1796585370; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=azhqPQRb7tT6U09hkqf1Hy6s3khvM+DainVcm3vKUMA=;
-        b=WQatmrkG7Y2rxxHsuRRZ3wd4yxJhRjfzhGXFFTQSioUo6eoIUC43/D8yqZjyvZWSoK
-         MjcjRrgstbhXHdw8Blq53msWMZBTy6AwcdFE+O4uYn3EAaDEmFIqGTq7Xk9Z8PgOZF04
-         XKCclHYzC7pMxaAvwGVSAWm5cglz8ORYtiAUc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795980570; x=1796585370;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=konsulko.com; s=google; t=1795980580; x=1796585380; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=azhqPQRb7tT6U09hkqf1Hy6s3khvM+DainVcm3vKUMA=;
-        b=005Ca5hseeHmFzz9EnzDW1T84HTWIxOmsR0b9tWbYSKtndwpbvP35TPmKE8V4LSqhd
-         RBxAvaIMnyHuQHUTbyvU1hGmYsJDqn5T9IyYL1VEfIy+5sj27JzSOM32iiMbUe34zJrG
-         tOaVOT7Nw9eQ65j7Fcj3+8NA1sgiNtd11EOfNJa0ZiLwM2NL7PHFTNeaM980yxLaVy/h
-         5upHlFZJlbRG5T7mi3pZt0/eSDwWfk23kA0F58PdKjOAteNJ96twF7Y6g1nn68dbrc0z
-         Wb+F3mhmGW7y7XPAArSSWhQw0xQp6o3sU50anNfZH5feBNlo4/xD4UswZensUKO0d+a7
-         cigw==
-X-Gm-Message-State: APuU4Z9w82JylIh8uuOOkJZC/mMk7jrORD2lz5kp2sjAalPy+DyCmt9a
-	2Dm2b2QeDGJy5ERuza+RCV5OMhDqZMgOajXlQcAWcf6KiUcD23vfG+YIeHBQERHjHVSXdgErdxJ
-	iH05LXP8=
-X-Gm-Gg: AZFdTZeyZmIZq1Fqrf0DXdaz9G2UX/xL3JLtCtgALcVvrYpM7+Hn4gktsf1V/cQXs9o
-	h2dPy62o02vNADbpzVk/uJfy5YePMIE5HdkRoYMlN7HAFJ2mtkcT661h3YeaZb1LsHIq0os2Ete
-	R8DWERDbDBIhUUPec9nQ7UEOJxee9hC1LV6DZFvUQo0XpYMPihB+xKYW8lraPUR0eQ/LWWRAb57
-	nXz622vYkeviYehyLryw9tbWI1puT22rKTqLv2hMY614zrNNQNYLQPAcfJuRY8D49H2x37C9A5A
-	szmBow6Xt/K1xG/222fY0fjOQTLxvb+YTgY3n/C2jOAR4b5SxlAZSYzJO5OF6P+vDhgFCauC3x2
-	S4YHEZL3giFjorMUlA2IqX955NU46wiWoGk9pPp4O9H1gdVexWtIijG0zRrWOQUhKeun/HuopSi
-	/6gfwdzuc0ZqZnbNafnm1SRWHpnWTe1wu+LDquk/W0RLjgvuSAjjukbd0nP97UQ0dvhFwYkllj/
-	+HFDXR30Cmk8mtRC151AnLEIekerKErRDI2bawciJrfDJmoFmpNMgU+HZ3e1XOiARWt+k39kkPH
-	PJ06lGLxPfrZt5dvXVoC8sYUj/lKiTkwBBUozsrYldZOweExUlLzLn8gyhVJe+0NPmsnwTPKqpg
-	g4cfB8MsGfbh4G9ImqaGIUll8VR8G29sCooIdK6gDNlcQlZWWeF+iG+NkBW27gRnPUP4=
-X-Received: by 2002:a17:90b:4a06:b0:3a4:9dd7:296f with SMTP id 98e67ed59e1d1-3b41caec8a1mr30185170a91.40.1795980570300;
-        Sun, 29 Nov 2026 11:29:30 -0800 (PST)
+        bh=pT5EfhBHkMQr5rLg7QfecRbHlq0zthZu/Bvj5nFWerE=;
+        b=A8pJtyIWNw9kdUWFI+7vzJwoQU/SG6xnp86dTx3xaa+46Ncdl1RBLuuVmSiq6N7r9S
+         2AMdiPLUciWx+3QwqHFdeF/u2eSeFKk8P2ZgmzQFwqkCmwz+4/AMZGr5cvgclK0uOnCi
+         3Zr35BLLK0VGa/77pXqjWTO2UQsXHWbo4MTT8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795980580; x=1796585380;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pT5EfhBHkMQr5rLg7QfecRbHlq0zthZu/Bvj5nFWerE=;
+        b=FSROMp5p5M/41yjvBeLXHMe2vyFNIh70ePY/i4KQBNgmZULEzUn32UBVyWesW7dQRr
+         qsHJtPczN0us3h/8CT41osHroKCTuAbmsvvTA2yOrOspqyMhoUkSYCMtZElQ2Ltk15gx
+         k4r+CkdOF4QgqoIIA4uhD8csm4T4fL1D2vDZ36kHBZtUm9cDdiJL5SIRCodgDJ5rusGN
+         iZr9HZ9PbL6es0pMpzq915vU+naQ3wIb/I3rHghegCsNOnW8TN08stb9yKZnuQa1PNub
+         XzhExAfWLMyXYuZmP2GxkA1rv9I3tNfw6S3/TOF7c6ahbfGXG0MAVS2Hordwvun8oFtS
+         xLAA==
+X-Gm-Message-State: APuU4Z+ViovwSF//IMomfZUbPexlVuCmiqTdo/UI35PtA8kScD6JKJ7l
+	M2dP1KgihhUuWFS2Q6WKxCr5q3I/dOHWN83NebllWt8Z4MylTXkJFpwiy/RFr3JhBGLmOJBte3g
+	glc0b
+X-Gm-Gg: AZFdTZew4aFWebIfhSIXXRiIg406aWnTRfY1RLYveuF2mmZ+dWTm6N2f9R9evtkXI5H
+	rM8YZNyyrLtYH62SrhJB0u4JyRHkyUCCx8jQwRoxfi1AcQZRkzUT50HPiALZtcWjmjuhjHtFImC
+	40lW5r+lkU2MKlp4+tJzPc9cX8lgyok7FU6voTbpe/X1S4PVdJHE/jb9t2NeE7H0BtayqC0LahV
+	OPcTexg4CjWUf6J0iqEMYWHIHuRYEM4QTo8TMS3benAGm8D4FjX6oMa/ydSzeJ1ISnkb286hAwX
+	9YRsWgOkV99q8JfQB+8QmdarsRGHZzUQiauHlJ9AwreC5na6vwXrT7Yr3zjZ2xnvp8JSJTKv//Y
+	8fMg8cprDp0/R1Z+OqOzX5qGWW3yWr0PEbOXSXB8O5unzgq23IROwQAC3amtgZqd3G4VHKU+o2E
+	u+P2XRL/UFaDPU++gqNyuimuhnBm55PddH+aN8TTtQgFLDgrxg4uegvRqYYq+WmVpvhfT6d1fQN
+	bJWFs4AWV8cKIFy4XBAUpeqKuem0E1cjbI0vySx5tEoCYpL7a9QVpUm19tP3cjlHw6mxe/dRsim
+	ROtOGLSsku7EN4UIm1qBN6PLa7eW9breRT+AC5+BdZ8COv+5JFu2x8ve0QxrXUqHvFXKk3F4Q+f
+	Tml+ddPBW+Fx3FtmFnehEYfS/4LzUX9Vha72uJVVXp41WUoCqLpIZTsMS94+g38ADbw==
+X-Received: by 2002:a17:90b:3f0f:b0:3b0:9409:6969 with SMTP id 98e67ed59e1d1-3b41c90813cmr25660002a91.19.1795980579928;
+        Sun, 29 Nov 2026 11:29:39 -0800 (PST)
 Return-Path: <tim.orling@konsulko.com>
 Received: from localhost (c-24-20-171-118.hsd1.or.comcast.net. [24.20.171.118])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b48b41928esm39495631a91.9.2026.11.29.11.29.29
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4dfbe54a2sm29143035a91.17.2026.11.29.11.29.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:29:29 -0800 (PST)
+        Sun, 29 Nov 2026 11:29:39 -0800 (PST)
 From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [meta-python][PATCH 00/26] allow building with flit_core 4
-Date: Sun, 29 Nov 2026 11:28:43 -0800
-Message-ID: <20261129192919.14731-1-tim.orling@konsulko.com>
+Subject: [meta-python][PATCH 03/26] python3-arrow: allow building with flit_core 4
+Date: Sun, 29 Nov 2026 11:28:46 -0800
+Message-ID: <20261129192919.14731-4-tim.orling@konsulko.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261129192919.14731-1-tim.orling@konsulko.com>
+References: <20261129192919.14731-1-tim.orling@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sun, 29 Nov 2026 19:29:41 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133400
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133403
 Content-Type: text/plain; charset="utf-8"
 
-We have been talking about the python3-flit-core move to 4.x.y since
-August. I have been working on this patch series for a month.
+Relax the flit_core <4 build requirement to <5. The project already uses
+the [project] table, so nothing flit_core 4 removed affects it. There is
+no upstream change yet.
 
-These recipes pin flit_core <4 in their build requires, so they fail
-to build once python3-flit-core is upgraded to 4.2.0. This series
-depends on the oe-core series "python3-flit-core: upgrade to 4.2.0, fix
-recipes that pin flit_core <4", which also explains the approach.
+Tested by building with flit_core 3.12.0 and 4.2.0.
 
-Where upstream already has a fix it is backported; otherwise the patch
-only raises the upper bound to <5, or moves the metadata to the
-[project] table where the recipe still used [tool.flit.metadata], and
-the Upstream-Status says whether it was submitted or declined upstream.
-The recipe fixes also build with flit-core 3.12.0.
-
-It includes Khem's python3-marshmallow 4.4.0 upgrade from master-next,
-since 4.4.0 requires flit_core >=4.
-
-Testing: all 118 python_flit_core targets in oe-core and meta-python
-(target and native) build with flit-core 4.2.0. The ptests of
-python3-arrow, python3-blinker, python3-flask, python3-marshmallow,
-python3-ordered-set, python3-ptyprocess, python3-tomli-w and tomcli pass
-on qemux86-64.
-
-I do not personally intend to send the fixes upstream. There are simply
-too many of them and some of the projects are openly hostile to AI
-submissions. I have zero interest in fighting upstream. If we do find
-issues in these recipes that are proven to be caused by the flit-core >4
-change I will do my best to help. If someone else wants to track down
-patches from other distros or submit them upstream, please feel free to
-send follow up patches for these recipes to change the Upstream-Status.
-Otherwise, my hope is that upstreams will either upgrade to flit-core >4
-or will move on to other PEP-517 backends and avoid the problem
-entirely.
-
-Khem Raj (1):
-  python3-marshmallow: Upgrade 4.3.1 -> 4.4.0
-
-Tim Orling (25):
-  python3-argh: allow building with flit_core 4
-  python3-arrow: allow building with flit_core 4
-  python3-asyncinotify: allow building with flit_core 4
-  python3-backcall: allow building with flit_core 4
-  python3-blinker: allow building with flit_core 4
-  python3-flask-mail: allow building with flit_core 4
-  python3-flask-marshmallow: allow building with flit_core 4
-  python3-flask-sqlalchemy: allow building with flit_core 4
-  python3-flask: allow building with flit_core 4
-  python3-itsdangerous: allow building with flit_core 4
-  python3-mdit-py-plugins: allow building with flit_core 4
-  python3-mdurl: allow building with flit_core 4
-  python3-ordered-set: allow building with flit_core 4
-  python3-ptyprocess: allow building with flit_core 4
-  python3-pytest-freezer: allow building with flit_core 4
-  python3-python-xmp-toolkit: allow building with flit_core 4
-  python3-socksio: allow building with flit_core 4
-  python3-tinycss2: allow building with flit_core 4
-  python3-tomli-w: allow building with flit_core 4
-  python3-twitter: allow building with flit_core 4
-  python3-webargs: allow building with flit_core 4
-  tomcli: allow building with flit_core 4
-  python3-cairocffi: allow building with flit_core 4
-  python3-gspread: allow building with flit_core 4
-  python3-truststore: allow building with flit_core 4
-
- ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
- .../python/python3-argh_0.31.3.bb             |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
+AI-Generated: Uses Claude Code (Claude Opus 5.5)
+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
+---
+ ...toml-allow-building-with-flit_core-4.patch | 23 +++++++++++++++++++
  .../python/python3-arrow_1.4.0.bb             |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 22 +++++++++
- .../python/python3-asyncinotify_4.4.4.bb      |  1 +
- ...use-PEP-621-metadata-for-flit_core-4.patch | 43 +++++++++++++++++
- .../python/python3-backcall_0.2.0.bb          |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++
- .../python/python3-blinker_1.9.0.bb           |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++
- .../python/python3-flask-mail_0.10.0.bb       |  1 +
- .../0001-Update-all-dependencies.patch        | 22 +++++++++
- .../python/python3-flask-marshmallow_1.5.0.bb |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++
- .../python/python3-flask-sqlalchemy_3.1.1.bb  |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++
- .../python/python3-flask_3.1.3.bb             |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++
- .../python/python3-itsdangerous_2.2.0.bb      |  1 +
- ..._4.3.1.bb => python3-marshmallow_4.4.0.bb} |  2 +-
- ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
- .../python/python3-mdit-py-plugins_0.7.0.bb   |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
- .../python/python3-mdurl_0.1.2.bb             |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
- .../python/python3-ordered-set_4.1.0.bb       |  1 +
- ...data-to-fix-flit-core-4-compatibilit.patch | 41 +++++++++++++++++
- .../python/python3-ptyprocess_0.7.0.bb        |  5 +-
- ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
- .../python/python3-pytest-freezer_0.4.9.bb    |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++
- .../python3-python-xmp-toolkit_2.1.0.bb       |  1 +
- .../0001-Unpin-flit-core-dependency.patch     |  2 +-
- ...adata-to-fix-building-with-flit-core.patch | 46 +++++++++++++++++++
- .../python/python3-socksio_1.0.0.bb           |  5 +-
- ...001-Permit-building-with-flit-core-4.patch | 18 ++++++++
- .../python/python3-tinycss2_1.5.1.bb          |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
- .../python/python3-tomli-w_1.2.0.bb           |  2 +
- ...001-Lock-deployment-dependencies-241.patch | 21 +++++++++
- .../python/python3-truststore_0.10.5.bb       |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 24 ++++++++++
- .../python/python3-twitter_4.17.0.bb          |  1 +
- ...01-Update-dependency-flit_core-to-v4.patch | 22 +++++++++
- .../python/python3-webargs_8.7.1.bb           |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++
- .../recipes-devtools/python/tomcli_0.10.1.bb  |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
- .../python3-cairocffi_1.7.1.bb                |  1 +
- ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
- .../python3-gspread/python3-gspread_6.2.1.bb  |  1 +
- 52 files changed, 675 insertions(+), 4 deletions(-)
- create mode 100644 meta-python/recipes-devtools/python/python3-argh/0001-pyproject.toml-allow-building-with-flit_core-4.patch
+ 2 files changed, 24 insertions(+)
  create mode 100644 meta-python/recipes-devtools/python/python3-arrow/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-asyncinotify/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-backcall/0001-pyproject.toml-use-PEP-621-metadata-for-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-blinker/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-flask-mail/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-flask-marshmallow/0001-Update-all-dependencies.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-flask-sqlalchemy/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-flask/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-itsdangerous/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- rename meta-python/recipes-devtools/python/{python3-marshmallow_4.3.1.bb => python3-marshmallow_4.4.0.bb} (91%)
- create mode 100644 meta-python/recipes-devtools/python/python3-mdit-py-plugins/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-mdurl/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-ordered-set/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-ptyprocess/0001-Use-PEP-621-metadata-to-fix-flit-core-4-compatibilit.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-pytest-freezer/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-python-xmp-toolkit/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-socksio/0002-Use-PEP-621-metadata-to-fix-building-with-flit-core.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-tinycss2/0001-Permit-building-with-flit-core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-tomli-w/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-truststore/0001-Lock-deployment-dependencies-241.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-twitter/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-webargs/0001-Update-dependency-flit_core-to-v4.patch
- create mode 100644 meta-python/recipes-devtools/python/tomcli/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python3-cairocffi/python3-cairocffi/0001-pyproject.toml-allow-building-with-flit_core-4.patch
- create mode 100644 meta-python/recipes-devtools/python3-gspread/python3-gspread/0001-pyproject.toml-allow-building-with-flit_core-4.patch
 
+diff --git a/meta-python/recipes-devtools/python/python3-arrow/0001-pyproject.toml-allow-building-with-flit_core-4.patch b/meta-python/recipes-devtools/python/python3-arrow/0001-pyproject.toml-allow-building-with-flit_core-4.patch
+new file mode 100644
+index 0000000000..8b0a93224a
+--- /dev/null
++++ b/meta-python/recipes-devtools/python/python3-arrow/0001-pyproject.toml-allow-building-with-flit_core-4.patch
+@@ -0,0 +1,23 @@
++From: Tim Orling <tim.orling@konsulko.com>
++Subject: [PATCH] pyproject.toml: allow building with flit_core 4
++
++flit_core 4 only drops features this project does not use (the
++[tool.flit.metadata] table, sdists from VCS and --setup-py), so
++raise the upper bound to <5, as the flit 4.0 release notes suggest:
++https://flit.pypa.io/en/stable/history.html#version-4-0
++
++Upstream-Status: Pending
++AI-Generated: Uses Claude Code (Claude Opus 5.5)
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++---
++diff --git a/pyproject.toml b/pyproject.toml
++index d7d176a..0cff14a 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -1,5 +1,5 @@
++ [build-system]
++-requires = ["flit_core >=3.2,<4"]
+++requires = ["flit_core >=3.2,<5"]
++ build-backend = "flit_core.buildapi"
++ 
++ [project]
+diff --git a/meta-python/recipes-devtools/python/python3-arrow_1.4.0.bb b/meta-python/recipes-devtools/python/python3-arrow_1.4.0.bb
+index ea3c976170..7b8121e6d1 100644
+--- a/meta-python/recipes-devtools/python/python3-arrow_1.4.0.bb
++++ b/meta-python/recipes-devtools/python/python3-arrow_1.4.0.bb
+@@ -7,6 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=14a2e29a9d542fb9052d75344d67619d"
+ SRC_URI:append = " \
+     file://run-ptest \
+ "
++SRC_URI += "file://0001-pyproject.toml-allow-building-with-flit_core-4.patch"
+ SRC_URI[sha256sum] = "ed0cc050e98001b8779e84d461b0098c4ac597e88704a655582b21d116e526d7"
+ 
+ inherit pypi python_flit_core ptest-python-pytest
 -- 
 2.47.3
 
