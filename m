@@ -1,116 +1,102 @@
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.36358.1796056369470967584
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.36361.1796056376926998819
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 08:32:49 -0800
+ Mon, 30 Nov 2026 08:32:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=xzzVijaC;
- spf=pass (domain: gmail.com, ip: 74.125.82.47, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1a3c08d6928so16149057c88.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:32:49 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=kuHI3/oC;
+ spf=pass (domain: gmail.com, ip: 74.125.82.53, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b3b4944a0eso7863496c88.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:32:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796056369; x=1796661169; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796056376; x=1796661176; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oG8ouWD0DXglcWVCzOZBjzAA1jGc/YoII4+BqS5+AoA=;
-        b=xzzVijaCB6pF/PkFTeJErC7ymSfYgmeulosD4cScZxVBi7+7oswDkGw7099mwXhffo
-         nk/iENbwWMNkQ/crmpqg13a4OIDirK4kl1G7u+vgLMa21ByD+MNSrtWdIdMP5yQwo3gW
-         AsM4gdyrIfmo6AlTdwyCwyoTtXQ9CuKSxbQsnNnHiPoTXI5m4OzAkk6zxF4qtvoGIlwd
-         Qh6Dkg9jwI3KjcmHU2EiEERaSTH3/r4phHAYaZHYgN/RjlN6oZSpX1f4F3uzfSwFVqJS
-         OFrxnFW4JnQBNMRo4sCg9gbiXL4U9h+0+Z8VxvRrkFXHFs1iH6ZJNAKWXD5JY0lOGerZ
-         KcAA==
+        bh=os0HoyxjIOcykeHDiVv9Y3WpnBsM2GkQBKxWa/0HyvQ=;
+        b=kuHI3/oCBt8YTsP3Y+ErCnhK8IFCaO4cxkD9cyMfRx6phsY3Ozt//1rhkezM0UXJBm
+         SpgkuKgRtdSN6OlY1pHGKioNtnVg8Y4x2Nj9MWQCBBAijOEj5DJhSWE/xphig9or9zJ4
+         2J4S+tfTmDmP8Z3dtxxSRsvUamWA/3nUoMG/HmTcm6TuzddDdki+i3FK5f1UPDfitEQP
+         5Mo82Z/w8vcfurnAZ5KBdEt9Jfzi5Y+p17sPQRZgdQxhXbsS2o4ZViPcAy72RqkSKPdd
+         gExSobBU361M1A0jz6Rf03tzmr3GoqwbK/jF7ardBHrQwnktDCJC+dT2tkyk3C/QhXbv
+         x6AA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056369; x=1796661169;
+        d=1e100.net; s=20260707; t=1796056376; x=1796661176;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oG8ouWD0DXglcWVCzOZBjzAA1jGc/YoII4+BqS5+AoA=;
-        b=SWcw54BUCKheKhZwWMBagFArhEK9B1sa7r8qxhCQMoGezF8n/0eSNL65n5miopKDFK
-         9d0HK0b1QKZkNNoGKqqgmEyOHYryEtyONCzhMiZy6d4kNI9p0wWOkpsdgWYXFfTtlnQl
-         kL+sCfoM5WoeWOufnKxEmaR7M6UN3MB5AWM5KR0kvdCDGHl3s7j06kKla/6hkkKff1Xn
-         Qda242fKYw1RSIwSi6hMqEtI+NbzGgwAHrwGuQdpA1HV7HSJ7+w/gzSApOuibFRYKAx6
-         cc/G09OGwpBAPHCgyPOa/J5KpI5NFsEeAL97CPDNa9xm7L9E/TT70cVpnkYXlyIZAlc6
-         ppJA==
-X-Gm-Message-State: APuU4Z/nGFZtgX81PBiVzhO5YIjCJLQ1IbIC9hcJKP9TO5kDCY6wJygO
-	RUrj/rxDDQOhSdGx2GTeT0L0ICtEUx1iHPgVw5qwm8Fx01cxZdtacHiJuqtCDIYc
-X-Gm-Gg: AZFdTZfWdcd9h8PEFUHTL9tTJrCh7O4WfI9AtMsE87ePbx4Iht4kn8MkuMyQWkgYLbQ
-	H7h0wuvgqQgbKIPv+GwfF/UsXPdgKlnw1K1QlJ7ZiGbk+VQkHvZNbQ/ms/iMoxIoY/pV6zgH+kE
-	xiktBK7T15L5Ig+xm3etmUd8PkFWByLlgdVJ5Azz61nDJEkRkjfanbyUHBMbtHJZGTT4+lQSR+J
-	RtvEgJ7hNFLinBC3CxJaWadu+oKU0e36K9APGW3tG1QF1oxZQJS3fNNS/CDZivbe7G1O1zz3ly+
-	XZNHBhTyB8HCwMn4H2KwpubCNLVTH5ZMooCrYX2s7WXN1AgW0414IfWS36i9xVxa5I9CxaH/TCO
-	ioMg2SdIN85gud3ARfWb8fykGQTAqJbT/1qqoQ/q+OogGgNy9fNtUOnovKS54KgcG4tcRSmZqV4
-	hzJR6Mxu17RlMIL3m7gLRec8VjGzgkrcg70P2wyvmU82a6sJ0SyjUZTHbML7o9xJZUBXrwMp3fL
-	GHP1dsY3+4xEazQK1+AyWeYL3LDUAbDMIljAHVCo8Zp7noCJE3inL3ztURobaWGlziLRhZWjoLf
-	Ffny29MnC16S1LzlHMf6M04TKCOdjP29Wm428vzgoJi/5xlzV6RcSapvTUM939TnJiQstNNZ/zk
-	/MupyYJRaK9N23AuiBLcHTPBdcCDNt04+Bu7lsXVxJhoaaSky8g3H6YRjW5wWofZuh+Tp7tpf/d
-	na60CS2f4bp2r1vsfHNKqjMFpCCKP3AYJLMRBkhmE/7p1WTc1pu1IzphUMBh1IIeuEKGABSyL3n
-	wjGr0O0dWf1Y+ArL/0j1uP+zaPDK7ePKHSvXPKwJTVfgwJN6aCfydTTs4DWLOxTzeE5O5yL3N+j
-	E67dYgtDUmP3KQKp39f/Inp+PA==
-X-Received: by 2002:a05:7022:1583:b0:16e:c820:b20d with SMTP id a92af1059eb24-1b5567b2204mr35042509c88.5.1796056368596;
-        Mon, 30 Nov 2026 08:32:48 -0800 (PST)
+        bh=os0HoyxjIOcykeHDiVv9Y3WpnBsM2GkQBKxWa/0HyvQ=;
+        b=S0YYWVSP0FVo++8rB7kvZCJLsrAm/W57K75+9cgsVRd+BJGuMbyEiajcy42IBVR2TY
+         Lpu8TQZxB8Dq7QnnJaXEnc3LPUTMZkJBw9QKLUN6K312O/hUNs15grGBGoPpq21bRiv0
+         Z6bk9PotEWiAxeTvo6YrB4+1hokgd878yY9X1MdMztDb50S8RMCLsZjAiZHEyPxd86/6
+         h6XrAvHfNmE+2c8awhbwaSExVVg9ymz5Yw+hT7+1n5AeJ9LRpK4uEi2WRVwuB681Fx8p
+         wBlcGI53YEckSGzzneNa3SBKwmIVwd3lbbLCVl1lp62tEB8hprZEYWseDBWwO9XwdSZb
+         bniw==
+X-Gm-Message-State: APuU4Z852TZVXhglxkD/dOFBlOyui87hNbNf5megqV+Iqcfslb4NP1l4
+	oDhDBeqiXPZm+TzoCPNsK9MnRwaWKOeZT27AA8avgcbvJhR6x1J8gRYzbfyy6cfQ
+X-Gm-Gg: AZFdTZdR3AvqT/e5LMmZvrX1qujwPa4zXUwyMLSbB1BBE9kkcGt96nN7g4MmmW/ISX+
+	fSTR73UGIu39a9sk27Q8M6fNS1jxp2WjhsiV4KQuTYm+r7kM5VAXckQl5eOSX/IitrGhtw+qonP
+	6slEBYXSMukG401AqX9ChIZOXmPg9a8ylTl3lziGcGILFeqQzkg9W+W0rPqw8BQGfDdDuYWKodc
+	buSutNBq+vl+PiR2iScHa/TdwD5JBr0hrwY25abuQ2snVdH14cWNid622YIh9xgR4VO7d7WMrfP
+	3gR+YU67aErw6j18Fv5LURdY2zIQOGDjdu/dggWV3+0ppM6IEDPbWVAZPTxdI+1n+db3p/f+bDH
+	kGyIpsk1oypb4/1OEhS17YqJp+PYn6n6+tqzrRZ2DOX+d5764mpVYO+1qJ/SPkYfZ2TMvfM3rx6
+	ySyuSsepaVHCC9JeyLzeAK34Eu7FPybomj2xvTULE0vZEYXHwNpiBaA389SiMqOjbIgnmYorM71
+	XY+ICoqIYNgsPDuc/X5x0nu3i+6P6asNSh1fIklFtXaRMt0QD19+mSTsbkPhZjAPP81QBzOlhes
+	Ur7XEaL7Qpq16Dw/esGiV4yQizVWzYyuLW6R0mNYR1cc+lxCTvxUgYED5seeGsRm9PpMOu4qHY/
+	BGEfB7/qSrBZGYaxVyUExMq7ew+9VtdKDQTLmWLgOdkfLOoUhir7QK4svFcVgaZmloCB9BIzNKn
+	Pb8+2X5iJ14gw9yc6M0p1ymd2NW0/kBI6WP0zxmAd0OLlhkWrGGCk3u8TorxlAxS5zz1Nsy65wF
+	tF7GYppiAAN7oekb2ejW9uReYwkjQXUkksYCW+PqHUG0CLohAo6Q0CHjcam9WXJi15O3B5MxJTw
+	4bcl
+X-Received: by 2002:a05:701b:4648:b0:149:1feb:6da4 with SMTP id a92af1059eb24-1b5568f12a5mr29722055c88.32.1796056376052;
+        Mon, 30 Nov 2026 08:32:56 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b562a82b3fsm96878070c88.5.2026.11.30.08.32.47
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm43677770eec.2.2026.11.30.08.32.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:32:48 -0800 (PST)
+        Mon, 30 Nov 2026 08:32:55 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-filesystems][PATCH] ntfs-3g-ntfsprogs: Upgrade 2026.9.28 -> 2026.11.23
-Date: Mon, 30 Nov 2026 08:32:45 -0800
-Message-ID: <20261130163245.1629613-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-perl][PATCH] adduser: upgrade 3.159 -> 3.160
+Date: Mon, 30 Nov 2026 08:32:53 -0800
+Message-ID: <20261130163253.1629757-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 16:32:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133568
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 16:33:02 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133569
 Content-Type: text/plain; charset="utf-8"
 
-Security release: validates attribute list entries, MFT record header
-areas and mapping pair run lengths, among other fixes for security and
-non-security bugs; fixes many compiler warnings and supports recent
-libfuse versions.
-
-The release tag is not on the edge branch (or any other branch) yet, so
-fetch it with nobranch=3D1.
+- Do not hand out the same ID twice, and keep separate counters for UIDs
+  and GIDs; new REUSE_IDS and ID_COUNTER_INIT options are documented.
+- Man page and translation updates (Portuguese, Romanian, Dutch,
+  Swedish).
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...ntfsprogs_2026.9.28.bb =3D> ntfs-3g-ntfsprogs_2026.11.23.bb} | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
- rename meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/{ntfs-3g-ntf=
-sprogs_2026.9.28.bb =3D> ntfs-3g-ntfsprogs_2026.11.23.bb} (92%)
+ .../recipes-perl/adduser/{adduser_3.159.bb =3D> adduser_3.160.bb} | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-perl/recipes-perl/adduser/{adduser_3.159.bb =3D> adduser_3.160=
+.bb} (96%)
 
-diff --git a/meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g=
--ntfsprogs_2026.9.28.bb b/meta-filesystems/recipes-filesystems/ntfs-3g-ntfs=
-progs/ntfs-3g-ntfsprogs_2026.11.23.bb
-similarity index 92%
-rename from meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-=
-ntfsprogs_2026.9.28.bb
-rename to meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-nt=
-fsprogs_2026.11.23.bb
-index 795afa3b6b..ec4b8e8919 100644
---- a/meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-ntfspr=
-ogs_2026.9.28.bb
-+++ b/meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-ntfspr=
-ogs_2026.11.23.bb
-@@ -6,10 +6,10 @@ LICENSE =3D "GPL-2.0-only AND LGPL-2.0-only"
- LIC_FILES_CHKSUM =3D "file://COPYING;md5=3D59530bdf33659b29e73d4adb9f9f655=
-2 \
-                     file://COPYING.LIB;md5=3Df30a9716ef3762e3467a2f62bf790=
-f0a"
+diff --git a/meta-perl/recipes-perl/adduser/adduser_3.159.bb b/meta-perl/re=
+cipes-perl/adduser/adduser_3.160.bb
+similarity index 96%
+rename from meta-perl/recipes-perl/adduser/adduser_3.159.bb
+rename to meta-perl/recipes-perl/adduser/adduser_3.160.bb
+index ab2a143bef..39e14a5468 100644
+--- a/meta-perl/recipes-perl/adduser/adduser_3.159.bb
++++ b/meta-perl/recipes-perl/adduser/adduser_3.160.bb
+@@ -11,7 +11,7 @@ SRC_URI =3D "https://launchpad.net/debian/+archive/primar=
+y/+sourcefiles/adduser/${
+            file://0001-adduser-set-default-shell-with-sbin-nologin.patch \
+ "
 =20
--SRC_URI =3D "git://github.com/tuxera/ntfs-3g;protocol=3Dhttps;branch=3Dedg=
-e;tag=3D${PV} \
-+SRC_URI =3D "git://github.com/tuxera/ntfs-3g;protocol=3Dhttps;nobranch=3D1=
-;tag=3D${PV} \
-            file://0001-libntfs-3g-Makefile.am-fix-install-failed-while-hos=
-t.patch \
-            "
--SRCREV =3D "7f0f841fc52cf719106c5c93bafe465004e36816"
-+SRCREV =3D "a0cd6f5ade9a496caa967f748ad75f7fa99323b5"
+-SRC_URI[sha256sum] =3D "f732ec215661c4f1d36593493852d29fb5b17ebc4e7614730f=
+ea47dab2a888cd"
++SRC_URI[sha256sum] =3D "389320b856d93f30037d476f4ad1c997b8f007c5627faed48f=
+7976b4b9df5611"
 =20
- UPSTREAM_CHECK_GITTAGREGEX =3D "(?P<pver>\d+(\.\d+)+)"
-=20
+ UPSTREAM_CHECK_URI =3D "${DEBIAN_MIRROR}/main/a/adduser"
+ UPSTREAM_CHECK_REGEX =3D "adduser_(?P<pver>\d+(\.\d+)+)"
