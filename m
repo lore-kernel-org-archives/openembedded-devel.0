@@ -1,120 +1,156 @@
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.43043.1796073561265645418
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.42639.1796073562242123038
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 13:19:21 -0800
+ Mon, 30 Nov 2026 13:19:22 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=TU/PlqxZ;
- spf=pass (domain: gmail.com, ip: 209.85.210.181, mailfrom: raj.khem@gmail.com)
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8a06e79e152so5292967b3a.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 13:19:21 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=LVIJ1Txy;
+ spf=pass (domain: gmail.com, ip: 209.85.210.172, mailfrom: raj.khem@gmail.com)
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b3577deeb0so4918480b3a.3
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 13:19:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796073560; x=1796678360; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Qmkv+SrKrr5Tq40LTaLmyzDp4mx+lfCCDj7JAQmOfT8=;
-        b=TU/PlqxZmFbTI+P+13AOVicgoOeqWZrNTSCFbPkRIBtb0c15qQWXtlS7HGYNB4jsrw
-         sGrO+7KXxeqCKSJcL3pW0Y6UGhO//E5C9wc/Sx3LrKZDma9bxDDHm/lxPl7Yco5Jsnvh
-         c/2w40CWJ6F8ANjhx0CKS9iP4HiCBLSO5sY5DugiA3PH2LLftIAfSliqkJAl4RGdmJYk
-         kUiRgIqipvZsRXs0QUv6mmEDGSfr5fNKuU9L+iuTpIRLSkfZBJdDAE8jxxsle7AZVOT+
-         jubpQFBycPD5UpAVOWVeHYlox8uTsE5twpR7KfQErgycZqr7tpwAFtpAseepZvdJhnR8
-         r5Qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796073560; x=1796678360;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796073561; x=1796678361; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Qmkv+SrKrr5Tq40LTaLmyzDp4mx+lfCCDj7JAQmOfT8=;
-        b=nQ/EDITiUiiEySwtl5g7v5IQ8XYg5B6HXF7C63QQkbe9y4cWlMbtHBqIIECEorzPoG
-         nsmC0SQUrxLUoDVx3XZUj/TKZhPnBq8p0fX6w27PigXq4wGc11cpnARUowyRvwf/WD4+
-         vNtUl0m8NL/EoNVO4Ks8jcHHeS+NIxUMlwjIAVggPFoKEfPD4QjKBG7lV2VbXJtgAIpu
-         Bpk3qt+U1PoEPgB1mTm9+YLn9uKO8GoFRniUHzEXSvlt369ZQkOfz/A3ugaOEQPQ9q1Q
-         l5gpCMklQJ78+nMNApkpzDvf5utDbVgE1CJyWKHMD6cDntMTtrxE752c1rFGKjqKBgHq
-         pXDg==
-X-Gm-Message-State: APuU4Z/JEn1bcEruhGrrp9go0fGR9pdiXP7ed+0x/+JeBfkS1Vq7scNR
-	Wpe8bIyWGyprO7oUUKIQaB4bcPP5vZ/IQiC8VwDny9Vu3lmmEAvQQ6F5wr1tIZXD
-X-Gm-Gg: AZFdTZfN7W7GznTbWLR9trdzWGaIFKVnRFnihSsA/auIU3R9pn36erATVkAq2oDIUnR
-	wkudc+FBIIkaJK1oXn6o8ZFwfcaGgrH4Y3953tmwayZyi3q3tWDfIYKvLnCaJ0PZ+qnE54a2DWK
-	DQC1+3BhDZgM7jAd328MWi7bRDDhxh+r7abOTTyIi4WmXVmHfPt8LJO55I9ztnlivipmueIUr36
-	f1VFDx79nJhrFfAbaXEwJdxZOJfHqG9qhUrbh85OYECrHUcxZdEh067fVNul5/Tgf20J/ni8zZ3
-	zDwJrj+FE6vfeaaEUFvTQS9nJ7EqymnvAXWGZMe9ur/Yn33+DZVlw7ODzlzwepSKs505f5Ntk/6
-	OE50A4Venc4uHQMfFIgiD5HVhlm8tE3Og7baXfrnFaaqTJZ6Cxa4ME4fMhmK0+oSF1zxK4evjWv
-	kKi0gYb6q16rGp6L9NTKfEX7an98CMJ5ijo9lg06DhrM2+R/ltzA6rn2cW/gcOdW16nGrG25Z3B
-	vvTdK/u3887JkfrWtBP+5zBnX80aQb+jA/LsWQ9e1Ckw2PNvj1ZWd+eUsxw7L93X/2S148EfwFl
-	Glyn/hzchWGXgECvaJixc1As8WGmh61jBZZdsbDppRoxJVlQljhm2gz5gqW1JnvyfRzO0TQn/eR
-	Cq6chtcx53wderF0saSRy9bN4yP3iCxFcGHkSUjPDyu10+hgP+LiVT+K3K4qHd2JyDwq+uaawOi
-	hfV1yg/HV6irAFget+fvUpBWEnPRCjPNbU+LtyN2qI41MVy82p8Yj1mGpL2r8aE8x0BSKXUYJ8T
-	GSc41AdLVbGiATO/kdudXsnH57RJfZP0cYqkJYQX8+CJ6S3D8jgIfdekSVYOtOp1+mhxTvf+Jhx
-	T/l/
-X-Received: by 2002:a05:6a21:a48:b0:3e2:aaf9:3a17 with SMTP id adf61e73a8af0-4014c949c71mr32893981637.25.1796073560439;
-        Mon, 30 Nov 2026 13:19:20 -0800 (PST)
+        bh=ah0SYZ10Ka0/NnpicUbPZmumenreOGgm7uWQEUYl/1A=;
+        b=LVIJ1TxyqUmLW2VD45oNccuo3LUCXmwQQrteuY4kXuA07TfJvfKUUEHCVG0tBKTRpa
+         HF+EBPdyLOE42wZdfkVzGQ3NWP2V9pdm/YjDsrFmPAGx7S8rYD4UkEL3d2CsyqBxvZI7
+         9IWagCa5JMAdAn+wDk/5gwJwVsaZx1IRUe7Gh45XpYaon/qIuBfQfMZX1JnYQM30VJ4J
+         8AY2+vHfwOoa4Z2lcrHAqvF+9o+bQXLqNb/2+VZQknNPCm5zj8kqz39KJ6DC9mPDXwQp
+         SfFkrAOyXEIfR3qkc01Irr/p5z4O2UYIhj7G+1+QAv46cG90evo9sF0rT3laEZ8g42da
+         xNIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796073561; x=1796678361;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ah0SYZ10Ka0/NnpicUbPZmumenreOGgm7uWQEUYl/1A=;
+        b=KYOf+O5dRR+fi7V9Pm/EPkMit8WXFZeBAj0oBKDpCs72p1jaUH3UNZBY+2E87Q+hQw
+         UnDlswsUZZLpfXv9M06e3CBVtLt7fj8kXCpgAjDM2Tmt1yYUXbqGRhnkA63x2HJQDFgn
+         2HeCBvvHu8yTEneS00bEi3ApxS2Rg7RTxZjbccctWrY6uSzr3Se15f+yTzwSiQHdeRPy
+         iBbLBgMNkKMN3IwSeNoZTKST3Hr2zbnk6dIj12E7lQim1iR0QVl4H0krF1fE62MdLR0j
+         rLqzZv02dWr9p+8oyS7xoeB/xsSLRqolRxcwyHYuElAGZ5A+U6dr99fviF1O5mwh0EG2
+         3ygg==
+X-Gm-Message-State: APuU4Z+aA1PJJXGMOL6RGN1nTCZt/4yJ3aKvlhJHhNFFnJszXUPP7u1E
+	5SzzjVrzMQkqDx5c8pnHhU/+fG2xKApiCpn9Rk4ygpVjgyVAO/gPvH3gwxbb6/Zq
+X-Gm-Gg: AZFdTZfS+EVpOLB0v6V2b9Gk3Svh57t4H2dWmmF2P9wCgNKH4FQWaGgtFPQJh9V8frJ
+	28c89XlVDysELIK7AZbR4lH4lNK1Mp0uL4BH3zrX0QwuPcxg1zunma5MatzJ8gCLa7h1OMD9kIz
+	0F6VSo0ArWd/yoyZlsH3FG5AwrycyUNDOCjhd7IlGd1TmgaROJrPxK5oSp7Cu5Bd7dkdgPlIJ1t
+	LK/H0+T4t3qetrKyHNalW+y8bJMF59uxIkKVLIXrR3jLSbHQqhC8KIinIjio3cMAdBC+7tWB8xn
+	XiIUO5OPFhOSYcEhFC/Mq5IFUfPtvhc+gGkYYmIvHKTqFG6ADoKTgsGTy2imzqeucC/urau7ps/
+	e2EDqvFZx+Qk8mpl71Hg+r/RW/9UQn1/H15X+f01TnwaVDezenp/B1wFmoHuPttAbddyUiyTeg/
+	TQTjDf3LP3sPw0XUIGhaVekJy+SBhvGH6WyyxSLWvUIY5/bd97HAzvD3bEFKsy6qPgITbtFZV5u
+	m0TQNFJ/a7t0xIs60CetaDVrm0WRYJ2Enkfyanw8v8KxhCuW+V1eNE/VmYKHZ73EWpuKT0lko0K
+	Q3THnAFc4YQY9xeuxx9HF766yn7+U16iEQuh6YgbK5IdwUd4AzjBc9AsGNck+600FeOYJTn1jXx
+	iH6sDSpob4qtOaY/uhzhr8xZhGjH2e+HqY+W/8Yrc4ccMHJjRLna5qPheIrAC4vj/B6e+asBjCq
+	6DDyXNdh7S68vd9RVrF/I1kJX/OWGGhPhhIZvWxu7ptV2tkEpsmQz/FkOn4WF36maCMVA4NL4Jh
+	ypeuIDI4EiH139mHOMyu0lZS2a8ynsYFF5Ke2vI/Qmz2V3vP+zZ11vHPkQVPyCHxaXWbf3+n0YI
+	9zL+
+X-Received: by 2002:a05:6a21:4a8c:b0:3f2:acd9:132e with SMTP id adf61e73a8af0-4014db57e24mr33278091637.61.1796073561515;
+        Mon, 30 Nov 2026 13:19:21 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077bff6sm18304563b3a.3.2026.11.30.13.19.19
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077bff6sm18304563b3a.3.2026.11.30.13.19.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:19:19 -0800 (PST)
+        Mon, 30 Nov 2026 13:19:21 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 0/9] Upgrades, tip updates and _git recipe removal
-Date: Mon, 30 Nov 2026 13:19:07 -0800
-Message-ID: <20261130211916.1887290-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 1/9] libplist, libusbmuxd: Drop the _git recipes
+Date: Mon, 30 Nov 2026 13:19:08 -0800
+Message-ID: <20261130211916.1887290-2-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130211916.1887290-1-khem.raj@oss.qualcomm.com>
+References: <20261130211916.1887290-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 21:19:24 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133597
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133598
 Content-Type: text/plain; charset="utf-8"
 
-Point releases and git tip updates, applying on top of the meta-oe
-series sent earlier today ("Upgrades, tip updates, removals and build
-fixes").
+libplist_git (2.3.0+git) and libusbmuxd_git (2.0.2+git) build old
+snapshots that are older than the release recipes next to them,
+libplist 2.8.1 and libusbmuxd 2.1.1. Nothing sets a PREFERRED_VERSION
+for them, so bitbake always picks the releases and the _git recipes are
+never built.
 
-Security fix: psqlodbc 18.00.0008 fixes CVE-2026-138404 and
-CVE-2026-138405 (and the Windows-only CVE-2026-138406).
-
-- librelp 1.15.0 is relicensed to Apache-2.0 (License-Update trailer)
-  and carries a patch for building with OpenSSL 4.1 under -Werror
-- pcp 7.2.3 is built without the BPF PMDA: configure enables it when it
-  finds clang and the vendored libbpf, and that build fails with the
-  existing AR patch and then fails packaging QA
-- libplist_git and libusbmuxd_git are removed; they built snapshots
-  older than the release recipes and were never selected
-
-Khem Raj (9):
-  libplist, libusbmuxd: Drop the _git recipes
-  psqlodbc: upgrade 18.00.0007 -> 18.00.0008
-  ctags: upgrade 6.2.20261122.0 -> 6.2.20261129.0
-  librelp: upgrade 1.14.0 -> 1.15.0
-  simpleiot: upgrade 0.36.2 -> 0.36.3
-  drm-info: upgrade 2.10.0 -> 2.11.0
-  ttf-mplus: Update to latest tip on master
-  spdm-emu: Update to latest tip on main
-  pcp: upgrade 7.2.2 -> 7.2.3
-
- ...c_18.00.0007.bb => psqlodbc_18.00.0008.bb} |  2 +-
- ....20261122.0.bb => ctags_6.2.20261129.0.bb} |  2 +-
- .../libimobiledevice/libplist_git.bb          | 42 -------------
- .../libimobiledevice/libusbmuxd_git.bb        | 15 -----
- .../0002-tcp-build-with-OpenSSL-4.1.patch     | 59 +++++++++++++++++++
- .../{librelp_1.14.0.bb => librelp_1.15.0.bb}  |  8 ++-
- ...impleiot_0.36.2.bb => simpleiot_0.36.3.bb} |  2 +-
- ...{drm-info_2.10.0.bb => drm-info_2.11.0.bb} |  2 +-
- .../ttf-fonts/ttf-mplus_git.bb                |  2 +-
- .../recipes-security/spdm-emu/spdm-emu_git.bb |  2 +-
- ...cp-native_7.2.2.bb => pcp-native_7.2.3.bb} |  0
- meta-oe/recipes-support/pcp/pcp.inc           |  3 +-
- .../pcp/{pcp_7.2.2.bb => pcp_7.2.3.bb}        |  0
- 13 files changed, 72 insertions(+), 67 deletions(-)
- rename meta-oe/recipes-dbs/psqlodbc/{psqlodbc_18.00.0007.bb => psqlodbc_18.00.0008.bb} (97%)
- rename meta-oe/recipes-devtools/ctags/{ctags_6.2.20261122.0.bb => ctags_6.2.20261129.0.bb} (96%)
+AI-Generated: Uses Claude Code
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ .../libimobiledevice/libplist_git.bb          | 42 -------------------
+ .../libimobiledevice/libusbmuxd_git.bb        | 15 -------
+ 2 files changed, 57 deletions(-)
  delete mode 100644 meta-oe/recipes-extended/libimobiledevice/libplist_git.bb
  delete mode 100644 meta-oe/recipes-extended/libimobiledevice/libusbmuxd_git.bb
- create mode 100644 meta-oe/recipes-extended/rsyslog/librelp/0002-tcp-build-with-OpenSSL-4.1.patch
- rename meta-oe/recipes-extended/rsyslog/{librelp_1.14.0.bb => librelp_1.15.0.bb} (91%)
- rename meta-oe/recipes-extended/simpleiot/{simpleiot_0.36.2.bb => simpleiot_0.36.3.bb} (98%)
- rename meta-oe/recipes-graphics/drm/{drm-info_2.10.0.bb => drm-info_2.11.0.bb} (89%)
- rename meta-oe/recipes-support/pcp/{pcp-native_7.2.2.bb => pcp-native_7.2.3.bb} (100%)
- rename meta-oe/recipes-support/pcp/{pcp_7.2.2.bb => pcp_7.2.3.bb} (100%)
 
+diff --git a/meta-oe/recipes-extended/libimobiledevice/libplist_git.bb b/meta-oe/recipes-extended/libimobiledevice/libplist_git.bb
+deleted file mode 100644
+index 82ff08706e..0000000000
+--- a/meta-oe/recipes-extended/libimobiledevice/libplist_git.bb
++++ /dev/null
+@@ -1,42 +0,0 @@
+-SUMMARY = "A library to handle Apple Property List format whereas it's binary or XML"
+-HOMEPAGE = "https://github.com/libimobiledevice/libplist"
+-LICENSE = "GPL-2.0-only AND LGPL-2.1-only"
+-LIC_FILES_CHKSUM = "file://COPYING;md5=ebb5c50ab7cab4baeffba14977030c07 \
+-                    file://COPYING.LESSER;md5=6ab17b41640564434dda85c06b7124f7"
+-
+-DEPENDS = "libxml2 glib-2.0 swig python3"
+-
+-inherit autotools pkgconfig python3native python3targetconfig
+-
+-PV = "2.3.0+git"
+-
+-SRCREV = "2cd858c679d25633077ca78b67182a9b77653816"
+-SRC_URI = "git://github.com/libimobiledevice/libplist;protocol=https;branch=master"
+-
+-
+-CVE_STATUS_GROUPS += "CVE_STATUS_LIBLIST"
+-CVE_STATUS_LIBLIST[status] = "fixed-version: The CPE in the NVD database doesn't reflect correctly the vulnerable versions."
+-CVE_STATUS_LIBLIST = " \
+-    CVE-2017-5834 \
+-    CVE-2017-5835 \
+-    CVE-2017-5836 \
+-"
+-
+-do_configure:prepend() {
+-    rm -f ${S}/m4/ax_python_devel.m4
+-}
+-
+-do_install:append () {
+-    if [ -e ${D}${PYTHON_SITEPACKAGES_DIR}/plist/_plist.so ]; then
+-        chrpath -d ${D}${PYTHON_SITEPACKAGES_DIR}/plist/_plist.so
+-    fi
+-}
+-
+-PACKAGES =+ "${PN}-utils \
+-             ${PN}++ \
+-             ${PN}-python"
+-
+-FILES:${PN} = "${libdir}/libplist-2.0${SOLIBS}"
+-FILES:${PN}++ = "${libdir}/libplist++-2.0${SOLIBS}"
+-FILES:${PN}-utils = "${bindir}/*"
+-FILES:${PN}-python = "${PYTHON_SITEPACKAGES_DIR}/*"
+diff --git a/meta-oe/recipes-extended/libimobiledevice/libusbmuxd_git.bb b/meta-oe/recipes-extended/libimobiledevice/libusbmuxd_git.bb
+deleted file mode 100644
+index de480dacbf..0000000000
+--- a/meta-oe/recipes-extended/libimobiledevice/libusbmuxd_git.bb
++++ /dev/null
+@@ -1,15 +0,0 @@
+-DESCRIPTION = "This daemon is in charge of multiplexing connections over USB to an iPhone or iPod touch."
+-LICENSE = "LGPL-2.1-only"
+-LIC_FILES_CHKSUM = "file://COPYING;md5=6ab17b41640564434dda85c06b7124f7"
+-
+-DEPENDS = "udev libusb1 libplist libimobiledevice-glue"
+-
+-inherit autotools pkgconfig
+-
+-PV = "2.0.2+git"
+-
+-SRCREV = "36ffb7ab6e2a7e33bd1b56398a88895b7b8c615a"
+-SRC_URI = "git://github.com/libimobiledevice/libusbmuxd;protocol=https;branch=master"
+-
+-
+-FILES:${PN} += "${base_libdir}/udev/rules.d/"
