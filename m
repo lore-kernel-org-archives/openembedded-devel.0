@@ -1,65 +1,65 @@
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.28552.1796028443723637877
+Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.28549.1796028438798705840
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 00:47:23 -0800
+ Mon, 30 Nov 2026 00:47:18 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=CXgWqaf7;
- spf=pass (domain: gmail.com, ip: 209.85.210.169, mailfrom: raj.khem@gmail.com)
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so6485694b3a.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:47:23 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=DsiQpZwF;
+ spf=pass (domain: gmail.com, ip: 209.85.210.182, mailfrom: raj.khem@gmail.com)
+Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b58d6f67a5so4913099b3a.2
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:47:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796028443; x=1796633243; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796028438; x=1796633238; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AQ8Xa+rczd1bZT2PalVWXyF6f1LGvXGLstV+DedgDMo=;
-        b=CXgWqaf79AJtg3Q8hcZRgHYS3GxlRy7X9V20pgKa2+kK3p6NBVDc8TH3SnFyPY/AAA
-         sF6ICVwXs497zD1nyhWqpfXXq62/EqRkdbBkiXnvv7SHsApC6gTQnKBOKgM0y8VUATLH
-         4nEDr7HERzGMEp4sPc2LDqd/DsBIWKL8xlSILv+1oHj8koAgQJR76jt6SnxfE0ebMpKd
-         g+xuFEuxVEDvSD9zH2difYK+8oaqqBDFE0hgXR0wwfisRLT5sUawnerqnOLzzwMn8z7+
-         oKuFGUwNMdPRgwPPY5RTp+NfSFMGERlU9X9vm/eqhpMDRTsJU3xBbDFWd2xO8r+rsjer
-         q4fA==
+        bh=8QMu1CGy+zTwSX48Fm0vejAV+V8kp7sJ8ZgG9Zq6EMA=;
+        b=DsiQpZwF7NZkGwtpcQmnt3Rl3+sJznVd7tcxBvEkLyp90g76ufhP/r2Wukit/RcUOf
+         Qu8iadlaTd7tacf0uFMcwZuRVj3X/N4ef6fxW9qxSKcdR0+XH/yu3h/M7DmhF7GHGxLY
+         L14FWZlLIwpoPdqFRDS5DtT+XXiafzA6g+0hM+xkdHFBn05ShAd1oUapoqwObcOibl7u
+         V62Tk6843nkKLsAFknA2If02YDDdNq2T9M0GKmQIePfK8W/qGKywayD0Qy6MMxYywric
+         LY1ZMnQTyqFczOwyke0TNMr5CbALsqbslE6ItThp0j9ffOWU/e576Hw4evDEaEN+R+lE
+         2YXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028443; x=1796633243;
+        d=1e100.net; s=20260707; t=1796028438; x=1796633238;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AQ8Xa+rczd1bZT2PalVWXyF6f1LGvXGLstV+DedgDMo=;
-        b=bdQ3DlS134lLz2va0oAGeEHlh/WGkWJ57sEWFT2omVimxSeo+et1gzsVk0QkMQrrU8
-         KjFmxW7vpcPHvbWhCfymkDAeooIu4Uw2bXT6izhfSqNZ0eIphUFZkET/JP/xXtSeW7Xz
-         kJhWf5x3v7VV8IX2igjl/u+LvrD5HuhGBX+JcVWQCPRq+m5oyZeHtJ6l2reG3yugF0NC
-         aVT0QaJ44NhQe+XmZY085H0uN4DkoZjl0qmd8N17EIicadvXxMTr22J9cHW48KsiLJcR
-         2+7myOp1j95x7y8eq8sU+W9gThGrAfdH5rEO/3HcY8ipeG4krfIW0x+K3NZzEyBrqQdy
-         gmAg==
-X-Gm-Message-State: APuU4Z+iWpDtvjMZ7sagTq+JJzpNhGKfoccfgGwvUnLAggdK6Nu/62xi
-	CROnibabbZ3Nq7ijmLnIS65f/gsT8vlQMY+LnDP3NQh14QAJ1Zm7XXqgCoqFHwNI
-X-Gm-Gg: AZFdTZdhqiHeh6ivs8EBOxRJeD+g83VZ0iLVKVNn4CVDYoOjFS2DPTDw7CHYIvmBVj0
-	rZtEAxLIkKM/gRCxT/82iOj/bt93GQS4vHp8ao80wTI6d9uFQNzSVTfdgZ+yua8Z+NeHSL9QHYk
-	j/zzqAhjP4tXHYuhCbDxSyB9eZCB4/gfIBB3+Hy16sedCaj/Bx48r0YB6vUnXZGn0lnNIr+1WqK
-	fjH4EUzwxMse5O/aVQ+7wvTPOviBqeN47Yp9u7uRNET2hIneZjROt9ouqnAMi2RIeqLJyvAmUAG
-	kX4GuF63O04m7JadqrRt+QmQMMMGrmbZtIvBnDCL9vLpm2GHAbWB6js7DmblytFtsjKxoIqKYDz
-	rgxZfM2ABwW7BwxSZ/KtEUzbGqrpI+6XiowZOXGyKTD6IxwlmthFmxaHuvBIkWnYJDZ2JcVVuf0
-	66W6Z8FwtFbc/E/FRuuYGNNffFRMVX1xWf2LNENB5wCw2QcSnAVi6Tvw6iILTEP1BYEqcROxsQe
-	XQNCEudwKgkeQ2enVhd4/4Y04MnV6dKpA6LzwxfV3XUCrwmiUO+oW5dqF7Ic1XgATScVRh2jNl9
-	INuB1T8y/N2qLTIMFMKlUJjBivJjbZaK0KKCbTqs7IcWzLqdzC8zursPMqL04ZQ5TcAk4KGzbzp
-	as4v3DXd0WAkd+lCJNSC4WUzc9sE5490BTyp0mpYO8AkR6O6jPYk9+F4VktxsbKokJSYYWDgFya
-	UhnJL+KyIHbLjUZXoJy6DrfP2ORGH0vzyis0YmT3Q4LaSLQUc19Hvs7mul29/fYyjz7FgGoanyS
-	F2lCjp631RsZ3GoZ2VRG0Y2MODnh8N50VtV6CRT8O5SN4AKDz6T8jcVUUX3Qx+aVjvyCXtRm5RN
-	u4FI
-X-Received: by 2002:a05:6a00:4f11:b0:8cf:8a58:c596 with SMTP id d2e1a72fcca58-8cf8a58dacdmr14215807b3a.24.1796028442983;
-        Mon, 30 Nov 2026 00:47:22 -0800 (PST)
+        bh=8QMu1CGy+zTwSX48Fm0vejAV+V8kp7sJ8ZgG9Zq6EMA=;
+        b=aCfs5+XgXdrB06D+nnucPeIQwXjcSXFibNgB+dQE8tlmtg0jVWZzvc2qn6Za1I3XnZ
+         X5SflcAkB36lYzfeEG7m/CDxR+ffd4ePl5+boktLdTfPjNX5EYYF+tgMBnYYjmFVxgJh
+         i5ZGqcNa/a0REV6aEFt9FcLArld4F8o5MWEE2CQwfISCWDolLCfP0UD3bXvfQixTpJiv
+         PuRpnGBT1u58CgQW3HTSh8h8vVGiAczNTgrwH2UHgr6h4bTjnklpYE4r9Wh91nEwbqRQ
+         edtzhiakHrqLZvmAVnxpIUwG/VcyNDRDOTt/XiNiekkvFI6nL+KKNCRvijtjqdqYD8ff
+         NW3Q==
+X-Gm-Message-State: APuU4Z+CMOeMbZhRNIquff+/CLw0YxRSdspMTiDWVgZmuQb2OpWHpP8b
+	w6dAC2CMv/x1v+4txqa2W3CEJFDwqHxMCt/nM4iFOKOW4XFJi3Zy36NTzxpnHznH
+X-Gm-Gg: AZFdTZcN3cgQG6KVqga6ZcXNGSF7WJfIWlqfGOzBRcXKnZvhUqRsGMqtnJHe9Qbc60j
+	qthy/RaEk2UBYKJQGJilMWKK6Kl9DHI+UPQt0yhkDcuLFtT3mqkgvdMt4eNTxDqxH5IYYvKKXS2
+	tmRhmF+KFNpR2tubE54D1YlDr5hIEisZyBcdkmvi6C+IYcvFaMFE64yLFE3xAuWkO+IM9+ypcc2
+	eoJ+lwdG11Bb8G9bCLtDNHNFcNairHVnO45cZaOPgPEfLTHD9BeUAgmamph7BWjsj7/L2fsV8Q9
+	lds2dBBeAKYQ2Pr1YH00cHM7eL9hLdF9nQg0pZ3pAokax1G6ts7Q8xRDkdqhTsel9nDruBXs8Z7
+	UrIIZ9A+IqN9sc9Fcq1Wy4+uK3PJCDTmgGJheiC9tuZM5PEar7dt52QpbQboTV9EOLprwcLp865
+	ZwR/S3qOyXEeKlanyHXy/33ShosXALLPg33vwTkESlmRrJ3xW6XGADCk62ifb7pk4Vaon9EweRN
+	NXMSI1DPOcTUD8yDf7O0Q/0Qcnc/hikAEnXy4RzR/xlaDPEvonxInXNE5VG7w/A/r9SToYCLJwr
+	xPHb2zf7Lp8Poe5G65IAT0xZXVgNaq25NUooPmPOMDIYupbWfln/bBcc0F3kAIT/L/HGoP5rBYG
+	Ys+kUN/+e6jPJck1hUAGHofj/cNlKxTdMc4Cbl/Lg/tz/fnydDIn2fxRC2qC5W8nLuVeSeJEudi
+	p9mcoxmEKilMwfdyjBjZC3ixYE/N6+Rn/qYYlxLYrJwnbuu9StNgA7sILwY3GqqrJvC3whN5ggn
+	rwlE1Fc9guaS6LSjbKEaALaPCiMfkqWw3InKcomig8nfFBrfcT+zJGUwcZaxSAV2Lxu8ehYBugt
+	DPbI/0dRpCmiLTxRvMqC1Movcg==
+X-Received: by 2002:a05:6a00:23d6:b0:89e:8242:f35f with SMTP id d2e1a72fcca58-8c87bdb52cemr35238793b3a.13.1796028438069;
+        Mon, 30 Nov 2026 00:47:18 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.47.22
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.47.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:47:22 -0800 (PST)
+        Mon, 30 Nov 2026 00:47:17 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 35/72] pty-forward-native: Update to latest tip on master
-Date: Mon, 30 Nov 2026 00:46:06 -0800
-Message-ID: <20261130084643.1500716-36-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 32/72] mce-test: Update to latest tip on master
+Date: Mon, 30 Nov 2026 00:46:03 -0800
+Message-ID: <20261130084643.1500716-33-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
 References: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
@@ -67,45 +67,226 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:47:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133472
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133469
 Content-Type: text/plain; charset="utf-8"
 
-Move SRCREV from 00dbec2636ae (2010-12-18) to 07c6fdede087 (2015-03-31), 19=
-19 commits.
+Move SRCREV from 9d11fc3e05ea (2023-06-01) to 32b92b80362f (2026-06-08), 8 =
+commits.
 
-Use the same revision as serial-forward. For tools/serial_forward this
-brings configure.ac and forward.c changes; forward.c now calls strncmp(),
-so also apply serial-forward's string.h include fix.
+Fixes the thugetlb getopt_long() handling and random_offline on AArch64,
+lets the APEI/EINJ tests check the EDAC log, and supports dynamic
+removal of EDAC driver modules. Drop
+0001-gcov_merge.py-scov_merge.py-switch-to-python3.patch and
+0001-ltp-pan-fix-wait_handler-declaration.patch, which are now upstream.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- meta-oe/recipes-support/serial-utils/pty-forward-native.bb | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ ...e.py-scov_merge.py-switch-to-python3.patch | 110 ------------------
+ ...ltp-pan-fix-wait_handler-declaration.patch |  47 --------
+ .../recipes-support/mcelog/mce-test_git.bb    |   4 +-
+ 3 files changed, 1 insertion(+), 160 deletions(-)
+ delete mode 100644 meta-oe/recipes-support/mcelog/mce-test/0001-gcov_merge=
+.py-scov_merge.py-switch-to-python3.patch
+ delete mode 100644 meta-oe/recipes-support/mcelog/mce-test/0001-ltp-pan-fi=
+x-wait_handler-declaration.patch
 
-diff --git a/meta-oe/recipes-support/serial-utils/pty-forward-native.bb b/m=
-eta-oe/recipes-support/serial-utils/pty-forward-native.bb
-index 430b690084..6f1695dd0d 100644
---- a/meta-oe/recipes-support/serial-utils/pty-forward-native.bb
-+++ b/meta-oe/recipes-support/serial-utils/pty-forward-native.bb
-@@ -2,10 +2,13 @@ SUMMARY =3D "Receive a forwarded serial from serial-forwa=
-rd and provide a PTY"
- LICENSE =3D "GPL-2.0-only"
- LIC_FILES_CHKSUM =3D "file://COPYING;md5=3Debb5c50ab7cab4baeffba14977030c0=
-7"
- SECTION =3D "console/network"
--SRCREV =3D "00dbec2636ae0385ad028587e20e446272ff97ec"
-+SRCREV =3D "07c6fdede0870edc37a8d51d033b6e7e29aa7c91"
- PV =3D "1.1+git"
+diff --git a/meta-oe/recipes-support/mcelog/mce-test/0001-gcov_merge.py-sco=
+v_merge.py-switch-to-python3.patch b/meta-oe/recipes-support/mcelog/mce-tes=
+t/0001-gcov_merge.py-scov_merge.py-switch-to-python3.patch
+deleted file mode 100644
+index 80b9ae23b3..0000000000
+--- a/meta-oe/recipes-support/mcelog/mce-test/0001-gcov_merge.py-scov_merge=
+.py-switch-to-python3.patch
++++ /dev/null
+@@ -1,110 +0,0 @@
+-From 430982376a544bbccaef5006fab94bbc2f1d1711 Mon Sep 17 00:00:00 2001
+-From: Mingli Yu <mingli.yu@windriver.com>
+-Date: Mon, 13 Apr 2020 07:12:44 +0000
+-Subject: [PATCH] gcov_merge.py/scov_merge.py: switch to python3
+-
+-Make gcov_merge.py and scov_merge.py port to python3.
+-
+-Upstream-Status: Submitted [https://github.com/andikleen/mce-test/pull/8]
+-
+-Signed-off-by: Mingli Yu <mingli.yu@windriver.com>
+----
+- tools/scripts/gcov_merge.py | 12 ++++++------
+- tools/scripts/scov_merge.py | 12 ++++++------
+- 2 files changed, 12 insertions(+), 12 deletions(-)
+-
+-diff --git a/tools/scripts/gcov_merge.py b/tools/scripts/gcov_merge.py
+-index 0ac9bed..9f1cb8c 100644
+---- a/tools/scripts/gcov_merge.py
+-+++ b/tools/scripts/gcov_merge.py
+-@@ -1,4 +1,4 @@
+--#!/usr/bin/env python
+-+#!/usr/bin/env python3
+- #
+- # Merge gcov graph from several test cases. This can be used to check
+- # the coverage of several test cases.
+-@@ -11,7 +11,7 @@
+- import sys
+-=20
+- def die(str):
+--    print str
+-+    print(str)
+-     sys.exit(-1)
+-=20
+- def die_on(cond, str):
+-@@ -55,11 +55,11 @@ def merge(gcls1, gcls2):
+-         gcl1.merge(gcl2)
+-=20
+- def gcov_merge(fns, of):
+--    f =3D file(fns[0])
+-+    f =3D open(fns[0])
+-     gcls_base =3D parse(f)
+-=20
+-     for fn in fns[1:]:
+--        f =3D file(fn)
+-+        f =3D open(fn)
+-         gcls =3D parse(f)
+-         merge(gcls_base, gcls)
+-=20
+-@@ -67,10 +67,10 @@ def gcov_merge(fns, of):
+-         gcl.write(of)
+-=20
+- def usage():
+--    print 'Usage: %s <gcov graph files>' % (sys.argv[0])
+-+    print('Usage: %s <gcov graph files>' % (sys.argv[0]))
+-=20
+- if __name__ =3D=3D '__main__':
+-     if len(sys.argv) <=3D 1:
+-         usage()
+--        exit -1
+-+        sys.exit(-1)
+-     gcov_merge(sys.argv[1:], sys.stdout)
+-diff --git a/tools/scripts/scov_merge.py b/tools/scripts/scov_merge.py
+-index f83b922..bbcf760 100644
+---- a/tools/scripts/scov_merge.py
+-+++ b/tools/scripts/scov_merge.py
+-@@ -1,4 +1,4 @@
+--#!/usr/bin/env python
+-+#!/usr/bin/env python3
+- #
+- # Merge mce serverity coverage file from several test cases. This can
+- # be used to check the coverage of several test cases.
+-@@ -11,7 +11,7 @@
+- import sys
+-=20
+- def die(str):
+--    print str
+-+    print(str)
+-     sys.exit(-1)
+-=20
+- def die_on(cond, str):
+-@@ -47,11 +47,11 @@ def merge(gcls1, gcls2):
+-         gcl1.merge(gcl2)
+-=20
+- def scov_merge(fns, of):
+--    f =3D file(fns[0])
+-+    f =3D open(fns[0])
+-     gcls_base =3D parse(f)
+-=20
+-     for fn in fns[1:]:
+--        f =3D file(fn)
+-+        f =3D open(fn)
+-         gcls =3D parse(f)
+-         merge(gcls_base, gcls)
+-=20
+-@@ -59,10 +59,10 @@ def scov_merge(fns, of):
+-         gcl.write(of)
+-=20
+- def usage():
+--    print 'Usage: %s <severities coverage files>' % (sys.argv[0])
+-+    print('Usage: %s <severities coverage files>' % (sys.argv[0]))
+-=20
+- if __name__ =3D=3D '__main__':
+-     if len(sys.argv) <=3D 1:
+-         usage()
+--        exit -1
+-+        sys.exit(-1)
+-     scov_merge(sys.argv[1:], sys.stdout)
+---=20
+-2.24.1
+-
+diff --git a/meta-oe/recipes-support/mcelog/mce-test/0001-ltp-pan-fix-wait_=
+handler-declaration.patch b/meta-oe/recipes-support/mcelog/mce-test/0001-lt=
+p-pan-fix-wait_handler-declaration.patch
+deleted file mode 100644
+index 3b2e9502ae..0000000000
+--- a/meta-oe/recipes-support/mcelog/mce-test/0001-ltp-pan-fix-wait_handler=
+-declaration.patch
++++ /dev/null
+@@ -1,47 +0,0 @@
+-From 3f1f2d143a1e365bb0451609d08194756951099a Mon Sep 17 00:00:00 2001
+-From: Martin Jansa <martin.jansa@gmail.com>
+-Date: Tue, 22 Apr 2025 18:03:24 +0000
+-Subject: [PATCH] ltp-pan: fix wait_handler declaration
+-
+-to match definition in:
+-tools/ltp-pan/ltp-pan.c:wait_handler( int sig )
+-
+-* fixes build with gcc-15:
+-  http://errors.yoctoproject.org/Errors/Details/852857/
+-
+-ltp-pan.c: In function 'main':
+-ltp-pan.c:459:19: error: assignment to '__sighandler_t' {aka 'void (*)(int=
+)'} from incompatible pointer type 'void (*)(void)' [-Wincompatible-pointer=
+-types]
+-  459 |     sa.sa_handler =3D wait_handler;
+-      |                   ^
+-In file included from ltp-pan.c:67:
+-zoolib.h:52:6: note: 'wait_handler' declared here
+-   52 | void wait_handler();
+-      |      ^~~~~~~~~~~~
+-In file included from TOPDIR/tmp/work/core2-64-oe-linux/mce-test/20230601+=
+git/recipe-sysroot/usr/include/sys/param.h:28,
+-                 from ltp-pan.c:56:
+-TOPDIR/tmp/work/core2-64-oe-linux/mce-test/20230601+git/recipe-sysroot/usr=
+/include/signal.h:72:16: note: '__sighandler_t' declared here
+-   72 | typedef void (*__sighandler_t) (int);
+-      |                ^~~~~~~~~~~~~~
+-ltp-pan.c:489:17: error: too many arguments to function 'wait_handler'; ex=
+pected 0, have 1
+-  489 |                 wait_handler(SIGINT);
+-      |                 ^~~~~~~~~~~~ ~~~~~~
+-
+-Upstream-Status: Submitted [https://github.com/andikleen/mce-test/pull/9]
+-Signed-off-by: Martin Jansa <martin.jansa@gmail.com>
+----
+- tools/ltp-pan/zoolib.h | 2 +-
+- 1 file changed, 1 insertion(+), 1 deletion(-)
+-
+-diff --git a/tools/ltp-pan/zoolib.h b/tools/ltp-pan/zoolib.h
+-index 8b4049e..34ce76f 100644
+---- a/tools/ltp-pan/zoolib.h
+-+++ b/tools/ltp-pan/zoolib.h
+-@@ -49,7 +49,7 @@ extern char zoo_error[ZELEN];
+- int lock_file( FILE *fp, short ltype, char **errmsg );
+- /* FILE *open_file( char *file, char *mode, char **errmsg ); */
+-=20
+--void wait_handler();
+-+void wait_handler(int sig);
+-=20
+- /*  char *zoo_active( void ); */
+- /* zoo_getname(): create a filename to use for the zoo
+diff --git a/meta-oe/recipes-support/mcelog/mce-test_git.bb b/meta-oe/recip=
+es-support/mcelog/mce-test_git.bb
+index 4a7a4664e0..a9946ec524 100644
+--- a/meta-oe/recipes-support/mcelog/mce-test_git.bb
++++ b/meta-oe/recipes-support/mcelog/mce-test_git.bb
+@@ -12,10 +12,8 @@ LIC_FILES_CHKSUM =3D "file://COPYING;md5=3D0636e73ff0215=
+e8d672dc4c32c317bb3"
 =20
--SRC_URI =3D "git://github.com/freesmartphone/cornucopia.git;protocol=3Dhtt=
-ps;branch=3Dmaster"
-+FILESEXTRAPATHS:prepend :=3D "${THISDIR}/serial-forward:"
-+SRC_URI =3D "git://github.com/freesmartphone/cornucopia.git;protocol=3Dhtt=
-ps;branch=3Dmaster \
-+           file://0001-correct-the-typo-in-include-file-name-string.h.patc=
-h;striplevel=3D3 \
-+          "
- UPSTREAM_CHECK_COMMITS =3D "1"
- S =3D "${UNPACKDIR}/${BP}/tools/serial_forward"
+ SRC_URI =3D "git://git.kernel.org/pub/scm/utils/cpu/mce/mce-test.git;proto=
+col=3Dgit;branch=3Dmaster \
+     file://makefile-remove-ldflags.patch \
+-    file://0001-gcov_merge.py-scov_merge.py-switch-to-python3.patch \
+-    file://0001-ltp-pan-fix-wait_handler-declaration.patch \
+ "
+-SRCREV =3D "9d11fc3e05eae7b454efeb5941beded56f80445b"
++SRCREV =3D "32b92b80362f41fef065730500c139914f3a29cf"
+ PV =3D "20230601+git"
 =20
+ # Upstream has a single ancient tag (v1.0) which is older than the snapshot
