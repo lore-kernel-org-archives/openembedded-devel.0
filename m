@@ -1,107 +1,90 @@
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.36151.1796056360119712280
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.36148.1796056357131785414
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 08:32:40 -0800
+ Mon, 30 Nov 2026 08:32:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=pntsrYab;
- spf=pass (domain: gmail.com, ip: 74.125.82.174, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-33fb4680717so2655608eec.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:32:40 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=pJ0hXcRM;
+ spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3863db981d4so14895896eec.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:32:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796056359; x=1796661159; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yfy4c/pomGishe/c7HQ4mkUwgqJmZg0E1iHgDgUEA88=;
-        b=pntsrYabn5wppmwcxfWriG+0FM4SCeBNXu7mX/DPGhKGU0NvqZcmYUUWolszod9VCU
-         8GwmnejtLI8qAYKGQwqTv9F0pHWcM36PP1MYARMQ7yLzToxUO2kZqp4Xy7qYItnK8q9O
-         bQRgyA8Vwb/t5tXKukHKZCCqQUcGvM/T5Aw5D70mDdN1KEev0Ol1yS6L1sQI3UKdt2Zw
-         cWKB73Bbom0Q9JYgP3zAVEI2HisMfO7/1hdzh4ZCA1xsTVDW8f3nbq0Ajw5AIi2dhy3a
-         HeStz6EZGRuirFwyx0cSps6Fjp9jH+0P0nOuZW15UYghkXohNPKgZPbUaiHiGTjtFzUB
-         p9Uw==
+        d=gmail.com; s=20260707; t=1796056356; x=1796661156; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dt+IrQ+RYxsHBQl4GMhqxST+IKuEMw03BhKHUD4nhu0=;
+        b=pJ0hXcRMvZK8E3e0WKhB8Ak4imS2JRuebFkUec9VQ3a62PNAEjvlN+JugnA+2v+cMZ
+         Tr0oxOxpQaF7Y3o2TT4R5A64BG2leuEAt00Id9NmYagIoIa+8FozsecuHxuMdrRM1m6R
+         MpxnRI0/t/9xjbjQpjrPdstfEe1qKFbPBbwGI6Tr65zLWf3J710XevJvpyXXZjKgy90x
+         EAduus7/GmG3H7+xd96CX7zM3Zcq5Yz8buhh82KXLbMJyoGUYF5TzRIHh3UZN8S/iGmI
+         GzHgGzwlbqd+rgTZQYn7ZCVagyM2LKwxAbHMlS8CkcNZZ2GbwdoRJC9cnhQ3L3x4zht6
+         IOsA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056359; x=1796661159;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yfy4c/pomGishe/c7HQ4mkUwgqJmZg0E1iHgDgUEA88=;
-        b=Qf72IzmCpjf46XfCqp/e8Kpp+aYjXRWkWhMFStWEq/mQPkGI7fQmIG6gXMgI6fHiCV
-         Lpmf1kcewxyMlPhEqxXejUiiEuqz3ksLS1Z8m4i+cNUYPZjEvWHc053mugobK5qI2A+1
-         GGmUba6l8Kon+46MlPCAO9hbrVdoJ6OZOPg8v8x+qrnXnjEav0I+snGbI6ZmTqsQo8Do
-         oZRA+lwDT35UYuzEUy66mGLemceVKRYeorMBueVWrxbbPJ57MVHhM3atpIkzrDNDphmM
-         WO65p7M5Oo/Vng/4d6dAxg/DrYP0nPQ0bLzpL8z43A1QR/SY61hwGGfEDaHhDUMOqFRS
-         dsVg==
-X-Gm-Message-State: APuU4Z8jGAmcNT1KdPsTfn1QgnB782w2wfzb60+tIs4WWn6ecrrc1/Gb
-	5ebfzUdkO+B/JLF2lk3TDZ69F/cvWdq2J3IeKqjDLWbyvdvLF6aOVJ6fnLCw4wh7
-X-Gm-Gg: AZFdTZdvDyWee8pDmA0xY+2GbSc9d7tzhBSS3kBbn4vVkrDYQ+zWUWoPOakEkktGl4g
-	5tueAexBdzV+DO5tW94J+UpR0szlpxXAgQYuucJ+yA7SxmMvCak5B44reWloQS/CDQeyBkfwpqK
-	R+FIcznWo3iTVTlhkdoGEQOPNaEi2xqVMYcEfDmw4F4fehDWnzNMk2v+RnY+lOG9A6mz0nfm6Wh
-	Qmx2yNwAiB/bEe67nfBWjO4YagspDtLmyCdLjJs+7+WnoTH+h8qsUp9cKWADs3hnQBXAdJOW/6L
-	DcR707aycxPs/sHkwTlSmX7uRczbLmiB4CnbIb8yGWIjgPo754aWqXt6QaSb5XpoyE6qtvPkKP6
-	tFMsQPR0FjwBzUN2rlK7ZzWmXzZC3b8s6nHESPwnHxXrkx26yQwhxDBOwvsK6ZBozfTB//raaV6
-	gTbMN2uiSRsD0Gaju3sHc22QaP2owrwBo8P0nBBYZZE2KxVKt4G+kwpyLh0TnuQbrWj5cfdh7C4
-	ozxrQEQGo41PkNTBz65bw6vaFM12JRnlh22k67k+lMg81vYpp2uGxBCsZ2Ib0GDJdVYPJXr8Vyd
-	bdPWVtKNrF7hpoBQAeLmUClU6C4l+3Gw7crs3y9UZx4fzUOu8xpSw2FT/WUkQa6AyPDbqc1Nxq3
-	xqyEqz1SmPViik+mKUhYPZvQWGSn6NFGkHAfpAyxTTPIMFqZUT74fD7X04ylbREtGjteh7RJKHM
-	q1tzDySqpO/H77t6gHCZL6AYqDhBV2HYPALh1HvN2jcdJqT/6eIMQ78n4yNXpQeeaT0oxSXu5C5
-	D3g2MaIraYonUT5FstdklPZoOoNDuXpdMJW2GM5vM8/fBP9OBosCFoUnSKXTb3bS1H1zsDIVp/Z
-	tOSk
-X-Received: by 2002:a05:693c:87d3:20b0:382:8358:9e03 with SMTP id 5a478bee46e88-3856ef457c4mr36936404eec.17.1796056359433;
-        Mon, 30 Nov 2026 08:32:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796056356; x=1796661156;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dt+IrQ+RYxsHBQl4GMhqxST+IKuEMw03BhKHUD4nhu0=;
+        b=g0LMCRVj+7TErevXYDnoT6WUGuH8hrfp/RxudeyaZhhT+otLAd/DCKhz5+XkhBdrb0
+         pyhz4bUdAZoMG3Xi5rIst8PPYvT4bjQSxSl8LCr18Xm0adqPlMa3+xBzIFlhZkYs8/7U
+         EydLRZWqq8Ah3NXzIoHRCSc1WpClNiZIYdE2wPDMHgNnuNkmGkg8e5UMBgqkzGetmTKo
+         Jx93oIRluP3nz8U34FTFDyo63aNMjAVqeMu/4KzGJ6UWQGFIFkdrdx1rsJaCTH8a5ZQ5
+         +3x1cp8MX+u+AQ4vhxfbA33hKUw9GsqL/1ocbXuziz590HkXQ7UJuSCFbAFdtWJJL7vv
+         jbFQ==
+X-Gm-Message-State: APuU4Z9crCcb8joWe/PC/UKgfuEImeEQBL8y0aJhGs25Bpft79wrPNv6
+	i1NKPQWS2TjAuc865H5qoXb/wM1rUNK00yjeYXg9FyLsQQdoFVqz2e1iPM7C4xjd
+X-Gm-Gg: AZFdTZcZchQKlnGhaqSu+9OXp7jO65H60ejE0E1GZPmCj9uWK1MfK2ox0r9fbU86smw
+	RwdKSIRKLG6QeH3hw6ZPCbQEj1dBQqSMgF82GnjhjajB2dx2UT9iaNf01Skr9bd7t+s/DA96k9q
+	HMfoWzeM2/9CYehS3TsLqc7Di270GW7MtiHRjUikN/3QO5IzXxTwd1CbSJC3oR79auJhOmI8Mai
+	lNbVIyj0OrImUdFhpz22NGR6h6MNgJp1dPD/2AwGDh6Ot03FrhGN3imrDe/KgQmrEIszhAevXw0
+	0kfMyu2PBFbo1vJqD4He05sp9Pjz+MIQsO/9GDjt9z48qw0UvsNrOTsCgMjd8admi+xoUNYmNvZ
+	QQo+e0aioPrfcUA/skBrpoyuaTNz3URgvkQItfI872tSitBQm7qugXIIbsZxWhvZnnYejvK7TUb
+	JIhZx+Bd/GQrzD2dv+laEHEe7CIi6c2sOtBSzgnl07Jn+Aev2XnNAnqmOfvR2Bvd7m8rQ20kOa1
+	Xnzn4OC08BEyBU3rJ8bx2sz8O3HbF6mBgGQiQUrr40RlqUbL+TGXaj0gSEXjzc55RSrFTCRiRX5
+	DiGd9pLwDEzq6s2gWAxCLtj+B8X6FqpxjMNnFSD6XkHheQVUkJeCSuxEH69r+GMAFTJB17yMYma
+	KaaTG/MyDd+WPofps1xcmfZZTRsPB2Ddx8QSo5hhxTY5W3Dyqbo+JwTJd7DG9SHM4G+7YVmV8FP
+	Txt8usQQy+WyiGZLZ9mtgH7UJBR6p6jbAY25TYW56RoXW5JjNvYXiOp3cuB3XwDQKJecaRwgiuJ
+	ml5LKnj9AvgVHxLkWssqd2XoFKJyd8sz54mD/1NikhTWyu6VGD8bxER7Nrqpyjm6EmeXj2D5PDt
+	F2RW
+X-Received: by 2002:a05:7300:6da7:b0:36c:3b8a:8090 with SMTP id 5a478bee46e88-3856c9a302amr21497465eec.2.1796056356399;
+        Mon, 30 Nov 2026 08:32:36 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm100921455eec.23.2026.11.30.08.32.38
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm100921455eec.23.2026.11.30.08.32.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:32:38 -0800 (PST)
+        Mon, 30 Nov 2026 08:32:35 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-gnome][PATCH 3/4] evolution-data-server: Upgrade 3.62.1 -> 3.62.2
-Date: Mon, 30 Nov 2026 08:32:32 -0800
-Message-ID: <20261130163233.1629471-4-khem.raj@oss.qualcomm.com>
+Subject: [meta-gnome][PATCH 0/4] Upgrades
+Date: Mon, 30 Nov 2026 08:32:29 -0800
+Message-ID: <20261130163233.1629471-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130163233.1629471-1-khem.raj@oss.qualcomm.com>
-References: <20261130163233.1629471-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 16:32:41 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133566
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133563
 Content-Type: text/plain; charset="utf-8"
 
-Bug fixes:
-- Calendar: limit which local files are inlined in components (I#672).
-- Camel: locale-independent case conversion for protocol data, and CRLF
-  in MIME part data.
-- Maildir: support the 'P' (passed/forwarded) flag.
-- Address book: notify views about every bulk-modified contact.
-- ECache: fix a double free in an error path; ECalBackendFile: fix a
-  possible use-after-free in the file monitor handler.
-- WebDAV: option to not use the sync-collection extension.
+Point releases of gjs, libgsf, evolution-data-server and
+gnome-commander.
 
-AI-Generated: Uses Claude Code
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
+Khem Raj (4):
+  gjs: upgrade 1.90.1 -> 1.90.2
+  libgsf: upgrade 1.14.60 -> 1.14.61
+  evolution-data-server: Upgrade 3.62.1 -> 3.62.2
+  gnome-commander: Upgrade 2.2.3 -> 2.2.4
+
  .../evolution-data-server/evolution-data-server.inc           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ meta-gnome/recipes-gnome/gjs/{gjs_1.90.1.bb =3D> gjs_1.90.2.bb} | 2 +-
+ .../{gnome-commander_2.2.3.bb =3D> gnome-commander_2.2.4.bb}    | 2 +-
+ .../libgsf/{libgsf_1.14.60.bb =3D> libgsf_1.14.61.bb}           | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+ rename meta-gnome/recipes-gnome/gjs/{gjs_1.90.1.bb =3D> gjs_1.90.2.bb} (95=
+%)
+ rename meta-gnome/recipes-gnome/gnome-commander/{gnome-commander_2.2.3.bb =
+=3D> gnome-commander_2.2.4.bb} (93%)
+ rename meta-gnome/recipes-gnome/libgsf/{libgsf_1.14.60.bb =3D> libgsf_1.14=
+.61.bb} (85%)
 
-diff --git a/meta-gnome/recipes-gnome/evolution-data-server/evolution-data-=
-server.inc b/meta-gnome/recipes-gnome/evolution-data-server/evolution-data-=
-server.inc
-index 5f27b97acd..dc74c4cb44 100644
---- a/meta-gnome/recipes-gnome/evolution-data-server/evolution-data-server.=
-inc
-+++ b/meta-gnome/recipes-gnome/evolution-data-server/evolution-data-server.=
-inc
-@@ -11,5 +11,5 @@ LIC_FILES_CHKSUM =3D "file://COPYING;md5=3D6a6e689d19255c=
-f0557f3fe7d7068212 \
- GNOMEBASEBUILDCLASS =3D "cmake"
- inherit gnomebase upstream-version-is-even
-=20
--SRC_URI[archive.sha256sum] =3D "b75c823445d7d30bca797eee929809e8d389abbb8d=
-471f68ae2af60972779f26"
--PV =3D "3.62.1"
-+SRC_URI[archive.sha256sum] =3D "7872fc206b682e8fd8899bb251ad8790704f7b84f3=
-bade48700051333573253d"
-+PV =3D "3.62.2"
