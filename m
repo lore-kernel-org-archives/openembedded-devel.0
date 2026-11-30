@@ -1,139 +1,103 @@
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.36351.1796056349457854630
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.36138.1796056343184262330
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 08:32:29 -0800
+ Mon, 30 Nov 2026 08:32:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=ytBI81t9;
- spf=pass (domain: gmail.com, ip: 74.125.82.180, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38692f62b22so15873987eec.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:32:29 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=0cjntRQH;
+ spf=pass (domain: gmail.com, ip: 74.125.82.176, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386cf1041cdso9811048eec.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:32:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796056349; x=1796661149; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uZOzETlPfDW5KHxGgiFVKOVhK1Vkxz0wPqzL8Yl1J9E=;
-        b=ytBI81t9a5Bw31VWCZT0iQijrDamFjLYMhYX7K5MtTOZvErqRJHOuTX4gI7/1gt584
-         zDVflAwBgI9kv8fN/SVpXrJ7IAkEEzzXWid7d+5/MGfAs6/ulcqC6YIZnSzyg/V65IzB
-         M3tOxgyxSufLPbZHx9EaKpE/z82/lxCTDQ4ydtG67irh1HZBcm30AO2IIZUDFI15l7Vp
-         yXJyh3Wm8u2qnBil66N5oEdJ0HpyMQ0jwVjFTST6NO6vXjARuG1aJTwgSrELb8MPTr5t
-         BMhn5v2DkvCkWiAOTRHI1I3RzRIX+XtelMs4Io5qkd82ygzRjFWgUUjOTaTvVFUTGcxh
-         06eA==
+        d=gmail.com; s=20260707; t=1796056342; x=1796661142; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JFI5m1FLrZmDOtqT1IwAv76M68JLfleLTtdd2voGKz8=;
+        b=0cjntRQH4UBeOYNAw20dZrGg6vDJmZ7Vbj1CAuYABMoiaQZIp3UeUZcW5wggLggl0r
+         UJk57WJyoQcG70Roj77iufwmZeIdsn8lQgCeWyXlzPACWGiCAHDUa5KtGjMwdyOxGqq/
+         yc6hu1ni6se5t7RaHm3JbWbep+wV06FXD1ckSRlRGqxT9zUNQwM8Wflc6djIzNFIfL5B
+         jMpZ9XFNghyiURnqjW4pFdbcH0FotXwi0mpnf1otQZE2UelLYRcqChT4I8VAGoJu4/xk
+         kleIUAQU/CtSlSBTK8Ja41XTiannqkFxCsb5briuBUxiJcdhRAaN13ZKJfLUOLd4BGWD
+         ZH3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056349; x=1796661149;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uZOzETlPfDW5KHxGgiFVKOVhK1Vkxz0wPqzL8Yl1J9E=;
-        b=XsBUVMoyr+mVMz/99g15mP8CEduqonRnYI5XWm7H3+FvXa/5A+Od2EVJrHFAbvn2ae
-         cBqsmyWGo7uON1t44bCd3FSH+OcJw8BKFFGr0PejAWsUVscWQMLa0EASoxXKohYLYRB5
-         cF8AigJLQ2Rn05WXXCjBWB942k/bgD9KL0MHSjs9J6xoKjM41lL9IJGLQbzSd8tlvq+C
-         yNeoxgMNVWFTOqjILLyhtHIH3W38wlQrRHehqinLIsTEEHhjf6a9YBkkfLcCgiEsbJjx
-         kKo73UGqWo6Ru5mgfLhX23jeumXkCYhsif0tFM7iPb6wFEAbyeQJpZrNis0KzdWDWjrC
-         Qnig==
-X-Gm-Message-State: APuU4Z9fKIdnQRFHv6DgJ3bMjLsBI2jcYPWl12yVcc2ZgbqLxBXm6xF7
-	GW1sD/BE8K3ra3S9y7RrY5y0Gwgf0IR3mNWE8W5nMXG+MfMfZJeb8rjNPBghXfaF
-X-Gm-Gg: AZFdTZdleLrKM5fGg0K/RGN05MK4dRBrrKYxZWt+EAA3QkNUg2pLfo+gjH/G3id6qBe
-	tDSpvNfyBzvH3roSXA9Nf63qiI77FyXwwsLgt+VK4hp5lEnL6+FIJoUzVy0wpdwKzAF6IsdN9w1
-	vBIGK1+D+SpSaxLoEFAlrb+WJ6W+8wRVMblcQgsL9xwleTh8vtWhbb3yIfiIsIJjmmP+vHIjw2B
-	9XdPfpQnAq/qCsTIAitcF3pm1v5FeJ64qfPRp5D0ULUYlAzjp6ljBoO6a0+RmI8b46+tt0sSJIn
-	gYNGadQIb5OuSNEkA2l8/sWbe1QxA0GSmm/HkeBP9NAHDBKVxL590soWu2PDJCP0Pm4oxkZfspS
-	BzLWOayU6oKXSxE6fQZSFlFOdG3jYhEUWbz/QH5VPCWEWFFtUBD/XMSt0ewdE5HrEjpEegUItkJ
-	GgeMwtgwGYh6GVmIokm3YkOBhPeYFp+PBmZTIh4SPzc4gFxVEIniUcTD6DhpYxXuLDVYseA+pgM
-	1ehNZtBLg4tAwdT3wa3fvaq8m5FAYH+8xbORaOR0F07bs3jIfZWq5er19ZeYQM4AYKYCj083Qs8
-	Kr/3Vhh9/Ye7p/5RuX+/FOZQMNQSZFtfSGpRQICEDeFkJV38eDnpyOwtuw+HJCcMPVolsAKr5kj
-	BlYz8dwwUqurOGY5PfKVuGGXBLABJi2QVwsdVWsgJp6cvotHqH0VPH336GA0gyUOSoCOFhptxdm
-	jSf3aFM3vD6gQNsMPb9ACBRRIBKXMY9vkJ+BzfhLGg1rRbBkbFfALpH1LuGAx8szrgLQqOQjs/s
-	vQYgeMNn/WQMXrzBwVgEtSH1VxSyl19APNgFKz+yKzpabkXnGZvDKuJjG7K59q9V01A0uaeJro0
-	7vif+1DObYFCQGwXHRANjqEBQQ==
-X-Received: by 2002:a05:7300:1899:b0:386:b6e2:9fa1 with SMTP id 5a478bee46e88-386b6e2a02fmr34155477eec.34.1796056348681;
-        Mon, 30 Nov 2026 08:32:28 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796056342; x=1796661142;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JFI5m1FLrZmDOtqT1IwAv76M68JLfleLTtdd2voGKz8=;
+        b=rj0x414KbXoIK0uxM4Tio52rUK1iA9BXW6xDu5wP/4Jiicu8OoeJDwcGKefUlsnap+
+         fiUUXiGzUAdNSGzv0qrWeqdrxGnlhGyzcq3ucQEtPvDmfd0+d0H9R+4eANqRKqwi5EBx
+         BeIzMS16vfpTvHcN2uzTr06zij4nuBXiQ8fwLglnNbaEcHeChLQ1AOFbxIGJmAwMYbo0
+         XvnHo7lR3Af/xLOt7CrnIbW3TmYmjbeb2vZe+hVYhr1pP7Ir67tE1NjnNTpTxn7VWIVG
+         edHdjiifOeCYapxOlcge+5ioQonyx+7JbneRpNFNY6QREwtSerUEb4Epb9NRI/teKySX
+         8Q+Q==
+X-Gm-Message-State: APuU4Z8ZKpoQ4dHUtMC+6ESrN3JIfdoy2YY5gUtIUFc1JiwvtQ7wElck
+	zsPHOEcShGCwvzNY11LYfIseb9+2aePDBwbiUKjlDHRpaJ59+5ipfgLePpgSSX99
+X-Gm-Gg: AZFdTZf3d3njwpG5CcvwGU9OaQ6lt15ElYPRTPR81cwa+XjuI+VKGsGXme29zOsu3Wm
+	CQYc+vLgyhHJITijEgBkdZruXC6yoK8zvnUI8iKws6QWGj1hL+r4VU23FTF5CxMtjMyhpt/rLK4
+	liQNPJpgOGoiG6wylAxuKIosWcbbLbmb4cjcooQ3kZL4nwiZlAtIV1kvOC2sRrPaSUkmwqtlmYD
+	OGzZ8j8OyXOXZTEjlnXb52xAMy9PCdmTGm7SXiYZBqRxMocCk+Bb5kp+NoiNds+F7zXraAUtg0H
+	3vp+oQNS5ZXv/VRNu/HoW5/ya7vTgfaQC7Dp4nSjV8qi63qLYfsrV/Xq2XHhIJio8A08E6/CjGx
+	nGSlMehAlftP36ZCMSs2V282n5ZZr13w5HWKPnPreYiNgyD3ohPv2ROXazd2De3NvHWpchrXmPh
+	eYirIwK6vGY1t7YwLNMquEj/8wS+IYd02cq0pHPeBS0oHk+ftewsJcIKAyi/6A9mdTzL+nxUgQ/
+	/xSZVhxjkYN9B1/FHojPR4KEdNLQPc3yyFW07a2na0nVk++flB5iWSyK8wwFX7fLDHJWlgvLI1b
+	kwZqspRulD50Taw1SCCzrlaYE12HlzDLRGySnlLSYMoVyM93BX0Xtt0KUzY8OvXYD6S/1nm6HY1
+	dxnEgboRCduQmYpyortAp19wxS747i0k/j+AYsJZJjo3dzMSUlTwcZNZkKrqVlr96VlgLwDajBz
+	6ykdA3Rxl/ETW0gOrV2xFmsSFxOdDkc7FE3ID6arvdgrJ1okRjA3xlSkfct7t+EtUE/nK3HelEG
+	OeQK0EPHLnHFEdt1YAhXXULiaN1Wc0mF+fs5nXZ67+SzmZqlwKhhy3q5FQ3Sx+L46nV4PQ6uQWE
+	OYIyVR0SkybnAs15MD1pKCwTmw==
+X-Received: by 2002:a05:693c:8210:b0:386:b0f2:fb1a with SMTP id 5a478bee46e88-386b0f2fbbamr26288552eec.18.1796056342408;
+        Mon, 30 Nov 2026 08:32:22 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385d2b93dd9sm113622103eec.24.2026.11.30.08.32.27
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385d2b93dd9sm113622103eec.24.2026.11.30.08.32.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:32:28 -0800 (PST)
+        Mon, 30 Nov 2026 08:32:21 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-multimedia][PATCH 6/6] libyuv: Update to latest tip on main
-Date: Mon, 30 Nov 2026 08:32:18 -0800
-Message-ID: <20261130163218.1629289-7-khem.raj@oss.qualcomm.com>
+Subject: [meta-multimedia][PATCH 0/6] Upgrades
+Date: Mon, 30 Nov 2026 08:32:12 -0800
+Message-ID: <20261130163218.1629289-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130163218.1629289-1-khem.raj@oss.qualcomm.com>
-References: <20261130163218.1629289-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 16:32:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133562
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133556
 Content-Type: text/plain; charset="utf-8"
 
-Move SRCREV from 5a17753597d7 (2026-05-04) to a149f2752578 (2026-11-27), 20=
-9 commits.
+Point releases (aravis, libupnp, pipewire), mpd 0.25, and git tip
+updates for tremor and libyuv.
 
-Large SIMD update: NEON implementations for the remaining C row
-functions, new SVE2/SME, RVV, AVX-512 and LoongArch LASX paths, row and
-scale functions made bit-exact across ISAs, and fixes for x86 SIMD
-out-of-bounds, color matrix, blend and NV layout bugs.
+Khem Raj (6):
+  aravis: upgrade 0.8.36 -> 0.8.37
+  libupnp: upgrade 22.2.4 -> 22.2.6
+  pipewire: upgrade 1.6.11 -> 1.6.12
+  tremor: Update to latest tip on master
+  mpd: Upgrade 0.24.20 -> 0.25
+  libyuv: Update to latest tip on main
 
-Refresh 0001-CMakeLists.txt-use-GNUInstallDirs-for-install-destin.patch,
-which now applies with fuzz.
+ .../{libupnp_22.2.4.bb =3D> libupnp_22.2.6.bb}  |  2 +-
+ .../{aravis_0.8.36.bb =3D> aravis_0.8.37.bb}    |  2 +-
+ .../recipes-multimedia/libyuv/libyuv.bb       |  2 +-
+ ...se-GNUInstallDirs-for-install-destin.patch |  8 +--
+ .../musicpd/{mpd_0.24.20.bb =3D> mpd_0.25.bb}   |  5 +-
+ ...a-libcamera-device-0.8-compatibility.patch | 50 -------------------
+ ...{pipewire_1.6.11.bb =3D> pipewire_1.6.12.bb} |  3 +-
+ .../tremor/obsolete_automake_macros.patch     | 15 ------
+ .../tremor/tremor_20180319.bb                 |  3 +-
+ 9 files changed, 11 insertions(+), 79 deletions(-)
+ rename meta-multimedia/recipes-connectivity/libupnp/{libupnp_22.2.4.bb =3D=
+> libupnp_22.2.6.bb} (98%)
+ rename meta-multimedia/recipes-multimedia/aravis/{aravis_0.8.36.bb =3D> ar=
+avis_0.8.37.bb} (94%)
+ rename meta-multimedia/recipes-multimedia/musicpd/{mpd_0.24.20.bb =3D> mpd=
+_0.25.bb} (96%)
+ delete mode 100644 meta-multimedia/recipes-multimedia/pipewire/pipewire/00=
+03-spa-libcamera-device-0.8-compatibility.patch
+ rename meta-multimedia/recipes-multimedia/pipewire/{pipewire_1.6.11.bb =3D=
+> pipewire_1.6.12.bb} (99%)
+ delete mode 100644 meta-multimedia/recipes-multimedia/tremor/tremor/obsole=
+te_automake_macros.patch
 
-AI-Generated: Uses Claude Code
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- meta-multimedia/recipes-multimedia/libyuv/libyuv.bb       | 2 +-
- ...eLists.txt-use-GNUInstallDirs-for-install-destin.patch | 8 ++++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/meta-multimedia/recipes-multimedia/libyuv/libyuv.bb b/meta-mul=
-timedia/recipes-multimedia/libyuv/libyuv.bb
-index c35fa6d3ba..70de15c7f0 100644
---- a/meta-multimedia/recipes-multimedia/libyuv/libyuv.bb
-+++ b/meta-multimedia/recipes-multimedia/libyuv/libyuv.bb
-@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM =3D "file://LICENSE;md5=3D464282cfb405b005=
-b9637f11103a7325"
- SRC_URI =3D "git://chromium.googlesource.com/libyuv/libyuv;protocol=3Dhttp=
-s;branch=3Dmain \
-            file://0001-CMakeLists.txt-use-GNUInstallDirs-for-install-desti=
-n.patch \
-            "
--SRCREV =3D "5a17753597d77dee881d9d93097ca2c2079e9409"
-+SRCREV =3D "a149f27525784c9f820a2ff0a536a72cec24e73c"
- PV =3D "0.1+git"
-=20
- UPSTREAM_CHECK_COMMITS =3D "1"
-diff --git a/meta-multimedia/recipes-multimedia/libyuv/libyuv/0001-CMakeLis=
-ts.txt-use-GNUInstallDirs-for-install-destin.patch b/meta-multimedia/recipe=
-s-multimedia/libyuv/libyuv/0001-CMakeLists.txt-use-GNUInstallDirs-for-insta=
-ll-destin.patch
-index 6f8cfb4cd3..d55534d928 100644
---- a/meta-multimedia/recipes-multimedia/libyuv/libyuv/0001-CMakeLists.txt-=
-use-GNUInstallDirs-for-install-destin.patch
-+++ b/meta-multimedia/recipes-multimedia/libyuv/libyuv/0001-CMakeLists.txt-=
-use-GNUInstallDirs-for-install-destin.patch
-@@ -18,7 +18,7 @@ Signed-off-by: Kanksha Paturi <Kanksha.Paturi@windriver.c=
-om>
-  1 file changed, 5 insertions(+), 4 deletions(-)
-=20
- diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 77e0527f..9bec3ced 100644
-+index 6bb297a..068629e 100644
- --- a/CMakeLists.txt
- +++ b/CMakeLists.txt
- @@ -4,6 +4,7 @@
-@@ -27,9 +27,9 @@ index 77e0527f..9bec3ced 100644
-  project ( YUV C CXX )	# "C" is required even for C++ projects
- +include ( GNUInstallDirs )
-  option( UNIT_TEST "Built unit tests" OFF )
--=20
-- include(CheckCSourceCompiles)
--@@ -242,10 +243,10 @@ endif()
-+ option( LIBYUV_DISABLE_JPEG "Disable JPEG support" OFF )
-+ option( LIBYUV_DISABLE_ASM "Disable inline assembly" OFF )
-+@@ -326,10 +327,10 @@ endif()
-=20=20
-=20=20
-  # install the conversion tool, .so, .a, and all the header files
