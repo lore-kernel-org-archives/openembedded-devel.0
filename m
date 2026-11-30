@@ -1,607 +1,317 @@
-Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.24677.1796005649558763267
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.24574.1796006128385373487
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 29 Nov 2026 18:27:30 -0800
+ Sun, 29 Nov 2026 18:35:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=xrHV6e18;
- spf=pass (domain: gmail.com, ip: 209.85.167.43, mailfrom: ticotimo@gmail.com)
-Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c14a204305so6635139e87.3
-        for <openembedded-devel@lists.openembedded.org>; Sun, 29 Nov 2026 18:27:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796005647; cv=none;
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=C9OVefCu;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=X4B3yePN;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.180.131, mailfrom: anuj.mittal@oss.qualcomm.com)
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AU0kJta726794
+	for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 02:35:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	IeBOKkMTnQtUvHtFIIdEtBngAvJHalWkyw5WOR6DgS4=; b=C9OVefCua2KxFQrx
+	i8ts2wqUgPr/rgvTHpXhPYQj6SW5CG1Fp+UI9DmKls/2YfungdGqb5ZOPXoJOU1T
+	tIrzxoBeX8sgOr8v6aYx6A9a0fZzEhGPSDH51p6jrZZ7ujTUc8pApRpaCNdcKKm2
+	ND0dSN1LCwWK2jDSk9vnCX6nCEzyaHoirI1arcopFbkUgq/DfUKm24C5W1ceZTaH
+	jBL3spfSeWLAMatrddvRHn99gWzktcGxOAzwNEXl4itZmlfymriUdUzW4XQYUa9s
+	qz8zVHa04czLfo5Ok4zWWV+4lLwBBMxtY/9ZH+tteWWS6kvNnb6sXBkpPbFg0IYk
+	fOVnhg==
+Received: from mail-yx1-f69.google.com (mail-yx1-f69.google.com [74.125.224.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7qb7c96k-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 02:35:26 +0000 (GMT)
+Received: by mail-yx1-f69.google.com with SMTP id 956f58d0204a3-67994567a44so5091420d50.0
+        for <openembedded-devel@lists.openembedded.org>; Sun, 29 Nov 2026 18:35:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796006126; cv=none;
         d=google.com; s=arc-20260327;
-        b=PiK8knplV2aZh1io8XabLxrUwFEJ/LvFIMpC8o3rO7yMxgZEKCNDrcfvUUfixllQMQ
-         uPUhciLZiMTd1+R2m2MtVc9h+XuSRtR52T609+aXwnTXWusuTfFczrV9dX0KHaTyh/WS
-         AAADIMqHKzTIAwUjkkgb+fs59dXfCCkdHPombGNhB89fJqJMLxMSRcXUW1sJCTEFQy8V
-         qtWJOJK3Rmh7b8K5JLSMyA4LU7AQteX5ZE0fsl+tUd0OcnWp3WAlagl8nmVXnk6utFOt
-         6QFUCUUUJNelPLkhlzOj1XoCVXUMpAH6GDjVsIs4Jvq6G3qtzsXw521akjrUhmBZaLNX
-         3DMA==
+        b=YYxeEWWab9TEQnqOxu6GqntbdKX39EmgIdeekWCvSFIKPCTjdUeeUDody73y/N3hg/
+         lQULNgAxh9QyOlqoUnLH8D3RaCEjvmhoT41nx9bk3UCXjrQCayg23YIePtR8eHCea3Nz
+         Iq9txMnfb71aXhEk6dBmW0vn5S2vI9pDzOtrfC5ccIFKwK5yKGL25AR4/g3UkepMWR8B
+         qV7Q9FetULxX5ZeX4Trla3+EE4VClO+ylqiAaSH6YW/C4Zkw1FF0sUbBnFmWFfTwlYkC
+         fMx9wwpmThKeOrQSEir0hcA2SGH+4uDqJ9onfr/wS1A3LlOwO52HmUWSFO2jUE01L3R5
+         nKsQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=JgEBUvuB3EOXY18zFbLjDpAfJN/WWeVIskrK4vutNVg=;
-        fh=PI1m2eXdWsBOH+p1NdZiyCwWn+KVtU6GXCmKyjqFq1A=;
-        b=RJz8rzl9fctRPtPYomnrZdvC6DggFdIv3v7C2HnNwsH1XkuhkDbk5so1YfFJV4wweq
-         kw8DgtkW/URN8edwADgvQKDE3j3Dabt85+5Qnn3A17qY+LoL7AIIs5rkzK+nwoJO+NHG
-         VBxEVSoXSmUr8oFjWSBbKLcl67GeCW7+27513VBh3oBykSTWZibAxVTSlHEWGI+5tnZB
-         qXuBkAtq982QEpBcDKQ4JOYaKiqNsoYNNQ7BNl0zxocY9Xrl6nHZLUpPOcFShp92iZ2m
-         i0V1fUw7K4S80gum2cM/zjYr4aY572bHhKXWHoHaAgO1jYjIEv95+dKL6+TJ8nuk5gRw
-         GAzw==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=IeBOKkMTnQtUvHtFIIdEtBngAvJHalWkyw5WOR6DgS4=;
+        fh=SkxJ1XRvtluOXgNL9OGllppBM9ROr29fuO4UCdCTRwc=;
+        b=Uj4uzozRQ5Aqz5YtD9NpYFT6lrLqmzlIXwpFU591pGufn/pwUdfSZHHoVpuRZ2+Nr4
+         YRQCy7r1ZN4dK9JpZ3rcht5kfaZeBQXVyXKoKdZ8RcEkAW6EfW1o5hIXtpo7dPnXaI0P
+         usfFibJX19p21aZclS5LEBLCEw5KDjPEvUcUPbaHlNAbuj47OFD+NNyn0Vx2tuGY1akv
+         WcAwtsWqWiQW4JTRfzoLbKF3tR+Nyx7/kyLsKYFgzOSgZsiSrOoItVPoNskLEWdjs9a8
+         K1X3gH/ujMrjZ65lh8l51lsfQiRaEISPin+h3vgR5+Hj7xqsfAkcK8+3KPTH1M48cj4v
+         /24A==;
         darn=lists.openembedded.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796005647; x=1796610447; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JgEBUvuB3EOXY18zFbLjDpAfJN/WWeVIskrK4vutNVg=;
-        b=xrHV6e18olIIuYY9lFUOJMSDOAUppstZN81uCvhHP79kZshENQH4kkoke10EcB2DM7
-         NBU1B7BnhcMZ4VgLU4/ugPlcIBvUHSSS1TYDjN+Eo83tfp6HeBbS85dVndtVTeMgu6Aj
-         LIOXgqSmgEp+1hI4PZNYWGITUV0Uy7UV8s3zoPRuzXobC8/JlB7gQZS7yPy3OidX4/MZ
-         pZ3spCHtvmZ+masv+r3gjiOrjyEXefHhL0ouCPJTRDWpB8FEp5sc5cPLxJoO+VqENeJ2
-         53xfsSEWGDwwaZE6UVbt94hAnkBqpDmEwi4IefVYDXiOJHmOUU4W3ygpiatwzkUe3GuS
-         IqPQ==
+        d=oss.qualcomm.com; s=google; t=1796006126; x=1796610926; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IeBOKkMTnQtUvHtFIIdEtBngAvJHalWkyw5WOR6DgS4=;
+        b=X4B3yePNG3FTp6i+v/R0MD+YUEJ6lO8K9GtMUzIdYNRggPXAzSRRFsC9OWgkZ17eX1
+         CxnCTp15Nc69CW4/9l37H2tUmuFvFP02u5dXm/HOAqRY00IsMmPclH4nvwKpcAjgqEQC
+         ZU6gPoqAPT8JHJHRoZ4/LdAiJ6/rY/Z8ulEZcl0X0CjtDhi/QofXCPUR4Xk6647nWHVv
+         5qIIT40j/ES60E7ZnSn7euO8paxsqb7m4X2naIjaq6Ms/XLNWqh4KNCXxPES4rJmm+GZ
+         sWVya1hhydqjDMe9uJfnCg+yZgFok7bBY9a/K0zZ0KZpAS+FUd0/APmkX623L5ZLEOJd
+         Ouuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796005647; x=1796610447;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JgEBUvuB3EOXY18zFbLjDpAfJN/WWeVIskrK4vutNVg=;
-        b=jxsWfbLgcsc2HJ9vpjHPv4PKT+yp9+1Xga/6lD66nm5+Cp0iwZwdfZroBOTM+iCnOO
-         qbRRt0dItcUu5ypYwGnQrkj1XoEGMLSOeuLM7MVB7ySAz5nkyaefMua757Wdf+El3Q8F
-         QnJTaxkevPfEc7yAVQfIBcPzdHsAVQv7KxX/x5LAGiboSwlJrGCePVIuPueJBW3mtIks
-         O+x9HbmZBA6cnevDmg9dScY4yVMrnD2Adk9qBhSfvrsIp/onsJIFVYyvxUuc1VRVwwnR
-         8F/NPq7G/uhxj+jeKtCj0TgolsEvJP6/cWsEx9m7MZkqZVAhTcaVGpKhG9Hfz90ksxIR
-         dn1g==
-X-Forwarded-Encrypted: i=1; AL+hErHAGrFN0tmsDeD/rHNziE9p4RHT6Z7/BlHfZfmocr7xSdLoLdQNRryTEyrGHfFMJnxJb5xsV+1wReQ/bMHE8FxRnXg=@lists.openembedded.org
-X-Gm-Message-State: APuU4Z9xBTLFWZBwiHDYivnS7jnzW6HCzSZo/n6Vwv3AkNOFo2LHk/72
-	dekeG9533WVhH/nM0cJ41SK/BeERBVClJpFv5IJeWpuDTsi7Zoh+v+XPA7IgGwePYaUZPvNZeua
-	yBMfm7/xCEg0P8LGvmMC3WMBwz8uSLA0=
-X-Gm-Gg: AZFdTZeVrcl0rhtwva6g3YUimOKRzOV/w501cqRQLcrKT2WbmwSdtVmDe6olq2a+PiB
-	Agd2zWrLFwVLKZNicNuW4xJkWEganGvmrt/fnt95m8vR59sbwL10ywS7G15Cn/p8XEr4S6IzssA
-	dqqCv1Qs7ICdFKiruNDSDraFghY6b+XFRj121mvSm/6QnIYSn/5NLN0956qn+OQvUvYPUv6dt3u
-	stsnsvVF0vmN84B5jPdRRRRjacf7f79Mb51NCn6jtL+c6rG55CbisEzk2ZJUpc5Cn74G/pcjSrj
-	ebUD2WIxkeCuRAggkRnrc4VGKrkgqJv5HQZEG7vvIcnKrSFbFUw8SptwsLCjW8jepC9uplu6PMA
-	NIz2piYO6kzeetCPmK4MRIBNM91+pNxd6JrB0
-X-Received: by 2002:a05:6512:39d4:b0:5c1:57d7:d9f4 with SMTP id
- 2adb3069b0e04-5c1bc7b4c5bmr9749953e87.16.1796005646895; Sun, 29 Nov 2026
- 18:27:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796006126; x=1796610926;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IeBOKkMTnQtUvHtFIIdEtBngAvJHalWkyw5WOR6DgS4=;
+        b=tdYhDKvq0ieDNnmGobDe/N5THXNbdifXkkKryMoHMq0rhEt8oE4/Q2AVDcNnUQ7xcD
+         ivOYK1U8R0rzGLp+u1TiONNgAm6KEnqoZ5zHjGxsjsEDsJYYiMD5wqwFrgfefbbUwSZO
+         6KvJDrHzycomZPQWa+9b//LA1lXFLcnlvarNGRfsPTOmMd2alNtbFYkLlR5SzSJxeUaz
+         md2o9AtntoCgcYWo9RZwuzBNzbNfmJ3vPh7jBCgGqT0NNPev5YeA6aaWNBD38bsQBlD7
+         NCOoZXd1PeOob1wiw560tm8HlQuuMIzkMlmhtUN7J3NUZEyf06t4DPSgofkUvPrTNVA1
+         +ujQ==
+X-Gm-Message-State: APuU4Z9z7MXwoH8Kl8mxOoPmcWgGxdMclr33BjzNHzWzDo3iFOx4qRC+
+	yyz8rhAbuo82gOiG9iLFMs5cOQETTpR+8cvNLTqcYVfJLGIp9eeuLZmHRRYxuLsqcHKGw3HPr99
+	ZHMH1yNhSPNoZwKVJtRIRrgPWs0ZFMmNWwLc53GAQXB41ojQot+EeYzkZOgPueUYvzknKC4bqRL
+	HrytH+f2f0rpzuPgfKvHn7idF1PJcc/2iVzGfEmAZYGZBCgYS3mK6JXcqr03o=
+X-Gm-Gg: AZFdTZdPMuSl7KAY84KxJpJzK0VTehOosSfT/zn6RuAx+oRelUH+6hD5KzyYMPfk2jr
+	xeVhxaAuqI6RJT1zyq/babbLA8xyQBQLBE9H5kxWjH5du5hTBUKsJ3Cu08NozD0fCHc8Gf+Ex1X
+	4TiSxXmsJOalLUlJ1CoLH6QvfP7qUWBoR+rkCuRFIedYwJLa5giiVIAlOqKg==
+X-Received: by 2002:a05:690e:13cb:b0:67c:175c:df7b with SMTP id 956f58d0204a3-67df43ce16fmr14000115d50.29.1796006126388;
+        Sun, 29 Nov 2026 18:35:26 -0800 (PST)
+X-Received: by 2002:a05:690e:13cb:b0:67c:175c:df7b with SMTP id
+ 956f58d0204a3-67df43ce16fmr14000101d50.29.1796006125468; Sun, 29 Nov 2026
+ 18:35:25 -0800 (PST)
 MIME-Version: 1.0
-References: <20261129192919.14731-1-tim.orling@konsulko.com> <CAMKF1srfV7Dn+nOP5wr2X24hJBta-xKpP0QqgUArLMie+5s=bA@mail.gmail.com>
-In-Reply-To: <CAMKF1srfV7Dn+nOP5wr2X24hJBta-xKpP0QqgUArLMie+5s=bA@mail.gmail.com>
-From: Tim Orling <ticotimo@gmail.com>
-Date: Sun, 29 Nov 2026 18:27:14 -0800
-X-Gm-Features: Aa3M54pDe8xZJ53eBZGTdIDebFPQKfJBOhC5U9OtsFTE4hXsPnjpv6VGqQAsFbU
-Message-ID: <CANx9H-CWg7G0zzKQajiUJBeoKFWykP6Qo3sNfdGF5QdoRE50bw@mail.gmail.com>
-Subject: Re: [oe] [meta-python][PATCH 00/26] allow building with flit_core 4
-To: raj.khem@gmail.com
-Cc: tim.orling@konsulko.com, openembedded-devel@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="000000000000990e3606617526cc"
-List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 02:27:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133428
-
---000000000000990e3606617526cc
+References: <20261106195125.102739-1-saisireesha.t@windriver.com> <20261117213849.3471324-2-saisireesha.t@windriver.com>
+In-Reply-To: <20261117213849.3471324-2-saisireesha.t@windriver.com>
+From: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 10:35:14 +0800
+X-Gm-Features: Aa3M54rmNsh4l0DK8W8wWOn74kZufjBJTUVJ28dzJmafvOVLdyed-eo2y8jk4bQ
+Message-ID: <CA+s=J=zAc53_MYWBQDMCTb4wPpbhQ8cJHifWE_5g4H-z5v2Hag@mail.gmail.com>
+Subject: Re: [oe] [meta-oe][wrynose][PATCH v2] soup-auth-ntlm: Reject
+ excessively long passwords
+To: SaiSireesha.T@windriver.com
+Cc: openembedded-devel@lists.openembedded.org, Sumanth.Gavini@windriver.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-ORIG-GUID: oq3_J_9n87rAegedsCNVzvhH7faGcm9D
+X-Proofpoint-GUID: oq3_J_9n87rAegedsCNVzvhH7faGcm9D
+X-Authority-Analysis: v=2.4 cv=VaBir1p9 c=1 sm=1 tr=0 ts=6b0ce0ee cx=c_pps
+ a=J+5FMm3BkXb42VdG8aMU9w==:117 a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=yx91gb_oNiZeI1HMLzn7:22 a=NEAV23lmAAAA:8 a=Q4-j1AaZAAAA:8 a=t7CeM3EgAAAA:8
+ a=EUspDBNiAAAA:8 a=OFErwS78zzr7nXF_cHIA:9 a=QEXdDO2ut3YA:10
+ a=Epx66wHExT0cjJnnR-oj:22 a=9H3Qd4_ONW2Ztcrla5EB:22 a=FdTzh2GWekK77mhwV6Dw:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDAwOSBTYWx0ZWRfX5OAr2w4M7haK
+ IH9iJ8/0/WRc0ORVWLByx5Oa7XmjB22T+lOl5ools13JNR7BuzzoB5Ik0kXOwsQ34jkJRyiP3gm
+ YGNVSm75bG2wdm/aYyxYOrO16WAUrv0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDAwOSBTYWx0ZWRfX/NsPZuSPE86h
+ X1RQ8Xp5YKA6srbNJxPff8UJefC/Ght+QRR7mYh7YDNCQjtbm+x2f1wajt+vLNqtd7TUCmvWCDY
+ B8DpYgr+QbOyp16rB/tcevCVHgCoTOIi4PeSHNXKlpzGSjGtkooIa8aCKIfPGzLSAiEwq51eBL7
+ nQAWv7HIIsAb9gCbnxaArl7heq2nqvVEQo5B7Zc3U9B5WnAXlB15N5f6jPjo7X/OCg1Eh6m34Ou
+ 312jnYPHi8MeA+GWbFykz2vUaE88xrGqBQj1BN9UCq5DqMKqEXXH6KSU/ci+4AVHs2FmakyXKIi
+ oIoE68cl7L2ZYn0Jxcep9JEZd5aU+MJt/2ZMwWOtV8ZyPTRywl67iZ76iw+3PxlrHTfS2c1fFND
+ wqsqFx+99/aEA84ls+R7PtaumwqymzJweg1FXwZ3AuBmY3sUdga1WRngNToNy2YKQQrO82hOl/3
+ 0HXRBVQZLCW0rzr/fag==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_01,2026-11-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 clxscore=1015 priorityscore=1501 suspectscore=0
+ bulkscore=0 phishscore=0 malwarescore=0 adultscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300009
+List-Id: <openembedded-devel.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 02:35:34 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133429
 
-On Sun, Nov 29, 2026 at 5:57=E2=80=AFPM Khem Raj via openembedded-devel <ra=
-j.khem=3D
-gmail.com@lists.openembedded.org> wrote:
-
-> Hi Tim
+On Wed, Nov 18, 2026 at 5:39=E2=80=AFAM T, Sai Sireesha via openembedded-de=
+vel
+<SaiSireesha.T=3Dwindriver.com@lists.openembedded.org> wrote:
 >
-> Would you mind rebasing them on top of master-next ?
+> CVE: CVE-2026-0719
 >
-
-There is nothing to rebase? Your master-next has the same content
-as the series I sent, with a few changes in Upstream-Status details
-and of course your S-o-B.
-
-
-> On Sun, Nov 29, 2026 at 11:29=E2=80=AFAM Tim Orling via openembedded-deve=
-l
-> <tim.orling=3Dkonsulko.com@lists.openembedded.org> wrote:
+> Upstream-Status: Backport [https://github.com/GNOME/libsoup/commit/197263=
+5264f1d9ab1823c8b6becf921b4125b513]
 >
->> We have been talking about the python3-flit-core move to 4.x.y since
->> August. I have been working on this patch series for a month.
->>
->> These recipes pin flit_core <4 in their build requires, so they fail
->> to build once python3-flit-core is upgraded to 4.2.0. This series
->> depends on the oe-core series "python3-flit-core: upgrade to 4.2.0, fix
->> recipes that pin flit_core <4", which also explains the approach.
->>
->> Where upstream already has a fix it is backported; otherwise the patch
->> only raises the upper bound to <5, or moves the metadata to the
->> [project] table where the recipe still used [tool.flit.metadata], and
->> the Upstream-Status says whether it was submitted or declined upstream.
->> The recipe fixes also build with flit-core 3.12.0.
->>
->> It includes Khem's python3-marshmallow 4.4.0 upgrade from master-next,
->> since 4.4.0 requires flit_core >=3D4.
->>
->> Testing: all 118 python_flit_core targets in oe-core and meta-python
->> (target and native) build with flit-core 4.2.0. The ptests of
->> python3-arrow, python3-blinker, python3-flask, python3-marshmallow,
->> python3-ordered-set, python3-ptyprocess, python3-tomli-w and tomcli pass
->> on qemux86-64.
->>
->> I do not personally intend to send the fixes upstream. There are simply
->> too many of them and some of the projects are openly hostile to AI
->> submissions. I have zero interest in fighting upstream. If we do find
->> issues in these recipes that are proven to be caused by the flit-core >4
->> change I will do my best to help. If someone else wants to track down
->> patches from other distros or submit them upstream, please feel free to
->> send follow up patches for these recipes to change the Upstream-Status.
->> Otherwise, my hope is that upstreams will either upgrade to flit-core >4
->> or will move on to other PEP-517 backends and avoid the problem
->> entirely.
->>
->> Khem Raj (1):
->>   python3-marshmallow: Upgrade 4.3.1 -> 4.4.0
->>
->> Tim Orling (25):
->>   python3-argh: allow building with flit_core 4
->>   python3-arrow: allow building with flit_core 4
->>   python3-asyncinotify: allow building with flit_core 4
->>   python3-backcall: allow building with flit_core 4
->>   python3-blinker: allow building with flit_core 4
->>   python3-flask-mail: allow building with flit_core 4
->>   python3-flask-marshmallow: allow building with flit_core 4
->>   python3-flask-sqlalchemy: allow building with flit_core 4
->>   python3-flask: allow building with flit_core 4
->>   python3-itsdangerous: allow building with flit_core 4
->>   python3-mdit-py-plugins: allow building with flit_core 4
->>   python3-mdurl: allow building with flit_core 4
->>   python3-ordered-set: allow building with flit_core 4
->>   python3-ptyprocess: allow building with flit_core 4
->>   python3-pytest-freezer: allow building with flit_core 4
->>   python3-python-xmp-toolkit: allow building with flit_core 4
->>   python3-socksio: allow building with flit_core 4
->>   python3-tinycss2: allow building with flit_core 4
->>   python3-tomli-w: allow building with flit_core 4
->>   python3-twitter: allow building with flit_core 4
->>   python3-webargs: allow building with flit_core 4
->>   tomcli: allow building with flit_core 4
->>   python3-cairocffi: allow building with flit_core 4
->>   python3-gspread: allow building with flit_core 4
->>   python3-truststore: allow building with flit_core 4
->>
->>  ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
->>  .../python/python3-argh_0.31.3.bb             |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
->>  .../python/python3-arrow_1.4.0.bb             |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 22 +++++++++
->>  .../python/python3-asyncinotify_4.4.4.bb      |  1 +
->>  ...use-PEP-621-metadata-for-flit_core-4.patch | 43 +++++++++++++++++
->>  .../python/python3-backcall_0.2.0.bb          |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++
->>  .../python/python3-blinker_1.9.0.bb           |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++
->>  .../python/python3-flask-mail_0.10.0.bb       |  1 +
->>  .../0001-Update-all-dependencies.patch        | 22 +++++++++
->>  .../python/python3-flask-marshmallow_1.5.0.bb |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++
->>  .../python/python3-flask-sqlalchemy_3.1.1.bb  |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++
->>  .../python/python3-flask_3.1.3.bb             |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++
->>  .../python/python3-itsdangerous_2.2.0.bb      |  1 +
->>  ..._4.3.1.bb =3D> python3-marshmallow_4.4.0.bb} |  2 +-
->>  ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
->>  .../python/python3-mdit-py-plugins_0.7.0.bb   |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
->>  .../python/python3-mdurl_0.1.2.bb             |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
->>  .../python/python3-ordered-set_4.1.0.bb       |  1 +
->>  ...data-to-fix-flit-core-4-compatibilit.patch | 41 +++++++++++++++++
->>  .../python/python3-ptyprocess_0.7.0.bb        |  5 +-
->>  ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
->>  .../python/python3-pytest-freezer_0.4.9.bb    |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++
->>  .../python3-python-xmp-toolkit_2.1.0.bb       |  1 +
->>  .../0001-Unpin-flit-core-dependency.patch     |  2 +-
->>  ...adata-to-fix-building-with-flit-core.patch | 46 +++++++++++++++++++
->>  .../python/python3-socksio_1.0.0.bb           |  5 +-
->>  ...001-Permit-building-with-flit-core-4.patch | 18 ++++++++
->>  .../python/python3-tinycss2_1.5.1.bb          |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
->>  .../python/python3-tomli-w_1.2.0.bb           |  2 +
->>  ...001-Lock-deployment-dependencies-241.patch | 21 +++++++++
->>  .../python/python3-truststore_0.10.5.bb       |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 24 ++++++++++
->>  .../python/python3-twitter_4.17.0.bb          |  1 +
->>  ...01-Update-dependency-flit_core-to-v4.patch | 22 +++++++++
->>  .../python/python3-webargs_8.7.1.bb           |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++
->>  .../recipes-devtools/python/tomcli_0.10.1.bb  |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
->>  .../python3-cairocffi_1.7.1.bb                |  1 +
->>  ...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++
->>  .../python3-gspread/python3-gspread_6.2.1.bb  |  1 +
->>  52 files changed, 675 insertions(+), 4 deletions(-)
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-argh/0001-pyproject.toml-all=
-ow-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-arrow/0001-pyproject.toml-al=
-low-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-asyncinotify/0001-pyproject.=
-toml-allow-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-backcall/0001-pyproject.toml=
--use-PEP-621-metadata-for-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-blinker/0001-pyproject.toml-=
-allow-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-flask-mail/0001-pyproject.to=
-ml-allow-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-flask-marshmallow/0001-Updat=
-e-all-dependencies.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-flask-sqlalchemy/0001-pyproj=
-ect.toml-allow-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-flask/0001-pyproject.toml-al=
-low-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-itsdangerous/0001-pyproject.=
-toml-allow-building-with-flit_core-4.patch
->>  rename meta-python/recipes-devtools/python/{python3-marshmallow_4.3.1.b=
-b
->> =3D> python3-marshmallow_4.4.0.bb} (91%)
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-mdit-py-plugins/0001-pyproje=
-ct.toml-allow-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-mdurl/0001-pyproject.toml-al=
-low-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-ordered-set/0001-pyproject.t=
-oml-allow-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-ptyprocess/0001-Use-PEP-621-=
-metadata-to-fix-flit-core-4-compatibilit.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-pytest-freezer/0001-pyprojec=
-t.toml-allow-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-python-xmp-toolkit/0001-pypr=
-oject.toml-allow-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-socksio/0002-Use-PEP-621-met=
-adata-to-fix-building-with-flit-core.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-tinycss2/0001-Permit-buildin=
-g-with-flit-core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-tomli-w/0001-pyproject.toml-=
-allow-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-truststore/0001-Lock-deploym=
-ent-dependencies-241.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-twitter/0001-pyproject.toml-=
-allow-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/python3-webargs/0001-Update-dependen=
-cy-flit_core-to-v4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python/tomcli/0001-pyproject.toml-allow-bui=
-lding-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python3-cairocffi/python3-cairocffi/0001-py=
-project.toml-allow-building-with-flit_core-4.patch
->>  create mode 100644
->> meta-python/recipes-devtools/python3-gspread/python3-gspread/0001-pyproj=
-ect.toml-allow-building-with-flit_core-4.patch
->>
->> --
->> 2.47.3
->>
->>
->>
->>
->>
+> Signed-off-by: SaiSireesha T <saisireesha.t@windriver.com>
+> ---
+>  libsoup/soup-auth-ntlm.c | 29 +++++++++++++++++++-------
+>  tests/ntlm-test.c        | 44 ++++++++++++++++++++++++++++++++++++++++
+
+This patch isn't getting applied to recipe.
+
+
+>  2 files changed, 66 insertions(+), 7 deletions(-)
+>
+> diff --git a/libsoup/soup-auth-ntlm.c b/libsoup/soup-auth-ntlm.c
+> index 2d078461..08eac15b 100644
+> --- a/libsoup/soup-auth-ntlm.c
+> +++ b/libsoup/soup-auth-ntlm.c
+> @@ -349,6 +349,16 @@ soup_auth_ntlm_update_connection (SoupConnectionAuth=
+ *auth, SoupMessage *msg,
+>                 return FALSE;
+>         }
+>
+> +       static const guchar zero_hash[21] =3D { 0 };
+> +       if (priv->password_state =3D=3D SOUP_NTLM_PASSWORD_PROVIDED &&
+> +           !memcmp (priv->nt_hash, zero_hash, sizeof (zero_hash))) {
+> +               /* This can happen if an excessively long password was
+> +                * provided, in which case we don't try to hash */
+> +               conn->state =3D SOUP_NTLM_FAILED;
+> +               priv->password_state =3D SOUP_NTLM_PASSWORD_REJECTED;
+> +               return TRUE;
+> +       }
+> +
+>         if (!soup_ntlm_parse_challenge (auth_header + 5, &conn->nonce,
+>                                         priv->domain ? NULL : &priv->doma=
+in,
+>                                         &conn->ntlmv2_session, &conn->neg=
+otiate_target,
+> @@ -439,8 +449,10 @@ soup_auth_ntlm_authenticate (SoupAuth *auth, const c=
+har *username,
+>                 priv->username =3D g_strdup (username);
+>         }
+>
+> -       soup_ntlm_nt_hash (password, priv->nt_hash);
+> -       soup_ntlm_lanmanager_hash (password, priv->lm_hash);
+> +       if (strlen (password) < 256) {
+> +               soup_ntlm_nt_hash (password, priv->nt_hash);
+> +               soup_ntlm_lanmanager_hash (password, priv->lm_hash);
+> +       }
+>
+>         priv->password_state =3D SOUP_NTLM_PASSWORD_PROVIDED;
+>  }
+> @@ -594,7 +606,7 @@ soup_auth_ntlm_class_init (SoupAuthNTLMClass *auth_nt=
+lm_class)
+>  }
+>
+>  static void md4sum                (const unsigned char *in,
+> -                                  int                  nbytes,
+> +                                  size_t               nbytes,
+>                                    unsigned char        digest[16]);
+>
+>  typedef guint32 DES_KS[16][2]; /* Single-key DES key schedule */
+> @@ -640,7 +652,7 @@ soup_ntlm_nt_hash (const char *password, guchar hash[=
+21])
+>  {
+>         unsigned char *buf, *p;
+>
+> -       p =3D buf =3D g_malloc (strlen (password) * 2);
+> +       p =3D buf =3D g_malloc_n (strlen (password), 2);
+>
+>         while (*password) {
+>                 *p++ =3D *password++;
+> @@ -1079,15 +1091,16 @@ calc_response (const guchar *key, const guchar *p=
+laintext, guchar *results)
+>  #define ROT(val, n) ( ((val) << (n)) | ((val) >> (32 - (n))) )
+>
+>  static void
+> -md4sum (const unsigned char *in, int nbytes, unsigned char digest[16])
+> +md4sum (const unsigned char *in, size_t nbytes, unsigned char digest[16]=
+)
+>  {
+>         unsigned char *M;
+>         guint32 A, B, C, D, AA, BB, CC, DD, X[16];
+> -       int pbytes, nbits =3D nbytes * 8, i, j;
+> +       size_t pbytes, nbits =3D nbytes * 8;
+> +       int i, j;
+>
+>         /* There is *always* padding of at least one bit. */
+>         pbytes =3D ((119 - (nbytes % 64)) % 64) + 1;
+> -       M =3D alloca (nbytes + pbytes + 8);
+> +       M =3D g_malloc_n (nbytes + pbytes + 8, 1);
+>         memcpy (M, in, nbytes);
+>         memset (M + nbytes, 0, pbytes + 8);
+>         M[nbytes] =3D 0x80;
+> @@ -1187,6 +1200,8 @@ md4sum (const unsigned char *in, int nbytes, unsign=
+ed char digest[16])
+>         digest[13] =3D (D >>  8) & 0xFF;
+>         digest[14] =3D (D >> 16) & 0xFF;
+>         digest[15] =3D (D >> 24) & 0xFF;
+> +
+> +       g_free (M);
+>  }
+>
+>
+> diff --git a/tests/ntlm-test.c b/tests/ntlm-test.c
+> index dcacd74e..a8b968a0 100644
+> --- a/tests/ntlm-test.c
+> +++ b/tests/ntlm-test.c
+> @@ -685,6 +685,47 @@ do_retrying_test (TestServer *ts,
+>         soup_test_session_abort_unref (session);
+>  }
+>
+> +static void
+> +long_password_test_authenticate (SoupSession *session, SoupMessage *msg,
+> +                                 SoupAuth *auth, gboolean retrying,
+> +                                 gpointer user_data)
+> +{
+> +       if (!retrying) {
+> +               char *password =3D g_malloc (65536);
+> +               memset (password, 'A', 65535);
+> +               password[65535] =3D '\0';
+> +               soup_auth_authenticate (auth, "alice", password);
+> +               g_free (password);
+> +       }
+> +}
+> +
+> +static void
+> +do_long_password_test (TestServer *ts, gconstpointer data)
+> +{
+> +       SoupSession *session;
+> +       SoupMessage *msg;
+> +       SoupURI *uri;
+> +
+> +       g_setenv ("SOUP_NTLM_AUTH_DEBUG", "", TRUE);
+> +
+> +       session =3D soup_test_session_new (SOUP_TYPE_SESSION,
+> +                                        SOUP_SESSION_ADD_FEATURE_BY_TYPE=
+, SOUP_TYPE_AUTH_NTLM,
+> +                                        NULL);
+> +       g_signal_connect (session, "authenticate",
+> +                         G_CALLBACK (long_password_test_authenticate), N=
+ULL);
+> +
+> +       uri =3D soup_uri_new_with_base (ts->uri, "/alice");
+> +       msg =3D soup_message_new_from_uri ("GET", uri);
+> +       soup_uri_free (uri);
+> +
+> +       soup_session_send_message (session, msg);
+> +
+> +       soup_test_assert_message_status (msg, SOUP_STATUS_UNAUTHORIZED);
+> +
+> +       g_object_unref (msg);
+> +       soup_test_session_abort_unref (session);
+> +}
+> +
+>  int
+>  main (int argc, char **argv)
+>  {
+> @@ -708,6 +749,9 @@ main (int argc, char **argv)
+>         g_test_add ("/ntlm/retry", TestServer, NULL,
+>                     setup_server, do_retrying_test, teardown_server);
+>
+> +       g_test_add ("/ntlm/long-password", TestServer, NULL,
+> +                   setup_server, do_long_password_test, teardown_server)=
+;
+> +
+>         ret =3D g_test_run ();
+>
+>         test_cleanup ();
+> --
+> 2.54.0
+>
+>
 > -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
 > Links: You receive all messages sent to this group.
-> View/Reply Online (#133427):
-> https://lists.openembedded.org/g/openembedded-devel/message/133427
-> Mute This Topic: https://lists.openembedded.org/mt/122503420/924729
+> View/Reply Online (#132588): https://lists.openembedded.org/g/openembedde=
+d-devel/message/132588
+> Mute This Topic: https://lists.openembedded.org/mt/122322193/3616702
 > Group Owner: openembedded-devel+owner@lists.openembedded.org
-> Unsubscribe: https://lists.openembedded.org/g/openembedded-devel/unsub [
-> ticotimo@gmail.com]
+> Unsubscribe: https://lists.openembedded.org/g/openembedded-devel/unsub [a=
+nuj.mittal@oss.qualcomm.com]
 > -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
 >
->
-
---000000000000990e3606617526cc
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
-mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, Nov 29,=
- 2026 at 5:57=E2=80=AFPM Khem Raj via openembedded-devel &lt;raj.khem=3D<a =
-href=3D"mailto:gmail.com@lists.openembedded.org">gmail.com@lists.openembedd=
-ed.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"m=
-argin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left=
-:1ex"><div dir=3D"ltr">Hi Tim<div><br></div><div>Would you mind rebasing th=
-em on top of master-next ?</div></div></blockquote><div><br></div><div>Ther=
-e is nothing to rebase? Your master-next has the same content</div><div>as =
-the series I sent, with a few changes in Upstream-Status details</div><div>=
-and of course your S-o-B.</div><div><br></div><blockquote class=3D"gmail_qu=
-ote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,20=
-4);padding-left:1ex"><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=
-=3D"gmail_attr">On Sun, Nov 29, 2026 at 11:29=E2=80=AFAM Tim Orling via ope=
-nembedded-devel &lt;tim.orling=3D<a href=3D"mailto:konsulko.com@lists.opene=
-mbedded.org" target=3D"_blank">konsulko.com@lists.openembedded.org</a>&gt; =
-wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0=
-px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">We have b=
-een talking about the python3-flit-core move to 4.x.y since<br>
-August. I have been working on this patch series for a month.<br>
-<br>
-These recipes pin flit_core &lt;4 in their build requires, so they fail<br>
-to build once python3-flit-core is upgraded to 4.2.0. This series<br>
-depends on the oe-core series &quot;python3-flit-core: upgrade to 4.2.0, fi=
-x<br>
-recipes that pin flit_core &lt;4&quot;, which also explains the approach.<b=
-r>
-<br>
-Where upstream already has a fix it is backported; otherwise the patch<br>
-only raises the upper bound to &lt;5, or moves the metadata to the<br>
-[project] table where the recipe still used [tool.flit.metadata], and<br>
-the Upstream-Status says whether it was submitted or declined upstream.<br>
-The recipe fixes also build with flit-core 3.12.0.<br>
-<br>
-It includes Khem&#39;s python3-marshmallow 4.4.0 upgrade from master-next,<=
-br>
-since 4.4.0 requires flit_core &gt;=3D4.<br>
-<br>
-Testing: all 118 python_flit_core targets in oe-core and meta-python<br>
-(target and native) build with flit-core 4.2.0. The ptests of<br>
-python3-arrow, python3-blinker, python3-flask, python3-marshmallow,<br>
-python3-ordered-set, python3-ptyprocess, python3-tomli-w and tomcli pass<br=
->
-on qemux86-64.<br>
-<br>
-I do not personally intend to send the fixes upstream. There are simply<br>
-too many of them and some of the projects are openly hostile to AI<br>
-submissions. I have zero interest in fighting upstream. If we do find<br>
-issues in these recipes that are proven to be caused by the flit-core &gt;4=
-<br>
-change I will do my best to help. If someone else wants to track down<br>
-patches from other distros or submit them upstream, please feel free to<br>
-send follow up patches for these recipes to change the Upstream-Status.<br>
-Otherwise, my hope is that upstreams will either upgrade to flit-core &gt;4=
-<br>
-or will move on to other PEP-517 backends and avoid the problem<br>
-entirely.<br>
-<br>
-Khem Raj (1):<br>
-=C2=A0 python3-marshmallow: Upgrade 4.3.1 -&gt; 4.4.0<br>
-<br>
-Tim Orling (25):<br>
-=C2=A0 python3-argh: allow building with flit_core 4<br>
-=C2=A0 python3-arrow: allow building with flit_core 4<br>
-=C2=A0 python3-asyncinotify: allow building with flit_core 4<br>
-=C2=A0 python3-backcall: allow building with flit_core 4<br>
-=C2=A0 python3-blinker: allow building with flit_core 4<br>
-=C2=A0 python3-flask-mail: allow building with flit_core 4<br>
-=C2=A0 python3-flask-marshmallow: allow building with flit_core 4<br>
-=C2=A0 python3-flask-sqlalchemy: allow building with flit_core 4<br>
-=C2=A0 python3-flask: allow building with flit_core 4<br>
-=C2=A0 python3-itsdangerous: allow building with flit_core 4<br>
-=C2=A0 python3-mdit-py-plugins: allow building with flit_core 4<br>
-=C2=A0 python3-mdurl: allow building with flit_core 4<br>
-=C2=A0 python3-ordered-set: allow building with flit_core 4<br>
-=C2=A0 python3-ptyprocess: allow building with flit_core 4<br>
-=C2=A0 python3-pytest-freezer: allow building with flit_core 4<br>
-=C2=A0 python3-python-xmp-toolkit: allow building with flit_core 4<br>
-=C2=A0 python3-socksio: allow building with flit_core 4<br>
-=C2=A0 python3-tinycss2: allow building with flit_core 4<br>
-=C2=A0 python3-tomli-w: allow building with flit_core 4<br>
-=C2=A0 python3-twitter: allow building with flit_core 4<br>
-=C2=A0 python3-webargs: allow building with flit_core 4<br>
-=C2=A0 tomcli: allow building with flit_core 4<br>
-=C2=A0 python3-cairocffi: allow building with flit_core 4<br>
-=C2=A0 python3-gspread: allow building with flit_core 4<br>
-=C2=A0 python3-truststore: allow building with flit_core 4<br>
-<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-argh_0.31.3.bb" rel=3D"noreferre=
-r" target=3D"_blank">python3-argh_0.31.3.bb</a>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-arrow_1.4.0.bb" rel=3D"noreferre=
-r" target=3D"_blank">python3-arrow_1.4.0.bb</a>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 22 +++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-asyncinotify_4.4.4.bb" rel=3D"no=
-referrer" target=3D"_blank">python3-asyncinotify_4.4.4.bb</a>=C2=A0 =C2=A0 =
-=C2=A0 |=C2=A0 1 +<br>
-=C2=A0...use-PEP-621-metadata-for-flit_core-4.patch | 43 +++++++++++++++++<=
-br>
-=C2=A0.../python/<a href=3D"http://python3-backcall_0.2.0.bb" rel=3D"norefe=
-rrer" target=3D"_blank">python3-backcall_0.2.0.bb</a>=C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 |=C2=A0 1 +<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-blinker_1.9.0.bb" rel=3D"norefer=
-rer" target=3D"_blank">python3-blinker_1.9.0.bb</a>=C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-flask-mail_0.10.0.bb" rel=3D"nor=
-eferrer" target=3D"_blank">python3-flask-mail_0.10.0.bb</a>=C2=A0 =C2=A0 =
-=C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A0.../0001-Update-all-dependencies.patch=C2=A0 =C2=A0 =C2=A0 =C2=A0 | 2=
-2 +++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-flask-marshmallow_1.5.0.bb" rel=
-=3D"noreferrer" target=3D"_blank">python3-flask-marshmallow_1.5.0.bb</a> |=
-=C2=A0 1 +<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-flask-sqlalchemy_3.1.1.bb" rel=
-=3D"noreferrer" target=3D"_blank">python3-flask-sqlalchemy_3.1.1.bb</a>=C2=
-=A0 |=C2=A0 1 +<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-flask_3.1.3.bb" rel=3D"noreferre=
-r" target=3D"_blank">python3-flask_3.1.3.bb</a>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-itsdangerous_2.2.0.bb" rel=3D"no=
-referrer" target=3D"_blank">python3-itsdangerous_2.2.0.bb</a>=C2=A0 =C2=A0 =
-=C2=A0 |=C2=A0 1 +<br>
-=C2=A0..._<a href=3D"http://4.3.1.bb" rel=3D"noreferrer" target=3D"_blank">=
-4.3.1.bb</a> =3D&gt; <a href=3D"http://python3-marshmallow_4.4.0.bb" rel=3D=
-"noreferrer" target=3D"_blank">python3-marshmallow_4.4.0.bb</a>} |=C2=A0 2 =
-+-<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-mdit-py-plugins_0.7.0.bb" rel=3D=
-"noreferrer" target=3D"_blank">python3-mdit-py-plugins_0.7.0.bb</a>=C2=A0 =
-=C2=A0|=C2=A0 1 +<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-mdurl_0.1.2.bb" rel=3D"noreferre=
-r" target=3D"_blank">python3-mdurl_0.1.2.bb</a>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-ordered-set_4.1.0.bb" rel=3D"nor=
-eferrer" target=3D"_blank">python3-ordered-set_4.1.0.bb</a>=C2=A0 =C2=A0 =
-=C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A0...data-to-fix-flit-core-4-compatibilit.patch | 41 +++++++++++++++++<=
-br>
-=C2=A0.../python/<a href=3D"http://python3-ptyprocess_0.7.0.bb" rel=3D"nore=
-ferrer" target=3D"_blank">python3-ptyprocess_0.7.0.bb</a>=C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 |=C2=A0 5 +-<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-pytest-freezer_0.4.9.bb" rel=3D"=
-noreferrer" target=3D"_blank">python3-pytest-freezer_0.4.9.bb</a>=C2=A0 =C2=
-=A0 |=C2=A0 1 +<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++<br>
-=C2=A0.../<a href=3D"http://python3-python-xmp-toolkit_2.1.0.bb" rel=3D"nor=
-eferrer" target=3D"_blank">python3-python-xmp-toolkit_2.1.0.bb</a>=C2=A0 =
-=C2=A0 =C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A0.../0001-Unpin-flit-core-dependency.patch=C2=A0 =C2=A0 =C2=A0|=C2=A0 =
-2 +-<br>
-=C2=A0...adata-to-fix-building-with-flit-core.patch | 46 ++++++++++++++++++=
-+<br>
-=C2=A0.../python/<a href=3D"http://python3-socksio_1.0.0.bb" rel=3D"norefer=
-rer" target=3D"_blank">python3-socksio_1.0.0.bb</a>=C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0|=C2=A0 5 +-<br>
-=C2=A0...001-Permit-building-with-flit-core-4.patch | 18 ++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-tinycss2_1.5.1.bb" rel=3D"norefe=
-rrer" target=3D"_blank">python3-tinycss2_1.5.1.bb</a>=C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 |=C2=A0 1 +<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-tomli-w_1.2.0.bb" rel=3D"norefer=
-rer" target=3D"_blank">python3-tomli-w_1.2.0.bb</a>=C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0|=C2=A0 2 +<br>
-=C2=A0...001-Lock-deployment-dependencies-241.patch | 21 +++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-truststore_0.10.5.bb" rel=3D"nor=
-eferrer" target=3D"_blank">python3-truststore_0.10.5.bb</a>=C2=A0 =C2=A0 =
-=C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 24 ++++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-twitter_4.17.0.bb" rel=3D"norefe=
-rrer" target=3D"_blank">python3-twitter_4.17.0.bb</a>=C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 |=C2=A0 1 +<br>
-=C2=A0...01-Update-dependency-flit_core-to-v4.patch | 22 +++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-webargs_8.7.1.bb" rel=3D"norefer=
-rer" target=3D"_blank">python3-webargs_8.7.1.bb</a>=C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 25 ++++++++++<br>
-=C2=A0.../recipes-devtools/python/<a href=3D"http://tomcli_0.10.1.bb" rel=
-=3D"noreferrer" target=3D"_blank">tomcli_0.10.1.bb</a>=C2=A0 |=C2=A0 1 +<br=
->
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++<br>
-=C2=A0.../<a href=3D"http://python3-cairocffi_1.7.1.bb" rel=3D"noreferrer" =
-target=3D"_blank">python3-cairocffi_1.7.1.bb</a>=C2=A0 =C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=C2=A0 1 +<br>
-=C2=A0...toml-allow-building-with-flit_core-4.patch | 23 ++++++++++<br>
-=C2=A0.../python3-gspread/<a href=3D"http://python3-gspread_6.2.1.bb" rel=
-=3D"noreferrer" target=3D"_blank">python3-gspread_6.2.1.bb</a>=C2=A0 |=C2=
-=A0 1 +<br>
-=C2=A052 files changed, 675 insertions(+), 4 deletions(-)<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-argh/0=
-001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-arrow/=
-0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-asynci=
-notify/0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-backca=
-ll/0001-pyproject.toml-use-PEP-621-metadata-for-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-blinke=
-r/0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-flask-=
-mail/0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-flask-=
-marshmallow/0001-Update-all-dependencies.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-flask-=
-sqlalchemy/0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-flask/=
-0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-itsdan=
-gerous/0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0rename meta-python/recipes-devtools/python/{<a href=3D"http://python3=
--marshmallow_4.3.1.bb" rel=3D"noreferrer" target=3D"_blank">python3-marshma=
-llow_4.3.1.bb</a> =3D&gt; <a href=3D"http://python3-marshmallow_4.4.0.bb" r=
-el=3D"noreferrer" target=3D"_blank">python3-marshmallow_4.4.0.bb</a>} (91%)=
-<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-mdit-p=
-y-plugins/0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-mdurl/=
-0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-ordere=
-d-set/0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-ptypro=
-cess/0001-Use-PEP-621-metadata-to-fix-flit-core-4-compatibilit.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-pytest=
--freezer/0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-python=
--xmp-toolkit/0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-socksi=
-o/0002-Use-PEP-621-metadata-to-fix-building-with-flit-core.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-tinycs=
-s2/0001-Permit-building-with-flit-core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-tomli-=
-w/0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-trusts=
-tore/0001-Lock-deployment-dependencies-241.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-twitte=
-r/0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-webarg=
-s/0001-Update-dependency-flit_core-to-v4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/tomcli/0001-py=
-project.toml-allow-building-with-flit_core-4.patch<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python3-cairocffi/pyt=
-hon3-cairocffi/0001-pyproject.toml-allow-building-with-flit_core-4.patch<br=
->
-=C2=A0create mode 100644 meta-python/recipes-devtools/python3-gspread/pytho=
-n3-gspread/0001-pyproject.toml-allow-building-with-flit_core-4.patch<br>
-<br>
--- <br>
-2.47.3<br>
-<br>
-<br>
-<br>
-<br>
-</blockquote></div>
-<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-Links: You receive all messages sent to this group.<br>
-View/Reply Online (#133427): <a href=3D"https://lists.openembedded.org/g/op=
-enembedded-devel/message/133427" rel=3D"noreferrer" target=3D"_blank">https=
-://lists.openembedded.org/g/openembedded-devel/message/133427</a><br>
-Mute This Topic: <a href=3D"https://lists.openembedded.org/mt/122503420/924=
-729" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/mt=
-/122503420/924729</a><br>
-Group Owner: <a href=3D"mailto:openembedded-devel%2Bowner@lists.openembedde=
-d.org" target=3D"_blank">openembedded-devel+owner@lists.openembedded.org</a=
-><br>
-Unsubscribe: <a href=3D"https://lists.openembedded.org/g/openembedded-devel=
-/unsub" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org=
-/g/openembedded-devel/unsub</a> [<a href=3D"mailto:ticotimo@gmail.com" targ=
-et=3D"_blank">ticotimo@gmail.com</a>]<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-<br>
-</blockquote></div></div>
-
---000000000000990e3606617526cc--
