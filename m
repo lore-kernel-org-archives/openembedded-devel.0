@@ -1,65 +1,65 @@
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.28766.1796028518733582696
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.28606.1796028523446153224
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 00:48:38 -0800
+ Mon, 30 Nov 2026 00:48:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=pltBiVxV;
- spf=pass (domain: gmail.com, ip: 74.125.82.181, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3869f03af6aso9562810eec.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:48:38 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=H00waOLx;
+ spf=pass (domain: gmail.com, ip: 74.125.82.41, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2053708c88.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:48:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796028518; x=1796633318; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796028523; x=1796633323; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IBbpxMVzhrRU7lFiPTf3v0Xai+h+Ekp0661RHNY6ZzI=;
-        b=pltBiVxVZAE96y6UxCwTbPxWLRzkV2tsJMxaDmntJO3m0SeAk7b9Yi7D7tRk2MOCWz
-         nuQjagiuS9JBWfqZKHixKgOVBiarb8twR62/RGoLAUr9PJmuJXTnRFOw7n164EB/kJU1
-         VX2QYaMO+YO/1DaA2KJ66tqj3Gfcyj7qCFKh1VMqG6I2bmcyon4qJJFXfgHnsIV9f+ma
-         F54Q9e0UBxCTabnMCPj/tTWyFB5sZ4HrtVYz2LiHajpj80siJ//ojtAbbR8GJ3G0E1tv
-         d1RgFWZs5wuRYLj98F4predvdHGKeY1NsBISsZ2AWJMDc9Qx3FqU0EZWM+xu0tFzR7hy
-         yfgQ==
+        bh=cvm+2vqrSoZHcloXqY2+42mptujVb5VcN9bWTA7EUSg=;
+        b=H00waOLx/mIk1jVz0zFLtEYzlVKvGpy6rlGgD+xSrkCQPxrwPMcYxsTznVydKqp5v1
+         Cm/NDxoDEoxOXlkKxhBU69PatKJDvUze06/0V4lAygxrZ/IWL3Y7x1Va66NOQtiQs6Ro
+         gt5Tz/8MP6kxvaqqjnfBomKEctr9KKyzw1rJ2qeiW4ji4fdV0I190c/LfyOtJun6nMh0
+         uxP8LMPApoua8P8PB3eR77RolA+RBY0e6ZUwCTB8MWhdtoanrSpho7F/Cn0Ii/XyFY03
+         zIyo/AhNfXW0VgCLgB4oDXJwLgwgUbSebP+9QEZn9mX7C1NNuad3D010dmejVZvOiMAz
+         RkUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028518; x=1796633318;
+        d=1e100.net; s=20260707; t=1796028523; x=1796633323;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IBbpxMVzhrRU7lFiPTf3v0Xai+h+Ekp0661RHNY6ZzI=;
-        b=VygGslZ5x6+wsexADDXNZV6PI4ScPtBkxPZqZIowaHH1br26nTJeiqrVSck0JD8xhr
-         3YQtY47cD56j6AjkNd8dvj1wpDTsK5ibyRkhFpTh3CQ1KL3jYUBEJOeOgI6j1PqAKZzx
-         4hb/rEOXTA68UdUVCL//5DUT22BuUW9KsV8inCDlnIKNWd4E1YRc9zjKGLd9bhAfZ0+I
-         d8NSkq13QmwSma9NOmyXKOq1fJzaeu4cidPQBg9hcRW4Pc8WxjIvcakanUcVi18cx04K
-         dvsWGHkdVGNb2sWtsest6ogpCA5RZ8h5Zz/qF03FGGaostyBCaqGqbRfd7yZwkShwEbb
-         TOUA==
-X-Gm-Message-State: APuU4Z/poaQqqJ4fxxQssPhWlnL/PKYT/TfLsfUVWfDoqh4U/3E6+VAw
-	J744EBcJDZ3inflFPu8dpzbIzdHfdxqytV8M6evw+VvRsQAr6EXuIcp9EABdBUb2
-X-Gm-Gg: AZFdTZcGYJ9RSPdna+9QtiW4K6gwXmPddZ2XIn68G05Vp8vhiIUyDsbPHw/RpH3KBgW
-	Uo/exnt3ML8xbVCoJd2S6G2ozGXUZ8SfnF9sXZCgLuGLFkCrO9xskcYyL+wV1C1JsqsQwiqRaS4
-	yLp5CP6wNiKns9gNcTasBaEAFN15MQTUl/Y/LI719/uUt0EeJi4keh+sjwwEAnIDH7sYsvkOL51
-	Ex4SCgS0s9Nf/oiM10FyXatCEtPdXtYDuiI410EdRa5DrI9Ww85/NlfHw0pty8loCjOBlYIgOow
-	4//gs6NmaYWoRprnRMkwmz1KuY2vUEQvd2j1pVzaqkg9ozoZ10hJmrWubV5Y6Cm9Dy6+cSw+Vkq
-	heT5xFzIIKJMsWI9WMTocG/xUCYoLxvoKiK3d0/3wpGbgTV22BePqzeHCjSULUGY3QcjbTbggsN
-	0CrICzLAKO3hEUVWQQ2Smtr1yrieHfvp3TcEtCQ4cb2eGIgoK1dvEW6qy1EZAqjZW2ctTtSyjWu
-	3KlIxmg9DZj7d48UETwzU3s2Iv/BPALIZZMhZLJxOgDmnkXAaNCV7QpfR916KOwEnANdLVzSHP9
-	ZQ567CqG5pAgK2/z/754P5ee1sxNikwyw/nqe3pj5G2i+i93gw6NGC1o2DfgpHwUZeHQrbeyVdL
-	t20afJ7mzSOPLwBQyLyQhFKHpqgCMeYoLACNaWd3y/UOs3Y8bpWEI0wXRODMdZtsAqxdF0TkFkz
-	SlM29Vr940p2skfo65KyuSdqjIDVujkSiOOt9xyGG5t6f7RzJY8SFg5DW8S1YjkijKXBxwaGdT+
-	Ol2pA33pDordWwtNgpwf9rDnroUBb5UWX/p1lind4Iemk2EODtTQI/cjflsXpwD1XF/MU4JPubD
-	Su3W7LOLdE6OoLSDcm6oOhdnBQ==
-X-Received: by 2002:a05:7301:2b5:b0:386:b8a7:a195 with SMTP id 5a478bee46e88-386b8a7a885mr22830296eec.2.1796028518076;
-        Mon, 30 Nov 2026 00:48:38 -0800 (PST)
+        bh=cvm+2vqrSoZHcloXqY2+42mptujVb5VcN9bWTA7EUSg=;
+        b=D3nRSsNlVtILvUi7jo13KqeI38FDaropqhEt1tGCWrS0zT7LJL6+grjb14a4iWqQPU
+         CYY1pYhf3TOuiQMg0hjGfOFWOZWfSN5RN+N8hrTIguSaI4gEaVxlbvIc+6avihWqka6k
+         ahSZPMBtrP/y8BA2dbk9W2ZjOceN1OjMNWfekhWsmjs85s/Vae8ai6MSu9dciEpY2QMq
+         RcE3xjn4LJz7E3f34xjZK+BUiMjobLegbJG+E4MJaTrRBscutGyciBBoeWYI4+gzKJC8
+         cTdi+yQl0Kzcyb4DzrromGkAFejGzebYGXsfNRhn1Tjq1TEgHLnkioc1+DZrAwyBzZDU
+         9aEA==
+X-Gm-Message-State: APuU4Z/3xI93RRI0nMrd3qiP8b95IuCDWrhikbZ8qLxQuVD2hOjY9xNP
+	Jtu/AIO//ZfkL5OkCUAr2tNDYnQDl92kcJdidYEcMBD7wgzYXorW/vw+YtxN9sf8
+X-Gm-Gg: AZFdTZdRSljsNQhz5NE8YDO4kAh+AWSQrCfr85DVu3Xm/2UC01Om3O8kLsSS6nX8bjB
+	QpEj1L3ueFHT7/zrH1RmF9aMd2HV2vzX3mmljCKuKCQtBaoTQ2gjXVzvu5skX5xxiUZGBp1n8OV
+	nl3TBoo9mhzY/kfLzfCKSIWre84CyVibHm4FuvstAluzCalHzeaFLWBStnfjZAPYDVSpwK76462
+	242EJXXpdiMGnxnnztKV3sS9DATYK+dSX/6NQc3oDDD+ou59Gzz3Y5dV6227LZahlbmAJungZTB
+	QndRipgv7Pe6PAmEyI2RxL61sgZ2FgtcknTpzXW/WG0KTNXjRbyx0H1jDGNmmIZQjSBK517y4XM
+	VhD112xDY8M6Xyjw5CeO/pB9q1/89s5J08aouiwUTYuSUc0AgMvxZMMIiJA9R9Dx6kgJjfACQja
+	uOWxHbgDz1Ww+r8BAZyn7txtZTWNt1jyoFdXgOukOayJNAZDSFM688W2TSZROomBp4GHxsyTyB0
+	STj8MWfqQuOJG7TSPOxvrWNM6Fn/av6JcKHYAvNjw74sarcA+43lKgT+uHezs06V6WcD6P3dlr3
+	yIKJNwvSQrCsVC8bP6BSd0ZRf6l5lHWZAYdT75j8CAMno1GtjKsBcO7P4/WmbIMyf6eWiDbgnrE
+	1HsVLVtfke04tFPyCIp57bbkBYCHJGwbF79KP0Taeo8eTqSsE2xi6BlxWEKVP+huwbUM1hQIxlr
+	lcbZ9yEHpyNSwawneL9XIT576vz60mke0HwaVu+sigqZg0m8c1wNwXYUa3XmMpTnA1eu0XAM6TB
+	T9/aHMirNiJYFtZQOSSRt48yLcM7t6ne0XL0RKVmFArrHi8SfHTA4+WG7aXOAwLyk+fVD286r9f
+	PHXg
+X-Received: by 2002:a05:7301:6408:b0:383:1bfc:f1c0 with SMTP id 5a478bee46e88-38570f27a56mr30582845eec.32.1796028522778;
+        Mon, 30 Nov 2026 00:48:42 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm122382600eec.11.2026.11.30.00.48.37
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm122382600eec.11.2026.11.30.00.48.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:48:37 -0800 (PST)
+        Mon, 30 Nov 2026 00:48:42 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 12/22] python3-py-ecc: Add recipe
-Date: Mon, 30 Nov 2026 00:48:11 -0800
-Message-ID: <20261130084821.1501209-13-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 16/22] python3-intervals: Remove in favor of python3-portion
+Date: Mon, 30 Nov 2026 00:48:15 -0800
+Message-ID: <20261130084821.1501209-17-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130084821.1501209-1-khem.raj@oss.qualcomm.com>
 References: <20261130084821.1501209-1-khem.raj@oss.qualcomm.com>
@@ -67,57 +67,99 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:48:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133522
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133526
 Content-Type: text/plain; charset="utf-8"
 
-Elliptic curve crypto in pure Python (secp256k1, alt_bn128 and
-bls12_381) from the Ethereum Foundation. python3-eth-keyfile 0.10.0
-imports it for v4 (EIP-2335)
-BLS12-381 keystores.
+The intervals project was renamed to portion, which meta-python already
+provides as python3-portion. Remove python3-intervals and list
+python3-portion and its ptest in packagegroup-meta-python instead.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../packagegroups/packagegroup-meta-python.bb      |  1 +
- .../python/python3-py-ecc_8.0.0.bb                 | 14 ++++++++++++++
- 2 files changed, 15 insertions(+)
- create mode 100644 meta-python/recipes-devtools/python/python3-py-ecc_8.0.=
-0.bb
+ .../ptest-packagelists-meta-python.inc        |  1 -
+ .../packagegroups/packagegroup-meta-python.bb |  4 ++--
+ .../python/python3-intervals_1.10.0.bb        | 20 -------------------
+ 3 files changed, 2 insertions(+), 23 deletions(-)
+ delete mode 100644 meta-python/recipes-devtools/python/python3-intervals_1=
+.10.0.bb
 
+diff --git a/meta-python/conf/include/ptest-packagelists-meta-python.inc b/=
+meta-python/conf/include/ptest-packagelists-meta-python.inc
+index 5e999e6f1a..4ff27c74ac 100644
+--- a/meta-python/conf/include/ptest-packagelists-meta-python.inc
++++ b/meta-python/conf/include/ptest-packagelists-meta-python.inc
+@@ -48,7 +48,6 @@ PTESTS_FAST_META_PYTHON =3D "\
+     python3-hyperframe \
+     python3-inflection \
+     python3-inotify \
+-    python3-intervals \
+     python3-ipy \
+     python3-iso3166 \
+     python3-jdcal \
 diff --git a/meta-python/recipes-core/packagegroups/packagegroup-meta-pytho=
 n.bb b/meta-python/recipes-core/packagegroups/packagegroup-meta-python.bb
-index 376f288db3..7b8b4fe709 100644
+index 7b8b4fe709..5c211766bf 100644
 --- a/meta-python/recipes-core/packagegroups/packagegroup-meta-python.bb
 +++ b/meta-python/recipes-core/packagegroups/packagegroup-meta-python.bb
-@@ -302,6 +302,7 @@ RDEPENDS:packagegroup-meta-python3 =3D "\
-     python3-pulsectl \
-     python3-puremagic \
-     python3-py-cpuinfo \
-+    python3-py-ecc \
-     python3-py-ubjson \
-     python3-pyalsaaudio \
-     python3-pyasn1-modules \
-diff --git a/meta-python/recipes-devtools/python/python3-py-ecc_8.0.0.bb b/=
-meta-python/recipes-devtools/python/python3-py-ecc_8.0.0.bb
-new file mode 100644
-index 0000000000..23600c4fe5
---- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-py-ecc_8.0.0.bb
-@@ -0,0 +1,14 @@
-+SUMMARY =3D "Elliptic curve crypto in python including secp256k1, alt_bn12=
-8, and bls12_381"
-+HOMEPAGE =3D "https://github.com/ethereum/py_ecc"
-+SECTION =3D "devel/python"
-+LICENSE =3D "MIT"
-+LIC_FILES_CHKSUM =3D "file://LICENSE;md5=3D3799286261cc175242ef1b9ef893a6a=
-b"
-+
-+SRC_URI[sha256sum] =3D "56aca19e5dc37294f60c1cc76666c03c2276e7666412b9a559=
-fa0145d099933d"
-+
-+inherit pypi setuptools3
-+
-+RDEPENDS:${PN} +=3D " \
-+    python3-eth-typing \
-+    python3-eth-utils \
-+"
+@@ -192,7 +192,6 @@ RDEPENDS:packagegroup-meta-python3 =3D "\
+     python3-inflection \
+     python3-inotify \
+     python3-intelhex \
+-    python3-intervals \
+     python3-ipaddress \
+     python3-ipy \
+     python3-ipython \
+@@ -289,6 +288,7 @@ RDEPENDS:packagegroup-meta-python3 =3D "\
+     python3-pocketsphinx \
+     python3-polyline \
+     python3-portalocker \
++    python3-portion \
+     python3-posix-ipc \
+     python3-prctl \
+     python3-precise-runner \
+@@ -495,7 +495,6 @@ RDEPENDS:packagegroup-meta-python3-ptest =3D "\
+     python3-hexbytes \
+     python3-html2text-ptest \
+     python3-inflection-ptest \
+-    python3-intervals-ptest \
+     python3-ipy-ptest \
+     python3-iso3166-ptest \
+     python3-jdcal-ptest \
+@@ -511,6 +510,7 @@ RDEPENDS:packagegroup-meta-python3-ptest =3D "\
+     python3-parse-type-ptest \
+     python3-pint-ptest \
+     python3-polyline-ptest \
++    python3-portion-ptest \
+     python3-precise-runner-ptest \
+     python3-prettytable-ptest \
+     python3-ptyprocess-ptest \
+diff --git a/meta-python/recipes-devtools/python/python3-intervals_1.10.0.b=
+b b/meta-python/recipes-devtools/python/python3-intervals_1.10.0.bb
+deleted file mode 100644
+index 9ac3a0d39f..0000000000
+--- a/meta-python/recipes-devtools/python/python3-intervals_1.10.0.bb
++++ /dev/null
+@@ -1,20 +0,0 @@
+-DESCRIPTION =3D "Interval arithmetic for Python"
+-HOMEPAGE =3D "https://github.com/AlexandreDecan/python-intervals"
+-SECTION =3D "devel/python"
+-
+-LICENSE =3D "LGPL-3.0-only"
+-LIC_FILES_CHKSUM =3D "file://LICENSE.txt;md5=3D05f1e16a8e59ce3e9a979e88181=
+6c2ab"
+-
+-PYPI_PACKAGE :=3D "python-intervals"
+-PYPI_PACKAGE_SDIST :=3D "python-intervals"
+-
+-inherit pypi setuptools3 ptest-python-pytest
+-
+-do_install_ptest:append () {
+-	cp -f ${S}/test_intervals.py ${D}${PTEST_PATH}
+-	cp -f ${S}/README.md ${D}${PTEST_PATH}
+-}
+-
+-SRC_URI[sha256sum] =3D "0d26746eaed0be78a61dd289bb7a10721b08770bb3e8076148=
+35f490d514f2a5"
+-
+-BBCLASSEXTEND =3D "native"
