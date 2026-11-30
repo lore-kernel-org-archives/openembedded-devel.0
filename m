@@ -1,182 +1,104 @@
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.36348.1796056346613636447
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.36150.1796056359304109233
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 08:32:26 -0800
+ Mon, 30 Nov 2026 08:32:39 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=frt62/R3;
- spf=pass (domain: gmail.com, ip: 74.125.82.179, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so14463268eec.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:32:26 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Gnrbxhpj;
+ spf=pass (domain: gmail.com, ip: 74.125.82.171, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386b8f2f671so6255516eec.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:32:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796056346; x=1796661146; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796056359; x=1796661159; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EmNCO11LdGsk643y7KBxBNU8pkJzXi6iq3KIrkSSayo=;
-        b=frt62/R3n5xCKCzAjx7OAHsQB8wg8hqn/fER9cchIrGcBZEYUVJbQmVb+i+jFNXBc2
-         lYinwn6WOhfjkytrtAUO1h30Dy1ux1RVFEMtzNFCs8JjHC4e7Y2XxCMadkZzaGpekqY+
-         MMSZNkaWqEzShQ4db9r7i2p+kgMaJklFuIiF0HXD/A+6uB6xVpXShAawqiTHj+KBDvfe
-         WEqiSrbuuC1Hh0qvH9QX22PrNoEUmpU2NMgMgztVVQSpETjT4bUCuRyagQPGM3H9Us6r
-         lYNCy/fBC83EUFhn2+Dzk6UrsLELT6N7d4XJEkvlYQye2njrDjR/A82ND/hDUnU8uO0j
-         rBjQ==
+        bh=GjydwJZgfLq3r8WH2abzu2XrghKXNA0zks60ulMwZBc=;
+        b=Gnrbxhpjepg7XkzDjPZNBFPlDGgVm4FmZa68Jh8ceuPP7bsi6GU7RnpUeR7DBBIpLW
+         daJQfBWiw9MnIDvV5R++7FH169KQybTFrznJEKMgXCZFrsqDBIG79zeAIintiLNuPslY
+         E6/ATV3dUBq6wZwy8xniz2HBrwx+mN7SDzy7APmSSSMGRPukkFAV3yyigo4DTDcO3KbA
+         zPG75EKgLoiCp39y5HNwALkZzty3uBn0yB2tp7pSPVNv3CyljqRMGOsMOuOqMS1TBH8R
+         MM0zq1+pV5Popm6b0DCvIvs+JpvW868UCi2tMGNXM3q54val/NtBwuWvnpdzxlMSzYkD
+         U4TA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056346; x=1796661146;
+        d=1e100.net; s=20260707; t=1796056359; x=1796661159;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EmNCO11LdGsk643y7KBxBNU8pkJzXi6iq3KIrkSSayo=;
-        b=0QVU8+wZghm8p+f5gZZUphvWJC2wwqgwZhPwPqi7osswhLfN692yO8/cJE4CTSN+G6
-         uLMKZgp1Qh8iLV/265qSv620z2/+Fv2whKO0kxDLd2rrKJOtV/1JP8hYxOvg5cClLO8n
-         EVr98Xe8P/73oFs0fldbDB31y8AZeQorUGbGz2oXE/yR0jtHW7rywVtMXHo9wg2Z1nGJ
-         PjmU0wzqbDC6tc+Zr04MBzqYS5yS+QdEPyAnnULpUBBSR2xe4atk3NGKanL0u9LqHEbT
-         w9KIQXWDAo+7n3068ET6+cpMj29zWRkS5mi2GCqEmhKyQkDCLSh79kjyVkwdAUiHXAXI
-         6GYA==
-X-Gm-Message-State: APuU4Z8J9Cw0Ux6GHJfmQ5HnRB3tcUEQFmG3lqzMqZN0sKmu86l6cfV/
-	Hezs3Y6Y4RxwcuZvLGU9r1fhHFTra5UGonrmGromQfiEN50cWndpPLBwSQqTwIyl
-X-Gm-Gg: AZFdTZcS4/WxomWxMZeQ2TSiR/ybc6HrZN9XSX7s16b4xn+xSGKOvtoUL2FADTVhm4A
-	ToAOLbuip6ZC3/+s4shKNNHR593dKe4KDGGgilJZbod7GOKrUoKREdHilyCSrO52d+gj32FPRNC
-	Vp/Ndq0HvjZ4edAYpRAwBEqT7oFLaa6fDR2cJ89Mc9UGPlTo19+RtHgLjUaSTZceBjVPXHV3r9N
-	j3U/xwXg/fSvY9BN0jsOpuuz/a/Eq9MtBEWUr7cxCq9MT7lzMh18htqKoaQSeyWUsoKByd7oJa+
-	s1ET/c5RfA7+2AziClGgo6wKsDvJ2UnqsJYXvE7oHUVA4awg8aDVpQ8h8lVcAVoasnfOeDtFdAX
-	N+jk0DM7bLl5aUDe+51zJkbJJdzYcl/AYM426gifl7OCtmKt2aSKyNQNlRrdoPIr8H0D9dJmILT
-	Vlu2M70pvViC89ASiK7q3CE63UqHgil4up2Ydp86OkH2UHGkIBFJZVtWyl3IPWOgllJ0EdtgjP3
-	nIb/F0C0ponOhmOK0J4naa2k0agampq59gF/xBRuTY0YSd2LYY2ZDQ+uSLT+jeN7Ex7xVP4WWvC
-	FvNODfeVCC+deSVOjYLq35VtOJKBci1l6wBd0CeHfHd83ZqCpB+GwMWiW/ElaVMJ/00D20LuXg8
-	5jfHGMadatHHXlgJSeH8IKJIjhrFge5aQLFvOfnlqlHnaR0agEFCGaDZLcBw45d9hs0Tb2wz4RM
-	grAgCmKQezfzlEsKomc8k37r1KOtpszzxAA5YZd1NFXcmWLGmSt9LX2XDDnktWSmRtKW0U26bkL
-	G8lXwM9myR/HzyJ5EDV7AfN4PisEaGLriaS8pipcicaxgiS09kW1iRpC73nFMDuYp86Q7Y1HPUS
-	xBE0
-X-Received: by 2002:a05:7300:c00f:10b0:386:c3ad:dc25 with SMTP id 5a478bee46e88-386c3adde30mr23027166eec.34.1796056345836;
-        Mon, 30 Nov 2026 08:32:25 -0800 (PST)
+        bh=GjydwJZgfLq3r8WH2abzu2XrghKXNA0zks60ulMwZBc=;
+        b=MfPakdgl5qkXkz0X6QpcTrFDA5BfjjHjGqJxvBPHnaUpgEtoh7ND5yazXb4QuClV2f
+         AOX1gp0J0JmqYyO7IiNoqAxQmiZWNhcbkrzziX4FBjlEtM6QRejA5FDQmOyg/7CrH5J5
+         4xro2GMJM0DrNZAq+qDXdNfPDWaWyM9oS78omu/AFkCQL1FXPuBeRYFZLN/kD95/PGKQ
+         CV80qUGiu9oNEoaXtJRXvqj8dFnt/bbbnUbygucjRlMvx6/gAc8bdwoedi9QLYy8zgjg
+         JDQP9Pb/Vmak9tDCMffsf9jWUo7boKAJ7EN8ZMY8RtR6MDUHkntuznpgD+RFehArfcEs
+         8g9A==
+X-Gm-Message-State: APuU4Z+df1rEFbV4KdPlO5YpCeNOUDVKg1lIMp9qOrNBdrPQtfa3fVKV
+	G4AVOH679bXxdY9G+k20n1Oa+WT1hDi2kE7GQ2WOua0N04x8FOy0BJyewitsfPEF
+X-Gm-Gg: AZFdTZeL0zVZU1N52wH1eGOW7WicTCIBMv6IRX96dKLpxdGfv0I2NS0v2+9ibk/OFMZ
+	iagjKarJwlbp1zUUg5pvkpxwzaxu4oJYFuYH12xOjINorB9z1Moy3gIjjF9XYIfsvEgP27mo11v
+	SFO7/wk57QCypwtA90IBQbI0hkLnx9X/NG5nbgkyIlbQvvapANmbLc3hqrKZjS5HPgv06r8uU8y
+	sC9ZnhcBYnNMillb3NaTqDctyljip4plCbkgqWIjwS0rsQCW+mB3DQtXTaGgVzsDZDwviUtKn3Y
+	YO1lxsEXeliht3OUahV0je+s05TNHxFoHHHci7uW45DAki/upArtrf68OgPioqD1fYakhex0wLy
+	Jf3i9dsSuo2o47Au4KcGvWjHtbFSwXTvhVWjVpAt2Ip78BzpTHddEANSMWy5tHDNWqlicOyzeI3
+	4RYdRYr9eB3MZEitv1YsUYP/Hq4fLZs/CfdyCJlfBebh4q03leF/EdjFBdmu+vHmgmp4cmnDNJS
+	bAyBq+LQYc+gPLm6zvLH6QmF+WgTC/DnaW/Uz8fLBXDQmCTSHrythnex4q20YlS6528WDJIKquX
+	67F/EXzeoWzGYBfW1H+swS5U+zAkfgoiz2XPnMh2gXEf2mgr40vCvKdFcZtsUnETugPZ0J4gJYB
+	xSI3vZaSAG45LFRY+txDWDWP0M5PsniKymvUPbhIJs6Cp9HqG+F9tepX2qOuUUQlx5ZvZqlTuXh
+	4ine8Qe7EYD/9gvJOAokY6iTM0zMqFN6wX5MXbvCqN8AJiNr+jssokKqGEUGWx7TIu9vb5SszTg
+	GuU5ziQxmoiM+penU8/H7YszR3W2cNXDuAAG9ct08KjDTBUmWCiEkpE5/xQ84uG7L1G4RrXq6lv
+	bs0E
+X-Received: by 2002:a05:693c:87d0:10b0:386:b823:d6c0 with SMTP id 5a478bee46e88-386b823dab0mr22622034eec.4.1796056358494;
+        Mon, 30 Nov 2026 08:32:38 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385d2b93dd9sm113622103eec.24.2026.11.30.08.32.24
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm100921455eec.23.2026.11.30.08.32.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:32:25 -0800 (PST)
+        Mon, 30 Nov 2026 08:32:38 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-multimedia][PATCH 3/6] pipewire: upgrade 1.6.11 -> 1.6.12
-Date: Mon, 30 Nov 2026 08:32:15 -0800
-Message-ID: <20261130163218.1629289-4-khem.raj@oss.qualcomm.com>
+Subject: [meta-gnome][PATCH 2/4] libgsf: upgrade 1.14.60 -> 1.14.61
+Date: Mon, 30 Nov 2026 08:32:31 -0800
+Message-ID: <20261130163233.1629471-3-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130163218.1629289-1-khem.raj@oss.qualcomm.com>
-References: <20261130163218.1629289-1-khem.raj@oss.qualcomm.com>
+In-Reply-To: <20261130163233.1629471-1-khem.raj@oss.qualcomm.com>
+References: <20261130163233.1629471-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 16:32:31 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133559
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 16:32:41 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133565
 Content-Type: text/plain; charset="utf-8"
 
-Bug fix release:
-- pulse-server: avoid ringbuffer wrap around and ignore monitor nodes
-  when finding the default source.
-- Fix races in the data loop and thread loop, and a stream crash with
-  reliable output and no buffer I/O.
-- Improve link permission checks.
-- GStreamer, V4L2, ALSA plugin, JACK and echo-cancel fixes.
-- libcamera 0.8 compatibility.
-
-Drop 0003-spa-libcamera-device-0.8-compatibility.patch, a backport of
-upstream 15c4a92cea which is in this release.
+- Fix reading empty OLE2 streams.
+- Fix a crash in the introspection bindings when gsf_input_read fails.
+- Introspection fixes, test improvements and general hardening.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...a-libcamera-device-0.8-compatibility.patch | 50 -------------------
- ...{pipewire_1.6.11.bb =3D> pipewire_1.6.12.bb} |  3 +-
- 2 files changed, 1 insertion(+), 52 deletions(-)
- delete mode 100644 meta-multimedia/recipes-multimedia/pipewire/pipewire/00=
-03-spa-libcamera-device-0.8-compatibility.patch
- rename meta-multimedia/recipes-multimedia/pipewire/{pipewire_1.6.11.bb =3D=
-> pipewire_1.6.12.bb} (99%)
+ .../libgsf/{libgsf_1.14.60.bb =3D> libgsf_1.14.61.bb}             | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-gnome/recipes-gnome/libgsf/{libgsf_1.14.60.bb =3D> libgsf_1.14=
+.61.bb} (85%)
 
-diff --git a/meta-multimedia/recipes-multimedia/pipewire/pipewire/0003-spa-=
-libcamera-device-0.8-compatibility.patch b/meta-multimedia/recipes-multimed=
-ia/pipewire/pipewire/0003-spa-libcamera-device-0.8-compatibility.patch
-deleted file mode 100644
-index 1030d6aaaf..0000000000
---- a/meta-multimedia/recipes-multimedia/pipewire/pipewire/0003-spa-libcame=
-ra-device-0.8-compatibility.patch
-+++ /dev/null
-@@ -1,50 +0,0 @@
--From 15c4a92ceae560a4e8c6c14b8c338db075860a57 Mon Sep 17 00:00:00 2001
--From: =3D?UTF-8?q?Barnab=3DC3=3DA1s=3D20P=3DC5=3D91cze?=3D <pobrn@protonma=
-il.com>
--Date: Tue, 27 Oct 2026 21:28:56 +0100
--Subject: [PATCH] spa: libcamera: device: 0.8 compatibility
--
--Version 0.8 of libcamera has incompatible changes, so adjust the code,
--while keeping compatibility with older versions as well.
--
--(cherry picked from commit 54f2f51f5233026e608f8235f5377b9b473918e3)
--
--Upstream-Status: Backport [https://gitlab.freedesktop.org/pipewire/pipewir=
-e/-/commit/15c4a92ceae560a4e8c6c14b8c338db075860a57]
--Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-----
-- spa/plugins/libcamera/libcamera-device.cpp | 10 ++++++++++
-- 1 file changed, 10 insertions(+)
--
--diff --git a/spa/plugins/libcamera/libcamera-device.cpp b/spa/plugins/libc=
-amera/libcamera-device.cpp
--index 0aeaed855..c6b6106bc 100644
----- a/spa/plugins/libcamera/libcamera-device.cpp
--+++ b/spa/plugins/libcamera/libcamera-device.cpp
--@@ -28,6 +28,7 @@
--=20
-- #include <libcamera/camera.h>
-- #include <libcamera/property_ids.h>
--+#include <libcamera/version.h>
--=20
-- using namespace libcamera;
--=20
--@@ -69,12 +70,21 @@ const char *cameraLoc(const Camera& camera)
-- {
-- 	if (auto location =3D camera.properties().get(properties::Location)) {
-- 		switch (location.value()) {
--+#if LIBCAMERA_VERSION_MAJOR > 0 || (LIBCAMERA_VERSION_MAJOR =3D=3D 0 && L=
-IBCAMERA_VERSION_MINOR >=3D 8)
--+		case properties::LocationFront:
--+			return "front";
--+		case properties::LocationBack:
--+			return "back";
--+		case properties::LocationExternal:
--+			return "external";
--+#else
-- 		case properties::CameraLocationFront:
-- 			return "front";
-- 		case properties::CameraLocationBack:
-- 			return "back";
-- 		case properties::CameraLocationExternal:
-- 			return "external";
--+#endif
-- 		}
-- 	}
--=20
-diff --git a/meta-multimedia/recipes-multimedia/pipewire/pipewire_1.6.11.bb=
- b/meta-multimedia/recipes-multimedia/pipewire/pipewire_1.6.12.bb
-similarity index 99%
-rename from meta-multimedia/recipes-multimedia/pipewire/pipewire_1.6.11.bb
-rename to meta-multimedia/recipes-multimedia/pipewire/pipewire_1.6.12.bb
-index e63fe1ed1b..3e3acacbaf 100644
---- a/meta-multimedia/recipes-multimedia/pipewire/pipewire_1.6.11.bb
-+++ b/meta-multimedia/recipes-multimedia/pipewire/pipewire_1.6.12.bb
-@@ -12,12 +12,11 @@ LIC_FILES_CHKSUM =3D " \
+diff --git a/meta-gnome/recipes-gnome/libgsf/libgsf_1.14.60.bb b/meta-gnome=
+/recipes-gnome/libgsf/libgsf_1.14.61.bb
+similarity index 85%
+rename from meta-gnome/recipes-gnome/libgsf/libgsf_1.14.60.bb
+rename to meta-gnome/recipes-gnome/libgsf/libgsf_1.14.61.bb
+index ea989c1b71..d79acc7988 100644
+--- a/meta-gnome/recipes-gnome/libgsf/libgsf_1.14.60.bb
++++ b/meta-gnome/recipes-gnome/libgsf/libgsf_1.14.61.bb
+@@ -9,7 +9,7 @@ DEPENDS =3D "libxml2 bzip2 glib-2.0 zlib"
+ GNOMEBASEBUILDCLASS =3D "autotools"
+ inherit gnomebase gobject-introspection gettext gtk-doc
 =20
- DEPENDS =3D "dbus"
+-SRC_URI[archive.sha256sum] =3D "83e12c36a099a8a7019bf425e2c24af66eeb2ef587=
+4251e694431a07d9805dae"
++SRC_URI[archive.sha256sum] =3D "59698b8fdf3db2dae03bb492826168dd9073ff762c=
+cc11e980306aabe97087aa"
+ SRC_URI +=3D " file://0001-configure.ac-drop-a-copy-paste-of-introspection=
+.m4-m.patch"
 =20
--SRCREV =3D "4287f31510771fc999f8a58a024c81ca10b8d55f"
-+SRCREV =3D "d3069f761fe7d6e54980d55d59de22ce8cdf6bb4"
- BRANCH =3D "${@oe.utils.trim_version('${PV}', 2)}"
- SRC_URI =3D "git://gitlab.freedesktop.org/pipewire/pipewire.git;branch=3D$=
-{BRANCH};protocol=3Dhttps;tag=3D${PV}"
- SRC_URI +=3D "file://0001-pipewire-compress-offload.patch"
- SRC_URI +=3D "file://0002-spa-plugins-alsa-acp-compat.h-p-is-already-const=
--do-.patch"
--SRC_URI +=3D "file://0003-spa-libcamera-device-0.8-compatibility.patch"
-=20
- inherit meson pkgconfig systemd gettext useradd
-=20
+ PACKAGECONFIG ??=3D ""
