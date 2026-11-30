@@ -1,101 +1,105 @@
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.28563.1796028460442974147
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.28570.1796028469100124584
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 00:47:40 -0800
+ Mon, 30 Nov 2026 00:47:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=ZLS21kAx;
- spf=pass (domain: gmail.com, ip: 209.85.215.170, mailfrom: raj.khem@gmail.com)
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so6368897a12.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:47:40 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=EmcYA5y/;
+ spf=pass (domain: gmail.com, ip: 209.85.210.171, mailfrom: raj.khem@gmail.com)
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so5979822b3a.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:47:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796028460; x=1796633260; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796028468; x=1796633268; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=t9Qhw42PegprpOX/EqMYfKXK6WJtre5Op8Xhmwe84zQ=;
-        b=ZLS21kAxVR/Ynp6f6K1+BncyFccaJ2eib+MgQ/A1eKEuvkspAKpcCbdkeupq1vzggc
-         XxDjSwPb2Y5kXMI/tWvXYZ4p9PxBMAc0+4y+6dXWEcU/HoAVrf7CjJ5CKZTdF06rYf1G
-         sPprLqYyH0yvFWZnOluxpOqW/UG7476MGw1DQoZMvVitG0/SKt1zKUvP5OA0DpZr36bW
-         fUIs99fU4QRMfvZzJ9Mk5rI5aLPOhzwUhFF4CkmBkfItX3FFnWpRMlp1wG11VH4brbnf
-         dY/RWRiMFEIBJAam6TL1WC+F1YgQs4Jb4YibJ7GTHStpkXV62dKdJ/zQK5e0eEUqoLy+
-         5k/A==
+        bh=Z0c2rjFVPvSdLqFTPPGNiHrIAY9CvMgrKkg+d+crKdk=;
+        b=EmcYA5y/gVb/TPxBFbH8ijAeTTmGGWbxwhRhKih59TLq8EIQY3XlD913MkL4xDLokD
+         TP9fDjNbjfx6HCFDuhOHvZ1Li9CshzgDN/ofsCD1J81xHNyCjHhP0Cc04S1seu6hxjHd
+         ws/gcKXpFyoF1U+jQacYCLyxS4Bv2KvE/CWQImrzPUl476z9MRlLwNDCTv1wIr5Y4av6
+         6fE5Ns0AqQkmqHk/rUjRP95g2WLoCTj7Bf51BmY3fi1vv+S3C5mUYfHDZWV4Y042YoPZ
+         4v5kELK/+e/ejVcNslLFaDFVPKcPsRtSqS241+SmuLjWMnl8n09xBbum1UAGuWxGY4pJ
+         VEiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028460; x=1796633260;
+        d=1e100.net; s=20260707; t=1796028468; x=1796633268;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=t9Qhw42PegprpOX/EqMYfKXK6WJtre5Op8Xhmwe84zQ=;
-        b=NpatHqC8ihiWxeCADRrMVDEd4fofmYf/NpFqwXc8eSve4hfnD9KQa/hnl57N/gqESH
-         M4Bx/mjpZcNf1Bs86ZGqKY67bC5zjbtKju4T/D/h98VuHuXumbdDE7goC+lOJqzPz0ry
-         1a5DP9d2HEpthbg8XHKFKi93BXi7CdEEiQRE8epDM2aCUdcXOQIsjral5AWb9EOEc3Bb
-         Y8qscgy1lYeFZ7pLbPAZRsuQ7ReNiDgNzSzCkQ7LfmwTjmryncNzyAQQ8pSh2XqGL6zU
-         a3cn/8qVx6fDT56JE2/h6ThJeLn8N/cCUQi4SMZbCM99AoIu7TCW6yK/YLgkCq2+J0Wu
-         07fA==
-X-Gm-Message-State: APuU4Z+RCkCcQNin26OO57XvJJC/cebqvScl9fv1QGH1bhhwSHo+PoLO
-	W7wdqVhHVt36I0MhWfb01pAL4bFtlieuqoqmW5imhN37VwjQZ1P38u7VvG/RkQVz
-X-Gm-Gg: AZFdTZegh2Q6u4K4DT9q06IEJ0SABXPxyqGX/49BwBh+ikdCze8o+0SZrm5sugVQMzZ
-	iTWJjW1DjHARtWXvF3cE/gdxFiBKbPtdRK4wwzqAxFtvl4KuuwXr9ozJM+8S2tRQXXiRHkIYA9g
-	1wFKQlyG3j5K6kdqO2fYanQxSP+cfFZOQCUne9b3debHru3YrN5cd2Sf1aqBF3wwbgNLscCi9wx
-	HLiqv8m1sZq0U5MuLT27IcfWAMBsqJ4YHSIutubU/FuKiE5Rl7gAgifiOR7J+A4/TiMt7yjZxYJ
-	5mNGLzw6GBWM++rKCXsAlDIGxzP31F+lqUg6rNYxSNt4ZBMeHjMM0GqasuTU24o1y3CJfNkAMwl
-	3OUW5Mg3ZVmnTroOH4GW4CDZBA81KsKqLO5z65PuqnAKCSyTAesQXFaH7vSxiiWSO1+1PR+fZzZ
-	exVUpu5Z3ivVeA5uUW2v+V8u0w+Vm00HZ5dpn7IE2V6gIswAp7V6yOM7gBt6FeSAdePK63TYCt+
-	+/qlFm9KNIQS3UPCDf6SS4xjz+c1c0NNQm/ncVzvoHjv966ytGcCorhJy2Nf7vj9BZTa6u4tf1z
-	CdZp85cUbranLtK1DsYeDk/efW1O3k62htW/+PfaVOyPlTpXXXANThWu6kM2rkbAaxZhfUmus6Z
-	6dutPVt+QHOD8sc/uCZckWpDFfP6mVSAfjaLCoMyYSTgzN9S3DT0h2Exuv2EHKf14fmx/vkQk4T
-	4yoEE/lzhQ2WW/E/lV6nSOegyoOqjz4dUEqTV7vAtyHX806y2qLZsD48KwTHEuN4JaRUrM2Y6mC
-	Zb8GA7lEQEUC20VpK/JOdIg33qRYZJjgiMq0yFa5dEHCYHnIY9GeKxUUTbkVzxNBlgNB/ul5TFy
-	MpuL
-X-Received: by 2002:a05:6a20:244c:b0:3e2:acd2:b94 with SMTP id adf61e73a8af0-4014b564579mr38769905637.35.1796028459822;
-        Mon, 30 Nov 2026 00:47:39 -0800 (PST)
+        bh=Z0c2rjFVPvSdLqFTPPGNiHrIAY9CvMgrKkg+d+crKdk=;
+        b=sqH8ixnp+Wet76cMk1YZl/e23/XGtSdVpAnywNEBAsulxMxtun/MNN8Q1vUoSSk4PY
+         qUX8zHKTzDa+oAbkfoGExbEesIUm3hGu8KXcy5Himh+9TeGvAO+Vj8mJBgeEAuyUzfQr
+         RP4WzZy9OdG/C+X3HN+3FVJHHdhKt4Gu3mGLHkVkxQgMxTB1At5aHGtregyMdImhAEe3
+         Z6fRf0yiLJYRougldSLqFQlIfE0FiYccMcJ4gvdnwpSaXtDAwmqONpCqVyWvx9dG52+U
+         0uy4jTMs6iNlIbj8Q11JfPvxh8wW4SdAi7CVkHfeHrmGDaIgaYn2ZZZ3Ui5BdNCpD6xt
+         PKng==
+X-Gm-Message-State: APuU4Z9gyLy11DE3Nao8eY3a+fhUVwa8lyMZICHj7Z6fdqGeW9R2E3lj
+	nhD30ao7vVViazv9FdOQoUHoP35yowWkdEn2/4J0IvCLPK49afIuEfE0fgzCWGXY
+X-Gm-Gg: AZFdTZdh9v88N1MnxiGUkR4ETi3UfQw1yQ0zmMuLgBQD8I8zd1wowOaozJ7h/csbt49
+	UbH8Uq/l2gLx7jMy2jxJnzQv/KtpKrbriOdsISCOcLnefwuwJsekWJS7Fdwe6GIKdhY1wf1PdfU
+	OKTJ7b2CfR4/Y4rkABdJwuuzVg5lRYUtMLOGUcD80GNfgl031vXoaF/vQpSVD7v/xGasXRus5CJ
+	EnYophrZBJTlUcc6fKilKvmQSARgLV3zYgtEICt/nmvDe1USoQ3zaXaDO5geNbWN3KRaAT1jZNp
+	mKv6DhzIjnlyDpcvS8Y9/j6TbV3DEYUibgflHVDozPtaGtqVEuEeOYaZI/0hlYkJ9Xo4t8Xct+W
+	SapOvRQotTyn5fmlgt5U/PhgSMv2vcVl6X9qjpDpJ1/NQUmiNV+QWFkvc+5L7TqSkk29Ru41Vjd
+	VchdxlkeRY3Tv8e5dZtjciRcHM+VnIZmD1Ujf67MZv2YuUd2EgVdFsVcab/2dSx5gy69J9TdmGt
+	9x4a/I/Btaz+KoZ0abm8eawnOznLruBrvP1DonmCnk0uMYB2Cmr048D9bC89UrH5MJqyAeEAW1v
+	xOZ0reBfj+rQPIdb2v9B7SSFmVH/Hjwo3mpmwOn+uQkGkU1gHan4PmCpAuhPn9Dmj8M2GBDcWkY
+	ywltL9aBSoyz9SaLgKfsgLZO6Zdc53SPzmKERShJcssjSJOGDGWUDtkiXGVID27f1QhkTP2bVUH
+	IqGAFbthI/DbEXunEuhkPeacQOjjeBrxgkJ7o5XKWswMSgqrNCnAz5taFWYbXXD/UeuDg8iFxQ7
+	py8sSIRxiyrfxQSjBSndlHBeBb2Z0nM+sgKmb/R7490YHURFfVgnGztbICzHyEuis1czBqzW/pP
+	o45a
+X-Received: by 2002:a05:6a00:1706:b0:881:236b:748a with SMTP id d2e1a72fcca58-8c87c670aa2mr22739437b3a.16.1796028468461;
+        Mon, 30 Nov 2026 00:47:48 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.47.39
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.47.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:47:39 -0800 (PST)
+        Mon, 30 Nov 2026 00:47:48 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 53/72] libbacktrace: Update to latest tip on master
-Date: Mon, 30 Nov 2026 00:46:24 -0800
-Message-ID: <20261130084643.1500716-54-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 62/72] gnulib: Upgrade 202601 -> 202607
+Date: Mon, 30 Nov 2026 00:46:33 -0800
+Message-ID: <20261130084643.1500716-63-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
 References: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:47:40 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133490
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:47:51 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133499
 Content-Type: text/plain; charset="utf-8"
 
-Move SRCREV from 9ae4f4ae4481 (2023-08-03) to 0b9b49cf4a2c (2026-09-03), 59=
- commits.
+Move to the stable-202607 branch, the newest gnulib stable branch, at
+its current tip, with six more months of gnulib module updates.
 
-Syncs with GCC's libbacktrace: zstd decompression fixes (multiple
-frames, window size, blocks without sequences), discriminator and
-decl_lineno support with MOREDATA, new Mach-O DWARF sections, overlapping
-address range handling and undefined-shift fixes.
+Tested by building the gnulib-native users lftp, poke, augeas and
+gengetopt.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- meta-oe/recipes-extended/libbacktrace/libbacktrace_git.bb | 2 +-
+ .../gnulib/{gnulib_202601.bb =3D> gnulib_202607.bb}               | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-support/gnulib/{gnulib_202601.bb =3D> gnulib_202607=
+.bb} (96%)
 
-diff --git a/meta-oe/recipes-extended/libbacktrace/libbacktrace_git.bb b/me=
-ta-oe/recipes-extended/libbacktrace/libbacktrace_git.bb
-index 6ca8569bc5..be351f474d 100644
---- a/meta-oe/recipes-extended/libbacktrace/libbacktrace_git.bb
-+++ b/meta-oe/recipes-extended/libbacktrace/libbacktrace_git.bb
-@@ -11,7 +11,7 @@ DEPENDS +=3D "libunwind"
- SRC_URI =3D "git://github.com/ianlancetaylor/libbacktrace;protocol=3Dhttps=
-;branch=3Dmaster"
+diff --git a/meta-oe/recipes-support/gnulib/gnulib_202601.bb b/meta-oe/reci=
+pes-support/gnulib/gnulib_202607.bb
+similarity index 96%
+rename from meta-oe/recipes-support/gnulib/gnulib_202601.bb
+rename to meta-oe/recipes-support/gnulib/gnulib_202607.bb
+index c98e146e7c..0e517ac82d 100644
+--- a/meta-oe/recipes-support/gnulib/gnulib_202601.bb
++++ b/meta-oe/recipes-support/gnulib/gnulib_202607.bb
+@@ -11,7 +11,7 @@ SECTION =3D "devel"
+ LICENSE =3D "LGPL-2.0-or-later"
 =20
- PV =3D "1.0+git"
--SRCREV =3D "9ae4f4ae4481b1e69d38ed810980d33103544613"
-+SRCREV =3D "0b9b49cf4a2c9229fc052d6716e1528b2f23e91a"
+ LIC_FILES_CHKSUM =3D "file://COPYING;md5=3Def5bccbf6e492f82800e68bdeab302e=
+b"
+-SRCREV =3D "4a3650d88725e8fda6387fbdbaa0ed98cdca76ce"
++SRCREV =3D "bad518fc4268ca1cdae0a9f5385b2bfd8a0486c8"
 =20
- # The current PV is not a git tag but a README content
- UPSTREAM_CHECK_COMMITS =3D "1"
+ SRC_URI =3D "git://git.savannah.gnu.org/git/gnulib.git;branch=3Dstable-${P=
+V};protocol=3Dhttps \
+ "
