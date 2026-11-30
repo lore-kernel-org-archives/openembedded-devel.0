@@ -1,65 +1,65 @@
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.28716.1796028416797099981
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.28718.1796028419564196888
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 00:46:56 -0800
+ Mon, 30 Nov 2026 00:46:59 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=ZsDwsqWN;
- spf=pass (domain: gmail.com, ip: 209.85.210.182, mailfrom: raj.khem@gmail.com)
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b68e59ab33so7404575b3a.2
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:46:56 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=HbDxxoVP;
+ spf=pass (domain: gmail.com, ip: 209.85.210.175, mailfrom: raj.khem@gmail.com)
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8b32bc605d9so4824512b3a.2
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:46:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796028416; x=1796633216; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796028419; x=1796633219; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lS5csejuB9djv4dYzp2HYp++1Sm6HgCIMehliz4eiX8=;
-        b=ZsDwsqWNXS8t9iOfppft+kC/rZVMXt8ABz8M6vOJmRffs5S8mB1BM7QuFMx7MwxHtK
-         blwft9SCusMgunKTOc4E02QyOLReCW8K0mXCOmkrGtzyquBxSGDoUJXzsIpwwaqie0Jg
-         7MVMrEDtsS4t9uPImKvvnbtGyc/YL5fhCGDmpMhJpMcCXzmO60h0m+FjtKVyQeJClIo/
-         f8h2qj6sLvLAPihASNtMtBppniv37ND9PzfH/GIUJH2eQYPqY0E5akAOONXzQ6Y0BtH8
-         ixvAj07ybAppZN4FpItcr/EuCDW6L5g+g5S8BvW8EfHX5I4pAJ6O8b+JyWm3N014xFkt
-         P+mw==
+        bh=5xoUXoY05Vqi06EFMrOSYWPyupJU2LaTPstFADpm/IY=;
+        b=HbDxxoVPns1QYiVzpS4E76QQSyKNTpaTRAmJKieJQ0YNcmeoQS0Ds3kFhuEeQHL+X3
+         qZdziVjuViODY4YEho4wyoQ/BVfvBNsq3xNdx/2Pj3JjwV5TN97HRuWmgoQWGI5bl1Ms
+         QXA+DWG+aT59M8680hlKJ+Jy5tRBfSo7GgQZBeyA/TJ5XgcXyWtR7TuTc61vqdXQYyup
+         2S59DtV4ZhE/zyIOP9L73cLQG8nQcZUoFv084guDmE2etUelLr+1zUa2jskgfc+xeZ0p
+         eZmtaD13fSL9jLVWXDw9BUipWq7rrziQnRjKB+E85xd4BCzFN8uk9KC5WrRKaHIy40Ti
+         tGIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028416; x=1796633216;
+        d=1e100.net; s=20260707; t=1796028419; x=1796633219;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lS5csejuB9djv4dYzp2HYp++1Sm6HgCIMehliz4eiX8=;
-        b=aXjy9WbgLlQxFtv8HXnR9ZeMAdaO9nJVY5+W/X3DwLC+BFQ6boLiz9l2PVlLr0slFI
-         GXw3yAeX4vIwLJblulSpswbyi2v+t5kCoq14lF+hpaWBWWGTGO1r2SM2MStcu8crboPb
-         0BfgjcP3FQ8GohlAYXdZ/4KwrQW2HxWK0FhZPug0E6o7wZQJBMWGIWWdtbSI2aaJbZv9
-         zLVk03YTYaey1lJsNFwwN84+kL+oneZoe5g1XoAo6AeCQv1QuqLfVohTrfpzn0osX8ou
-         maL4Ra5zuDcf8aVBQA7M6TNvanzogxFdz5TR9C5Ihff9HxOqCJOJ5xLThLWnfqX23uPw
-         Nlzw==
-X-Gm-Message-State: APuU4Z/As4cc374uF4qA1pPLBcpvoFM87xZxS5O8Z/KDqLPvCpgPt6Db
-	oij2ZfvES1r6TJmRELfVGtMq3aAczr0CIHnpXwGx5GrA0R3EWgSSnKEWyoCPVhiM
-X-Gm-Gg: AZFdTZe4X+1XC6JdXy2Yd9Jj90b45oz3EBPfC9VFLBQ+M5e0aAD9Sn2g36sz94UKYPh
-	odOZG5XU3IX6U1fu258+vWnUJ0sIfCJSUnVOe7ryouGf/YUoehoqaqtJh+NYvs4ZusuofQjnMxS
-	+dRYGSI7h0qd96oHmD4E5m8YrBEfpCuU6k90nDy7T9nrveGJYYXqHFNWn6UBPmqXYGvEoJolrmf
-	adcETCCz/CiEFBXplcv3XmnaIyInakTHgPd1gT5bQFqDvf+dCjBuVLYceM1QwaYRaKLyDRwy5XK
-	5NFdFhgnGRk6TKe1Q+TBnbXdtzzhBDvgUHTQuJSOzoOOVEjr69qIwP+E9UOKF5vaw1jhQ1Mbw21
-	fg4AjI6MbLwktmG1CZiSE4LgLu7lntjb31lvLheNJmrPf7t/LhloRwlLhTeR9eNj0LN0UHXECPr
-	fP0xMSQWDlY1oS+q+uhGawvollt+QyxSElRDrAZwENq161fJLFd6oPgN8JT3m13Tjc419rxfgA7
-	P0rugZNQ8WlMoVdMbjr2K+7U7Sfy1nl/MnmlYCJPNXkxjiUjK4i8L2U3/1ykKL8T/0rob9AacOJ
-	KA1uNP8vXLTsLoFYqcMvi+51b7w0CPJMqzSBgnfmDw3A+EwBylzflO2llG+3Im3QWt6lNzNj6h3
-	yJ2u4MXdi2OSgf4sS2h1XuMUQ5MKn/Gwd9cfg5JKhf7ce5m88V62pQuntwqYiESjp7cWNbll+14
-	f9L8gZtJh/cubequdezBxX2Nn8t5GIoJNh0/6dlgfhxPnFBxpXs2s2V6F3SWWgT/hCarU7m2un0
-	7H6zELr7dkAm36usUr0JEOpKVvIzDVJkFMi37+zgFYiBuWaBx8InXYlvhaX77BPNa9JFrMlXmEU
-	r7OW
-X-Received: by 2002:a05:6a21:398c:b0:3fb:61ea:c2a0 with SMTP id adf61e73a8af0-4014b65cf50mr32334666637.19.1796028416164;
-        Mon, 30 Nov 2026 00:46:56 -0800 (PST)
+        bh=5xoUXoY05Vqi06EFMrOSYWPyupJU2LaTPstFADpm/IY=;
+        b=hX+aFiiuQbe61Ci/j4CH5vsjAWQNM0GUE/Q/ciHzrjo3oRfpJN6pd2ztlaDCaqilPx
+         wpF4nIZdUDD4IDgQJ7hC1j0rQ5/ClnadJ0a0VKQBRm1HqFlocLBi00F9MrBVHWEWZBJO
+         fXNDWRwm8L6BVYwhG9zdy2PRP8Uz2SIk0+LUMQnXUZJjlvvqd+nR9RvkaaTrHNYrK5bS
+         81/V55Ic4YQi9pN9D2pIsrWWC7S61XZVFfXNcyJFtgwnea4bcGYIweO+Bvaadg2kSC/x
+         li+8itUnlR64fm0bFQt4sc+GJkVej0o7LjR/gbBizhmP2+OzqwU2E77nTeUT0vEJ+nlb
+         Kozg==
+X-Gm-Message-State: APuU4Z+e3nts1NBNFrNQSFLkD7IttOPuOZ0m0jjg0aa5IOPp+f2TlKiK
+	20DNaa8OQXQrcCAht0SwPpm9hrCAygTjDnUKSVnz22DOlKJTmDk1c3o7Jtyy5oHG
+X-Gm-Gg: AZFdTZf8Sbd9qrRlFB7ErzBNJ82f8gBGwAqKTeLZORbtCZAiQNy5NJOrBcOE/bf7y4e
+	Pv6GZqWfuFBNU7p8iccduSg3Nt0gRc1RMmOD7/sFXumuzmxxFN9qPDiOVCJZxKbtyLo+6GUM3bQ
+	h85lzJ49cnt86XGHeJn1PK++xLJYuuM+TGp9vwm1aWi7OvAueyJGHigPrQmMHB3CbdnOSomClsX
+	raMLZzwV8ZNVjiO1GvxFv9iX5HdOm3D0wREjG7jm+JHUXzqfmH4KCcC+mTc+s9M56wY51bvpF4m
+	O8GMIsaJHffrnUSTgnUWESB3f5nhP6JklfQ/YbWXuqq7pf1QPG0a9Iip6oJ0paYe3z3qAblV60m
+	vOqE8e36DVhB5U62xtuZOoRESJ86WsiAQ/dvp4STfup+AvNmHcitPfSSnBbgd51gXqI+3Ud92Rh
+	erIn208JmGN72Hlb8vmPX+ob2LTc5FhlQIhJUn7cJahLLGqyVXg7CeRf/zXO4KBANkrYvpkOamN
+	uJAWpba4BQDI0dFMdu2KU1oAqwCY1eP2q5lMWMZEFB54Ru/KB5uO2k618RUo9cvd8yoiE2yGlW8
+	IqxeZ9bt/9dtbkZUGJq6dfqhcZYW/8VMgvU1GRzOBe/hZndDmcElBA/BR+aJR/rSfAfqytqH3I3
+	vK2ljLsGnL+34O3sYrde6sasBZB+Vr8xPEzFOTLJZojx5PPSivwc1UL1ERELkkctXYM0vhk3/NG
+	oA5iPw8qN39RZLBAAEQnWf9c72v4TlHoDMfDPRCerZq7RzsNCeKn+hfEuEE2FmFtb/1+OojxsjN
+	t0yrx8xm91+/GLmvazk13MpNlkZYWvLO4h+x0/RBuXHtlsMO49C5x1pOQ0zl+CvtH+7uxQzviG1
+	p9LY
+X-Received: by 2002:a05:6a00:3ccf:b0:89f:feb6:5d5d with SMTP id d2e1a72fcca58-8c87c95b6b8mr31633022b3a.33.1796028418911;
+        Mon, 30 Nov 2026 00:46:58 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.46.54
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.46.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:46:55 -0800 (PST)
+        Mon, 30 Nov 2026 00:46:58 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 09/72] libmikmod: upgrade 3.3.16 -> 3.3.17
-Date: Mon, 30 Nov 2026 00:45:40 -0800
-Message-ID: <20261130084643.1500716-10-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 12/72] libmxml: upgrade 4.0.6 -> 4.0.7
+Date: Mon, 30 Nov 2026 00:45:43 -0800
+Message-ID: <20261130084643.1500716-13-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
 References: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
@@ -67,41 +67,40 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:47:06 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133446
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133449
 Content-Type: text/plain; charset="utf-8"
 
-Security fixes for crafted module files:
-- mmcmp depacker: heap buffer overflow writes
-- xpk depacker: out-of-bounds reads
-- 669, asylum and mtm loaders: out-of-bounds reads
-- unimod v5 loader: out-of-bounds writes and an uninitialized pointer
-  free
+Bug fix release:
+- Fix a potential memory leak when reading invalid XML, a potential
+  use-after-free in mxmlElementClearAttr and a potential overflow when
+  reading real numbers.
+- Fix UTF-16 surrogate handling for U+DFFF.
+- The pkg-config file uses the actual include and library directories.
+- Add Zephyr support.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../mikmod/{libmikmod_3.3.16.bb =3D> libmikmod_3.3.17.bb}         | 2 +-
+ .../libmxml/{libmxml_4.0.6.bb =3D> libmxml_4.0.7.bb}              | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-multimedia/mikmod/{libmikmod_3.3.16.bb =3D> libmikm=
-od_3.3.17.bb} (90%)
+ rename meta-oe/recipes-support/libmxml/{libmxml_4.0.6.bb =3D> libmxml_4.0.=
+7.bb} (95%)
 
-diff --git a/meta-oe/recipes-multimedia/mikmod/libmikmod_3.3.16.bb b/meta-o=
-e/recipes-multimedia/mikmod/libmikmod_3.3.17.bb
-similarity index 90%
-rename from meta-oe/recipes-multimedia/mikmod/libmikmod_3.3.16.bb
-rename to meta-oe/recipes-multimedia/mikmod/libmikmod_3.3.17.bb
-index 54e92721a8..91e1c61434 100644
---- a/meta-oe/recipes-multimedia/mikmod/libmikmod_3.3.16.bb
-+++ b/meta-oe/recipes-multimedia/mikmod/libmikmod_3.3.17.bb
-@@ -8,7 +8,7 @@ DEPENDS =3D "alsa-lib texinfo"
- SRC_URI =3D "\
-     ${SOURCEFORGE_MIRROR}/project/mikmod/${BPN}/${PV}/${BPN}-${PV}.tar.gz \
- "
--SRC_URI[sha256sum] =3D "7b24e41468b0dfe7fae1104ae6a0d7c52e04a65e1851b268c7=
-074e4d06685a53"
-+SRC_URI[sha256sum] =3D "5bc13934eea726d6a8d6494ddce76b5a56a0388c1439bc48b8=
-57e384b164726b"
- UPSTREAM_CHECK_URI =3D "https://sourceforge.net/projects/mikmod/files/libm=
-ikmod/"
- UPSTREAM_CHECK_REGEX =3D "/(?P<pver>\d+(\.\d+)+)/"
+diff --git a/meta-oe/recipes-support/libmxml/libmxml_4.0.6.bb b/meta-oe/rec=
+ipes-support/libmxml/libmxml_4.0.7.bb
+similarity index 95%
+rename from meta-oe/recipes-support/libmxml/libmxml_4.0.6.bb
+rename to meta-oe/recipes-support/libmxml/libmxml_4.0.7.bb
+index 11a16618d5..091d550b3f 100644
+--- a/meta-oe/recipes-support/libmxml/libmxml_4.0.6.bb
++++ b/meta-oe/recipes-support/libmxml/libmxml_4.0.7.bb
+@@ -5,7 +5,7 @@ HOMEPAGE =3D "https://www.msweet.org/mxml/"
+ BUGTRACKER =3D "https://github.com/michaelrsweet/mxml/issues"
 =20
+ SRC_URI =3D "git://github.com/michaelrsweet/mxml.git;branch=3Dmaster;proto=
+col=3Dhttps;tag=3Dv${PV}"
+-SRCREV =3D "874e249a0d3b506e883210b7ceece5316a8489d4"
++SRCREV =3D "799711d2dd3581bb125931abf7154aff33995daa"
+=20
+ # Package does not support out of tree builds.
+ inherit autotools-brokensep
