@@ -1,65 +1,65 @@
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.36142.1796056345517852344
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.36140.1796056344082264259
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 08:32:25 -0800
+ Mon, 30 Nov 2026 08:32:24 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=fGSK08jZ;
- spf=pass (domain: gmail.com, ip: 74.125.82.170, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386ab9ab619so15921935eec.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:32:25 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=wT0FsLNc;
+ spf=pass (domain: gmail.com, ip: 74.125.82.51, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-14394530ec6so5758470c88.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:32:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796056345; x=1796661145; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796056343; x=1796661143; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lRewsprZtp6AkVOPLbVH7tj0Fd/iA8yHQvltyYmRHT8=;
-        b=fGSK08jZyki4Yv1lXJIfJByi/o8m97itsv5xOmkUqDcbaNXiNSRNrAn7na+bhwikWf
-         HPG+rXDZfVVZdKl6JQ5HnT79KarRve1e738iEDkrTf1DVysftmwNy7ngQA35hdWIZPnU
-         bT/n12kT/DPEqWnIdXRv2Tpr0T7tDdvQiDQ7xp/QQQeP2pU+6MHihCdi3tnZ3woDpaD+
-         VGvW/1dAgTGmw/xO/7MhXosOXa0A+PrssXk/aIkSyUeaQ1vgmH43GBpgtapncKyAiGrW
-         WTSE91SPp23Lm/etpmkHapTjSnUAnlj/JBPFAyC9x1CBwOFKp5lyjSbCwPUMid3UAZwb
-         tOww==
+        bh=oYkI0XIOZvUaIG0DB8H2KBu5dzSibhbp92NEW5ZuKuE=;
+        b=wT0FsLNcGwjK28RkPBkGLyQhiv2zo0sbtRubUoX9EEKZ0ourFGTLCcIV/54nkJt8Do
+         MnI3GbjUkFJ3XcRgD4qL1DoB//eB0bgYw5H9d+bltAokLk0OMn4R7WFr0ph56A3l+1ta
+         x7n2qQBLbgriCmJCsIMukJzseG9jB4vszDsAL+B3yN17gZ0oYqKWtrgy+sxMPV1FWadq
+         K/cOKyxxZvEVOdSB+B0P041LAYi+5+TP8IfaYdaluZxUFKjhPiD69Nc/HzfEU4/8eCWq
+         LX6a0Rx3cu/MZ4sv9uRzmrTy/Z0scWtzmadLxAYGCPiFBsBRTAHZbz0nq1TKAAxiaX8o
+         7MFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056345; x=1796661145;
+        d=1e100.net; s=20260707; t=1796056343; x=1796661143;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lRewsprZtp6AkVOPLbVH7tj0Fd/iA8yHQvltyYmRHT8=;
-        b=ZRZHRXoBJSyvOHbV0gHR1CRQzpNHfFd8jBYRqSJ76V7FRw45dyV6+rrO1HYyJuPLik
-         pvviKXpeJKq7U0865KIvtvFwZXRNNShqFC8OnfhX0VL1dTMtp6gWWZjji/5XkpJn3ldc
-         RZWw0nAcWAhDIApjGf0vnVWQnF4fPz8MkcRpBFoLEt6seevpyHLUA0lpIIVkfQ5QEmvo
-         Z9uUuYDpYlEGsKRWp+nkb0EjJFXKcD6aMsXGXpdp4t7HCZwBglz3c2r1lNmpUghKXess
-         OxqqZlqohlDrmxd+AFNXunokqL8/+aNdK3b/vXVtBSiwtuYWBiz9zanVq8CPiXxsJkko
-         vM3A==
-X-Gm-Message-State: APuU4Z9dhvlxxdDwKgkFnPwchmGXlq7s7MqNUdxKfkqCsPHhLh6CB7Xm
-	7wWbv7mSxVSgfl6EHPJURQPzwK7+xoG/fJjvOWiw1xPRW7afIW0Fv0ybM/x4hIiQ
-X-Gm-Gg: AZFdTZfVLo+gDSy3EcHfLsZ52t5jFUl/EPVfP4McOCCaXl/x/IoMrBrdtbjEPdQocQ2
-	ItYdqys9AGGH6GYi2s83RTBW6SWl2WxH8bGWKmrhfHE0EoxzmVCCicxrdD8uT53gUyXiX2APWrF
-	tJDjrGHiOFraXjqGMe9+RwiqPNVok1BJ7xKBC/nxhmiSFXrCS0iw5FlGeB0eITrXtMfIdN8jQHk
-	vKzvWtloTOqgdgyZFzNGUf8oYe44TMg0nJiMKnvGJxA8yVd/XR3/34EvOaGi1UPU//W4rFFFMdd
-	H73Puo2p3B0Ghk4f3RHSPSHy7rNfA6/1utQ/0FWZlw7TciGQh7ykuiFOjfAfzGGZJQ96rNPAtGl
-	kMhCK5fLIONUOPwVJnSS0L0IOYEqF9RzYaoMJaCOhHEMRg9ORsB9FtmzzuYpfyHTv1snJYpaxAH
-	wuxQt1+P1kA4roENmEeiyvClfGXUTN/qHPzwO6Sdx0YGB7UvR5opWhRooAQ1lEF6qO5pVwj3BG0
-	OoHEu9A2rWCwYhChuFfxBI/Ra2qvObKhNxiesWiTk7wnbKuPuvLksQgvDd+6oK4V7yYnUqyNJ76
-	0y1ptAgMijB+NxZmWvhFgQQkpEA4HmOHUDn2V3H4ZR1wpr6pLkxnnFuI4xitgoteNXyu+Ir/p5k
-	9FxwPmfYkGQTY9AfqNfGmh5JgGZJ4y6342J2yWrohp3uvEAy1kZGQQqDuoOVqr/Monv5VSOlxh/
-	/pF37gpwdubOtUCZnXj9xoxcI6CE0Gx09L5ob8e3FdUoP7Gp+8khzkEg++WT++7UlH4uZPLgEut
-	NKYvMGy1n7iuYKv9O2ipMT8gn+MSZqwwRNQGcGQHs/Q5oJYI1dnmurPGRDbxlM2eCHpKZa+vl2L
-	oeQkxA==
-X-Received: by 2002:a05:7301:2e30:b0:376:19bd:2af9 with SMTP id 5a478bee46e88-3856c2c4a0dmr36785257eec.5.1796056344747;
-        Mon, 30 Nov 2026 08:32:24 -0800 (PST)
+        bh=oYkI0XIOZvUaIG0DB8H2KBu5dzSibhbp92NEW5ZuKuE=;
+        b=INqgaQ8D03arsRqqR0Y2HmzrFEQem8z2ZspTdaBwD0jLTI7gjW6u5vwGOCvpNqdCgk
+         ZYgkCadPhZdingMZC61hSc+B8sDqH0/6Z6R53MFMBFFK6ALQ+ivtkWz+y7D5C4tN60kN
+         smEUlUSZE/BISMIV9D+DDH99RiTVMXpXnNB2PvJ/jPajOCabnH8IfxI8t/TVVp4H+6X6
+         z3Efh+qxm2yilExSMkXqmVN7BpCfxf2qYXumbVuuIeJoE89DuKTjPN3nA9IO0iXA2yTO
+         +kSgm1rEAswh4nTV6+jUkq3Rp5RQJNpwj1AWgjbzIOtQb13q6kB8I2R6OdDk2He8k70s
+         NYvg==
+X-Gm-Message-State: APuU4Z99EUPTlRqq1jCp89CLT2cWBAhI5elR/xk8GHSVfSUCdQtZdOjX
+	l35MrErHdtNVqR+CUGur+5bAiHujV1/Dedqqkqw8rbuC23R9EJ18TgbEsiW7/aUB
+X-Gm-Gg: AZFdTZddzrSanG8RoWR1CluZ63JNeYF0hxh322G9dyBVz+uN+6cZvKmI1KFzmgX9Dbp
+	c8KjnE1FlGXjJTS5/g1kvyQqDUF4NnLdiTBh4gckFmj4x/3cHGDJBdKFL0toGFdNB+UoMGSuxOt
+	MqQvs/TFYBnl7eTDxOVGTn9tgBIEK23i45eMY+ntOdt/vkAFtftArTg3Sr1Bo2e3dxMbUQ1ewp8
+	aTX993qInLKxfNEICBP7VnNIin5pPsGbyKQx5RkAhCjcLjFvQDNDWZGcaCgz6VnGo/CbswOBULJ
+	z2TNx2KOhPL3bykSU1/aQchBKyGHO+jZZidZBUkVp97injD2owwpN+S7d2Of+tqg6IABKD3NNi7
+	c/tBmUGtAw4blDkqFjJIN4YH7xyPXRUs3TSkAAP8FSbN1p3PhpyYB/wJE/zyTjd18QgWTW/E8iw
+	y6V7T/7xdiEL/Orp1Y53qXY8OHHdIEMuXmcsO4gmsIq+aCZ/YEsiYMyIF6Sebr7udTJMpTzU4LO
+	6puQ+k8YzjfO967LDYrrfy9VK+I/cpbpajr/8quQaiGq4HxMv3lVUcxYUL+zwv/XOok2DEdd27s
+	+MiyV7FRk3vfrEw8oiIg56ra09m+xvIt62rg8MNk33/siyDiC0sq6OhFgnofE8zZKttEudoXQgJ
+	75Uy4rFmj4yG/ShFa4aTBWSJlIUbeG3VI4QYKTv1jFywodgotbLeGPwRHwjXNh73lqxbqPWUXSP
+	uDDquKeMNUmQryNKC3Kax6wEXL6BXhFuuqjMGzO05+Sx/pMQdLemSs5ewPMkQ1yVcxSPCoZXjnm
+	USn93tTOfXTFof9Rs4fmaY5ckscwk2Aby7ctX823bt7GM1OBjxwwEYNiCkGbA6mpABkheU7AJzp
+	mPTk
+X-Received: by 2002:a05:7301:6e9a:b0:37b:e01b:9f15 with SMTP id 5a478bee46e88-3857025f802mr34384164eec.24.1796056343379;
+        Mon, 30 Nov 2026 08:32:23 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385d2b93dd9sm113622103eec.24.2026.11.30.08.32.23
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385d2b93dd9sm113622103eec.24.2026.11.30.08.32.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 30 Nov 2026 08:32:23 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-multimedia][PATCH 2/6] libupnp: upgrade 22.2.4 -> 22.2.6
-Date: Mon, 30 Nov 2026 08:32:14 -0800
-Message-ID: <20261130163218.1629289-3-khem.raj@oss.qualcomm.com>
+Subject: [meta-multimedia][PATCH 1/6] aravis: upgrade 0.8.36 -> 0.8.37
+Date: Mon, 30 Nov 2026 08:32:13 -0800
+Message-ID: <20261130163218.1629289-2-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130163218.1629289-1-khem.raj@oss.qualcomm.com>
 References: <20261130163218.1629289-1-khem.raj@oss.qualcomm.com>
@@ -67,46 +67,42 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 16:32:31 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133558
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133557
 Content-Type: text/plain; charset="utf-8"
 
-22.2.5:
-- Drop all chunked trailer fields instead of adding them as headers, and
-  fix the framing of UpnpOpenHttpPost() and XML alias responses.
-- Do not free a node name twice when ixml runs out of memory, and fix
-  ixmlElement_setAttribute() on an existing attribute.
-- Wait for device callbacks in UpnpUnRegisterRootDevice(); a failed
-  UpnpOpenHttpConnection() or UpnpOpenHttpPost() returns no handle.
-
-22.2.6:
-- Guard SOAP callback registration with the web server, and fix the
-  build and tests without the web server.
-- The XML parser accepts an empty CDATA section.
+- GStreamer plugin: chunk data as GstCustomMeta, a
+  add-reference-timestamp-meta property, sparse stream support, setting
+  features on a live pipeline, and an ArvBuffer recycling fix.
+- GigE Vision: validate pending acknowledgements, use the loopback
+  interface for local cameras, more legacy-endianness cameras.
+- USB3 Vision: check libusb return values.
+- arv-tool gains a force-ip command; monotonic time is used throughout.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../libupnp/{libupnp_22.2.4.bb =3D> libupnp_22.2.6.bb}            | 2 +-
+ .../aravis/{aravis_0.8.36.bb =3D> aravis_0.8.37.bb}               | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-multimedia/recipes-connectivity/libupnp/{libupnp_22.2.4.bb =3D=
-> libupnp_22.2.6.bb} (98%)
+ rename meta-multimedia/recipes-multimedia/aravis/{aravis_0.8.36.bb =3D> ar=
+avis_0.8.37.bb} (94%)
 
-diff --git a/meta-multimedia/recipes-connectivity/libupnp/libupnp_22.2.4.bb=
- b/meta-multimedia/recipes-connectivity/libupnp/libupnp_22.2.6.bb
-similarity index 98%
-rename from meta-multimedia/recipes-connectivity/libupnp/libupnp_22.2.4.bb
-rename to meta-multimedia/recipes-connectivity/libupnp/libupnp_22.2.6.bb
-index 2b3fb1cea2..afe765fe16 100644
---- a/meta-multimedia/recipes-connectivity/libupnp/libupnp_22.2.4.bb
-+++ b/meta-multimedia/recipes-connectivity/libupnp/libupnp_22.2.6.bb
-@@ -8,7 +8,7 @@ HOMEPAGE =3D "http://pupnp.sourceforge.net/"
- LICENSE =3D "BSD-3-Clause"
- LIC_FILES_CHKSUM =3D "file://COPYING;md5=3D394a0f17b97f33426275571e1592043=
-4"
+diff --git a/meta-multimedia/recipes-multimedia/aravis/aravis_0.8.36.bb b/m=
+eta-multimedia/recipes-multimedia/aravis/aravis_0.8.37.bb
+similarity index 94%
+rename from meta-multimedia/recipes-multimedia/aravis/aravis_0.8.36.bb
+rename to meta-multimedia/recipes-multimedia/aravis/aravis_0.8.37.bb
+index 5404e4c372..c89222987a 100644
+--- a/meta-multimedia/recipes-multimedia/aravis/aravis_0.8.36.bb
++++ b/meta-multimedia/recipes-multimedia/aravis/aravis_0.8.37.bb
+@@ -16,7 +16,7 @@ DEPENDS +=3D "\
+ "
 =20
--SRCREV =3D "6c41983894f343ebaae78dc5f2a1f28581a4f88e"
-+SRCREV =3D "661db97c1a485c0dc2ab464b23ba5156cd9d40c0"
- SRC_URI =3D "git://github.com/pupnp/pupnp.git;protocol=3Dhttps;branch=3Dma=
-in;tag=3Drelease-${PV} \
-            file://run-ptest \
-           "
+ SRC_URI =3D "https://github.com/AravisProject/aravis/releases/download/${P=
+V}/${BPN}-${PV}.tar.xz"
+-SRC_URI[sha256sum] =3D "246deaa0042a387ff1bc00332d0fb80537ce14abde2c28d1a5=
+4c91f17adc51bf"
++SRC_URI[sha256sum] =3D "231d22a63d3f8bcd0aa7868c05210b6ab532ea73a04c969fa8=
+c9c643eff9a60c"
+=20
+ UPSTREAM_CHECK_URI =3D "https://github.com/AravisProject/aravis/releases"
+ # odd minor versions are development releases
