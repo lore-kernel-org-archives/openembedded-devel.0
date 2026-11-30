@@ -1,103 +1,103 @@
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.28536.1796028422670986035
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.28717.1796028417781945853
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 00:47:02 -0800
+ Mon, 30 Nov 2026 00:46:57 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=dCykoszX;
- spf=pass (domain: gmail.com, ip: 209.85.210.180, mailfrom: raj.khem@gmail.com)
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so3959163b3a.3
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:47:02 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=nIjrl08u;
+ spf=pass (domain: gmail.com, ip: 209.85.210.174, mailfrom: raj.khem@gmail.com)
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b66d1a08ccso7102933b3a.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:46:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796028422; x=1796633222; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796028417; x=1796633217; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gxMIf5jF6bnOvE3PA7S7y+EdWsejIrA1pWnv5yLZpk0=;
-        b=dCykoszXq+Xc/odNpmT14fFfyMpa1og6sNcN0skksy1xu5hroyDRYuVojD+gYyILko
-         rhrfo9NRhg9AbfxKLY1E+MCZ05evEDS64/IOgPSVGeIzo5vgz4EyPRgfkkhRrJ+9VsYV
-         ZE/TJyo3RER46JWPFVoKuAafdbEisnu66oC4ffvulXIixfm6uJVZr/67DSoCVnBSbLLS
-         oPuBJaSOkdFn2MSsyCQ+OuX1pVo/V49M0wD13ocfvlh0ZzAg6WcXBiqIKs2k0U7Ispi9
-         QIYdUHVZwgOkHLKG/pkIl3tGRq+FUX9CO31CyRRIOBY5aUt9iltGMtbRb1IugYd4Gc10
-         9EOQ==
+        bh=7KmS5PhljVU8vOJ+rWsFXs/IzNmxQNlUP7OB1vy1LZI=;
+        b=nIjrl08uDSTySMhBmtCrDWvKHp7FyXdx/Fk/mjchfSdsAGdIPsCL8BrFBKzM3IT9OS
+         XMk+tv3EwCA6m/q6q3P+tP0d04PKc/UqRz5XV7VrGPJ5VZT7WeZlpOoFWvv1KlBfaZfl
+         UJcD/o3o6r6p5qpvcxCr6HIrUo1xXdlNgjg+Njs4imzqx4xOFT0YmgxpBw0nWmJ7btNx
+         EcVq6GowprbtDM56DG2/7PZKmPZ+otnuO8KSV2nz1JI8SAn+y3ygspMl2Ficx8cqRx61
+         0N5X1D8eBN4HpwILC/ijKeGpkPzD6piUBGIz6GLDwAUHzM9oyN+X5UUzJsbKQLsrb3da
+         ZXaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028422; x=1796633222;
+        d=1e100.net; s=20260707; t=1796028417; x=1796633217;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gxMIf5jF6bnOvE3PA7S7y+EdWsejIrA1pWnv5yLZpk0=;
-        b=OS6VpCPU+2ZqAgNIBcmo2bYRSSzO0vUZkCK0QTY9ucrNJrTnDl+Xih0aw54r/c8DqB
-         im1FI16mV2ClsLGL4LkXIIqzhGuDM+4guGWaDsy6GlC0B5j9NNfELScVTtC13Ox0DUOw
-         4SGjCRfh1nZxp0r/nbEcJU1etPO5YG0avTAZpqDwxYcLgCvdUy1UKXuMksvWMgJTgf/o
-         dHrIKAr99c0XoHaQVatCQ51uumEDiM2TAvIGPV64ZIvggJCYwTpMEgdbd2Cwe17DwqUs
-         fIIoTd1lAQ3xdypy8tclE0VUDuFSSoI5IxcBZQke6AJoF0ywEXITQOGtSbxvzUrfw/20
-         5Qlg==
-X-Gm-Message-State: APuU4Z+NX5vGMJGlsqMJsfvat3iPrrvCJBUGSynIMbiXE8m4RQWBGHW+
-	abxnZVYJIfKUp1k4HuP+dzRXvwEcjzC0lmVxpioIzAeJN3jc96wzZ3FXtKZEflOq
-X-Gm-Gg: AZFdTZcvaHW3Md2nY2mmuXTW1vxVwrQB6FdhUFkkggenrPYCgx51Ci+xDz/PkrtzBay
-	JubfKaHvc3wb8Ye9oxlLZ6aIb5cMygrl0JqXR6uP6a987/QtPxWW+B+k1OHxeywtKl2mVh1BZA0
-	zUw0PFJMSWABOOPjIhp7awEWAvAmIfcWtxuX1z1JvqO0PGO+Fngu5kCnTqM3JuCT0/49qj33XSi
-	x//vyn5Xt5O88bEc+8763TP6wYuDVDIlFVVlBHyiLHmYuERQYzNnTy/X78s1mVd7lYOz2cPGrMv
-	z1Fru4iSe0IFM51APEzd0H4WJxWujvsosIqtqB0rCyblb8oFp/G/2edEAkOk+19Y1YhmlUGKlJL
-	EDMJVzJx2BNpzzD4qZt/LkxuA4DW+NQeRwFMQDBsV8NiPXTGw3ZWk7A4OvlBZB/YUvAxMsTmW3U
-	QrPHE/1YWO4i48kd6TBu4AEDcrHciGQGiEsJpfUMQGkI3gAY1BGkFhndiUyjhB9y2T+SJ4eMCOr
-	l3yOOQ/sqbrUkY4KoPLYLVCaxwvsa9mrg0Azif1Zg1M4bXvX/DTSFyvCm9frOZK8jyjRbOeX7Wn
-	ofsSUoRzVf1dTYLZWOLdASMPNNUynMF7l2qA/DTik5OFLJWMHeMCWACez76RQkQMWKqob5tYnI6
-	uBVuKLelVQWrqP0AQ6S2V+y3cEj4cEpAz8uUT7+30thfdm30jSyAr6C1Xrwe8nEikif/qPoHOfn
-	H8rQpX3S+/WK3QDLtm/Ia8sbsMtxeFjojYTpgCGcr58kU/czp1nTktK4Y4xMEj8FqN7RC6AlQi0
-	If8qZyzokV6SVZOun9U7ryTJ19Mnq6YI8Bi5aXcHZY7xBKfbPsKEf/ZOWrUh26KnjiAzkFS+goS
-	9sY+
-X-Received: by 2002:a05:6a20:3ca2:b0:3f8:99b4:bef7 with SMTP id adf61e73a8af0-4014a17aa7emr39831492637.7.1796028422015;
-        Mon, 30 Nov 2026 00:47:02 -0800 (PST)
+        bh=7KmS5PhljVU8vOJ+rWsFXs/IzNmxQNlUP7OB1vy1LZI=;
+        b=xJ5wHzrY30vJud1tpvoE0dUUplEh72W6IXOWB7V21x90Z6BPA/T8D6InkRbqZej6O1
+         XbSbYV0fUP2kuRFSMV9EfMyqSLFNla33vUAbN2zaXjJ5dnE74Ps+VMCfNwl4otzvSQKu
+         01LNkdiyP2masXQO6Jg+0H15BNIwP5H5LbUHIjyBB23egXbxkFmyHUplzzEcldTE7NJ5
+         E9bKBR5PIyEZUrEPz4OTO80LhfA+vo1144c4ztfcecxTlLBCkT2gvxADh5//JO757b6B
+         /3/cJ+z0cCfZ2g78tHZSQ4xcnwpMN0uDlzlDUFbd2Tt05xdhgufQDHALCCUX71wQbHoz
+         XOQA==
+X-Gm-Message-State: APuU4Z8LHi7WjXJi9LY6A1PQ3UISCntnt8jA97hR0Vr8NL1RnDEoOeTv
+	WIYqD+fl6iR7sotC9Rl4MHjqGNasbqWq76IHTKFIxUKHeohIndhJc/nIWDlHtevx
+X-Gm-Gg: AZFdTZdgk6pqhOHvmlNj2dCtNGWYfxzqSZUmWQngZXbee9/O3Y3Bi4AwzFOfxagItih
+	wIioy1OgNykKItYmog1NH0C9EblFAMJFuiuTOFg7zAjcpawBeJu6zbJUwT+EuVMKKa4ryt5V1yb
+	peIXzsDH8FGTRRrV4SuJCiPtQB+O46ViwaoH2ChUGqFME5qr2faAhh0715xUzfn15gVePS1R23v
+	kXXzgOgfBUY7Slmlex7ZZ09whO94d0+Z684+qXr0dm+0KU+pApu8DOvt+RK/48UHllrvkuyMbE0
+	oAr8nMRqXRoOWhuweyL4h2Dhi7X8W2xh2pA2pU0n80j8T8z2yAwqW4vi12pxLdq5HHvigVYLoM+
+	/Ufj/tlK41ylxUdn9EGzWm2EWrmz2UObsXENGhep9wAZ40lnd/n1bm61/uBn3c2ZJYuQCkyW8UL
+	BZVWChSh0E3Ik06V/Lv4L4nywCGP8fGbm9wipZsfaEp2voOnJo0uV6qZiQv96eA7yzUbVvfjFjz
+	NoF0Xda/E8NUsRENhIUCdGV4X34yXTdegFC/qzSMUfqKel+HRY7sRGQHqekaRNc4urzq16NeRv8
+	pvF+De3ubITDPR0fyPvdj+HQAiL6JiZH8dj4UzFHT7Z4IEIJXdhSJuTCRNF9RQtB3Nm2whXmiyY
+	TJ8lhaG0brL52VVwQg5RtcsFqWYgHELK4zcrzx+VEWlV7JO5JqclnT+vu7zQbn+np59TSjQsokO
+	4IDLxeMp/bgg3PwFLAzsHXZD332QVzCVrr1ntvgC2wDIwflUzf7orAyvx0c8VcyzxFjK6Fd18qQ
+	jd8a+Qw+W8iFtgMEO/2U6a3jLlicS4PRxKYirKz9l1E/fACohfp55VIQOLNG/t8RnDxZTZERhEv
+	vqyupCAvBV1ZCbmVZ+sivvE+Jw==
+X-Received: by 2002:a05:6a00:b80c:b0:873:f7a4:433f with SMTP id d2e1a72fcca58-8c87beac95dmr31790847b3a.26.1796028417072;
+        Mon, 30 Nov 2026 00:46:57 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.47.00
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.46.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:47:01 -0800 (PST)
+        Mon, 30 Nov 2026 00:46:56 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 15/72] libtsm: upgrade 4.8.0 -> 4.8.1
-Date: Mon, 30 Nov 2026 00:45:46 -0800
-Message-ID: <20261130084643.1500716-16-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 10/72] pdfio: upgrade 1.6.6 -> 1.6.7
+Date: Mon, 30 Nov 2026 00:45:41 -0800
+Message-ID: <20261130084643.1500716-11-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
 References: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:47:05 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133452
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:47:06 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133447
 Content-Type: text/plain; charset="utf-8"
 
-- Fix missing NULL checks, a missing SHL_EXPORT and an out-of-bounds
-  read.
-- vte: XTQMODKEYS is no longer interpreted as SGR 4 underline, and mouse
-  tracking, motion and encoding modes are kept independent.
+- Security fix for PNG tRNS chunk processing (GHSA-556p-f65h-4xv2).
+- Fix copying of null values in arrays and dictionaries.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../libtsm/{libtsm_4.8.0.bb =3D> libtsm_4.8.1.bb}                 | 2 +-
+ .../recipes-printing/pdfio/{pdfio_1.6.6.bb =3D> pdfio_1.6.7.bb}   | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-graphics/libtsm/{libtsm_4.8.0.bb =3D> libtsm_4.8.1.=
-bb} (95%)
+ rename meta-oe/recipes-printing/pdfio/{pdfio_1.6.6.bb =3D> pdfio_1.6.7.bb}=
+ (90%)
 
-diff --git a/meta-oe/recipes-graphics/libtsm/libtsm_4.8.0.bb b/meta-oe/reci=
-pes-graphics/libtsm/libtsm_4.8.1.bb
-similarity index 95%
-rename from meta-oe/recipes-graphics/libtsm/libtsm_4.8.0.bb
-rename to meta-oe/recipes-graphics/libtsm/libtsm_4.8.1.bb
-index 66f1a11a2b..d858e3657c 100644
---- a/meta-oe/recipes-graphics/libtsm/libtsm_4.8.0.bb
-+++ b/meta-oe/recipes-graphics/libtsm/libtsm_4.8.1.bb
-@@ -22,7 +22,7 @@ LIC_FILES_CHKSUM =3D "\
- DEPENDS =3D "xkeyboard-config"
+diff --git a/meta-oe/recipes-printing/pdfio/pdfio_1.6.6.bb b/meta-oe/recipe=
+s-printing/pdfio/pdfio_1.6.7.bb
+similarity index 90%
+rename from meta-oe/recipes-printing/pdfio/pdfio_1.6.6.bb
+rename to meta-oe/recipes-printing/pdfio/pdfio_1.6.7.bb
+index 4858b009a1..749acae3c0 100644
+--- a/meta-oe/recipes-printing/pdfio/pdfio_1.6.6.bb
++++ b/meta-oe/recipes-printing/pdfio/pdfio_1.6.7.bb
+@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM =3D "file://LICENSE;md5=3D3b83ef96387f1465=
+5fc854ddc3c6bd57 \
+ DEPENDS =3D "zlib"
 =20
- SRC_URI =3D "git://github.com/kmscon/libtsm;protocol=3Dhttps;branch=3Dmain=
-;tag=3Dv${PV}"
--SRCREV =3D "ef2365d0f9f1a370d721a82470d69c3646fe97f0"
-+SRCREV =3D "88f335f02f8706054e3ac073f9e8629b079338ab"
+ SRC_URI =3D "${GITHUB_BASE_URI}/download/v${PV}/${BP}.tar.gz"
+-SRC_URI[sha256sum] =3D "be9790ff2e9f0b7052fca8e96f2fdb6ebac903910e7ed8e2d1=
+de4b1e55a40a23"
++SRC_URI[sha256sum] =3D "4ca478ed8399ec0176b7cb849fd9c368305f357a985d44301d=
+669170496e432a"
 =20
- inherit meson pkgconfig
+ GITHUB_BASE_URI =3D "https://github.com/michaelrsweet/pdfio/releases"
 =20
