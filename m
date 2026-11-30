@@ -1,195 +1,104 @@
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.36120.1796056316465671695
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.36333.1796056317723621920
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 08:31:56 -0800
+ Mon, 30 Nov 2026 08:31:57 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=PGqHliA5;
- spf=pass (domain: gmail.com, ip: 74.125.82.51, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b563e32936so6247686c88.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:31:56 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=XwgjcoiI;
+ spf=pass (domain: gmail.com, ip: 74.125.82.52, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b546061d58so4530964c88.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:31:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796056316; x=1796661116; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=a9Dk2/lex8CLzOCasyY9T542zCNPzPfHQhmkEvezESc=;
-        b=PGqHliA5k22mjpboQWEtl25FYuF4XiROyXtWQhEJqWgZl5IoCTWEdT3U66cOHoPcRw
-         O1z6vR4HlavXB8439Wlezb2dihvr3K/MResc31fWM0tcjiU8Ar4zqx+0DDKm5lxpPB+M
-         NipsdxMK5ni27LGdmruPMbhAmQJT0Dw9N0E87uQGsxpPLU7Lojw5eAnM4NJp8DWU8vTM
-         G0XIRf2oJZHdhD65bqZ3XiINuaFNQxw5cOo8jcYSmB3/sT7PyqQXwAjsPJbbbEn8IO7P
-         FErLEEvIjQsg/3vq4x1XX0srEXw52krgYSwsfZhg3/zXG3QQ4CAOc1EgDLdsFCvYoO5V
-         9rRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056316; x=1796661116;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796056317; x=1796661117; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=a9Dk2/lex8CLzOCasyY9T542zCNPzPfHQhmkEvezESc=;
-        b=CmVbD7hvD2bxxEXq8Ze/aAMMAagCkPy+97QE2cMiHmGS5E3K4rb0Lj8MgAWX/qGe1w
-         lkyhinDYp043FXldL2DudS/VUzgiHMRxUF0A7CC0OCtUteWuzZUvBXDTP+d6ox1oRXOR
-         AbH99PrBQM1muPBXnY/mjmssqH13mrkRViQFkyv/NJ1+4tiCl3LN+1Dz0L1vJ8JBTGw5
-         lW0FFmz6UfY4h1eGpQTgqEeJ/XhSecSvINe4ZLLFYekew1F6XpfEa3Ml66ZwWTXUIncY
-         JK9CA6gNml7nzZi4zGNJWGO5bKBKDsK9kM2OEskobx62JzaLMtfnfKNpTIyV9kz7Wu0d
-         JYhQ==
-X-Gm-Message-State: APuU4Z/Rk/gncfuE+qfNPh8JWVaKQirElLfIKBDlrLYkAN2UemZ89U+q
-	E8z+j1q29KXL4Enqn5kyn4Cdv47FxWVrMSuUvLnX7aJt8w/xs9RNsaxe9FkaaCUI
-X-Gm-Gg: AZFdTZepWt6c+hTNwDiTivjHIgeeWwsPxBcUoaIISogsK2qkqd/RU3UhcPerJHCFT7q
-	KPwu92fiuH0FHVbxGtGJ5pbZpHPCo7L3/sJzWJ6vFXnehmSxMS4K/DWWqDlMwYgmXCtBFEkBFMw
-	iyR7JUCn567muxKQZs7eGNDjO/sm2M+BRnLLKtjZT4x3P3kZQ1VCHMVCPNFvDJACJAWFlHKTt1/
-	blNYC0PjARqXhUMD9tjFV8rG5AqTkIs207aTRsi6snCosJz7t4Hmutf82tcX6v4VKDX/z07aBMG
-	7z7FA/bf5r8U2L0g22xUT7Nk4W3uptfbydLK65iV2GrArp7LTH09di+d97T6vmi+yD0RCH3P4Lb
-	IM/z189o/ozlcvpBGIw1wOnyt5i50mmHet2I7zh+44YTR+ZQd9yX6U8ZD0jvlHp9AvoCKW0NVe+
-	FGCa7j3WHnu1N+NPvYgsExtbhJI1S40Mhh116AAWBSMxZvZ1pDJlxWdiQX51YtgzzcOesU8XmwF
-	kLal6ElaNAPH/hl+QyV58y5fxZhMyou0W7aMXRaYAVps9DI1J4KcUCInEhLn6jd5cG65pJOmBlb
-	8cAF5kYRvmIfHqIanhVrwEjUq3EeJ/D41xAd+HR2pEbN+1sSjeLN3AE3rD6OIILrdyGHFF60ZgU
-	04gHCpbkKGS3owKIFYzHV4dEJzeVveR7pWhol3jFxXGf7qDBAvX+lT58qlO4AIdwhr25PwjTfmS
-	ETI7rSIzbmpmtIo5SDbS9np0Y4IJ2kJi3kZ3X7FINsivpDQPIRpdq+bxceZa6Ko/fx3krlkO/Io
-	vmwTzVmgwzS6TCweCF9swX7ggJYiBFPnKzvQxwGGr0N+4DI3aUkAhICT0MLlsBXkQp+bRkamFR2
-	WC7U
-X-Received: by 2002:a05:7022:e882:b0:1b5:481:ff0f with SMTP id a92af1059eb24-1b55692fd20mr34331925c88.32.1796056315512;
-        Mon, 30 Nov 2026 08:31:55 -0800 (PST)
+        bh=gmr/4ipOL8Letu4N25O8IQ9TrpMa0nSODzMR8QJ2QO0=;
+        b=XwgjcoiI+kxDlVDr7A9rAESHnjx9VCL1+dh5wmeM+KZBvTwKJUK2Fx/emJqbNqUqe1
+         2516hK4UMrLQY4m5fXBh8oWIlTf2KQ0QXQG+NlX8P+hQoMnYrPgXYvrPne5hywrM/PzI
+         uEZa1p2uB1IcJirOSWeZHKlTWb/qGGlJoc26ErYOmkTsuUo0cA/OYG9sU/ckFi3+Dzbc
+         73xMtxhg8powD1Shgq58lns53uUQsmVYBb9AYFBQuEUHk0X0Maqf+YfB8AMeQwaG7xpU
+         96y5dv5lflvIHyQq6LKXpphplr1J0TMrQex/pKM8P8z9cTNoYeinbkNKp8CA8djFrqM8
+         bgLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796056317; x=1796661117;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gmr/4ipOL8Letu4N25O8IQ9TrpMa0nSODzMR8QJ2QO0=;
+        b=AKgzwGTHcKFtMKn6t6mA2LH8rQLJcFek5uzOBhBE8oK9bxr7/QoqmFfm03g3/YXKaT
+         tQfRbu7Dy75+yZvanPcQnZc259FrQ9wFa/1oyIDxIYQI6zPJ3UPsFv2aFHDN+wHyu1tF
+         kLUOQRhcdxYQ4DHH5GGAFhN3F4ExPVAvggfl2+STWOLfULN4PXAeWmLJi73aQ4FB9vCn
+         pR1rglF+Y4tgqwO16TNoOZQO8O16UoyQjHK3q97KUjfYTybfR4ZnDMVi3wv5Y+FqhF11
+         qpoYzNB1v948vBNZCCa+e5XqPARvQdaZ/uJKyXJItT0Inbslw1sVq+f7AiNu54XnXHFL
+         mJRg==
+X-Gm-Message-State: APuU4Z9G7N6yrEQqIwCVQ7ZZZlMhK+fRr3L1MCc+I45USRxAd+K9155p
+	ZWt8D27uRRQBgqP/VESW3wKmjAZCn96luxk0EYVtXYsf7vV4m27u82tk8juA34cp
+X-Gm-Gg: AZFdTZfS82iG5ybotGJaMstDarR5BeTW7HYUGvCBFGVF01rxJuVf/pz86p7jhdnqywj
+	5QhdHas55rwZOpEt6oLuUW1DhKN9CZoPhpPq82WZP6lbx6VjUgZNN1hfPIhRGb78HwUD04p5AvR
+	z6UK02273H+IHvjrAkv75Uh2A6Xwir7gJQFDsAdTcdaM7mtDvQSPdyt5o4B5OuEEiYXd+dssJsS
+	UxqqxH1McwiuFeQQm39Y2HAfWXLf16tvTzAXUVQ3Z09VCfNv+Uj/c3lDIg6Znhf9PGCdpS4HuRG
+	6ti8bDG3LdlE2HEZtJDJ8k4J5HPFLEcSMd2LU1glsLJgCNNn06nlv+7GFFW6/CIsS/lPOovfuhR
+	hQxuNvoJzRG5GIelTGNSeOtj6kfY3fRO6ErfcFF8P8gk7ZSbSuIXaHYjMEn+lAabJdVB69gh4qZ
+	k9IDyaysztb1GzGwYDEH8IFzT3ejVlxgxHVtFRtWWT5JuNebOD3Gs719j5sRXrPJOI8CV2AfoB9
+	5gIcrMAReyRxpC2G6+b+Ikl7k/zsKheLBHrd1KnuSCgyehMOTdvbxaYRcnIiaua2oWA9UrpBFWG
+	6Eak/4zt8+alQPop9tdsAlM62cYJ/z0N4N3JdwrgWKxOF4MjGHiKX8awRUUGFj0Zngwx8KK5bY9
+	j3VGG4K4NEgsvPY+dwh0jv5Mlj4sCaZ3Rs4ZQptmg5CrvLKdsIxtJsPd+XcTOoc8DFoeH7CR24E
+	UsI/jS1QRYdk1zGU/GUefv332jemMfH1DY0dnitNkxoCoYGfZWQRcRBzDQB6kjGB8FWBBZYuMgr
+	tH0YFC6RVslNdMPnE9pALYFLfYbo9/4p7cnlLCB9bLUxKC3yiEwemXCQsObVyFx4vpxyr816ghM
+	oMIb
+X-Received: by 2002:a05:701b:4546:10b0:1b5:a9e0:7f with SMTP id a92af1059eb24-1b5a9e00254mr5876012c88.6.1796056316771;
+        Mon, 30 Nov 2026 08:31:56 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm79143312c88.12.2026.11.30.08.31.54
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm79143312c88.12.2026.11.30.08.31.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:31:55 -0800 (PST)
+        Mon, 30 Nov 2026 08:31:56 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-networking][PATCH 00/15] Upgrades and fetch fixes
-Date: Mon, 30 Nov 2026 08:31:36 -0800
-Message-ID: <20261130163151.1629071-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-networking][PATCH 01/15] libowfat: Fetch from the GitHub mirror and update to master
+Date: Mon, 30 Nov 2026 08:31:37 -0800
+Message-ID: <20261130163151.1629071-2-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130163151.1629071-1-khem.raj@oss.qualcomm.com>
+References: <20261130163151.1629071-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 16:31:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133540
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133541
 Content-Type: text/plain; charset="utf-8"
 
-Fetch moves for libowfat (GitHub mirror) and ncp (Yocto source mirror),
-point releases and git tip updates, plus:
+www.fefe.de, which served the release tarballs, is not reachable. Fetch
+from the github.com/gebi/libowfat mirror of the upstream CVS repository
+instead and update to the tip of master (2025-05-14). It has no release
+tags; master holds the unreleased 0.35 changes: gcc 15 and C23 fixes to
+buffer.h, compiler attributes across the code base, ARM fixes for
+unsigned char and clamp.h.
 
-- tailscale 1.106.1, freeradius 3.2.11, python3-scapy 2.8.0
-- tftp-hpa 5.3 -> 7.2
-- ot-br-posix and ot-daemon move to upstream's dated releases
-  (2026.11.0); their submodules, including mbedtls 3.6.5, are fetched as
-  pinned git entries instead of gitsm.
+Drop the gcc 15 patch and the -Wno-error=3Dincompatible-pointer-types
+workaround, which upstream addressed, and the umult64.c dependency
+patch, as GNUmakefile now lists haveuint128.h. Keep the json helper
+patch. Track new commits with UPSTREAM_CHECK_COMMITS.
 
-Khem Raj (15):
-  libowfat: Fetch from the GitHub mirror and update to master
-  ncp: Fetch from the Yocto Project source mirror
-  libtevent: upgrade 0.17.3 -> 0.17.4
-  weechat: upgrade 4.10.4 -> 4.10.5
-  drbd-utils: upgrade 9.36.0 -> 9.36.1
-  openfortivpn: upgrade 1.24.1 -> 1.24.2
-  xl2tpd: upgrade 1.3.20 -> 1.3.21
-  relayd: Update to latest tip on master
-  usrsctp: Update to latest tip on master
-  python3-scapy: Upgrade 2.7.0 -> 2.8.0
-  freeradius: Upgrade 3.2.10 -> 3.2.11
-  tailscale: Upgrade 1.104.7 -> 1.106.1
-  tftp-hpa: Upgrade 5.3 -> 7.2
-  ot-br-posix: upgrade 0.3.0+git -> 2026.11.0
-  ot-daemon: upgrade 0.1+git -> 2026.11.0
+The object dependency lists in GNUmakefile miss some of the generated
+headers, so a parallel build can compile an object before its headers
+exist, e.g.
 
- ...ING-functions-for-OpenSSL-4.0-compat.patch |  78 ---------
- ...eradius_3.2.10.bb =3D> freeradius_3.2.11.bb} |   3 +-
- ...tivpn_1.24.1.bb =3D> openfortivpn_1.24.2.bb} |   2 +-
- ...-posix_git.bb =3D> ot-br-posix_2026.11.0.bb} |  26 ++-
- ...-Reference-sCrashCallback-on-non-gli.patch |  34 ++++
- ...t-daemon_git.bb =3D> ot-daemon_2026.11.0.bb} |  15 +-
- .../recipes-connectivity/relayd/relayd_git.bb |   2 +-
- .../tailscale/tailscale-go-mods.inc           |  47 +++---
- .../tailscale/tailscale-licenses.inc          |  55 +++----
- ...lscale_1.104.7.bb =3D> tailscale_1.106.1.bb} |   2 +-
- ...CONFIG_MACRO_DIRS-for-autoreconf-ben.patch |  30 ++++
- .../0002-Fix-autoconf-test-for-off_t.patch    |  36 ++++
- .../0003-tftp-fix-type-of-r_timeout.patch     |  31 ++++
- ...x-type-of-r_timeout-in-tftp_recvfile.patch |  28 ++++
- .../add-error-check-for-disk-filled-up.patch  |  81 ---------
- .../files/fix-writing-emtpy-file.patch        |  42 -----
- .../tftp-hpa/files/tftp-0.40-remap.patch      |  25 ---
- .../tftp-hpa/files/tftp-0.42-tftpboot.patch   |  60 -------
- .../files/tftp-0.49-chk_retcodes.patch        |  21 ---
- .../tftp-hpa/files/tftp-hpa-0.39-tzfix.patch  |  24 ---
- .../tftp-hpa-0.49-fortify-strcpy-crash.patch  |  32 ----
- .../tftp-hpa/files/tftp-hpa-0.49-stats.patch  |  20 ---
- .../tftp-hpa/files/tftp-hpa-5.3-cmd_arg.patch | 154 ------------------
- .../tftp-hpa/files/tftp-hpa-5.3-pktinfo.patch |  29 ----
- ...p-hpa-bug-fix-on-separated-CR-and-LF.patch |  38 -----
- .../{tftp-hpa_5.3.bb =3D> tftp-hpa_7.2.bb}      |  32 ++--
- ...-banner-for-the-default-Python-shell.patch |  44 -----
- ...-scapy_2.7.0.bb =3D> python3-scapy_2.8.0.bb} |   5 +-
- .../{weechat_4.10.4.bb =3D> weechat_4.10.5.bb}  |   2 +-
- .../recipes-protocols/usrsctp/usrsctp_git.bb  |   2 +-
- .../{xl2tpd_1.3.20.bb =3D> xl2tpd_1.3.21.bb}    |   2 +-
- ...d-utils_9.36.0.bb =3D> drbd-utils_9.36.1.bb} |   4 +-
- ...ibtevent_0.17.3.bb =3D> libtevent_0.17.4.bb} |   2 +-
- ...epend-on-haveuint128.h-for-umult64.c.patch |  40 -----
- ...-incompatible-type-error-with-gcc-15.patch |  60 -------
- ...makefile-Build-t.o-after-the-library.patch |  34 ++++
- .../ncp/{libowfat_0.34.bb =3D> libowfat_git.bb} |  19 ++-
- .../recipes-support/ncp/ncp_1.2.4.bb          |   5 +-
- 38 files changed, 311 insertions(+), 855 deletions(-)
- delete mode 100644 meta-networking/recipes-connectivity/freeradius/freerad=
-ius/0001-Use-ASN1_STRING-functions-for-OpenSSL-4.0-compat.patch
- rename meta-networking/recipes-connectivity/freeradius/{freeradius_3.2.10.=
-bb =3D> freeradius_3.2.11.bb} (98%)
- rename meta-networking/recipes-connectivity/openfortivpn/{openfortivpn_1.2=
-4.1.bb =3D> openfortivpn_1.24.2.bb} (93%)
- rename meta-networking/recipes-connectivity/openthread/{ot-br-posix_git.bb=
- =3D> ot-br-posix_2026.11.0.bb} (63%)
- create mode 100644 meta-networking/recipes-connectivity/openthread/ot-daem=
-on/0001-posix-backtrace-Reference-sCrashCallback-on-non-gli.patch
- rename meta-networking/recipes-connectivity/openthread/{ot-daemon_git.bb =
-=3D> ot-daemon_2026.11.0.bb} (56%)
- rename meta-networking/recipes-connectivity/tailscale/{tailscale_1.104.7.b=
-b =3D> tailscale_1.106.1.bb} (98%)
- create mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/0001-aut=
-oconf-add-AC_CONFIG_MACRO_DIRS-for-autoreconf-ben.patch
- create mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/0002-Fix=
--autoconf-test-for-off_t.patch
- create mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/0003-tft=
-p-fix-type-of-r_timeout.patch
- create mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/0004-tft=
-p-fix-type-of-r_timeout-in-tftp_recvfile.patch
- delete mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/add-erro=
-r-check-for-disk-filled-up.patch
- delete mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/fix-writ=
-ing-emtpy-file.patch
- delete mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/tftp-0.4=
-0-remap.patch
- delete mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/tftp-0.4=
-2-tftpboot.patch
- delete mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/tftp-0.4=
-9-chk_retcodes.patch
- delete mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/tftp-hpa=
--0.39-tzfix.patch
- delete mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/tftp-hpa=
--0.49-fortify-strcpy-crash.patch
- delete mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/tftp-hpa=
--0.49-stats.patch
- delete mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/tftp-hpa=
--5.3-cmd_arg.patch
- delete mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/tftp-hpa=
--5.3-pktinfo.patch
- delete mode 100644 meta-networking/recipes-daemons/tftp-hpa/files/tftp-hpa=
--bug-fix-on-separated-CR-and-LF.patch
- rename meta-networking/recipes-daemons/tftp-hpa/{tftp-hpa_5.3.bb =3D> tftp=
--hpa_7.2.bb} (74%)
- delete mode 100644 meta-networking/recipes-devtools/python/python3-scapy/0=
-002-main-initialize-banner-for-the-default-Python-shell.patch
- rename meta-networking/recipes-devtools/python/{python3-scapy_2.7.0.bb =3D=
-> python3-scapy_2.8.0.bb} (94%)
- rename meta-networking/recipes-irc/weechat/{weechat_4.10.4.bb =3D> weechat=
-_4.10.5.bb} (95%)
- rename meta-networking/recipes-protocols/xl2tpd/{xl2tpd_1.3.20.bb =3D> xl2=
-tpd_1.3.21.bb} (96%)
- rename meta-networking/recipes-support/drbd/{drbd-utils_9.36.0.bb =3D> drb=
-d-utils_9.36.1.bb} (97%)
- rename meta-networking/recipes-support/libtevent/{libtevent_0.17.3.bb =3D>=
- libtevent_0.17.4.bb} (96%)
+  ./iob.h:16:10: fatal error: 'libowfat/io.h' file not found
+
+Create the libowfat/ header links with the headers target first, and
+make t.o, which has no dependency list, depend on libowfat.a.
+
+AI-Generated: Uses Claude Code
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ ...epend-on-haveuint128.h-for-umult64.c.patch | 40 -------------
+ ...-incompatible-type-error-with-gcc-15.patch | 60 -------------------
+ ...makefile-Build-t.o-after-the-library.patch | 34 +++++++++++
+ .../ncp/{libowfat_0.34.bb =3D> libowfat_git.bb} | 19 +++---
+ 4 files changed, 45 insertions(+), 108 deletions(-)
  delete mode 100644 meta-networking/recipes-support/ncp/libowfat/0001-Depen=
 d-on-haveuint128.h-for-umult64.c.patch
  delete mode 100644 meta-networking/recipes-support/ncp/libowfat/0001-fix-i=
@@ -199,3 +108,221 @@ kefile-Build-t.o-after-the-library.patch
  rename meta-networking/recipes-support/ncp/{libowfat_0.34.bb =3D> libowfat=
 _git.bb} (63%)
 
+diff --git a/meta-networking/recipes-support/ncp/libowfat/0001-Depend-on-ha=
+veuint128.h-for-umult64.c.patch b/meta-networking/recipes-support/ncp/libow=
+fat/0001-Depend-on-haveuint128.h-for-umult64.c.patch
+deleted file mode 100644
+index d4e609d8b7..0000000000
+--- a/meta-networking/recipes-support/ncp/libowfat/0001-Depend-on-haveuint1=
+28.h-for-umult64.c.patch
++++ /dev/null
+@@ -1,40 +0,0 @@
+-From 7f6a104a682d59f28f7df889129f4467cc45e912 Mon Sep 17 00:00:00 2001
+-From: Khem Raj <raj.khem@gmail.com>
+-Date: Wed, 6 Nov 2019 19:55:42 -0800
+-Subject: [PATCH] Depend on haveuint128.h for umult64.c
+-
+-This fixes parallel build issue e.g.
+-mult/umult64.c:9:10: fatal error: 'haveuint128.h' file not found
+-         ^~~~~~~~~~~~~~~
+-
+-Upstream-Status: Pending
+-Signed-off-by: Khem Raj <raj.khem@gmail.com>
+----
+- GNUmakefile | 2 +-
+- Makefile    | 2 +-
+- 2 files changed, 2 insertions(+), 2 deletions(-)
+-
+-diff --git a/GNUmakefile b/GNUmakefile
+---- a/GNUmakefile
+-+++ b/GNUmakefile
+-@@ -753,7 +753,7 @@
+- range_strinbuf.o: mult/range_strinbuf.c rangecheck.h libowfat/compiler.h
+- umult16.o: mult/umult16.c uint16.h
+- umult32.o: mult/umult32.c uint32.h
+--umult64.o: mult/umult64.c uint64.h
+-+umult64.o: mult/umult64.c uint64.h haveuint128.h
+- open_append.o: open/open_append.c open.h libowfat/compiler.h
+- open_excl.o: open/open_excl.c open.h libowfat/compiler.h
+- open_read.o: open/open_read.c open.h libowfat/compiler.h
+-diff --git a/Makefile b/Makefile
+---- a/Makefile
+-+++ b/Makefile
+-@@ -690,7 +690,7 @@
+- range_strinbuf.o: mult/range_strinbuf.c rangecheck.h libowfat/compiler.h
+- umult16.o: mult/umult16.c uint16.h
+- umult32.o: mult/umult32.c uint32.h
+--umult64.o: mult/umult64.c uint64.h
+-+umult64.o: mult/umult64.c uint64.h haveuint128.h
+- open_append.o: open/open_append.c open.h libowfat/compiler.h
+- open_excl.o: open/open_excl.c open.h libowfat/compiler.h
+- open_read.o: open/open_read.c open.h libowfat/compiler.h
+diff --git a/meta-networking/recipes-support/ncp/libowfat/0001-fix-incompat=
+ible-type-error-with-gcc-15.patch b/meta-networking/recipes-support/ncp/lib=
+owfat/0001-fix-incompatible-type-error-with-gcc-15.patch
+deleted file mode 100644
+index 66a6c2c5d2..0000000000
+--- a/meta-networking/recipes-support/ncp/libowfat/0001-fix-incompatible-ty=
+pe-error-with-gcc-15.patch
++++ /dev/null
+@@ -1,60 +0,0 @@
+-From 397d00cfd672f3782196e927d0a878ab1d800112 Mon Sep 17 00:00:00 2001
+-From: "mark.yang" <mark.yang@lge.com>
+-Date: Fri, 18 Apr 2025 17:30:48 +0900
+-Subject: [PATCH] fix incompatible type error with gcc 15
+-
+-  * fix following errors:
+-  ./select.h:13:12: error: conflicting types for 'select'; have 'int(void)'
+-   13 | extern int select();
+-      |            ^~~~~~
+-   In file included from TOPDIR/tmp/work/core2-64-oe-linux/libowfat/0.32/r=
+ecipe-sysroot/usr/include/sys/types.h:179,
+-                 from ./select.h:6:
+-   ./buffer.h:40:65: error: initialization of 'ssize_t (*)(void)' {aka 'lo=
+ng int (*)(void)'} from incompatible pointer type 'ssize_t (*)(int,  char *=
+, size_t)' {aka 'long int (*)(int,  char *, long unsigned int)'} [-Wincompa=
+tible-pointer-types]
+-   40 | #define BUFFER_INIT(op,fd,buf,len) { (char*)(buf), 0, 0, (len), (o=
+p), NULL, NULL, (fd) }
+-      |                                                                 ^
+-Upstream-Status: Submitted [felix-libowfat@fefe.de]
+-Signed-off-by: mark.yang <mark.yang@lge.com>
+----
+- buffer.h                | 2 +-
+- buffer/buffer_frombuf.c | 2 +-
+- buffer/buffer_tosa.c    | 2 +-
+- 3 files changed, 3 insertions(+), 3 deletions(-)
+-
+-diff --git a/buffer.h b/buffer.h
+-index 54bed5c..eaf7acb 100644
+---- a/buffer.h
+-+++ b/buffer.h
+-@@ -37,7 +37,7 @@ typedef struct buffer {
+-   int fd;		/* passed as first argument to op */
+- } buffer;
+-
+--#define BUFFER_INIT(op,fd,buf,len) { (char*)(buf), 0, 0, (len), (op), NUL=
+L, NULL, (fd) }
+-+#define BUFFER_INIT(op,fd,buf,len) { (char*)(buf), 0, 0, (len), (void*)(o=
+p), NULL, NULL, (fd) }
+- #define BUFFER_INIT_FREE(op,fd,buf,len) { (buf), 0, 0, (len), (op), NULL,=
+ buffer_free, (fd) }
+- #define BUFFER_INIT_READ(op,fd,buf,len) BUFFER_INIT(op,fd,buf,len) /*obso=
+lete*/
+- #define BUFFER_INSIZE 8192
+-diff --git a/buffer/buffer_frombuf.c b/buffer/buffer_frombuf.c
+-index 0c9d931..2aa27ca 100644
+---- a/buffer/buffer_frombuf.c
+-+++ b/buffer/buffer_frombuf.c
+-@@ -14,6 +14,6 @@ void buffer_frombuf(buffer* b,const char* x,size_t l) {
+-   b->n=3Dl;
+-   b->a=3Dl;
+-   b->fd=3D0;
+--  b->op=3Ddummyreadwrite;
+-+  b->op=3D(void*)dummyreadwrite;
+-   b->deinit=3D0;
+- }
+-diff --git a/buffer/buffer_tosa.c b/buffer/buffer_tosa.c
+-index a10be4f..99111a9 100644
+---- a/buffer/buffer_tosa.c
+-+++ b/buffer/buffer_tosa.c
+-@@ -21,7 +21,7 @@ int buffer_tosa(buffer* b,stralloc* sa) {
+-   b->n=3D0;
+-   b->a=3D1024;
+-   b->fd=3D0;
+--  b->op=3Dstrallocwrite;
+-+  b->op=3D(void*)strallocwrite;
+-   b->cookie=3Dsa;
+-   b->deinit=3D0;
+-   return 0;
+diff --git a/meta-networking/recipes-support/ncp/libowfat/0002-GNUmakefile-=
+Build-t.o-after-the-library.patch b/meta-networking/recipes-support/ncp/lib=
+owfat/0002-GNUmakefile-Build-t.o-after-the-library.patch
+new file mode 100644
+index 0000000000..fd3d56b54d
+--- /dev/null
++++ b/meta-networking/recipes-support/ncp/libowfat/0002-GNUmakefile-Build-t=
+.o-after-the-library.patch
+@@ -0,0 +1,34 @@
++From 7fbcf8dc9c8c874dd8eac1e49f17532510be9d71 Mon Sep 17 00:00:00 2001
++From: Khem Raj <khem.raj@oss.qualcomm.com>
++Date: Sat, 28 Nov 2026 13:50:07 -0800
++Subject: [PATCH] GNUmakefile: Build t.o after the library
++
++t.o has no dependency list, so it is built with the generic %.o rule
++as soon as make starts. t.c includes headers that are generated for the
++library, such as libowfat/io.h and haveepoll.h, so building t.o alone or
++early in a parallel build fails:
++
++  ./iob.h:16:10: fatal error: 'libowfat/io.h' file not found
++
++Make t.o depend on libowfat.a, which depends on all of them.
++
++Upstream-Status: Pending
++AI-Generated: Uses Claude Code
++Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
++---
++ GNUmakefile | 2 ++
++ 1 file changed, 2 insertions(+)
++
++diff --git a/GNUmakefile b/GNUmakefile
++index 1ecd201..43812e1 100644
++--- a/GNUmakefile
+++++ b/GNUmakefile
++@@ -667,6 +667,8 @@ CFLAGS_OPT+=3D-I.
++ t: t.o libowfat.a libsocket
++ 	$(DIET) $(CCC) -g -o $@ t.o libowfat.a `cat libsocket` -lpthread $(LDFLA=
+GS)
++=20
+++t.o: libowfat.a
+++
++ .PHONY: all clean tar install rename
++ clean:
++ 	rm -f *.o *.obj *.a *.lib *.da *.bbg *.bb *.plist core t \
+diff --git a/meta-networking/recipes-support/ncp/libowfat_0.34.bb b/meta-ne=
+tworking/recipes-support/ncp/libowfat_git.bb
+similarity index 63%
+rename from meta-networking/recipes-support/ncp/libowfat_0.34.bb
+rename to meta-networking/recipes-support/ncp/libowfat_git.bb
+index 63782e8865..f3fbacfae8 100644
+--- a/meta-networking/recipes-support/ncp/libowfat_0.34.bb
++++ b/meta-networking/recipes-support/ncp/libowfat_git.bb
+@@ -6,16 +6,14 @@ HOMEPAGE =3D "http://www.fefe.de/libowfat"
+ LICENSE =3D "GPL-2.0-only"
+ LIC_FILES_CHKSUM =3D "file://COPYING;md5=3D8ca43cbc842c2336e835926c2166c28=
+b"
+=20
+-SRC_URI =3D "http://www.fefe.de/${BPN}/${BP}.tar.xz \
+-           file://0001-Depend-on-haveuint128.h-for-umult64.c.patch \
+-           file://0001-fix-incompatible-type-error-with-gcc-15.patch \
++SRC_URI =3D "git://github.com/gebi/libowfat;branch=3Dmaster;protocol=3Dhtt=
+ps \
+            file://0001-GNUmakefile-build-json-helper-for-the-build-host.pa=
+tch \
+-          "
+-SRC_URI[sha256sum] =3D "d4330d373ac9581b397bc24a22ad1f7f5d58a7fe36d9d239fe=
+352ceffc5d304b"
++           file://0002-GNUmakefile-Build-t.o-after-the-library.patch \
++           "
++SRCREV =3D "60da23b00a37fb2a5fff114eee5bb081d70cad62"
++PV =3D "0.34+git"
+=20
+-# GCC 14+ promotes -Wincompatible-pointer-types to an error. libowfat 0.34
+-# passes read()/write() directly where a typeless op pointer is expected.
+-CFLAGS +=3D "-Wno-error=3Dincompatible-pointer-types"
++UPSTREAM_CHECK_COMMITS =3D "1"
+=20
+ EXTRA_OEMAKE =3D "\
+     DIET=3D \
+@@ -23,6 +21,11 @@ EXTRA_OEMAKE =3D "\
+     CCC=3D'${CC}' CFLAGS=3D'${CFLAGS} -I.' CFLAGS_OPT=3D'${CFLAGS} -I.' \
+ "
+=20
++# The object dependency lists miss some of the generated libowfat/ headers
++do_compile:prepend() {
++    oe_runmake headers
++}
++
+ do_install() {
+     make install \
+         DESTDIR=3D${D} \
