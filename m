@@ -1,65 +1,65 @@
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.28525.1796028410737662870
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.28712.1796028412668974410
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 00:46:50 -0800
+ Mon, 30 Nov 2026 00:46:52 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=F6piAmpO;
- spf=pass (domain: gmail.com, ip: 209.85.210.174, mailfrom: raj.khem@gmail.com)
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b5c3288e6cso3991515b3a.3
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:46:50 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=i0ru5TBL;
+ spf=pass (domain: gmail.com, ip: 209.85.215.169, mailfrom: raj.khem@gmail.com)
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cde1479f76fso5360427a12.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:46:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796028410; x=1796633210; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796028412; x=1796633212; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TN5ER3+nPF0IR8fgCbEIMM/2B0JZFUFhqfNZlGci2yE=;
-        b=F6piAmpOnd6GNRSsSgxKDafNebg2awECquR25IjRZfPaEuxIiAdhBP3/2it7BNbpoG
-         0Gxcg83pNj4MTQH05MMsmKpjHpur3oHVpeL2LCZvpPP++9ujvE5xkil4pLpbzOPA7Igi
-         nCFgEumxtEFhEFt/9Esqn+vBPR4vlXduP+UIm0EfqSV+trUNU4WlXQimNtuMGYbPRGpf
-         HJuk9ash4gyF1Wopxqsp12ozo4FUlDl4i0RKJ1K7MYI5PF75GUEP6xVDwmWw4U47vzU7
-         rqXXFbRyi0FOzkKFOzzaY2ggyZ3u3yRRRd6NYYour1Cfj/yoj+b1PlkV2WSw/UX784Gt
-         1LrA==
+        bh=GFqjprp9JKrWABNjFn5TmwLYc9ROIslF4PAKHhuOfDk=;
+        b=i0ru5TBLR362h1Fsh3F5l4nKhRqlYTPo48GyN+n2ZIbC7zFPI/LHnWC9N2b8QGm2iy
+         54IQONDZQ2EYd61XHCe+mZvbv6ldlHpCBz0Wd9pAu4Huiea+hmJjJGVSGQC13Epr1Fwp
+         Veflgxu/rnHINRmByPtmomrl91151aT4cjyf3zYdmeHVaUg2+6XjpKzi/zNIISQN5KXC
+         ulSSwBhnHRHGK3DRFAZ/soFO+GZEU3JM0HPSim0OUllsgrLWfPYMYPe20xF/8xLSiscA
+         fwVvLMbvfuMkMeY3/uFe2HkGj7UyfzMOMTMnOAihZouO34GEwtkFfCF1tnBlhId9rAQA
+         J7Wg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028410; x=1796633210;
+        d=1e100.net; s=20260707; t=1796028412; x=1796633212;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TN5ER3+nPF0IR8fgCbEIMM/2B0JZFUFhqfNZlGci2yE=;
-        b=PWmxkY3+Zk/it1cheimP+ZbpgKqHcia8tqz3eQsSQPBdO+BMHNkvTn2KChHgb/xrHb
-         GNHsLSXk8p7PZiunywD9O0hKJsiV/cEf4qFOr5VqaByppbGZirs071FN6iwrd5MV7BTD
-         haOfhFSanbE1VK/KowjR9D0YMX2m0xJbkqna0lrIjoJ+QVFtI2k1DQzOZ5qcS3GVbXBi
-         +r5dCNGjuEVgJTKlUMhg76iQ8Nju/O9xcFu0YFizYLSDrG8gQGRUC3YhrT24z8QHChHv
-         9F35yhxGWwFAtkwq8uPIYaQJcW+UQ4rGXIviX2z4OtYa6F5E6t1zAruNUCHE/EdRNyyq
-         SUAA==
-X-Gm-Message-State: APuU4Z+qcLDfSLjlHK8y4Z76Rg+CRxXSj1Bh7f07ZUAQ3kki2JUVsVjS
-	fsygwZ7HZO7PQYHmmcNI807TT+lGdj6rDY4/pkJlnUeDy3heNHvl2WTcXxFiaJB8
-X-Gm-Gg: AZFdTZeoyPNpXbOps+I9Sey8Ipv3UEaBWveJYl/MsNA11uxJNpiBIsJSWZiYP1HrRXB
-	479VhEDqDN8wANXsRRax14d0IE+wJnex4cPyZ9pRzoGnZcdXQcXOK4iRoUTgfqSOrcuiJ4YIv4g
-	3GegSsbln8kBEpdj4FUoDzINDb38/lv+kEjnaeNUik4q93G/qbj6II2lYHs+ROjcNETf9LiypJO
-	qB/RwCHt9DaHVP0/s+ias9UZf3GZKaU2cwDk7axutzUMuIozr+fu2En+YJlBbMF3KTZwagadbPo
-	iw6nbqLfKkY6P1d46eiRkaNdArgIe6G4eoCvGwoypMjSw067Zya62fpo1EYjtqItj3c7cZ7uUGC
-	gwfB6k+DIJRuhRau/6HhzeiCa7uzY+XrxaXGqa1QNFcEz4HQe+kSp6a9fQTfM7OdyxYYcZW8rcX
-	6r5Gly4Q2+UUTkXnjoUu+6OqLJseaKIVTQXxlO0G9O7ZC7o+CBi2j0KzmSzne2MqafyKoMi5Ok6
-	QUOT5dRFkPpTgv4645FGGrKZdu/y8J7ivyIwv5LCSbIiLIM7oIzaDD9O/n7yBZLGNd2vwc1kD7v
-	YsvhYL5We2xcY2OcMb9t4YyXp25xg2/cJCYkMqUQD5bJ6lKk8uuiAAH0pOaotnzstzwRueAx8Uc
-	d9dNOqyFo+fcNJ38ve+TqoQlafbn2eZMp/q0sHUzmbJd1qClkiTvtmKJ/ovDop6XAf7acfZmev6
-	ayzanq5yMQt8xFlWKIjci0UM/1PtqM9ADrJeETxYwVVO0Y/gS+NwQIZ27BnTet6K8zhYZnlutQc
-	CieqM0xCT5/CRgCbaZumQ6zpVv3sj4BQZDly8+FldzjsoJXRDDEu8K6hA4x8bre+PUT9stvZSt8
-	jvF/
-X-Received: by 2002:a05:6a20:a10e:b0:3fb:2d3e:e602 with SMTP id adf61e73a8af0-4014db57a6bmr37145936637.33.1796028409992;
-        Mon, 30 Nov 2026 00:46:49 -0800 (PST)
+        bh=GFqjprp9JKrWABNjFn5TmwLYc9ROIslF4PAKHhuOfDk=;
+        b=c6kQpkXMxTfSimJEcElUyyMC/dZ6VToR7XOyW9NkzJbGD/ZO3TNfv//gB9OqbarwEr
+         ZJmos/lGawNnPC8B8TGpeRvKkiCc29HnsZFjgfiFXM1WsSD4CFN06WqAWSoxqSfS2V00
+         0kzWRBMnju5avnRB9kAPlFzij38euPP995dF4Qx0WCmThP0z78pkNyE332WxM73J99Xp
+         s4drI1n1qi991xvO7BRRSS2Swogc60l65k9Jgg2McTzRdZyarqZgPN/SpTlFciP7R0lt
+         DsxSv80D5htVCdgda2DY5eHH77diu5dBXrOeG2L12DJY+oNEC3Ll/edNeOa+QqySfKk8
+         Vk7Q==
+X-Gm-Message-State: APuU4Z99h2dhvkmu8laTDGB5LT1ECYs3JMScVl/s/OaP2QtZYE10hbY7
+	ZqIiUGAMXoHu0oa8/qJR8SIwxo4sMHR94Bt1aP+wamyci9tswb2Z7mE4xFJcQTXj
+X-Gm-Gg: AZFdTZcTqeKeroYeXTX+/mSVTGYkaIVFY9A+INHMbhwfadqCOCCmaXHMcpyI8WXu99X
+	dE6Xbp59cEbARVRH5p5r2GU2QXOiEAVq3G0S6Npek0lBL/JthuJ2Srngbc5r855P3DfsNet29XT
+	hSpp4QdTm1bPg2cdGEO9tUXI04lJxhvtvCGztekYtZy+vm37pR2YoAzKw/M1Z7UiMz0N5cw2MgL
+	N8SjirCicfLBElEK461ZcQOJajgTJTnThhuKdqrRJIxG8GWee0Rp21Q3gHOXIfUNgiP2a+Xsh8i
+	lkqjLX/+DrDK4JA/iCFP1/zsrOuM4UV+TEnbZNoXflnuO9bXdVlnICX36ziFXJ2gR5NuE0E3Chi
+	WvqqfWgA0iK0fA1HfLjgXCjfgMqE5ACX/Md9EMSn6JGVC7NivaZAxr3cK5EkZA3JbD531W38t+1
+	aaro6J+Ia54ziUia7UkTCiYeAcYXMpKlg2nYmcIW5o0It2B8EAX91h/isXZH7q7Io/CQqXnmFAJ
+	d6PohYGvVJ7YTOAOdOb2yEPdtkdQvfYhVt3SqAx09OwXmGDUrV56ATghNp6VhWgjS3ElkkyEZKY
+	C3AYiM8k5uoDf1hGkSHKBmb95A6XketIyDrB0rayQAhGcen0IHq/v/HAScXNGeRsZpJzkHMvKdb
+	2J967pEvDHYvZQlzdfbSTgVrEaOqJ/eBtqZ2TXyamEWbHdbbD6y0FKcA4AcbXTufqDdl4hdQkSQ
+	ZEMLkxj/axsbrQeCf8FtMYw71FUKk8/VIc8QsjNXLujqydXYssqCK/Q70BQIfjAUnbXeIl8y3Nm
+	ah/iwVbXE3kyLrbTiGaSq1mGbyY+PgP05vERgCIeDuqhhuuwg69qNi/izDlMseTewo1YhBgoHtJ
+	T2ak
+X-Received: by 2002:a05:6a21:4eb2:b0:3e1:8563:2a2c with SMTP id adf61e73a8af0-4014ce5d948mr35710698637.40.1796028411912;
+        Mon, 30 Nov 2026 00:46:51 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.46.49
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.46.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:46:49 -0800 (PST)
+        Mon, 30 Nov 2026 00:46:51 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 03/72] ttf-noto-emoji: upgrade 2.051 -> 2.057
-Date: Mon, 30 Nov 2026 00:45:34 -0800
-Message-ID: <20261130084643.1500716-4-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 05/72] ctapi-common: Remove the recipe
+Date: Mon, 30 Nov 2026 00:45:36 -0800
+Message-ID: <20261130084643.1500716-6-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
 References: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
@@ -67,78 +67,75 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:46:55 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133440
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133442
 Content-Type: text/plain; charset="utf-8"
 
-Update to the Unicode 18.0 release (tag v2026-09-24-unicode18_0). The
-2D fonts in it are version 2.057; the release also adds 3D emoji fonts
-(3D - v3.054), which are stored in Git LFS and not packaged.
-
-The release moved the fonts from fonts/ to 2D/fonts/, so point
-LIC_FILES_CHKSUM at 2D/fonts/LICENSE (unchanged) and install only the
-2D fonts. ttf.inc installs every .ttf in the tree, which would include
-the 3D LFS pointer files. Fetch with lfs=3D0, since nothing from LFS is
-needed and the git fetcher otherwise fails on hosts without git-lfs. The pa=
-ckages ship the same eight fonts as
-before.
-
-Releases are now tagged by date, without the font version, so the tags
-cannot be compared with PV. Set UPSTREAM_VERSION_UNKNOWN and match the
-date tags, so check-upgrade-status shows the newest release tag with
-KNOWN_BROKEN status.
+ctapi-common only creates an empty ${libdir}/ctapi directory and an
+ld.so.conf.d entry for it, the Fedora packaging convention for CT-API
+smart card reader drivers. Fedora retired the package in 2015 and the
+recipe fetched the source RPM from the Fedora 23 archive. Nothing
+depends on it; opensc's optional ctapi PACKAGECONFIG builds its own
+CT-API module without it. Remove the recipe and its packagegroup-meta-oe
+entry.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...to-emoji_2.051.bb =3D> ttf-noto-emoji_2.057.bb} | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
- rename meta-oe/recipes-graphics/ttf-fonts/{ttf-noto-emoji_2.051.bb =3D> tt=
-f-noto-emoji_2.057.bb} (62%)
+ .../packagegroups/packagegroup-meta-oe.bb     |  1 -
+ .../ctapi-common/ctapi-common_1.1-14.bb       | 24 -------------------
+ 2 files changed, 25 deletions(-)
+ delete mode 100644 meta-oe/recipes-support/ctapi-common/ctapi-common_1.1-1=
+4.bb
 
-diff --git a/meta-oe/recipes-graphics/ttf-fonts/ttf-noto-emoji_2.051.bb b/m=
-eta-oe/recipes-graphics/ttf-fonts/ttf-noto-emoji_2.057.bb
-similarity index 62%
-rename from meta-oe/recipes-graphics/ttf-fonts/ttf-noto-emoji_2.051.bb
-rename to meta-oe/recipes-graphics/ttf-fonts/ttf-noto-emoji_2.057.bb
-index 6376b0e10d..a22f2e4882 100644
---- a/meta-oe/recipes-graphics/ttf-fonts/ttf-noto-emoji_2.051.bb
-+++ b/meta-oe/recipes-graphics/ttf-fonts/ttf-noto-emoji_2.057.bb
-@@ -3,12 +3,16 @@ require ttf.inc
- SUMMARY =3D "Google noto emoji font pack"
- HOMEPAGE =3D "https://github.com/googlefonts/noto-emoji"
- LICENSE =3D "OFL-1.1"
--LIC_FILES_CHKSUM =3D "file://fonts/LICENSE;md5=3D55719faa0112708e946b820b2=
-4b14097"
-+LIC_FILES_CHKSUM =3D "file://2D/fonts/LICENSE;md5=3D55719faa0112708e946b82=
-0b24b14097"
-=20
--SRC_URI =3D "git://github.com/googlefonts/noto-emoji;branch=3Dmain;protoco=
-l=3Dhttps"
--SRCREV =3D "8998f5dd683424a73e2314a8c1f1e359c19e8742"
-+SRC_URI =3D "git://github.com/googlefonts/noto-emoji;branch=3Dmain;protoco=
-l=3Dhttps;lfs=3D0;tag=3Dv2026-09-24-unicode18_0"
-+SRCREV =3D "e20cbc2bbec1926686be9f9bee7d1d2cfa1fea0e"
- PE =3D "1"
-=20
-+# Releases are tagged by date (vYYYY-MM-DD-unicodeNN_N) without the font v=
-ersion
-+UPSTREAM_VERSION_UNKNOWN =3D "1"
-+UPSTREAM_CHECK_GITTAGREGEX =3D "^v(?P<pver>\d{4}-\d{2}-\d{2})-unicode"
-+
- PACKAGES =3D+ "${PN}-color ${PN}-color-noflags ${PN}-colrv1 ${PN}-colrv1-n=
-oflags"
- FONT_PACKAGES =3D "${PN} ${PN}-color ${PN}-color-noflags ${PN}-colrv1 ${PN=
-}-colrv1-noflags"
-=20
-@@ -21,3 +25,9 @@ FILES:${PN}-colrv1 =3D "${datadir}/fonts/truetype/Noto-CO=
-LRv1.ttf"
- FILES:${PN}-colrv1-noflags =3D "${datadir}/fonts/truetype/Noto-COLRv1-nofl=
-ags.ttf"
-=20
- do_compile[noexec] =3D "1"
-+
-+# Only the 2D fonts; 3D/fonts holds Git LFS pointers
-+do_install() {
-+    install -d ${D}${datadir}/fonts/truetype/
-+    install -m 0644 ${S}/2D/fonts/*.ttf ${D}${datadir}/fonts/truetype/
-+}
+diff --git a/meta-oe/recipes-core/packagegroups/packagegroup-meta-oe.bb b/m=
+eta-oe/recipes-core/packagegroups/packagegroup-meta-oe.bb
+index d2f7440a90..7efc1c3971 100644
+--- a/meta-oe/recipes-core/packagegroups/packagegroup-meta-oe.bb
++++ b/meta-oe/recipes-core/packagegroups/packagegroup-meta-oe.bb
+@@ -722,7 +722,6 @@ RDEPENDS:packagegroup-meta-oe-support =3D "\
+     ${@bb.utils.contains("DISTRO_FEATURES", "polkit gobject-introspection-=
+data", "colord", "", d)} \
+     consolation \
+     c-periphery \
+-    ctapi-common \
+     daemonize \
+     daemontools \
+     devmem2 \
+diff --git a/meta-oe/recipes-support/ctapi-common/ctapi-common_1.1-14.bb b/=
+meta-oe/recipes-support/ctapi-common/ctapi-common_1.1-14.bb
+deleted file mode 100644
+index 04362db7e5..0000000000
+--- a/meta-oe/recipes-support/ctapi-common/ctapi-common_1.1-14.bb
++++ /dev/null
+@@ -1,24 +0,0 @@
+-SUMMARY =3D "Common files and packaging infrastructure for CT-API modules"
+-HOMEPAGE =3D "http://fedoraproject.org/"
+-SECTION =3D "System Environment/Libraries"
+-LICENSE =3D "MIT"
+-LIC_FILES_CHKSUM =3D "file://${UNPACKDIR}/ctapi-common.LICENSE;md5=3D8744c=
+d52545ecb45befebd0da6f70f0a"
+-
+-SRC_URI =3D "https://archives.fedoraproject.org/pub/archive/fedora/linux/r=
+eleases/23/Everything/source/SRPMS/c/${BPN}-${PV}.fc23.src.rpm;extract=3Dct=
+api-common.LICENSE \
+-           https://archives.fedoraproject.org/pub/archive/fedora/linux/rel=
+eases/23/Everything/source/SRPMS/c/${BPN}-${PV}.fc23.src.rpm;extract=3Dctap=
+i-common.README"
+-SRC_URI[sha256sum] =3D "87a74eb0a66055c34ba2c5c919e74f3211c5950ae1c2cbab96=
+7fdf4137f5de91"
+-
+-S =3D "${UNPACKDIR}"
+-
+-do_compile() {
+-    install -pm 644 ${UNPACKDIR}/ctapi-common.LICENSE LICENSE
+-    install -pm 644 ${UNPACKDIR}/ctapi-common.README README
+-    echo ${libdir}/ctapi > ctapi.conf
+-}
+-
+-do_install() {
+-    install -Dpm 644 ctapi.conf ${D}${sysconfdir}/ld.so.conf.d/ctapi-${TAR=
+GET_ARCH}.conf
+-    install -dm 755 ${D}${libdir}/ctapi
+-}
+-
+-FILES:${PN} +=3D "${libdir}/ctapi"
