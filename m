@@ -1,65 +1,65 @@
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.28535.1796028421402570605
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.28539.1796028426405816000
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 00:47:01 -0800
+ Mon, 30 Nov 2026 00:47:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=EZqh9F9o;
- spf=pass (domain: gmail.com, ip: 209.85.210.173, mailfrom: raj.khem@gmail.com)
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8a070781f63so4753466b3a.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:47:01 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=hBJ/xVE8;
+ spf=pass (domain: gmail.com, ip: 209.85.215.180, mailfrom: raj.khem@gmail.com)
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cdb75699c7cso3862272a12.2
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:47:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796028421; x=1796633221; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796028426; x=1796633226; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gFcA960TJ18svaoB2J/gyD2JqoqnurN6B/DCUh7PU0M=;
-        b=EZqh9F9oXbfubUKl7k4x13VlBwIxDV5dZ8rZu7nddIJR7tKnwI9+nUjlgCobqlPe0W
-         gWJp4144H6k5Mp0rF+tFE6fUdrPX9XHYeZtOizc5UWlS0aKScMZqwhsgcllu82A5RetT
-         8538eXhNY/YuF7rRwRwgjGmHYZrktrl1Cn3PLfFZAHH7utH2nXqirX0HbzDa6NWmHUuk
-         jz/afiGm2wCIqAQHj5mpTBvZjk55Dae+eX+OmPFdAdLJ8zVzZ0lOxeWZkFYq11nD9LJW
-         kkpqRA4zj4GLeJDbhqoC7Cd/OlcvrdcxHgh9FR4uOOHT10yvNs0So/zTF77KmFzIiAJf
-         GRUw==
+        bh=ZSrP7aVnXCC6bs1uNnTr8U1h5PZHkyuEemYwJMiiC+0=;
+        b=hBJ/xVE8ZzsCKUFrTs5xrbSpjDUASQG/AAUbHg0Kds21n2SPsiO8TqIoosrHbOGNBa
+         p7j35q4GeeOU098mD1A04fanzdMMtKfQMcICf7ZgXlZixLP4gZiD4FHJRqzEXqCbfgQy
+         BfKLLbWc40CaDTLyRF2LQUfFAki/6zuOqo4mMEs26LaXXnw9hOWxA2gsniB6bo2StJ04
+         H2k2dLk5s06sbNBWwPBy5PUR0P80o3TGwDIAUHt++NMd3moqkW2X/DiHIC/TvPR5QwkE
+         cq1mRABf8TsTWuOAjVR0ziF95Oh8YXbgvghj9nezMDrooETZ2NFZHSk3ST59PScBmnTU
+         kCDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028421; x=1796633221;
+        d=1e100.net; s=20260707; t=1796028426; x=1796633226;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gFcA960TJ18svaoB2J/gyD2JqoqnurN6B/DCUh7PU0M=;
-        b=i3k+vJYDRyyrTHEi+2rKfiHg4DUKe1TbCZiRKbJHiGh9G93F7iouYVGYaPTvwf3iNp
-         A59CNvAtsHkWNfEALnfS79dzkfDFAmTA8SGvYrOpMrtvw+TNX6BuUO3ZYJ8j/kv36Ymc
-         tDfl5TdT4VW91ysHLV3T/X39BwVvCk/5BLciV2H1ygcsvoLYbUyc7oYZuzqC8rQgWi7m
-         YVK++BDghl2GvekGL0jz+Q9JlHGk+j/x0BrtkqSP9xQ5oUBz1bU9QlqooKa80cB92joP
-         9hh8+bvlKWYUw8Gi3vfkCpQDch/sHVJMbfS7QLRVdVH2Wq9T/7eJvJxvK667ob0pdo/d
-         L2vA==
-X-Gm-Message-State: APuU4Z+M8wc3ufGYp2m1na1P3/yBjK+cens7Ffj4xOicRxUGkrpxabCP
-	Trw4DNZb/HEAyVjuGVCIaT+tSG442tKlW7TKa0Yj4AaTJi4Fcx+gHdSwFR/2qUKI
-X-Gm-Gg: AZFdTZd6bXU4O9grWM7Ng8Uqp0nyLhxNh6Oj1ZvldUhJeVDwqFsZ0wwSe0gmMpvGSIe
-	M4moopVY6gHKna9LgViUfPobU5hfNKcjO6cFsL/Z6m5Z3tzn9zHHhij729E2lJsrv0cffa6++qB
-	89qIs6EjUVYGymkcEJGy6w8RAV0PRrvQlFYGyTAlyysCW78InU35Gt2rqYWTJsUau+Vv6F78Jyw
-	D6iCei/VAhj7OVLbQFtkmOtuhDL129QUrvKb+fmq4KP0NBpnarpCwWMcbPzhhBOHfgk1Lo3ugHK
-	GwTXO1f45Z3s0DAN47gmAwo+AUeVhUYXa6hBG5lUZnQwLbBmLILREcHNk6k90yvQFD5p6KmdrdF
-	+6sYE+a/GJviG9an1PT3M+G+ZdW6P0LAQ0ATLjxSN3bDlg0mq8cpCyK+Ax3/Kl+BeWjuXE4V0Ey
-	hYHQCtsQyMZ4OBxY8B/ZNMbQfqqMct0y8mCt8WV3DsCsyqmDP9PZzYlZQ4/RUp8UhKFH9Fem68H
-	oGj3SBzoN4Bw0DXAS6NjUUs+LAX4kfvsMBhYumqqbJSnjZ137ONUPnFYGiMmvVm2lr8Cge4T3bV
-	iXpQiX9q0BCdQKsdup7XQgP8KH79x4uApf1NVBZHHJG2QiQRthRTDgv4p32CuYTYi7Go0JE6gn3
-	MAnFZb6RDhUqrRFoTuWrru5Ul3PNbxQI0aDAuEIZ4kC3qoUdOAmD2jQJEYHcZVEweDd0je9vQrf
-	9cETvaxcYRBtwenyfSHLZW3fna1Xky4uIjGN5pBNJIiZXLa/aMePeVy/GSSosNYHJVn508H/YWS
-	6WtsbBXTNvLzlOgUDHHwhrtlw1s/2cRf8suaI8RqxU+eMODCCLTMlVVqZzdISRFFrKsSQbcupRw
-	5VPF
-X-Received: by 2002:a05:6a00:1401:b0:8a0:2344:c44b with SMTP id d2e1a72fcca58-8c87cc4260fmr32082699b3a.40.1796028420717;
-        Mon, 30 Nov 2026 00:47:00 -0800 (PST)
+        bh=ZSrP7aVnXCC6bs1uNnTr8U1h5PZHkyuEemYwJMiiC+0=;
+        b=RG7NSCBsEGRPsPrKBJr4Z07sqmYf4SgPMSfSx7RfFXDBe6qgZgkj8IA2IJdQ7kRhQf
+         AIaBRaCOWJsRd2VnHPX9+z8RaAV7Tr5M43yyFxCy1duk1NEPFyVX4L7drhdWoD1L4eG6
+         JSK83+3DJMBtqu8K8l1ksO5sypoIStxQ9iTyP3gTfiSJ4pA+tXq6ZgUZs+v1S7siD374
+         baeNtpRXLjJIYB+ksr27rZClgzEdBSl52r7GE/RkZnmEu9dbt1c57NTa0a6jMecagw0L
+         EW80jv8T2hCJ+tEnl6CSvWXr4UxA1hFufwFQUNmxsrdAWkV9rVhmX8dY74AhjBHjTvTW
+         z6+Q==
+X-Gm-Message-State: APuU4Z+XpYBae8bIC02/pHVMV1XMwktARarp1hu2uFcuX4i3+Y1Mi76e
+	ZHkcXyOl+p1NpRd0Q49Eexm3Jp6TSNPdFGUYGhxOhYt0Rp/OBNR86DvxEsSGdRkP
+X-Gm-Gg: AZFdTZfIDsZoqdRtVx4TJmTjch6bArQjynF7aLc3BEDukOKb46cRC0ualWeKAGG512Q
+	lqmUpsdVtWnF4F7rx2iMp4EM/2Nnp0828U0CUvayJRgdVmOO0E+qeLuUuz3513yL3lh01dHw3O4
+	z6k4G/QZr1nrC8Ho9GHGQ/oGm5SOMXK5hOZkAy/3MChVI0B8/vgaXOthWjiueUVcGJ6Iy7bNlK5
+	I9LqCs7MNveQ+BVCbhaC41AbgptN8H2YX2GjfGNmkCBSeCn3VGMi8Swri73KjShSKEMqUQrVJvO
+	gkhwqE3kLL+pHS1P3iG38dVrMy2evnDNc1ibjQjawqCcEdrk9BAu6ayWrjHI/43+j/Nv4dbkqpn
+	WRAZucBjqghpB/m2jTKHCCCuBSFuU/IY2DW7y20TwFBGMccbDeQf2EfQysrTOD+S1dJWrh5zlS4
+	cTHI4FSgFjlDygzh5IKGHF6n1pXRli05HnElhLI77AsEA/hm6A2hGfyTfj/uR93QUdA0NzpuW4d
+	KawxxGlhtlMCnAEwcCnbPG+DbMQjT2DuauEXrKMJ19X45XI8gZJyON6ZEUWsjYgFUwl5n+ZyFpy
+	HtxpK07DbEOwinE2CjzA0LAExj4qJyAho2rMtE1ykq0ZnHOnLGKrbgRFwegXy3XcAlUMakoDvG7
+	unVDJNZ8sfvKSN/z4ZDYKgIhCLzkS1gC5AJAJlG9F21tybBDhE+RJti1gOQrQ0AHYbRavylo+ot
+	90WMtvpMHHpuEJGZZ/fhhVE8fchPReOMdHNNMYNu1zVlImbMes5DNpttelikYPeRGRSk7ZCttwZ
+	NmXTUJYrrRxPLdDmpHiZjFLgGsQxkNzqCbcKvlPxpEaErYPS+KA2s7qA6EKZovqBnMnAh7BdohH
+	qZ04OU4iDgfnyKqqChOQH+efUg==
+X-Received: by 2002:a05:6a20:7f8e:b0:3f8:c7b1:6899 with SMTP id adf61e73a8af0-4014bc49db2mr36523098637.42.1796028425682;
+        Mon, 30 Nov 2026 00:47:05 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.46.59
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.47.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:47:00 -0800 (PST)
+        Mon, 30 Nov 2026 00:47:05 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 14/72] rtorrent: upgrade 0.16.28 -> 0.16.29
-Date: Mon, 30 Nov 2026 00:45:45 -0800
-Message-ID: <20261130084643.1500716-15-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 19/72] spirv-shader-generator: upgrade 1.4.328.1 -> 1.4.363.0
+Date: Mon, 30 Nov 2026 00:45:50 -0800
+Message-ID: <20261130084643.1500716-20-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
 References: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
@@ -67,39 +67,40 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:47:06 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133451
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133456
 Content-Type: text/plain; charset="utf-8"
 
-Bug and security fixes, mostly around downloads that event handlers
-erase or close while they are in use. Escape XML-RPC fault strings that
-are not valid UTF-8, and ignore SIGPIPE instead of blocking it. Edited
-torrents are now loaded with the new load.*_edited commands, which
-rtorrent_fast_resume.pl style scripts need to use.
+Update to the SPIRV-Cross release for Vulkan SDK 1.4.363.0, the SDK
+version in oe-core. Notable changes:
+- GLSL: basic EXT_long_vector support and fixes for long vectors.
+- MSL: depth clip enable emulation and a struct array layout fix.
+- HLSL and GLSL code generation fixes.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../rtorrent/{rtorrent_0.16.28.bb =3D> rtorrent_0.16.29.bb}       | 2 +-
+ ...nerator_1.4.328.1.bb =3D> spirv-shader-generator_1.4.363.0.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-connectivity/rtorrent/{rtorrent_0.16.28.bb =3D> rto=
-rrent_0.16.29.bb} (89%)
+ rename meta-oe/recipes-graphics/spir/{spirv-shader-generator_1.4.328.1.bb =
+=3D> spirv-shader-generator_1.4.363.0.bb} (90%)
 
-diff --git a/meta-oe/recipes-connectivity/rtorrent/rtorrent_0.16.28.bb b/me=
-ta-oe/recipes-connectivity/rtorrent/rtorrent_0.16.29.bb
-similarity index 89%
-rename from meta-oe/recipes-connectivity/rtorrent/rtorrent_0.16.28.bb
-rename to meta-oe/recipes-connectivity/rtorrent/rtorrent_0.16.29.bb
-index bb94ccdfa2..b6455278d2 100644
---- a/meta-oe/recipes-connectivity/rtorrent/rtorrent_0.16.28.bb
-+++ b/meta-oe/recipes-connectivity/rtorrent/rtorrent_0.16.29.bb
-@@ -8,7 +8,7 @@ DEPENDS =3D "autoconf-archive libsigc++-2.0 curl cppunit li=
-btool libtorrent ncurse
- SRC_URI =3D "git://github.com/rakshasa/rtorrent;branch=3Dmaster;protocol=
-=3Dhttps;tag=3Dv${PV} \
-            "
+diff --git a/meta-oe/recipes-graphics/spir/spirv-shader-generator_1.4.328.1=
+.bb b/meta-oe/recipes-graphics/spir/spirv-shader-generator_1.4.363.0.bb
+similarity index 90%
+rename from meta-oe/recipes-graphics/spir/spirv-shader-generator_1.4.328.1.=
+bb
+rename to meta-oe/recipes-graphics/spir/spirv-shader-generator_1.4.363.0.bb
+index 8147b6e408..e50927df00 100644
+--- a/meta-oe/recipes-graphics/spir/spirv-shader-generator_1.4.328.1.bb
++++ b/meta-oe/recipes-graphics/spir/spirv-shader-generator_1.4.363.0.bb
+@@ -4,7 +4,7 @@ LICENSE  =3D "Apache-2.0"
+ LIC_FILES_CHKSUM =3D "file://LICENSE;md5=3D3b83ef96387f14655fc854ddc3c6bd5=
+7"
+ SECTION =3D "graphics"
 =20
--SRCREV =3D "0c23d278a7838402d4cec9689bf71e051332be67"
-+SRCREV =3D "d6161bc56fab64dd2a6e4e0a39bf9fa2741c9227"
-=20
- inherit autotools pkgconfig
+-SRCREV =3D "7affe74d77f93a622bb5002789d5332d32e512ee"
++SRCREV =3D "f11ba9f0b21ba8fc15153d50a2a1ae31ab1cf8f7"
+ SRC_URI =3D "git://github.com/KhronosGroup/SPIRV-Cross.git;branch=3Dmain;p=
+rotocol=3Dhttps;tag=3Dvulkan-sdk-${PV}"
+ UPSTREAM_CHECK_GITTAGREGEX =3D "^vulkan-sdk-(?P<pver>\d+(\.\d+)+)$"
 =20
