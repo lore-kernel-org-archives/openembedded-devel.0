@@ -1,97 +1,95 @@
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.43062.1796073588420753411
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.42649.1796073591399653563
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 13:19:48 -0800
+ Mon, 30 Nov 2026 13:19:51 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=DkoA7mM4;
- spf=pass (domain: gmail.com, ip: 209.85.214.175, mailfrom: raj.khem@gmail.com)
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f0414c1062so65424225ad.2
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 13:19:48 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=zfCDFaos;
+ spf=pass (domain: gmail.com, ip: 209.85.210.172, mailfrom: raj.khem@gmail.com)
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8a594d313a3so7178287b3a.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 13:19:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796073588; x=1796678388; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796073591; x=1796678391; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=//+ewqnISJDLOejZ1eHRPCipNdELj6IdWneHPBqXIWI=;
-        b=DkoA7mM4M/5P8EdHrk7lKG36HQ2oqIRzVMphPe/EHJ78IoyMuVMQPfFCrrW62ZijS8
-         t4ogemWykc4IH+JcvZdcxGEl6QvFSGh1bhD5/dzQnNgD3tArP1kTYOjueKLgWVvIhrx8
-         6kPLa2G5OaCf4sY2NI0Frqp+xY3an9fCbyJupkkrGVbG8EfO04I+ArDSeUXUMhJBJoRL
-         gj2KzfCClZ8fN7UsXnVL1t07ZHU9cxEcnslVMij6UUOlECjnze2Sk1fylZQ68fI31DYK
-         C7+J0u4Fn7pyAUB8EB+w0jiV3bpk+q8hPYxapCa6a74CVxvz9Zdh03jOPDwyQgsBQGQX
-         f1MA==
+        bh=6qBnWvXuNgsv254/PH10aHiNhdatTpCIocjYusVTTos=;
+        b=zfCDFaosnwmvAxugSDg6HRHzn/UfQNFHPWw4KJf2toxJhl+zVWF+/1dkWg5z+L88Uo
+         OOAA0Qzgu4jrh2O1xUpqlXoZNEZvKg5sBLG+4qdtHcgxq08cZ0ovzO9ioA8bwc2HEJo0
+         zU/FRDO9n11f16Jh7Awe+bpI8TEdA/0N8hfjm4cZrOeyqPtJ6mSgUbSoKF9c0Xn1oxVs
+         EG/dAAoMoI3VaLIlKBieWPS8cp4XY3YmRnu6vMCSfb0DtlyR8KcxyrKIgYdOosN87gqp
+         WcNv4gZWY5ips+6x4taWvZHPNpJ31q22JB9kqdFPcww/PERfpcpbFPZonY6a9wVuvcOQ
+         gX8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796073588; x=1796678388;
+        d=1e100.net; s=20260707; t=1796073591; x=1796678391;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=//+ewqnISJDLOejZ1eHRPCipNdELj6IdWneHPBqXIWI=;
-        b=LApX0Kud1K3wq2GpuVHJVxUcD8qF9/G9hONwLDAx3ZTaITAQ55HeBEE/4HZe8bXSrA
-         w5MaqahJ7XVWSIJGn11wMHD9RVMiL34uvSZAc3l/mEylrUZT+1gTXnmofDtjEy/2y9rS
-         DLEI/mtwBRpKVsRAPASh7tnC1UA4okkBjQ2Oq4X4YvNvkEaHYv1d2FdiUu/b1cNU0quS
-         Tjk/YOqAZM0QTG3JI+IiXKH/RkzMo2kPFD6CpJTu/UrxmdGcZuw/ANiKDAY3wB0hPYoe
-         TmwWXT1SQ793koN8E14YcKQuP9iBMYn3qx9C6NEsBACb2FAPP/6TNrQkf3JYnEnN4nQ8
-         hwBQ==
-X-Gm-Message-State: APuU4Z/+geDAVNl0cgTxvlX+aNtKNKVBzh8cmfbA41aTCNQF1Vb23KuN
-	vutDt1PsORKaQ7h9ntinxYc0sN5a1pseaU1WOoBKDJzxVP+gwgjz7e1lRZZxzg==
-X-Gm-Gg: AZFdTZcU+UZ8khUG1SbP6rDPCNAHg6VFlWFDxC5MNp0yj7eXNiMLDMrUY6iNQXAsFGq
-	pddZv6W1JS5nxTKHEsqzbpPxMpGJ/gQjDT2F0M+Yw2IKtWfe7d/32tP+67xdDX7MlOeNr4c4sD8
-	uqG7r8G3DgFsFhhscRRGhlKU8mE4c6J4PQdI4Qqvyop+4tmZCDqjA2BmAr7oa85ul+cuhVsX5FG
-	o/mYzKiSkAROakUzPEw5ZF2i9D/AHqCv+dBlv4Q4N0u/4BaH2xAFOS2siJucUOgXeVyz33jAJgb
-	d/jBJiAql44WAgghCCDGhky3pyMYhCQdW9MOxOT6EY23qTg6Q3Bl3OkRh1EYXsVhM6POCPG5UOt
-	jfVGNqcyqvjCOflJ/exyz4O2beNukZL57Q9KEB/PlpxNchOZu9fli2e9ajTHJm4rESnlaWHTMg6
-	WR80CL5515tVEKV9CG8kQ+BebicmnQ3131D+vKfFa9xLXquqBa7gyPBE0BWJ8UN8fFPPQFpmyBa
-	mV0xgJ1yR8J+Odt1ELYPRNo5AxVUJeqFwCKV8mHUIeLjYSewI8QaYDhW2S0VNhq9NRpc+8LO+8p
-	xQtvYOE/Piu0pl38OKlI3C2Jh0i30sZO463vY4rfsiUnDXaiuoJEGNL8At4U8aE+NvvpkWrIGXR
-	o9ZiUwLyqMr5mWUNDBLmkydQWcPmBHsZjX+yOqfeoOB29L/C9ofGY5pzmlSSKHSeo8t4qFyx1EO
-	aNM5KUEHdBhZwNWIDDlejRXT7uKOGfazcF8mGEX1EvbNlbAucnqutEqnKNKdfeRq2QBW0vs2s1Y
-	hLC3RpTSvsYfo+WX58mkOZrTUg7FEtNCLgnc+qSbtFKPUT2O8a5QkFhbCwAF9LFhyz8tSHNvhJb
-	FbZDDuPNVQpTnydbY+V2KbIwDQ==
-X-Received: by 2002:a17:90b:2e4b:b0:3b4:e3e:647 with SMTP id 98e67ed59e1d1-3b41c55f771mr35375906a91.0.1796073587742;
-        Mon, 30 Nov 2026 13:19:47 -0800 (PST)
+        bh=6qBnWvXuNgsv254/PH10aHiNhdatTpCIocjYusVTTos=;
+        b=HmalEvr502xQlxs8MsSoPOZUVxeXxnv1r2QymXd9dmnC7+Ob9YPg/9kMBAwrcrqMvG
+         avVhBiRdGLviPksnNWu/lC98AyQv6W9woze711NBphD492MS1bShIJ5Ib4QaNDvCQ6VB
+         +YqquCSmevnPBEivzvPlWxqxhB21Swcx8V15Ho64v6tZtpHiY5bxdAm3NY+J9Wh23kjz
+         QU54EZo4twvmiT/MW8shU3tDcRdTgq1EZUIolnSgwNFXea2+D+KMjYj01PRoVSYC66Zc
+         WVJtu2DOt0C2rBdFKjwSHnztbjgg4LDBBD0XHbJ88XWZvGtqHvByiEFZDboku6MRMSMd
+         WYnw==
+X-Gm-Message-State: APuU4Z8BjK1POqsS6WlUD/X1CVWhshTezy9WPK6ifLEna1B+rJk+0Y0o
+	iJ5aTI9/Su1h52azzXEZVknxPL4ab2FpyzurCQiE2Fra0ldJ558AmX8gyiFrC6op
+X-Gm-Gg: AZFdTZfspp/1igvjOKW9l15qzJ07jJWwUJVVnkfP0hhZQdtWxwsUrpwWYVny/6RqWdf
+	KxEwNPUoIzPl+O2cY7XfoZF+2oEo1Egk80cQ/lVCowQwUHsBdu6qMxMeDLxJniFmHlerA3rX75B
+	gg/XvrK67emIzoQatqgbfMZ+YRg3Fe5GX/fknAw/eHaKdN4sMEctRWN7P28YvYRcHoYizQQiLPd
+	n3Sw4JPmntVsU8Fc9WW3ggAEr8+yfK+natwYJpj0m6Me9xg7UGsYYzPkfKtc2XcJ66fAYSGjTkc
+	/berEZ8KtB66Yh8K318pQWsgSjxO8GPFW+Ix+d1jbVPIqr6zuvlNHZg9T9GLFVSC05Mqth6BFER
+	yjHoa8KogroIiFQZLcRUtgav8fpX7UDDj4JJo1ddbD4Brt0+LK9YY9KG1L+B37bbnPhOrwVY/Kl
+	9yLcGXC4qjELmuoXEZ9Ua92yCvnHiTABp2eh5npXRtuxW61CsxKcqpoWXSXu/9ltn5FN3rzNcT1
+	qrXu8sAXSWWg126pDShHKR6M5Ful7GH30BmNL56rDnXi18grNg+fyCrE5ckC3uuNBrn96d33mKU
+	6RukoWiwemciYLawplImzBR+AoZlCCZfn1RBPMEpR2TtgunPhiVfCdHqBH/OS4dEiSmHkOtwHB2
+	/gPVtM/qdqjHVSY6qGClGpyF6sRwGDR3o6ltNkFNoUR8yy2uoxKm2vroE/VsAsP4JNCEt+uMFQe
+	lvtSvVSzDqRd/+vRnF7ajTB5CKAntZMfNtF//b8QADFO/gVuieWRWauGZC9+38LuKmflr+gJdms
+	Uz3D+xoed/HUWZsOJYqz06100CAxSkTBO0JLXAUsOoxpXvKdsm0yv1pCxmVizeiSbQsaMUF7q6+
+	Tggm
+X-Received: by 2002:a05:6a00:4d8f:b0:870:c2db:da2c with SMTP id d2e1a72fcca58-8d7141cf1d8mr5460370b3a.25.1796073590749;
+        Mon, 30 Nov 2026 13:19:50 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40a878d50sm56993233a91.11.2026.11.30.13.19.46
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077944bsm18661274b3a.2.2026.11.30.13.19.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 13:19:47 -0800 (PST)
+        Mon, 30 Nov 2026 13:19:50 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-gnome][PATCH] libwacom: upgrade 2.20.0 -> 2.20.1
-Date: Mon, 30 Nov 2026 13:19:44 -0800
-Message-ID: <20261130211944.1887476-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-filesystems][PATCH] ntfs-3g-ntfsprogs: upgrade 2026.11.23 -> 2026.11.30
+Date: Mon, 30 Nov 2026 13:19:48 -0800
+Message-ID: <20261130211948.1887491-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 21:19:55 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133613
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133614
 Content-Type: text/plain; charset="utf-8"
 
-New device data: Samsung Galaxy Book 12 and Book3 360, Wacom
-DTH142/DTH142E, H3C MegaBook 14, ELAN 9008 (ASUS ROG Flow Z13 GZ302EA)
-and the LetSketch WP9620 pad buttons. Fixes the Elan class to ISDV4 and
-the stylus assignment for the Galaxy Book3 360.
+- xattrs.c: fix a build failure from the changed FILEREADER return type
+- ntfsrecover: fix a theoretical 16-bit overflow in searchlikely()
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../libwacom/{libwacom_2.20.0.bb => libwacom_2.20.1.bb}         | 2 +-
+ ...-ntfsprogs_2026.11.23.bb => ntfs-3g-ntfsprogs_2026.11.30.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-gnome/recipes-support/libwacom/{libwacom_2.20.0.bb => libwacom_2.20.1.bb} (93%)
+ rename meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/{ntfs-3g-ntfsprogs_2026.11.23.bb => ntfs-3g-ntfsprogs_2026.11.30.bb} (97%)
 
-diff --git a/meta-gnome/recipes-support/libwacom/libwacom_2.20.0.bb b/meta-gnome/recipes-support/libwacom/libwacom_2.20.1.bb
-similarity index 93%
-rename from meta-gnome/recipes-support/libwacom/libwacom_2.20.0.bb
-rename to meta-gnome/recipes-support/libwacom/libwacom_2.20.1.bb
-index 6068379da8..226bb0984d 100644
---- a/meta-gnome/recipes-support/libwacom/libwacom_2.20.0.bb
-+++ b/meta-gnome/recipes-support/libwacom/libwacom_2.20.1.bb
-@@ -8,7 +8,7 @@ LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://COPYING;md5=40a21fffb367c82f39fd91a3b137c36e"
+diff --git a/meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-ntfsprogs_2026.11.23.bb b/meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-ntfsprogs_2026.11.30.bb
+similarity index 97%
+rename from meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-ntfsprogs_2026.11.23.bb
+rename to meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-ntfsprogs_2026.11.30.bb
+index ec4b8e8919..f29ef108d3 100644
+--- a/meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-ntfsprogs_2026.11.23.bb
++++ b/meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-ntfsprogs_2026.11.30.bb
+@@ -9,7 +9,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=59530bdf33659b29e73d4adb9f9f6552 \
+ SRC_URI = "git://github.com/tuxera/ntfs-3g;protocol=https;nobranch=1;tag=${PV} \
+            file://0001-libntfs-3g-Makefile.am-fix-install-failed-while-host.patch \
+            "
+-SRCREV = "a0cd6f5ade9a496caa967f748ad75f7fa99323b5"
++SRCREV = "76c5f3de5103c50889c7ad1709bb423139489eba"
  
- SRC_URI = "git://github.com/linuxwacom/libwacom.git;branch=master;protocol=https;tag=${BP}"
--SRCREV = "d4efe9342a6da4c9b8e288d29bc19b1140d93a36"
-+SRCREV = "067ee03a4a9aa2ba21f359d8563a0b492c9ac395"
+ UPSTREAM_CHECK_GITTAGREGEX = "(?P<pver>\d+(\.\d+)+)"
  
- DEPENDS = " \
-     libxml2-native \
