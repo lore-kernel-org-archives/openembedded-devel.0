@@ -1,131 +1,118 @@
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.28556.1796028449231420927
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.28742.1796028459525362066
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 00:47:29 -0800
+ Mon, 30 Nov 2026 00:47:39 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=O6lxAYKO;
- spf=pass (domain: gmail.com, ip: 209.85.210.179, mailfrom: raj.khem@gmail.com)
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8a06e79e152so4843653b3a.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:47:29 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=UYHh5qMg;
+ spf=pass (domain: gmail.com, ip: 209.85.210.181, mailfrom: raj.khem@gmail.com)
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8b3577deeb0so4510212b3a.3
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:47:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796028448; x=1796633248; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796028459; x=1796633259; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4BCjRSUzoNPLuAQbhCoyafkpfBthU5Pphyj/nvTd5/c=;
-        b=O6lxAYKObQrlgTY+GkUVmx+I3pYck2aPn+UDcYg3HpHwswaRQpf1ORcwJvTVC4KbFA
-         UaBIZzPGMUpppU8Fi+QaJEwS26rS8I+PzlydhFJseka19vu/q/DMG2AEDzilX5iMn6dD
-         MEi7+WMn3DJZjPai4guy7TE+e0slBncdszFgktXv51KwrvGWDv3hgCWCOTW6H+4YO+3n
-         PW7utryXRZ0eh9fpHEe3HjEKQF4h4V3rW/YVY+HviMXw36bf5PjmNX3pdLcX+HkTGJvv
-         6LqeIxlGimvt5Pyt6FmZP10tO6KVrLOox7rLlQobOUVsu5UbFJcXun2ekO+/pnTgGJfR
-         UgJA==
+        bh=/fT48rNSOsQqd0BOutfP8Le5oiwGDycOlRYWNJnCk78=;
+        b=UYHh5qMgaGhn46tVY81LyNSVSt9+2c/0rqx9bR5BaMfBeZZNVXdTDGw+4N4FSylpyF
+         Co+jwgy00qm8h0Nlhr55se/PDZpDxLazmjVFOEl7kZbiE6UalE6wMW4mSnI6Mp5BSwXX
+         fmXhY32PYiv15LuEuvN3BDZjQSRZU3wHbSQhKFvBX/C5eTZdW8xxKts8LLkw791TUyai
+         HXLkT4asA64GiA2ibjIeEz9Wx1xpMaQIcAp1+2+qhR1wXXau7/f2lyJ8NAEGlW9r4BVY
+         VBVZ4Zx3CCmuOtbVgryK75b12oXRyOzkxC5vG1LrGIz748ZtuR3k28U5YL9h+JOEZXPp
+         p7Qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028448; x=1796633248;
+        d=1e100.net; s=20260707; t=1796028459; x=1796633259;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4BCjRSUzoNPLuAQbhCoyafkpfBthU5Pphyj/nvTd5/c=;
-        b=QVDPCRie27iuAMJNVHM2zCI4Va3gJ8UBw9QG2EzE7r/UFdZ6JHmijAymuKkRqNMYbb
-         AeM8XZWEj38zClzU9Pegcv3tcdTtgHkGScvrqxY0hdTUJHZqPaHO3753Qs40txV82snS
-         dSEgGBp3ALkJJ6sh4XFw0RvYD344/FFLYS4WySUMR2yrzXs2/7HQxsrFNDGjE9TfKRSB
-         GrQcEK7W17MKZU/muL0Oiq79kduYoNitCWn4WQVJS30baz44AIn5u4lHLKfXrCIzj1sc
-         POupWh5mdurWOltBQxhm4U0rnpiia+O9TvvUlO7+LiYSXV6e91fcDVanwyOtOsRhu2VC
-         8Rcg==
-X-Gm-Message-State: APuU4Z8nG7NmdpAkWUdp2Gt9rKxgTvs5AgzGR9EcmsfVWUhzWa8LdWBk
-	d4yp5KpQ3ofhDyVsJm45IW8YyX0vRZUNEbOsmrBZwSIlJMmMbkNPYYY4BEwEF7Dd
-X-Gm-Gg: AZFdTZerJQHYUwnItQE0JdEWslQYxTDNl90fbn/NAe4WRnKABjfDrELh0NRWE2Ro3bT
-	5qsZbn6tfCaQ39M20DwzrLYC//EkSJOELKcJPn6rrCjnxV4uAAbCA4eO563NAwubGRVPTsBQ1CU
-	WalepBLdw9Dc83TVz2xlCxtm7I2v+wiPMm4zLBZg4q7Pcrtg3La2YFp5KCuoC8B94S9gMdN6jlA
-	9zQI0VE2AOkjVL6AE2RC5gZ30f6GeJWLMYtvNSeHUj/okGDVwySCMEg0s4ClQjwZJ+FgyX2LnAv
-	+OQupjNK7NPM5UcCX05/8/momcTnloPR9p2rPNTiP/lnV9e023GllmOftKCHnomiX+HDVnDfp4e
-	bBuqfS68XiiO0uSbiYJITHGBfGBHfdoFTEe+Z8xgPZissJZfMjmo/7R3fclAHB8Go/MY33qi7X+
-	3ww4aYkLysaN27YeohJ8+U3ChzbjJWA/zRP2nYb1/2ciHS0aA7zBVpxaOy6W9GcipuBtWLEl3zk
-	YB8PqjIx9ow3GmbywECMlNfH8mt9OErnEhQBOg3wu2HzrVY5ZAC3NLz5tvGaAt2IgzaN5WkMERX
-	hve1VosZuEWEp67FDxvYJ0KPNNLsUTfg2WGoHDtsyFZrNyD8Rl4rQ+aeIHbVrSvOHlxvv8oYovt
-	oWb92mjHcCKHIq8KQ+tPP1ddtwff6CcnnSPWlqv7Qc07od/3YSAtB45Vkxip1dLGnkqMVWOvKOz
-	CcFiLGLJJwEEs3M+k2QE1d/oNGhlJibRS4NHzukBvbHwXkWgU+Z2G+dRwxF17hGNuLxO/zXFFgp
-	Ff136s9KoSDeare/3Igctg9PjFXA0r64O2GGzQ4RjwE5P2JiInmH21Pk6FFzMbuhyASqNDkBn1F
-	zlY1
-X-Received: by 2002:a05:6a21:7484:b0:3fa:a265:c974 with SMTP id adf61e73a8af0-4014d1593c7mr33269280637.35.1796028448528;
-        Mon, 30 Nov 2026 00:47:28 -0800 (PST)
+        bh=/fT48rNSOsQqd0BOutfP8Le5oiwGDycOlRYWNJnCk78=;
+        b=uXh9t/lv+e6RryrP2AANCRU2Nk+dNOPpl2f7wy3Jt2IfmrSj5EA0zhDTBlh2pUZsl3
+         rcXRIt+iLkcjzWkMQk5Ifng/5Zk1yRsVY8cWwhvPxO8PsuoHVcjSkJeO/EQlvwagl9q0
+         uKh4luO7OOevaktJ+bO/bwlngKzWilRbgbc+vrYsLrn70M+fFzJw6pfWi+0Eo0QIlN34
+         vUvYDd//8oipgy15aJNuZKle0RzZYBhYajkkkyESx9hyqFvt+CgL7UW9OSg77UMhA9Xo
+         /o68cbMiUism5e/NGiAgCWFb+TU1KbwuxckBbV5tg+qbufalRF/OKW/9GSFJgB3zsKvM
+         QV3g==
+X-Gm-Message-State: APuU4Z+qOJNMQ7nLqMSgmWduQI9RJNrl5swuTjRVwbpqt8vTYWu5SWWD
+	2oZ4gZSxXQnuqJgMBRDn9n4T6qMzPqtnhli5hjuZqOaAROa0+hGox3/BHK/RWtR6
+X-Gm-Gg: AZFdTZcpfouj6CHs595bOkSLJfeXgjUasTtg/Yb/+rvyUErK/avtEG8l4SC1ZGJItwJ
+	k/58XnWAHOnscN64sSGE80kH/Al2DSiAqJhqh4GPvyhjJnLprI3l/9BSs3Ep19N/c0zCGnk4+/g
+	VAdQEPqwI/YuUIlrksJtgPAGiw8D9pMiz7cvdXQdTYsJ1BDV/Qi1Q1xGC+k2XniPa+Xtf4m5Peu
+	4ygooVj9ieKzqJZBQ4eA/dvcICa+kJGC0LqWaapmrF8ohTx0ud+5amQs47H4KMsZO5Q8oI7Isp2
+	MmuteXFbqpllrsAxFBqMmLit8R3H5/eLY5Dtr4lwbgZ3bQIp94u+3AVOlab2jsPZSydu6CruBy0
+	wPSct9HzrRIV44JlCntStFkm1llN6RS1x5EYksjHaiBFchmX8jDVtI8C8iM+tYrgiDfS7vea9vm
+	/77eaLfnLHWxgkcAwSS2pseue+dkN0wssGAwUeBpbYRCFVOh2S5NvXyVoi8r21p86ysGvyOI6Cp
+	ljZ45fCxJiNJq9xyxVFmIT68GTT+JDBKrUC3C3aJVaf5vVieiyoHbCd3n2ZOUxlLaKMOAPsI7kG
+	+Q4J3HoyNkHyZbL4VJq6mGA/7rGnHjraGbY2ACDrVVLDInbgHnY0c6n6xVlXjOk+zUszOJzW2p/
+	3crdq4kB1Tu68T0Evsn5pslfPJjY7J/qznA5g1J9H7zTWmyg7pJ88tHUYZmg/DOacsgrDzwYOhP
+	bhYjZinFA4q19H6S2H1Ak8SZE5+Wu7RgNapChtjvQ/p1hgvfquONp+sZl7gcRdRjQjOEamXBvzv
+	JREgB69YxEEDK+en/hxevrRG/C780dexCr1Zwljv/l/d4q2ZcFWqvAVrE0JhhrWgSuV4TakxE9S
+	nu1Q
+X-Received: by 2002:a05:6a21:4d8e:b0:3fa:10b3:c8f1 with SMTP id adf61e73a8af0-4014d25ddfbmr31493136637.41.1796028458853;
+        Mon, 30 Nov 2026 00:47:38 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.47.27
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.47.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:47:28 -0800 (PST)
+        Mon, 30 Nov 2026 00:47:38 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 41/72] ttf-google-fira: Update to latest tip on main
-Date: Mon, 30 Nov 2026 00:46:12 -0800
-Message-ID: <20261130084643.1500716-42-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 52/72] kmsxx: Update to latest tip on master
+Date: Mon, 30 Nov 2026 00:46:23 -0800
+Message-ID: <20261130084643.1500716-53-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
 References: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:47:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133478
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:47:39 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133489
 Content-Type: text/plain; charset="utf-8"
 
-Move SRCREV from 701bd391b1a4 (2022-05-23) to 5026800714d0 (2026-11-26), 11=
-966 commits.
+Move SRCREV from 4a7836fe42a7 (2026-03-20) to e0d593d298a3 (2026-11-04), 32=
+ commits.
 
-Only metadata changes (METADATA.pb, descriptions, upstream_info.md)
-under the Fira directories; the fonts are unchanged.
+- kmsblank: -u/--unblank, -i/--interval and -n/--count replace -t, exit
+  after setting DPMS unless -w is given, and print connector names.
+- kms++: ConnectorDPMS enum and more pixel formats (ABGR1555, ABGR4444,
+  XBGR1555, XBGR4444 and the latest upstream formats).
+- kms++util uses the bundled pixpat library for test patterns.
+- libfmt is no longer used (std::format instead); drop fmt from DEPENDS.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../ttf-fonts/ttf-google-fira.bb              | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ .../meta-python/recipes-multimedia/kmsxx/kmsxx_git.bb         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/meta-oe/recipes-graphics/ttf-fonts/ttf-google-fira.bb b/meta-o=
-e/recipes-graphics/ttf-fonts/ttf-google-fira.bb
-index 67e16ebec1..0c72438f3b 100644
---- a/meta-oe/recipes-graphics/ttf-fonts/ttf-google-fira.bb
-+++ b/meta-oe/recipes-graphics/ttf-fonts/ttf-google-fira.bb
-@@ -11,17 +11,17 @@ LIC_FILES_CHKSUM =3D " \
+diff --git a/meta-oe/dynamic-layers/meta-python/recipes-multimedia/kmsxx/km=
+sxx_git.bb b/meta-oe/dynamic-layers/meta-python/recipes-multimedia/kmsxx/km=
+sxx_git.bb
+index ec9391d50c..56d5d71b7d 100644
+--- a/meta-oe/dynamic-layers/meta-python/recipes-multimedia/kmsxx/kmsxx_git=
+.bb
++++ b/meta-oe/dynamic-layers/meta-python/recipes-multimedia/kmsxx/kmsxx_git=
+.bb
+@@ -10,7 +10,7 @@ LIC_FILES_CHKSUM =3D "file://LICENSE;md5=3D815ca599c9df24=
+7a0c7f619bab123dad"
 =20
- SRCREV_FORMAT =3D "firamono_firacode_firasans_firasanscondensed_firasansex=
-tracondensed"
+ BRANCH =3D "master"
+ SRC_URI =3D "git://github.com/tomba/kmsxx.git;protocol=3Dhttps;branch=3D${=
+BRANCH}"
+-SRCREV =3D "4a7836fe42a7bc0664d912246c5fbf17f240d152"
++SRCREV =3D "e0d593d298a3590d306bdf850cf0295d078fbf73"
 =20
--SRCREV_firamono =3D "701bd391b1a4b3238de193a8523009ecef1be42c"
--SRCREV_firacode =3D "701bd391b1a4b3238de193a8523009ecef1be42c"
--SRCREV_firasans =3D "701bd391b1a4b3238de193a8523009ecef1be42c"
--SRCREV_firasanscondensed =3D "701bd391b1a4b3238de193a8523009ecef1be42c"
--SRCREV_firasansextracondensed =3D "701bd391b1a4b3238de193a8523009ecef1be42=
-c"
-+SRCREV_firamono =3D "5026800714d07231937d92eb4cceabf06e05d74e"
-+SRCREV_firacode =3D "5026800714d07231937d92eb4cceabf06e05d74e"
-+SRCREV_firasans =3D "5026800714d07231937d92eb4cceabf06e05d74e"
-+SRCREV_firasanscondensed =3D "5026800714d07231937d92eb4cceabf06e05d74e"
-+SRCREV_firasansextracondensed =3D "5026800714d07231937d92eb4cceabf06e05d74=
-e"
+ # Upstream repo does not tag and publishes no releases
+ UPSTREAM_CHECK_COMMITS =3D "1"
+@@ -22,7 +22,7 @@ PACKAGECONFIG[omap] +=3D "-Domap=3Denabled, -Domap=3Ddisa=
+bled"
+ PACKAGECONFIG[python] +=3D "-Dpykms=3Denabled, -Dpykms=3Ddisabled, python3=
+ python3-pybind11"
+ PACKAGECONFIG[utils] +=3D "-Dutils=3Dtrue, -Dutils=3Dfalse"
 =20
--SRC_URI =3D "git://github.com/google/fonts.git;protocol=3Dhttps;branch=3Dm=
-ain;subpath=3Dofl/firamono;name=3Dfiramono \
--           git://github.com/google/fonts.git;protocol=3Dhttps;branch=3Dmai=
-n;subpath=3Dofl/firacode;name=3Dfiracode \
--           git://github.com/google/fonts.git;protocol=3Dhttps;branch=3Dmai=
-n;subpath=3Dofl/firasans;name=3Dfirasans \
--           git://github.com/google/fonts.git;protocol=3Dhttps;branch=3Dmai=
-n;subpath=3Dofl/firasanscondensed;name=3Dfirasanscondensed \
--           git://github.com/google/fonts.git;protocol=3Dhttps;branch=3Dmai=
-n;subpath=3Dofl/firasansextracondensed;name=3Dfirasansextracondensed"
-+SRC_URI =3D "git://github.com/google/fonts.git;protocol=3Dhttps;branch=3Dm=
-ain;lfs=3D0;subpath=3Dofl/firamono;name=3Dfiramono \
-+           git://github.com/google/fonts.git;protocol=3Dhttps;branch=3Dmai=
-n;lfs=3D0;subpath=3Dofl/firacode;name=3Dfiracode \
-+           git://github.com/google/fonts.git;protocol=3Dhttps;branch=3Dmai=
-n;lfs=3D0;subpath=3Dofl/firasans;name=3Dfirasans \
-+           git://github.com/google/fonts.git;protocol=3Dhttps;branch=3Dmai=
-n;lfs=3D0;subpath=3Dofl/firasanscondensed;name=3Dfirasanscondensed \
-+           git://github.com/google/fonts.git;protocol=3Dhttps;branch=3Dmai=
-n;lfs=3D0;subpath=3Dofl/firasansextracondensed;name=3Dfirasansextracondense=
-d"
+-DEPENDS +=3D "libdrm libevdev fmt"
++DEPENDS +=3D "libdrm libevdev"
 =20
- S =3D "${UNPACKDIR}"
+ inherit meson pkgconfig
 =20
