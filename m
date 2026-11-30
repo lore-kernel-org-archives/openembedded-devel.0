@@ -1,65 +1,65 @@
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.28533.1796028418719654895
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.28723.1796028425456802691
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 00:46:58 -0800
+ Mon, 30 Nov 2026 00:47:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=qNUH+Cn3;
- spf=pass (domain: gmail.com, ip: 209.85.210.182, mailfrom: raj.khem@gmail.com)
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b32bc605d9so4824507b3a.2
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:46:58 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=e5seo7pS;
+ spf=pass (domain: gmail.com, ip: 209.85.210.174, mailfrom: raj.khem@gmail.com)
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8a070755c8cso4781813b3a.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:47:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796028418; x=1796633218; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796028425; x=1796633225; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qeHJx6Iuxx/Chczg+YZMAGG7xS/Oh2y1BQnEJoaGFAE=;
-        b=qNUH+Cn3a9xB/xeOPopQ+CQfygW2wTH+nEvgcl78Dl0G5JyBqpYLRdTopJS2Lnis9R
-         1DO6SvfC60n2Y5EdRtM1d60VWlKTz6yYTUtJ2oJoYSoD9ikT0fn0MsL2dtBcTCQC/MjT
-         Ci9xCkFerp9p63IqUkngwCCLMz26g+vgzZDaxAiz6ZKxav3vPAoy965coBLkwOvnV3OW
-         X3hx+RdA4RnZD77s4eBZCC6tmbAt5RWeBKQE9Q2yItwE9jDC5gfOsayov6oZe0E767mG
-         qqs6X9394tMo7kc1UYielvmq28glRP/0zF23N5wWWKF7QchvB9uaXlVBfoX7LzxwaLWl
-         ZDVg==
+        bh=7cFEISsBySin+RoaNkHFykL6oMq0vDdcadIxllR6WRs=;
+        b=e5seo7pSCx5ggb//enq424uLoeWyNuvOM4RmsQYxoOzpUpfMktTzrskIyrkcWMTR/8
+         wLiJWXqAhr3vslrQZXg2uk59yCqt47NbSH1go6yRNe90rrvGhYQ2z8HEqAgn8tyI4NX1
+         w81eQ4C239EqPNaiH1D/6eQjtYM04WMu5H24LjJMve34J1nT2s14dQ8mntH5MCNK4bNn
+         +7IdRNf4y5/FhOZrsPMSVQlBOM4irh6lCajuOvcHvXEHkUq6BMdG/hqko6Ak5X5OFLoB
+         Sfpv5ib4EZKzQRZhltGf5Z/ZkmBgJb88vOEx1ia5710gBFJgSWNtbX2COyH7YJA47OwY
+         1V5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028418; x=1796633218;
+        d=1e100.net; s=20260707; t=1796028425; x=1796633225;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qeHJx6Iuxx/Chczg+YZMAGG7xS/Oh2y1BQnEJoaGFAE=;
-        b=Meq4etWeE/fg2kaKdG4jGl3TyUYX+qTzyVFRGq13ZHz/tA18eCiS9ZBc3sjpJqiJYZ
-         7DNHDHKGqPPtvRKDO+goAJWdUrUNUO3EVSqJ0e97Egb32tlEFQBmIWnr6ZC93XR/HsIs
-         VUK0qKxOHV3jO4tSkYYChY2+6rWVoMA+CeYV0AkcO8dRs0Ado3cqz4eM5/R9/5FJIpgv
-         m58kHuNIqpAGETKlmLCoPTU+QFySkmV3fHaOKRcgm99t67SkC3L5/ffA0dOKhVd9wnX3
-         4Tgv5CS7Q4+qsVUIXfOgLyeiLR4TVxX3xBAxwGYXnPwfX2u7TPfA0vLyuWlgUaO1drRv
-         LlDg==
-X-Gm-Message-State: APuU4Z+2lyJ5g2lE3IYipHKueuTlcPcA9u8ueoG+igGbHvloWiozDf0R
-	4icItFuKpwIcccgpdkqTHCW7Sg7f6fgMcaFpXaMXTIcnnSoghlM21HShPiuXpMyS
-X-Gm-Gg: AZFdTZcxztZwvjLv+PcmZoYYrfUIMX17cB6sMDpiryHZeVoqyIfSrXK2MfJakSzS8Yt
-	oVFAqlxhCBiyN4P28LBWQwkQa2dg5hpUXws5se9TpIUAEXhZVwf0vsmo6GbXZDwrWlbxBb/7H5A
-	cIwBqTpAld17+DngmtSxUK+R6Biw2YZG5YK+0EjK38zWFDE786voWnurfSIWr9qHeX+Omu+9UEx
-	mVpdM7Yyu6xN7fW1NegWpAnyhellHGvJ8KmVy3BCUwtp6nsq4oTge1uY5L7ouO7xVso7EqDy9Dx
-	I+3VDv6rWJGKTM9WVaMZonBACvaq8XkaTt3KYXYmcKwrWwTynhjSbmFQHfEzUi/fDYuOkcqiWZL
-	7J7mbld2bL257hTXoRtR6cW2r/H4FD2hq+bwe5/zp+rG1259afEsd/A+JJtFsULfShX+SM7vgZz
-	W/LyQrooyvZwQolHFQM+mIjIsRbY1YrWujZY6Kd2fxx1H0Hy58ulUv2Zx/iVgSqexhp3qEkNhWL
-	rpi2jBG7z4eXtSGowk602opvQoOkujuIehF8o5ZcIpaeKAffTLcgUCjWA+CaQ+sPus4vOnWH13v
-	3leDXqbrUYGGNw+XbgSIlcrUlZiTYqPaMHf9COeGgF8rI+zJVjodzw/4X/l1LUefh3xr+HrI4d8
-	tRhjlcMMtH6Ebvgq983F7cJu3CQyg7y5qL/ZcdndwHIqFOBi8uup+V1b7DM5Qh7JNEy9H77lZQm
-	jSHnlPgZdmW4egaUj6FR7hRHt1tfehSc3NrVTLSJbSuFhecuyA8bVjVO2zxnaPuGk1s7KwAH9RY
-	1BGvy9MW8QG//zG/7TW8yZ+AaEDBOJscfqA8nwJ86RRMkNWrx++7ftYAr+cDF0YRWIoaJZoK7hS
-	Vk1z
-X-Received: by 2002:a05:6a00:4405:b0:880:e4a7:b1aa with SMTP id d2e1a72fcca58-8c87daf2130mr31992987b3a.55.1796028417961;
-        Mon, 30 Nov 2026 00:46:57 -0800 (PST)
+        bh=7cFEISsBySin+RoaNkHFykL6oMq0vDdcadIxllR6WRs=;
+        b=itt9l1XjafY3iKYY6BZkXkDYEJ7BXZ1jR4+y8C+AYatOCGkLP35WlGdzKSfo3yWllL
+         zU9kqcqfbL/Kj93t7iKg6wh2r/HY4rL6yoNmB/fMbaerFtKF6LoHKJmzdJAW8mAsi787
+         vumUhBaneuU809Zn8hrN/V2kw6uOcQ0rxN1a5Pa5QMLQ1ULRNeKENs7q8gIuWEwubBPA
+         43CAybeDK39dPHDdinMg0iUPw7ewOKOSkaNtNR/f0fAwnohcclkNoQM9qAi+xAVakTfA
+         KBGH1zj9T5Do2sONlX+RkYXpXXPMbWnmptxooAOH0iL7bmu7aP6FiweLSZrPM+ByatvP
+         vriA==
+X-Gm-Message-State: APuU4Z97VB8KX4L+MYFtZrajDVYWxL1Zw4GdMP102Y8H5aoCNj2FgccK
+	VKpjdTzFOt4xQy4tRGWm2f/b1dRAqVA2CFM//3YaCfXVH9pNzA3+nmfM8DNZ1wqN
+X-Gm-Gg: AZFdTZeiPrNAjdRl9ag9wBN8+vvkYB+lfkRvjGaWjnnbaQrsIR6sOwpeNyhLD8DYW+2
+	R7JG0WFEDIYM8pBqGijwcWPpBuB1ptLUVhjBDqb7B6vBiDTI0xMCH3YG2Iu6+yy/SoK/HB4fzGp
+	qi5Hw4kfZIgG2uhiHf5Fk/zAx3hdBrRGHrODNFzecv674oSXMdH+LdEW70wKlR7SrWpKOw5fyAn
+	axfOeH45kGyYKeV9+1R74Tli6Xlaej3G63eEJ5H9LjbuvNU9g+gJVNB1gK4OURK9oblluKZjXat
+	R4Swdf43hBszrOqx2bFsYBfM9+dKRu7OfGTc6r6zw6XrHV/n9Fu84VlhUFDMVK/8BxEHuOdcrxc
+	euxX9LQkN/CIpKWMsjlUWf02FlAEVMVMbEUPxwM5WXJpNZ6nMbDDCk3+k1ylyUSDBWmKyyVxjB6
+	GG5CT2et9lA9R7fL9VA5n6/Onta7X32P252hRS5kYljXtWGP2/3ikwe4Du2i6VGCk2uw85DcgDA
+	SaxSOtqz4nVuWIACiNfHGAFsk5SajS8vsVHARMD4UxpV39voCInMOquU7ply11RoSRzvMpOroyx
+	qJX5y/p6ibBo8Uxfmb3+aIO+YEnt/ggsP/hYgHHSZIsNY4T0+q1eJx8iXQER/lQr+ELnaTOvDRx
+	/pLty8gnnPBEuHQFZ/4u/i7qhF3IPxcTLpEQQacnNeInK8xrNPa8vx0S4xsVv0Eaz/JeII5wff+
+	lxLZvju+ToqF85lTA+Zi+LUn7teJZ+G95+NCkO8GPDxtOd8+BxDzFkfXtXRBNoNe4G/1XIf23Cn
+	n/o2SW1/mLyyoIpxp83jbSQEzj+lNDLJO9LxA+NJilsaWdZcb4NLIDpX8CxZpyXC0QTejljMYzG
+	mms+
+X-Received: by 2002:a05:6a00:2d8f:b0:880:a842:bb0a with SMTP id d2e1a72fcca58-8c87b8d994bmr32588361b3a.9.1796028424782;
+        Mon, 30 Nov 2026 00:47:04 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.46.57
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.47.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:46:57 -0800 (PST)
+        Mon, 30 Nov 2026 00:47:04 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 11/72] gphoto2: Fix upstream version check
-Date: Mon, 30 Nov 2026 00:45:42 -0800
-Message-ID: <20261130084643.1500716-12-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 18/72] smarty: upgrade 5.9.0 -> 5.9.1
+Date: Mon, 30 Nov 2026 00:45:49 -0800
+Message-ID: <20261130084643.1500716-19-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
 References: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
@@ -67,32 +67,40 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:47:06 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133448
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133455
 Content-Type: text/plain; charset="utf-8"
 
-The SourceForge files page also links to /libgphoto/2.5.34/, which the
-unanchored regex matched as gphoto2 2.5.34. Anchor it to /gphoto/.
+Security fixes:
+- Prevent PHP injection through the cache writer's PHP tag escaping.
+- Escape all parameter values in html_options, html_select_date and
+  html_select_time.
+- Stop {html_image} from following redirects past trusted_uri
+  (CWE-918).
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- meta-oe/recipes-graphics/gphoto2/gphoto2_2.5.32.bb | 2 +-
+ .../recipes-support/smarty/{smarty_5.9.0.bb =3D> smarty_5.9.1.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-support/smarty/{smarty_5.9.0.bb =3D> smarty_5.9.1.b=
+b} (95%)
 
-diff --git a/meta-oe/recipes-graphics/gphoto2/gphoto2_2.5.32.bb b/meta-oe/r=
-ecipes-graphics/gphoto2/gphoto2_2.5.32.bb
-index 0d313af902..9ee1459f53 100644
---- a/meta-oe/recipes-graphics/gphoto2/gphoto2_2.5.32.bb
-+++ b/meta-oe/recipes-graphics/gphoto2/gphoto2_2.5.32.bb
-@@ -15,7 +15,7 @@ SRC_URI[gphoto2.sha256sum] =3D "4e379a0f12f72b49ee5ee2283=
-ffd806b5d12d099939d75197a
+diff --git a/meta-oe/recipes-support/smarty/smarty_5.9.0.bb b/meta-oe/recip=
+es-support/smarty/smarty_5.9.1.bb
+similarity index 95%
+rename from meta-oe/recipes-support/smarty/smarty_5.9.0.bb
+rename to meta-oe/recipes-support/smarty/smarty_5.9.1.bb
+index 4e2a340877..c502408696 100644
+--- a/meta-oe/recipes-support/smarty/smarty_5.9.0.bb
++++ b/meta-oe/recipes-support/smarty/smarty_5.9.1.bb
+@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM =3D "file://LICENSE;md5=3D2c0f216b2120ff=
+c367e20f2b56df51b3"
 =20
- # Tarballs live in per-version subdirectories, the top level listing has n=
-o filenames
- UPSTREAM_CHECK_URI =3D "https://sourceforge.net/projects/gphoto/files/gpho=
-to/"
--UPSTREAM_CHECK_REGEX =3D "gphoto/(?P<pver>\d+(\.\d+)+)/"
-+UPSTREAM_CHECK_REGEX =3D "/gphoto/(?P<pver>\d+(\.\d+)+)/"
+ SRC_URI =3D "git://github.com/smarty-php/smarty.git;protocol=3Dhttps;branc=
+h=3Dmaster;tag=3Dv${PV}"
 =20
- inherit autotools pkgconfig gettext
+-SRCREV =3D "d37716def381e7b0450ed1608f24045c18f67eba"
++SRCREV =3D "0bf498be1fa80e71de6c0ad4cfb4b724e59ad21e"
 =20
+=20
+ INHIBIT_DEFAULT_DEPS =3D "1"
