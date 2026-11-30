@@ -1,72 +1,72 @@
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.30410.1796038012271232704
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.30595.1796038015851974732
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 03:26:52 -0800
+ Mon, 30 Nov 2026 03:26:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=FhYRV1V1;
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=cv93YFCO;
  spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+patrick.vogelaar.belden.com@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D352C61F4F;
-	Mon, 30 Nov 2026 11:26:50 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E9AE161F42;
+	Mon, 30 Nov 2026 11:26:54 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796038009;
-	b=nHnbEALrAys/xbbFbGg7LVWFHoHWeC2zt3On6VTIkrvxl7iJCwRfqWgBgd475/nkYjAc
-	 Rwt1wrHzPtTgsmupnRzLh/4hIZUrKdyJZGYxKv12/GE70Syq+tWGYCxtQh3YUaFvgJSAM
-	 GJnOFxDBd4AlKvwjRGZjt1dpJ4yjJ+mtyyg2+gSZWk6nGYUgGIft/LJqhlaFt84qOln6G
-	 ZA8vCJlnZXPZCZlou8qbuCZCBNM1Oynh2PZS7OZM1G7byekpoaHS56jjptYEk0mS76LET
-	 Dw4u4ADuAayEsKN9XURS8oUcreXYR6HAItGoKKWEfl7YtgVDhLbm5Se3CxTh/ki+U0Q==
+	t=1796038014;
+	b=zSHjQoYd8olNnU4dDVh+QH8dO9bA5w02bgYtKNbqFpM9UXJ1mPeoI/8mXySG+IJFNrtI
+	 X7QAfJhSDExhNXtMqO4d95BIEDZxe1wMuw6n39SMmt+KTPmmb79+dmJYqQUXayvQbN1UM
+	 lkok4latv4QIXB356prUHxSkGy1xOuY0VEGTufoVWTPZQRKR1sRKqsciznX03dZqMWdSM
+	 FOcdfEkkahaT+k8cxO2QxUCmArQmlr4hGaFcX8Ja0/B+xBmYH+F32/FStbbQ8zRQ7QKut
+	 LHbjNkIzxkS703TDySuWN5QNT0f30DduT8Arc2YO2rU/zaqb///8dXE81wdv7elcz+w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796038009;
+	c=relaxed/relaxed; t=1796038014;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8RPLc9R+imROcfxP6fu/96/JcV3of+Mk5pjOa7hl9ZU=;
-	b=avG2EizsBgHew0DcoMWlagwyvMsdZxyCtusVxpI9bdG7izTcl180hTr7gr66xGh764PE
-	 vXhPdN3WKy7KsBjt3/x+aHY9/gSasXGYwc9+k5b0Y8sGflvuaoyq5XKC4OFcCPbFvoT5S
-	 UwnK4vDpxtQJhYxqH/TyLPQW4OLoTfuJdPsRNLzpo9upibQl1qoecQhBZedPZ6FT+3vbK
-	 l9cwf3C5g7+bCP5k1z2nYt/8WptwugiQXvKyUihPWRYvt0RmXBAI7Trw1HOy4mxxeUuD/
-	 grKzI3vfqB+aMAUwgf6Qo/IJyCq3N1akeHI5178myhITa9pBnADzODvXHcGjbct0nQw==
+	bh=G6q7+gXW7EoG11avo7DLBMrNOxiGtxxuCy3W5EO4VSc=;
+	b=KcMfLi8MPW+vm9udcQT8gGLjL+iBXkHWSPB3IWgaNOrPM0KH+KLKf1NGNJMeADQJDI7w
+	 +maGSSy8sAISjON5TgUPjAJcyCHiProJMfjs2yGli8evuEuCla999Oup5qmcTrt3MoQmz
+	 VJtzfM4vfqxMjAZb4AC0bB0nQJ5XKgEEwg0quOzweylkWuUTlnowhb+1pYlAefOKBvQtr
+	 qmxTPUuOg1tw3YHGjADtq2jXZbakcQNuvuIbGuu4/Qo129ls5GVRWk5Arun16mirCU+fV
+	 RPRXz58zD/kDauobCdfM2a4zrv9Z20LoahULyqeOl0nzAKbc3XfKTkCxVGsa82Iut0g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 173821F000C1;
-	Mon, 30 Nov 2026 11:26:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B63AD1F00897;
+	Mon, 30 Nov 2026 11:26:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796038009;
-	bh=8RPLc9R+imROcfxP6fu/96/JcV3of+Mk5pjOa7hl9ZU=;
+	s=k20260515; t=1796038014;
+	bh=G6q7+gXW7EoG11avo7DLBMrNOxiGtxxuCy3W5EO4VSc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FhYRV1V1bb7xj2i4oD4u2Z1gwD0dEgrDVHFGTfdHyt3NhA/A9WZxyW8XOT+Dj0fD6
-	 pEUytsgfEq9MSP0Phel5dA2yVRpx+7usCI0qKhM31LUrJ//xIDI9yQqd/C+SuA05Dn
-	 D2RKDbzC3KNk+17WiwQtsMkUvybekNtiv4YCHcoa7VXbNlatYSbyir1tiGoWgepa+u
-	 kKiFdG/m472tVH1y6kw67JTc01qtaCWkGoYXr+ae4ZeJ98Vtw21yZoWaXaoPP+Ftaw
-	 GgUGQAKkiPcryU52Ym7372HP+Ps5z78Kmw7mralMWzD+gTan2P6UXo3kML2BjkEWQf
-	 8gMoferfboz+A==
+	b=cv93YFCOhftH6cK758LSyRnrxXgOguTYl5bshtMFs8WmJza/WE5wu0hZbytbL8kXL
+	 C22OLBhHwqpzoC4GvALQeYpon0EDXv9xBh+Kr/lLrbCLtmUsEnKbhT5URjyZmB3lrT
+	 nwCkgony6EEqr2dQQIywtBWI1M8cobRYq7g/d0Nv9l0ZAiKM35izxVei61U/kc+Xa/
+	 j4fav4zaSsAluCW+NznQf+hDab9GUsBog32WQJlwSQSTryCNmpdEl8o7uDCFeJ4lWV
+	 4T+6FySTnCbf4QZG7Q9GixV/6BMNHPlsG4+iQ7X5HsjtQWXmNN+W5ru/BuNKrwmftX
+	 5shLp7oT/AVKw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9058D4E7DF;
-	Mon, 30 Nov 2026 11:26:39 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2A97F4E7EF;
+	Mon, 30 Nov 2026 11:26:40 +0000 (UTC)
 From: Patrick Vogelaar via B4 Relay <devnull+patrick.vogelaar.belden.com@kernel.org>
-Date: Mon, 30 Nov 2026 12:26:35 +0100
-Subject: [meta-webserver][scarthgap][PATCH v2 1/5] nginx: fix for
- CVE-2026-123007
+Date: Mon, 30 Nov 2026 12:26:39 +0100
+Subject: [meta-webserver][scarthgap][PATCH v2 5/5] nginx: fix for
+ CVE-2026-113425
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-fix_nginx2root-v2-1-d5bc7476bdab@belden.com>
+Message-Id: <20261130-fix_nginx2root-v2-5-d5bc7476bdab@belden.com>
 References: <20261130-fix_nginx2root-v2-0-d5bc7476bdab@belden.com>
 In-Reply-To: <20261130-fix_nginx2root-v2-0-d5bc7476bdab@belden.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Patrick Vogelaar <patrick.vogelaar@belden.com>, 
  patrick.vogelaar.dev@mailbox.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796037998; l=5389;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796037998; l=19526;
  i=patrick.vogelaar@belden.com; s=20240201; h=from:subject:message-id;
- bh=sl+SYHio9pl1mwO2VG7JCTHtcn53Bo+ql8yxIo4agnI=;
- b=y+m2ssu//FH9Mj2CKULjX/km0AnvMOvVXf0So1fG4KsNTQoKTYXrxS63neFmsLSfXzlo8MdYW
- d2lrycFfzEaBqrlu6rC/2W54c8/zn4k0VCe6x40PwG/zqqk+aj29TAq
+ bh=z+Qiu7uGF9GRfErxXtFSPHSRVV7RbifBodn1mPGd4FE=;
+ b=/UbMpgOKHATCkSRxopQGYk7Ky63ZpuL/j1KWF6mTCKjSOPczOdtVcytHdpckJZ63GKoFA851S
+ 8lk7xSz7Q55DMSYKM7veRDU7ARcKo+EAzOgX+earTC/fk6JdH6ez63D
 X-Developer-Key: i=patrick.vogelaar@belden.com; a=ed25519;
  pk=w0QU8RmOR3hQv1DxMcz6KmySeE8yqbvO0xC1ZSSUNqY=
 X-Endpoint-Received: by B4 Relay for patrick.vogelaar@belden.com/20240201
@@ -75,139 +75,489 @@ X-Original-From: Patrick Vogelaar <patrick.vogelaar@belden.com>
 Reply-To: patrick.vogelaar@belden.com
 Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 11:26:55 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133537
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 11:27:05 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133538
 
 From: Patrick Vogelaar <patrick.vogelaar@belden.com>
 
-Pick patch [0] as mentioned in [1].
+Pick patch [0], [1], [2], [3] and [4] as mentioned in [5].
 
-[0] https://github.com/nginx/nginx/commit/b89c4100bf6762a45e4a6463eaf4b70368277c94
-[1] https://security-tracker.debian.org/tracker/CVE-2026-123007
+[0] https://github.com/nginx/nginx/commit/9e811a43119ac902f0d0296fb4afb34bb063cf1b
+[1] https://github.com/nginx/nginx/commit/df9d8d940ecb83a50b1e55ccc296d0a29cfe774c
+[2] https://github.com/nginx/nginx/commit/e2d23d45fa93ed236a9cdedcb54271e0a064c4f3
+[3] https://github.com/nginx/nginx/commit/5deda780a9d5d1bcd5c6731d3118fa090ae900cc
+[4] https://github.com/nginx/nginx/commit/4c5ace9f1d5419334a2e6772a0885ee7ed3d6e91
+[5] https://security-tracker.debian.org/tracker/CVE-2026-113425
 
 Signed-off-by: Patrick Vogelaar <patrick.vogelaar@belden.com>
 ---
- .../nginx/nginx-1.26.3/CVE-2026-123007.patch       | 95 ++++++++++++++++++++++
- meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb |  5 +-
- 2 files changed, 99 insertions(+), 1 deletion(-)
+ .../nginx/nginx-1.26.3/CVE-2026-113425-01.patch    |  94 +++++++++++++++++
+ .../nginx/nginx-1.26.3/CVE-2026-113425-02.patch    |  44 ++++++++
+ .../nginx/nginx-1.26.3/CVE-2026-113425-03.patch    |  87 ++++++++++++++++
+ .../nginx/nginx-1.26.3/CVE-2026-113425-04.patch    |  72 +++++++++++++
+ .../nginx/nginx-1.26.3/CVE-2026-113425-05.patch    | 116 +++++++++++++++++++++
+ meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb |   5 +
+ 6 files changed, 418 insertions(+)
 
-diff --git a/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-123007.patch b/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-123007.patch
+diff --git a/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-01.patch b/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-01.patch
 new file mode 100644
-index 0000000000..80c34af596
+index 0000000000..9a145f0bc9
 --- /dev/null
-+++ b/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-123007.patch
-@@ -0,0 +1,95 @@
-+From 2132cbc91feb99db7439ecd195d49f821469085b Mon Sep 17 00:00:00 2001
-+From: Roman Arutyunyan <arut@nginx.com>
-+Date: Thu, 29 Oct 2026 21:37:05 +0400
-+Subject: [PATCH 01/10] HTTP/2: account for queued frames when validating
-+ WINDOW_UPDATE
++++ b/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-01.patch
+@@ -0,0 +1,94 @@
++From cb07812b72e5f90a159a0e81e4669a115e8a2c2c Mon Sep 17 00:00:00 2001
++From: Maxim Dounin <mdounin@mdounin.ru>
++Date: Sat, 20 Jun 2026 05:04:41 +0300
++Subject: [PATCH 06/10] Mail: updated ngx_mail_send() to set handlers on
++ s->quit.
 +
-+When a stream is terminated, its unsent payload length is refunded back
-+to the connection flow control.  Previously, this could increase the
-+flow control beyond NGX_HTTP_V2_MAX_WINDOW, if it was increased by the
-+client after the stream frames were queued and before the stream was
-+terminated.  This eventually resulted in broken buffer size control in
-+ngx_http_v2_send_chain() followed by memory corruption and a possible
-+segmentation fault.
++Most notably, this fixes potential issues when a fatal error message is
++sent with ngx_mail_send() with s->quit set, but the read handler is not
++updated.  Despite s->quit, ngx_mail_send() might not be able to send the
++error message immediately, and the read handler might be called on read
++events.  In particular, in ngx_mail_auth_http_block_read() and in
++ngx_mail_proxy_block_read() this could potentially cause accesses to
++freed memory or already closed connections in ngx_handle_read_event()
++error handling code paths.
 +
-+The fix is to account for the queued frames when validating a client
-+WINDOW_UPDATE.  From the client's point of view, the queued frames
-+still belong to the flow control window.
++Reported by Evan Hellman,
++https://github.com/freenginx/nginx/issues/23
++https://github.com/freenginx/nginx/issues/24
 +
-+Reported by Xint.io.
++Signed-off-by: Vadim Zhestikov <v.zhestikov@f5.com>
++Origin: <https://freenginx.org/hg/nginx/rev/87725983f346>
 +
-+(cherry picked from commit b89c4100bf6762a45e4a6463eaf4b70368277c94)
-+
-+CVE: CVE-2026-123007
-+Upstream-Status: Backport [https://github.com/nginx/nginx/commit/b89c4100bf6762a45e4a6463eaf4b70368277c94]
++(cherry picked from commit 9e811a43119ac902f0d0296fb4afb34bb063cf1b)
++CVE: CVE-2026-113425
++Upstream-Status: Backport [https://github.com/nginx/nginx/commit/9e811a43119ac902f0d0296fb4afb34bb063cf1b]
 +
 +Signed-off-by: Patrick Vogelaar <patrick.vogelaar@belden.com>
 +---
-+ src/http/v2/ngx_http_v2.c               | 4 ++--
-+ src/http/v2/ngx_http_v2.h               | 1 +
-+ src/http/v2/ngx_http_v2_filter_module.c | 3 +++
-+ 3 files changed, 6 insertions(+), 2 deletions(-)
++ src/mail/ngx_mail_handler.c | 21 +++++++++++++++++----
++ 1 file changed, 17 insertions(+), 4 deletions(-)
 +
-+diff --git a/src/http/v2/ngx_http_v2.c b/src/http/v2/ngx_http_v2.c
-+index 0f5bd3de8..7ab97bbf9 100644
-+--- a/src/http/v2/ngx_http_v2.c
-++++ b/src/http/v2/ngx_http_v2.c
-+@@ -2466,13 +2466,13 @@ ngx_http_v2_state_window_update(ngx_http_v2_connection_t *h2c, u_char *pos,
-+         return ngx_http_v2_state_complete(h2c, pos, end);
++diff --git a/src/mail/ngx_mail_handler.c b/src/mail/ngx_mail_handler.c
++index 1167df3fb..5a8b59446 100644
++--- a/src/mail/ngx_mail_handler.c
+++++ b/src/mail/ngx_mail_handler.c
++@@ -14,6 +14,7 @@
++ static void ngx_mail_proxy_protocol_handler(ngx_event_t *rev);
++ static void ngx_mail_init_session_handler(ngx_event_t *rev);
++ static void ngx_mail_init_session(ngx_connection_t *c);
+++static void ngx_mail_block_read(ngx_event_t *rev);
++ 
++ #if (NGX_MAIL_SSL)
++ static void ngx_mail_ssl_init_connection(ngx_ssl_t *ssl, ngx_connection_t *c);
++@@ -415,8 +416,6 @@ ngx_mail_verify_cert(ngx_mail_session_t *s, ngx_connection_t *c)
++         s->out = cscf->protocol->cert_error;
++         s->quit = 1;
++ 
++-        c->write->handler = ngx_mail_send;
++-
++         ngx_mail_send(s->connection->write);
++         return NGX_ERROR;
 +     }
++@@ -436,8 +435,6 @@ ngx_mail_verify_cert(ngx_mail_session_t *s, ngx_connection_t *c)
++             s->out = cscf->protocol->no_cert;
++             s->quit = 1;
 + 
-+-    if (window > NGX_HTTP_V2_MAX_WINDOW - h2c->send_window) {
-++    if (window > NGX_HTTP_V2_MAX_WINDOW - h2c->send_window - h2c->send_queued) {
-+         ngx_log_error(NGX_LOG_INFO, h2c->connection->log, 0,
-+                       "client violated connection flow control: "
-+                       "received WINDOW_UPDATE frame "
-+                       "with window increment %uz "
-+                       "not allowed for window %uz",
-+-                      window, h2c->send_window);
-++                      window, h2c->send_window + h2c->send_queued);
++-            c->write->handler = ngx_mail_send;
++-
++             ngx_mail_send(s->connection->write);
++             return NGX_ERROR;
++         }
++@@ -818,6 +815,11 @@ again:
 + 
-+         return ngx_http_v2_connection_error(h2c, NGX_HTTP_V2_FLOW_CTRL_ERROR);
-+     }
-+diff --git a/src/http/v2/ngx_http_v2.h b/src/http/v2/ngx_http_v2.h
-+index 6751b3026..a64599daf 100644
-+--- a/src/http/v2/ngx_http_v2.h
-++++ b/src/http/v2/ngx_http_v2.h
-+@@ -136,6 +136,7 @@ struct ngx_http_v2_connection_s {
-+     ngx_uint_t                       priority_limit;
++     ngx_add_timer(c->write, cscf->timeout);
 + 
-+     size_t                           send_window;
-++    size_t                           send_queued;
-+     size_t                           recv_window;
-+     size_t                           init_window;
-+ 
-+diff --git a/src/http/v2/ngx_http_v2_filter_module.c b/src/http/v2/ngx_http_v2_filter_module.c
-+index 1e2cafaf1..c44954067 100644
-+--- a/src/http/v2/ngx_http_v2_filter_module.c
-++++ b/src/http/v2/ngx_http_v2_filter_module.c
-+@@ -1028,6 +1028,7 @@ ngx_http_v2_send_chain(ngx_connection_t *fc, ngx_chain_t *in, off_t limit)
-+             ngx_http_v2_queue_frame(h2c, frame);
-+ 
-+             h2c->send_window -= frame_size;
-++            h2c->send_queued += frame_size;
-+ 
-+             stream->send_window -= frame_size;
-+             stream->queued++;
-+@@ -1423,6 +1424,7 @@ done:
-+     stream->request->header_size += NGX_HTTP_V2_FRAME_HEADER_SIZE;
-+ 
-+     h2c->payload_bytes += frame->length;
-++    h2c->send_queued -= frame->length;
-+ 
-+     ngx_http_v2_handle_frame(stream, frame);
-+ 
-+@@ -1557,6 +1559,7 @@ ngx_http_v2_filter_cleanup(void *data)
-+     }
-+ 
-+     h2c->send_window += window;
-++    h2c->send_queued -= window;
+++    if (s->quit) {
+++        c->read->handler = ngx_mail_block_read;
+++        c->write->handler = ngx_mail_send;
+++    }
+++
++     if (ngx_handle_write_event(c->write, 0) != NGX_OK) {
++         ngx_mail_close_connection(c);
++         return;
++@@ -936,6 +938,17 @@ ngx_mail_session_internal_server_error(ngx_mail_session_t *s)
 + }
 + 
 + 
+++static void
+++ngx_mail_block_read(ngx_event_t *rev)
+++{
+++    ngx_log_debug0(NGX_LOG_DEBUG_MAIL, rev->log, 0, "mail block read");
+++
+++    if (ngx_handle_read_event(rev, 0) != NGX_OK) {
+++        ngx_mail_close_connection(rev->data);
+++    }
+++}
+++
+++
++ void
++ ngx_mail_close_connection(ngx_connection_t *c)
++ {
++-- 
++2.43.0
++
+diff --git a/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-02.patch b/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-02.patch
+new file mode 100644
+index 0000000000..b800970552
+--- /dev/null
++++ b/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-02.patch
+@@ -0,0 +1,44 @@
++From 602d172c5721bfcfb116314e18ef07ac7c96bdc7 Mon Sep 17 00:00:00 2001
++From: Vadim Zhestikov <v.zhestikov@f5.com>
++Date: Wed, 4 Nov 2026 09:54:11 -0800
++Subject: [PATCH 07/10] Mail: fixed use-after-free on client reset during
++ auth_http request
++
++When a client command starts an auth_http request, the default reply
++set by the POP3, IMAP and SMTP auth state handlers remains in s->out,
++though it is never used: the actual reply depends on the auth_http
++response.  With ngx_mail_send() as the client write handler, the reply
++could be sent before the authentication result was known, and if the
++client reset the connection, the failed send destroyed the session
++while the auth_http connection still referenced it.
++
++The queued reply is now discarded when the auth_http request starts,
++similarly to ngx_mail_proxy_init().
++
++Reported by Xint.io.
++
++(cherry picked from commit df9d8d940ecb83a50b1e55ccc296d0a29cfe774c)
++CVE: CVE-2026-113425
++Upstream-Status: Backport [https://github.com/nginx/nginx/commit/df9d8d940ecb83a50b1e55ccc296d0a29cfe774c]
++
++Signed-off-by: Patrick Vogelaar <patrick.vogelaar@belden.com>
++---
++ src/mail/ngx_mail_auth_http_module.c | 2 ++
++ 1 file changed, 2 insertions(+)
++
++diff --git a/src/mail/ngx_mail_auth_http_module.c b/src/mail/ngx_mail_auth_http_module.c
++index 27f64b92e..0e8b5209c 100644
++--- a/src/mail/ngx_mail_auth_http_module.c
+++++ b/src/mail/ngx_mail_auth_http_module.c
++@@ -216,6 +216,8 @@ ngx_mail_auth_http_init(ngx_mail_session_t *s)
++     ctx->peer.connection->data = s;
++     ctx->peer.connection->pool = s->connection->pool;
++ 
+++    s->out.len = 0;
+++
++     s->connection->read->handler = ngx_mail_auth_http_block_read;
++     ctx->peer.connection->read->handler = ngx_mail_auth_http_read_handler;
++     ctx->peer.connection->write->handler = ngx_mail_auth_http_write_handler;
++-- 
++2.43.0
++
+diff --git a/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-03.patch b/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-03.patch
+new file mode 100644
+index 0000000000..b02b1f5326
+--- /dev/null
++++ b/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-03.patch
+@@ -0,0 +1,87 @@
++From 4c09e093caaabc001fa129c52caeec0d48364499 Mon Sep 17 00:00:00 2001
++From: Vadim Zhestikov <v.zhestikov@f5.com>
++Date: Wed, 4 Nov 2026 09:54:11 -0800
++Subject: [PATCH 08/10] Mail: blocked client writes while waiting for auth_http
++ response
++
++While waiting for the auth_http response, the client read handler is
++ngx_mail_auth_http_block_read(), but the write handler was left as
++ngx_mail_send(), so a client write event during the wait was handled
++by a function which can close the client connection, destroying the
++session while the auth_http connection still referenced it.
++
++The client write handler is now blocked while waiting for the auth_http
++response, with proper cleanup on errors, and restored right after the
++auth_http connection is closed.
++
++(cherry picked from commit e2d23d45fa93ed236a9cdedcb54271e0a064c4f3)
++CVE: CVE-2026-113425
++Upstream-Status: Backport [https://github.com/nginx/nginx/commit/e2d23d45fa93ed236a9cdedcb54271e0a064c4f3]
++
++Signed-off-by: Patrick Vogelaar <patrick.vogelaar@belden.com>
++---
++ src/mail/ngx_mail_auth_http_module.c | 27 +++++++++++++++++++++++++++
++ 1 file changed, 27 insertions(+)
++
++diff --git a/src/mail/ngx_mail_auth_http_module.c b/src/mail/ngx_mail_auth_http_module.c
++index 0e8b5209c..58f7ee61b 100644
++--- a/src/mail/ngx_mail_auth_http_module.c
+++++ b/src/mail/ngx_mail_auth_http_module.c
++@@ -70,6 +70,7 @@ static void ngx_mail_auth_sleep_handler(ngx_event_t *rev);
++ static ngx_int_t ngx_mail_auth_http_parse_header_line(ngx_mail_session_t *s,
++     ngx_mail_auth_http_ctx_t *ctx);
++ static void ngx_mail_auth_http_block_read(ngx_event_t *rev);
+++static void ngx_mail_auth_http_block_write(ngx_event_t *wev);
++ static void ngx_mail_auth_http_dummy_handler(ngx_event_t *ev);
++ static ngx_buf_t *ngx_mail_auth_http_create_request(ngx_mail_session_t *s,
++     ngx_pool_t *pool, ngx_mail_auth_http_conf_t *ahcf);
++@@ -219,6 +220,7 @@ ngx_mail_auth_http_init(ngx_mail_session_t *s)
++     s->out.len = 0;
++ 
++     s->connection->read->handler = ngx_mail_auth_http_block_read;
+++    s->connection->write->handler = ngx_mail_auth_http_block_write;
++     ctx->peer.connection->read->handler = ngx_mail_auth_http_read_handler;
++     ctx->peer.connection->write->handler = ngx_mail_auth_http_write_handler;
++ 
++@@ -690,6 +692,8 @@ ngx_mail_auth_http_process_headers(ngx_mail_session_t *s,
++ 
++             ngx_close_connection(ctx->peer.connection);
++ 
+++            s->connection->write->handler = ngx_mail_send;
+++
++             if (ctx->err.len) {
++ 
++                 ngx_log_error(NGX_LOG_INFO, s->connection->log, 0,
++@@ -1122,6 +1126,29 @@ ngx_mail_auth_http_block_read(ngx_event_t *rev)
++ }
++ 
++ 
+++static void
+++ngx_mail_auth_http_block_write(ngx_event_t *wev)
+++{
+++    ngx_connection_t          *c;
+++    ngx_mail_session_t        *s;
+++    ngx_mail_auth_http_ctx_t  *ctx;
+++
+++    ngx_log_debug0(NGX_LOG_DEBUG_MAIL, wev->log, 0,
+++                   "mail auth http block write");
+++
+++    if (ngx_handle_write_event(wev, 0) != NGX_OK) {
+++        c = wev->data;
+++        s = c->data;
+++
+++        ctx = ngx_mail_get_module_ctx(s, ngx_mail_auth_http_module);
+++
+++        ngx_close_connection(ctx->peer.connection);
+++        ngx_destroy_pool(ctx->pool);
+++        ngx_mail_session_internal_server_error(s);
+++    }
+++}
+++
+++
++ static void
++ ngx_mail_auth_http_dummy_handler(ngx_event_t *ev)
++ {
++-- 
++2.43.0
++
+diff --git a/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-04.patch b/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-04.patch
+new file mode 100644
+index 0000000000..b38c34564a
+--- /dev/null
++++ b/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-04.patch
+@@ -0,0 +1,72 @@
++From 24408a432f0110f3baf78e306198ebe35d61d82f Mon Sep 17 00:00:00 2001
++From: Vadim Zhestikov <v.zhestikov@f5.com>
++Date: Wed, 4 Nov 2026 09:54:11 -0800
++Subject: [PATCH 09/10] Mail: blocked client writes while connecting to
++ upstream
++
++While connecting to the upstream and reading its greeting, the client
++read handler is ngx_mail_proxy_block_read(), but the client write
++handler was left as it was.  If ngx_handle_write_event() failed in it,
++the client connection was closed without the upstream one, and the next
++upstream event accessed the freed session.
++
++The client write handler is now ngx_mail_proxy_block_write(), which
++closes both connections on errors the same way
++ngx_mail_proxy_block_read() does.
++
++(cherry picked from commit 5deda780a9d5d1bcd5c6731d3118fa090ae900cc)
++CVE: CVE-2026-113425
++Upstream-Status: Backport [https://github.com/nginx/nginx/commit/5deda780a9d5d1bcd5c6731d3118fa090ae900cc]
++
++Signed-off-by: Patrick Vogelaar <patrick.vogelaar@belden.com>
++---
++ src/mail/ngx_mail_proxy_module.c | 19 +++++++++++++++++++
++ 1 file changed, 19 insertions(+)
++
++diff --git a/src/mail/ngx_mail_proxy_module.c b/src/mail/ngx_mail_proxy_module.c
++index efed9ab3e..de09f2ad3 100644
++--- a/src/mail/ngx_mail_proxy_module.c
+++++ b/src/mail/ngx_mail_proxy_module.c
++@@ -24,6 +24,7 @@ typedef struct {
++ 
++ 
++ static void ngx_mail_proxy_block_read(ngx_event_t *rev);
+++static void ngx_mail_proxy_block_write(ngx_event_t *wev);
++ static void ngx_mail_proxy_pop3_handler(ngx_event_t *rev);
++ static void ngx_mail_proxy_imap_handler(ngx_event_t *rev);
++ static void ngx_mail_proxy_smtp_handler(ngx_event_t *rev);
++@@ -165,6 +166,7 @@ ngx_mail_proxy_init(ngx_mail_session_t *s, ngx_addr_t *peer)
++     p->upstream.connection->pool = s->connection->pool;
++ 
++     s->connection->read->handler = ngx_mail_proxy_block_read;
+++    s->connection->write->handler = ngx_mail_proxy_block_write;
++     p->upstream.connection->write->handler = ngx_mail_proxy_write_handler;
++ 
++     pcf = ngx_mail_get_module_srv_conf(s, ngx_mail_proxy_module);
++@@ -223,6 +225,23 @@ ngx_mail_proxy_block_read(ngx_event_t *rev)
++ }
++ 
++ 
+++static void
+++ngx_mail_proxy_block_write(ngx_event_t *wev)
+++{
+++    ngx_connection_t    *c;
+++    ngx_mail_session_t  *s;
+++
+++    ngx_log_debug0(NGX_LOG_DEBUG_MAIL, wev->log, 0, "mail proxy block write");
+++
+++    if (ngx_handle_write_event(wev, 0) != NGX_OK) {
+++        c = wev->data;
+++        s = c->data;
+++
+++        ngx_mail_proxy_close_session(s);
+++    }
+++}
+++
+++
++ static void
++ ngx_mail_proxy_pop3_handler(ngx_event_t *rev)
++ {
++-- 
++2.43.0
++
+diff --git a/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-05.patch b/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-05.patch
+new file mode 100644
+index 0000000000..5636eabdc8
+--- /dev/null
++++ b/meta-webserver/recipes-httpd/nginx/nginx-1.26.3/CVE-2026-113425-05.patch
+@@ -0,0 +1,116 @@
++From 092dab10a5ba4d5d8e951a6284fc493915ef5e34 Mon Sep 17 00:00:00 2001
++From: Vadim Zhestikov <v.zhestikov@f5.com>
++Date: Wed, 4 Nov 2026 09:54:11 -0800
++Subject: [PATCH 10/10] Mail: blocked client writes while resolving SMTP client
++
++While the SMTP client address and name are being resolved, the client
++read handler is ngx_mail_smtp_block_reading(), but the client write
++handler was ngx_mail_send().  If ngx_handle_write_event() failed in it,
++the client connection was closed, but the resolver context was not
++cancelled, and the resolver handler accessed the freed session when the
++resolving completed or timed out.
++
++The client write handler is now ngx_mail_smtp_block_writing(), which
++cancels the resolver context on errors the same way
++ngx_mail_smtp_block_reading() does.  ngx_mail_send() is restored in
++ngx_mail_smtp_greeting(), which is also needed with smtp_greeting_delay,
++where the error is sent without s->quit, and in
++ngx_mail_smtp_resolve_addr_handler() before the posted name resolving,
++where s->resolver_ctx still points to a context which is already done.
++
++(cherry picked from commit 4c5ace9f1d5419334a2e6772a0885ee7ed3d6e91)
++CVE: CVE-2026-113425
++Upstream-Status: Backport [https://github.com/nginx/nginx/commit/4c5ace9f1d5419334a2e6772a0885ee7ed3d6e91]
++
++Signed-off-by: Patrick Vogelaar <patrick.vogelaar@belden.com>
++---
++ src/mail/ngx_mail_smtp_handler.c | 38 ++++++++++++++++++++++++++++++++
++ 1 file changed, 38 insertions(+)
++
++diff --git a/src/mail/ngx_mail_smtp_handler.c b/src/mail/ngx_mail_smtp_handler.c
++index e68ceedfd..d5b3408fd 100644
++--- a/src/mail/ngx_mail_smtp_handler.c
+++++ b/src/mail/ngx_mail_smtp_handler.c
++@@ -16,6 +16,7 @@ static void ngx_mail_smtp_resolve_addr_handler(ngx_resolver_ctx_t *ctx);
++ static void ngx_mail_smtp_resolve_name(ngx_event_t *rev);
++ static void ngx_mail_smtp_resolve_name_handler(ngx_resolver_ctx_t *ctx);
++ static void ngx_mail_smtp_block_reading(ngx_event_t *rev);
+++static void ngx_mail_smtp_block_writing(ngx_event_t *wev);
++ static void ngx_mail_smtp_greeting(ngx_mail_session_t *s, ngx_connection_t *c);
++ static void ngx_mail_smtp_invalid_pipelining(ngx_event_t *rev);
++ static ngx_int_t ngx_mail_smtp_create_buffer(ngx_mail_session_t *s,
++@@ -91,6 +92,7 @@ ngx_mail_smtp_init_session(ngx_mail_session_t *s, ngx_connection_t *c)
++ 
++     s->resolver_ctx = ctx;
++     c->read->handler = ngx_mail_smtp_block_reading;
+++    c->write->handler = ngx_mail_smtp_block_writing;
++ 
++     if (ngx_resolve_addr(ctx) != NGX_OK) {
++         ngx_mail_close_connection(c);
++@@ -144,6 +146,7 @@ ngx_mail_smtp_resolve_addr_handler(ngx_resolver_ctx_t *ctx)
++                    "address resolved: %V", &s->host);
++ 
++     c->read->handler = ngx_mail_smtp_resolve_name;
+++    c->write->handler = ngx_mail_send;
++ 
++     ngx_post_event(c->read, &ngx_posted_events);
++ }
++@@ -175,6 +178,7 @@ ngx_mail_smtp_resolve_name(ngx_event_t *rev)
++ 
++     s->resolver_ctx = ctx;
++     c->read->handler = ngx_mail_smtp_block_reading;
+++    c->write->handler = ngx_mail_smtp_block_writing;
++ 
++     if (ngx_resolve_name(ctx) != NGX_OK) {
++         ngx_mail_close_connection(c);
++@@ -277,6 +281,38 @@ ngx_mail_smtp_block_reading(ngx_event_t *rev)
++ }
++ 
++ 
+++static void
+++ngx_mail_smtp_block_writing(ngx_event_t *wev)
+++{
+++    ngx_connection_t    *c;
+++    ngx_mail_session_t  *s;
+++    ngx_resolver_ctx_t  *ctx;
+++
+++    c = wev->data;
+++    s = c->data;
+++
+++    ngx_log_debug0(NGX_LOG_DEBUG_MAIL, c->log, 0, "smtp writing blocked");
+++
+++    if (ngx_handle_write_event(wev, 0) != NGX_OK) {
+++
+++        if (s->resolver_ctx) {
+++            ctx = s->resolver_ctx;
+++
+++            if (ctx->handler == ngx_mail_smtp_resolve_addr_handler) {
+++                ngx_resolve_addr_done(ctx);
+++
+++            } else if (ctx->handler == ngx_mail_smtp_resolve_name_handler) {
+++                ngx_resolve_name_done(ctx);
+++            }
+++
+++            s->resolver_ctx = NULL;
+++        }
+++
+++        ngx_mail_close_connection(c);
+++    }
+++}
+++
+++
++ static void
++ ngx_mail_smtp_greeting(ngx_mail_session_t *s, ngx_connection_t *c)
++ {
++@@ -301,6 +337,8 @@ ngx_mail_smtp_greeting(ngx_mail_session_t *s, ngx_connection_t *c)
++         ngx_post_event(c->read, &ngx_posted_events);
++     }
++ 
+++    c->write->handler = ngx_mail_send;
+++
++     if (sscf->greeting_delay) {
++          c->read->handler = ngx_mail_smtp_invalid_pipelining;
++          return;
 +-- 
 +2.43.0
 +
 diff --git a/meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb b/meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb
-index 658b1c0fce..18cd8bbfde 100644
+index 06c33d7846..856bc87492 100644
 --- a/meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb
 +++ b/meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb
-@@ -6,7 +6,10 @@ DEFAULT_PREFERENCE = "-1"
- 
- LIC_FILES_CHKSUM = "file://LICENSE;md5=a6547d7e5628787ee2a9c5a3480eb628"
- 
--SRC_URI:append = " file://CVE-2026-28755.patch"
-+SRC_URI:append = " \
-+                  file://CVE-2026-28755.patch \
-+                  file://CVE-2026-123007.patch \
-+                  "
+@@ -13,6 +13,11 @@ SRC_URI:append = " \
+                   file://CVE-2026-123634-02.patch \
+                   file://CVE-2026-123633.patch \
+                   file://CVE-2026-121810.patch \
++                  file://CVE-2026-113425-01.patch \
++                  file://CVE-2026-113425-02.patch \
++                  file://CVE-2026-113425-03.patch \
++                  file://CVE-2026-113425-04.patch \
++                  file://CVE-2026-113425-05.patch \
+                   "
  
  SRC_URI[sha256sum] = "69ee2b237744036e61d24b836668aad3040dda461fe6f570f1787eab570c75aa"
- 
 
 -- 
 2.43.0
