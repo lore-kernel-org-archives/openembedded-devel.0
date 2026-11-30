@@ -1,102 +1,113 @@
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.36160.1796056386496101451
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.37446.1796058993520454224
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 08:33:06 -0800
+ Mon, 30 Nov 2026 09:16:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=FLol+wNT;
- spf=pass (domain: gmail.com, ip: 74.125.82.54, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5786e099cso10420656c88.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:33:06 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=KgS0Oanl;
+ spf=pass (domain: konsulko.com, ip: 209.85.216.43, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b4a93d0814so4097071a91.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 09:16:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796056386; x=1796661186; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dHuLCpNUBhX7BwL3ZSatuGgMcFKXjdQy0ogU1eWYfKw=;
-        b=FLol+wNTzVkMZsPRFO0lU1XLbVhHu8GlEVo94Qw67y135ufB/kSzAPfGYzW9FntRiw
-         8u+2xAxvsYGhfhb4eGFFirLVEbSI7oUkuHLu3VydL1agazz6K9/UWjdIcemrc3c/n2To
-         K66+nV/X0y/daDzk1q96rT2oPbZC8/dIS9wfGXTZNRzodksfwSPjIBiEoEvb5dYo3YmA
-         0c9Kfylx/BMcyIuJIXJOEhe5cn3NJAUz/UcVDrGntDVSkh0pE7AOrVoKAGBNHHwGAurT
-         zVZB7vVaifK8gLcJ/4C4N+qfwHeuy7xLQ0qToqwZneIVx9sywGeQEzzQKNwoEvUgTOCp
-         5f4Q==
+        d=konsulko.com; s=google; t=1796058993; x=1796663793; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KanBaWnEjc8ZuhXVt/uy5GOMUAtpieKwXTUfGJAPVls=;
+        b=KgS0Oanl+bdXaUPkQnGHhjFN80TzBKfU6FRIWqN0fcKDeHCNlWvUJyVacP8ZbcO0aP
+         WQwSISnr7BAAYxj4EU6TXn9x4vDN9gFAkQy/cRS7SpTbTHIhoTgWVWZ9tjVPpI8j0/TD
+         sTI21GbMIp3EVkgEQnGFqpj/UxH3c8+a4nLLk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796056386; x=1796661186;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dHuLCpNUBhX7BwL3ZSatuGgMcFKXjdQy0ogU1eWYfKw=;
-        b=oKBpEQwT+au+unH7JCilZagO+rs4MOiasIcfzWbP/dQ05kbcnG3DGLA02m8Qg1x42k
-         ASo43fjarwwGKZc4BtuU3r2aP9Bpda5TivEl2mO8Jt+fjMsGb4CcQQ8bseT/VZKOaxnW
-         GORgnDvU4Hdax50BZvkbI1bVGeV7VkRKenPBTegPPee4BAVtr1iKDBjKY3pI38ADdxQH
-         TSaWaNOrRHhZzhFQLFRmDFAV75sTTQGvZ/YmzgsohSG/imd46Q98wb4NLtF7zNAFQWJX
-         RTRFYTd+TmO8EqBKsh3fDyBtbWCSXCcwA9Kldlc46c9bHGsad8tGwshPJez2Gcl9fJ60
-         4Xaw==
-X-Gm-Message-State: APuU4Z/1MOj2+aoBRn135YEzeNBrW98XkIZAPjZuSMDnu7ejiEUZ74Nl
-	Kc59JPnQojNdyjyXDGHOmODowkgtxGqDe6kTZmzniMqEd/6NPUcy654+jf9jTzPv
-X-Gm-Gg: AZFdTZeWY4noCPYq8WCayid4uYrE2hKoKKUrBrV7NJrFK8Pu6/oqf1cPmsSWnw3BP0D
-	bM/Pv15ONPm2f/c89S1FESNgB0l7aabT8PkMEI1Oa6ojCYZZ/Fd75uBd89Kh4oO6EkzziJ4C6pW
-	XQDFdHtuykpejcq6lx8+D2XzoYUXAlnt1+DmB6SgVTZ18LFrOYlUdTGq08sjfcIrX4wit/9sjpx
-	Kv5BwYrZpXUAJqf3gY+QttdaazheyjbIahmeHXxQdWeCp+yxsMrqWz+Eqz00NKHt5GV8DHH1m4g
-	gl/p6/ySVaCWv6KaCNZWn3A3KTA018ZrQ4nb/N0UTVouj/pRUnb6pHaTJjCYUla2D9eKc11lBNu
-	BLG3MTbRG89Kwk2Cp3cz9XMX6Xnq7dzF0dodItzY41/EPrV+wY602u4BAqHsqasIOKVUX5y+/S+
-	wDr4foKZ8e3wsb3ZNR8PaP6uaHzAw1A/EuIK/rbThio7/yJHakTYPMjN08EEkVHhlmXgXcfPYhm
-	FFT5MtT94rFeBn0zHyw4wEtaWlpfXUoUqWnt5J98Znt7qj+Kdz6BjbcQR0wNQghuLDs0xh80CfS
-	NJqTGu5rTYSQxcI2ozYQKDbH2DqIEaXcSoottjVUDY1FGf147Id3iYs74z0i/a7o9BRwFN3zLoQ
-	mjUHMHHZ41wBU0LzDri4vb4aKgzmWTNOOoff2WrYs50wOdc9f4WSpELs73PqTNQVmTZyQQM82Sg
-	N2mRYxs1sPcocKyjmpMQj5d0Cu6oRe5dvQdiLLHnHdRThfaq1hnqa1L842FkEDZk/eF9R208++4
-	loTtVJcwaNEnQMpBOWf7z017gm7vakNw1+RCmKMokEdquTPXciEWlw/94N1sFT5rGyjQKN5jieR
-	FLWb
-X-Received: by 2002:a05:701a:8148:20b0:1b5:227:7d1f with SMTP id a92af1059eb24-1b55689eac0mr32187916c88.11.1796056385713;
-        Mon, 30 Nov 2026 08:33:05 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5569bffd2sm73850769c88.0.2026.11.30.08.33.04
+        d=1e100.net; s=20260707; t=1796058993; x=1796663793;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KanBaWnEjc8ZuhXVt/uy5GOMUAtpieKwXTUfGJAPVls=;
+        b=sa5JpcdPwI2wXiEyLkpYcRIf1giJO1fktfeqiWKfE3fFSxCKAwkGyEf+4WPs2nYcM2
+         rryTCSP7bMGp7MXqQSEGEH+XpWmjQ428WfrFgVoWBq0MOD1ORjIw/4EWRMHdDTDVU7Fk
+         o6N9ZMaiDq1BULOEiZzLkvzRME/ry6BOdQ3je9xoI/m1mt/VqdVbYgfZx3UT1lIvzWpm
+         5Jjj9+k4FhA30JJ3ti0Cn1vs+4u23KJsv6+fFgG7Rc3qCGEQPGasVH7+6EAkIAphCMWA
+         kttH4gfdSxsnhADXU6AvNW7lH4Xiz5sp4/LtMDVrW4E3A6/clSLMoUJZxgT/SpOnrZQw
+         22jw==
+X-Gm-Message-State: APuU4Z/pOdb+b28lo9gzB8mDlxTPyrEaDLB6nzUCJoU/v4xTcnVOysqI
+	1MyFlcILmKCAbaGV47jRD9UXdJB6k645Jyc9aRhq5fTZ6kG3D9RKAfoj8qyrJPjpo1mfpwRRlAl
+	3yhdP
+X-Gm-Gg: AZFdTZfAnG/H2UKJlH1qjnKs2UsZCgaZldJyrhjQIYQNVPtrWTEJFIlrNa3I6dR/h42
+	SPlpPKRhqP8bdYuwd3EE/12d2prrkCaRxAhWlt4yqnPe9ClSoY1AnzeatBxm7pP/2vIC0Vej033
+	yBN/UEAmdX6H/sR32LzLGzaxjyQ6tJy5V+y9IVCvWpD600VaAW4xNhMtskzh/JhwpIKTJ+VRyTc
+	MlsrdFbwD86iLK0zBdD1vbgoXLtxeAtW/L7XVQBxNMVL/Ls5E22529mhEfuF1ci3Zqsr8DzUjBp
+	O/zqC8NvJMDOYBYfIchm87bqfh3ZYEQ89vtQaM4QQiOjTHjU11gw4dekI8hO7oRlvxIC300pOR+
+	xIBkxKWN3RmPPLpexIX5bazfCTpKOF/N3CB0We1h35mmxZMJ5QAQA3ZY2bEH8HJ5+tdiDZmkR5h
+	n0ZZYT7KLBffI4cZuALhEsULKfGk4rzk6lKC/Rd6whVob/xP0kTS/jrsXisCC0AR30ty4o3wlN8
+	D8DeK0p0S9QWXbZIB0KrYQiTMWx/NJQn6YgF8G2/f6PoWI3BPTmA4wNOe6PD/Vcq2r+knT+RpAK
+	XTr2l2jjlOeASapBcjfaaQ0Aw0CCX4rCLhWC9kVQbveZAJK9NMbrYAJ3UZr4zL6VCg3q8m6NMBu
+	UiRM0ZAphzuA883SHdRF60EMMXWU=
+X-Received: by 2002:a17:90b:164a:b0:3b5:a3:442f with SMTP id 98e67ed59e1d1-3b500a34654mr18060386a91.41.1796058992658;
+        Mon, 30 Nov 2026 09:16:32 -0800 (PST)
+Return-Path: <tim.orling@konsulko.com>
+Received: from thetis.home.local ([2606:c800:6024:2000:862d:8947:aa7d:fb9c])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b409330ae8sm56414452a91.7.2026.11.30.09.16.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:33:05 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+        Mon, 30 Nov 2026 09:16:32 -0800 (PST)
+From: tim.orling@konsulko.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-webserver][PATCH 2/4] cockpit: upgrade 372 -> 373
-Date: Mon, 30 Nov 2026 08:32:59 -0800
-Message-ID: <20261130163301.1629894-3-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130163301.1629894-1-khem.raj@oss.qualcomm.com>
-References: <20261130163301.1629894-1-khem.raj@oss.qualcomm.com>
+Cc: Tim Orling <tim.orling@konsulko.com>
+Subject: [meta-perl][PATCH 00/10] meta-perl: add RDEPENDS no longer pulled in by perl-module packages
+Date: Mon, 30 Nov 2026 09:15:28 -0800
+Message-ID: <20261130171625.722642-1-tim.orling@konsulko.com>
+X-Mailer: git-send-email 2.47.3
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 16:33:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133572
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 17:16:36 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133575
 Content-Type: text/plain; charset="utf-8"
 
-Fix a cockpit-bridge crash on a misconfigured manifest file, other bug
-fixes, and translation, accessibility and dependency updates.
+From: Tim Orling <tim.orling@konsulko.com>
 
-AI-Generated: Uses Claude Code
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- .../recipes-webadmin/cockpit/{cockpit_372.bb =3D> cockpit_373.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-webserver/recipes-webadmin/cockpit/{cockpit_372.bb =3D> cockpi=
-t_373.bb} (98%)
+Several meta-perl recipes use base.pm or DynaLoader.pm without listing
+perl-module-base or perl-module-dynaloader in RDEPENDS. They only came
+in indirectly through perl-module RDEPENDS in oe-core's
+perl-rdepends.txt, which "perl: generate perl-rdepends.txt with perl.req"
+regenerates without them. Add them where they are used, so these
+packages and their ptests keep working.
 
-diff --git a/meta-webserver/recipes-webadmin/cockpit/cockpit_372.bb b/meta-=
-webserver/recipes-webadmin/cockpit/cockpit_373.bb
-similarity index 98%
-rename from meta-webserver/recipes-webadmin/cockpit/cockpit_372.bb
-rename to meta-webserver/recipes-webadmin/cockpit/cockpit_373.bb
-index 2d0d31cd24..411290228a 100644
---- a/meta-webserver/recipes-webadmin/cockpit/cockpit_372.bb
-+++ b/meta-webserver/recipes-webadmin/cockpit/cockpit_373.bb
-@@ -9,7 +9,7 @@ SRC_URI +=3D " \
-     file://0001-Warn-not-error-if-xsltproc-is-not-found.patch \
-     file://cockpit.pam \
-     "
--SRC_URI[sha256sum] =3D "a74d28489341e880f73224174dd21e0b48ce7e789998013698=
-55f74d6df4a53b"
-+SRC_URI[sha256sum] =3D "31a668a73691ec31adbaf4a8b35d54c9395446f613b9d19804=
-b2eb3bdb6439f6"
-=20
- UPSTREAM_CHECK_URI =3D "https://github.com/cockpit-project/cockpit/tags"
- UPSTREAM_CHECK_REGEX =3D "releases/tag/(?P<pver>\d+(\.\d+)*)"
+The gaps were found with the perl-rdeps QA check from the same oe-core
+series, plus a scan for packages whose dependencies lose base or
+DynaLoader. These patches work with or without that series, so they can
+be merged first. The last patch only replaces tabs with spaces in
+libdbd-sqlite-perl.
+
+Tested on qemux86-64 with the oe-core series: the libcrypt-openssl-rsa,
+libdbd-sqlite, libnet-ssleay, libauthen-sasl, libnet-ldap,
+libterm-readkey, libtest-deep, liburi, libdigest-hmac and libxml-libxml
+ptests run. The only failures are libnet-ssleay-perl's network test
+t/handle/external/10_destroy and libxml-libxml-perl's t/12html
+(ISO-8859-2 conversion); neither is related to these changes.
+
+AI-Generated: Uses Claude Code (Claude Opus 5.5)
+
+Tim Orling (10):
+  libcrypt-openssl-rsa-perl: add perl-module-base to ptest RDEPENDS
+  libdbd-sqlite-perl: add perl-module-base to RDEPENDS
+  libnet-ssleay-perl: add perl-module-base to ptest RDEPENDS
+  libnet-ldap-perl: add perl-module-base to RDEPENDS
+  libdigest-sha1-perl: move perl-module-dynaloader to RDEPENDS
+  libterm-readkey-perl: add perl-module-dynaloader to RDEPENDS
+  libtest-deep-perl: add perl-module-base to RDEPENDS
+  liburi-perl: add perl-module-base to RDEPENDS
+  libxml-libxml-perl: add perl-module-base to RDEPENDS
+  libdbd-sqlite-perl: indent with spaces
+
+ .../libcrypt-openssl-rsa-perl_0.41.bb         |  1 +
+ .../libdb/libdbd-sqlite-perl_1.78.bb          | 26 ++++++++++---------
+ .../libdigest/libdigest-sha1-perl_2.13.bb     |  3 ++-
+ .../libnet/libnet-ldap-perl_0.68.bb           |  1 +
+ .../libnet/libnet-ssleay-perl_1.96.bb         |  1 +
+ .../libterm/libterm-readkey-perl_2.38.bb      |  2 ++
+ .../libtest/libtest-deep-perl_1.205.bb        |  1 +
+ .../recipes-perl/liburi/liburi-perl_5.40.bb   |  1 +
+ .../libxml/libxml-libxml-perl_2.0213.bb       |  1 +
+ 9 files changed, 24 insertions(+), 13 deletions(-)
+
+-- 
+2.47.3
+
