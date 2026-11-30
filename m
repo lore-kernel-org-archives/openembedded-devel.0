@@ -1,99 +1,118 @@
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.28612.1796028530051147138
+Received: from naesa04.arrow.com (naesa04.arrow.com [216.150.161.24])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.29922.1796035612546412253
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 00:48:50 -0800
+ Mon, 30 Nov 2026 02:46:52 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=H6LCa7FO;
- spf=pass (domain: gmail.com, ip: 74.125.82.170, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386cf1041cdso9001307eec.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:48:50 -0800 (PST)
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@einfochips.com header.s=NAESA-Selector1 header.b=Lhp+9ZbP;
+ spf=pass (domain: einfochips.com, ip: 216.150.161.24, mailfrom: parth.kansara@einfochips.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796028529; x=1796633329; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=icdTUsV8exc2rWAnM2hYFe4oS4nMmZBqlHy4vLSu35M=;
-        b=H6LCa7FOanWT541DAzB9dUkK+LGFP3xN9m6TDUta8/HjSFtdpkrs6kj0ekWr1SXVIC
-         nZ4u9APg8a0tVgI4q9hwZLK7IfoSbWk2Z08H1pmsBqZ3TgYYn9s62ZggZIEkv6Bg7UoO
-         7MMFWPvV/CdezXayLrs+9Y3G3bKp292JPdxkjETJb9WSMwpRAryUd72xUNGl4X+WYAAM
-         irx8mCS8o2Z6dGSkJ2ZMZW7OzaTVl7CHaQNTxcpc6CqF3GubImmHrRaE/yv8ro8Jkqgc
-         xGH7kkdr6qufwqkv/+TsJ2dyyV1LMSi4m5zy6mRcqS7nMXkdNzosZF6ztP97OTZGXiHa
-         17dA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028529; x=1796633329;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=icdTUsV8exc2rWAnM2hYFe4oS4nMmZBqlHy4vLSu35M=;
-        b=FJzCgyvTMv+8p0hZYhvV0B0C7RI3GlDzG8QZfjCv13crXzMrLXkgXfF3W3tS/3jgWw
-         dQHehpHx2YZ9ShY8rMlHB2ifK8OcCnDjyUyzsTSAFWL4XivrGwcobFaQ9J69un/A1KQZ
-         cPPPPkAiiir1L5HhRZN/lHstnLJvpGLCGYBXQdoLAN2PwZ0HtHo/V1bsi6KZhome30U0
-         CKV6fpqLbTfBnd98yVz0VAupgFz9nafom3AJTS39dNcbNGfvvH/OySpqJPvo+6ZHkson
-         W9K24dn++edXOEuAx9QfvCT+qD0HOD5mLIMmYHpF6xt+2MOivHjTuW4FNXZYOxqWofYE
-         Pbow==
-X-Gm-Message-State: APuU4Z9EBwgb04GPiVqjPhmMudQfju1XdqCd+z+J32J6PBSa3ED+8jZn
-	KBtjD/dpygterkWERNY6Pdd3WchArIRtMgM93KY/h5UwBOpZw8hF50dUXNGahycc
-X-Gm-Gg: AZFdTZfhMEzefd+0wjEeBOPIfnmPQNKUjw90kI7hhgw9fFGI9JN3icuqXTL8u2X+ggO
-	TPPlDXqVMX4uim2rM/fuVDSJR5n+yPxjtXRFDU8xq2ifP6os14JusCRPIOQExK5nn/9Aef9kGcY
-	Umrp0T+xdQYGfIy3NHgCtQO3StJrJGHqIzuWpL77Jgat7h0eUjUElAhn6UwBCCc0jYTfFnWGD19
-	ILq1LgsPtYPwwQF3LjS+skIcGIMpi4UNr2aM2pCYrVCcFXJerlVroizxooXjp+70O8WPUEV2jdr
-	2b73yyTwLKSfWb9xvDjGrOpF+H5hRqu7WAuQfJQtIpROimnj7s77bX5FoBXHV7Y/Knw5ALz+AX1
-	vOzlqhFte1mARZ+f+MLrMOkF1TwyuIbjyN78HBsbtIlDxOYTPAIA6bPNDZZkGPk52zxEeGBxrPJ
-	zPJ4gekJoaz1bx3t8GbIkKsKucmz9bcdPIfcQXjIlUUcrgWd5sugDBSQY1yg3faBPPSIkuQpnlK
-	nP6MzwQ+dUthyGL/cuohmFgRx+RKQ/NOFM8EA1GCzfK+Vg9xh52xnkF7+U01lsLuwJet1H79HC5
-	yep6x+pTQeEnhaykLAoBqJNT55PUlcZocJybuE1GcuoXmNHF/RhRQpxMcMDHUida//Mj7iFQnlj
-	km3QA2XnKeWIOYicT7SK+DGHa2hGEsFRIs+F3/LoNcrwOfyDs+ITlsIUvsOPVTFggQ6smit4iPv
-	V6sTI4qnctTQfNy++b2DafEnE1qzIUcauGIVuOThzdHC3G41bql7AlKGclyDWdZ1P4ILWXNO8A3
-	HPNVuhskGiyXDc6RpOSp+tcFd8Pu4q22vTc5uU0cpnkdPH17fyi7b4892gsQ80MxHFAprTxQgxO
-	h/SL
-X-Received: by 2002:a05:7301:fc04:b0:386:ea31:7123 with SMTP id 5a478bee46e88-386ea318008mr11715613eec.25.1796028529334;
-        Mon, 30 Nov 2026 00:48:49 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm122382600eec.11.2026.11.30.00.48.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:48:48 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+  d=einfochips.com; i=@einfochips.com; l=3285; q=dns/txt;
+  s=NAESA-Selector1; t=1796035613; x=1827571613;
+  h=from:to:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=+pp39UQAfYXBSKhqXGN6uvovPrN8JkdAlFmAHG1QOgs=;
+  b=Lhp+9ZbPgYHueELJLnFlDjTttuWXkSWdzXNgI04ZxvcoC7Cx/AoU3fjD
+   EBbdc5wDnOnm3/AQ8MJeGdUQnz5PhMqx2fnexwQH4wEO+XT2ma4rayauH
+   3usdpHiw2ybN3PcvLSxs1+fm+Fv9vZBI0L++0VDMtVE2QwX/ntG9dC7S2
+   JTu5HrQaNXE+ba9cH7JliRdjMSOIWzTUQP9SF7D8sfdZsmyf7zqe74ioN
+   Gb3tmtfeQxpc3LP+FKh6qWQkflfD8E38V8h4K1jTIYxgzu3wbp2eiVYgi
+   Jq4ngP7spvLcXuig9EQhCf2ZQd7sE9XRTP6sOU3wzwGIV320K4j9yBzOn
+   Q==;
+X-CSE-ConnectionGUID: BcIpSPNFQUihW5aq0aKNig==
+X-CSE-MsgGUID: TLnJBJL/RiWVlSTyppsZtg==
+X-IronPort-AV: E=Sophos;i="6.27,242,1787032800"; 
+   d="scan'208";a="129169427"
+Received: from unknown (HELO 6T8J9X2.ap.corp.arrow.com) ([10.126.18.101])
+  by naesa04out.arrow.com with ESMTP; 30 Nov 2026 03:46:51 -0700
+From: parth.kansara@einfochips.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 22/22] packagegroup-meta-python: Add python3-cramjam and python3-feedgen
-Date: Mon, 30 Nov 2026 00:48:21 -0800
-Message-ID: <20261130084821.1501209-23-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130084821.1501209-1-khem.raj@oss.qualcomm.com>
-References: <20261130084821.1501209-1-khem.raj@oss.qualcomm.com>
+Subject: [oe][meta-multimedia][blacksail][PATCH] vlc: Fix for CVE-2017-8312
+Date: Mon, 30 Nov 2026 16:13:58 +0530
+Message-ID: <20261130104643.3184358-1-parth.kansara@einfochips.com>
+X-Mailer: git-send-email 2.44.4
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:48:55 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133532
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 10:46:53 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133533
 Content-Type: text/plain; charset="utf-8"
 
-AI-Generated: Uses Claude Code
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- .../recipes-core/packagegroups/packagegroup-meta-python.bb      | 2 ++
- 1 file changed, 2 insertions(+)
+From: Parth Kansara <parth.kansara@einfochips.com>
 
-diff --git a/meta-python/recipes-core/packagegroups/packagegroup-meta-pytho=
-n.bb b/meta-python/recipes-core/packagegroups/packagegroup-meta-python.bb
-index 5c211766bf..843f3745f6 100644
---- a/meta-python/recipes-core/packagegroups/packagegroup-meta-python.bb
-+++ b/meta-python/recipes-core/packagegroups/packagegroup-meta-python.bb
-@@ -81,6 +81,7 @@ RDEPENDS:packagegroup-meta-python3 =3D "\
-     python3-contextlib2 \
-     python3-coverage \
-     python3-cppy \
-+    python3-cramjam \
-     python3-crcmod \
-     python3-croniter \
-     python3-cson \
-@@ -126,6 +127,7 @@ RDEPENDS:packagegroup-meta-python3 =3D "\
-     python3-fasteners \
-     python3-fastjsonschema \
-     python3-fastnumbers \
-+    python3-feedgen \
-     python3-fields \
-     python3-flask \
-     python3-flask-babel \
+Pick the patch from [2], referenced in the [3].
+
+[1] https://nvd.nist.gov/vuln/detail/cve-2017-8312
+[2] https://code.videolan.org/videolan/vlc/-/commit/611398fc8d32f3fe4331f60b220c52ba3557beaa
+[3] https://security-tracker.debian.org/tracker/CVE-2017-8312
+
+Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
+---
+ .../vlc/vlc/CVE-2017-8312.patch               | 43 +++++++++++++++++++
+ .../recipes-multimedia/vlc/vlc_3.0.24.bb      |  1 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 meta-multimedia/recipes-multimedia/vlc/vlc/CVE-2017-8312.patch
+
+diff --git a/meta-multimedia/recipes-multimedia/vlc/vlc/CVE-2017-8312.patch b/meta-multimedia/recipes-multimedia/vlc/vlc/CVE-2017-8312.patch
+new file mode 100644
+index 0000000000..9c760bebf6
+--- /dev/null
++++ b/meta-multimedia/recipes-multimedia/vlc/vlc/CVE-2017-8312.patch
+@@ -0,0 +1,43 @@
++From 4cf58b781f5b3cf2e02bbc32e8fa455224d4de7f Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?Hugo=20Beauz=C3=A9e-Luyssen?= <hugo@beauzee.fr>
++Date: Fri, 28 Apr 2017 10:00:11 +0200
++Subject: [PATCH] subtitle: Fix potential heap buffer overflow
++
++Reported-by: Yannay Livneh <yannayl@checkpoint.com>
++             Omri Herscovici <omrih@checkpoint.com>
++             Omer Gull <omergu@checkpoint.com>
++
++CVE: CVE-2017-8312
++Upstream-Status: Backport [https://code.videolan.org/videolan/vlc/-/commit/611398fc8d32f3fe4331f60b220c52ba3557beaa]
++
++(cherry picked from commit 611398fc8d32f3fe4331f60b220c52ba3557beaa)
++Signed-off-by: Parth Kansara <parth.kansara@einfochips.com>
++---
++ modules/demux/subtitle.c | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/modules/demux/subtitle.c b/modules/demux/subtitle.c
++index 5d8b6b0763..b201fd8c52 100644
++--- a/modules/demux/subtitle.c
+++++ b/modules/demux/subtitle.c
++@@ -1884,7 +1884,7 @@ static int ParseJSS( vlc_object_t *p_obj, subs_properties_t *p_props,
++             case 'S':
++                  shift = isalpha( (unsigned char)psz_text[2] ) ? 6 : 2 ;
++                  if ( shift > line_length )
++-                     break;
+++                     continue;
++ 
++                  if( sscanf( &psz_text[shift], "%d", &h ) )
++                  {
++@@ -1923,7 +1923,7 @@ static int ParseJSS( vlc_object_t *p_obj, subs_properties_t *p_props,
++             case 'T':
++                 shift = isalpha( (unsigned char)psz_text[2] ) ? 8 : 2 ;
++                 if ( shift > line_length )
++-                    break;
+++                    continue;
++ 
++                 sscanf( &psz_text[shift], "%d", &p_props->jss.i_time_resolution );
++                 if( !p_props->jss.i_time_resolution || p_props->jss.i_time_resolution < 0 )
++-- 
++2.43.0
++
+diff --git a/meta-multimedia/recipes-multimedia/vlc/vlc_3.0.24.bb b/meta-multimedia/recipes-multimedia/vlc/vlc_3.0.24.bb
+index 447ab42baa..0fd534f554 100644
+--- a/meta-multimedia/recipes-multimedia/vlc/vlc_3.0.24.bb
++++ b/meta-multimedia/recipes-multimedia/vlc/vlc_3.0.24.bb
+@@ -23,6 +23,7 @@ SRC_URI = "https://get.videolan.org/${BPN}/${PV}/${BP}.tar.xz \
+            file://0004-Use-packageconfig-to-detect-mmal-support.patch \
+            file://0005-ioctl-does-not-have-same-signature-between-glibc-and.patch \
+            file://0006-configure-Disable-incompatible-function-pointer-type.patch \
++           file://CVE-2017-8312.patch \
+ "
+ SRC_URI[sha256sum] = "e7cab503d1d7d5849b89d2cf0e1ee60d0ef6d012407791b644b9cfc0cc225fdf"
+ inherit autotools-brokensep features_check gettext pkgconfig mime-xdg
+-- 
+2.44.4
+
