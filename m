@@ -1,65 +1,65 @@
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.28564.1796028461439616750
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.28744.1796028464299613527
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 00:47:41 -0800
+ Mon, 30 Nov 2026 00:47:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Awwysfho;
- spf=pass (domain: gmail.com, ip: 209.85.210.170, mailfrom: raj.khem@gmail.com)
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a052aff9e9so7217618b3a.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:47:41 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=z+UAYG9h;
+ spf=pass (domain: gmail.com, ip: 209.85.210.172, mailfrom: raj.khem@gmail.com)
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso5796405b3a.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 00:47:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796028461; x=1796633261; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796028464; x=1796633264; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VidS3A7pQswN4FBZ96EFf0b0pB3PiIB7nUiy41GpqYw=;
-        b=AwwysfhoJHzhHpn7E06jDAq0VQd40OTiQs4jiEnoEFnqcSeo4Vqpsba+ZrzgUrCtE4
-         fJzcOm1mUhJZMBRenw3NZK509LCrbgvBbsz/BqKPL/Hw0U3k0jpBzVy7EZqxKPQwBM33
-         0gxVUyWnc/mN36WIG8NVlEM89ueZIyyPcKhIyIHBMGn8VnC4KrjaS9C7/+/R7PxnvWxv
-         R4znWbc8zMSpCMQ35NmVWAxKsPQiofVn53z8e7Utw60AWA6tGHiRcX3xVMBScD7vd64P
-         DP1WfXq1vBA88EYi+9hU4CElaMpMolPBiU/A0zqRS2TTNP+KI5+h8PoVD8D2dSD0J66s
-         ptyg==
+        bh=0lfvDNtZlGSVc5el9yjehRkrtG/5MvOVpUyTVPVh1YA=;
+        b=z+UAYG9hAgC1gYmpzPOITxtad2DSTZm2iffJD7sUrEOR1VH04h2w+n0+n0TkASRcIE
+         gVMWhFpxQvOHeIrSYbCGnBJq1YRWhPSLheVSlScOJ73NEJt7Vz2Dd8lXFSODxsD6rUGP
+         aol8tChfkAB2nxyeMUH1Vp4d0pBsDgaTQ9CYOPZaggs3qyZ3PXr3YpyyHzXXcKGgR2Mz
+         f3X8frngKuCLKiyOXwo2bIl5IRph4AKMg3DHmC4qM822Vz0fe73tOxQaCkoPWijAvChS
+         s6mRQNbxi07xt2FUbCcjkSDpk+Dck8m+2Wmr5p473Vxb8Xniv4Bgf85/p8/g2aiWepQh
+         uUJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796028461; x=1796633261;
+        d=1e100.net; s=20260707; t=1796028464; x=1796633264;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VidS3A7pQswN4FBZ96EFf0b0pB3PiIB7nUiy41GpqYw=;
-        b=1moLE7Pp42mUzxbxp90Vrf/5vCbKRSSOLdkzukeNtqk2t9heNl47Qh0rZNZrlPjVVY
-         4K3GnoxxSx7bJFNJYt3hlVOKFepQZJmtduSG41UCeBT6oM21WYvGWmcQ2YMXgjfBAvL4
-         btaSpVTAx4FSvdAXwDD1chRUsEWoXJ8szMysnbPqn7EStVU0Up8kgwO/YOh0o9WwfTqF
-         QHVkAZ/hCzb+J6YAIZozAhxHUN97hMoAZcmqab3OvIhjgrS2nHiMaZK7TAI6i5vI6L5+
-         XkO3tkanXoJFdzpG3fAktgj9+U4dluV4BH1aKCkoQUDaG6qdk4Z/bJKy76A/z1JvdfWO
-         uhdg==
-X-Gm-Message-State: APuU4Z+8dWOH0LHSwt5CjHbevNtqlU8oneHA5q+3uvQZNWf//ilGxxLX
-	tAmCNY/QurtcOhRPiX/9VJyX3Ew1odqk9uNCrUiwv6bfbJIWShSJUYCqJSVIHGVk
-X-Gm-Gg: AZFdTZe5Bqcf7S6wTtghwY0YFb87j7IcQwwSzEj8S7rHiykpduquyeOIpPTuJJ4U/n6
-	x3rDQJ2Z1xiclD/MMUDnb7qzuGcwipU+XSGBQZvb3RapxSdqf7J3U1xy6piU6tyV+diDZmuQryk
-	/9KTAYP8Vof6h6VuSpIVMlQLmboH1HbjecGVFf8ADQOqoXs+JKbT91KnGtTDQwuxig3NrM9bzES
-	dY6oQCO6Q0eqPvSDekMjU6cit7EvF5PT52OLsdgH8hr7l8JFfGQVFwZmMVUkZqH2bEYSJjGhsvq
-	R80Ht5E95t/T/qyxutf8liB1ZU1NrtvMaD7qH9NPKeS4a0aPZh8HvdMIUyX8c62tvr9R74nsw3W
-	d0I+OcSccE4cGDYmoRwhGVHtJszWA3IHcfx64A90EM5a6BSK2cD88OD+28drP3cUVcUCQmoHNMs
-	xrkxMfHzKlpSqQxHkgE0/HfqVWlDpqBzHNtKBpODJNyX8flDSRbeTkLGEn8WP0LbAF8cIefF5WB
-	wLbJIl3NIZRTSLITrBFboUm88tqaIsNPK/Va5GQS2RIKBZHw9FsrS/TG2bbG8kGg+ur75Yv+9G1
-	AwHhVcz4swhWQ95O918cFajn97voFQNKhnls7vA3SbumL5NrvJ3cvNytQGIJmjOQN/x+ppHjZ1g
-	j8ffGm8hbf4tQ6rIh54cdHBjUwbrg+1TbcP7e0DDwaX01QBJiAo3XSwRDr3jn5EaJfdCcOSj6Eh
-	SAN/oe8b91dm0tmweSAPFUhUDci6+Qf1QATtyW3PqWzAwcJIk1srdCKWRHwtL3dIBQt5MIfPKLQ
-	gMpSCPrf3VyJYT7i1byIiPs2uGPxSD88bTSkeKduaiwNoBBnnM7nXoZmvmlrs9HKP6XlUesEVCW
-	N+UT
-X-Received: by 2002:a05:6a00:1994:b0:89f:454d:8e6a with SMTP id d2e1a72fcca58-8c87bdb4398mr33018816b3a.10.1796028460723;
-        Mon, 30 Nov 2026 00:47:40 -0800 (PST)
+        bh=0lfvDNtZlGSVc5el9yjehRkrtG/5MvOVpUyTVPVh1YA=;
+        b=ZAg2wc6cGsUkEg8f2WKDIwientAuLIxe5XFVTdmoaXMdzOc1EzQTVRnrzhN05W4oEk
+         FvM4Zd4UnL28t0/HNCEzYfzGBUsHMcz49e9rm+1hxQn4AQPh3sHrZfOIuV+8dQNz1pT9
+         pecNlU0y8WrndnTlu83sLK5y9ylEJjZ4gAc+BtC78SIonhJhvicIRtujGp/ezXIeZzOR
+         puUFcNWcCcNyRTEa5L1XSlMp2QfIlhY2rGP5JMhs2mTvLTyjAq+1nStiXtS6NOGIK9x0
+         tt0qt7/d8pSYJfS52OqcPFvUdCTgiJZVsmQya42Aso+lAlFAw2W8TzgFHBw+EOLwDj6i
+         Lprg==
+X-Gm-Message-State: APuU4Z/NTLOpBhy5MuDh3ahV6HlyeA4QXWTg9ORhIP+aL8my5z2CzSB9
+	NROWQ+zIxRhE7KAFCWOjfZG8wm8mkV+4xgQaH4SMqgcacMSeCh9abdmdNJ+Gb7k5
+X-Gm-Gg: AZFdTZcu28RkYeY+TAe48T44ynMBw3MX33/GQJ5qM6zE+ZsZF+0nqeNMUDE+ya5WNTO
+	CPJH3acPT/foTSPWvEpzKxhTP8CyMzcRSukFoQEnDvHDbgzXUPmTjKmxbe3sCd9/qv1UEZvx1dK
+	Mk7pJ4e4b3uXvVWFKU0lzQVpzRhKPObEoNNFeBMH3icDC5CMNT1Mg/yfgIA0a8BdJAMNfTepEuU
+	RH+DxkzesyPZq1Bv166MEBXIJ9yxhIz8Wko+UN809xizjvi0DBslpsFkJcpR2ymolanTDCbd3Ej
+	nt1xsVbsEBSMBVKoyiC9tlApYIVxfwzYpRCpUc+PaZOv3feZzK8xolj/gpMSjJWXf4Z2qVucCdn
+	ZkvxlJWYyNhbUwnR0Od2FuxK780FxIByRvim1SYfrxnqkGbdaVUn9PXKAdQX86IBQ17q4hqfPqk
+	RdnPk6FQql4nbp8izEoNvpX6XK+WuULCuKl6HEFttX8Sc8/sCvVi/fTGgmADoQoThUwiouv4iIT
+	sjODQWv5550nmGLuzy6Agj6TA0JC22TNP088wKNqYVZb5qWx5hEeCnciLdXZ0iT355spAdBduSU
+	3KCjFzbMmgaywRkSyl7oiY6RTQqEnB1ey8GCwZ7JrsuW16gM3so1zjRthLSnfNgjbJaHzsb9LJW
+	cb6YezpozwY5gVZqqO8+5SwvWWmL6Fwp8b79y4vfnc6f8x5/QnHQDdF380q2iI5WS7XfQQvmsc/
+	/eH847jdtgPYb3Tt55HDAKbNgi7Op4zfdcCdH35wsTg4vgchXp7oBj1HJkVMQvk9FkPiwecmhVb
+	pfwUu02hRhTajgeF7n6vLInuLu05sL63yERMtwwNtRVUXS9GvM0dud1vqf4usLkWLAJQRHwHGzZ
+	8CNf
+X-Received: by 2002:a05:6a00:391c:b0:8b6:5d60:8059 with SMTP id d2e1a72fcca58-8c87bcb79bcmr23372796b3a.6.1796028463576;
+        Mon, 30 Nov 2026 00:47:43 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.47.39
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45eccsm17553649b3a.31.2026.11.30.00.47.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:47:40 -0800 (PST)
+        Mon, 30 Nov 2026 00:47:43 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 54/72] libubox: Update to latest tip on master
-Date: Mon, 30 Nov 2026 00:46:25 -0800
-Message-ID: <20261130084643.1500716-55-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 57/72] usbmuxd: Update to latest tip on master
+Date: Mon, 30 Nov 2026 00:46:28 -0800
+Message-ID: <20261130084643.1500716-58-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
 References: <20261130084643.1500716-1-khem.raj@oss.qualcomm.com>
@@ -67,119 +67,64 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 08:47:51 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133491
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133494
 Content-Type: text/plain; charset="utf-8"
 
-Move SRCREV from b7acc8e6fd5e (2025-06-04) to 184418767364 (2026-11-27), 90=
+Move SRCREV from 01c94c77f594 (2023-05-05) to 78a75a31a6c0 (2026-11-25), 41=
  commits.
 
-- Generates and installs a pkg-config file.
-- Fixes use-after-free bugs in uloop (process and signal callbacks,
-  interval timers) and kvlist, and an out-of-bounds read in blobmsg_json.
-- udebug validates shared-memory size and ring metadata from peers.
-- kqueue fixes in uloop and size_t lengths treewide.
+- Supports Apple Vision Pro and USB modes 4 and 5, and reports 10 Gbps
+  USB 3.x correctly.
+- --background replaces --foreground (the old option is accepted with
+  a warning).
+- Sanitizes SavePairRecord input, fixes transfer buffer leaks and
+  allocation failure handling, and no longer forces a configuration on
+  the T2 bridge.
+- Requires libplist 2.6.0 (oe-core has 2.8.1); auto-detects udev and
+  systemd paths.
 
-The new pkg-config support fails out of tree: libubox.pc is generated in
-the build directory but installed from the source directory, and it
-hard-codes /usr/lib. Add
-0004-cmake-Install-the-generated-pkg-config-file-from-the.patch to
-install it from the build directory into CMAKE_INSTALL_LIBDIR with the
-CMake install paths.
+Source files now carry SPDX identifiers: the daemon is GPL-2.0-only OR
+GPL-3.0-only and src/utils.[ch] are LGPL-2.1-or-later. Update LICENSE to
+match, and package the new AppStream metainfo file.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...e-generated-pkg-config-file-from-the.patch | 59 +++++++++++++++++++
- .../recipes-devtools/libubox/libubox_git.bb   |  3 +-
- 2 files changed, 61 insertions(+), 1 deletion(-)
- create mode 100644 meta-oe/recipes-devtools/libubox/libubox/0004-cmake-Ins=
-tall-the-generated-pkg-config-file-from-the.patch
+ meta-oe/recipes-connectivity/usbmuxd/usbmuxd_git.bb | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/meta-oe/recipes-devtools/libubox/libubox/0004-cmake-Install-th=
-e-generated-pkg-config-file-from-the.patch b/meta-oe/recipes-devtools/libub=
-ox/libubox/0004-cmake-Install-the-generated-pkg-config-file-from-the.patch
-new file mode 100644
-index 0000000000..986990f9e9
---- /dev/null
-+++ b/meta-oe/recipes-devtools/libubox/libubox/0004-cmake-Install-the-gener=
-ated-pkg-config-file-from-the.patch
-@@ -0,0 +1,59 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Khem Raj <khem.raj@oss.qualcomm.com>
-+Date: Sat, 28 Nov 2026 17:13:40 -0800
-+Subject: [PATCH] cmake: Install the generated pkg-config file from the bui=
-ld
-+ directory
-+
-+CONFIGURE_FILE() writes libubox.pc relative to the build directory, but
-+INSTALL(FILES libubox.pc) looks for it in the source directory, so an
-+out-of-tree build fails in the install step. Use the binary directory
-+path for both, install it to CMAKE_INSTALL_LIBDIR, and take prefix,
-+libdir and includedir from the CMake install paths instead of
-+hard-coding /usr/lib.
-+
-+Upstream-Status: Pending
-+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-+---
-+ CMakeLists.txt | 8 +++++---
-+ libubox.pc.in  | 6 +++---
-+ 2 files changed, 8 insertions(+), 6 deletions(-)
-+
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 8bfc723..61163e8 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -36,14 +36,16 @@ IF(NOT HAVE_GETTIME OR NOT HAVE_SHM)
-+ 	ENDIF()
-+ ENDIF()
-+=20
-++INCLUDE(GNUInstallDirs)
-++
-+ CONFIGURE_FILE(
-+     libubox.pc.in
-+-    libubox.pc
-++    ${CMAKE_CURRENT_BINARY_DIR}/libubox.pc
-+     @ONLY
-+ )
-+=20
-+-INSTALL(FILES libubox.pc
-+-	DESTINATION lib/pkgconfig
-++INSTALL(FILES ${CMAKE_CURRENT_BINARY_DIR}/libubox.pc
-++	DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig
-+ )
-+ FILE(GLOB headers *.h)
-+ LIST(FILTER headers EXCLUDE REGEX "-priv.h$" )
-+diff --git a/libubox.pc.in b/libubox.pc.in
-+index 43c3ebc..29e69be 100644
-+--- a/libubox.pc.in
-++++ b/libubox.pc.in
-+@@ -1,7 +1,7 @@
-+-prefix=3D/usr
-++prefix=3D@CMAKE_INSTALL_PREFIX@
-+ exec_prefix=3D${prefix}
-+-libdir=3D${exec_prefix}/lib
-+-includedir=3D${prefix}/include
-++libdir=3D@CMAKE_INSTALL_FULL_LIBDIR@
-++includedir=3D@CMAKE_INSTALL_FULL_INCLUDEDIR@
-+=20
-+ Name: libubox
-+ Description: OpenWrt basic utility library
-diff --git a/meta-oe/recipes-devtools/libubox/libubox_git.bb b/meta-oe/reci=
-pes-devtools/libubox/libubox_git.bb
-index 5b24cdc31d..c59878f2b4 100644
---- a/meta-oe/recipes-devtools/libubox/libubox_git.bb
-+++ b/meta-oe/recipes-devtools/libubox/libubox_git.bb
-@@ -17,9 +17,10 @@ SRC_URI =3D "\
-     file://0001-cmake-Set-library-version.patch \
-     file://0002-cmake-fix-the-CMAKE_INSTALL_LIBDIR.patch \
-     file://0003-cmake-Don-t-include-lua-and-examples-directories-if-.patch=
- \
-+    file://0004-cmake-Install-the-generated-pkg-config-file-from-the.patch=
- \
- "
+diff --git a/meta-oe/recipes-connectivity/usbmuxd/usbmuxd_git.bb b/meta-oe/=
+recipes-connectivity/usbmuxd/usbmuxd_git.bb
+index f45c68949f..5c05ff679d 100644
+--- a/meta-oe/recipes-connectivity/usbmuxd/usbmuxd_git.bb
++++ b/meta-oe/recipes-connectivity/usbmuxd/usbmuxd_git.bb
+@@ -1,6 +1,6 @@
+ DESCRIPTION =3D "This daemon is in charge of multiplexing connections over=
+ USB to an iPhone or iPod touch."
+ HOMEPAGE =3D "https://github.com/libimobiledevice/usbmuxd"
+-LICENSE =3D "GPL-2.0-only AND GPL-3.0-only AND LGPL-2.1-only"
++LICENSE =3D "LGPL-2.1-or-later AND (GPL-2.0-only OR GPL-3.0-only)"
+ LIC_FILES_CHKSUM =3D "file://COPYING.GPLv2;md5=3Debb5c50ab7cab4baeffba1497=
+7030c07 \
+                     file://COPYING.GPLv3;md5=3Dd32239bcb673463ab874e80d47f=
+ae504"
 =20
--SRCREV =3D "b7acc8e6fd5e13611ad90a593e98f9589af4009a"
-+SRCREV =3D "184418767364cacbab01525b533a8717d5e117e1"
- PV =3D "1.0.1+git"
+@@ -10,7 +10,7 @@ inherit autotools pkgconfig systemd useradd
 =20
- # Upstream repo does not tag
+ PV =3D "1.1.2+git"
+=20
+-SRCREV =3D "01c94c77f59404924f1c46d99c4e5e0c7817281b"
++SRCREV =3D "78a75a31a6c016782a7aeb82cc14b331a7adbc83"
+ SRC_URI =3D "git://github.com/libimobiledevice/usbmuxd;protocol=3Dhttps;br=
+anch=3Dmaster"
+=20
+ # The recipe deliberately tracks master ahead of the last release (1.1.1),=
+ so
+@@ -22,6 +22,7 @@ EXTRA_OECONF +=3D "--without-preflight"
+=20
+ FILES:${PN} +=3D "${base_libdir}/udev/rules.d/"
+ FILES:${PN} +=3D "${nonarch_libdir}/sysusers.d"
++FILES:${PN} +=3D "${datadir}/metainfo"
+=20
+ SYSTEMD_SERVICE:${PN} =3D "usbmuxd.service"
+=20
