@@ -1,327 +1,254 @@
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1509.1796086769803297925
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2334.1796090070472436894
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 16:59:30 -0800
+ Mon, 30 Nov 2026 17:54:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=AfRsEx87;
- spf=pass (domain: konsulko.com, ip: 209.85.128.178, mailfrom: tim.orling@konsulko.com)
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b4efdc8c20so66409817b3.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 16:59:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796086769; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rWceb7fJAjJlwgF8Dz74am/eM0a43/Ybmq0x+UmUM5XgfjjVqwNEOLJA2/Psw7i6pU
-         Y+iCSLOD0KSIarY7BDgzivLKmJFc5yus7DSLIrMmbuDlIBGznZjOCqL8ISAWyzWBQypW
-         uOmDiicmWlv5UZnKvZdCVLJ2i6GL9v60W5GtehBwDxvbDClTc6iDzuKZgjEKnQTk0JUD
-         EgU9iBTGxn5zCGruGR0gjx8LcK7Va4tPiLk97H123ZQ+XYKzjqw77fiI7g0AEayaKTC8
-         k/uXCqCorbsN4Wli5P5cnA8zPaIswEuvwOngJyAd0xc/ffVLFKA75xEBqYEACyP60Pws
-         psKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=B7BICuSj3X0IIap6sPcFTdLQPR3Jo5sCs+OV/UCIzPQ=;
-        fh=kqtH9RvdTS8z4R7bH+N1q4tJTvX5kZFkdgAseXKYH84=;
-        b=hgmfDVnrqiTHbx7ye33B4u9Dcrf74OOyGzH1044RbQ7ozPWjXhubqyV7eYNdt22OMt
-         YT4p5aIiWO8M6KXfQUjdQm/Tb3V8w+fcm3Bf4shJBji5iu/GxOXymbPpu3oc0whMuN+l
-         qGLpgDvlXGEJtkBzOTXiorvi1dTJ9cMeaT/XZgNbeQuclmnghOVFaBnRLl//YFYrlMh/
-         n3Ue0AIyyKdfDsb0z68haTJX5WWAkuKXLBTRn4B9ymJKh1rwXfCpxYCnaAEfFuESlfkh
-         dMdVhp54RCotUM72FMLD9poTWXaBrmdyPoZJQmwJU/rXqn66610OomZ4RuHIflXGJxLr
-         lUsA==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=t3kCg5UZ;
+ spf=pass (domain: gmail.com, ip: 74.125.82.43, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a2761c69fbso18653244c88.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 17:54:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796086769; x=1796691569; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=B7BICuSj3X0IIap6sPcFTdLQPR3Jo5sCs+OV/UCIzPQ=;
-        b=AfRsEx87bQNVCM6QvCExOPUIbkYdi8kAM2bHxc2zS/MElhgbpaX5xpY6m4CmzSmPc5
-         8VU3/Rq8iSrEYA+HFoahdB6Ojw63OOkP7Hf1vajjaOvZsdFWGPA+PjSlcqI/HZtkQgUc
-         boZxap+zHmkuIudtgLQPjXBfdriN5fN0w6ivU=
+        d=gmail.com; s=20260707; t=1796090070; x=1796694870; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wIh78V7TIhIS4HifURw+a9pmSE9Z5IV94mytCupE3Rg=;
+        b=t3kCg5UZQNc07lQWU2NP0qPCgWz6kRbmdPHpBh1zHRtcuo0i1OrZBtldb5plbbN6SO
+         3COneH9CdKtvyqcywNi/7MBCB4REKasawjxfVRFhKzep1oxI4ShThQGm9zeHjE6VMWMa
+         NzkB/H1V59Pnhbt3b7C88Z7mid25oJwMbv7I7sE8S5Sdg0aqR7Vmkj49EJhHtbNo0IqT
+         IW+0EjExTN6i+GpsgdwDryrsHpSpnXJXLVLjy+GlBJaoI/cBzZknBvUhNqo9zeaDuPIb
+         TIB8m/rsJfKzs8eRd4RAPbYyNaez1MYvPCXqmard658Qder4tbCD81wkqoE2Ebp0ZkrK
+         2QMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796086769; x=1796691569;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=B7BICuSj3X0IIap6sPcFTdLQPR3Jo5sCs+OV/UCIzPQ=;
-        b=NPdmZMFgi2WO40Rz2FVst0iVUg6cCmEZqu/LSDRDmVlEgMoMF8P56JS7zwmKkgudzO
-         X+rhhhRwgpwAqQlbh15yV6bqYAq75Go5CpqHLv2gEGhgdBSdPtspqgN5ufFTh5ibCkwL
-         vaHx58zbwg8M5HkL6dkwuOIovO2paeTv/N7uZvfdC/0wJpCzH3idnZZxRKfZwUy7eE+u
-         fOqy4+BXSfeRiNFNqOTIDya1fiY23MQvRzBNRKH+mEG7m93x4k/1JKWOeC1b0HDJBDZu
-         gKDSXQsXYx/j6UyEXfMBB1m1weOZ8jERMj5oxp8nwKiwIwsHfphE+TQqz6T2a2Tz3j5Z
-         +YsA==
-X-Gm-Message-State: APuU4Z+60IjCJIbaaXvouL16R+5C22ajS5eJ0aRSKKPdZQM+/Iw9SIhP
-	3307HFG8P7mIQq9CTBp1pkoY5/cJxNdJrx31DvRCzHzO0aJTOG9C8FEigixMdd1kFDxuXRljVRd
-	4SiiitO7fkGMOx6VqJHEQjUBEeSPTzgPNDYhu3c0Mog==
-X-Gm-Gg: AZFdTZfzFEoZCPqGVpaBCKA9uFyP3DHVNPk0YZpsFzwZe2545m5MZwoAKfaT7R/owNC
-	f4fP9/LP+yIXxW2SXQPIJVHdS8cL78RoU0G83atgNYIIVPSMOURhgWpl1EYRZ5W6qSxe90lRizu
-	B2vjraOIEp0Q/O7I93loYBrhIy7i9M7gIJqUgpOGUGJDjbgqUse04pimx02/XrayDOSYQxnmjDS
-	gnl3VJpBOuSGsNUWCwwazDVZEM4kYYxdoDf66bkhztzP+vT+5T2nImiXx7da0HNEwvN/PBrr/LG
-	TQ+DRzDPD3aY2xx+QPAUmi3tCXHQg8TT74XAr+3eqKfemElWGCuScPKMZu/Y1FTQbij9tjpOC/u
-	sNFe3tMh0xync8fusbpRenvdT3a2M9t1NytUlNKOHBXrff8T3HXBL/0/QEjKdA+e3XqP3wQRagS
-	YuH7EKhRdb14AAJLnc8Q==
-X-Received: by 2002:a05:690c:3386:b0:8ac:6e11:3dde with SMTP id
- 00721157ae682-8b520506cabmr152798517b3.60.1796086768658; Mon, 30 Nov 2026
- 16:59:28 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796090070; x=1796694870;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wIh78V7TIhIS4HifURw+a9pmSE9Z5IV94mytCupE3Rg=;
+        b=nULSxRHDDvZt6t6Hgfcd4U9pQLeT1KeT0KGsqibf8sFNS7IwOAcx8FpYm7vDaakNeK
+         omt19KUf49n+avUpWpNhAPt2gzTk0hwC7jUxD9gRRplwwhF6s2SDyhU/wiY6qeib7t9Y
+         UYpwLXIifAONQuQB0KA5pXuEv/Deh3+rSwK0E4Pfo05sZO7JM3E7h8lfVmyHvButFf7K
+         q3GDjAXcJNwFS8CK+/OMlvY34DjdgyEIDUpcKukCiuppjrCLBrCuc1oYjimrp7mLxDuC
+         3BDKzxOXuw4cIsHtxsNxx9v6nYWC/1xOptqlAl8iUVB4T/8SNZeoypKs8ybsmSDVTCDG
+         gikA==
+X-Gm-Message-State: APuU4Z+eAfsJAwW2l7xVZtqzP1Ca3iaCqoICuXN3PtvWu53lAu3vmT4g
+	ZpvkMhNz+dkaaLGSN14QTqy2qDGaq4qhtVcopYW3vCquthaBBhmQazaBRYSUGzq1
+X-Gm-Gg: AZFdTZeYMXFDFg3LsJErUhqz0mnCU4a3ZAnlmzkzlfYut4G5kP0Nmt3i37voWpLD9c/
+	xLdaI+/SWa2TEEV09mNTakNoEhA9Db2Fq1QwCz3T0pjSc5cyqPWvROg1L0KFnZwSX0ba/ld07cJ
+	wHXpNwxuezD+QrWK09xm7171WH3VWLcXQ9C+2BINPu1GrcwkRJ0SGlAy0uSZ7uGY/i/cnkhYp6J
+	uYwxqKWSl9hode2KGlUemgU1zs6lpelVwroUXTvs3s74QRiRZmsioz81tzpPOMabCsh4QfyMdWS
+	aCBTzFBaykLzuBsHOooxAVE7qlXeFmptRkrscQVuE7RroPe4v3JW3SE0QoOxSyAUTjaSuTHycMK
+	P0xBkfIyNSTXoU7WDJ3skTiL2irqXqRM0Wzc3tY234zzYW/rIOxCG/BoL/Zgx8jB7q6bFD9HY6I
+	iAoVOYcMWxtZpZJZaD8hFL9ij0aWYqXVuA8gybBbd8Mgvruom/Bf/ya3wqo1J+nPpklJ4Sf5gZH
+	AUj1hK5gYKBG/iOrwlloouH+IBJ2bXiQRSgvr/0qlw/V03f5/CzYIB9ShOQDy6AFM3xzDlzkhou
+	JOSOznM+D/sfT+eK+f74KCWMDvjrmir7gVnddX7TnXewcKWpmHELB8IMCBFUtbeS5Ruk7+Z0eFo
+	BM2oSWaJDl+rho1yx+ccNjdDzgdOtF8hDMM/0Xq3cQWKw+DrKpXYCnKIwFTaY7g6LrREiiKFBUm
+	9ETkps9fcSwdekwAcR2Hsr2cPEwqY43yl2YwY0B3YPERoM36PCsZqHpBjjF3gqYTRjvTvnqPL3j
+	u6bX7ftXXouvjk1XgtiNAklrY8nrzueV5sbmvm210dCK5XowPN+mg6vDbAKSV4FVil2Plrxb+t5
+	8qjN
+X-Received: by 2002:a05:701b:230d:b0:1b5:8a6e:8791 with SMTP id a92af1059eb24-1b58a6e8aaamr17046727c88.7.1796090069672;
+        Mon, 30 Nov 2026 17:54:29 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm81519161c88.8.2026.11.30.17.54.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 17:54:29 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+To: openembedded-devel@lists.openembedded.org
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH v2] librelp: upgrade 1.14.0 -> 1.15.0
+Date: Mon, 30 Nov 2026 17:54:27 -0800
+Message-ID: <20261201015427.3533499-1-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130211916.1887290-5-khem.raj@oss.qualcomm.com>
+References: <20261130211916.1887290-5-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
-References: <20261130171625.722642-1-tim.orling@konsulko.com>
- <CAMKF1spdJoFOkyj4-jDq8McgtiB1RfW-qEmZNQEKXKmjOwfcvQ@mail.gmail.com> <CAOyo-85GtwerUZG6_jP7MQLhqp6EFA-54cYMo+1uU0pBw1YrNw@mail.gmail.com>
-In-Reply-To: <CAOyo-85GtwerUZG6_jP7MQLhqp6EFA-54cYMo+1uU0pBw1YrNw@mail.gmail.com>
-From: Tim Orling <tim.orling@konsulko.com>
-Date: Mon, 30 Nov 2026 16:59:17 -0800
-X-Gm-Features: Aa3M54obIeQQFC8LrGS37bt8qQgavzBSN0q_b_IsKYInjUH_BcsTG5H_qaxS3cA
-Message-ID: <CAOyo-86JeRed-p706TemFC+NrVgpW_pabRQciF9Duq4T8XGBmA@mail.gmail.com>
-Subject: Re: [oe] [meta-perl][PATCH 00/10] meta-perl: add RDEPENDS no longer
- pulled in by perl-module packages
-To: Khem Raj <raj.khem@gmail.com>
-Cc: openembedded-devel@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="000000000000d4fd6206618809eb"
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 00:59:32 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133616
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 01:54:33 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133617
+Content-Type: text/plain; charset="utf-8"
 
---000000000000d4fd6206618809eb
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+librelp is now licensed entirely under Apache-2.0. Earlier releases
+were GPL-3.0-or-later (with part of the files already Apache-2.0 in
+1.14.0); code whose contributors could not be cleared was rewritten.
+COPYING now states the license and points to COPYING.ASL20, which holds
+the license text, so track both.
 
-On Mon, Nov 30, 2026 at 12:22=E2=80=AFPM Tim Orling <tim.orling@konsulko.co=
-m> wrote:
+This is the last 1.x release and the last to support OpenSSL 1.0.2 and
+1.1.0. The API is extended in a backward compatible way and the soname
+is unchanged.
 
->
->
-> On Mon, Nov 30, 2026 at 10:55=E2=80=AFAM Khem Raj <raj.khem@gmail.com> wr=
-ote:
->
->>
->>
->> On Mon, Nov 30, 2026 at 9:16=E2=80=AFAM Tim Orling via openembedded-deve=
-l
->> <tim.orling=3Dkonsulko.com@lists.openembedded.org> wrote:
->>
->>> From: Tim Orling <tim.orling@konsulko.com>
->>>
->>> Several meta-perl recipes use base.pm or DynaLoader.pm without listing
->>> perl-module-base or perl-module-dynaloader in RDEPENDS. They only came
->>> in indirectly through perl-module RDEPENDS in oe-core's
->>> perl-rdepends.txt, which "perl: generate perl-rdepends.txt with perl.re=
-q"
->>> regenerates without them. Add them where they are used, so these
->>> packages and their ptests keep working.
->>>
->>> The gaps were found with the perl-rdeps QA check from the same oe-core
->>> series, plus a scan for packages whose dependencies lose base or
->>> DynaLoader. These patches work with or without that series, so they can
->>> be merged first. The last patch only replaces tabs with spaces in
->>> libdbd-sqlite-perl.
->>>
->>> Tested on qemux86-64 with the oe-core series: the libcrypt-openssl-rsa,
->>> libdbd-sqlite, libnet-ssleay, libauthen-sasl, libnet-ldap,
->>> libterm-readkey, libtest-deep, liburi, libdigest-hmac and libxml-libxml
->>> ptests run. The only failures are libnet-ssleay-perl's network test
->>> t/handle/external/10_destroy and libxml-libxml-perl's t/12html
->>> (ISO-8859-2 conversion); neither is related to these changes.
->>>
->>> AI-Generated: Uses Claude Code (Claude Opus 5.5)
->>>
->>> Tim Orling (10):
->>>   libcrypt-openssl-rsa-perl: add perl-module-base to ptest RDEPENDS
->>>   libdbd-sqlite-perl: add perl-module-base to RDEPENDS
->>>   libnet-ssleay-perl: add perl-module-base to ptest RDEPENDS
->>>   libnet-ldap-perl: add perl-module-base to RDEPENDS
->>>   libdigest-sha1-perl: move perl-module-dynaloader to RDEPENDS
->>>   libterm-readkey-perl: add perl-module-dynaloader to RDEPENDS
->>>   libtest-deep-perl: add perl-module-base to RDEPENDS
->>>   liburi-perl: add perl-module-base to RDEPENDS
->>>   libxml-libxml-perl: add perl-module-base to RDEPENDS
->>>   libdbd-sqlite-perl: indent with spaces
->>>
->>
->> Is this list all we need ? I can see libcrypt-openssl-bignum-perl
->> using  base or DynaLoader
->>
->
-> Thank you for catching that. No, we need more. I missed some
-> recommendations from a perl-rdeps run somehow.
->
-> I'll send a v2 of the whole series (about 12 new patches).
->
->
-The v2 scope has grown, so I will attempt to break up the new changes
-into logical series.
+Behaviour changes:
+- servers accept at most 500 sessions, an incomplete session open must
+  finish within 30 s and an idle session is closed after 3600 s; new
+  relpEngineSetMaxSessions(), relpEngineSetOpenTimeout() and
+  relpEngineSetIdleTimeout() change the limits
+- OpenSSL clients in "certvalid" and "name" auth modes verify the
+  certificate chain, each client and listener with its own SSL context
+- a TLS listener no longer falls back to plain TCP in a build without
+  TLS support
+- client-only commands are rejected, and syslog messages are not
+  acknowledged when the host callback is missing or fails
 
-There were a lot of missing dependencies in the Perl recipes, and we knew
-that. That was the whole point of why YOCTO #13376 was filed in the
-first place and why I am doing this current work. It just so happens that
-genAI has made this possible without a huge amount of effort to track down
-"all" the issues. I can virtually guarantee that I have missed something...
-baby steps.
+Fixes: no SIGPIPE on plain TCP sends to a closed peer, the default
+listen port, a listener leak on failed startup, the connect timeout
+(monotonic clock, EINTR) and relpTcpWaitWriteable() timing. The GnuTLS
+fingerprint matcher is rewritten, and librelp.h can be included from
+C++.
 
+Add a patch for building with OpenSSL 4.1: 1.15.0 calls the now
+deprecated ASN1_STRING_length() and passes the const X509_NAME * that
+X509_get_issuer_name() returns to a non-const parameter, both errors
+under the -Werror the build uses.
 
->
->>
->>>
->>>  .../libcrypt-openssl-rsa-perl_0.41.bb         |  1 +
->>>  .../libdb/libdbd-sqlite-perl_1.78.bb          | 26 ++++++++++---------
->>>  .../libdigest/libdigest-sha1-perl_2.13.bb     |  3 ++-
->>>  .../libnet/libnet-ldap-perl_0.68.bb           |  1 +
->>>  .../libnet/libnet-ssleay-perl_1.96.bb         |  1 +
->>>  .../libterm/libterm-readkey-perl_2.38.bb      |  2 ++
->>>  .../libtest/libtest-deep-perl_1.205.bb        |  1 +
->>>  .../recipes-perl/liburi/liburi-perl_5.40.bb   |  1 +
->>>  .../libxml/libxml-libxml-perl_2.0213.bb       |  1 +
->>>  9 files changed, 24 insertions(+), 13 deletions(-)
->>>
->>> --
->>> 2.47.3
->>>
->>>
->>> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->>> Links: You receive all messages sent to this group.
->>> View/Reply Online (#133575):
->>> https://lists.openembedded.org/g/openembedded-devel/message/133575
->>> Mute This Topic: https://lists.openembedded.org/mt/122519379/1997914
->>> Group Owner: openembedded-devel+owner@lists.openembedded.org
->>> Unsubscribe: https://lists.openembedded.org/g/openembedded-devel/unsub =
-[
->>> raj.khem@gmail.com]
->>> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->>>
->>>
+License-Update: relicensed from GPL-3.0-or-later to Apache-2.0
 
---000000000000d4fd6206618809eb
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+AI-Generated: Uses Claude Code
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+v2: Rework 0002-tcp-build-with-OpenSSL-4.1.patch to match upstream PR
+    rsyslog/librelp#360 (relpOsslAsn1StrLen() helper with a size_t SAN
+    length, const X509_NAME * for relpTcpCertNameText()), keeping the
+    pre-1.1.0 OpenSSL code paths that 1.15.0 still supports, and mark it
+    Upstream-Status: Submitted. Commit message unchanged.
 
-<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
-mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Mon, Nov 30,=
- 2026 at 12:22=E2=80=AFPM Tim Orling &lt;<a href=3D"mailto:tim.orling@konsu=
-lko.com">tim.orling@konsulko.com</a>&gt; wrote:<br></div><blockquote class=
-=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rg=
-b(204,204,204);padding-left:1ex"><div dir=3D"ltr"><div dir=3D"ltr"><br></di=
-v><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On M=
-on, Nov 30, 2026 at 10:55=E2=80=AFAM Khem Raj &lt;<a href=3D"mailto:raj.khe=
-m@gmail.com" target=3D"_blank">raj.khem@gmail.com</a>&gt; wrote:<br></div><=
-blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-l=
-eft:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr"><div dir=
-=3D"ltr"><br></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D=
-"gmail_attr">On Mon, Nov 30, 2026 at 9:16=E2=80=AFAM Tim Orling via openemb=
-edded-devel &lt;tim.orling=3D<a href=3D"mailto:konsulko.com@lists.openembed=
-ded.org" target=3D"_blank">konsulko.com@lists.openembedded.org</a>&gt; wrot=
-e:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0=
-.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex">From: Tim Orl=
-ing &lt;<a href=3D"mailto:tim.orling@konsulko.com" target=3D"_blank">tim.or=
-ling@konsulko.com</a>&gt;<br>
-<br>
-Several meta-perl recipes use <a href=3D"http://base.pm" rel=3D"noreferrer"=
- target=3D"_blank">base.pm</a> or DynaLoader.pm without listing<br>
-perl-module-base or perl-module-dynaloader in RDEPENDS. They only came<br>
-in indirectly through perl-module RDEPENDS in oe-core&#39;s<br>
-perl-rdepends.txt, which &quot;perl: generate perl-rdepends.txt with perl.r=
-eq&quot;<br>
-regenerates without them. Add them where they are used, so these<br>
-packages and their ptests keep working.<br>
-<br>
-The gaps were found with the perl-rdeps QA check from the same oe-core<br>
-series, plus a scan for packages whose dependencies lose base or<br>
-DynaLoader. These patches work with or without that series, so they can<br>
-be merged first. The last patch only replaces tabs with spaces in<br>
-libdbd-sqlite-perl.<br>
-<br>
-Tested on qemux86-64 with the oe-core series: the libcrypt-openssl-rsa,<br>
-libdbd-sqlite, libnet-ssleay, libauthen-sasl, libnet-ldap,<br>
-libterm-readkey, libtest-deep, liburi, libdigest-hmac and libxml-libxml<br>
-ptests run. The only failures are libnet-ssleay-perl&#39;s network test<br>
-t/handle/external/10_destroy and libxml-libxml-perl&#39;s t/12html<br>
-(ISO-8859-2 conversion); neither is related to these changes.<br>
-<br>
-AI-Generated: Uses Claude Code (Claude Opus 5.5)<br>
-<br>
-Tim Orling (10):<br>
-=C2=A0 libcrypt-openssl-rsa-perl: add perl-module-base to ptest RDEPENDS<br=
->
-=C2=A0 libdbd-sqlite-perl: add perl-module-base to RDEPENDS<br>
-=C2=A0 libnet-ssleay-perl: add perl-module-base to ptest RDEPENDS<br>
-=C2=A0 libnet-ldap-perl: add perl-module-base to RDEPENDS<br>
-=C2=A0 libdigest-sha1-perl: move perl-module-dynaloader to RDEPENDS<br>
-=C2=A0 libterm-readkey-perl: add perl-module-dynaloader to RDEPENDS<br>
-=C2=A0 libtest-deep-perl: add perl-module-base to RDEPENDS<br>
-=C2=A0 liburi-perl: add perl-module-base to RDEPENDS<br>
-=C2=A0 libxml-libxml-perl: add perl-module-base to RDEPENDS<br>
-=C2=A0 libdbd-sqlite-perl: indent with spaces<br></blockquote><div><br></di=
-v><div>Is this list all we need ? I can see=C2=A0libcrypt-openssl-bignum-pe=
-rl=C2=A0</div><div>using=C2=A0=C2=A0base or DynaLoader=C2=A0</div></div></d=
-iv></blockquote><div><br></div><div>Thank you for catching that. No, we nee=
-d more. I missed some</div><div>recommendations from a perl-rdeps run someh=
-ow.</div><div><br></div><div>I&#39;ll send a v2 of the whole series (about =
-12 new patches).</div><div>=C2=A0</div></div></div></blockquote><div>The v2=
- scope has grown, so I will attempt to break up the new=C2=A0<span style=3D=
-"background-color:transparent">changes</span></div><div><span style=3D"back=
-ground-color:transparent">into logical series.</span></div><div><br></div><=
-div>There were a lot of missing dependencies in the Perl recipes, and we kn=
-ew</div><div>that. That was the whole point of why YOCTO #13376 was filed i=
-n the</div><div>first place and why I am doing this current work. It just s=
-o happens that</div><div>genAI has made this possible without a huge amount=
- of effort to track down</div><div>&quot;all&quot; the issues. I can virtua=
-lly guarantee that I have missed something...</div><div>baby steps.<br>=C2=
-=A0</div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8e=
-x;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr"=
-><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"marg=
-in:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-left:1e=
-x"><div dir=3D"ltr"><div class=3D"gmail_quote"><div>=C2=A0</div><blockquote=
- class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px so=
-lid rgb(204,204,204);padding-left:1ex">
-<br>
-=C2=A0.../<a href=3D"http://libcrypt-openssl-rsa-perl_0.41.bb" rel=3D"noref=
-errer" target=3D"_blank">libcrypt-openssl-rsa-perl_0.41.bb</a>=C2=A0 =C2=A0=
- =C2=A0 =C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A0.../libdb/<a href=3D"http://libdbd-sqlite-perl_1.78.bb" rel=3D"norefe=
-rrer" target=3D"_blank">libdbd-sqlite-perl_1.78.bb</a>=C2=A0 =C2=A0 =C2=A0 =
-=C2=A0 =C2=A0 | 26 ++++++++++---------<br>
-=C2=A0.../libdigest/<a href=3D"http://libdigest-sha1-perl_2.13.bb" rel=3D"n=
-oreferrer" target=3D"_blank">libdigest-sha1-perl_2.13.bb</a>=C2=A0 =C2=A0 =
-=C2=A0|=C2=A0 3 ++-<br>
-=C2=A0.../libnet/<a href=3D"http://libnet-ldap-perl_0.68.bb" rel=3D"norefer=
-rer" target=3D"_blank">libnet-ldap-perl_0.68.bb</a>=C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A0.../libnet/<a href=3D"http://libnet-ssleay-perl_1.96.bb" rel=3D"noref=
-errer" target=3D"_blank">libnet-ssleay-perl_1.96.bb</a>=C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A0.../libterm/<a href=3D"http://libterm-readkey-perl_2.38.bb" rel=3D"no=
-referrer" target=3D"_blank">libterm-readkey-perl_2.38.bb</a>=C2=A0 =C2=A0 =
-=C2=A0 |=C2=A0 2 ++<br>
-=C2=A0.../libtest/<a href=3D"http://libtest-deep-perl_1.205.bb" rel=3D"nore=
-ferrer" target=3D"_blank">libtest-deep-perl_1.205.bb</a>=C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 |=C2=A0 1 +<br>
-=C2=A0.../recipes-perl/liburi/<a href=3D"http://liburi-perl_5.40.bb" rel=3D=
-"noreferrer" target=3D"_blank">liburi-perl_5.40.bb</a>=C2=A0 =C2=A0|=C2=A0 =
-1 +<br>
-=C2=A0.../libxml/<a href=3D"http://libxml-libxml-perl_2.0213.bb" rel=3D"nor=
-eferrer" target=3D"_blank">libxml-libxml-perl_2.0213.bb</a>=C2=A0 =C2=A0 =
-=C2=A0 =C2=A0|=C2=A0 1 +<br>
-=C2=A09 files changed, 24 insertions(+), 13 deletions(-)<br>
-<br>
--- <br>
-2.47.3<br>
-<br>
-<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-Links: You receive all messages sent to this group.<br>
-View/Reply Online (#133575): <a href=3D"https://lists.openembedded.org/g/op=
-enembedded-devel/message/133575" rel=3D"noreferrer" target=3D"_blank">https=
-://lists.openembedded.org/g/openembedded-devel/message/133575</a><br>
-Mute This Topic: <a href=3D"https://lists.openembedded.org/mt/122519379/199=
-7914" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/m=
-t/122519379/1997914</a><br>
-Group Owner: <a href=3D"mailto:openembedded-devel%2Bowner@lists.openembedde=
-d.org" target=3D"_blank">openembedded-devel+owner@lists.openembedded.org</a=
-><br>
-Unsubscribe: <a href=3D"https://lists.openembedded.org/g/openembedded-devel=
-/unsub" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org=
-/g/openembedded-devel/unsub</a> [<a href=3D"mailto:raj.khem@gmail.com" targ=
-et=3D"_blank">raj.khem@gmail.com</a>]<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-<br>
-</blockquote></div></div>
-</blockquote></div></div>
-</blockquote></div></div>
+ .../0002-tcp-build-with-OpenSSL-4.1.patch     | 96 +++++++++++++++++++
+ .../{librelp_1.14.0.bb => librelp_1.15.0.bb}  |  8 +-
+ 2 files changed, 101 insertions(+), 3 deletions(-)
+ create mode 100644 meta-oe/recipes-extended/rsyslog/librelp/0002-tcp-build-with-OpenSSL-4.1.patch
+ rename meta-oe/recipes-extended/rsyslog/{librelp_1.14.0.bb => librelp_1.15.0.bb} (91%)
 
---000000000000d4fd6206618809eb--
+diff --git a/meta-oe/recipes-extended/rsyslog/librelp/0002-tcp-build-with-OpenSSL-4.1.patch b/meta-oe/recipes-extended/rsyslog/librelp/0002-tcp-build-with-OpenSSL-4.1.patch
+new file mode 100644
+index 0000000000..b745d36770
+--- /dev/null
++++ b/meta-oe/recipes-extended/rsyslog/librelp/0002-tcp-build-with-OpenSSL-4.1.patch
+@@ -0,0 +1,96 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Khem Raj <khem.raj@oss.qualcomm.com>
++Date: Mon, 30 Nov 2026 15:38:30 -0800
++Subject: [PATCH] tcp: build with OpenSSL 4.1
++
++OpenSSL 4.0 makes X509_get_issuer_name() and X509_get_subject_name()
++return a const X509_NAME *, and OpenSSL 4.1 deprecates
++ASN1_STRING_length() in favour of ASN1_STRING_get_length(). With
++-Werror, the build fails with:
++
++  src/tcp.c:395:14: error: 'ASN1_STRING_length' is deprecated: Since OpenSSL 4.1; use ASN1_STRING_get_length() [-Werror,-Wdeprecated-declarations]
++  src/tcp.c:485:22: error: passing 'const X509_NAME *' (aka 'const struct X509_name_st *') to parameter of type 'X509_NAME *' (aka 'struct X509_name_st *') discards qualifiers [-Werror,-Wincompatible-pointer-types-discards-qualifiers]
++
++This takes the two corresponding changes from upstream PR #360: the
++relpOsslAsn1StrLen() helper, with the SAN length as a size_t, and a
++const X509_NAME * for relpTcpCertNameText(). The PR is stacked on #354,
++which drops support for OpenSSL older than 1.1.1, so its hunks do not
++apply to 1.15.0. Here the older code paths are kept, and
++X509_NAME_oneline() gets a cast for OpenSSL before 1.1.0, where it takes
++a non-const name. The rest of the PR (SSL_get1_peer_certificate(), the
++SSL_CTX_set_ecdh_auto() removal and a CI job) is not needed to build.
++
++Upstream-Status: Submitted [https://github.com/rsyslog/librelp/pull/360]
++Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
++---
++ src/tcp.c | 28 ++++++++++++++++++++++++----
++ 1 file changed, 24 insertions(+), 4 deletions(-)
++
++diff --git a/src/tcp.c b/src/tcp.c
++index e748b3f..d6b3aeb 100644
++--- a/src/tcp.c
+++++ b/src/tcp.c
++@@ -338,6 +338,21 @@ finalize_it:
++ 	LEAVE_RELPFUNC;
++ }
++ 
+++/* Length of an ASN1_STRING. OpenSSL 4.1 deprecates ASN1_STRING_length()
+++ * in favour of ASN1_STRING_get_length(). A negative legacy result maps to
+++ * SIZE_MAX, which callers reject as too long.
+++ */
+++static size_t
+++relpOsslAsn1StrLen(const ASN1_STRING *const str)
+++{
+++#if OPENSSL_VERSION_NUMBER >= 0x40100000L && !defined(LIBRESSL_VERSION_NUMBER)
+++	return ASN1_STRING_get_length(str);
+++#else
+++	const int len = ASN1_STRING_length(str);
+++	return (len < 0) ? SIZE_MAX : (size_t) len;
+++#endif
+++}
+++
++ /* Check the peer's ID in name auth mode. */
++ static int
++ relpTcpChkPeerName_ossl(relpTcp_t *const pThis, void *vcert)
++@@ -357,7 +372,7 @@ relpTcpChkPeerName_ossl(relpTcp_t *const pThis, void *vcert)
++ 	int gtype;
++ 	ASN1_STRING *asDnsName;
++ 	const unsigned char *sanData;
++-	int sanLen;
+++	size_t sanLen;
++ 	char sanName[1024];
++ 
++ 	ENTER_RELPFUNC;
++@@ -392,14 +407,14 @@ relpTcpChkPeerName_ossl(relpTcp_t *const pThis, void *vcert)
++ 					continue;
++ 				if(asDnsName == NULL)
++ 					ABORT_FINALIZE(RELP_RET_AUTH_CERT_INVL);
++-				sanLen = ASN1_STRING_length(asDnsName);
+++				sanLen = relpOsslAsn1StrLen(asDnsName);
++ 
++ #				if OPENSSL_VERSION_NUMBER >= 0x10100000L
++ 				sanData = ASN1_STRING_get0_data(asDnsName);
++ #				else
++ 				sanData = ASN1_STRING_data(asDnsName);
++ #				endif
++-				if(sanLen <= 0 || (size_t)sanLen >= sizeof(sanName) || sanData == NULL
+++				if(sanLen == 0 || sanLen >= sizeof(sanName) || sanData == NULL
++ 				   || memchr(sanData, '\0', sanLen) != NULL)
++ 					ABORT_FINALIZE(RELP_RET_AUTH_CERT_INVL);
++ 				memcpy(sanName, sanData, sanLen);
++@@ -448,9 +463,14 @@ finalize_it:
++  * A missing certificate or name yields "(none)".
++  */
++ static void
++-relpTcpCertNameText(X509_NAME *const name, char *const buf, const size_t lenBuf)
+++relpTcpCertNameText(const X509_NAME *const name, char *const buf, const size_t lenBuf)
++ {
+++#	if OPENSSL_VERSION_NUMBER >= 0x10100000L
++ 	if(name == NULL || X509_NAME_oneline(name, buf, (int) lenBuf) == NULL) {
+++#	else
+++	/* before OpenSSL 1.1.0, X509_NAME_oneline() takes a non-const name */
+++	if(name == NULL || X509_NAME_oneline((X509_NAME *) name, buf, (int) lenBuf) == NULL) {
+++#	endif
++ 		snprintf(buf, lenBuf, "(none)");
++ 	}
++ }
+diff --git a/meta-oe/recipes-extended/rsyslog/librelp_1.14.0.bb b/meta-oe/recipes-extended/rsyslog/librelp_1.15.0.bb
+similarity index 91%
+rename from meta-oe/recipes-extended/rsyslog/librelp_1.14.0.bb
+rename to meta-oe/recipes-extended/rsyslog/librelp_1.15.0.bb
+index 55dbef2509..3ee31be3ec 100644
+--- a/meta-oe/recipes-extended/rsyslog/librelp_1.14.0.bb
++++ b/meta-oe/recipes-extended/rsyslog/librelp_1.15.0.bb
+@@ -1,17 +1,19 @@
+ SUMMARY = "A reliable logging library"
+ HOMEPAGE = "https://github.com/rsyslog/librelp"
+ 
+-LICENSE = "GPL-3.0-only"
+-LIC_FILES_CHKSUM = "file://COPYING;md5=1fb9c10ed9fd6826757615455ca893a9"
++LICENSE = "Apache-2.0"
++LIC_FILES_CHKSUM = "file://COPYING;md5=12b2b1deab5b47f85769b01d9a339204 \
++                    file://COPYING.ASL20;md5=3b83ef96387f14655fc854ddc3c6bd57"
+ 
+ DEPENDS = "gmp libidn zlib"
+ 
+ SRC_URI = "git://github.com/rsyslog/librelp.git;protocol=https;branch=main;tag=v${PV} \
+            file://run-ptest \
+            file://0001-tests-skip-tls-ossl-connect-failure-vg.sh-without-li.patch \
++           file://0002-tcp-build-with-OpenSSL-4.1.patch \
+ "
+ 
+-SRCREV = "87a447e3f656d3e4d6e5f9d1f0e72a16527d342d"
++SRCREV = "9212985f9309413d520558a0682bcb29cd6a0cdc"
+ 
+ CVE_PRODUCT = "rsyslog:librelp"
+ 
