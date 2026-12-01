@@ -1,148 +1,148 @@
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5876.1796107495501574462
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.5877.1796107497069551541
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 22:44:55 -0800
+ Mon, 30 Nov 2026 22:44:57 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=nGwO1TXP;
- dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=Pd1dAojI;
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=mhekK45a;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=LdorzsGe;
  spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.168.131, mailfrom: anuj.mittal@oss.qualcomm.com)
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12LItr2785671
-	for <openembedded-devel@lists.openembedded.org>; Tue, 1 Dec 2026 06:44:55 GMT
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B13xYgp4156642
+	for <openembedded-devel@lists.openembedded.org>; Tue, 1 Dec 2026 06:44:56 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=K7VqV/hO4xP
-	wXKZHmt2gJDHVDXwKthya6k0Kmx7cpvQ=; b=nGwO1TXPkAtRwMhzP3k3qO9nUL0
-	4dL+veuTqzTnKQLpEfGY8MUxcS0cPSlaH0330th376oom9/ascpTRoclBeGe/mFT
-	L6BtYwy7/IRgn4hclqboak7dp5hDg4XsyOJ29OZadLqc96d5Uk5+e9AXyMC47AU0
-	QL4yaAIu2/VH8KoHRuuGQhx0ZqVq+7+Edo4ftJS8mMUaxdP/w6sS5NH/JBpqgOG/
-	CAd5y8hnJrLsczMi1UslzK9ozuq/YztpNashlr0MUAgE3I1y4XAFdUA8BZdQ2328
-	DMpVexiCqhVXwR6FFbt43B3r2tKND6AZORY7ew2hAIfVXavK738Ge0o1hBA==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=dS1NHvoNSuL
+	jg15OXm77k26mtd03eoKs4XEf1qnD4To=; b=mhekK45aBkpV6l3rM96XuaC2vOG
+	KrIjg5WyjSGonGp25ouChziVSQTrLLhKgmniB5MuOSwnqbO6U33rVZyHG/dn9kAt
+	p1biuNumVu92MiCmdas9Q5iBB7LRIBmGOKJoUreQRfXhB5OxYNnlMOEc6uQcom+2
+	JW3KLyvhxtZwkZ/vMBNUwXJ7McoTjBF+wzKcfEzUk2TKaYsPEvc5Ufflx6wiCVL5
+	1iHpGCpno0M2QjBDD9ZYr3O60VzdUS61jowdLP0vDMPXp0S9XY+UKQGFPvmZWayw
+	aoDhegUo6SKWw7CIAL77c6Qe8Y/cYjKz9AhLAVxEvFXBERELOciYRJdkXSw==
 Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9enx29n1-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9pts0jjh-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 06:44:55 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3854627c1c8so14639173eec.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 22:44:55 -0800 (PST)
+	for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 06:44:56 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso13347330eec.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 22:44:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796107494; x=1796712294; darn=lists.openembedded.org;
+        d=oss.qualcomm.com; s=google; t=1796107496; x=1796712296; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=K7VqV/hO4xPwXKZHmt2gJDHVDXwKthya6k0Kmx7cpvQ=;
-        b=Pd1dAojIZtgBcU6rPyXrTEfXTRjOxnXToMiPF5aaXNCQQuGtYiYCu6KiijqZQrwOsO
-         LVGJiR530vo8SNtu+sEq16NxBIOj7ZfTp7UsVGamqfZyH8SY3KDLoZinjqrg9cVD26AL
-         sMEHsiIGq0llUFyMTxckzypaGYYb1XSbrGcgU1Ai82leEmpLie6Dhh7OqwOU+DluXvSA
-         U1kMKskpVXxkFSvJsQHku5osUykpO8XjRnThgiCoQbIVilAjOU0AXcq8tPAK9B01wA77
-         GP2CLY+qXUMpg4Fl//oGQ/aFZTe+w5dY2FBdAR2dD0Ovteqxomgrv2f1Q8ApiSMFQQvN
-         db9A==
+        bh=dS1NHvoNSuLjg15OXm77k26mtd03eoKs4XEf1qnD4To=;
+        b=LdorzsGeJuxUujpD7yYpCF3yCnNT8K+fNgv1k4XFo8LX4sdmG189BH9FeDFxua6QUL
+         LCovS16fKXplbIeUf/5UQcH7u3KVUJAn5y4kl3o2Ev0tBI3hPpIYGLJkWX+1uYUHgC9Z
+         h5SgREKyo3YuMBXUhFmkkMfYbfFI6auAFl6816PJkFTbJ0F0pqG8OXncUwrViRUKMSUf
+         5mGvmEhsPq4E1RgF9lU36ay/hayqhIzMOWm+MSr6pfheyX2DZSNspqc9vs4RPolVQS/S
+         X93sXrODEuv+Y8F+eowtsksV0aKtYqLxP99dA+K6u3u6O/XMK2+k9MqwuHxI2xpi2VlX
+         DD4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796107494; x=1796712294;
+        d=1e100.net; s=20260707; t=1796107496; x=1796712296;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=K7VqV/hO4xPwXKZHmt2gJDHVDXwKthya6k0Kmx7cpvQ=;
-        b=dB8/BhdsI+zLzVHCpp7bMsFuaOOnckPGrg4ZriankQx1AOWlGYxW0SAQZALlg/0M2A
-         40OmbGRb5JSmIzWs1qAS4jowCponB0nAqndoyTuZPrnUXC2wJddm+xpj7NUAcgZzPUX7
-         7omLmkxzIAriVCQ5JjRE4PJXRACzifoa7TJzgwDKRDdbp6Shiq5N9KhHdesE8BK7iPWX
-         1hOBpu3YjUIQpoAy7icNv39A4Bc52TP5fNTN9wUx8rPOxGwzF5Ini4GWasQ7ZytXlAlM
-         V/EbwocLj98d1lsYKVCSECE9ykIuu8CJE6G0W/p2TDDdogvvOaYOBMfcx6cbatnSfMwa
-         nSBA==
-X-Gm-Message-State: APuU4Z+32ru9x9SI/DngbsWR0gZxH0KPldSE/qcFoQ1k1GAJ+qGTKauz
-	YtW7AEODZxc9oRIILl9UD0vE8HUc6m8uZLuhvb8V4SkjiyOHSo3OkXuXyW+HZ4RdUzKlEVcs5OA
-	V5qI3RRJdiBN2lU3Sw4eZ2O7wYTDJJEmTrHqTiWYre80OiBO2dELd41M6sOFt3RbICDJke1pzKR
-	9QzIElW0ZLvZQrQJ+B+X6z/Q==
-X-Gm-Gg: AZFdTZfUI1rTkq2fOcjl4ysTtVG9kVl9aea+Y6kG9xL2FVYu2Agtr51LiFMb2vWHZNz
-	rVlOfANvgnhMz9FJPrkm0j5hT9UZze8AMvZ+uarufiSIGQXJh9mGeZrGL4Dni1rGGWKb0oOiC9z
-	tC0wAssVJIwZeEMPICL+oMUAdLBmxcRMe6/VUXRM5AxYEZ/A2ASfkswpp8L6Ftkdu6JfB4sVYWS
-	Pd9Uxcq3ZEh5cVOIrXU9ZXUXyYvM0P1T+81MyXahw9IIHUnTqKn1WahC+dIaKxgLUu5avRYyKey
-	FrsYe5COEMewT6cgM6cW9jbAWkhoXDOE1lkCr6ztVMWy3ImYjqnMuwHT3jcUG4ji6YAqNCQmaAI
-	8MQuHBmKH9kqgAdLE6liwkGb6l9etERL06QIJxQmmELTBvhufoJtv9UkxTXP0rjDvTrCu0f82u3
-	sOarR7
-X-Received: by 2002:a05:7300:8807:b0:369:5583:bf4c with SMTP id 5a478bee46e88-3856ff5bb62mr36566066eec.28.1796107494367;
-        Mon, 30 Nov 2026 22:44:54 -0800 (PST)
-X-Received: by 2002:a05:7300:8807:b0:369:5583:bf4c with SMTP id 5a478bee46e88-3856ff5bb62mr36566046eec.28.1796107493761;
-        Mon, 30 Nov 2026 22:44:53 -0800 (PST)
+        bh=dS1NHvoNSuLjg15OXm77k26mtd03eoKs4XEf1qnD4To=;
+        b=2ehm//uFUmxA/sE3a2rudFUPzjfZCuc+zJwsEr4vCi4sBCKUKOPfZCQKYPfjTnwlzk
+         uE7U/dEcq+CqWRk3yS/4CUvLykMOWdt4HxUG7elzoBCcjzui2Dv0OquRJG/f0YZNI1Zc
+         rHFw60OZwayEONnltabDajm5zDIMAdO3Q5Mi3UriSMN+tArYpLPGokLrWsawBKLq9eOn
+         JqOTxu21mBlfhP4Krx0jVzmmdK/RfWSoFgn1iA6w36ISk/ufOL0bA5YijTP3LviLp3C+
+         Rb/cByazwT3rT113ZiVk5qCTDXFv6gYkNw5OmBnUMa2QE5zUYTFelZLa1r8iMs0kfqMi
+         CM4w==
+X-Gm-Message-State: APuU4Z/zH3r4WuAiLHbOYJXSwdvfRPO70oTpSwL0I1ZqCYyHxXZhn7O8
+	rm4pkCS3l/thV/3bDfldjT1VrikF1j8RNooFNN7DMTy4JXJlhD5f1NtyQ4uWVv2nPXpnw4pv+pC
+	PhJY0o5Zp2CeMQKGs6utHzpQ0ijaGakXAGEsQ3HoKbVdSFjHq1OwYXxQtilo7yp+1lPQKNyovvL
+	O4PotwibwD2+4uDVdLGmuu9g==
+X-Gm-Gg: AZFdTZeAqXPp9dXQoyaZw5aJK5ggFel4A4KilC32KiAPu0+nDY/eFr2OP0IkXhaAlOV
+	lX4MkdM6aZUPF2s0afQlk1vzel3fYkUGV7XhyGwetjb+BH/GTiE2444+pMkAkR5fqzS5WCENc48
+	4p7Mw7tng9HyUmjRJeoxJI1UPDR93vbM4dzfWUULJh2KB3mKp7veszjw3tbzYliioF92vfkoznK
+	C4nPERqkD2ev+AEwIgsT9O7dl+DB86VxrMhGEu76K7vyAgcNv7lChFCoifOZBvzekE/y8vgwnvH
+	i1DHNTZLnl2cCRTViC04CSkr2dSL5dhy5+TAHLw7h3a6M8t5g1nZQnvC6DY2LqY9PHXG1a7DKzb
+	trVfEdeeZHXc0otkgpBBnOhvXQstL8GfFlp4Wk58cziDQIWTe/ygkT/k4BCY25aucbByyp5X6JH
+	mGH1mu
+X-Received: by 2002:a05:693c:600a:b0:37b:4a2b:81a with SMTP id 5a478bee46e88-3863f13587fmr34674978eec.4.1796107495898;
+        Mon, 30 Nov 2026 22:44:55 -0800 (PST)
+X-Received: by 2002:a05:693c:600a:b0:37b:4a2b:81a with SMTP id 5a478bee46e88-3863f13587fmr34674962eec.4.1796107495393;
+        Mon, 30 Nov 2026 22:44:55 -0800 (PST)
 Received: from hu-anujmitt-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm132830468eec.11.2026.11.30.22.44.52
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm132830468eec.11.2026.11.30.22.44.54
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 22:44:53 -0800 (PST)
+        Mon, 30 Nov 2026 22:44:55 -0800 (PST)
 From: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [wrynose][meta-oe][PATCH 26/45] usb-modeswitch: Upgrade 2.6.2 -> 2.6.3
-Date: Tue,  1 Dec 2026 12:13:42 +0530
-Message-ID: <20261201064402.3934788-26-anuj.mittal@oss.qualcomm.com>
+Subject: [wrynose][meta-python][PATCH 27/45] python3-cloudpickle: Upgrade 3.1.2 -> 3.1.3
+Date: Tue,  1 Dec 2026 12:13:43 +0530
+Message-ID: <20261201064402.3934788-27-anuj.mittal@oss.qualcomm.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261201064402.3934788-1-anuj.mittal@oss.qualcomm.com>
 References: <20261201064402.3934788-1-anuj.mittal@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Lv0HWXdc c=1 sm=1 tr=0 ts=6b0e6ce7 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyNiBTYWx0ZWRfX19xHLoFe8198
+ y0GfEV/L2XHo/3bg2PT43W7dib5M1vlZ2YIoKPUl3m5JVMvwRJXSu4O6gmj8vX1Rv6TFL0cBwcm
+ 0SAnsogU3rFRq0eIKwhTTO6fdK95QGFHQGnEFJVIq7KNymqRAp83jmZ+h/AJLu6STyabDELb5U1
+ rkhfS5aZrcO4S/HdSDGyPFdutXGU11IFrbTb3dwKvHgGO9qDl7PJOvokEyo7/sOSOAUYP1oQ/wS
+ Ty2qysiZYaXFFt+HA3KIKMrqxcTHRAbia5R8Z4H1xgOGkvXXFt1iwbrXAhZ1UVZCuBk5wQyzT8x
+ lyBCWgcurPYbv7MDpaEk6GNiVNydk5/+YhIHRAo+ULosgOTrDz2beBkUV1KxjU1e4+dFp4MTBnr
+ 9DgigZEy4TAugNySX6fSElpSCtgzpYa1rElggDWlitRjHUB6UjSDmaAwJJ55XaeEP+PRnwHodws
+ IpOeIPd6qKD5Ht4gVbQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyNiBTYWx0ZWRfXwvWzNuQvHLMq
+ jTP7T6xnbRvaao/YtU34Zo95ekyj1yNbueKQWA14FE8RozOHnChNKuxwzvKFzxKHCHPmOuZPWFA
+ gpWycP+T7AJ+S9Jxr5v4rZH1BXRP+bQ=
+X-Authority-Analysis: v=2.4 cv=Cqoq4X4D c=1 sm=1 tr=0 ts=6b0e6ce8 cx=c_pps
  a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=aSqzoybuAAAA:8
- a=k-42gJp3AAAA:8 a=EUspDBNiAAAA:8 a=J-syy-MTMLps_jcCZjwA:9
- a=scEy_gLbYbu1JhEsrz4S:22 a=rqiaGog2tloAbpvbAd-m:22 a=uCSXFHLys93vLW5PjgO_:22
-X-Proofpoint-ORIG-GUID: YSXQ0JfuzGWr96oro3grP_jdK2EwyMn3
-X-Proofpoint-GUID: YSXQ0JfuzGWr96oro3grP_jdK2EwyMn3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyNiBTYWx0ZWRfX/60DVuLx4naH
- 8EF2wrVn17A+gAXjKjFt3NouX8Px3zHa0aachuv1lDhWH9BMvYdGojz/215b1mmsBog8V4tWeMh
- +vmb7FeiYjiQH1HFMiRjD5s3Raw2e/c=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyNiBTYWx0ZWRfX8I+Bobjjez00
- JqOXxVy/R4impiHBW3A+9YwwJEKOsD1BuHs8AU+sIizbH6VE+448e9gLQ0Xes3IOUI/yWAPbIcJ
- W50J5jHwW3gBOLBPwnZW2GvtQRY8GTVCXM4HWmHI5gxsx85veWkH7qqXfyDO61fC1/v5368vJ9H
- NxQ8b1mY/f+D7bWRzZ7VvkKdqTSXHbgBKjop8u1X0mTuwC43+nhTbJhzSrdokzpUGZM+aOGBg2N
- q7PKujN6CHKueuS1WldNNWWBp1hXPLtNJ24KBPQdUoLLwV626PqVhCSnupSQE8znyu52Fjg+CsR
- lBgp7Z2PPZmXSdrSIZ+EcjqnTxHm8XVB7Oz6hotDNwULCLC1pGJQtooP3OwjzQzNvuG+FmEPBkg
- 7YEoh+q0UWYLagntWGfx010hj+qIrcWO9f8yLefhAHsHJWDQ3VysY6JYZBJd9uiUXsLUPDfxyix
- 0NhP1jYF4af0g3fpBgg==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=NEAV23lmAAAA:8
+ a=k-42gJp3AAAA:8 a=EUspDBNiAAAA:8 a=HrsB4mXPO-HnnRCHLVoA:9
+ a=scEy_gLbYbu1JhEsrz4S:22 a=uCSXFHLys93vLW5PjgO_:22
+X-Proofpoint-ORIG-GUID: JiUCKTCp10ZQWITAJ0MZwkUwPBXAnweI
+X-Proofpoint-GUID: JiUCKTCp10ZQWITAJ0MZwkUwPBXAnweI
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 phishscore=0 bulkscore=0 malwarescore=0 suspectscore=0
- priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010026
+ phishscore=0 adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
+ spamscore=0 lowpriorityscore=0 impostorscore=0 bulkscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010026
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 06:44:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133720
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 06:45:07 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133721
 Content-Type: text/plain; charset="utf-8"
 
 From: Leon Anavi <leon.anavi@konsulko.com>
 
-Upgrade to release 2.6.3:
+Upgrade to release 3.1.3:
 
-- Fixed linking error for static builds with jimtcl (static
-  dispatcher)
+- Make pickling of functions depending on globals in notebook more
+  deterministic
+- Use PEP 621 metadata to fix building with flit-core >= 4
+- Account for removed opcode in Python 3.16
 
 Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit e0eb53e82f5c71d19d3c65b7b0035b3efcaf81c6)
+(cherry picked from commit 37cf4460c1b954753a5343fb37046cf1591a32c0)
 Signed-off-by: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
 ---
- .../{usb-modeswitch_2.6.2.bb => usb-modeswitch_2.6.3.bb}        | 2 +-
+ ...ython3-cloudpickle_3.1.2.bb => python3-cloudpickle_3.1.3.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-support/usb-modeswitch/{usb-modeswitch_2.6.2.bb => usb-modeswitch_2.6.3.bb} (91%)
+ rename meta-python/recipes-devtools/python/{python3-cloudpickle_3.1.2.bb => python3-cloudpickle_3.1.3.bb} (86%)
 
-diff --git a/meta-oe/recipes-support/usb-modeswitch/usb-modeswitch_2.6.2.bb b/meta-oe/recipes-support/usb-modeswitch/usb-modeswitch_2.6.3.bb
-similarity index 91%
-rename from meta-oe/recipes-support/usb-modeswitch/usb-modeswitch_2.6.2.bb
-rename to meta-oe/recipes-support/usb-modeswitch/usb-modeswitch_2.6.3.bb
-index af2b5b6491..67fc5cd1bd 100644
---- a/meta-oe/recipes-support/usb-modeswitch/usb-modeswitch_2.6.2.bb
-+++ b/meta-oe/recipes-support/usb-modeswitch/usb-modeswitch_2.6.3.bb
-@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=091556bd6d0154cd4c2d17a1bfc7380a"
- DEPENDS = "libusb1"
+diff --git a/meta-python/recipes-devtools/python/python3-cloudpickle_3.1.2.bb b/meta-python/recipes-devtools/python/python3-cloudpickle_3.1.3.bb
+similarity index 86%
+rename from meta-python/recipes-devtools/python/python3-cloudpickle_3.1.2.bb
+rename to meta-python/recipes-devtools/python/python3-cloudpickle_3.1.3.bb
+index 9c285bf80c..21a6a87d9f 100644
+--- a/meta-python/recipes-devtools/python/python3-cloudpickle_3.1.2.bb
++++ b/meta-python/recipes-devtools/python/python3-cloudpickle_3.1.3.bb
+@@ -10,6 +10,6 @@ HOMEPAGE = "https://github.com/cloudpipe/cloudpickle"
+ LICENSE = "BSD-3-Clause"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=b4d59aa5e2cc777722aac17841237931"
  
- SRC_URI = "http://www.draisberghof.de/usb_modeswitch/${BP}.tar.bz2"
--SRC_URI[sha256sum] = "f7abd337784a9d1bd39cb8a587518aff6f2a43d916145eafd80b1b8b7146db66"
-+SRC_URI[sha256sum] = "cddb987af80eca5bc9c364dc0ccd0e2b788de4d28626d017277a48c06b0453b6"
+-SRC_URI[sha256sum] = "7fda9eb655c9c230dab534f1983763de5835249750e85fbcef43aaa30a9a2414"
++SRC_URI[sha256sum] = "cbe9fde14429a5db009ea05ce94e5182cf998c97b96918d50c10f73f9c2f4f33"
  
- inherit pkgconfig systemd
- 
+ inherit pypi python_flit_core
 -- 
 2.55.0
 
