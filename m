@@ -1,59 +1,59 @@
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.20826.1796157116494127899
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.21196.1796157119612792363
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 12:31:56 -0800
+ Tue, 01 Dec 2026 12:31:59 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=jIW3pLj3;
- spf=pass (domain: konsulko.com, ip: 209.85.128.51, mailfrom: leon.anavi@konsulko.com)
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so112614985e9.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 12:31:56 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=KC84yJm0;
+ spf=pass (domain: konsulko.com, ip: 209.85.128.50, mailfrom: leon.anavi@konsulko.com)
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso62076135e9.1
+        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 12:31:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796157115; x=1796761915; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1796157118; x=1796761918; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=q57p/4Ikxls5NtnWfaMTBWU3jldxFYO7xKby/H5dxvo=;
-        b=jIW3pLj3iEOmfJ1rYkLLhhzwUzIwmROMLysSzMSoe36WeP2rVoue+UX4wRcK6SLXHW
-         XETtwtVk/Zt5NUzbT/fvREeG3coyNOTms2fq6Kk27rB5KtYe+vtitxwIs6LDD/7uGQt7
-         PqBC8ehY/OT4zO6LuoHjReU5qKvqAvzqFtYvs=
+        bh=3ogwXbdpolVLG0CQsHz0zi7NZjt6G1jL36A2YNBR7vg=;
+        b=KC84yJm0JnZsiN7Xj8JF3mNOQ2N9BC7q1WSjifw0fOos9QlaVI21t7XGxgpElM0dt7
+         ENhElQuCQBtECvgP9+I6bGA40/4lN6GwcELOrE8axyySVJjl3aTAXR/p9GDUVz59US4Z
+         ofxqWDMozYofIPiU/K8dIy79q9jlROxbM8g+A=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796157115; x=1796761915;
+        d=1e100.net; s=20260707; t=1796157118; x=1796761918;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q57p/4Ikxls5NtnWfaMTBWU3jldxFYO7xKby/H5dxvo=;
-        b=guzjSh0pABaaSh8FTQTkxx/7vJtozCxKZZJC1eps2FbZoDyycKCwBcKU998H+2PIGv
-         VIf76jhgF0y5H98UZkPWtZJDDfj5UjHYPt+wKrkMLUCQ1+7nvAO71DizDxPabIWBuRUH
-         PpthiPn8cKeOr2nt8u0f7yMBgL4YuIs/lIM7+340r3Vkp7cEWbi/+GDJJYwykngGMz5j
-         ZxH0OUCx1PJ7k6PX6yapsvnazolpStYLjzW8M26j366djgCvgJHOBylJXwYlyq0un4SP
-         4z31LjwBO8VSdUYWbDzVpGcVuGCRtHpzGVdfVyR+OyZso4Nonu5Gu+JyGe6poJu+X1Ux
-         T6yA==
-X-Gm-Message-State: APuU4Z+iprdyYH6KetLnIM/C9svyXPG7vnqclTmmmG73C8etVmREx+oS
-	colNjZ2WAs/bP7K7VvgjwQDGdgxNnwMOLDVL3V5p7c3Rt4Y7CUTWps1cuU9HZu1d9yurjtPAilu
-	QFI3y
-X-Gm-Gg: AZFdTZc6ImrcJb2ZyLvcSJOwLsBpvdZhEuIVZFrKH2900UuSXPtqhReWAgzEw8RDRZE
-	tMaH6Z+RClCJbgXAhDWD8qU3V4b4E0Yi0CI3s2nEHIT+QK2VV/NqmzN7WZXJDvClR7r5+ZAaFw5
-	dv50U42tsDu4nf/to5GEfhlaSIjieNooRveVsNhZYiHiDlEci/GU9QyLTRU4dxcfenGzyzpSvkP
-	xJz7EIV8RFJlyxgx8sMtCN6YSlFoDcN2E+AU03BWACzufxEd7gZVr47CxTBaXTPPDOaaANi4lyx
-	jyz36smzfQVDY6j6MxBEvKQxLHbC+3KjLNYG633vXtcYKLP9hujymekahgMf6mxyaRxRdARvPwM
-	khK58UWulEXjoGZEXBS1AKMnMIqYhjvqkC2lA28o9/JAMI4aYyDWXH13OzMY8bAoP54UnoU5up+
-	vZeC//beQ1K2eO0tgfgqb7dl/KAz8ae9AYNLF97CzSsde/s7TPTvUhHiTQAOkjDGkX6EBDUKSiL
-	gXaZqjZ1x53NEJhp7hjAQxU33AqxfxHhNXiryBWfsi1btO+PD/KLpTBFOOTDFzA+TdSHp+KFXQ3
-	5wGHGZ7bM/gswBC6bO9RrWyTClpruX84N86bQaMlYauVYXxfsfCb3knemZPIzQozUDn9D7jJPpz
-	XdYVspmlOzsMWhIIwWTKhmXunVOhjKueebKyEO+6eNE1kiUp3Ss7ZVw==
-X-Received: by 2002:a05:600c:37c6:b0:4bb:7033:c938 with SMTP id 5b1f17b1804b1-4bb888147b7mr767926315e9.14.1796157114783;
-        Tue, 01 Dec 2026 12:31:54 -0800 (PST)
+        bh=3ogwXbdpolVLG0CQsHz0zi7NZjt6G1jL36A2YNBR7vg=;
+        b=B4HSGsykEGVLOQnatOwYm3Gf4Om6TwFA5hIOBCPpUwkfydhUqN0Fk4szNS4Ew/X/zr
+         BePjRrtf6kVzFd5GAJCDRzYm+oAaUpCwcR25JIoh8s+StGfzPoFAkizDfU+tfjSwK2Wg
+         L14NhtmPx/mW+ugywijJoT+g1NJCCaMyj0HFNPTJsSHnrtgmrsappoSvHfYbmjFnu4Yl
+         uojf4Nar+VpzRKukwyCX96IiHHVjx3tNrFAO08QOpxYnwu9UhQj7GLAPMBs+P3A9dqvH
+         Kb+URFmTXzb2UQYv4GUf4PMSqe4LxgUyn8RbGuu1P7DLV+afInMHYvcgJs9qrkzd3xwI
+         /7Kg==
+X-Gm-Message-State: APuU4Z+0gOrts+xG2MBhoP4v44mBqU8Yx7i/P8prAVh1po7gUrRDRDrw
+	ZVxHJSMaBuhqW+ReNZS/j7Y7qFuWVGl1M26imqfR9ftbcbJ2NA73iRNCcXrzs9Ko+p5YRfJqWJv
+	95eLl
+X-Gm-Gg: AZFdTZdsjK0zKZmfdUVRS4LsyTBM2IQFG6Qas8LIs0kKKb7D01yCladiakZdNO6Lnu8
+	/2Z50E9wUUA5XWbXP+Gj/LV56P8Jv/omicFUXQBFpIhwdX/6CX3P1hYjIsPuXk9p5A1d7QMAbat
+	BRTJStWlQzoVAraW3cGTnaKzKvVeWlHVJtMgOY9P2afqKKwFSjZwhT85Jqoq9D4ltHLsu/hwJzs
+	tjNQpypStPAdFfuf+TkUYtgzBwS/TJ/EGK1TLquC2fyRvjzWpUjav4vWbgdZJ6isUS7SBzfTGpu
+	3GayWLF3m0OQEEiHBjzMSRZu18rjPbwYIZ7bmM7AGinzEOWJ1wYcv/cj2xVKVz+MBz4rqBnrSJC
+	CGTuHu2Qst09gBI/nSycvl566gS154eChtFhE7+WM7TbE9NV5b5JgRmrnopEVWoCP2J3XqfEUAi
+	dQ7nGYYnoRkhsCMOT4cpWMygGE28kjsYDu9CB2xkfV+XSI/BzdctCn4AGBDjQECtq1bdbCPUqls
+	6k3HxuMZKPsr6WcyPKuSE7UKXlDLcr+4V+ElxXwEaS3X+lgf1Jqidsj7tzoyCjx/F6yj5JOaciU
+	sc+ZwY1I3zrFKWiYFnd1f74EK4Y7tYLZ2MN3I5Ru4ws6wrWhYEOqwyctID/twD4Ru9d/vRnJyid
+	VM4fpdks1rYC2baU+Q4ynzreYejRs6baALwJ9maUL/shI4EndPJFXSA==
+X-Received: by 2002:a05:600c:64c7:b0:4bb:68b9:f610 with SMTP id 5b1f17b1804b1-4bb887ffee2mr728425675e9.9.1796157117824;
+        Tue, 01 Dec 2026 12:31:57 -0800 (PST)
 Return-Path: <leon.anavi@konsulko.com>
 Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110d56sm73312377f8f.40.2026.12.01.12.31.53
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110d56sm73312377f8f.40.2026.12.01.12.31.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:31:54 -0800 (PST)
+        Tue, 01 Dec 2026 12:31:57 -0800 (PST)
 From: Leon Anavi <leon.anavi@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Leon Anavi <leon.anavi@konsulko.com>
-Subject: [meta-python][PATCH 05/18] python3-grpcio-channelz: Upgrade 1.85.4 -> 1.86.0
-Date: Tue,  1 Dec 2026 22:31:32 +0200
-Message-ID: <20261201203145.3954930-5-leon.anavi@konsulko.com>
+Subject: [meta-python][PATCH 07/18] python3-grpcio-tools: Upgrade 1.85.4 -> 1.86.0
+Date: Tue,  1 Dec 2026 22:31:34 +0200
+Message-ID: <20261201203145.3954930-7-leon.anavi@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201203145.3954930-1-leon.anavi@konsulko.com>
 References: <20261201203145.3954930-1-leon.anavi@konsulko.com>
@@ -61,7 +61,7 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 20:32:00 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133768
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133770
 Content-Type: text/plain; charset="utf-8"
 
 Upgrade to release 1.86.0 with the following Python changes:
@@ -81,25 +81,36 @@ Upgrade to release 1.86.0 with the following Python changes:
 
 Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
 ---
- ...cio-channelz_1.85.4.bb => python3-grpcio-channelz_1.86.0.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-grpcio-channelz_1.85.4.bb => python3-grpcio-channelz_1.86.0.bb} (80%)
+ ...1-abseil-raw_hash_set-include-immintrin.h-instead-of-b.patch | 2 +-
+ ...n3-grpcio-tools_1.85.4.bb => python3-grpcio-tools_1.86.0.bb} | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+ rename meta-python/recipes-devtools/python/{python3-grpcio-tools_1.85.4.bb => python3-grpcio-tools_1.86.0.bb} (88%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-grpcio-channelz_1.85.4.bb b/meta-python/recipes-devtools/python/python3-grpcio-channelz_1.86.0.bb
-similarity index 80%
-rename from meta-python/recipes-devtools/python/python3-grpcio-channelz_1.85.4.bb
-rename to meta-python/recipes-devtools/python/python3-grpcio-channelz_1.86.0.bb
-index 47178c4015..47ad9a2ae8 100644
---- a/meta-python/recipes-devtools/python/python3-grpcio-channelz_1.85.4.bb
-+++ b/meta-python/recipes-devtools/python/python3-grpcio-channelz_1.86.0.bb
-@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=fe8c552b7748e45c00ac55ac0257f6c9"
- 
- inherit pypi python_setuptools_build_meta
- 
--SRC_URI[sha256sum] = "c3214e0ca13e56b05157b7954dd1811937dfab9d0bd4b0ca2dc6452397d89e5f"
-+SRC_URI[sha256sum] = "c7342a2ca5ab821051b04ec23e82d4e384a36b2fc2c6f5f0f8fca662268645fa"
- 
+diff --git a/meta-python/recipes-devtools/python/python3-grpcio-tools/0001-abseil-raw_hash_set-include-immintrin.h-instead-of-b.patch b/meta-python/recipes-devtools/python/python3-grpcio-tools/0001-abseil-raw_hash_set-include-immintrin.h-instead-of-b.patch
+index 9a2868a17b..5c126bd7e0 100644
+--- a/meta-python/recipes-devtools/python/python3-grpcio-tools/0001-abseil-raw_hash_set-include-immintrin.h-instead-of-b.patch
++++ b/meta-python/recipes-devtools/python/python3-grpcio-tools/0001-abseil-raw_hash_set-include-immintrin.h-instead-of-b.patch
+@@ -1,4 +1,4 @@
+-From 4612086b090cb25bb6504dd6faad8c67b9803a93 Mon Sep 17 00:00:00 2001
++From c4b069715b81f8705015211be3bca5092bf61627 Mon Sep 17 00:00:00 2001
+ From: Khem Raj <raj.khem@gmail.com>
+ Date: Wed, 24 Jun 2026 00:00:00 +0000
+ Subject: [PATCH] abseil: raw_hash_set: include <immintrin.h> instead of
+diff --git a/meta-python/recipes-devtools/python/python3-grpcio-tools_1.85.4.bb b/meta-python/recipes-devtools/python/python3-grpcio-tools_1.86.0.bb
+similarity index 88%
+rename from meta-python/recipes-devtools/python/python3-grpcio-tools_1.85.4.bb
+rename to meta-python/recipes-devtools/python/python3-grpcio-tools_1.86.0.bb
+index 7d96e3a11c..99bd69afbe 100644
+--- a/meta-python/recipes-devtools/python/python3-grpcio-tools_1.85.4.bb
++++ b/meta-python/recipes-devtools/python/python3-grpcio-tools_1.86.0.bb
+@@ -10,7 +10,7 @@ inherit pypi python_setuptools_build_meta cython
  DEPENDS += "python3-grpcio python3-wheel-native"
+ 
+ SRC_URI += "file://0001-abseil-raw_hash_set-include-immintrin.h-instead-of-b.patch"
+-SRC_URI[sha256sum] = "85a46eb8b59c208138c36a936a7407b27d466130053ed35957b39f13a939f24b"
++SRC_URI[sha256sum] = "2f02a2256a659558f76dd04217a810669683d1565f4704d2694599a3a6a23464"
+ 
+ RDEPENDS:${PN} = "python3-grpcio"
  
 -- 
 2.47.3
