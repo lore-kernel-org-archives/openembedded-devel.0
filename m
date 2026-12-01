@@ -1,280 +1,180 @@
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5868.1796107482733333087
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5867.1796107481983652746
  for <openembedded-devel@lists.openembedded.org>;
  Mon, 30 Nov 2026 22:44:42 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=KMFeUnq1;
- dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=EtMtClTy;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.168.131, mailfrom: anuj.mittal@oss.qualcomm.com)
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12L2pk2784607
-	for <openembedded-devel@lists.openembedded.org>; Tue, 1 Dec 2026 06:44:42 GMT
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=StHSExXh;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=QEOkizXT;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.180.131, mailfrom: anuj.mittal@oss.qualcomm.com)
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12L0Qu4080486
+	for <openembedded-devel@lists.openembedded.org>; Tue, 1 Dec 2026 06:44:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=DT6K7Q9EdMQ
-	YZ+E5qEyIQ5uwElv+HcA3/CfZQlxzBr4=; b=KMFeUnq1hsLyixJcaJWU8ivcE0h
-	Z9e6n2CDuqKThUVoXT5aTVAvOOkqX9FhZkX3MdoztwQM2QXyQZyR4AFF5aTkB6UI
-	Z2xeRMBCnbKmblH7AQscU0EYdpTdLBMiSJfBZWO1EF+SD7aRXFU2/JNElIoHiHsf
-	GyhUuQ2wZusqPpw2v9ilc0QoQp+M4U7FdpU3+4eY3R5qWz9+R4kISG6OG43FVKEN
-	/F0DrwN3tygj7o+tYoX8XEMT1du9Vu4CYs2o3OAyXHpXI5UdgRGopCauL7xBlJ/Z
-	MGE9ueMLD2DYmQKxoueMQz8yixsyS7RYQorSuNEd7KRmwtOs7Kcp7zsWRxA==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9enx29m8-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=lU4l4BB8Ny+
+	DAc3C6UwJ+0w6212SqIu0HY8IXNycERA=; b=StHSExXhbcv+8cQkD2LyuNs0nqN
+	OyKMA59m7xFza4uThx/IJjrBkF5PWzpFR4fGqVZdUw1Zi6GAOkP47JM17hI4yR/W
+	T0U2OzJ/6m4WOburKcemg2bUKzp3ltUueLHrkD2q46O3HK6JJs1CTCnGA+gHway7
+	ZJUb+alQzGMj/L/ro50RnKhmU4OF7e4lFpJml9NKfHC3t9qYyjihdN84sLzKz6Uz
+	4vYzNVBU+GOmQa/mrVY20KVmxU94NE+Ayt0tlcsJSE1YK4W6nsqhBPbDDPTikm8l
+	102usFVuuHPZZ0h3XB5ivdZxDmVqGOAtjs3BZKQR9uz/BkYOtpRYUHDQX6w==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9793mfrx-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 06:44:42 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-386a65fca25so10974885eec.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 22:44:42 -0800 (PST)
+	for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 06:44:40 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-383ec96a7deso13287200eec.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 22:44:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796107481; x=1796712281; darn=lists.openembedded.org;
+        d=oss.qualcomm.com; s=google; t=1796107480; x=1796712280; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=DT6K7Q9EdMQYZ+E5qEyIQ5uwElv+HcA3/CfZQlxzBr4=;
-        b=EtMtClTyOreJHK6x85IoKLBJA3XE8GfdrSiF5gcHqRb90tghR6zj5EXD/wEYJ2qukz
-         KMOGoHjdco8zCemCl6ho8zV3azohK4o+s0UjhuBRvlDqifGhlWBcpLYb0KHL9b107lAr
-         tmmfnEBk43NyZmyAibyf1+EQaNOxNC+NHXy2POLX9RKhz1e7dp4SX+sb6alJgg5NCNyX
-         bbmnThI23A2lZ42ohMpIGrj10CWdyRoIjNe4P3ZSr9CTY4Sdt0DI6ZudfC5Fh083oerk
-         WwAfYAMTLJwm/nNV0j/HwbnnCLrc5QS0H/YEIW6KvTg2fPEPSl+KhA1+TNr6YhreNiMN
-         rkLQ==
+        bh=lU4l4BB8Ny+DAc3C6UwJ+0w6212SqIu0HY8IXNycERA=;
+        b=QEOkizXTk1SCCHfl4jtdLWxes9wOZii8Yv0K5p3ssyzgpB+/fHIJiIBcJQI/4gzWZi
+         rENpoyIJ4ovHl3NXtKEnR0MjaOdOXSkp5DpHF8ohhgXq0XgEM2I8eaBZPTdDM5QqKvgs
+         PqTOH1eEj6GlfUWb3vnk6WlB8qXWN54kwsTcNf+kW6muXEOS7bXKYJ9DwaFypfhWConE
+         e48ksmw1OvcKc1bPrzZgJXxUUN6NEAWacfEL9QGGfDTOEOXW2syynbHkSXVA3a09svFP
+         Vn8mXZKrCD2FfRiXpwKdh6OID1qgUNvLrNY3NEWbKYu3LXCV6oZv8DcB/gWQ/Gr2ZkhF
+         gkVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796107481; x=1796712281;
+        d=1e100.net; s=20260707; t=1796107480; x=1796712280;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=DT6K7Q9EdMQYZ+E5qEyIQ5uwElv+HcA3/CfZQlxzBr4=;
-        b=imjMswLSi8LI+JquV97GcsWuWl8gkeJZzpPMnUdqiQQhl5Q+h+i+QSaqHkdvlBxGiW
-         GN2Bqgkle6zAzJV5bmbZ3w8+/xg94FK3A1SdSCgdkZBYq9i5+szjLG/L53oqXSHK9qai
-         gotxKYGIcqGIiXg4MjkAybCPTfNuQcktmz7hzKizOesFk3hGiTjxQqIttFcNjp6S+s/k
-         wdWoc8zc+reeHan7a3RoRYxQVhH+ScnOYVmhuhOdsNstf+c0Z9ZRgIeWTW5e3wlZbHTR
-         OoRUTE1H4bGycJtnfFREpqj7+BAu42yXZf0Lu5aMiysbzpailVz1VM+8gIdktHe08yNZ
-         G88A==
-X-Gm-Message-State: APuU4Z/SrtAODSvM7zPXjftHLdHIBlJqheWOVFSJ8BkJpLsR2nrIHUj5
-	LhmZZnzPitrpPghe8UtQ2eGGxFPIDmh0DOzrNb63UrA5bAgtnW53P6qSKNclaqzl3XBCLODM70P
-	kyZYaCgvksVw4rp3N0LKjf6jwl1+8XkPw/9wKaCojwGXjyGML8MX9rqDfXEiH1+wPHihhc5+aR9
-	aUVv1OAZwOkwKr0CQ8sxCDzA==
-X-Gm-Gg: AZFdTZdRlkxRGMxvmQGEqp7PHt9ZuLQhRRoiaP0pJBb1q6fIMjsfwrlen7rhwo6DqaX
-	oG6fEqvTH+tfx8wfHHAFqe43832eOWtSfZde5u9dMIUx2GB/P9MHVIadT/CrTHQKm/Yr8n2//zn
-	pZumn9h+irm2iZmMDtO32oRnSzFjQy/yknhzortww/j5mQmgHIRfL7M903d8a7DeCjE1QG0WhEI
-	Iue9cOpdDEImXYMisR0y2OH8Fuq5FBOy5x2uS0rUcJNb8Q87yEs2oKQVmOV3P//Kjat7MXhVFgL
-	RHf0aWPAqQN1bbfiqIkA7KV9J8VgAVWZnvPE8VAtips4yv73lz9rHMiZ6I9enFmsCovcKSxAy0o
-	Tm70WO/fe8XjE9iLblJywTjh9mKJ4jwczhAY9+nUaM/NmxLGzKYjnMON7w7WKIIh2mAEI4E6ewY
-	EJgold
-X-Received: by 2002:a05:693c:8947:20b0:386:9ef2:8e01 with SMTP id 5a478bee46e88-3869ef28fe2mr26963260eec.0.1796107481220;
-        Mon, 30 Nov 2026 22:44:41 -0800 (PST)
-X-Received: by 2002:a05:693c:8947:20b0:386:9ef2:8e01 with SMTP id 5a478bee46e88-3869ef28fe2mr26963245eec.0.1796107480628;
-        Mon, 30 Nov 2026 22:44:40 -0800 (PST)
+        bh=lU4l4BB8Ny+DAc3C6UwJ+0w6212SqIu0HY8IXNycERA=;
+        b=fCxuqDBHBhTlwHNjIrIjoFRTietaNv/NUb2evOK+AmNcOgx1GWFZbOYACz67h4Hvo8
+         +OZgkovjfGKkVLT56WD1d6iNkm7rMLyYzwjv4fHGuy/+zze91W75ycvJobTrWdj0H9b6
+         fuINjBJPXWz+lwOroxzjgVF1wE3vi3xqvbcb3AcX9g6IQQWCOOVgc5jNBkmxtFZEAPyB
+         rQpz4IBbYIyMtWuYpNAtk5mLkEs6pYqBzgDXzYLPj/5BJU5Oa9wA8SIHNiu7gq09AlI3
+         jOThtDYlPNSBCrt+gyEfcH2ULeGSVBKmoBds8m3ZyVWZ3jZJOTED8Lb/YPRw13IZo6A8
+         mokA==
+X-Gm-Message-State: APuU4Z9Ael70gkBIELLdGFMFaAEOI6OxHOhgdcgiyso3SzxJvEY7wOcO
+	YYsOCeP5mNXGwJBc6mF2o1JtfX+wr0IG1n6nCbD546cTWf6zleqo8oFMupY5+dv4zqSb4MoCHVH
+	zEsKwtpu4SNIQRkENMeFx5cmDYS8obQNQxLKwFaL+W2VrxgujY/KxeQTwbDNgPkHC3rQ3mZwHyn
+	cD6kCikZV9I6wk84YCnX7VbA==
+X-Gm-Gg: AZFdTZernjK0DCKGrL2ot86OxHlrjFHYoF8F3T6r15J+6X9z7+2bqXn+1SaFL5o5yp+
+	EocEnvVYOxgFoUm5/8pjUrZ2O5j3heezFdyomRRw64+n+QvO/NbHwfHBy+LnvafRhiXS6ouWGRH
+	ZxQgoUvV3iO537loBXqzm4QlwZ2wV/xRjIPmH6sylrrR6Dj+jzU22kXYP7UNmO9jgKsKvdo7SfE
+	jB5rFrz3wkfcswFYjlBu1Y7D5p6P9vIcOvKfRltuObg4SwSaV0vTF3A2Fjoe/5N4qHHc1wmEjcN
+	A07weOFXJ0L+5hZzLr/9GQasRmLfQePqngXgTF5JfjOaowcUdKKdU9AV+ZdNPoLxUZCV0nkaJx+
+	OKUMQEcoy3x/BkrC/e/po3AP5Jr/ZEuLsn4wZyoKpLnBn5Q44HrQMECoNSzhjgds6/yBsxp7lKw
+	IQEH3D
+X-Received: by 2002:a05:7300:f496:b0:385:551d:854a with SMTP id 5a478bee46e88-38570845477mr33718130eec.28.1796107479537;
+        Mon, 30 Nov 2026 22:44:39 -0800 (PST)
+X-Received: by 2002:a05:7300:f496:b0:385:551d:854a with SMTP id 5a478bee46e88-38570845477mr33718112eec.28.1796107478983;
+        Mon, 30 Nov 2026 22:44:38 -0800 (PST)
 Received: from hu-anujmitt-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm132830468eec.11.2026.11.30.22.44.39
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm132830468eec.11.2026.11.30.22.44.37
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 22:44:40 -0800 (PST)
+        Mon, 30 Nov 2026 22:44:38 -0800 (PST)
 From: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [wrynose][meta-oe][PATCH 18/45] cjson: Install CMake package files with relative paths
-Date: Tue,  1 Dec 2026 12:13:34 +0530
-Message-ID: <20261201064402.3934788-18-anuj.mittal@oss.qualcomm.com>
+Subject: [wrynose][meta-oe][PATCH 17/45] conserver: only inherit useradd with systemd
+Date: Tue,  1 Dec 2026 12:13:33 +0530
+Message-ID: <20261201064402.3934788-17-anuj.mittal@oss.qualcomm.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261201064402.3934788-1-anuj.mittal@oss.qualcomm.com>
 References: <20261201064402.3934788-1-anuj.mittal@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Lv0HWXdc c=1 sm=1 tr=0 ts=6b0e6cda cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyNiBTYWx0ZWRfX9mmAZbOfLsxM
+ OkWhkF5M/war8FEs+pDgAnzmXQbeedrtyK03uQ7mL0PojWxgP/2LX/Hxuli5EZb9l5tsG8XJlZh
+ wBZdY66SEIOxiss0oNQYr+s6BvpbP9Q=
+X-Proofpoint-ORIG-GUID: osdi2cWMBjLZfvyqvMOd3zRdV-Vw9iYN
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyNiBTYWx0ZWRfX9kC+QX45kO0q
+ p8ZqpqihuaVtUZ1jeZK52iPSmNUyFa29RljiSTM1vyite9XDdJtLzUTgFNGX+fqEqz1fOc0buCe
+ OjslZmUB3bxp1nbQGb79e6tpDeq5J+5jTZm1DU+UCswwavtaQ/br3Hv9T3iYvux1GAvizKJhpP0
+ SbcUiiTaAcoVRBeVIb6wDe7OZTLMrYNtjv9EzkelkLN/w9wFuEZjMs5qlDffQ+jRbcB2tcXumLI
+ Oj6/f+R3dFCqBx850K94BGpb//YgIC6jHzDEmdJNyD4oV3c9mzKs6bvb04o4jdJhgB2cYd05O9c
+ 7ZvURpcsztXqBM0918/FJ4WthfUG+lFAsuw7rgtG26vlBfte6MxtJhwlUluTcSVfMK33aqv1KdW
+ 3zHIwN3yy4rsNIpHMa6oGlK/K4UtPNcD2WPvqkVoAG1qEwNs3MKc34id1ZbcqiPK32+5Ht9W3Ir
+ oK77SP/Gez5SUgAUbRg==
+X-Proofpoint-GUID: osdi2cWMBjLZfvyqvMOd3zRdV-Vw9iYN
+X-Authority-Analysis: v=2.4 cv=GP2dgeNK c=1 sm=1 tr=0 ts=6b0e6cd8 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
- a=NEAV23lmAAAA:8 a=a53S_ioBdJSOK3AIzX0A:9 a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-ORIG-GUID: HouCLfGMWa-Pmlxm2Vb45qPQPkjNM1_5
-X-Proofpoint-GUID: HouCLfGMWa-Pmlxm2Vb45qPQPkjNM1_5
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyNiBTYWx0ZWRfX9GRtDEMrb+c8
- AKiL3xZ1RrbPVYntWJIB3PQE6mkAMmRlCu+hNJ3Px2MvIqGs4RLPydXDAuFpaZ9eXstGjiLGsXL
- 4yAwHRQbwd8YhkQQb/799J67DvgpBh0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyNiBTYWx0ZWRfX+tm9DpE//VOr
- PS2BWj5nnha3iZ7iFMUj0kPM7THvyuLkDkk6yPocgkjiCDtYRXckec6+d51tnMWkVgIZzHLNr9P
- aI+SXpQXP8PjVGdiObeHWPDM3aULdbEXTUjfhhkaOYj4MOoox2D//wSoKMDPb2Xub+SP5bwTnq6
- kiKhc/ASidd7F6HgW+6TK11aU7udaGOz7Joe1mluhieQ9o3MWjIuNfdnH0U0ZJnStyfQOmPyksW
- 2/ukIwIH9Dkic6y7wbgjBqJ4TdjSsFdoGkcz8s45BJPDsTU1+3hfJQ+Re+mMosqdIeF8vlj5YbQ
- yhPsiFLsp4tt7XG4m8Ai1IZyqOxvwDdy3kNglaiXicveE/NXtnXtxSO9HORaUswn2w+inDKK3C2
- TVTOxI+NWX2zHcVyLoXN2EqMGfgsLzMpRkjqF/tJrPY7b2XbQGYMNUUM/PS7J/G5mKnXt/2iA4h
- p/7PWXGUV7FICH1yZ2g==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=NEAV23lmAAAA:8
+ a=jIbkme_7AAAA:8 a=EUspDBNiAAAA:8 a=ofMg6IzrPDHRsS3hllcA:9
+ a=bBxd6f-gb0O0v-kibOvt:22 a=4Z6V1Uo88S3JekNeKaJk:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 phishscore=0 bulkscore=0 malwarescore=0 suspectscore=0
- priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612010026
+ spamscore=0 phishscore=0 priorityscore=1501 malwarescore=0 impostorscore=0
+ bulkscore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010026
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 06:44:46 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133712
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133711
 Content-Type: text/plain; charset="utf-8"
 
-From: Khem Raj <khem.raj@oss.qualcomm.com>
+From: Peter Suti <peter.suti@streamunlimited.com>
 
-cJSON installs with CMAKE_INSTALL_FULL_* destinations, so the exported
-cjson targets record absolute /usr/lib and /usr/include paths instead of
-paths relative to _IMPORT_PREFIX. A consumer using
-find_package(cJSON CONFIG) against the sysroot, as mosquitto 2.1.4 does,
-then looks on the build host and fails:
+With multilib enabled and systemd not in DISTRO_FEATURES, parsing
+fails:
 
-  The imported target "cjson-static" references the file
-     "/usr/lib/libcjson.a"
-  but this file does not exist.
+    ERROR: .../conserver_8.3.0.bb: .../conserver_8.3.0.bb inherits
+    useradd but doesn't set USERADD_PACKAGES
 
-Add a patch that installs to relative destinations and derives
-CJSON_INCLUDE_DIRS from the config file's location.
+Without systemd, USERADD_PACKAGES only holds whitespace. That passes
+the "if not useradd_packages" check in useradd.bbclass, but for a
+multilib variant multilib.bbclass filters the variable through
+suffix_filter(), which returns " ".join(val.split()). The result is an
+empty string and the check fails.
 
-AI-Generated: Uses Claude Code
+Fix this by inheriting useradd only when systemd is enabled, as the
+user is only needed by conserver.service. USERADD_PACKAGES can then be
+set unconditionally. chrony does the same for its privdrop user.
+
+Tested on qemux86-64 with MULTILIBS = "multilib:lib32", both with
+INIT_MANAGER = "sysvinit" and "systemd":
+
+    bitbake -p
+    bitbake -e conserver
+    bitbake -e lib32-conserver
+
+With sysvinit, useradd is not inherited, so as before no user is
+created. With systemd, USERADD_PACKAGES is "conserver" and
+"lib32-conserver" and both inherit useradd.
+
+Fixes https://github.com/openembedded/meta-openembedded/issues/1058
+
+AI-Generated: Claude Code, Opus 5.5
+Signed-off-by: Peter Suti <peter.suti@streamunlimited.com>
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit ca263309d8c450124935b6622e21bbae7e5a76e0)
+(cherry picked from commit 110814e9d8e4a43dfdf882121e19447968b00aa5)
 Signed-off-by: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
 ---
- ...ake-Install-to-relative-destinations.patch | 122 ++++++++++++++++++
- .../recipes-devtools/cjson/cjson_1.7.19.bb    |   1 +
- 2 files changed, 123 insertions(+)
- create mode 100644 meta-oe/recipes-devtools/cjson/cjson/0001-CMake-Install-to-relative-destinations.patch
+ meta-oe/recipes-connectivity/conserver/conserver_8.3.0.bb | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/meta-oe/recipes-devtools/cjson/cjson/0001-CMake-Install-to-relative-destinations.patch b/meta-oe/recipes-devtools/cjson/cjson/0001-CMake-Install-to-relative-destinations.patch
-new file mode 100644
-index 0000000000..91f45de2d9
---- /dev/null
-+++ b/meta-oe/recipes-devtools/cjson/cjson/0001-CMake-Install-to-relative-destinations.patch
-@@ -0,0 +1,122 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Khem Raj <khem.raj@oss.qualcomm.com>
-+Date: Wed, 25 Nov 2026 23:12:10 -0800
-+Subject: [PATCH] CMake: Install to relative destinations
-+
-+Installing with CMAKE_INSTALL_FULL_* destinations makes the exported
-+cjson/cjson_utils targets record absolute paths such as /usr/lib/libcjson.a
-+and /usr/include instead of paths relative to _IMPORT_PREFIX. Consumers
-+that cross-compile against a sysroot then look for the library on the
-+build host, and find_package(cJSON CONFIG) fails with
-+"The imported target "cjson-static" references the file /usr/lib/libcjson.a
-+but this file does not exist".
-+
-+Use the relative CMAKE_INSTALL_* variables for the install destinations
-+and derive CJSON_INCLUDE_DIRS in cJSONConfig.cmake from the location of
-+the config file. The pkg-config files keep their absolute paths.
-+
-+Upstream-Status: Pending
-+AI-Generated: Uses Claude Code
-+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-+---
-+ CMakeLists.txt                      | 38 ++++++++++++++---------------
-+ library_config/cJSONConfig.cmake.in |  5 ++--
-+ 2 files changed, 22 insertions(+), 21 deletions(-)
-+
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index c7ca27f..4c909c1 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -142,25 +142,25 @@ endif()
-+ configure_file("${CMAKE_CURRENT_SOURCE_DIR}/library_config/libcjson.pc.in"
-+     "${CMAKE_CURRENT_BINARY_DIR}/libcjson.pc" @ONLY)
-+ 
-+-install(FILES cJSON.h DESTINATION "${CMAKE_INSTALL_FULL_INCLUDEDIR}/cjson")
-+-install (FILES "${CMAKE_CURRENT_BINARY_DIR}/libcjson.pc" DESTINATION "${CMAKE_INSTALL_FULL_LIBDIR}/pkgconfig")
-++install(FILES cJSON.h DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/cjson")
-++install (FILES "${CMAKE_CURRENT_BINARY_DIR}/libcjson.pc" DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig")
-+ install(TARGETS "${CJSON_LIB}"
-+     EXPORT "${CJSON_LIB}"
-+-    ARCHIVE DESTINATION "${CMAKE_INSTALL_FULL_LIBDIR}"
-+-    LIBRARY DESTINATION "${CMAKE_INSTALL_FULL_LIBDIR}"
-+-    RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}"
-+-    INCLUDES DESTINATION "${CMAKE_INSTALL_FULL_INCLUDEDIR}"
-++    ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-++    LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-++    RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-++    INCLUDES DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
-+ )
-+ if (BUILD_SHARED_AND_STATIC_LIBS)
-+     install(TARGETS "${CJSON_LIB}-static"
-+     EXPORT "${CJSON_LIB}" 
-+-    ARCHIVE DESTINATION "${CMAKE_INSTALL_FULL_LIBDIR}"
-+-    INCLUDES DESTINATION "${CMAKE_INSTALL_FULL_INCLUDEDIR}"
-++    ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-++    INCLUDES DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
-+ )
-+ endif()
-+ if(ENABLE_TARGET_EXPORT)
-+     # export library information for CMake projects
-+-    install(EXPORT "${CJSON_LIB}" DESTINATION "${CMAKE_INSTALL_FULL_LIBDIR}/cmake/cJSON")
-++    install(EXPORT "${CJSON_LIB}" DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/cJSON")
-+ endif()
-+ 
-+ if(ENABLE_CJSON_VERSION_SO)
-+@@ -195,23 +195,23 @@ if(ENABLE_CJSON_UTILS)
-+ 
-+     install(TARGETS "${CJSON_UTILS_LIB}"
-+         EXPORT "${CJSON_UTILS_LIB}"
-+-        ARCHIVE DESTINATION "${CMAKE_INSTALL_FULL_LIBDIR}"
-+-        LIBRARY DESTINATION "${CMAKE_INSTALL_FULL_LIBDIR}"
-+-        RUNTIME DESTINATION "${CMAKE_INSTALL_FULL_BINDIR}"
-+-        INCLUDES DESTINATION "${CMAKE_INSTALL_FULL_INCLUDEDIR}"
-++        ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-++        LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-++        RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-++        INCLUDES DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
-+     )
-+     if (BUILD_SHARED_AND_STATIC_LIBS)
-+         install(TARGETS "${CJSON_UTILS_LIB}-static" 
-+         EXPORT "${CJSON_UTILS_LIB}" 
-+-        ARCHIVE DESTINATION "${CMAKE_INSTALL_FULL_LIBDIR}"
-+-        INCLUDES DESTINATION "${CMAKE_INSTALL_FULL_INCLUDEDIR}"
-++        ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-++        INCLUDES DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
-+         )
-+     endif()
-+-    install(FILES cJSON_Utils.h DESTINATION "${CMAKE_INSTALL_FULL_INCLUDEDIR}/cjson")
-+-    install (FILES "${CMAKE_CURRENT_BINARY_DIR}/libcjson_utils.pc" DESTINATION "${CMAKE_INSTALL_FULL_LIBDIR}/pkgconfig")
-++    install(FILES cJSON_Utils.h DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/cjson")
-++    install (FILES "${CMAKE_CURRENT_BINARY_DIR}/libcjson_utils.pc" DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig")
-+     if(ENABLE_TARGET_EXPORT)
-+       # export library information for CMake projects
-+-      install(EXPORT "${CJSON_UTILS_LIB}" DESTINATION "${CMAKE_INSTALL_FULL_LIBDIR}/cmake/cJSON")
-++      install(EXPORT "${CJSON_UTILS_LIB}" DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/cJSON")
-+     endif()
-+ 
-+     if(ENABLE_CJSON_VERSION_SO)
-+@@ -234,7 +234,7 @@ if(ENABLE_TARGET_EXPORT)
-+     # Install package config files
-+     install(FILES ${PROJECT_BINARY_DIR}/cJSONConfig.cmake
-+         ${PROJECT_BINARY_DIR}/cJSONConfigVersion.cmake
-+-        DESTINATION "${CMAKE_INSTALL_FULL_LIBDIR}/cmake/cJSON")
-++        DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/cJSON")
-+ endif()
-+ 
-+ option(ENABLE_CJSON_TEST "Enable building cJSON test" ON)
-+diff --git a/library_config/cJSONConfig.cmake.in b/library_config/cJSONConfig.cmake.in
-+index 909f7a9..21a14f2 100644
-+--- a/library_config/cJSONConfig.cmake.in
-++++ b/library_config/cJSONConfig.cmake.in
-+@@ -2,8 +2,9 @@
-+ set(CJSON_UTILS_FOUND @ENABLE_CJSON_UTILS@)
-+ 
-+ # The include directories used by cJSON
-+-set(CJSON_INCLUDE_DIRS "@CMAKE_INSTALL_FULL_INCLUDEDIR@")
-+-set(CJSON_INCLUDE_DIR "@CMAKE_INSTALL_FULL_INCLUDEDIR@")
-++get_filename_component(_cjson_prefix "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
-++set(CJSON_INCLUDE_DIRS "${_cjson_prefix}/@CMAKE_INSTALL_INCLUDEDIR@")
-++set(CJSON_INCLUDE_DIR "${_cjson_prefix}/@CMAKE_INSTALL_INCLUDEDIR@")
-+ 
-+ get_filename_component(_dir "${CMAKE_CURRENT_LIST_FILE}" PATH)
-+ 
-diff --git a/meta-oe/recipes-devtools/cjson/cjson_1.7.19.bb b/meta-oe/recipes-devtools/cjson/cjson_1.7.19.bb
-index b4e57d7297..6f169b1724 100644
---- a/meta-oe/recipes-devtools/cjson/cjson_1.7.19.bb
-+++ b/meta-oe/recipes-devtools/cjson/cjson_1.7.19.bb
-@@ -8,6 +8,7 @@ SRC_URI = "git://github.com/DaveGamble/cJSON.git;branch=master;protocol=https \
-            file://run-ptest \
-            file://0001-allow-build-with-cmake-4.patch \
-            file://CVE-2026-87933.patch \
-+           file://0001-CMake-Install-to-relative-destinations.patch \
-          "
- SRCREV = "c859b25da02955fef659d658b8f324b5cde87be3"
+diff --git a/meta-oe/recipes-connectivity/conserver/conserver_8.3.0.bb b/meta-oe/recipes-connectivity/conserver/conserver_8.3.0.bb
+index c32d6f9646..29bb6d147d 100644
+--- a/meta-oe/recipes-connectivity/conserver/conserver_8.3.0.bb
++++ b/meta-oe/recipes-connectivity/conserver/conserver_8.3.0.bb
+@@ -17,7 +17,8 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=b28513e7b696027d3d2b8dbf117f9fe5"
  
+ DEPENDS = "libxcrypt"
+ 
+-inherit autotools ptest systemd useradd
++inherit autotools ptest systemd
++inherit_defer ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'useradd', '', d)}
+ 
+ SRC_URI = "\
+     git://github.com/bstansell/conserver;protocol=https;branch=master;tag=v${PV} \
+@@ -80,9 +81,7 @@ RDEPENDS:${PN}-ptest += "bash"
+ 
+ SYSTEMD_SERVICE:${PN} = "${PN}.service"
+ 
+-USERADD_PACKAGES = "\
+-    ${@bb.utils.contains('DISTRO_FEATURES', 'systemd', '${PN}', '', d)} \
+-"
++USERADD_PACKAGES = "${PN}"
+ USERADD_PARAM:${PN} = "\
+     -M -d /invalid -r -U -s ${sbindir}/nologin conserver; \
+ "
 -- 
 2.55.0
 
