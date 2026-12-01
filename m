@@ -1,98 +1,98 @@
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.18255.1796149591820902259
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.18257.1796149597922443612
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 10:26:31 -0800
+ Tue, 01 Dec 2026 10:26:38 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=TMIYFoJ9;
- spf=pass (domain: gmail.com, ip: 209.85.215.174, mailfrom: bbnpreetsingh@gmail.com)
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cdb75699c7cso4693854a12.2
-        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 10:26:31 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=u181y5ZA;
+ spf=pass (domain: gmail.com, ip: 209.85.215.178, mailfrom: bbnpreetsingh@gmail.com)
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-cc758830601so8716034a12.2
+        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 10:26:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796149591; x=1796754391; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796149597; x=1796754397; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GyT6+iQc5CnR7BVQ2fjI2c9tqH9dRcnkLBdedrv/XDo=;
-        b=TMIYFoJ9r8GwDAN3InPkuIEIRhtQ/BW0zMSWHtenD9n6mZ3eLsEdOnbAPk2D9yC/Ry
-         YCsXWABVMTWt6b49O69aWBCmjjmY4nEOqjZZelEKU/rm5eHeA4frDRTCp5kChVeKjt3I
-         lY7HRXU1zej700IuCoVvhHrvjbvDZQ1emH3Ku/AjVFhNA3SO4Ywq1rD2odfD/lV1SuL6
-         q+AoPYa8bWXIDksOa79oE36Of9RJ2mhgfEcRLMimhBruehglrjm+bI/sC6/Gfp8X3mPX
-         CrTh+vADltEIUnINu/petG7dGpgnRUr3Y1Oz23IjcbDq4gTrklPSm8CBFpklFQdgcIGn
-         KOzw==
+        bh=I1IosCiXg7NsZBzzWaX6wVBJ3g5lRzwJOv0H+WjdpKI=;
+        b=u181y5ZApdwrE/xs9Gt6ND/gWn1LUvr4l/43QinN+J7gKSj/cxn4FpjAEYWMBUczDS
+         rJMrnmDq5JtDky326LdGadxnFy5ordoTqs5rq1v6/GFRcJAsGRNgZAXzUvYyMVHCNwCX
+         Z4isoo/wqbQ1S2d8dRWi1D9ItOe6eVmpKCh1C04r1BoYsKtQRneaExqBw13PdSC95IUS
+         ipYQJznuNqGIMBAYMRL/UHzlHfrUvQJhRw1LkB/NIoChq0UKF9W2Gj38yK1XW4sPg25l
+         dVXmRCcekbxCDjkrxOzAov85oRRXSg8ap+2OEZdfwfW+c/HCkAkS0G8hivjyNLW710Dt
+         Lajg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796149591; x=1796754391;
+        d=1e100.net; s=20260707; t=1796149597; x=1796754397;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GyT6+iQc5CnR7BVQ2fjI2c9tqH9dRcnkLBdedrv/XDo=;
-        b=Bj1fIzNDzQ41YStIeq4TQG8DYhSoVzJVFqRubGi7EzpJ5PZnf/B9myFLbmwJkTesNH
-         nTBHIL+pUHnu/sBz2LUGFDwpKf5/gVeLvhzrzFCZfM9oCX/nbSLQpqSaLNEgrcArHyY2
-         jzTLSQlWyeR/hkGkZXxYgEZ9jq9ClQx5I2CSwhikKQ+IbyuADjv6xTPfz/KDFkqHPjds
-         HkZaX3QEGTACWFOe9pCkuK/Rn7E2QlJpCpXY+lAyDWC9HqIJTwjUcwN1EzRxXeQBV/6A
-         JtYAbUC4DVrvTm9BwHUV6gPZ2xAENPmQStDPKUofk1l9EKvn/DkxoocdqbLqDRyFMRXz
-         WVXQ==
-X-Gm-Message-State: APuU4Z9dqgrKbTgPZ8ab2x4KWzZl9dURkR40w+A93WHijcP608U0lUuB
-	xFvbzlpCbnsqxFodAE/HTRT3yrsb+c/kpcDMpLedLWHYePZSe05cEtywVRKUA7/Xws1RlQ==
-X-Gm-Gg: AZFdTZdEFw44sPkMl/8QnsiYH5nanWk1UnlU41QpCcrjAf7v/C0ZLGX0DWApGxBIYDG
-	VOcryfrEczsa6ne8yY9rOP9eHChK9ujrynZd55C+W7F/IN+7m/P3slLPTcQLtV/rdWPJR0qBGJY
-	ElyfZCTGT4zidKsjeGZTTaYgKwAA4SM78jS++XPjmhG37V6bXeJyO8m0vNlnVJm6beqVv+dilWB
-	XPXqWttAtGR7y0MfaL/Lg5ucHjHSBulsksim+zAa7MQIYKZRMUXLVKgPOzlZaUF3+KQueb1vHH7
-	gFpDbW79St56bCj6uiyuYSBgAgiUe9bgfqEEDzCyCwwK/h3gAHLR6px/q6PrVZ8C5ljUSb4/aGb
-	kjeOVH4TxL6xwX/DggvcZyhpzodZaMRa+rUQyPndH7YxkBLLs4FH0gZ+R2zwLES9VWMc+asHawy
-	fh79e/AsGc4TCgRIzjcdnqtQFQt6hpXmMjgKTfAfa7RcsSr5/wpqBEcJWqhv6LX+h+IaNyTwLdC
-	2LcwHrVPHLFSL5AyY8aXMIXle9QZQfoqr5PPRZoFDMfojKnUaAnPCW1EB+pLF+qxOvypbGXD/Jv
-	G3dw9fheDfsaTIOYMza1Ds0vSxSKB6ryHQC86w0+RLJktSzRCltl0SfvsVzUPww=
-X-Received: by 2002:a17:90a:d2cf:b0:3ac:9772:8da3 with SMTP id 98e67ed59e1d1-3b41c8fed4bmr35009638a91.31.1796149590961;
-        Tue, 01 Dec 2026 10:26:30 -0800 (PST)
+        bh=I1IosCiXg7NsZBzzWaX6wVBJ3g5lRzwJOv0H+WjdpKI=;
+        b=dWE71O+imEUu5uk6ucKuRbLB7bIvUvuoD3cKDcE0xK9LF7QIOaOlqnwDOc2dvMNsM/
+         oYYGnYfD3rQVOVHV4Se6pGbJQMWBw/Dmrp+ffifmRKY6rqrSg9On0NdOC6CfI5JJYION
+         6UZc2F6A/Hb0DfmxWtFgbYJwOFMKtm7ZwTNKyCJfOzk/jar/WSDC10tKRjwLvCAMWHfO
+         +wx1S4txeaebyquVOfkUFvPCZ7yYI/0U3h1yGxWeUAQbEYNPXp4LKceZ/G7CLjjMMner
+         lE/BAp+LZig+pMT+AaVhnuQdWblC/d0YgaPq0NIMpa8OrJ470KtV3VjEJXK2OM7/yK7x
+         Wm1g==
+X-Gm-Message-State: APuU4Z8b6ly46KcoPXW+bavpA0rmFxYSNCLYi6iTLfYL1TBuASN7EXjC
+	Xvx8389gedcoTPn14GuC735a0CHwXu36zP1+11DTZ/w11IuskyvZQ6dLS8FM6ydijFBx6Q==
+X-Gm-Gg: AZFdTZfvtBCnj1cdjrGglTCl9k49AMKk4BwkZYrlSnOojnY1eb07gc72KJu6nbvRk/w
+	92Ka3mKd0T/cknUA23k8x3j8KjNGppS2sBqltXnzMLeK7rxNMj5QjShfqegdw1gGFcC0aDt4WU4
+	XBMmpbVNbmJiKih5w+c8K0oOts0L3oUdpPutX6vwasA+6B3pdfYGLJxEm5NCFYgW5rG4AampphQ
+	mUKmOiCa2aOfsSY8mpDkZc5CZZdDjWeHR9+GBSDL+HhPR/2VZHrRh/kD5muwxSAXg9Z1IMTaP+Z
+	xqlSBfsiQSzyYW8j0Neu8XBzqG7AEWF+xg848SBwKPu68IhOZAgTHodCUdJpNzvcLeStOAUuR43
+	9PnVK303wO6iHaSOqGzrzFQhgqZ4JF5m3u9TEXbCSa8ULcr96BXA4symPr1N5Xz4STUK2j/f54C
+	VNzANbmIE4d6qha97bgOmIF9KqbPzzVWyuAk+M87Z2UsQzDcXOECLtulqapzC5bmY1iuUeISuc+
+	7nFJ1RgAq8zB6iZq6W+x/4/iqQ6Lz+k4dPabq9BIkbULMZ5ih9M0ys9432XOHmyluovQ295WTqT
+	mqcZRYQkR+G9/ZYAURxa8WwWHq2N5W7OURCur1OaqT4E1HctMJLsnj0J+g7GwQA=
+X-Received: by 2002:a17:90b:1dcd:b0:3b0:968f:fdef with SMTP id 98e67ed59e1d1-3b41c9758d8mr40318316a91.49.1796149597180;
+        Tue, 01 Dec 2026 10:26:37 -0800 (PST)
 Return-Path: <bbnpreetsingh@gmail.com>
 Received: from localhost.localdomain ([108.180.159.198])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405ecb486sm61553010a91.16.2026.12.01.10.26.30
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41adcafe0sm62113579a91.16.2026.12.01.10.26.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 10:26:30 -0800 (PST)
+        Tue, 01 Dec 2026 10:26:36 -0800 (PST)
 From: Babanpreet Singh <bbnpreetsingh@gmail.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <raj.khem@gmail.com>,
 	Babanpreet Singh <bbnpreetsingh@gmail.com>
-Subject: [meta-oe][PATCH] pgvector: add recipe
-Date: Tue,  1 Dec 2026 18:26:30 +0000
-Message-ID: <20261201182630.7-1-bbnpreetsingh@gmail.com>
+Subject: [meta-oe][PATCH] pgaudit: add recipe
+Date: Tue,  1 Dec 2026 18:26:36 +0000
+Message-ID: <20261201182636.7-1-bbnpreetsingh@gmail.com>
 X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 18:26:37 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133754
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 18:26:47 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133755
 Content-Type: text/plain; charset="utf-8"
 
-pgvector adds vector similarity search to PostgreSQL.
+pgAudit provides session and object audit logging for PostgreSQL.
 
 AI-Generated: Uses Claude (claude-opus-5-5)
 Signed-off-by: Babanpreet Singh <bbnpreetsingh@gmail.com>
 ---
- meta-oe/recipes-dbs/pgvector/pgvector_0.8.7.bb | 15 +++++++++++++++
+ meta-oe/recipes-dbs/pgaudit/pgaudit_19.0.bb | 15 +++++++++++++++
  1 file changed, 15 insertions(+)
- create mode 100644 meta-oe/recipes-dbs/pgvector/pgvector_0.8.7.bb
+ create mode 100644 meta-oe/recipes-dbs/pgaudit/pgaudit_19.0.bb
 
-diff --git a/meta-oe/recipes-dbs/pgvector/pgvector_0.8.7.bb b/meta-oe/recipes-dbs/pgvector/pgvector_0.8.7.bb
+diff --git a/meta-oe/recipes-dbs/pgaudit/pgaudit_19.0.bb b/meta-oe/recipes-dbs/pgaudit/pgaudit_19.0.bb
 new file mode 100644
-index 0000000000..450493b0e1
+index 0000000000..1b0e1ce82e
 --- /dev/null
-+++ b/meta-oe/recipes-dbs/pgvector/pgvector_0.8.7.bb
++++ b/meta-oe/recipes-dbs/pgaudit/pgaudit_19.0.bb
 @@ -0,0 +1,15 @@
-+SUMMARY = "Vector similarity search for PostgreSQL"
-+DESCRIPTION = "pgvector adds a vector data type to PostgreSQL with exact \
-+and approximate nearest neighbour search (HNSW and IVFFlat indexes) over \
-+L2, inner product, cosine, L1, Hamming and Jaccard distance."
-+HOMEPAGE = "https://github.com/pgvector/pgvector"
-+BUGTRACKER = "https://github.com/pgvector/pgvector/issues"
++SUMMARY = "Audit logging for PostgreSQL"
++DESCRIPTION = "pgAudit provides detailed session and object audit logging \
++through the standard PostgreSQL logging facility."
++HOMEPAGE = "https://www.pgaudit.org/"
++BUGTRACKER = "https://github.com/pgaudit/pgaudit/issues"
 +LICENSE = "PostgreSQL"
-+LIC_FILES_CHKSUM = "file://LICENSE;md5=6bedd2a758e5e1613ecc4d7260725267"
++LIC_FILES_CHKSUM = "file://LICENSE;md5=3350db487301f9819871fa9381027847"
 +
-+SRC_URI = "git://github.com/pgvector/pgvector.git;protocol=https;branch=master;tag=v${PV}"
-+SRCREV = "f37c13f68b57d2c3472b2214fbcff699d6d34876"
++# pgAudit is tied to the current PostgreSQL major version in the layer
++SRC_URI = "git://github.com/pgaudit/pgaudit.git;protocol=https;branch=REL_19_STABLE;tag=${PV}"
++SRCREV = "ee057ae20ec67997746aa10771d696c6406d7270"
++
++UPSTREAM_CHECK_GITTAGREGEX = "(?P<pver>19(\.\d+)+)"
 +
 +inherit pgxs
-+
-+EXTRA_OEMAKE += "OPTFLAGS="
 -- 
 2.43.0
 
