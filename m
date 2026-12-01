@@ -1,106 +1,94 @@
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2599.1796091104578540843
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.2611.1796091106563665378
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 18:11:44 -0800
+ Mon, 30 Nov 2026 18:11:46 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=MS3aOMSg;
- spf=pass (domain: konsulko.com, ip: 209.85.210.182, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so3895981b3a.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 18:11:44 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=KsYfcWw4;
+ spf=pass (domain: konsulko.com, ip: 209.85.210.172, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8a07078200fso5898987b3a.2
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 18:11:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796091104; x=1796695904; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1796091106; x=1796695906; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2YqdanZ2hs0GgZk2dngADeRk3/W7XQglhjVZPlqTzB8=;
-        b=MS3aOMSg6w2gr6jXxRW358madGQwfwE6xePjyBV6AGslM1yKkaNovJZSszoageuBIy
-         +a5ZkKHkLWHZYCOviGKyQ0WzN8+gOs1QuL8PMiO3IL7kmNNz45M3zA5QmvVNlVZDyaCN
-         C25S8sQsNRofHDmc/L1x/GIUaoGAQVc60nyoQ=
+        bh=XnoKzSVzlyQjDIWXKGEqkJjsN99Il+mcSB2EaRFN3c8=;
+        b=KsYfcWw45RQh01TqJz6I7yHxSuSAoh35eeV9gdGmxli4UAcfs7t5G/f4KxFDei0D8d
+         5neaRQodL9n4/EkZ+sN6zxv5DARXvLC+g2/pWUZ6bD8Wl5Y1JF2LT1npMKGDDoabptuY
+         PSdCQsL6H6UFRlCAh2BXBuBpAQl/ga+DNHpZo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796091104; x=1796695904;
+        d=1e100.net; s=20260707; t=1796091106; x=1796695906;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2YqdanZ2hs0GgZk2dngADeRk3/W7XQglhjVZPlqTzB8=;
-        b=0QmYoqsDSiwgpyBWyLboFy78ryPk0KHur0pUMREUmRk+eiExCRwwsW0m9V8UgqS3Ua
-         0EsvxseaHtrYuzPrMr875lMcO7bKXZXUMxWxiEyaukJysQzJwkb5tDSZssZtTmRgAdc/
-         gPGsW52Ue6H6R5E+z24gS5QgGy230K3rg4yjAuJskQKNazHtMq/E+5sNeKzicOgeXjqQ
-         5BML601D3+iv4AHNf7CbftdWOEXmle7Ce3zhCAQ5ckvgknWnd8oSk8O2LgQ+LvOV9m+L
-         UUmf4SUjNbhq/6hBHLBqtOyDkGI0eeClHpHtfmTUIdOqDV8aGmXyB3jt7/o7I1rHeDPt
-         EnDQ==
-X-Gm-Message-State: APuU4Z+4Icgiv61s7fs2P0p17RBtPeCJiNonnp7xq+2rogCYtEAWRCeu
-	a4cA15K/DuISEzAl3dnItlCr/N3+OrdVc5LgSHr18y/MxnSCd5WhK0DEYnjLS2W3ArSkXI75VcE
-	Yg4lr
-X-Gm-Gg: AZFdTZeN3Dy9S+DE3wyr5gZdmK6nLEG17EApqh1Z/uVdMKB3twWqSOy/8BnntHtvrYv
-	wyFsi4JKyln1k4iqkd3/T1DYehLNs21YjyJjgKbs7d481q3A5chHS1RoxZSbsveim6DYL5dClNT
-	DYbR1oiSlYCyAxvN/BSdm9ybfe6ycz22Pf3qFFySU3R3KJqvoTP+uBxKYyNgkijrCZzlbuKMlvp
-	lsMt+K339HNFCAft+2I30h4ZNalnULGARH7o9DZNxDyOwyHF2VjTjU2L6SVCuEUU9I3s/qkq4OI
-	yMXBKqk3WPdlIDK1l3ujk29yr4W8+r6++GwKt3scNGRxDcmeTuTrjO+EzqRX2vw+D6PzSdjdurU
-	1OxfQUcLZAXYMEtWdfLDxuni0aIFyZ1Q3PPlTGj/D3VKV7z45MtzRD72vBS3JBpDn2ioGAP48Qt
-	qVx7A4w7LaL0S79Yp1D2jaVNV+2DXI3UKVB26MAvwHftitZLcmlO9WEClegrylns7I+ulFHW8o6
-	dB5YJAjQ5jOza/Ox83Al3lW06PUDi+bCaJnuR0rIlXikk8SdV3vB1/021oX56JsyFgOdiVFAlQ8
-	M+jKcvxSZtk+njPEjf+SfS1RKML+vZGeNhKY/+Ro7h5rDTiES10ZMCwk6DrX7s+P/woy9/bqf5g
-	OMhFjEZDctM2BQ/n2L/ItRZgBGzpPwMWWAXH9a/599QqNyIfU
-X-Received: by 2002:a05:6372:a713:b0:3e2:2b76:bf20 with SMTP id adf61e73a8af0-4014d4579cdmr32024073637.51.1796091103851;
-        Mon, 30 Nov 2026 18:11:43 -0800 (PST)
+        bh=XnoKzSVzlyQjDIWXKGEqkJjsN99Il+mcSB2EaRFN3c8=;
+        b=pT7I2bPCP8qKqAemxHI7hv0Fg6INE5l+ICjbsorg+dW2XShAON8f24WypB3nAttQC1
+         uwaXrRBXbkm4bI0cCfMqdrRs7zNvtoffLGpCmRfcU9I8/QB3MG+2Pg9KMGcGemm/ZZdY
+         iL8xJ+VJL7VDgz3ls05BDjk7xwU4JfOhV6uJRDtNK+On02ZzruULjj6iXj5Pw86Ksdqg
+         SwSLDXu/4xIetwjq/R1219UEfL4IchMEL1J6JhxbjsxBMVzZ0M3mSRqtICHtmz5TLhAa
+         oLo7LBpsXBc2F1bl6NnAgf8z3+vxGOHF+rMIfGN+4IN4C6Q6DLNV/5pWYx6QzGWjdPe1
+         MAvQ==
+X-Gm-Message-State: APuU4Z/OAHiev4Q5ugiYI414s6ASLG1dtq6t+PBTPGmHteE/xZGMBDBi
+	XxGb+YYRecrjiZUFb+DHiIkemkGQIyJpO8NR68hLUHKoAT08srYNXX/KO+Ld9oqkploUpVOVtbo
+	CglYi
+X-Gm-Gg: AZFdTZfJEPfPFHUKJwRGFnZFqXe0rvuvfp1GBXp/skZ9cPuFmX9Xll2weo2X1vuPWJ7
+	oHCy3A78FMdLKBH287XnkDpfXlzcD54pcI9/861J2GP6tueibr90ZR4yGGfS18l4Ga5PqiRz+js
+	rt16ak9QUi4F0ZzczIpqomhExAB52PDo5A8ofcNHvkDmoUVz3c7+FN5fomVOvn0ZHfEuhTGCQur
+	3jqmksaBXQzfyyY46zUz0XXK1f9YfTAQ8UZ80ofe+5B4Bag1q24ICxnz+4pQYPbLwTMM0qbYtjf
+	lp5BwU6DLwW2iqIS5O1XZ3lX+T/4bad5ym8ydfToMwdQb8QIXHU+/kqCEwBkKiFJHVJgoJe3Pp7
+	F6v8TZbTYBIRQxBe+6e38kdsjFSgj8Y5yGMyZUbnmCl6X6hd4I13CEdcI4vkbvBNh36rlffBgNu
+	2CDp6pfZ/imlyn6Yr/ccEiQZ/3ZO22IxHoe10cjJOjnQ0DiuVc/Xi9OapZsnSMbra3lkZ/hk7ph
+	evm6TFmGqEvhso3yU0351iUkmXBWgdvUr6ez+Tm2oXUg7aJxJzeqAE3X8IRo4mKvFDRsOp2KHck
+	n0k0R+46FAKRSHefn3jIpsy/SO3ruI6GPNIpKsVvnNR8cxpFnl3G/ifY84TKSAGniov5HUV+dJ8
+	yJMIrVWeSt87FAdRtscyzkdgOA7g=
+X-Received: by 2002:a05:6300:614a:b0:3d3:ae1f:d7f8 with SMTP id adf61e73a8af0-4014cb3ef9cmr38667715637.24.1796091105916;
+        Mon, 30 Nov 2026 18:11:45 -0800 (PST)
 Return-Path: <tim.orling@konsulko.com>
 Received: from thetis.home.local ([2606:c800:6024:2000:862d:8947:aa7d:fb9c])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdea2aed207sm12556789a12.11.2026.11.30.18.11.43
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cdea2aed207sm12556789a12.11.2026.11.30.18.11.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 18:11:43 -0800 (PST)
+        Mon, 30 Nov 2026 18:11:45 -0800 (PST)
 From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [meta-perl][PATCH 1/5] libcurses-perl: link Curses.so against ncurses
-Date: Mon, 30 Nov 2026 18:11:12 -0800
-Message-ID: <20261201021139.2312947-2-tim.orling@konsulko.com>
+Subject: [meta-oe][PATCH 2/5] libpcsc-perl: add pcsc-lite-lib to RDEPENDS
+Date: Mon, 30 Nov 2026 18:11:13 -0800
+Message-ID: <20261201021139.2312947-3-tim.orling@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201021139.2312947-1-tim.orling@konsulko.com>
 References: <20261201021139.2312947-1-tim.orling@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 02:11:45 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133647
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 02:11:54 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133648
 Content-Type: text/plain; charset="utf-8"
 
-LIBS=-L${STAGING_LIBDIR} in EXTRA_CPANFLAGS replaces the libraries that
-Makefile.PL picks, so Curses.so is not linked against ncurses and fails
-to load on target:
+Chipcard::PCSC loads libpcsclite.so.1 with dlopen() when the module is
+loaded, so the package gets no shared library dependency on it, and
+without pcsc-lite-lib installed the module fails with:
 
-  Curses.so: undefined symbol: curscr
-
-Makefile.PL also picks the library by looking at the host's
-/usr/include. Set CURSES_LIBTYPE, CURSES_CFLAGS and CURSES_LDFLAGS
-instead, which Makefile.PL reads, using ncursesw unless ENABLE_WIDEC is
-disabled, as the musl CFLAGS already do.
+  Failed to load PCSC library
 
 AI-Generated: Uses Claude Code (Claude Opus 5.5)
 Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 ---
- meta-perl/recipes-perl/libcurses/libcurses-perl_1.46.bb | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ meta-oe/recipes-devtools/perl/libpcsc-perl_1.4.15.bb | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/meta-perl/recipes-perl/libcurses/libcurses-perl_1.46.bb b/meta-perl/recipes-perl/libcurses/libcurses-perl_1.46.bb
-index e2cc901d5e..315e1a6e49 100644
---- a/meta-perl/recipes-perl/libcurses/libcurses-perl_1.46.bb
-+++ b/meta-perl/recipes-perl/libcurses/libcurses-perl_1.46.bb
-@@ -17,7 +17,14 @@ SRC_URI[sha256sum] = "9631d6e3e2859c85913d8b8724f61fbebb9e932e9e50aa0493a4e02766
+diff --git a/meta-oe/recipes-devtools/perl/libpcsc-perl_1.4.15.bb b/meta-oe/recipes-devtools/perl/libpcsc-perl_1.4.15.bb
+index 3a2651efa3..cb10ad0d98 100644
+--- a/meta-oe/recipes-devtools/perl/libpcsc-perl_1.4.15.bb
++++ b/meta-oe/recipes-devtools/perl/libpcsc-perl_1.4.15.bb
+@@ -19,6 +19,7 @@ inherit cpan pkgconfig
  
- S = "${UNPACKDIR}/Curses-${PV}"
+ DEPENDS += "pcsc-lite"
  
--EXTRA_CPANFLAGS = "INC=-I${STAGING_INCDIR} LIBS=-L${STAGING_LIBDIR} TEST_SYMS_OPTS=-v"
-+EXTRA_CPANFLAGS = "TEST_SYMS_OPTS=-v"
-+
-+# Tell Makefile.PL which library to link, instead of letting it look in
-+# the host /usr/include
-+CURSES_LIBTYPE = "${@'ncursesw' if bb.utils.to_boolean((d.getVar('ENABLE_WIDEC') or 'True')) else 'ncurses'}"
-+export CURSES_LIBTYPE
-+export CURSES_CFLAGS = "-I${STAGING_INCDIR}"
-+export CURSES_LDFLAGS = "-L${STAGING_LIBDIR} -l${CURSES_LIBTYPE}"
+-RDEPENDS:${PN} += "perl-module-carp perl-module-dynaloader"
++# Chipcard::PCSC dlopen()s libpcsclite.so.1
++RDEPENDS:${PN} += "pcsc-lite-lib perl-module-carp perl-module-dynaloader"
  
- # enable NCURSES_WIDECHAR=1 only if ENABLE_WIDEC has not been explicitly disabled (e.g. by the distro config).
- # When compiling against the ncurses library, NCURSES_WIDECHAR needs to explicitly set to 0 in this case.
+ BBCLASSEXTEND = "native"
 -- 
 2.47.3
 
