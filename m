@@ -1,133 +1,120 @@
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3041.1796092672021816194
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3042.1796092673795023209
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 18:37:52 -0800
+ Mon, 30 Nov 2026 18:37:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=TDi0XJju;
- spf=pass (domain: konsulko.com, ip: 209.85.210.170, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a0880a46e7so6643105b3a.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 18:37:51 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=cUJ72JrF;
+ spf=pass (domain: konsulko.com, ip: 209.85.215.177, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cddc250d815so4283713a12.2
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 18:37:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796092671; x=1796697471; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=P+Pe3f2dUuQoZbXAhlcf0WUw8FlwOwrIKQy2XZl8XlE=;
-        b=TDi0XJjuD+1VWSpRT2Z99kTJhZSWy4oampuYrMIkJy7kGqBXRW44mJ5UU2ePVzjE2U
-         8QydQJXVbL1KXbUWLDEgBRMPS28uUVSeeEnjrHNi1oNtriQBvvJgdU38fG4HMyPEWGrj
-         2TwsxUj5kMezoYvpWiR6q/cFk/xq0EIiVsapM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796092671; x=1796697471;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=konsulko.com; s=google; t=1796092673; x=1796697473; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=P+Pe3f2dUuQoZbXAhlcf0WUw8FlwOwrIKQy2XZl8XlE=;
-        b=L9Gb5ZhrZGM3rPSXk9BXFev7iwanRQD+OpUsVUIubrAnkYYEUDB4TVYW4JX39uDA5q
-         gHdcDNWCR5pA4SncrTSUmZ6YEQaPAtfbUElELt6uLhP6nJy8v2OctntjnU34y8A5tL9M
-         m6s/Q2puoncD2cNuPOxiqvqkDBm9cUr4zXsze73VAPrQavLZPSbgEMRNoldggHa2ni0s
-         WW+d+CmlQh+CxtkhKsYi9byfhz4TyGGYLbdnnSM51ZIC9zvALbh2YB6dzgUEUdjoNMtR
-         ysD+b9Nj+fYcwU9ydkS/WzhpgO/ddQ8DLJJ9uMbeN3Jgq24EIn7DLqLPYpAJBb9L4iKV
-         Gkhg==
-X-Gm-Message-State: APuU4Z/ZqLZZyRPo4aHDpfvFtmD+OrNGE/HfCPa52DDXcVLOTAbnyaO6
-	jLH5mbvByQxb0lU8kppFVAQ0WCF8FUS8HddnyKAt68MZoKBgX/+daw5oBdRibT4UODc63DQyeht
-	JFNK7
-X-Gm-Gg: AZFdTZfEgQXyoAwb4DJnpAXIR1sJEAUCY9lOyFYo55YwYWLIuVQBHvWn3M7ZXqouLe8
-	EJZxfdqjoURWDuePIv54IVqL4n26i0qOG2lkxB0hlr7CG/IVHv/LLICoe5O6UInebW28zdMcv4e
-	MRDviBBaXh+6cDIfZRv3aWHOJa7euJaf8uccElRjZcP1qcjjPFZX68hXeoRkxU55D9zLD5uPweN
-	M/dQfwJPCa+YYugr/bdgdz3liFfhl35OTNp+6ItJOVs37rp6wz1dIuzEkGLTIArWPdGgaY8p1bl
-	D9MfS2dtosu3TvJZBBanf9KznZZFNsP1ulN5l+vMqJk5KjLwqahsZg08CBnxoxCsis5w6pljUqb
-	SQxaLw9yw9nJ9s8RN4uTuSKl2iNtUVyU7cpKMq7oerplEq/4XZdq4qe4+2ZpM6Gu6XERVI6q3zM
-	q3DvlCWUzGcFJyUUGI8JPMYz1mn0WvW/0ftWnrIvs18cCk7tPvHbJ8Kk5S2TbUBkVjqBd5rIu3P
-	cZvjs+gVQayBeO1FNOV7qz0gQkZRAppPbRtZzwdW9mgC5DyWUiwwCiVg+yzbqgufTVZzZeDDkMz
-	XKEGUVX2c2nHjNYmkZh62HHm6SqzXDRueLd2cOC3UO5+VwnqJ4Qx6R8oDQxpHDDsuzvsoxds0Nv
-	TRUakYuQZt/Ua/gMqntFcLZfVHkY=
-X-Received: by 2002:a05:6a20:88aa:b0:40a:4b3f:4d68 with SMTP id adf61e73a8af0-40a4b4ed82emr8472943637.12.1796092671376;
-        Mon, 30 Nov 2026 18:37:51 -0800 (PST)
+        bh=SD+/0MtG9jk6lellpQvDaZa/5wVLukjNcw9Y33oK1n4=;
+        b=cUJ72JrFzaFJKFXHeeaYE69jy8DzbFeeX9urjeVA13XPz60fWF5N6gByNp6oQT2aCg
+         8xK346jJBG4yEZ5JfHsKf1y6FwNZkVudpcCI3mKUpLIySsz+r2f5D7yCg54nI4VYpFpd
+         cjuvfQFCZUoDJYX3iw0QVN3cn9d6uDdTgC6h0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796092673; x=1796697473;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SD+/0MtG9jk6lellpQvDaZa/5wVLukjNcw9Y33oK1n4=;
+        b=OxodsK7vzdaFTCUy3S3pSWmalDytNvRzliu3ATA2B8zLFMfeeGTMryb6zbdqOndf2z
+         A3rhL/bkRq3REOWz2ACAjVxj7pVNqcZXxSwyAhXFprjuCBhf7/YKwPwPE/XAUN5AXHch
+         OtbTFVggnGFvMbPj87m7/+LK4abudF8yUd7AkfdemlL+XYxyhbgIbMrTqodL+LQFkdbQ
+         47b78l+eCWwNXaakrT8TTKHICG+pyW0M3YeJM01FM+ROfQXwJZQe8QXHH1T9GTjFRds8
+         22TbwKZJgAhwuPXnRyz90x9B38M7cH6mbnKGJBlHlYq2Zhw17mt8Y1fPTK9+BRSiQ28B
+         EDPg==
+X-Gm-Message-State: APuU4Z+A5PD6Z33VI4CZaJP+ITBJLOlqiCbVyvMx1Ii33ym5nuEiMFQj
+	GPlTJUwKMfg1Sd/OKSzTgmp7pUyTKMB8l/liz/hGWGzMtOwvAexvHFbLv5M4DhxjxsYZmkKUy8W
+	j09ED
+X-Gm-Gg: AZFdTZe6R8vIHI1QiRHQppcUudCq9Hieoix6M9ZvExydu7qROaT7bmlhw1H58ufhhiU
+	ImO5A76EU3iCCPCNyc6i/Rp5BUSMKSU17hAo+HPpaXxFcFiSbSt/9xXfyvRScqHtiMByFPdsI57
+	hKDGQzcxTmwKbLYPxpxk2nq+22VUqkV++7xAAt1tiugXnyWoijjKyyi4Qbrv8O8RheGcq+pmXNl
+	fC9tOi/2OfPJxDx7s+FhDNMNBeOVakHRxcKPSM66fzB4gnIMeI3fs9Bp0kHuuEdbHnrrcYHmP0M
+	GPLPCmTx+KAO7mjJsIUAJbWsVp+TyWPli3tTpzn1hM/dsGs/OcKxploNE4rBa4COqqs3VPWkvEm
+	EueISEFmJ04nkwz3wTe590i+bbZI0XqOd8XOXqO+gCfkP6ebAbprR2Du4ONJbMezXYp6/3rwdaM
+	lKATZHazVtcQeToRKU2Oh1qkPGEy4CdLehO72QCMRJSt+MurKHFhF/OG3aM/Epp+u9u2SA6zv+T
+	A3L6Sqzd1Hb2p7bP0vf4T3U2okMm/+QRD0dZHmXOJ0mDat5GvNC2Z+QKf0LaoC6+t/iQlp3bZtB
+	RYbiUpe3h485b7GsWUqE6MzF13ry+fOySGRIkqq0M18kDH4+/d4Q0TOnPWT9WRvHeswpCJncdyO
+	DlxcsbGsju2WyiDk5S6eMkX20Mhk=
+X-Received: by 2002:a05:6a20:7d8b:b0:3eb:a7ca:4d71 with SMTP id adf61e73a8af0-4014e0636damr47035599637.43.1796092673087;
+        Mon, 30 Nov 2026 18:37:53 -0800 (PST)
 Return-Path: <tim.orling@konsulko.com>
 Received: from thetis.home.local ([2606:c800:6024:2000:862d:8947:aa7d:fb9c])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4aca2sm18806217b3a.32.2026.11.30.18.37.50
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4aca2sm18806217b3a.32.2026.11.30.18.37.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 18:37:51 -0800 (PST)
+        Mon, 30 Nov 2026 18:37:52 -0800 (PST)
 From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [meta-perl][PATCH 1/2] libsub-quote-perl: add recipe
-Date: Mon, 30 Nov 2026 18:37:41 -0800
-Message-ID: <20261201023749.2889164-1-tim.orling@konsulko.com>
+Subject: [meta-perl][PATCH 2/2] libmoo-perl: fix missing Sub::Quote and Carp::Heavy
+Date: Mon, 30 Nov 2026 18:37:42 -0800
+Message-ID: <20261201023749.2889164-2-tim.orling@konsulko.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201023749.2889164-1-tim.orling@konsulko.com>
+References: <20261201023749.2889164-1-tim.orling@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 02:37:58 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133684
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133685
 Content-Type: text/plain; charset="utf-8"
 
-Sub::Quote and Sub::Defer were split out of Moo into the Sub-Quote
-distribution, and Moo needs them to generate accessors and constructors.
-Add a recipe for Sub-Quote 2.006008, with a ptest.
+Moo no longer ships Sub::Quote and Sub::Defer, but the recipe still
+lists libsub-quote-perl and libsub-defer-perl in RPROVIDES, so nothing
+installs them. Any class with a "has" attribute then fails with
+"Can't locate Sub/Quote.pm". Method::Generate::Constructor also uses
+Carp::Heavy, which nothing in RDEPENDS pulls in.
 
-The ptest passes on qemux86-64 (15 pass), so add it to
-PTESTS_FAST_META_PERL.
+Drop the stale RPROVIDES and add libsub-quote-perl and
+perl-module-carp-heavy to RDEPENDS. Tested on qemux86-64 with a Moo
+class with default and required attributes.
+
+While here, use single quotes instead of escaped double quotes in
+DESCRIPTION. oelint-adv's multilineident rule crashes on escaped
+quotes in the first line of a multi-line value.
 
 AI-Generated: Uses Claude Code (Claude Opus 5.5)
 Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 ---
- .../include/ptest-packagelists-meta-perl.inc  |  1 +
- .../libsub/libsub-quote-perl_2.006008.bb      | 34 +++++++++++++++++++
- 2 files changed, 35 insertions(+)
- create mode 100644 meta-perl/recipes-perl/libsub/libsub-quote-perl_2.006008.bb
+ meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/meta-perl/conf/include/ptest-packagelists-meta-perl.inc b/meta-perl/conf/include/ptest-packagelists-meta-perl.inc
-index 8a97fb2a4a..dc699f0ba5 100644
---- a/meta-perl/conf/include/ptest-packagelists-meta-perl.inc
-+++ b/meta-perl/conf/include/ptest-packagelists-meta-perl.inc
-@@ -32,6 +32,7 @@ PTESTS_FAST_META_PERL = "\
-     libnet-ldap-perl \
-     libnet-ssleay-perl \
-     libstrictures-perl \
-+    libsub-quote-perl \
-     libsub-uplevel-perl \
-     libterm-readkey-perl \
-     libtest-deep-perl \
-diff --git a/meta-perl/recipes-perl/libsub/libsub-quote-perl_2.006008.bb b/meta-perl/recipes-perl/libsub/libsub-quote-perl_2.006008.bb
-new file mode 100644
-index 0000000000..dc1a3ef34f
---- /dev/null
-+++ b/meta-perl/recipes-perl/libsub/libsub-quote-perl_2.006008.bb
-@@ -0,0 +1,34 @@
-+SUMMARY = "Sub::Quote - Efficient generation of subroutines via string eval"
-+DESCRIPTION = "Sub::Quote provides an efficient way to generate subroutines \
-+from strings of code, and Sub::Defer allows deferring the generation of a \
-+subroutine until it is first called. Moo uses both to generate accessors \
-+and constructors."
-+HOMEPAGE = "https://metacpan.org/dist/Sub-Quote"
-+SECTION = "libs"
-+
-+LICENSE = "Artistic-1.0 OR GPL-1.0-or-later"
-+LIC_FILES_CHKSUM = "file://LICENSE;md5=cbfad6e324ce5ceae2608874ddea0133"
-+
-+SRC_URI = "${CPAN_MIRROR}/authors/id/H/HA/HAARG/Sub-Quote-${PV}.tar.gz"
-+SRC_URI[sha256sum] = "94bebd500af55762e83ea2f2bc594d87af828072370c7110c60c238a800d15b2"
-+
-+S = "${UNPACKDIR}/Sub-Quote-${PV}"
-+
-+inherit cpan ptest-perl
-+
-+RDEPENDS:${PN} += "\
-+    perl-module-b \
-+    perl-module-carp \
-+    perl-module-exporter \
-+    perl-module-scalar-util \
-+    perl-module-sub-util \
-+"
-+
-+RDEPENDS:${PN}-ptest += "\
-+    perl-module-lib \
-+    perl-module-test-more \
-+    perl-module-threads \
-+    perl-module-utf8 \
-+"
-+
-+BBCLASSEXTEND = "native"
+diff --git a/meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb b/meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb
+index cd1343f82f..80434436b4 100644
+--- a/meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb
++++ b/meta-perl/recipes-perl/libmoo/libmoo-perl_2.005005.bb
+@@ -1,6 +1,6 @@
+ SUMMARY = "Moo - Minimalist Object Orientation (with Moose compatibility)"
+-DESCRIPTION = "This module us an extremely light-weight subset of \"Moose\" \
+-optimised for rapid startup and \"pay only for what you use\"."
++DESCRIPTION = "This module us an extremely light-weight subset of 'Moose' \
++optimised for rapid startup and 'pay only for what you use'."
+ 
+ SECTION = "libs"
+ 
+@@ -20,6 +20,8 @@ RDEPENDS:${PN} = " libclass-method-modifiers-perl \
+                    libdevel-globaldestruction-perl \
+                    libmodule-runtime-perl \
+                    librole-tiny-perl \
++                   libsub-quote-perl \
++                   perl-module-carp-heavy \
+                    perl-module-constant \
+                    perl-module-exporter \
+                    perl-module-mro \
+@@ -36,8 +38,6 @@ RPROVIDES:${PN} = " libmethod-inliner-perl \
+                     libmoo-handlemoose-fakemetaclass-perl \
+                     libmoo-object-perl \
+                     libmoo-role-perl \
+-                    libsub-defer-perl \
+-                    libsub-quote-perl \
+ "
+ 
+ BBCLASSEXTEND = "native"
 -- 
 2.47.3
 
