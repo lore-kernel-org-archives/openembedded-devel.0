@@ -1,89 +1,85 @@
 Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3955.1796096708236710961
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3956.1796096709028190060
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 19:45:08 -0800
+ Mon, 30 Nov 2026 19:45:09 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=dQDvZC9C;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=wTQTU1Aq;
  spf=pass (domain: gmail.com, ip: 74.125.82.178, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-380c28f9e35so12126149eec.1
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3282db206d3so4011959eec.0
         for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 19:45:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796096707; x=1796701507; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796096708; x=1796701508; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sfWiWWolVpDh1IPF+7qOjPNxrB4rs81+uh+JiKL9BQ8=;
-        b=dQDvZC9C0qmiE2gZvWDCev7JAH/1V/DFDtEBOOTHmjE3jaGTHw8x1XUsYkAkGQEORd
-         g9AOsXu7SCTGdENwHlSF+abXd6kSKPVEYSBnaztj1pvqbX1c22PQJKOi2O4TmJgVUbM+
-         OlVKYiSL5mJQIZSdeB1q8rqaYrjQR7XKBBbnHiGU6EUrcwiTgk8TswHbmTDzeIeNlPwX
-         0NtU2DUHka322f2PJgTgRk1NFF3R5TFi15xq+FpYOl/4wlA1DzuZOTVzzkiP8BwD2KBK
-         6GGXvBMlRv0NgQR8QmA5JNJ6AUSzj1PBeTO1GBkpi5kQGSZ5nfEmYzxbVLbXr9n6Fa1S
-         yJYg==
+        bh=ugdgMVg23d2z18tScgekNyubipB/+AYlaExs2X/K7nM=;
+        b=wTQTU1Aqb+NaweBiW3TPQj2/Ou0PWherqwrngQDeJffRHgjK1zVVglnPX5O1NnJljL
+         AxXIFOjS7cn88ZVvWGqEpBcbHoTr+RA6sISmNmk+L4jKvKPATyckG8AgbrI8lm3afTKy
+         Lq6An4QNPjLJ1HSHA+ImWFeynU1ULxWGCPB8oaSHh6JWbyaFpcyWuSY0cTLtHl/Xgiyf
+         mpJ/55EDzNxmWaPmvIQFi4ICLhhQJ/iv+IHh4c9s1F3z1kXUXldrRiRLxTtKfTOa8k/+
+         W64N+JfRnq/rgCduaA8r7vHxNRbt/V4UyOq02E39hxGSFTSa/L0NIrhWiXpFlPBhLdl3
+         nM2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796096707; x=1796701507;
+        d=1e100.net; s=20260707; t=1796096708; x=1796701508;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sfWiWWolVpDh1IPF+7qOjPNxrB4rs81+uh+JiKL9BQ8=;
-        b=x69Vp9PH8HbzD4QofX50D1THDfZhOTO09ZL0+w9prQeFwERLTzl9vA+ZYDhAIwLDoH
-         pLV8BLzZSaeIxwpTfeCPfvzvMKKd6sStwChEPdwIR/UJLS4M8yRaQYtyuL/dSY97mONy
-         KQqruAUGfXDGIlHN+fJtzc+GW2vKK/9b6HZ9fhGPdx+5qCK/V0Feracm/tXwkw0LAzSZ
-         ZDYQyOoCQTztJHn3mrSRJRCm7drdnkR111pVb6eNs78wqbbuo4BgyKRgtF/3VejRECvc
-         Bxv3wxZXCWMeePv3P142IwdHMbUT/LgrAGKyqZYLLvQ9E6Rqb/DE4uvf4KtHuWcVYf4e
-         uv/Q==
-X-Gm-Message-State: APuU4Z8yJ0MbSBELbOtt0DGeEwiuy2gv+1v/whMVLdVUOxiZsQ5Q7q3g
-	hSK9prQ7EDPBLGjW8kNTrspTUv67xOEPNJ1zCvzG5/yCfj1Ne2GJL/kb
-X-Gm-Gg: AZFdTZdO7w6ttFwt4zT9KqWGsusow6z0Q/v6PvTDTN3ZYjKeBezstzo/bqeXFqGF9wY
-	R73p9jqlAk2+NWc/1Gyld4rmoloyIe/Q65C62jlvss9EXaOcEN+0fTWWj8c+/891Aht3q59U7Iq
-	gp6zPpJdGwEwlL5wEe4UyF+0YsRHTUBicBRPyF68+oJIJDNALMFzUfSetX3ACWJ9o2GfXTPTPpe
-	/gIm5ijLAHdk92cD5FgE4uREC+cK6rMHOYINtLzoICjZ1PcQfjoaW9jIXbr2anlbua8wCv7VFc9
-	5zyD2YBtp+Hos1NFCi1ujRfOC7x5s78X4+GSUi2eXbYcVUsIjgqIPHeVrDZM51kaDJHoKrWucLg
-	TgRTZSyQ0elGtlAT+cRQDHqLv1Z9upEe/VyYXnn/ihs4Y6qHV9fKA45bACZT0ablcGrAK6yIeW1
-	Do+1cYLHcYN6t70V0xPT3QjuGKyR3h56+HRO0+wDhhrFbiHllNlQfPJ9yyvUWp3xr1MfQRhUfcr
-	bajepvtQiDPJKhv2YMxyTLxmoZ7wziCtXt5vBYd9Sw62rrLa8+RqI8fOZQHnqVzDekpq3oGLnuK
-	m/Bnhl5gUO8uItLAwkgvyiolXRzKaqn7QAIBJnXGlolqvUD8e7mbteKATbKNyPafXk3EWKucXfd
-	GskUsG6gBsWLDeEMaVrhQRfZbNZb2InYN33jcSiqAN64wGE110AT/LARKwbvP8t1HC7NVi7hlqT
-	I1gubSE1f/AuI2PazAEp9GSjMlJyNfh9jeGPGO98Wy1O4MLxbg/jJXxO4imobwyHpNU3PLgvLyO
-	7MidU7k6uFaybSH0jmtEYNPNjVjh3hkir/IffpCUxm7nHVVNDP4Iqpwm3RwpVRJIgJpAKZDTtv9
-	R98p
-X-Received: by 2002:a05:7301:7309:b0:382:2ae3:b1d0 with SMTP id 5a478bee46e88-384b3e788a3mr35179015eec.13.1796096707358;
-        Mon, 30 Nov 2026 19:45:07 -0800 (PST)
+        bh=ugdgMVg23d2z18tScgekNyubipB/+AYlaExs2X/K7nM=;
+        b=Xe1aWExhcZoliU39DSYndlhRLKLfwPHFKSQcvGAfk6GRFuXstUItQCu8OZGEa0nUOw
+         osM5fAXEjcLMV87ipmzGtjnQDFar5RdyP5K/hbhJjxuh6ABmpdBVOV3ll3Q4kJEz4qJu
+         BUIwc0b7q+j5nsaLaQLmz+RS76QXa/8a5DfZcNnvRUakiyPCTdT2Th2+OHv5yTwvzOa3
+         jBLnlxrgt380JFViNillQKtq1cW7NOUL7Pmhy3n83fwYN3DMrJm+PjgW4qHE1Q45vg3I
+         YciJWjRUXPEb4AaM3TBFlEBIlAfb5pJysJmU10LOajzlawC/kL+lgIWdfi7Y4rIrouwh
+         otOQ==
+X-Gm-Message-State: APuU4Z+jLPGR/oDoV9agjklVmc79TLKu0jsZhhWs1gbUQQC+dvC8YZKT
+	RDKLY4Koe+MovGPaeX9iMgnCaPmHjJWlx/iXFkRV36hrnBqEcpIBdETmMTFQ3KQp
+X-Gm-Gg: AZFdTZdYC4+zOkjeYApmNe12tu6KtpOnWYPQauWg/BLaL/hni+/btl+9JpGkA3PYAlJ
+	YzJ1PfqO3L1jlfjRtczLP96Z6dCAf6FPuZOU9H8p/4tYgZ8wnZV57aDBQFK0Ei2DKtA/8jrf6sQ
+	HvL4BelLrP2mzspra+532EjiOlnOE5RjRJW2KrXwr2qxooLgI+dN9lHn2zt8OMA3+3in8FMZiKs
+	04r3XR6Z2mLenuukBxJk5pVDWg2Fvo7Kv0QPcuM82+bAp+uPK0cJ2LF96lnOM7iXwtEpM3ci6ZK
+	/1D/aVlOEI0ZcAlLJ/xtzbQteyszjjUKn8y8cz95f1GIl3gxwngR5VdJfFZzJf8A5xlE/enFVRj
+	gDchRjCgtiiWv/sFMWSJQ6hdcYLB27WaUDJg0xCEy4ty81wvKT+daStA6MWY2Kt2SsApLTWUJjf
+	ryRyWWAhhLkT46P9mpuyr7yYYa9zzJcZ+QnNdb7SP8p7mnjbknYRV3bR5rmaZY5vnnu5NN8T9Ci
+	RLODifrzAti2Uob5Hz/GgY0OgPyMFlHJGlEiTSvxNJTnzBqOdbAM8cAyYKfmmwNII4JzQ82bqlu
+	2SRczZtazR8IMqmBQIipa/aNDo69qqhtodE1NmlaR7fBjI7MucxK6OKXZKQqeVV2t/l14u7xB53
+	Q57BcqK/A0IOoQI32ZZNPUuV6w4g13U3N9VZmW1t4h6/MJUpWdIh4XsB66oiA89+B4ZIwmRef8c
+	7zwOU0fHCBrEvU21GvKFRR7ObUWxGT5bZlKTtIP134C/2nfxSgHccjAJe1DTRDaZ4tlPs0H69LO
+	T9AAe3mCBAe52nBfBwNzCKUF0usnfmjjqCOdIqobT8+mfHn3/G+TbuSJlwRCggcXTyD+TGo7qoZ
+	ftB3
+X-Received: by 2002:a05:7301:4209:b0:369:fc93:eda5 with SMTP id 5a478bee46e88-3857054b988mr37954340eec.39.1796096708289;
+        Mon, 30 Nov 2026 19:45:08 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567ea2cc5sm94051483eec.29.2026.11.30.19.45.06
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567ea2cc5sm94051483eec.29.2026.11.30.19.45.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 19:45:06 -0800 (PST)
+        Mon, 30 Nov 2026 19:45:07 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: Tim Orling <tim.orling@konsulko.com>
 Cc: openembedded-devel@lists.openembedded.org
-Subject: Re: [meta-perl][PATCH 01/31] cpan-requirements-dynamic: add missing perl-module RDEPENDS
-Date: Mon, 30 Nov 2026 19:45:00 -0800
-Message-ID: <20261201034505.936445-1-khem.raj@oss.qualcomm.com>
+Subject: Re: [meta-perl][PATCH 09/31] libcrypt-openssl-guess-perl: add perl-module-english to RDEPENDS
+Date: Mon, 30 Nov 2026 19:45:01 -0800
+Message-ID: <20261201034505.936445-2-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201023529.2821291-2-tim.orling@konsulko.com>
-References: <20261201023529.2821291-1-tim.orling@konsulko.com> <20261201023529.2821291-2-tim.orling@konsulko.com>
+In-Reply-To: <20261201023529.2821291-10-tim.orling@konsulko.com>
+References: <20261201023529.2821291-1-tim.orling@konsulko.com> <20261201023529.2821291-10-tim.orling@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 03:45:10 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133688
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133689
 Content-Type: text/plain; charset="utf-8"
 
 On Mon, Nov 30, 2026 at 6:35 PM Tim Orling <tim.orling@konsulko.com> wrote:
-> +RDEPENDS:${PN} += "perl-module-carp perl-module-parse-cpan-meta"
+> +    perl-module-english \
 
-CPAN::Requirements::Dynamic requires IPC::Cmd, Perl::OSType and
-CPAN::Meta::Requirements::Range
+English.pm aliases *OS_ERROR and *ERRNO to *!, which makes perl load
+Errno:
 
-  require CPAN::Meta::Requirements::Range;   (version ranges)
-  require IPC::Cmd;                          (can_run)
-  require Perl::OSType;                      (is_os_type)
+  $ perl -e 'use English; print $INC{"Errno.pm"} ? "loaded\n" : "no\n"'
+  loaded
 
-so please add perl-module-ipc-cmd, perl-module-perl-ostype and the package
-that ships CPAN/Meta/Requirements/Range.pm.
-
-Loading each module on target does not catch require-at-call-time
-dependencies like these
+So with only this change the package still misses Errno. See my reply
+to 10/31; I think this belongs in perl-module-english itself.
 
 -Khem
