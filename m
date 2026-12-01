@@ -1,108 +1,106 @@
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.20592.1796156361631519536
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.21194.1796157118640554403
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 12:19:21 -0800
+ Tue, 01 Dec 2026 12:31:58 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Zgt1tSmX;
- spf=pass (domain: gmail.com, ip: 74.125.82.182, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386c71feeeaso9736051eec.0
-        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 12:19:21 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=Ff36mXOA;
+ spf=pass (domain: konsulko.com, ip: 209.85.221.43, mailfrom: leon.anavi@konsulko.com)
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2021013f8f.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 12:31:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796156361; x=1796761161; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1796157117; x=1796761917; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=hn8YdcIax76KHFTxRcAPawPLeXh8aStjDlcHk9ibM1I=;
-        b=Zgt1tSmX1k7dBoYI1xCb9fxM0QIX1jqKhSWbWWCGogx4hKJm+ZSH3a6jPI8qEILJL6
-         BuxSiEz8XGrK35X+sRA3XVJGS5y4BKUu2Aathg51Y9cCFFv4tvnT0W/pK0qd9Z/toTBv
-         PSDcxu6A8mjbQEB8Dk0FdAJZQHxGKJ8WrMN/fAalW7iSTm4O3wjcCd14wlh9KxNxdM8P
-         U4TmklalyPCj0QZzg//5VhL4JBt4RmfVcHWSpKTR1ycc6gO7xE5uZN5UDZ4wBVyIh58H
-         fd4XjRAQ80G8aKHX6M6g0wtlmsPGa5Wi62fv28ZTAuk5qbHpUCuLCpj/FJRFKi/wCXTX
-         u/Tg==
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=m6C5yUWR7x4a02PTLcxzjoQD+l0XvIYipV4C6Zv4+yE=;
+        b=Ff36mXOAeWDgnrEtv5zhO53pmWpRrZiad4ucRMzW0Alvj77ksmhXNOG7OuMB9x5YoI
+         OQmbkgcMm7iVaFoPxXLf4DITy/cSssYKe3aXj00iP5ZXfhd4Ob5EMpxtI415TxgFimuo
+         R/IO8V8tbERAgcxleAUmXLkhr4hJv9VtRoVYg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796156361; x=1796761161;
+        d=1e100.net; s=20260707; t=1796157117; x=1796761917;
         h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=hn8YdcIax76KHFTxRcAPawPLeXh8aStjDlcHk9ibM1I=;
-        b=XmryfKbd8r6r0oHOB1oV31iWjZZBfevcecKLGxhlo48k7vD5P5obkoYqXmFJREH64K
-         RR7Qe5JJFiXDLUzLZg6fAIfbQe3G+gzLgKJkyGMP7N5RkCqR9vr6phCUWPxXmp+Y9u3+
-         XkPMXUnxG4OZtm35ZTRxn/Q9sb8J5SxB3CeR5tS2tF0nrw1gJe4EDA1BmBvo37quLUNi
-         UpDbmbKlFxPqmBZo9/z5wMmG+xQ0S/8U5sWreOJFeZJrlb0cDpESsCDokUqeLsRIacrq
-         uSiALxvL823nDuubRtWC9TW26S5CjjM5D0fbObGyeo43UoaeUQdOdeHvUblwO3hJpUTc
-         3cmQ==
-X-Gm-Message-State: APuU4Z+nf+0I+765R+8pV84C+oEJEEWdpDvJgFEgkVEAZY2ka88XGvMf
-	O3kXCX7Q+UV3efmY9BkvG9TEU2XBjmojzwgGZJFLwKsyJuDmChxhYq9Wf7qP9fKW
-X-Gm-Gg: AZFdTZc3EfXxHfbUL65gICJ8PJnJhX9Is/1R1g8pCGx6LTDPfEVrZtyMK5YoQyMXXFu
-	mmPMOgs+vm1cgJr2jaiUb7AhvhoqpqIoHDymKkJYiyGgFQjTo73M6t7OpQ4iLkb7n3Vqqie5/Lt
-	WLiRjoy/LPk7DuBWavzQ2ef2YKvae2FZuZbZ7Uj1v8QfgfhxDGnj/RXMkxTb5CajrDc3IrWEroy
-	ZJStDcpLQoUCLQvy8hC6O+RvY/Et8pRQR/awSVfGLd3f9IplypLNrYvETw57qfqWXVeSMOXIbyF
-	Rpm+CutoDo9x98aTpZpOGLFfVsxInAqbV9rd3QzSvtponHp81s4D8sbL1v1LPDeVXjm+FZEyrZd
-	K2gSBI/2mQNE3iCoo9feCkyUSo2gOtrl8FbqsSlRCdRbuT6d3DbAPXb7fTskXM3vgIhkAf7B8Fi
-	5dUgrsEJ+3tWXPjBHwO4qXROhM9Vfd8cFJ9VYnFNAbzIKdbTB8GETs8yBXhBUNMXDEIyPoCYIYK
-	dwAa0DPHz9lij3f/TxvjogGzLDAdwG1GdKsxUNgp26mw1RTFtLJWH5oVD/ymvWAD32bniWPDjUM
-	VtT9iuRPWzG5MkcmPSq3dnThVSwdxQlpWqnR1cFSeTOScf4qOuRTN1KsUkwf3yFVtGwJNCM74XL
-	HgW9830TzbdeerWRSwnhfsphtzRvXVHuYFuhplJx692mgaIlntdp9YX+UsBb1cb0GzjOPI8GyHT
-	UzzRjsIDmKniiTjlmQnIc0jUehSZXf+OfqFQQX3NGd9/pKBjMWNuiK47/Ea5ml0qlmqiC/pxN6K
-	DwIUjoWr71wF2AIRhIOi5xPq9rkpGykRongBfkTZVx5CERokNvLpos0hoiObXcwfvdd0fDJoTd3
-	9sVG
-X-Received: by 2002:a05:7300:bf11:b0:368:7c2d:a612 with SMTP id 5a478bee46e88-3856fe59b16mr36964331eec.10.1796156360581;
-        Tue, 01 Dec 2026 12:19:20 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e96bdsm103932895eec.7.2026.12.01.12.19.19
-        for <openembedded-devel@lists.openembedded.org>
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=m6C5yUWR7x4a02PTLcxzjoQD+l0XvIYipV4C6Zv4+yE=;
+        b=ULRfjy3Fx9SebCjkr+x79lc1Adnm6OzB2NMRJ1gnw2+zMOFR+L2gD/XwCtB4OHlozz
+         Qbj/KQEw24RVGzOf2YYX7NkEw6FnnRw1+Q0UOcaKvzAKHmKifJHlwjQJszua7aq9XVec
+         DSOVAUzGhSWa87ShK0NIKqWFsUuKw9+c1MQPoCGlXWJlwGdNINDSWgf9JHlL5aRkdjMc
+         Z1dFRM+PKH8dDQpZY/nWC0gM/ZOns5kDbjdObSryT1sM7kt/vj4cDKkcSTtlQxPR1dYk
+         ItZz7Q/FkZoD2SNoYFdjh8KkjxSDLX4TX+ru/KyQ9vflcPEwCJuWs5aunaxRSW44BXsw
+         ePKw==
+X-Gm-Message-State: APuU4Z+H/oLapPy93SrA51CpVUfKnO3b7wpgBGx5CUSbC13n8T/HXDv5
+	gaj6dvfuiuvGYGBs76jUVqKkREglY9ogxjky2d9TeFwRxc8RTpJ3fYVgb8uNcanrLZjtjALvM4s
+	JiT16
+X-Gm-Gg: AZFdTZcwno3bxzw9/VYtp3T+DasQLrOskt0kYgII7WuxMtRbia6/Bwjcdc0dYN4Rwqd
+	OGemm15Ny+HpQUjSI1pbcjGUPFtN1fbP0dtmuaK7SyNWhRJvyeWxUgRNw0bfFpCcs8Ix/qVFwYV
+	Y6LEy+C23BkZ1e9x0GMWFzlWN5/DT7UTE9h6M53cnvxK7Er+J6EgfxQyD4kVdaO0kVGkHOWTCUf
+	S4M80CEyEqkqL7ZL8GnOEsbsKu4He5m+8bbuD9TJUnVY5MUkkcX7r1MK17vgg75NgEkTO0vhQF6
+	cBAlvKozECI3PP97YemjYddF4UdUUPPN+iMGZJJQxnICrXbK3l9FWckKtEX8YAjKylyIqjpz9ZF
+	TB33TjEz5bBED8wV5YH7vGxlRtcrPCg2v1Ilpg7WWeeEM2WB+htzKKqvTWy9RX+WH0yVVCTaURY
+	yfvmse3yVezS51k6oFe3XSoHEEokI80ivusdgrI4C5KlKpHmbxxn0/hptvyBBzhZPv+5XrF5I6e
+	6BXbWR3j29ysylpIrWYsqdtb3B5oiMIzjznY9PPAaeVUcQjRYlNl77p6NHE8hqc9Mp719BCOUKj
+	YtRQy6gGTZbDAjAmcfTGKqxinHFwDduvyF7eHotqP3pEkZdVJSt+rcO9fBMr2FEz9JYHEdIK0bI
+	XWS1023vqEZJpHyBQ3JSATS0tcxfocV4jw2vYdIZ3u82G7ArCKoTHVg==
+X-Received: by 2002:a05:6000:4b1e:b0:493:2eb8:e7fb with SMTP id ffacd0b85a97d-4abb6930039mr67527874f8f.41.1796157117015;
+        Tue, 01 Dec 2026 12:31:57 -0800 (PST)
+Return-Path: <leon.anavi@konsulko.com>
+Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110d56sm73312377f8f.40.2026.12.01.12.31.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:19:20 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+        Tue, 01 Dec 2026 12:31:56 -0800 (PST)
+From: Leon Anavi <leon.anavi@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH] pcp: Mark the libvalkey parallel build patch as submitted
-Date: Tue,  1 Dec 2026 12:19:18 -0800
-Message-ID: <20261201201918.148752-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201084556.2108816-1-khem.raj@oss.qualcomm.com>
-References: <20261201084556.2108816-1-khem.raj@oss.qualcomm.com>
+Cc: Leon Anavi <leon.anavi@konsulko.com>
+Subject: [meta-python][PATCH 06/18] python3-grpcio-reflection: Upgrade 1.85.4 -> 1.86.0
+Date: Tue,  1 Dec 2026 22:31:33 +0200
+Message-ID: <20261201203145.3954930-6-leon.anavi@konsulko.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261201203145.3954930-1-leon.anavi@konsulko.com>
+References: <20261201203145.3954930-1-leon.anavi@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 20:19:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133763
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 20:31:59 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133769
 Content-Type: text/plain; charset="utf-8"
 
-Sent upstream as https://github.com/performancecopilot/pcp/pull/2816.
-Use the subject of the upstream commit and sign off with the same
-address as the From: line.
+Upgrade to release 1.86.0 with the following Python changes:
 
-AI-Generated: Uses Claude Code
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+- Fix GIL deadlocks: Release GIL during
+  grpc_channel_destroy/grpc_shutdown in Channel close.
+- Fix ARM64 Windows compiler patching wit- setuptools 84.
+- Fix the ordering of status and details in
+  _NON_OK_CALL_REPRESENTATION.
+- Raise ValueError instead of crashing when credential factories
+  receive None.
+- Added Python API to retrieve library version of grpcio-status.
+- grpcio-tools , grpcio-observability: drop setuptools from
+  install_requires.
+- AIO Part 6 - Type Hints fixes and add Pyright for all aio files.
+- AIO Part 5 - Type Hints fixes and add Pyright for all aio files.
+
+Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
 ---
-Applies on top of "pcp: Fix parallel build race in vendored libvalkey".
+ ...reflection_1.85.4.bb => python3-grpcio-reflection_1.86.0.bb} | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-python/recipes-devtools/python/{python3-grpcio-reflection_1.85.4.bb => python3-grpcio-reflection_1.86.0.bb} (80%)
 
- ...ild-Make-vendored-objects-depend-on-their-symlinke.patch | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+diff --git a/meta-python/recipes-devtools/python/python3-grpcio-reflection_1.85.4.bb b/meta-python/recipes-devtools/python/python3-grpcio-reflection_1.86.0.bb
+similarity index 80%
+rename from meta-python/recipes-devtools/python/python3-grpcio-reflection_1.85.4.bb
+rename to meta-python/recipes-devtools/python/python3-grpcio-reflection_1.86.0.bb
+index 7ba5b56186..7da0160999 100644
+--- a/meta-python/recipes-devtools/python/python3-grpcio-reflection_1.85.4.bb
++++ b/meta-python/recipes-devtools/python/python3-grpcio-reflection_1.86.0.bb
+@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=fe8c552b7748e45c00ac55ac0257f6c9"
+ 
+ inherit pypi python_setuptools_build_meta
+ 
+-SRC_URI[sha256sum] = "f4704dc50f5d971ba27a11b35c79b0ee9d5f4ff6ced9f232502dcbbcdf4e7298"
++SRC_URI[sha256sum] = "aa88def5a822544ce85bc2112a10e1629fe8a0b6d98b2acf9831501a013fac8d"
+ 
+ DEPENDS += "python3-grpcio python3-wheel-native"
+ 
+-- 
+2.47.3
 
-diff --git a/meta-oe/recipes-support/pcp/pcp/0001-build-Make-vendored-objects-depend-on-their-symlinke.patch b/meta-oe/recipes-support/pcp/pcp/0001-build-Make-vendored-objects-depend-on-their-symlinke.patch
-index e12e4dd1c6..608d2cbc07 100644
---- a/meta-oe/recipes-support/pcp/pcp/0001-build-Make-vendored-objects-depend-on-their-symlinke.patch
-+++ b/meta-oe/recipes-support/pcp/pcp/0001-build-Make-vendored-objects-depend-on-their-symlinke.patch
-@@ -1,7 +1,7 @@
- From 80c93b77f2abba2fd63f04ee8902754d00cdfe39 Mon Sep 17 00:00:00 2001
- From: Khem Raj <khem.raj@oss.qualcomm.com>
- Date: Mon, 30 Nov 2026 23:28:21 -0800
--Subject: [PATCH] build: Make vendored objects depend on their symlinked
-+Subject: [PATCH] build: fix parallel make race for vendored libvalkey and inih
-  sources
- 
- libvalkey and libpcp_web symlink the vendored libvalkey and inih sources
-@@ -18,8 +18,8 @@ make an object can be compiled before the headers are linked:
- 
- Make $(OBJECTS) depend on the linked files instead.
- 
--Upstream-Status: Pending
--Signed-off-by: Khem Raj <raj.khem@gmail.com>
-+Upstream-Status: Submitted [https://github.com/performancecopilot/pcp/pull/2816]
-+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
- ---
-  src/libpcp_web/src/GNUmakefile | 2 +-
-  src/libvalkey/src/GNUmakefile  | 2 +-
