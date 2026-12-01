@@ -1,248 +1,231 @@
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8535.1796123326875659278
- for <openembedded-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 03:08:47 -0800
-Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=xS8UQjbo;
- spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: joaomarcos.costa@bootlin.com)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 94D04C2B9C6
-	for <openembedded-devel@lists.openembedded.org>; Tue,  1 Dec 2026 11:08:54 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1C386603CB;
-	Tue,  1 Dec 2026 11:08:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7EFED11EA1308;
-	Tue, 01 Dec 2026 12:08:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796123319; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=pFi09X5SapnwYwidRBNbUOAXggUFek1y/fuD74TM2xU=;
-	b=xS8UQjbou0rdTNI9prULj2xLwUhb59xc2fv4uY61/z72Vbu0/1S7SYEJdeSL+SBtvXWObn
-	xZykQzn/RmkhTI4XZY48OB2fEnnoWwCI/vh7E3QN3AutOyVVJWzFcdT40T7smXgko8SVjG
-	vqVNBeRVcU9fyPzxtUDUes72VAtvpFErvWIRxBc0/ycSJ/Ayi6UaKSDKqubiE9/Z7Zm/fF
-	ywqa6juwDDGEprnmICczdLaWg+axVLHOc2oiIUSoWjS28TwKfEipu5/IsLu/JSJD9YD/3T
-	WTUzahBcT+Uaz4fjgyuclcMfYs2nGzXRYwSP3PxOJ1OCxgCmHVqOj3GFyIjJ1A==
-From: "Joao Marcos Costa" <joaomarcos.costa@bootlin.com>
+Subject: Re: [meta-python][wrynose][PATCH 0/9] python3-filelock: Security fixes
 To: openembedded-devel@lists.openembedded.org
-Cc: thomas.petazzoni@bootlin.com,
-	anuj.mittal@oss.qualcomm.com,
-	=?UTF-8?q?Jo=C3=A3o=20Marcos=20Costa=20=28Schneider=20Electric=29?= <joaomarcos.costa@bootlin.com>
-Subject: [meta-webserver][scarthgap][PATCH] nginx: fix CVE-2026-92705
-Date: Tue,  1 Dec 2026 11:56:01 +0100
-Message-ID: <20261201105601.599279-1-joaomarcos.costa@bootlin.com>
-X-Mailer: git-send-email 2.55.0
+From: "Darsh Kelaiya -X (dkelaiya - E INFOCHIPS PRIVATE LIMITED at Cisco)" <dkelaiya@cisco.com>
+X-Originating-Location: Mumbai, Maharashtra, IN (151.186.177.21)
+X-Originating-Platform: Windows Edge 158
+User-Agent: GROUPS.IO Web Poster
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 04:00:05 -0800
+References: <20261111052938.3691463-1-dkelaiya@cisco.com> <CA+s=J=wgvEwwA9LFdkNsYAkJDzXsmOgRHQCF3LSLZNDwTKULeg@mail.gmail.com>
+In-Reply-To: <CA+s=J=wgvEwwA9LFdkNsYAkJDzXsmOgRHQCF3LSLZNDwTKULeg@mail.gmail.com>
+Message-ID: <1457096.1796126405891301219@lists.openembedded.org>
+Content-Type: multipart/alternative; boundary="JplfrtYlTXSvgLRBWmnT"
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 11:38:25 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133748
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 12:00:16 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133749
 
-The fix comes from the stable ('stable-1.30') branch [1], and
-CVE-2026-92705 is marked as Critical [2].
+--JplfrtYlTXSvgLRBWmnT
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Backport it to both 1.24.0 and 1.26.3 versions.
+Hi Anuj,
 
-[1] https://github.com/nginx/nginx/commit/587c47aed19ddec799eee953a388379=
-36e585b39
-[2] https://security-tracker.debian.org/tracker/CVE-2026-97205
+I checked the later vulnerabilities against the code actually imported. The=
+ backport avoids the arbitrary malformed-marker aging involved in CVE-2026-=
+112906 and the symlink-following restoration involved in CVE-2026-1129014. =
+For CVE-2026-112937 , the imported SQLite link-directory cleanup checks the=
+ directory inode and uses descriptor-relative os.rmdir, it does not use the=
+ vulnerable recursive deletion.
 
-Signed-off-by: Jo=C3=A3o Marcos Costa (Schneider Electric) <joaomarcos.co=
-sta@bootlin.com>
----
- .../nginx/files/CVE-2026-97205.patch          | 156 ++++++++++++++++++
- meta-webserver/recipes-httpd/nginx/nginx.inc  |   1 +
- 2 files changed, 157 insertions(+)
- create mode 100644 meta-webserver/recipes-httpd/nginx/files/CVE-2026-972=
-05.patch
+For testing, I applied all ten current source patches to the recipe=E2=80=
+=99s checksum-matched tarball in SRC_URI order without fuzz or rejects. On =
+native Python 3.14 with SQLite 3.51, 314 synchronous tests passed , 20 Wind=
+ows-only tests were skipped, and two async-marked tests were deselected. Th=
+e async modules were excluded because the available older async test harnes=
+s also times out on unpatched 3.25.2.
 
-diff --git a/meta-webserver/recipes-httpd/nginx/files/CVE-2026-97205.patc=
-h b/meta-webserver/recipes-httpd/nginx/files/CVE-2026-97205.patch
-new file mode 100644
-index 0000000000..d29e67e074
---- /dev/null
-+++ b/meta-webserver/recipes-httpd/nginx/files/CVE-2026-97205.patch
-@@ -0,0 +1,156 @@
-+From e0e871490fe4ec1df60659aab5f0d495da18cea7 Mon Sep 17 00:00:00 2001
-+From: Vadim Zhestikov <v.zhestikov@f5.com>
-+Date: Mon, 17 Aug 2026 09:19:46 -0700
-+Subject: [PATCH] Limited the number of pending operations per request
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=3DUTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+Each pending asynchronous operation holds a reference in
-+r->main->blocked, an 8-bit field, and the increments were not checked.
-+With 256 operations pending on a single request the counter wrapped to
-+zero, after which the request could be freed while those operations
-+still referenced its pool.  This is the same overflow that 4ec67cf86
-+addressed for r->main->count, and left unaddressed for r->main->blocked.
-+
-+Operations beyond the limit are now performed synchronously where a
-+synchronous path exists, and refused otherwise, so that the counter
-+cannot overflow.
-+
-+Reported by cyberlancer.
-+
-+CVE: CVE-2026-97205
-+Upstream-Status: Backport [https://github.com/nginx/nginx/commit/587c47a=
-ed19ddec799eee953a38837936e585b39]
-+
-+Signed-off-by: Jo=C3=A3o Marcos Costa <joaomarcos.costa@bootlin.com>
-+---
-+ src/http/ngx_http_copy_filter_module.c | 36 ++++++++++++++++++++++++++
-+ src/http/ngx_http_file_cache.c         | 12 +++++++--
-+ src/http/ngx_http_request.h            |  1 +
-+ src/http/ngx_http_upstream.c           |  6 +++++
-+ 4 files changed, 53 insertions(+), 2 deletions(-)
-+
-+diff --git a/src/http/ngx_http_copy_filter_module.c b/src/http/ngx_http_=
-copy_filter_module.c
-+index bd3028bc7..9ad953717 100644
-+--- a/src/http/ngx_http_copy_filter_module.c
-++++ b/src/http/ngx_http_copy_filter_module.c
-+@@ -87,6 +87,13 @@ ngx_http_copy_filter(ngx_http_request_t *r, ngx_chain=
-_t *in)
-+     ngx_output_chain_ctx_t       *ctx;
-+     ngx_http_core_loc_conf_t     *clcf;
-+     ngx_http_copy_filter_conf_t  *conf;
-++#if (NGX_HAVE_FILE_AIO)
-++    ngx_output_chain_aio_pt       aio_handler;
-++#endif
-++#if (NGX_THREADS)
-++    ngx_int_t                   (*thread_handler)(ngx_thread_task_t *ta=
-sk,
-++                                                  ngx_file_t *file);
-++#endif
-+=20
-+     c =3D r->connection;
-+=20
-+@@ -140,10 +147,39 @@ ngx_http_copy_filter(ngx_http_request_t *r, ngx_ch=
-ain_t *in)
-+=20
-+ #if (NGX_HAVE_FILE_AIO || NGX_THREADS)
-+     ctx->aio =3D r->aio;
-++
-++#if (NGX_HAVE_FILE_AIO)
-++    aio_handler =3D ctx->aio_handler;
-++#endif
-++#if (NGX_THREADS)
-++    thread_handler =3D ctx->thread_handler;
-++#endif
-++
-++    /*
-++     * each pending operation holds a reference in r->main->blocked;
-++     * with the counter close to its limit the file is read
-++     * synchronously instead, so that it cannot overflow
-++     */
-++
-++    if (r->main->blocked >=3D NGX_HTTP_MAX_BLOCKED) {
-++#if (NGX_HAVE_FILE_AIO)
-++        ctx->aio_handler =3D NULL;
-++#endif
-++#if (NGX_THREADS)
-++        ctx->thread_handler =3D NULL;
-++#endif
-++    }
-+ #endif
-+=20
-+     rc =3D ngx_output_chain(ctx, in);
-+=20
-++#if (NGX_HAVE_FILE_AIO)
-++    ctx->aio_handler =3D aio_handler;
-++#endif
-++#if (NGX_THREADS)
-++    ctx->thread_handler =3D thread_handler;
-++#endif
-++
-+     if (ctx->in =3D=3D NULL) {
-+         r->buffered &=3D ~NGX_HTTP_COPY_BUFFERED;
-+=20
-+diff --git a/src/http/ngx_http_file_cache.c b/src/http/ngx_http_file_cac=
-he.c
-+index aa5fd1917..cc3900320 100644
-+--- a/src/http/ngx_http_file_cache.c
-++++ b/src/http/ngx_http_file_cache.c
-+@@ -440,6 +440,10 @@ ngx_http_file_cache_lock(ngx_http_request_t *r, ngx=
-_http_cache_t *c)
-+         return NGX_HTTP_CACHE_SCARCE;
-+     }
-+=20
-++    if (r->main->blocked >=3D NGX_HTTP_MAX_BLOCKED) {
-++        return NGX_HTTP_CACHE_SCARCE;
-++    }
-++
-+     c->waiting =3D 1;
-+=20
-+     if (c->wait_time =3D=3D 0) {
-+@@ -677,7 +681,9 @@ ngx_http_file_cache_aio_read(ngx_http_request_t *r, =
-ngx_http_cache_t *c)
-+=20
-+ #if (NGX_HAVE_FILE_AIO)
-+=20
-+-    if (clcf->aio =3D=3D NGX_HTTP_AIO_ON && ngx_file_aio) {
-++    if (clcf->aio =3D=3D NGX_HTTP_AIO_ON && ngx_file_aio
-++        && r->main->blocked < NGX_HTTP_MAX_BLOCKED)
-++    {
-+         n =3D ngx_file_aio_read(&c->file, c->buf->pos, c->body_start, 0=
-, r->pool);
-+=20
-+         if (n !=3D NGX_AGAIN) {
-+@@ -700,7 +706,9 @@ ngx_http_file_cache_aio_read(ngx_http_request_t *r, =
-ngx_http_cache_t *c)
-+=20
-+ #if (NGX_THREADS)
-+=20
-+-    if (clcf->aio =3D=3D NGX_HTTP_AIO_THREADS) {
-++    if (clcf->aio =3D=3D NGX_HTTP_AIO_THREADS
-++        && r->main->blocked < NGX_HTTP_MAX_BLOCKED)
-++    {
-+         c->file.thread_task =3D c->thread_task;
-+         c->file.thread_handler =3D ngx_http_cache_thread_handler;
-+         c->file.thread_ctx =3D r;
-+diff --git a/src/http/ngx_http_request.h b/src/http/ngx_http_request.h
-+index 8c9eed249..019166cf3 100644
-+--- a/src/http/ngx_http_request.h
-++++ b/src/http/ngx_http_request.h
-+@@ -11,6 +11,7 @@
-+=20
-+ #define NGX_HTTP_MAX_URI_CHANGES           10
-+ #define NGX_HTTP_MAX_SUBREQUESTS           50
-++#define NGX_HTTP_MAX_BLOCKED               250
-+=20
-+ /* must be 2^n */
-+ #define NGX_HTTP_LC_HEADER_LEN             32
-+diff --git a/src/http/ngx_http_upstream.c b/src/http/ngx_http_upstream.c
-+index 6c310d8ce..9b9906830 100644
-+--- a/src/http/ngx_http_upstream.c
-++++ b/src/http/ngx_http_upstream.c
-+@@ -3930,6 +3930,12 @@ ngx_http_upstream_thread_handler(ngx_thread_task_=
-t *task, ngx_file_t *file)
-+     task->event.data =3D r;
-+     task->event.handler =3D ngx_http_upstream_thread_event_handler;
-+=20
-++    if (r->main->blocked >=3D NGX_HTTP_MAX_BLOCKED) {
-++        ngx_log_error(NGX_LOG_ERR, r->connection->log, 0,
-++                      "too many operations pending");
-++        return NGX_ERROR;
-++    }
-++
-+     if (ngx_thread_task_post(tp, task) !=3D NGX_OK) {
-+         return NGX_ERROR;
-+     }
-diff --git a/meta-webserver/recipes-httpd/nginx/nginx.inc b/meta-webserve=
-r/recipes-httpd/nginx/nginx.inc
-index 401a207103..5c2ae64e2f 100644
---- a/meta-webserver/recipes-httpd/nginx/nginx.inc
-+++ b/meta-webserver/recipes-httpd/nginx/nginx.inc
-@@ -26,6 +26,7 @@ SRC_URI =3D " \
-     file://CVE-2025-53859.patch \
-     file://CVE-2026-1642.patch \
-     file://CVE-2026-27784.patch \
-+    file://CVE-2026-97205.patch \
- "
-=20
- inherit siteinfo update-rc.d useradd systemd
---=20
-2.55.0
+Please identify any additional CVE or affected function you believe this se=
+ries introduces. I can then check that claim against the 3.25.2 baseline an=
+d the submitted patches.
 
+Regards,
+Darsh
+
+On Mon, Nov 30, 2026 at 09:04 AM, Anuj Mittal wrote:
+
+>=20
+> This is a pretty complex backport, changes internal design and from
+> what I can see, introduces CVEs from the version we're backporting
+> from.
+>=20
+> Please share more about how all the backports here were tested.
+>=20
+> On Wed, Nov 11, 2026 at 1:29=E2=80=AFPM Darsh Kelaiya -X (dkelaiya - E
+> INFOCHIPS PRIVATE LIMITED at Cisco) via openembedded-devel
+> <dkelaiya=3Dcisco.com@lists.openembedded.org> wrote:
+>=20
+>>=20
+>> From: Darsh Kelaiya <dkelaiya@cisco.com>
+>>=20
+>> Backport six filelock security fixes to the 3.25.2 recipe on Wrynose.
+>> Record three Windows-only CVEs as not applicable to the Linux target.
+>>=20
+>> The fixes cover soft-lock marker permissions, atomic stale-marker
+>> takeover, UnixFileLock integrity, ReadWriteLock symlink handling,
+>> bounded SQLite schema work, and private SQLite database and side-file
+>> names in shared directories.
+>>=20
+>> Include the upstream recovery-PID, raced-restoration, ENOSYS ownership,
+>> descriptor-test, WAL-header and inherited-ACL corrections with their
+>> corresponding fixes. Retain the 3.25.2 public API and persistent
+>> ReadWriteLock connections.
+>>=20
+>> The final three patches set CVE_STATUS for CVE-2026-112907,
+>> CVE-2026-112910 and CVE-2026-112913, which affect Windows oplock,
+>> permission and SQLite side-file handling.
+>>=20
+>> Darsh Kelaiya (9):
+>> python3-filelock: fix CVE-2026-112939
+>> python3-filelock: fix CVE-2026-112935
+>> python3-filelock: fix CVE-2026-112909
+>> python3-filelock: fix CVE-2026-112936
+>> python3-filelock: fix CVE-2026-112915
+>> python3-filelock: fix CVE-2026-112940
+>> python3-filelock: ignore CVE-2026-112907
+>> python3-filelock: ignore CVE-2026-112910
+>> python3-filelock: ignore CVE-2026-112913
+>>=20
+>> .../python3-filelock/CVE-2026-112909_p1.patch | 312 +++++++
+>> .../python3-filelock/CVE-2026-112909_p2.patch | 53 ++
+>> .../python/python3-filelock/CVE-2026-112915.patch | 280 ++++++
+>> .../python3-filelock/CVE-2026-112935_p1.patch | 945 ++++++++++++++++++++=
++
+>> .../python3-filelock/CVE-2026-112935_p2.patch | 90 ++
+>> .../python3-filelock/CVE-2026-112935_p3.patch | 425 +++++++++
+>> .../python/python3-filelock/CVE-2026-112936.patch | 382 +++++++++
+>> .../python/python3-filelock/CVE-2026-112939.patch | 107 +++
+>> .../python3-filelock/CVE-2026-112940_p1.patch | 699 +++++++++++++++
+>> .../python3-filelock/CVE-2026-112940_p2.patch | 104 +++
+>> .../python/python3-filelock_3.25.2.bb | 20 +-
+>> 11 files changed, 3416 insertions(+), 1 deletion(-)
+>> create mode 100644
+>> meta-python/recipes-devtools/python/python3-filelock/CVE-2026-112909_p1.=
+patch
+>>=20
+>> create mode 100644
+>> meta-python/recipes-devtools/python/python3-filelock/CVE-2026-112909_p2.=
+patch
+>>=20
+>> create mode 100644
+>> meta-python/recipes-devtools/python/python3-filelock/CVE-2026-112915.pat=
+ch
+>>=20
+>> create mode 100644
+>> meta-python/recipes-devtools/python/python3-filelock/CVE-2026-112935_p1.=
+patch
+>>=20
+>> create mode 100644
+>> meta-python/recipes-devtools/python/python3-filelock/CVE-2026-112935_p2.=
+patch
+>>=20
+>> create mode 100644
+>> meta-python/recipes-devtools/python/python3-filelock/CVE-2026-112935_p3.=
+patch
+>>=20
+>> create mode 100644
+>> meta-python/recipes-devtools/python/python3-filelock/CVE-2026-112936.pat=
+ch
+>>=20
+>> create mode 100644
+>> meta-python/recipes-devtools/python/python3-filelock/CVE-2026-112939.pat=
+ch
+>>=20
+>> create mode 100644
+>> meta-python/recipes-devtools/python/python3-filelock/CVE-2026-112940_p1.=
+patch
+>>=20
+>> create mode 100644
+>> meta-python/recipes-devtools/python/python3-filelock/CVE-2026-112940_p2.=
+patch
+>>=20
+>>=20
+>> --
+>> 2.35.6
+>>=20
+>>=20
+>>=20
+>=20
+>
+
+--JplfrtYlTXSvgLRBWmnT
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div>
+<p><span>Hi Anuj,</span><span></span></p>
+<p><span>I checked the later vulnerabilities against the code actually impo=
+rted. The backport avoids the arbitrary malformed-marker aging involved in =
+CVE-2026-112906 </span><span>and the symlink-following restoration involved=
+ in CVE-2026-1129014</span><span>. For CVE-2026-112937</span><span>, the im=
+ported SQLite link-directory cleanup checks the directory inode and uses de=
+scriptor-relative os.rmdir, </span><span>it does not use the vulnerable rec=
+ursive deletion.</span></p>
+<p><span>For testing, I applied all ten current source patches to the recip=
+e&rsquo;s checksum-matched tarball in SRC_URI </span><span>order without fu=
+zz or rejects. On native Python 3.14 with SQLite 3.51, </span>314 synchrono=
+us tests passed<span>, 20 Windows-only tests were skipped, and two async-ma=
+rked tests were deselected. The async modules were excluded because the ava=
+ilable older async test harness also times out on unpatched 3.25.2.</span><=
+/p>
+<p><span>Please identify any additional CVE or affected function you believ=
+e this series introduces. I can then check that claim against the 3.25.2 ba=
+seline and the submitted patches.</span></p>
+<p><span>Regards,</span><br /><span>Darsh</span></p>
+</div>
+<div>&nbsp;</div>
+<div>On Mon, Nov 30, 2026 at 09:04 AM, Anuj Mittal wrote:</div>
+<div>
+<blockquote>This is a pretty complex backport, changes internal design and =
+from<br />what I can see, introduces CVEs from the version we're backportin=
+g<br />from.<br /><br />Please share more about how all the backports here =
+were tested.<br /><br />On Wed, Nov 11, 2026 at 1:29=E2=80=AFPM Darsh Kelai=
+ya -X (dkelaiya - E<br />INFOCHIPS PRIVATE LIMITED at Cisco) via openembedd=
+ed-devel<br />&lt;dkelaiya=3Dcisco.com@lists.openembedded.org&gt; wrote:<br=
+ />
+<blockquote><br />From: Darsh Kelaiya &lt;dkelaiya@cisco.com&gt;<br /><br /=
+>Backport six filelock security fixes to the 3.25.2 recipe on Wrynose.<br /=
+>Record three Windows-only CVEs as not applicable to the Linux target.<br /=
+><br />The fixes cover soft-lock marker permissions, atomic stale-marker<br=
+ />takeover, UnixFileLock integrity, ReadWriteLock symlink handling,<br />b=
+ounded SQLite schema work, and private SQLite database and side-file<br />n=
+ames in shared directories.<br /><br />Include the upstream recovery-PID, r=
+aced-restoration, ENOSYS ownership,<br />descriptor-test, WAL-header and in=
+herited-ACL corrections with their<br />corresponding fixes. Retain the 3.2=
+5.2 public API and persistent<br />ReadWriteLock connections.<br /><br />Th=
+e final three patches set CVE_STATUS for CVE-2026-112907,<br />CVE-2026-112=
+910 and CVE-2026-112913, which affect Windows oplock,<br />permission and S=
+QLite side-file handling.<br /><br />Darsh Kelaiya (9):<br />python3-filelo=
+ck: fix CVE-2026-112939<br />python3-filelock: fix CVE-2026-112935<br />pyt=
+hon3-filelock: fix CVE-2026-112909<br />python3-filelock: fix CVE-2026-1129=
+36<br />python3-filelock: fix CVE-2026-112915<br />python3-filelock: fix CV=
+E-2026-112940<br />python3-filelock: ignore CVE-2026-112907<br />python3-fi=
+lelock: ignore CVE-2026-112910<br />python3-filelock: ignore CVE-2026-11291=
+3<br /><br />.../python3-filelock/CVE-2026-112909_p1.patch | 312 +++++++<br=
+ />.../python3-filelock/CVE-2026-112909_p2.patch | 53 ++<br />.../python/py=
+thon3-filelock/CVE-2026-112915.patch | 280 ++++++<br />.../python3-filelock=
+/CVE-2026-112935_p1.patch | 945 +++++++++++++++++++++<br />.../python3-file=
+lock/CVE-2026-112935_p2.patch | 90 ++<br />.../python3-filelock/CVE-2026-11=
+2935_p3.patch | 425 +++++++++<br />.../python/python3-filelock/CVE-2026-112=
+936.patch | 382 +++++++++<br />.../python/python3-filelock/CVE-2026-112939.=
+patch | 107 +++<br />.../python3-filelock/CVE-2026-112940_p1.patch | 699 ++=
++++++++++++++<br />.../python3-filelock/CVE-2026-112940_p2.patch | 104 +++<=
+br />.../python/python3-filelock_3.25.2.bb | 20 +-<br />11 files changed, 3=
+416 insertions(+), 1 deletion(-)<br />create mode 100644 meta-python/recipe=
+s-devtools/python/python3-filelock/CVE-2026-112909_p1.patch<br />create mod=
+e 100644 meta-python/recipes-devtools/python/python3-filelock/CVE-2026-1129=
+09_p2.patch<br />create mode 100644 meta-python/recipes-devtools/python/pyt=
+hon3-filelock/CVE-2026-112915.patch<br />create mode 100644 meta-python/rec=
+ipes-devtools/python/python3-filelock/CVE-2026-112935_p1.patch<br />create =
+mode 100644 meta-python/recipes-devtools/python/python3-filelock/CVE-2026-1=
+12935_p2.patch<br />create mode 100644 meta-python/recipes-devtools/python/=
+python3-filelock/CVE-2026-112935_p3.patch<br />create mode 100644 meta-pyth=
+on/recipes-devtools/python/python3-filelock/CVE-2026-112936.patch<br />crea=
+te mode 100644 meta-python/recipes-devtools/python/python3-filelock/CVE-202=
+6-112939.patch<br />create mode 100644 meta-python/recipes-devtools/python/=
+python3-filelock/CVE-2026-112940_p1.patch<br />create mode 100644 meta-pyth=
+on/recipes-devtools/python/python3-filelock/CVE-2026-112940_p2.patch<br /><=
+br />--<br />2.35.6<br /><br /><br /></blockquote>
+</blockquote>
+</div>
+
+--JplfrtYlTXSvgLRBWmnT--
