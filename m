@@ -1,73 +1,74 @@
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3018.1796092587396006960
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3082.1796092589137076569
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 18:36:27 -0800
+ Mon, 30 Nov 2026 18:36:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=F9h+4rHb;
- spf=pass (domain: konsulko.com, ip: 209.85.210.179, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-89d6bd67045so5175008b3a.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 18:36:27 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=L0tJUqYB;
+ spf=pass (domain: konsulko.com, ip: 209.85.210.175, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so4429659b3a.3
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 18:36:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796092587; x=1796697387; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1796092588; x=1796697388; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XZkgN89Yp9P/cchxM5akJGosEuWTfvK96oHPOPk6KPw=;
-        b=F9h+4rHbdCeuwIr/mBE43iFtSejR1rrTdmA+BgoUSFqGfG4+EUbYZ7X6cjJd+SjtDd
-         9Oe/iBOPWtDyy8VRzI5yJjUp7Gd+dK3ERqzTQ32ReXuRxwwru4AVwxFUUFoZvV/KpyM9
-         6QSR7XMNJPqVANi72OXz0yNdnA9fJrIqWfS/w=
+        bh=wCPHjyoUBEW5F++iiqj2Jv2bh9ro/AQ/fOMPg/mAWbE=;
+        b=L0tJUqYBBIXmb/vB66e+kX1i6V2X8uYKgtwyIzFLRlHpMkRKC6QLyD+0CQ3NbE1qp9
+         ZIanCW6siORQCmjwDYaBEbbS20NZA0CEu4RpkpQ62J3niVFy6wjWINwra2Ebp1Hvz/gJ
+         PoaFg7b3ZnZUIL4weeTq9Mtj0vtKWjbTBxZVI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796092587; x=1796697387;
+        d=1e100.net; s=20260707; t=1796092588; x=1796697388;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XZkgN89Yp9P/cchxM5akJGosEuWTfvK96oHPOPk6KPw=;
-        b=hiqyfDxLfxgb2H7Jhy/DcZZ87br33d9EPYII03bgBy72b3b0lCV0yR8Xcc9DqbtoDy
-         teyE4/bs5jHP5+Q+UkKhiYqu2oSjhoWHMXjKreiveVDe/+eb+sf2JAZZF/BWkwjFwDQk
-         Anjun0haf1rz8jeKeUJZSz3jdWzMgN2H6CECqRpzwVREDz5wD8NXBy8Ddcw3EPi+W+oK
-         5wazPb7OH1fx5TPZjdkus9mVZqbn8ILDYxIpaRhKrw6Gyp/P9ss+ArYRTjhMvgSi70Nf
-         kdu9qG17XCTbDncvHXxsus1t8GvShV/jrGidBihGqq19V1hBnV1SzbRk1fx4M8tVoorG
-         VwNg==
-X-Gm-Message-State: APuU4Z8CSLJ/QrXLWRmyryPMugWzFkdQvYEwU+XLGvXWCRSCSObp2yzr
-	VsRNWLHKwnVTYiGUPhjVTM6wSkrqCOkfSWyR9JH0e8IzvDcjHYxfW3qZTSwE3uux2clEfvgy+7A
-	g7YRD
-X-Gm-Gg: AZFdTZfX2KI+4UtvlBtlTxVP9Ao7tO71BN6FU/wN9wA+SD43TEXn61JQ36MSb6jQV88
-	VXwEqy+Vz5Ujfy0mV5mg8xo4J1RZDY88UsVwsgOjZtJltLfd0pngBALlOqM8Vs8C8lyWPelR6BI
-	Y0vVeIpdZ6Gm361u84mMoN541Bimp3HXJ3EhlMYLlCrb1Dz8I/452swn0wN6l6L6RmVtXMKr/PJ
-	/2mvGOM1SMeUERxZFpJmAZg7N9YuwI/W8LYtjvRfvrKr2NwsNBdBz2Alevmu/82KnVkFdLF+O8q
-	qZFPHshXJVBt7cda9qx7JjyaoWO6A8nqk6mlhtC0hNAdOk3COoxvxiH8SQJrjgxvvK3F2B3AsEr
-	nAON5QW7BOjAAM08qIPGSRWqhM+fPEF0RRKjr5gOw8iL3NonZu+XqoKPL8ym3Px/FE8OneTy9Os
-	xMA5fQAlA0sTtlpwvD91g8olo2vNheUPvPGPf2+iHyB9d6TGrXOh5UxshIn8hWDRK+5vfl+sEQ2
-	dnjU8jKV6/5BxBTpBZnAPs32Moz05h7ONKVp2+l2HqAX5LXLWAYuqt8Y0AL+j4PyZ/2tog6l+pK
-	hvw6JNHnAQk4Xy4Z6x/qmwkU3Q4wUapabahtaXa3mLhdmhRfS0m/26tva3sTFbsNQM+oxoKH4Xt
-	mtORCF7cM6lIM4bua/TLZkeX7HK8=
-X-Received: by 2002:a05:6a00:188c:b0:89e:9d69:c0bc with SMTP id d2e1a72fcca58-8c87d51d396mr26219459b3a.27.1796092586760;
-        Mon, 30 Nov 2026 18:36:26 -0800 (PST)
+        bh=wCPHjyoUBEW5F++iiqj2Jv2bh9ro/AQ/fOMPg/mAWbE=;
+        b=Xr1amp4OWWQZ6ULqqn2thTaqQosBKNL6qrc1ARiB1rejvH4J0bG7W/5x08JmUnqyHj
+         8pA27lHmN0zG+yiEmNtQhcgnH906lxR2dIy7/YfGVg7ooxR0eEiaHEZOE29Kr6uwIA/q
+         6Ue5X4Fbj6d5dLobPDma564ZdQ1BL3J0R2qwgfBvtWDI5lMF+OsYb1ShycAVADJBCjvN
+         IcVFgHGT6tqO0mSzrr2T/k88rm/8p5t4h8T1I/6yN9xKNatH+IwYkx0MLJA93jx3X/zg
+         vdcdnuIiTGe1iWT6bM/jSfXYpFkZvhi1L24xV2CDvMXCeK9YENQEkQm+Kpsfhw+ASm5P
+         kJnA==
+X-Gm-Message-State: APuU4Z/4W7AL0NOYBl8ku8FxmeHOKxSPpvy2CdaKcWnviIqcIA930ULU
+	RUF4HQhtP/Htu3DaLbtr3NUALN1Ql+U2bHQOX1rqFeE/lx/GzpfkM9phyJ4DzujF3F6TGhQ3dNw
+	7nuJb
+X-Gm-Gg: AZFdTZeHQgT7bHXTJuiPQhEB6h7pXVaOQv8xn0PqcscoWfqz7a/bMFGIWHl0zgNBV9e
+	oNOzL2sry/1C+mfVs0m8rrCbr0gXYgix9K/FzlFcX+XZZ07PF7HgOudmTiCIxQ1DXZR13zms5AS
+	pSRz4Y2SqeC0+5Hj3GdBeM9vjF5mHixSNqW9zfuJkAhUGO5Wp5FHc0dfl8ibRrIWzeiEHJNJVbq
+	uvNJu4T/GCLOXhu/ce+/DqMJeecS6/t0UTlaCZrNZe/nEIg50yOuiYqF6nkkY0xQx9MyenhYmft
+	g++izIJph3yYoZysPNmHWMBkOWcFw+za04LaGeAWOxETKXBVid0hjZKNOeJR1V1A8z1OQdCS6a4
+	d34BB1QkZYoTrJS1n+185t0Z0vm/n3iLP1051W/jZv2ZOR9FdBV7rAUJpXscZB7k1sqT679lMQw
+	1aZy5vhA+hnCWrJLGEfGZ6Lu5aQZv3f+3/O5yYRvvifb9vcpQ+BGaEYwZVAzV78w9XB9m9/xvsB
+	R9ra6Vhm3A14Pq40W8DgquxbDlIq+YE1COQqhm58UYlCW7RVfb0l4C1JwSfj1eYGalfWwowrWRn
+	30TlrVKnq0vOtUOBsYF/JjADN6zSpeA4brAHFFBb2T0Ox5KJKNGVGZz2q3feNiw0ZJAff9tIl79
+	7D+/ItRl9F3WUWq+gVIFrvIO1DWU=
+X-Received: by 2002:a05:6a00:17a8:b0:8a7:917:43a0 with SMTP id d2e1a72fcca58-8c87bcbdd51mr32233384b3a.15.1796092588450;
+        Mon, 30 Nov 2026 18:36:28 -0800 (PST)
 Return-Path: <tim.orling@konsulko.com>
 Received: from thetis.home.local ([2606:c800:6024:2000:862d:8947:aa7d:fb9c])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077bff6sm18660513b3a.3.2026.11.30.18.36.26
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077bff6sm18660513b3a.3.2026.11.30.18.36.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 18:36:26 -0800 (PST)
+        Mon, 30 Nov 2026 18:36:28 -0800 (PST)
 From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [meta-perl][PATCH 30/31] libtext-wrapi18n-perl: add perl-module-exporter to RDEPENDS
-Date: Mon, 30 Nov 2026 18:34:30 -0800
-Message-ID: <20261201023529.2821291-31-tim.orling@konsulko.com>
+Subject: [meta-webserver][PATCH 31/31] webmin: add missing perl-module RDEPENDS
+Date: Mon, 30 Nov 2026 18:34:31 -0800
+Message-ID: <20261201023529.2821291-32-tim.orling@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201023529.2821291-1-tim.orling@konsulko.com>
 References: <20261201023529.2821291-1-tim.orling@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 02:36:28 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133682
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 02:36:38 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133683
 Content-Type: text/plain; charset="utf-8"
 
-The modules in libtext-wrapi18n-perl need perl-module-exporter, but
-nothing in RDEPENDS pulls it in, so they fail to load unless something
-else installs it. This was the case before "perl: generate
-perl-rdepends.txt with perl.req" in oe-core as well.
+miniserv.pl, the webmin server, starts with "use FindBin" and "use lib",
+and webmin and its bundled modules use many more core modules that
+nothing in RDEPENDS pulls in, so it does not start unless something else
+installs perl-modules. libio-stringy-perl (IO::Wrap) is left out, as
+meta-webserver does not depend on meta-perl.
 
 Found by the perl-rdeps QA check and by loading each module on
 qemux86-64 with only the package and its RDEPENDS installed.
@@ -75,22 +76,44 @@ qemux86-64 with only the package and its RDEPENDS installed.
 AI-Generated: Uses Claude Code (Claude Opus 5.5)
 Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 ---
- meta-perl/recipes-perl/libtext/libtext-wrapi18n-perl_0.06.bb | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../recipes-webadmin/webmin/webmin_2.670.bb   | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/meta-perl/recipes-perl/libtext/libtext-wrapi18n-perl_0.06.bb b/meta-perl/recipes-perl/libtext/libtext-wrapi18n-perl_0.06.bb
-index 0391075671..6b59a6e6c5 100644
---- a/meta-perl/recipes-perl/libtext/libtext-wrapi18n-perl_0.06.bb
-+++ b/meta-perl/recipes-perl/libtext/libtext-wrapi18n-perl_0.06.bb
-@@ -24,7 +24,7 @@ S = "${UNPACKDIR}/Text-WrapI18N-${PV}"
+diff --git a/meta-webserver/recipes-webadmin/webmin/webmin_2.670.bb b/meta-webserver/recipes-webadmin/webmin/webmin_2.670.bb
+index c6647c310f..4f32327209 100644
+--- a/meta-webserver/recipes-webadmin/webmin/webmin_2.670.bb
++++ b/meta-webserver/recipes-webadmin/webmin/webmin_2.670.bb
+@@ -130,6 +130,30 @@ RDEPENDS:${PN} += "perl perl-module-socket perl-module-exporter perl-module-expo
+ RDEPENDS:${PN} += "perl-module-warnings perl-module-xsloader perl-module-posix perl-module-autoloader"
+ RDEPENDS:${PN} += "perl-module-fcntl perl-module-tie-hash perl-module-vars perl-module-time-local perl-module-config perl-module-constant"
+ RDEPENDS:${PN} += "perl-module-file-glob perl-module-file-copy perl-module-sdbm-file perl-module-feature"
++RDEPENDS:${PN} += "\
++    perl-module-base \
++    perl-module-bytes \
++    perl-module-digest-md5 \
++    perl-module-digest-sha \
++    perl-module-encode \
++    perl-module-experimental \
++    perl-module-file-temp \
++    perl-module-findbin \
++    perl-module-getopt-long \
++    perl-module-http-tiny \
++    perl-module-integer \
++    perl-module-io-file \
++    perl-module-io-handle \
++    perl-module-io-select \
++    perl-module-io-socket-inet \
++    perl-module-lib \
++    perl-module-mime-base64 \
++    perl-module-pod-usage \
++    perl-module-sys-hostname \
++    perl-module-term-ansicolor \
++    perl-module-time-hires \
++    perl-module-utf8 \
++"
  
- DEPENDS = "libtext-charwidth-perl"
- 
--RDEPENDS:${PN} = "libtext-charwidth-perl"
-+RDEPENDS:${PN} = "libtext-charwidth-perl perl-module-exporter"
- 
- inherit cpan
- 
+ PACKAGES_DYNAMIC += "webmin-module-* webmin-theme-*"
+ RRECOMMENDS:${PN} += "webmin-module-system-status"
 -- 
 2.47.3
 
