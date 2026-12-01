@@ -1,142 +1,150 @@
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5863.1796107467865426892
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5865.1796107472947457281
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 22:44:28 -0800
+ Mon, 30 Nov 2026 22:44:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=U1ujQNu7;
- dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=WkMqJrUS;
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=WVu/OhBU;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=Gof5j8eR;
  spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.180.131, mailfrom: anuj.mittal@oss.qualcomm.com)
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12L4w2024548
-	for <openembedded-devel@lists.openembedded.org>; Tue, 1 Dec 2026 06:44:26 GMT
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12LRwi1946693
+	for <openembedded-devel@lists.openembedded.org>; Tue, 1 Dec 2026 06:44:31 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=Jn3Pib45b1n
-	kkAUutvL/wxsl0tksisBU6OJStRUGALc=; b=U1ujQNu77lSTSLVZgcVJF9ob3mC
-	52zyTTLULxzlhbT2koLHtKB/nZbDlOpYHaOWEqRwiAFJh5+40sosQcG+FHwuBfY9
-	CqD3FbKSgj4uYoDiljhKWA7Crwfk2bn8nIEsXsdJi4kxu9f5pIUnib0JZJpvGsYz
-	WI9z4M7p3jzo6gJTWkiiXTNs2kL0hr5YftA6sy7UzGen9E9qBi+KPIn237OBvwZ9
-	h49Nmys4mkj51TWGL/hj7m4WuziEYWsbZUWQAq+naa14hFKu/1lezzIhWwaxlNvt
-	gfWAofYsQaffzlvn+rCW4jI0t3MS4xOVgrnNg1S985KDrO5L5lZ5pr7B0CA==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=R9Uc/IWuIOl
+	FnWRe3elG5XaE5Dyha7TJtk+zpFRrGCI=; b=WVu/OhBU16RzM3q4SUmDlZal+mz
+	OuWvuYQh0i/Ki9OztbU3vTFgXaTM119rwS57MGSEK8MMcO+3f/wxmlZuyYQIjYFD
+	lQ/HHvcGuv4zdir13X2O+8pP76lroGepBJrcISOa37/066wz2ug4nkIvwsbK3bsh
+	CKg1FD8YUtvK3uAaj3BpFBhxy+4azhfAmzyL4X1z0j5lQuQcsBwfe3SmMjwBEkL6
+	cCzcDzaiET689fraTgRJBT52pS4FDk3i4x0MK6zlAiY9AqGlP7rbAYodfZNylvcw
+	HaIlP9hThRzcUTdMqh/CSoFBAshcnHATEEcEkPiWnx57xdwoOTqAvZaQPxw==
 Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9ffgt3sk-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9cphtwwe-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 06:44:26 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386177b0516so3298440eec.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 22:44:26 -0800 (PST)
+	for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 06:44:31 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386b8624cf7so6174086eec.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 22:44:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796107465; x=1796712265; darn=lists.openembedded.org;
+        d=oss.qualcomm.com; s=google; t=1796107470; x=1796712270; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Jn3Pib45b1nkkAUutvL/wxsl0tksisBU6OJStRUGALc=;
-        b=WkMqJrUSQbUqkfJmE7tiqOg75eAptgIa6zI2RSmO8m2m9EsdTsdtpuhyUpTHRoy46p
-         qqi4RMiezkLBjPxDR6eQieuKB95WuJXxgqXDSJasyS5Ut4KgqMBzuF/V7GXXbDioduU2
-         6jZVZFgJ2ZHetwBAe+bZfjQnWG2rV79ustrbLLGYp4kbXTI03UE9Y1vL2OD4dsSpM/BZ
-         MhjxYiWxK215Wpv5RlxYC51a7+jAa8jwtBoyYbnAqhdwj4uyo+iNC9c3ce7FUJ+15Gsx
-         dl93fVMnIlXg0Rl6pFU1+vl5b56w0QCP3F903NleroSxBUdrTAHoQD2GFRUH/j746J7d
-         Ugcg==
+        bh=R9Uc/IWuIOlFnWRe3elG5XaE5Dyha7TJtk+zpFRrGCI=;
+        b=Gof5j8eRrH6WXQFgV048TRBSJI46Mb9VcS6jNNekFvgJypAGMKCtcCwuaEEkIRf1+y
+         pR0aVVu1C5Bd6OvTMNFw2G5K7XrkgKGofHkravQ0uzt9xlyETC087JQsICdiid8DonqR
+         0Fb3geQmRs4jJ9K7O9GXTRpgI7Pb1Vuo1CCr+Lkn1nxptVYDfjI5bjf8IGwTEfQPrjLv
+         BnK9rwfDL1NKuN4RJzEYL4t86pqS1knp35UxEC17jMQDJeBVCY0jbHjsB5J1P+7sfBud
+         yhCa9BwkGwmrm0yHabl/GbcnarF6sH5ReygB2BMooar7cB8NeaoYw6mIv80rZn+rT8iV
+         QlLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796107465; x=1796712265;
+        d=1e100.net; s=20260707; t=1796107470; x=1796712270;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=Jn3Pib45b1nkkAUutvL/wxsl0tksisBU6OJStRUGALc=;
-        b=amWtrZXO4ZeV8ych8U9zFMig1GuE0y4RStFF6GfM3JcaO2+pRxV9nyRtwaftq8tgHd
-         mx1SUSOJSbC8hwwJrLKO0SxlDQrOas2+B5zTq6r6jcylqJEKUoT7YCUwzjTvdblDn8bP
-         9kOfagfpQI4ONlXOLNmztXMOsmUbvnBxudE5A17b+1zo12PiQNWBLpNFKaOkEUKn0Pqo
-         XqevUfQSU1tigyN/0ML3Ur/E+SODHvbcisnByL9jz6mDzSoWDNd62JVL1kmID2qvvTGM
-         7j0celKLNdE0lLpwBArPwgILDwjBJn71PsA8D6lKupl+cSlgQl0sdd8aL8nino8ebX6A
-         ag3A==
-X-Gm-Message-State: APuU4Z/B6yGWbFQJOKYIH2TVtObAKP+W8jbTOYMhdYDzKICD9qQTYe+f
-	ebKniJRRxhfh3YUJhkg+ZrcgvqvgHWuTZdHmpLdngZsU8PNEITfrcdH6zGDiUkjYckLpcLUe0fi
-	NfKSv7kOaW8QhbeiG/WsvkX0fz7rEt07NlCm/Of0USh9pyXbQYC+AuDHanoQBRf/bLWIYVb+Qr2
-	g1HEWyBgTawmtPmgSOd2ZugA==
-X-Gm-Gg: AZFdTZeDPo32UhRmnSv85n8tlVSF0j/KGlijRJrAr8a/NwZmf1x+6n0u1dByhiU/3oS
-	Zr5uA6ztPFTLjSFPMmaA53uz5SfnESvpeC0eaGgr5tjRhXOu5/N3wn7PEmgwv6emHEfrhKwm4l6
-	S+lF/3Dnj0pBCgMoz1I0/n5DnHnuwHVU49yJPyEgcMXepMcWDxQP549NMpEpFHmqkVKgKeWPU4v
-	WOHIXmi2gEey1SKfQItVaAucO12x101e0CeWNzWjTi8LRBWFdjNVZm+zG45xTkSZhmFtq2ZT3tB
-	PpXRBKw6GqxQZKUMIiERmsOcI9LSGh5qCujEUGm2Vhunm8Wja0GbfutJhogJiEWnjXITTfUejt0
-	ZzRP1gg5tKs7CA4jZ4A4z6oHVVJ10ntek7+uTqSuViC6Kah3+nnlmxv+Z1P256NquKyNXe7VY8t
-	hNoFNg
-X-Received: by 2002:a05:7300:2728:b0:383:c2f0:e753 with SMTP id 5a478bee46e88-3856c0d0a68mr40187408eec.3.1796107465313;
-        Mon, 30 Nov 2026 22:44:25 -0800 (PST)
-X-Received: by 2002:a05:7300:2728:b0:383:c2f0:e753 with SMTP id 5a478bee46e88-3856c0d0a68mr40187386eec.3.1796107464645;
-        Mon, 30 Nov 2026 22:44:24 -0800 (PST)
+        bh=R9Uc/IWuIOlFnWRe3elG5XaE5Dyha7TJtk+zpFRrGCI=;
+        b=cixipFf4ILTRFpXHVTygrUvfSUqI/svRynz6uh1kGM2SA6Wpo22Rhu0sL9Kqmi+pqe
+         pgvqTM04FoNuzlMr+pDwFcBoK9LBOacf4HS7rbihb6GFOam+7+BO6Tab7SDH7WIuNtNj
+         UW2dQ9936jxQ6xO77De26rLbYdbSHlmWXHefGK6ohgFMpeVfvqzj1TQW66NkTLS+eJA/
+         9vGXAFIUdcX7o/5+a2RWsfFhVYaMVGRY77urHeb3Ew6BrT3YhEPxch/nBSdYEy6lREZV
+         UFnSfOl4dtnP5FdOqSi3ILFP8wnfxnDJS1aL8H3payUBammWmiuPss0DRk5giOmBFZa4
+         PjAg==
+X-Gm-Message-State: APuU4Z9KSel9xL3uFXeArVSD27HX4WaE1tYeJx0iW3lrKWsGZQwCZNQd
+	FVOHUt/jOcN/29Q6qrQTONVEqmbPUm9hIM0Gild6h3RtU2SDswcYSuQZm4KoX8F+36Jh64Dv326
+	0+fQOybstePUEuS4MwVYsIv+5oKGj4M2Cg1OFgjQsqUyJWR49PHXtXV1oOd1Y7LLc45Oj/+YuMx
+	DoaqgnU5ZT8JPN0rsULtIYRg==
+X-Gm-Gg: AZFdTZemhMlL0tCagrkauI1zReEl9T1Jqmhpw1ZSthGJWMAhfEnP+iLYYhF4DmLJ37y
+	1V85VllVmDT/TDgJKhTcEMjMo774FgImSMiIANNt2/nopBuYf/Yb9TZ7Ahs7ZQm4Bo7qqhclM6u
+	UMNmNdcX06JrlNscVn8ls+CFhSJ0zGljb0ktbFYG95AVC7/a9RT08l+Zrfa9gqhbVZ70WdExjhJ
+	Cdcjns+uWj5O3JK0CEytF30Hs6BD/mAcHcKPGoqgd2dt1phh0OzjmFR/M764WZVSNVnAKWwxAhZ
+	2ZwKwLh8DoKh8FaDtzWgcqV6loL6YRZ0IKd1ryVqZfcuxeZKmpGy0lbVgudTITEtHQxXhVUmbWv
+	xw7K1DItIfgpNMQFsrthD1g1ylsgYHwONz1dTTYD5bFqFkfXQca49/p8zB9HTwbFF4BT75rjtcy
+	jIVzMZ
+X-Received: by 2002:a05:7301:df48:b0:386:a5d0:15d9 with SMTP id 5a478bee46e88-386a5d018c8mr28684914eec.37.1796107470493;
+        Mon, 30 Nov 2026 22:44:30 -0800 (PST)
+X-Received: by 2002:a05:7301:df48:b0:386:a5d0:15d9 with SMTP id 5a478bee46e88-386a5d018c8mr28684891eec.37.1796107469933;
+        Mon, 30 Nov 2026 22:44:29 -0800 (PST)
 Received: from hu-anujmitt-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm132830468eec.11.2026.11.30.22.44.23
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm132830468eec.11.2026.11.30.22.44.28
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 22:44:24 -0800 (PST)
+        Mon, 30 Nov 2026 22:44:29 -0800 (PST)
 From: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [wrynose][meta-python][PATCH 09/45] python3-zstandard: Fix RDEPENDS override syntax
-Date: Tue,  1 Dec 2026 12:13:25 +0530
-Message-ID: <20261201064402.3934788-9-anuj.mittal@oss.qualcomm.com>
+Subject: [wrynose][meta-filesystems][PATCH 12/45] owfs: Register systemd services on the server packages
+Date: Tue,  1 Dec 2026 12:13:28 +0530
+Message-ID: <20261201064402.3934788-12-anuj.mittal@oss.qualcomm.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261201064402.3934788-1-anuj.mittal@oss.qualcomm.com>
 References: <20261201064402.3934788-1-anuj.mittal@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyNiBTYWx0ZWRfX4s3J7kt9+GGg
- lk/D3U7UChOqsQymT9jjlb1tfgLXxyMcBlF6dVRd5Ti/StjKErTbXkCXwTYytW132FBRqTIBk6v
- QFz9O5pJkdQ8yMQhIj7TPgB6Ks7ZvtH9vbewcLTPndLIv9BDWzQPnusA+aDgUbrQunKeuNviI7/
- xR7Pw984mxcwa171xeBwQzXOCTNeUj7TYuWSiWcaPq+1tF1NARIQI1eYSIWi/iRNJjUYnc0gexK
- /gdNRWfZ/XxrY3Cp/9AbIC3BofE910sMXqiflmKioTsJDTxRstFf6FVVDyV92z+VtPC+UiM9ngy
- AYjlUsybreYaX3AieICV/HhQmfTjktm42yk3wqKaiWVvIcHNEyItENl0DSSiSbtYC3PRMnBmt+q
- 0jpguPyJKoSBktL4uMUqxGC4EPAwIYye8MlmC75iRuFSjGeG+sE/gtuIg0EVgwbaD/ga5g8IP5x
- jrmKpIvS8PgvH+Qg8kQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyNiBTYWx0ZWRfX19188lTcWQvA
- vG5Gzxh/AGunKM9c+tL84muQYJAUYl486ZddCdI6BvkngydcuRYCQr6+9smX1C+aX3MKjTfPPw+
- hg1r51yUEJCg4ttVoMAxO7GFSdczz5w=
-X-Proofpoint-GUID: CM3uHKHMyAdEnpKro04kSA_cip7wl8Ob
-X-Authority-Analysis: v=2.4 cv=dvpOmFg4 c=1 sm=1 tr=0 ts=6b0e6cca cx=c_pps
+X-Authority-Analysis: v=2.4 cv=Op/aWC/t c=1 sm=1 tr=0 ts=6b0e6ccf cx=c_pps
  a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
- a=4YNJRqfkLJFJFkVDgE4A:9 a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-ORIG-GUID: CM3uHKHMyAdEnpKro04kSA_cip7wl8Ob
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
+ a=It5gjs9_Efxq6v_ha6EA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-GUID: hSjqReqcM5xF-6-I3s3vukMnmHc91d8G
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAyNiBTYWx0ZWRfXyaiQTkBXhiLT
+ C+k8JY2RNB6BGzViVQB+RnA9lC2DwfSsxa5tJBHiWcvyvfifSDtjLdCLWNWs5OCrM8YpofGjNxF
+ BNkE1RGo240DMJh8ie8Y7UDXlJWScv4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAyNiBTYWx0ZWRfX9ZHdixReoTwN
+ NCXFPu/uHjzf0tKDPQbUYs324k4+laaxUHBETwZGIAg6z+oomAKgxTW6xCuDYvYfWpa/Uhd2KLd
+ ewCfzBeyKHnCi0PZbi98Lwdr4xUox0tyq8QFL1/W+dHVCxhZ78UHBL0e1Dl0OVy0rU74/vlCdPY
+ GL1/F9r9Kf9bcNGP0V2TB4CmJz/wbBd+WtOOyE9vdq6/4sC4ApQDsEVlGzSkqP8EB4a7JDEUrET
+ AM+fCiTYvivu5kXb2FNTsFNcAY/mmwi3PlyETRpQQVfF4fDHnaQ7oxZHJNS9tprPcATkaVH6AhP
+ PXYXPPMzHpzpTEAJWvt0AWLpFytNBY3g7aPhgwG0rIZPOSIOzEBA0AOm51h9VrkcT502xgurQ14
+ cAFNP9JBTlS//D7TqQefvfTRFmob6cNrzoxVAPhhfpoUKfdf5aax9MFwxdX4Qa9KGvH5zJ0j9Yq
+ Gbi+jnWma87+qKLP+Ag==
+X-Proofpoint-ORIG-GUID: hSjqReqcM5xF-6-I3s3vukMnmHc91d8G
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 bulkscore=0 clxscore=1015 suspectscore=0
- adultscore=0 phishscore=0 priorityscore=1501 lowpriorityscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ phishscore=0 suspectscore=0 lowpriorityscore=0 adultscore=0
+ priorityscore=1501 impostorscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
  definitions=main-2612010026
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 06:44:35 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133703
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133706
 Content-Type: text/plain; charset="utf-8"
 
 From: Khem Raj <khem.raj@oss.qualcomm.com>
 
-RDEPENDS_${PN} uses the old override syntax, so it only sets an unused
-variable and the libzstd and python3-cffi runtime dependencies were never
-added to the package.
+The services were set on ${PN}-owftpd, ${PN}-owhttpd and ${PN}-owserver,
+but the packages are named owftpd, owhttpd and owserver, and they were
+not in SYSTEMD_PACKAGES either, so only owfs.service was enabled.
+
+Use the real package names and add them to SYSTEMD_PACKAGES. Keep the
+anonymous FTP server owftpd disabled by default, matching the initscripts
+which are only installed for owhttpd and owserver.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit 6f85de844d9cf890698c49d9beb7f5b8d3e780f7)
+(cherry picked from commit 973f1eb6b00703da567efe5b46f22deb47eda093)
 Signed-off-by: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
 ---
- .../python3-zstandard/python3-zstandard_0.25.0.bb               | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ meta-filesystems/recipes-filesystems/owfs/owfs_3.2p4.bb | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/meta-python/recipes-devtools/python3-zstandard/python3-zstandard_0.25.0.bb b/meta-python/recipes-devtools/python3-zstandard/python3-zstandard_0.25.0.bb
-index 86bd3a8ea7..5a3c7bcb91 100644
---- a/meta-python/recipes-devtools/python3-zstandard/python3-zstandard_0.25.0.bb
-+++ b/meta-python/recipes-devtools/python3-zstandard/python3-zstandard_0.25.0.bb
-@@ -9,7 +9,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3ae87c50fd64b6f0942823686871e758"
+diff --git a/meta-filesystems/recipes-filesystems/owfs/owfs_3.2p4.bb b/meta-filesystems/recipes-filesystems/owfs/owfs_3.2p4.bb
+index 94379939de..2df7acb36d 100644
+--- a/meta-filesystems/recipes-filesystems/owfs/owfs_3.2p4.bb
++++ b/meta-filesystems/recipes-filesystems/owfs/owfs_3.2p4.bb
+@@ -73,7 +73,9 @@ INITSCRIPT_NAME:owhttpd = "owhttpd"
+ INITSCRIPT_PARAMS:owserver = "defaults 20"
+ INITSCRIPT_PARAMS:owhttpd = "defaults 21"
  
- DEPENDS = "python3-cffi"
- 
--RDEPENDS_${PN} = "\
-+RDEPENDS:${PN} = "\
-     libzstd (>= 1.4.0) \
-     python3-cffi \
- "
++SYSTEMD_PACKAGES = "${PN} owftpd owhttpd owserver"
+ SYSTEMD_SERVICE:${PN} = "owfs.service"
+-SYSTEMD_SERVICE:${PN}-owftpd = "owftpd.service"
+-SYSTEMD_SERVICE:${PN}-owhttpd = "owhttpd.service"
+-SYSTEMD_SERVICE:${PN}-owserver = "owserver.service owserver.socket"
++SYSTEMD_SERVICE:owftpd = "owftpd.service"
++SYSTEMD_AUTO_ENABLE:owftpd = "disable"
++SYSTEMD_SERVICE:owhttpd = "owhttpd.service"
++SYSTEMD_SERVICE:owserver = "owserver.service owserver.socket"
 -- 
 2.55.0
 
