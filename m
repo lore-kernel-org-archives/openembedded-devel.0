@@ -1,59 +1,59 @@
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2994.1796092557092907500
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3063.1796092558488312208
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 18:35:57 -0800
+ Mon, 30 Nov 2026 18:35:58 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=Ki8W8BUC;
- spf=pass (domain: konsulko.com, ip: 209.85.215.174, mailfrom: tim.orling@konsulko.com)
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cde84cb8803so3257197a12.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 18:35:57 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=PN/8z4QT;
+ spf=pass (domain: konsulko.com, ip: 209.85.210.176, mailfrom: tim.orling@konsulko.com)
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b67f25e6e1so5575558b3a.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 18:35:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796092556; x=1796697356; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1796092558; x=1796697358; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yx2pStCKtSqt6VrfcEk4nqMZKQdXkoPFe9BAenFg8lA=;
-        b=Ki8W8BUCBjGenb0pxeAbRXkLYe+mhRRL6lm7eVFDdbGhnsBagRYwrXRKOUIegIN/CP
-         T3SXZCCcFSO7YU3MJOA+g8GN/k+OgVYAtxpLv+juvcQz4dHcEICcc3hLgWr/ISqLTbo7
-         TAK23bXxHSowWcRi6xK7smaqNPYcCATXCl6/8=
+        bh=XP39ttfX9zyzGxtkCseolv/A9HwiYG5KFHL8qL7QwHE=;
+        b=PN/8z4QT5CXhAFeaDgT1BXl/JIWbmo0b7VW4fbuI7iFKHNHlJ+gNvRnHCvRzfmX5ho
+         x1WLSJT0vup4SOdJDy37eycLMkKVolhadQVhUeXoctuSxgF+PBuPUQnR+qfWYzUkSCzm
+         HCU/Jrf5iTA5/+RI+xScHlAFeNsALmn28pXxQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796092556; x=1796697356;
+        d=1e100.net; s=20260707; t=1796092558; x=1796697358;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yx2pStCKtSqt6VrfcEk4nqMZKQdXkoPFe9BAenFg8lA=;
-        b=iGwmdVmjtIEieL68XL+n70CjSd63iPfiTssVihuR+Kbj3b34YTTL76419EBvLlxuhH
-         hQyjCxBBxtjghE7kZHvev0fi90w4cRRoBkH3roy+QAGFq2JvjDPb2vsuAy4j/wFK42lY
-         ff4DSIhR/QCwF89dG6cs0eY/BkulNKsJRuxZ8PCLDmShPyHCh5XTx/ycmgBbDAlpmHZp
-         Fja4vdeM62b5VRsRCXARuz5Z6o7xXWf4CNQHP1rqsCD1XLS1d01Er9Uc7wEKrDRWySzP
-         g4/HVdyzH5iMehRhNU+YBEskixO/6gygY09EbYSlcfraxhSETDSk0/IbP/9VOxtogGZ9
-         j+Bw==
-X-Gm-Message-State: APuU4Z+oLeJZKjyzlb7OoPiedhm6E71ja3MaU/8YJl5QaXXer09V6h43
-	rVUaiM72Vg7Ek5ejZs8QIyVTeLeljw2QC45nWQcpUsonMh6qcZBB5RIHPbHB+etnGxLh8EZ7oah
-	DhXcF
-X-Gm-Gg: AZFdTZc86NrkV0P9ypg0p1CF0l6yFB0SO3Z967LcDK12lZyaGGpPpw2ItorZm3o6u6T
-	6yMKVWvMuOrJNC8VB8OTrkOfrnlh9LyG0Zr+OZY+4xNO51pb0oZx+Ed8l8Tz4uXSpd+srFlI/6e
-	Aing6IT5aZPiN2P95M3tbfVHl9dmvcjPjW3F0Xwawnv7ZUDI1hkk1LYuskYolt01lWoAFwxh+gL
-	FFXeB/wFInqe0Y5cMR8p+6XOwvp/qf7SCjw7RvLDJ9sMcfSgbMIUAG1wm26hY7WABJO7ibUrlSW
-	hzzppdm5s8gubiUNk91C8AVCg1uH9bVSOMN3zaKnwWIO1PFXTP4HL263RzC62PP1EGFM7aGxtCI
-	qYwzpf5YZ79XbQWbS5iiiIRiV7PBgYAbtq6JzdBF8Xng7XiI1j0+yLC/IJobT3NifwqOfDMSDTx
-	e8ml9LI59CDQQUXbv1CKKUZw8onaWFWiwzg47JKYuMh8BPWVkPFZCnr6Wmku76TaXxCFvVk/Op/
-	gY9VNmEs/kaEw4g4Aj+2fSFsM4cdCGdFHI/bVIvdgUbrhkRrNg7aKp6eQJrFT/1bJMqbSEjCDbd
-	f9mckA/KsKHXC7WB0sigZarQwNGMKMOYa1VrOvqSgX+kU3DpDETFd3snac1ICB3WhfEljWFii4X
-	ueMh7hNQtj3lJz72plCrjoamvn9E=
-X-Received: by 2002:a05:6a21:798c:b0:3e2:117a:62ff with SMTP id adf61e73a8af0-4014c2573d3mr33021684637.61.1796092556403;
-        Mon, 30 Nov 2026 18:35:56 -0800 (PST)
+        bh=XP39ttfX9zyzGxtkCseolv/A9HwiYG5KFHL8qL7QwHE=;
+        b=LPkln3a3J/sLrKeAce9/TrgCIpQjAyiEK/ShyGaQBm+KFuX3x1H/YTbFiwrAcfVzka
+         MQzOWCFOlSQpeji62ug+wwZDRGp0VdYwgfUzZuNTrtktoSrpiEa1lhfQ2K9K+3AdPViy
+         tGnFK+VBwfcbygYTNAtO60xj2EF5hCHvbyNHDt8jjMGU1dZiZaTIM9Z8LRu4cnUN4uI0
+         vklzzsIpxwb3i8QM9YvdXLbKAqE5BpgC0W2hyHC/eLjqrxM+bgNpGvrF2GFJ/A8NIzhP
+         p7z57Wlc2y7y202hDndYF2Ul5Qyz7ogeAyJrhZetgmr6OYJwzxFg8mGGySpGojSWETeT
+         EuQA==
+X-Gm-Message-State: APuU4Z949Sy2Vboqm9ntZ0zEF7h9azqaH9AMi5kary91V+hK0rs9x7zV
+	BmILEJq8RZaZk1mtjI5WmAxKhkdRDf/avHLACShjHw5Rt45wFmZp394Hgy7UeI01Atog53k2ReH
+	UJxuK
+X-Gm-Gg: AZFdTZdpCR2/R2ahR6pAc6uLpgENZ7qyn+7lwkDKnSR2YUJx4sYseTHsv9CHpFDXhLP
+	BUBBq3r7+fYV4iQmVMylRpPf5UuO1VCQJFIDEQm3Gri+P4fYUm6X1C1npPNa34RSjwplYGIcGv9
+	ev6xUR2k1j4qO7yh7kyfiIL83WSbaIAGCqaZ2MGjPCVKY86Qgvq4sqPCgHJQVmPCVehapS/Gn2O
+	pJ34XdwYvUbi8ywweKMsbKGqQ+OyPLygFwS2IlFbktVlq7shC+iodZUachJfs3/Bz93cznuyHSn
+	7xUa5/vRIbXqXxvCNthdG6uRVChdv2iygpKvjRVmQF93336IQFG+Jn2AhjKEpTwXaBZl/FnC+CD
+	vEPvzqJsn9dDm+qqkMfey0wzov2idIu1YD5oy9eaCIqHL4OxqroLtITeCcHVvEWQFABUclUGF+h
+	w1+EmFga7Lpp6emYx+YvMEwEcBwQNFevhThcYJBB24j5h4YW2SRRVShBX66xqxbA5I2ujE5HEUN
+	5ar9lfOL0S6BK4mzykDooQ2tVACHGYB2nVsPugnZuJAuGEL3uTcwLR/rACgJKFY1m9TNiB9Nlp4
+	ng7ViwNsGmJkmQVwDiek5gnwqFRk6LiTnCIbKVfMOQiZ1MH4BP6xEoUKtcj1teoFqLSk0pLgNc0
+	Pinl6ZD/w3lFD4c8IZ6iGoGOMWUF7
+X-Received: by 2002:a05:6a00:28c3:b0:89e:fc56:a25e with SMTP id d2e1a72fcca58-8c87ce319ccmr33040673b3a.41.1796092557854;
+        Mon, 30 Nov 2026 18:35:57 -0800 (PST)
 Return-Path: <tim.orling@konsulko.com>
 Received: from thetis.home.local ([2606:c800:6024:2000:862d:8947:aa7d:fb9c])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077bff6sm18660513b3a.3.2026.11.30.18.35.55
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87077bff6sm18660513b3a.3.2026.11.30.18.35.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 18:35:56 -0800 (PST)
+        Mon, 30 Nov 2026 18:35:57 -0800 (PST)
 From: Tim Orling <tim.orling@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Tim Orling <tim.orling@konsulko.com>
-Subject: [meta-perl][PATCH 11/31] libdata-hexdump-perl: add missing perl-module RDEPENDS
-Date: Mon, 30 Nov 2026 18:34:11 -0800
-Message-ID: <20261201023529.2821291-12-tim.orling@konsulko.com>
+Subject: [meta-oe][PATCH 12/31] libdev-checklib-perl: add missing perl-module RDEPENDS
+Date: Mon, 30 Nov 2026 18:34:12 -0800
+Message-ID: <20261201023529.2821291-13-tim.orling@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201023529.2821291-1-tim.orling@konsulko.com>
 References: <20261201023529.2821291-1-tim.orling@konsulko.com>
@@ -61,14 +61,15 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 02:36:06 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133663
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133664
 Content-Type: text/plain; charset="utf-8"
 
-The modules in libdata-hexdump-perl need perl-module-carp,
-perl-module-exporter and perl-module-filehandle, but nothing in RDEPENDS
-pulls them in, so they fail to load unless something else installs them.
-This was the case before "perl: generate perl-rdepends.txt with
-perl.req" in oe-core as well.
+The modules in libdev-checklib-perl need perl-module-exporter,
+perl-module-file-spec, perl-module-file-temp and
+perl-module-text-parsewords, but nothing in RDEPENDS pulls them in, so
+they fail to load unless something else installs them. This was the case
+before "perl: generate perl-rdepends.txt with perl.req" in oe-core as
+well.
 
 Found by the perl-rdeps QA check and by loading each module on
 qemux86-64 with only the package and its RDEPENDS installed.
@@ -76,34 +77,24 @@ qemux86-64 with only the package and its RDEPENDS installed.
 AI-Generated: Uses Claude Code (Claude Opus 5.5)
 Signed-off-by: Tim Orling <tim.orling@konsulko.com>
 ---
- .../recipes-perl/libdata/libdata-hexdump-perl_0.04.bb    | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ meta-oe/recipes-devtools/perl/libdev-checklib-perl_1.16.bb | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/meta-perl/recipes-perl/libdata/libdata-hexdump-perl_0.04.bb b/meta-perl/recipes-perl/libdata/libdata-hexdump-perl_0.04.bb
-index b817d2cc33..0bbd24f7f2 100644
---- a/meta-perl/recipes-perl/libdata/libdata-hexdump-perl_0.04.bb
-+++ b/meta-perl/recipes-perl/libdata/libdata-hexdump-perl_0.04.bb
-@@ -14,7 +14,12 @@ LICENSE = "Artistic-1.0"
- LIC_FILES_CHKSUM = "file://lib/Data/HexDump.pm;beginline=277;endline=279;md5=bf1cd9373f8d1f85fe091ee069a480e9"
- 
- DEPENDS = "perl"
--RDEPENDS:${PN} += "perl-module-parent"
-+RDEPENDS:${PN} += "\
-+    perl-module-carp \
-+    perl-module-exporter \
-+    perl-module-filehandle \
-+    perl-module-parent \
-+"
- 
- SRC_URI = "${CPAN_MIRROR}/authors/id/N/NE/NEILB/Data-HexDump-${PV}.tar.gz \
-            file://run-ptest \
-@@ -30,6 +35,6 @@ do_install_ptest () {
-     install -m 0755 ${B}/t/* ${D}${PTEST_PATH}/t
+diff --git a/meta-oe/recipes-devtools/perl/libdev-checklib-perl_1.16.bb b/meta-oe/recipes-devtools/perl/libdev-checklib-perl_1.16.bb
+index f312bb4dea..0167077d5b 100644
+--- a/meta-oe/recipes-devtools/perl/libdev-checklib-perl_1.16.bb
++++ b/meta-oe/recipes-devtools/perl/libdev-checklib-perl_1.16.bb
+@@ -25,4 +25,11 @@ do_install:append() {
+            -e "/use strict;/ause warnings;" ${D}${bindir}/use-devel-checklib
  }
  
--RDEPENDS:${PN}-ptest += "perl-module-exporter perl-module-carp perl-module-filehandle"
-+RDEPENDS:${PN}-ptest += "perl-module-carp perl-module-exporter perl-module-filehandle"
- 
++RDEPENDS:${PN} += "\
++    perl-module-exporter \
++    perl-module-file-spec \
++    perl-module-file-temp \
++    perl-module-text-parsewords \
++"
++
  BBCLASSEXTEND = "native"
 -- 
 2.47.3
