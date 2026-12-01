@@ -1,245 +1,248 @@
-Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7292.1796116957637936376
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8535.1796123326875659278
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 01:22:39 -0800
+ Tue, 01 Dec 2026 03:08:47 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=I+XIGd03;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.166.238, mailfrom: prvs=67958a462f=poornima.lokesh@windriver.com)
-Received: from pps.filterd (m0250809.ppops.net [127.0.0.1])
-	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12JE7O1631717
-	for <openembedded-devel@lists.openembedded.org>; Tue, 1 Dec 2026 01:22:37 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
-	 h=content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=PPS06212021; bh=KUgxgh7MgXN05hg3ShbE
-	CyhgC0rGbLdG5yTR4eGqdw8=; b=I+XIGd03ZMTXoFbCrTwkM/Smnv2L+BjCf6Fe
-	aZwcSVc9pyWxTS/c81QPkLL8iFgH9JjbtMg5UmKUlJyCdYNRptPppqzJajJ2c/6E
-	AyNKZyetQewgLpuBJqHCm86eugk2KtWpad8rGO14p6+ezk8V6AKFXsT90KsGo6Ng
-	bVcRlevANQ7pumgB+bK6wr4xwLhLCowKydgi8J6V6FQs+hZH9ZNqGebkPqDEGG/4
-	5TBmOB414dOJVumZExofni8h68CwRS2W9aOUdl6nYt0U+hzSO629VQqnkV6mxOaA
-	yUlh7ysQaAiCbcrHIqGfTgxGNG6SlofA2GbTwNj3LJC7+kWnbQ==
-Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11020093.outbound.protection.outlook.com [52.101.56.93])
-	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7ybhv184-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 01:22:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UD+qbOHDAIgrJd2k0WztM+5R2CCKmWgt4sdPlq0CvOdaT7UpspN9C4Ews+IL5qVe7vV+3N+QLUfZMg45+JzhpZb8ork1hZ9i5XUnMMwncy2tB9B7LVV6NZ8wBl2ftANLBfYg7JpncpiL9vUtdvJQw1pNQO/+H94UX8PeS+nbJ6Ufm1zlVrBwLt0HecV++9PsnyI6eijPCH81HtaOWdI4STml6TDvn4srXlbLqrJ8zu5NAjGkRy4t+ua4Ev0G/fpSr52//br0tpYRPZMvqC1nM/7ESzKLaZOrtRDXLiu6TgYXQXJBCbCTmFciKCJKuG2Z8MueYradxvKwWCZpInAuKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KUgxgh7MgXN05hg3ShbECyhgC0rGbLdG5yTR4eGqdw8=;
- b=pc1t/Vxu2VyZdBReRNHni0eZ8G+HuJNQU0kd6MlAw7EJ70cWaP37fB9zC2pxx9y9acn0XXxvreyPcMff3PzgJfQSxZYJJEZJihjsbv86dwghyj9pnDcPHMblnFm54KAyo1YdeVu8GpSpx+n2bgCnaIQWlW7ZhaGvxyfbEww9Z2vYUp2p48eqvGY42AOZm4r7+IKkvooJOCAz/3ZHxkMEvGoaRfaNXmYINmJVvaNZGL0Hya1CeA9nDplKHZ1LoU+KkMHp0hfRmBOJ7kdA8OBosT23amM3mGOSHScadvHkrgE4axtkxsOiGao/NIrLrpVHENbD1NOLukHQRsBfobEmkQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=windriver.com; dmarc=pass action=none
- header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=windriver.com;
-Received: from SJ5PPFBBB839A03.namprd11.prod.outlook.com
- (2603:10b6:a0f:fc02::84d) by CH3PR11MB8361.namprd11.prod.outlook.com
- (2603:10b6:610:172::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 09:22:32 +0000
-Received: from SJ5PPFBBB839A03.namprd11.prod.outlook.com
- ([fe80::a244:ba7:ecb2:ca7e]) by SJ5PPFBBB839A03.namprd11.prod.outlook.com
- ([fe80::a244:ba7:ecb2:ca7e%5]) with mapi id 15.21.0662.007; Tue, 1 Dec 2026
- 09:22:32 +0000
-From: Poornima Lokesh <Poornima.Lokesh@windriver.com>
+ dkim=fail reason="dkim: body hash did not verify" header.i=@bootlin.com header.s=dkim header.b=xS8UQjbo;
+ spf=pass (domain: bootlin.com, ip: 185.171.202.116, mailfrom: joaomarcos.costa@bootlin.com)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 94D04C2B9C6
+	for <openembedded-devel@lists.openembedded.org>; Tue,  1 Dec 2026 11:08:54 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1C386603CB;
+	Tue,  1 Dec 2026 11:08:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7EFED11EA1308;
+	Tue, 01 Dec 2026 12:08:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796123319; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=pFi09X5SapnwYwidRBNbUOAXggUFek1y/fuD74TM2xU=;
+	b=xS8UQjbou0rdTNI9prULj2xLwUhb59xc2fv4uY61/z72Vbu0/1S7SYEJdeSL+SBtvXWObn
+	xZykQzn/RmkhTI4XZY48OB2fEnnoWwCI/vh7E3QN3AutOyVVJWzFcdT40T7smXgko8SVjG
+	vqVNBeRVcU9fyPzxtUDUes72VAtvpFErvWIRxBc0/ycSJ/Ayi6UaKSDKqubiE9/Z7Zm/fF
+	ywqa6juwDDGEprnmICczdLaWg+axVLHOc2oiIUSoWjS28TwKfEipu5/IsLu/JSJD9YD/3T
+	WTUzahBcT+Uaz4fjgyuclcMfYs2nGzXRYwSP3PxOJ1OCxgCmHVqOj3GFyIjJ1A==
+From: "Joao Marcos Costa" <joaomarcos.costa@bootlin.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-python][wrynose][PATCH] python3-pillow: fix CVE-2026-112900
-Date: Tue,  1 Dec 2026 14:51:49 +0530
-Message-ID: <20261201092150.2476960-1-Poornima.Lokesh@windriver.com>
-X-Mailer: git-send-email 2.53.0
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SE2P216CA0128.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:2c7::15) To IA4PR11MB9370.namprd11.prod.outlook.com
- (2603:10b6:208:55c::13)
+Cc: thomas.petazzoni@bootlin.com,
+	anuj.mittal@oss.qualcomm.com,
+	=?UTF-8?q?Jo=C3=A3o=20Marcos=20Costa=20=28Schneider=20Electric=29?= <joaomarcos.costa@bootlin.com>
+Subject: [meta-webserver][scarthgap][PATCH] nginx: fix CVE-2026-92705
+Date: Tue,  1 Dec 2026 11:56:01 +0100
+Message-ID: <20261201105601.599279-1-joaomarcos.costa@bootlin.com>
+X-Mailer: git-send-email 2.55.0
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PPFBBB839A03:EE_|CH3PR11MB8361:EE_
-X-MS-Office365-Filtering-Correlation-Id: c0a35681-35bc-41da-7a88-08df4f8ca043
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|52116014|376014|11063799006|18002099003|6133799003|261009223027099003|3023799007|13003099007|38350700014|260925022911599003|260925021911599003|260925021311599003|10067099003|56012099006|261102123227099003|261021123027099003|261021121427099003|261028144727099003|261022115727099003|261022113327099003|261022105027099003|261022075727099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: R8rSypqqwuck36i8FI0qvFyd7yIrrgr0mQWuXr9HVWnKQ5eriCs5nvkJnjf76J3zxHxyZApKVjkvpThL6DGAjXus/9lfcPmzXtfFKWiLAYYjxdUe6PLrcrdmYS81j9odUa+t/5rCX7ireLR83dBIS/ziCO70LXIwrprSvHIc2+poj8FqHcNRqTlKCr8ypJtg/1sejd4eLTjiBrPYZGp7/kOEIQy8XiakI3cz+qUxWP3FJGKrSDDBRo9Xo8aldqwa67ozUVqqA/gPy7XCrLyyD83ednUl9ucTlfTaXYqJWM7NAuEjyBoYBxdTjkp26oNOkxb9KEjBK8QBp2qH/dujTcVm5AjG+buGcqCiYNa0t9oiFiLHiEJXrCz8EgFDOCYR/pWxHo4h63VesCWvDB4P0hWEZaXEktcVvGug1DEYGLw64tTEz4aCdVBOHW7F3YKym+1oScKMsIeRCg6vE5R1oOyxG8mHVDb1IE9xp8JiSApL6fOUYguIsh9uaWAzGqAvFoaKTW7jIB5tp9paX1RHir8aqXjXDZUX4Dbe55vSy3epiSwei7scbgrhTZ3HteXm9MCsHu2nyThTSv4U1E6JwnZxq1V6AyWlCDPGijMyQ8xJNiu4PR+zlx1QaSVRAVTytbWSXXHfO/cs/vAttZ9D36tgYmZTeK8aFwI7mTV0BaY=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ5PPFBBB839A03.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(52116014)(376014)(11063799006)(18002099003)(6133799003)(261009223027099003)(3023799007)(13003099007)(38350700014)(260925022911599003)(260925021911599003)(260925021311599003)(10067099003)(56012099006)(261102123227099003)(261021123027099003)(261021121427099003)(261028144727099003)(261022115727099003)(261022113327099003)(261022105027099003)(261022075727099003)(261026140227099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?9aw+hGkw6Jmb1Vf2KGejeyTQ9PNqIx3M+OWgMKdCYJioTTpLanSk7JBlGl5W?=
- =?us-ascii?Q?dm+eahXY85vFB6YH5f7gjWzaGRthkDNYO9HCx8BVsEq3K+lAT9gqSgCwrJmi?=
- =?us-ascii?Q?vkrrL5k4D+irjCSXuXfws9F6MtNIKVsNL3fuy4P2WmF/nfupGo3Blbf6P+Xt?=
- =?us-ascii?Q?3mQyuXA70j4KgPPbYYa9VJqg2v9ycD/jL9A0SoAFr4RVcN4aChyjFcwJRACJ?=
- =?us-ascii?Q?iEE/zEf4SquibwNXcx7uFfps6fbZ1ChRQ+/ni491yB6jSHmvRCd3c3K1xREx?=
- =?us-ascii?Q?NchHsShYdrD+mKM6vFt5k+buOahqNeHo1tXmkWZQGn+hrjtZERe41oPopwcc?=
- =?us-ascii?Q?r3ptUdvez7lolqkz9+u2lu5hHrbe4j5icAbqRvQRehkjnW0+GDOOyuBk8QvC?=
- =?us-ascii?Q?/ye1hCGJ4QtxmI7Q412iIhv2leXyWqoMno26zxmLD3fU6SCZW/CnaSdOPbk7?=
- =?us-ascii?Q?uUIWM1Z7LdrbG65Zlue/oFm1seT0uJPRnLtCwRPPER90ufFkoZyILACCyOeO?=
- =?us-ascii?Q?SoYEa8B+2BdvFbk9W9fcscsDMnUIvcUG+FxVftnNiAXGRlP7qTXamyHRJXN6?=
- =?us-ascii?Q?DeLBHoyEe6P1MUrY1YkliXlH7/H3msTLsIow9wPfbeljUS2+cpCbo8GvADkG?=
- =?us-ascii?Q?Gu/XjPZsSIpQXRdOxMWgnQRwjf/YAwDFV1AdYRIZTUSukSo8fq2YVpahAGAX?=
- =?us-ascii?Q?IgwrrWa6rf/+ILjkzk1oh1UHpRDInxQSohwfBhh8sZJTQcxvpP7Yfumb+JDm?=
- =?us-ascii?Q?z9bu+QkOFqTCW53N29j89EAPpA0e30pFz8WSc5DeAizm87tD9REoyYj48Luc?=
- =?us-ascii?Q?0QQc3y/tbNDFAX8RmOSuj0KN4r7eUwsuR0aAeY8knskrsygVcsqAneW0AEpv?=
- =?us-ascii?Q?VPeJULhWoKiwEZf+FdQ+rbWjqKeynehGLZAGR799bDqKGg0Ngj1rh0nfPlo+?=
- =?us-ascii?Q?b9w4WSPzq3BO66cByBZ+f2UApP/LDjTFksopfD9x3LLl33REXnK5AT3rUWaR?=
- =?us-ascii?Q?DJ1bvnVBGI9QzAt45J94R7NnPy8P5D8Qcql88vjKi3OePIXTYWNEuPMDYgrt?=
- =?us-ascii?Q?Fjn9jPyMjLla8Jhl/ISvKH/IV2d3gqSn8rYYDBfZ4lR+3v2QFaAkXhWHjxI+?=
- =?us-ascii?Q?CrvGF917dGwS5nNP42CilyE05Q3Xlk0jYKtyDhHSdMTSwGs7LitFF8GnGTPe?=
- =?us-ascii?Q?o4OlDl30VVkt7WGWu2+0mlS3B0GSdJtLd9tQTqc+c4qDmPTqNH2yDNwOVxXw?=
- =?us-ascii?Q?CVpHKLiDEd1oP93jC/3AguO2H4MALd0zWSxGRWTcQ5/Yc/KqKA4cVw+U7hFY?=
- =?us-ascii?Q?XfO67IIBZ5PI0Hg1pD8dSY3Qoaabt3Ifl4FtEPLdLW07BUqKRS3qDKrauQqU?=
- =?us-ascii?Q?u1YmhTymye4b1pZGUNtx2TJOKUqX95T6a3T20t+MAcCv+a3m+Xj/cyxnPUg2?=
- =?us-ascii?Q?PEykqbyj1KKsWiSANgz6bgqmSLA0hWIW0DMMj+BMyVXQtRNnUyw6M4Mfv0pN?=
- =?us-ascii?Q?ltdkyWkhhyxKB8q1hFJAGsNy/l6S30/CLV0rkvZqKqPbaMxeOYgceiJYs5LG?=
- =?us-ascii?Q?ouNh2Bl47x1BoRKLVSDzCXrECGN1wBjA55RWETGs/iZycyhytKQS2gw4kEfA?=
- =?us-ascii?Q?pWuYObPUoC1Vqer8y127ApIPZfv8k8tuKWI8ydTuFQNcnms/Ze/AyhWo5ZKH?=
- =?us-ascii?Q?jIDXK7/qmPqZZPYvUYprxEM8yN7KDklfJY3fhuwRufRsVQh1H9JsCtqfatMZ?=
- =?us-ascii?Q?IlnhYPha9znIXnkIQ62t5shkCQPL9G8=3D?=
-X-Exchange-RoutingPolicyChecked: QfVa+CwuqjH4TJBiqrouLKwiytq4iy9se7BAerUuQiQfrNMrs/c0DfWeoBWq0ZzDlK0w+MBjguh9s4ThKlCdGEJgzgUqNJK+vkJQfDZN1iqbLjX4bHk3JV0ywT1CcKk8kGQux6i8+Z0Yvwpmns/FwyBFv6fGWPSfl1eJreiTNVkGLXPp8GZK72H9/qoKP6uQcn6gwGiJzreV0KSsjLqJtCyBb3V/5+L8bAVE/1Udt4ghPE4HqUsoj+yiamDqy7sixyHutVbatw79YkUl4mf6IjOJjbJFu82lvHVITGXKjSJMo3NfLdP1P0HJYwwfw9GD9Cj36F7QmhX4QCth1H7DGg==
-X-OriginatorOrg: windriver.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c0a35681-35bc-41da-7a88-08df4f8ca043
-X-MS-Exchange-CrossTenant-AuthSource: IA4PR11MB9370.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 09:22:32.5106
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: aaRcqF22UyIPwN4EcGW+F+GZCCWnJ5Kvo20F0haNsQzKbzlbhv/qnqSpnNV9oNOoJ0FQRLzW9cRsoDwZUrLoIXQlNsqXsHAXtdHmpHpiQXE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB8361
-X-Authority-Analysis: v=2.4 cv=TbEDJhQh c=1 sm=1 tr=0 ts=6b0e91dc cx=c_pps
- a=BVZXAR9urkJIT3zY0dPXyQ==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=bi6dqmuHe4P4UrxVR6um:22 a=iKiJcTA2PjBS6x5JeXcw:22 a=PYnjg3YJAAAA:8
- a=xNf9USuDAAAA:8 a=NEAV23lmAAAA:8 a=t7CeM3EgAAAA:8 a=2W8tjsy35NdwGUd9hOwA:9
- a=FdTzh2GWekK77mhwV6Dw:22
-X-Proofpoint-ORIG-GUID: tbAMDzxY9tY5LPMxySvV7ypmgPHs52eo
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzNyBTYWx0ZWRfX1CAAtn6TPnCy
- 8A7j827drsuO7sSKeeOo5MJcjBourZdXCnFJWpCHL/89ipcqGAWtpF/crwWTLIgXCn/an+jE5rD
- +FihkoVM6yU89sjGdqSpee15gEIMZnkCSeN2CwYuu6ejst7p9FYAnVmWwiLFVYt0zbDyhnzgSVb
- za0Zg1TO8HzTljq9cr4bbmczTnEibhsHA0+58MswXVqv37bYMV6OHl2nY5VeTWvMFAOwf1irTh7
- V27y7kPNVdbUE1yYsQuHuTtZQRLLKjsE1Y8i7Yit7q6Cs4vACwxm7BMQCp/fw5j1HrIY6dDecQA
- /OFR4wmr+LDGKeLJNPlY70a/SIY/lwC8XyjyF8jAsEkpl2OGE8rcVntmM/1fRA+rekRmfbF552C
- 27kD/O92LNx/6t6AG5b4QVn7KA0oAQrUL9lahnZOyMrODhuZePQl4+na3EYd7joyEh+q0kCHxUZ
- iWFxTajdd4VgYFYos9w==
-X-Proofpoint-GUID: tbAMDzxY9tY5LPMxySvV7ypmgPHs52eo
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzNyBTYWx0ZWRfX9rmTm9TOEZu0
- u4Pdjsdm28RLTfPxTjZRYGbC7G7EJVkGCk89XEmz9PcWkPSkGRyBoNtuDTG3jyT81m6mAiOIyq0
- cRxcTK2VEIMANMk3UCBm5z9ni/eY3R8hkyoTuJdTzuLQTnJz726v
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 priorityscore=1501 bulkscore=0 adultscore=0
- suspectscore=0 clxscore=1015 malwarescore=0 lowpriorityscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010037
+X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 09:22:39 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133747
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 11:38:25 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133748
 
-Pillow is a Python imaging library. From 2.6.0 until 13.0.0, Pillow is
-vulnerable to argument injection when invoking Ghostscript for EPS
-input. EpsImagePlugin.Ghostscript passes a caller-controlled input
-filename after -f without converting it to a safe absolute path, so a
-name beginning with a hyphen can be interpreted as a Ghostscript option.
-An attacker who controls the filename can inject Ghostscript arguments.
-Arbitrary command execution specifically requires a leading @
-argument-file filename and control of the referenced text file
-containing additional Ghostscript arguments; the reported chain
-reproduces with the default -dSAFER invocation. This issue is fixed in
-version 13.0.0.
+The fix comes from the stable ('stable-1.30') branch [1], and
+CVE-2026-92705 is marked as Critical [2].
 
-Reference:
-[https://nvd.nist.gov/vuln/detail/cve-2026-112900]
-[https://security-tracker.debian.org/tracker/CVE-2026-112900]
+Backport it to both 1.24.0 and 1.26.3 versions.
 
-Backport the patch to fix CVE-2026-112900
-[https://github.com/python-pillow/Pillow/commit/a2c363141da31a265dd536c945677db4b64f3ec9]
+[1] https://github.com/nginx/nginx/commit/587c47aed19ddec799eee953a388379=
+36e585b39
+[2] https://security-tracker.debian.org/tracker/CVE-2026-97205
 
-Signed-off-by: Poornima Lokesh <Poornima.Lokesh@windriver.com>
+Signed-off-by: Jo=C3=A3o Marcos Costa (Schneider Electric) <joaomarcos.co=
+sta@bootlin.com>
 ---
- .../python3-pillow/CVE-2026-112900.patch      | 59 +++++++++++++++++++
- .../python/python3-pillow_12.2.0.bb           |  1 +
- 2 files changed, 60 insertions(+)
- create mode 100644 meta-python/recipes-devtools/python/python3-pillow/CVE-2026-112900.patch
+ .../nginx/files/CVE-2026-97205.patch          | 156 ++++++++++++++++++
+ meta-webserver/recipes-httpd/nginx/nginx.inc  |   1 +
+ 2 files changed, 157 insertions(+)
+ create mode 100644 meta-webserver/recipes-httpd/nginx/files/CVE-2026-972=
+05.patch
 
-diff --git a/meta-python/recipes-devtools/python/python3-pillow/CVE-2026-112900.patch b/meta-python/recipes-devtools/python/python3-pillow/CVE-2026-112900.patch
+diff --git a/meta-webserver/recipes-httpd/nginx/files/CVE-2026-97205.patc=
+h b/meta-webserver/recipes-httpd/nginx/files/CVE-2026-97205.patch
 new file mode 100644
-index 0000000000..08ee228d5c
+index 0000000000..d29e67e074
 --- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-pillow/CVE-2026-112900.patch
-@@ -0,0 +1,59 @@
-+From a2c363141da31a265dd536c945677db4b64f3ec9 Mon Sep 17 00:00:00 2001
-+From: Andrew Murray <3112309+radarhere@users.noreply.github.com>
-+Date: Thu, 1 Oct 2026 14:44:00 +1000
-+Subject: [PATCH] Transform EPS file name to an absolute path before invoking
-+ Ghostscript (#10090)
++++ b/meta-webserver/recipes-httpd/nginx/files/CVE-2026-97205.patch
+@@ -0,0 +1,156 @@
++From e0e871490fe4ec1df60659aab5f0d495da18cea7 Mon Sep 17 00:00:00 2001
++From: Vadim Zhestikov <v.zhestikov@f5.com>
++Date: Mon, 17 Aug 2026 09:19:46 -0700
++Subject: [PATCH] Limited the number of pending operations per request
++MIME-Version: 1.0
++Content-Type: text/plain; charset=3DUTF-8
++Content-Transfer-Encoding: 8bit
 +
-+CVE: CVE-2026-112900
++Each pending asynchronous operation holds a reference in
++r->main->blocked, an 8-bit field, and the increments were not checked.
++With 256 operations pending on a single request the counter wrapped to
++zero, after which the request could be freed while those operations
++still referenced its pool.  This is the same overflow that 4ec67cf86
++addressed for r->main->count, and left unaddressed for r->main->blocked.
 +
-+Upstream-Status: Backport [https://github.com/python-pillow/Pillow/commit/a2c363141da31a265dd536c945677db4b64f3ec9]
++Operations beyond the limit are now performed synchronously where a
++synchronous path exists, and refused otherwise, so that the counter
++cannot overflow.
 +
-+Signed-off-by: Poornima Lokesh <Poornima.Lokesh@windriver.com>
++Reported by cyberlancer.
++
++CVE: CVE-2026-97205
++Upstream-Status: Backport [https://github.com/nginx/nginx/commit/587c47a=
+ed19ddec799eee953a38837936e585b39]
++
++Signed-off-by: Jo=C3=A3o Marcos Costa <joaomarcos.costa@bootlin.com>
 +---
-+ Tests/test_file_eps.py    | 16 ++++++++++++++++
-+ src/PIL/EpsImagePlugin.py |  5 ++++-
-+ 2 files changed, 20 insertions(+), 1 deletion(-)
++ src/http/ngx_http_copy_filter_module.c | 36 ++++++++++++++++++++++++++
++ src/http/ngx_http_file_cache.c         | 12 +++++++--
++ src/http/ngx_http_request.h            |  1 +
++ src/http/ngx_http_upstream.c           |  6 +++++
++ 4 files changed, 53 insertions(+), 2 deletions(-)
 +
-+diff --git a/Tests/test_file_eps.py b/Tests/test_file_eps.py
-+index 70eced62ac9..035b2f73232 100644
-+--- a/Tests/test_file_eps.py
-++++ b/Tests/test_file_eps.py
-+@@ -301,6 +301,22 @@ def test_image_mode_not_supported(tmp_path: Path) -> None:
-+         im.save(tmpfile)
-+ 
-+ 
-++@pytest.mark.skipif(not HAS_GHOSTSCRIPT, reason="Ghostscript not available")
-++def test_filename_not_parsed_as_ghostscript_argument(
-++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-++) -> None:
-++    # Check that a filename starting with "-" is not passed to Ghostscript unmodified
-++    # If it was, the help functionality would be triggered instead
-++    monkeypatch.chdir(tmp_path)
-++    name = "-h"
-++    with open(name, "wb") as f:
-++        f.write(b"\n".join(simple_eps_file))
++diff --git a/src/http/ngx_http_copy_filter_module.c b/src/http/ngx_http_=
+copy_filter_module.c
++index bd3028bc7..9ad953717 100644
++--- a/src/http/ngx_http_copy_filter_module.c
+++++ b/src/http/ngx_http_copy_filter_module.c
++@@ -87,6 +87,13 @@ ngx_http_copy_filter(ngx_http_request_t *r, ngx_chain=
+_t *in)
++     ngx_output_chain_ctx_t       *ctx;
++     ngx_http_core_loc_conf_t     *clcf;
++     ngx_http_copy_filter_conf_t  *conf;
+++#if (NGX_HAVE_FILE_AIO)
+++    ngx_output_chain_aio_pt       aio_handler;
+++#endif
+++#if (NGX_THREADS)
+++    ngx_int_t                   (*thread_handler)(ngx_thread_task_t *ta=
+sk,
+++                                                  ngx_file_t *file);
+++#endif
++=20
++     c =3D r->connection;
++=20
++@@ -140,10 +147,39 @@ ngx_http_copy_filter(ngx_http_request_t *r, ngx_ch=
+ain_t *in)
++=20
++ #if (NGX_HAVE_FILE_AIO || NGX_THREADS)
++     ctx->aio =3D r->aio;
 ++
-++    with Image.open(name) as im:
-++        im.load()
-++        assert im.size == (100, 100)
+++#if (NGX_HAVE_FILE_AIO)
+++    aio_handler =3D ctx->aio_handler;
+++#endif
+++#if (NGX_THREADS)
+++    thread_handler =3D ctx->thread_handler;
+++#endif
 ++
+++    /*
+++     * each pending operation holds a reference in r->main->blocked;
+++     * with the counter close to its limit the file is read
+++     * synchronously instead, so that it cannot overflow
+++     */
 ++
-+ @pytest.mark.skipif(not HAS_GHOSTSCRIPT, reason="Ghostscript not available")
-+ @skip_unless_feature("zlib")
-+ def test_render_scale1() -> None:
-+diff --git a/src/PIL/EpsImagePlugin.py b/src/PIL/EpsImagePlugin.py
-+index 5eaefe339a5..a3336894ada 100644
-+--- a/src/PIL/EpsImagePlugin.py
-++++ b/src/PIL/EpsImagePlugin.py
-+@@ -103,7 +103,10 @@ def Ghostscript(
-+ 
-+     infile_temp = None
-+     if hasattr(fp, "name") and os.path.exists(fp.name):
-+-        infile = fp.name
-++        # Make the path absolute so that a filename beginning with "-" or "@"
-++        # can never be interpreted by Ghostscript's argument parser
-++        # as an option or an @-file token
-++        infile = os.path.abspath(fp.name)
-+     else:
-+         in_fd, infile_temp = tempfile.mkstemp()
-+         os.close(in_fd)
-diff --git a/meta-python/recipes-devtools/python/python3-pillow_12.2.0.bb b/meta-python/recipes-devtools/python/python3-pillow_12.2.0.bb
-index f1d5b66434..d30f8508d8 100644
---- a/meta-python/recipes-devtools/python/python3-pillow_12.2.0.bb
-+++ b/meta-python/recipes-devtools/python/python3-pillow_12.2.0.bb
-@@ -18,6 +18,7 @@ SRC_URI = "git://github.com/python-pillow/Pillow.git;branch=main;protocol=https;
-            file://CVE-2026-59203.patch \
-            file://CVE-2026-59205.patch \
-            file://CVE-2026-112393.patch \
-+           file://CVE-2026-112900.patch \
-            "
- SRCREV = "3c41c095064200a02672d89cc5ff629eaf4b0d4f"
- 
--- 
-2.53.0
+++    if (r->main->blocked >=3D NGX_HTTP_MAX_BLOCKED) {
+++#if (NGX_HAVE_FILE_AIO)
+++        ctx->aio_handler =3D NULL;
+++#endif
+++#if (NGX_THREADS)
+++        ctx->thread_handler =3D NULL;
+++#endif
+++    }
++ #endif
++=20
++     rc =3D ngx_output_chain(ctx, in);
++=20
+++#if (NGX_HAVE_FILE_AIO)
+++    ctx->aio_handler =3D aio_handler;
+++#endif
+++#if (NGX_THREADS)
+++    ctx->thread_handler =3D thread_handler;
+++#endif
+++
++     if (ctx->in =3D=3D NULL) {
++         r->buffered &=3D ~NGX_HTTP_COPY_BUFFERED;
++=20
++diff --git a/src/http/ngx_http_file_cache.c b/src/http/ngx_http_file_cac=
+he.c
++index aa5fd1917..cc3900320 100644
++--- a/src/http/ngx_http_file_cache.c
+++++ b/src/http/ngx_http_file_cache.c
++@@ -440,6 +440,10 @@ ngx_http_file_cache_lock(ngx_http_request_t *r, ngx=
+_http_cache_t *c)
++         return NGX_HTTP_CACHE_SCARCE;
++     }
++=20
+++    if (r->main->blocked >=3D NGX_HTTP_MAX_BLOCKED) {
+++        return NGX_HTTP_CACHE_SCARCE;
+++    }
+++
++     c->waiting =3D 1;
++=20
++     if (c->wait_time =3D=3D 0) {
++@@ -677,7 +681,9 @@ ngx_http_file_cache_aio_read(ngx_http_request_t *r, =
+ngx_http_cache_t *c)
++=20
++ #if (NGX_HAVE_FILE_AIO)
++=20
++-    if (clcf->aio =3D=3D NGX_HTTP_AIO_ON && ngx_file_aio) {
+++    if (clcf->aio =3D=3D NGX_HTTP_AIO_ON && ngx_file_aio
+++        && r->main->blocked < NGX_HTTP_MAX_BLOCKED)
+++    {
++         n =3D ngx_file_aio_read(&c->file, c->buf->pos, c->body_start, 0=
+, r->pool);
++=20
++         if (n !=3D NGX_AGAIN) {
++@@ -700,7 +706,9 @@ ngx_http_file_cache_aio_read(ngx_http_request_t *r, =
+ngx_http_cache_t *c)
++=20
++ #if (NGX_THREADS)
++=20
++-    if (clcf->aio =3D=3D NGX_HTTP_AIO_THREADS) {
+++    if (clcf->aio =3D=3D NGX_HTTP_AIO_THREADS
+++        && r->main->blocked < NGX_HTTP_MAX_BLOCKED)
+++    {
++         c->file.thread_task =3D c->thread_task;
++         c->file.thread_handler =3D ngx_http_cache_thread_handler;
++         c->file.thread_ctx =3D r;
++diff --git a/src/http/ngx_http_request.h b/src/http/ngx_http_request.h
++index 8c9eed249..019166cf3 100644
++--- a/src/http/ngx_http_request.h
+++++ b/src/http/ngx_http_request.h
++@@ -11,6 +11,7 @@
++=20
++ #define NGX_HTTP_MAX_URI_CHANGES           10
++ #define NGX_HTTP_MAX_SUBREQUESTS           50
+++#define NGX_HTTP_MAX_BLOCKED               250
++=20
++ /* must be 2^n */
++ #define NGX_HTTP_LC_HEADER_LEN             32
++diff --git a/src/http/ngx_http_upstream.c b/src/http/ngx_http_upstream.c
++index 6c310d8ce..9b9906830 100644
++--- a/src/http/ngx_http_upstream.c
+++++ b/src/http/ngx_http_upstream.c
++@@ -3930,6 +3930,12 @@ ngx_http_upstream_thread_handler(ngx_thread_task_=
+t *task, ngx_file_t *file)
++     task->event.data =3D r;
++     task->event.handler =3D ngx_http_upstream_thread_event_handler;
++=20
+++    if (r->main->blocked >=3D NGX_HTTP_MAX_BLOCKED) {
+++        ngx_log_error(NGX_LOG_ERR, r->connection->log, 0,
+++                      "too many operations pending");
+++        return NGX_ERROR;
+++    }
+++
++     if (ngx_thread_task_post(tp, task) !=3D NGX_OK) {
++         return NGX_ERROR;
++     }
+diff --git a/meta-webserver/recipes-httpd/nginx/nginx.inc b/meta-webserve=
+r/recipes-httpd/nginx/nginx.inc
+index 401a207103..5c2ae64e2f 100644
+--- a/meta-webserver/recipes-httpd/nginx/nginx.inc
++++ b/meta-webserver/recipes-httpd/nginx/nginx.inc
+@@ -26,6 +26,7 @@ SRC_URI =3D " \
+     file://CVE-2025-53859.patch \
+     file://CVE-2026-1642.patch \
+     file://CVE-2026-27784.patch \
++    file://CVE-2026-97205.patch \
+ "
+=20
+ inherit siteinfo update-rc.d useradd systemd
+--=20
+2.55.0
 
