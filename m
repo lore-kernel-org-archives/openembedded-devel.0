@@ -1,59 +1,59 @@
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.21205.1796157132208294164
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.20840.1796157134000566562
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 12:32:12 -0800
+ Tue, 01 Dec 2026 12:32:14 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=dEtm54gE;
- spf=pass (domain: konsulko.com, ip: 209.85.128.44, mailfrom: leon.anavi@konsulko.com)
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so155508015e9.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 12:32:11 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=kzvfEDUL;
+ spf=pass (domain: konsulko.com, ip: 209.85.221.44, mailfrom: leon.anavi@konsulko.com)
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so8256334f8f.3
+        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 12:32:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796157130; x=1796761930; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1796157132; x=1796761932; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1HjNnTPt2FAcsLJR8W66QT01OK3QQz3ZF2qnW9H3caM=;
-        b=dEtm54gEuLYqUPT3gSOq2fbBSOAniRHmgKlGQQuYffYCi6I6KZc9I+z573cMT7pcll
-         HvjWp0C/YBblTwfU7lOQDqQhvBcZ8JOnD1qh9qfaaaxeLjDffXVq02tqonO8pQ6hYHLY
-         8kkFS7ZQjMsFa4s3P6fkDeH7qoUnoArNdOVxs=
+        bh=qFtf/vxTpP8h1krAFsr4rkiB0F5LtXAPkQRnwwf8SrE=;
+        b=kzvfEDULR+sGEfsOM5VyUTMgv1hyhwlaiNl4l6bE4zg0H/Hl5+gFs5fG4RuSEDUHmf
+         /+SvquIOPwiVpqrBvbovHwh6mZzw8Upr/BscVfmDn8yU6NA+Wmbz4c85fmUvIMNF4/W7
+         tZVoCpulTob5JWd9g2/jHYkC+/5TGFWS8af60=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796157130; x=1796761930;
+        d=1e100.net; s=20260707; t=1796157132; x=1796761932;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1HjNnTPt2FAcsLJR8W66QT01OK3QQz3ZF2qnW9H3caM=;
-        b=MjNaoexo7QcIwNACOhCS419VrFTd0SG6XwHddByXIi4qLepEgJ3RZFqW+rldSgwLOR
-         US/tczX9bUi1iehz37XSyUtmNFwYCj1SZV+lq/ec9ZYALFWs0BGL+mpyYEat1UrDOcB3
-         rxOzqCw2aJ6p/O3XDfj9UznvnuDr5ZLWHxcExOdVs4iM4BjRLb38InS+VNmvRePDUYpX
-         3W63xDghPZEotHTvWmYOm0BAiIbVgKbgXa+cOsnFJSs2oCoyii/6JJd1Ag+o8mETBE6j
-         ZAXgKury2PSkB75S4E+B/5uI0Ekjzt5wiYQyPrXxYmqGt8tc5E0rU/r5S0agN2l1otvu
-         MUxQ==
-X-Gm-Message-State: APuU4Z9R32D6md4kWb2gBvkupQUGm5aSAsj1CwUe5tq7lv9u+yiGsWB5
-	I+Ri9+KPcTGdEzi/akkedySrbU+F66zCTzT/7xpe4c15mrILK66e4vrCmbbvSYPr3T8yjapQGlj
-	z2vFM
-X-Gm-Gg: AZFdTZcEoBFMXnScp8LV/snVGRgEAGQfs0gBTeh6oQlXfuKc3JOVnaGA8oDHC5ZiVGo
-	c3S2or1MqgOORs/xZ3cRAwLWz/6nBJjKdeTUjZhyOT+vfmqb1SVCa11pEHh8ld8JOQBNRv0G3hj
-	imEO4BfLA65KTrdfLfZkJVvOjs+kUqWWuEMttv3AhIU7oY6aJglUqm3AxTQvAbwYCQSmvb+Oe5W
-	HXcinEDb6fR6lYNpR1FE4o5bTJtUwtYp2buAASXB1syP65GzmmBqlHJq8cgrLsIxVqYO/H2PWnQ
-	0SzX5/EAzqW1QEL55apK+a93cLyLypVVkDJiDtGPKkBwSyR2KHrSsXm++DtT2FHoMnkJndrwxgf
-	99OliUBLG7m3NXzH+Zp+VPYpGIIW0p1RbUNyFVJMrkK60qurNeMp4jwKe/ZeYkR+iHO3kuFe+b+
-	ax5esl5MwwLTqV5Mf+Pod+6MAulI13PNsYq2D6XcIZAxUqicGA8+4pCKWruCYBRR7ISRddM6VWy
-	sg08OZIJj9+2UG5NntkaLpzGEyvyusrgq9tagYbG38tCeNSSkRdHtrpCJkxc4YLnjFvaVwgvjRS
-	nPgF4TFFNsVL+KVHsIjh/hjyqrD7eYHRqUS3HvR0ndGxkaTT8zoCOcCpmcp9h+eneMj61kZRA+k
-	ptGgKG0aSQxR7zppnkgGmh9Amxd7WO8JXbZtWv1zs9aU0DErO/eKfMA==
-X-Received: by 2002:a05:600c:b8a:b0:4a0:20b4:ba93 with SMTP id 5b1f17b1804b1-4bb88818156mr758211535e9.16.1796157130530;
-        Tue, 01 Dec 2026 12:32:10 -0800 (PST)
+        bh=qFtf/vxTpP8h1krAFsr4rkiB0F5LtXAPkQRnwwf8SrE=;
+        b=1ALPUGX9zgGU29zv0yQSgYq38zPC6KF0O1aVohJ5rDg8bmkf0FpOJGp5IgMuyWKEKp
+         z+cSOsZ3GKq4gGbPdhNn4blnGV5eQKcnd0lEvnRDrspw3ACKvWS3yQrkKi3LrwRpYVvH
+         gKxeMAsTMiExrAqJFxzB9ilwJTSDMLSosOZvIaCtsLdwGT4eLMJJDtSOsSmQw5RRYi1V
+         na8+sAW9aEhjEFp9OOip+Sx88zbt7H/2xCXsIwPaDltzwrx0WQXB5FOBfb3/mFzkq7fs
+         oBoYc4SYtneMfIkUj8DcT9SHry6DpWpn5g4FcA7yY7lT9iQlfd+7yFBpVHpp1ihK/nJr
+         fm+w==
+X-Gm-Message-State: APuU4Z8hgLaw5DlGlZwctJeTvBJugV/dGAEsahODVBaELg+OnzbzRyjN
+	p99OhcorGmaQ0XcAoRZLEAiidC6ri4dtLaqESlKizl6Ty4CU+yx8LnvbqSyJ2iIgyyzsv5xNH9k
+	bZW/j
+X-Gm-Gg: AZFdTZdz86Opc6CDtxEsc20yUbdJlCG+IF6G5qtxLJtCym1xJRWBJU3gAxBGe5UJgbU
+	A6F8n4o+B9I4ECH6QvGJ/t0xewhnkiYICtfveLvzTHe5iIjlDoXRI0aFfZOR8KGYMDQX3cIABOS
+	wF2kVV8knNxFsOXl4aboQfevhgqJqYyu2uifsxIuZE3fMa/fl1eNFWunV2gDJMh8FNdP7DhZpY5
+	124fm3kAhOLERuunfWMJqrY0TRXyMUAVd/TAT/Ap6IN/vh9rXjC68x/d7gd5yzdWWImRyAdAaBw
+	GchfPhrm8xMvL0ApT+OU4tuDkC7dx8TQRfA35TpQvV2fvHGmy7JtAM2/SF+JqXFYJviccIOxNU8
+	Qfdowq7mR3uM7zu4BKN5TJcnULdNLL389OAH7rgwq3vBf4U2zPJxX0RZe/lKVhrH/8VQyptT8mN
+	lPaY7knOE9Iv9gXRpU+aExTy9iGnNDRKrKvl95+r1StIOsd6Z99IHhWo3MLoLm7bjG9IV3DilFg
+	Wakp0qCNNFb8zwXI9QfNWKRcIg0X7UACr5jGUl/349UEgNIUA/i1lFZxqRvehjZSLnmVI5GPvIW
+	fpU4MPXQldt00P7F61eHlhSNdl22iDh2JD+aeaF/b5taSqY5pve974F4lOCT/Vu4o105gyxA4J5
+	1OHZsOZQoy8OXqbVp0wNt2jv+Qs9NAupm0oClkI5+Ot3Th73S9cbpzA==
+X-Received: by 2002:a05:6000:258a:b0:4a6:4f35:1bdb with SMTP id ffacd0b85a97d-4abb44d3448mr76075239f8f.39.1796157132344;
+        Tue, 01 Dec 2026 12:32:12 -0800 (PST)
 Return-Path: <leon.anavi@konsulko.com>
 Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110d56sm73312377f8f.40.2026.12.01.12.32.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b110d56sm73312377f8f.40.2026.12.01.12.32.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:32:08 -0800 (PST)
+        Tue, 01 Dec 2026 12:32:10 -0800 (PST)
 From: Leon Anavi <leon.anavi@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Leon Anavi <leon.anavi@konsulko.com>
-Subject: [meta-python][PATCH 14/18] python3-regex: Upgrade 2026.11.25 -> 2026.11.30
-Date: Tue,  1 Dec 2026 22:31:41 +0200
-Message-ID: <20261201203145.3954930-14-leon.anavi@konsulko.com>
+Subject: [meta-python][PATCH 15/18] python3-reportlab: Upgrade 5.1.2 -> 5.1.3
+Date: Tue,  1 Dec 2026 22:31:42 +0200
+Message-ID: <20261201203145.3954930-15-leon.anavi@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261201203145.3954930-1-leon.anavi@konsulko.com>
 References: <20261201203145.3954930-1-leon.anavi@konsulko.com>
@@ -61,38 +61,33 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 20:32:21 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133777
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133778
 Content-Type: text/plain; charset="utf-8"
 
-Upgrade to release 2026.11.30:
-
-- Adding clear links to the unicode documentation so that users can
-  find the valid values for the \p{} syntax
-- Ignore the case flags of uncased characters when checking the
-  firstset
+Upgrade to release 5.1.3.
 
 Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
 ---
- ...{python3-regex_2026.11.25.bb => python3-regex_2026.11.30.bb} | 2 +-
+ .../{python3-reportlab_5.1.2.bb => python3-reportlab_5.1.3.bb}  | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-regex_2026.11.25.bb => python3-regex_2026.11.30.bb} (80%)
+ rename meta-python/recipes-devtools/python/{python3-reportlab_5.1.2.bb => python3-reportlab_5.1.3.bb} (82%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-regex_2026.11.25.bb b/meta-python/recipes-devtools/python/python3-regex_2026.11.30.bb
-similarity index 80%
-rename from meta-python/recipes-devtools/python/python3-regex_2026.11.25.bb
-rename to meta-python/recipes-devtools/python/python3-regex_2026.11.30.bb
-index ac9be78eb5..ef8f47dab4 100644
---- a/meta-python/recipes-devtools/python/python3-regex_2026.11.25.bb
-+++ b/meta-python/recipes-devtools/python/python3-regex_2026.11.30.bb
-@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=7b5751ddd6b643203c31ff873051d069"
+diff --git a/meta-python/recipes-devtools/python/python3-reportlab_5.1.2.bb b/meta-python/recipes-devtools/python/python3-reportlab_5.1.3.bb
+similarity index 82%
+rename from meta-python/recipes-devtools/python/python3-reportlab_5.1.2.bb
+rename to meta-python/recipes-devtools/python/python3-reportlab_5.1.3.bb
+index 1aac4c2b1d..efa4ad234b 100644
+--- a/meta-python/recipes-devtools/python/python3-reportlab_5.1.2.bb
++++ b/meta-python/recipes-devtools/python/python3-reportlab_5.1.3.bb
+@@ -4,7 +4,7 @@ DESCRIPTION = "An Open Source Python library for generating PDFs and graphics."
+ LICENSE = "BSD-3-Clause"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=cf24392f451ff6710fca1e96cefa0424"
  
- inherit pypi python_setuptools_build_meta
+-SRC_URI[sha256sum] = "2d2785281fc435e39fb33eee7f8c10b10ffee626dad9de360310390aacaf2f38"
++SRC_URI[sha256sum] = "8e6a2d0fb4841072f214a147dcc4ea639e8e276f34e9742fbd1028495bd7aa6a"
  
--SRC_URI[sha256sum] = "d3ea8d9698f13f3fd08c65f9bed0bb07bcfff80b61dfa14d86b8cc398f886588"
-+SRC_URI[sha256sum] = "6f40525f29f780b384f85511d83c4be4ae3832ed1a5eb786cc13cf3d62a7fef4"
- 
- RDEPENDS:${PN} += " \
- 	python3-stringold \
+ CVE_PRODUCT = "reportlab"
+ CVE_STATUS[CVE-2020-28463] = "fixed-version: has been fixed since 3.5.55"
 -- 
 2.47.3
 
