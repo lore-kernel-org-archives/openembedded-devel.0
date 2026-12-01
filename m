@@ -1,356 +1,253 @@
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.10855.1796131816938253306
+Received: from mx0a-0064b401.pphosted.com (mx0a-0064b401.pphosted.com [205.220.166.238])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.11570.1796133562347223730
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 05:30:17 -0800
+ Tue, 01 Dec 2026 05:59:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=fT7hvQmy;
- spf=pass (domain: gmail.com, ip: 74.125.224.44, mailfrom: schonm@gmail.com)
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67be1e468a8so11343202d50.0
-        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 05:30:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796131816; x=1796736616; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oHwPBfl9IQS5umhR/lOdMUF9W6tcLf7qT14dV+UYX7Y=;
-        b=fT7hvQmyl/DObcacEE/ca7dbPObiRT1DsfBHxGVehK+syxzC4Nr+Ke7cfpSg1cjyvx
-         dr30sJZyFVAaVSt+H0mpYchUmR1HXupfkFf28P8hv5Wyp/MluJR5ZwFQLulvw+XVmpw9
-         6UV2No8X4c8FZrOaGKzbJfWhUoX/Twiv9WK01L7terjegeGf+QwDxnj/dXOeVFt/MsDy
-         TETHVFcOdn+rGGNFh8xndI/6AeSq/XLtndLutTXG0iRREU6AS+vUCI2uP2oc9nj57mcA
-         Te3kNXSg6h64T2qLE2Ls0w2ga36TO1vDx+qdP0LE5UcOqmkEFFxgrHGHs/gVC/DyZq5Y
-         6GVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796131816; x=1796736616;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oHwPBfl9IQS5umhR/lOdMUF9W6tcLf7qT14dV+UYX7Y=;
-        b=Spf0oQF2d3mAy9YfvVCaWKJU97/NLrjAzilRSei79hWyjgCB+RCpvIUIf9C+/rndbS
-         mTRGViBqqD2AEdQCudc+NEN3hoEI2Sa2ce86igGk2fvGTS+wKcmLnN60iJD/z8gi93vi
-         H8nD0P0zlYAFjADflANimiAM/MN76olrPNMTDhHjZdeZNQpSIogtDRCHg6Hd0hd3HUG9
-         94AK1glYOGzICac72B3ZezAJpdRTk9u55o7Um07ow37xHquRNIU0mpfgs3FoiWgrLbY0
-         hVlVC4kmBPg+83qcDh6+2j4xXKUsq5QGStvS1Osm5Km6oNAYH5IaA1VHU83eKP9uK6EX
-         X0KQ==
-X-Gm-Message-State: APuU4Z9j1XauKi+iiId1PDuLP2uCNI4wTzQLf9nFrHQ38UJutjHi7WNv
-	l2p26kluEkwPD+SQ31fp6wKhU/xq3pblN8Gcian6QpipZRewGAFV4eH169hritIO
-X-Gm-Gg: AZFdTZfEZDCCOvFBJKuV5alRw5kytgZFBXXQlk/1OHWj7OKzU9TuKkMXvUktxkgBNxw
-	AFThV4wjomQ8NERHmk7aqDcXdJlA2BLMxa2hSai9BORbDaO9ndBjVsp5ucfc3bd/h2BcTtt6uRO
-	363NvMVzVkuzYf20PhJ0qVlLQoC+8fJKyINBxs8X/2Jg5PERjQ8y09ipAdwN/Fg3PxVYVELr0rX
-	C06C6Hd4/IC+xqAx6hMCAVLQcqKIxy8lNIYIUbLCrN8iD4zJGsae47W8r3glhQjPvOKMy3uvCem
-	I8h3bwZe8gMVU979vkUY46NV7L5GrPhgnpRDIX+EoapjF2HMjgliKq7Ozwamol06TYVpyGBYMC/
-	PaxAKZtMij7pp/mrNfwwg5jEWQZBMeYWPy1XCbLktb0+ZivRz1ZTmxobwwGUoiamgoElafdfAyT
-	OFh1M/Vs1j9Kej4QH1Z2z8JaFKdmOP6nL38Rv8nRYJ/UCAhLS+3C6RBD3SODr9kNkbfCH8LqURB
-	dSdvLLXQ7aniXRLFS+5XwFAL13b2SboTzXFCfpw3YGMXht9jqvdExSvhFELomoEZ9eiXhUCrb/C
-	h7ul7JoyiF8sq7gyf+wHrp8W4gh5swtZmZSrWuSV1D9CzRNJJFO5/6Mn1dL0+9ZZlgTB6swwhFw
-	xXYdMj94bFp3cHKwqAq496PnkATkhgD0zThUMCpBQKah+xYZiVA==
-X-Received: by 2002:a05:690e:4009:b0:67d:a096:d8b7 with SMTP id 956f58d0204a3-67df42ba074mr18454200d50.3.1796131815624;
-        Tue, 01 Dec 2026 05:30:15 -0800 (PST)
-Return-Path: <schonm@gmail.com>
-Received: from localhost.localdomain ([67.7.74.75])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df30e4407sm17058840d50.0.2026.12.01.05.30.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 05:30:15 -0800 (PST)
-From: Jason Schonberg <schonm@gmail.com>
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=q9p6lQyJ;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.166.238, mailfrom: prvs=679579fbee=roopa.kalmath@windriver.com)
+Received: from pps.filterd (m0250809.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1D2GoL2770597
+	for <openembedded-devel@lists.openembedded.org>; Tue, 1 Dec 2026 05:59:21 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
+	 h=content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=PPS06212021; bh=c6ddKwPCfKWEy+5rrb9U
+	2+OyATqeJUgV2v1JBWaCOp8=; b=q9p6lQyJcwueeFYBkqbPxs/uvS8HDFHpNH4K
+	Bl90My7lpkSOnslaSRiItlYG98INA/r8QpSAeTPMlgwBvPEo96vjrl42r6l92Xmk
+	b2JBHFW9NXW8ODRwO7q4MBs/yyKXAufuLWExoTKberi9ck2Ol2gac+RvmHRH3dWL
+	UG72tLfE2B3g5dI7CdeRmm9wwbLxeZl8UmtM5rkIyRqqkSZat5zuzO1fh0lSFj2J
+	9qgvKbKnwIrTVbeRweeU4zbM4ZNrTFdqhawSTsugoyEEWGd0LABcv/ZByG5oxhb+
+	80AISsZf2r3tqYZQnowgHtO2rAgUxocCwJtM6n5A4t46tr1xTg==
+Received: from ph0pr06cu001.outbound.protection.outlook.com (mail-westus3azon11021072.outbound.protection.outlook.com [40.107.208.72])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4j7ybhvewc-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 05:59:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sJqnXKL0agrvMiLALHJTz4DDmq/yW7E2CqYZFl8yZ96m6LWj1JZcm75UEeoE2kOtSe+LBhZxOU7sTbUJLmoJK+3Dc791lTZh+RTTnGrDzfroJ/zQjXSxkDZDtYbGJiT7eicE93bEkaKHkj0tWpLnHowUQXzP+g9n65EL/hPZ5Hklqug+2Y+IiQ/fTND2oCAva1AyiyhFaSPdtluvLmJSuEPdAcaR/AgxJJGZJB+StD67xnKocO+2IsBM6azEqaRsLH8LZmsHhZ/AidfLn8qCKmrPQBJn6Dwyaj0+MIgyzsb24VQeLMcFRxNpCgmYK0fy/umZ6kylXTV+NLn0VqCh2g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=c6ddKwPCfKWEy+5rrb9U2+OyATqeJUgV2v1JBWaCOp8=;
+ b=cTOBUaqXI/FjlrhaojrAUSguI1fYr9TfWr1OTNX3AjKDMPw/5NPUVsZM8P9ciUK475KqETpHEmmH9ihPIVqdVPKDRj2SiPSIqOO94EG2iPWiY7pDVcffdH2u9hlMmmb1ompYjDcTItJFuYnUy4S39o11ZwnTCFP40HJ0qVlJitqvetDIsjSGHSauFl9LBp9yf0EBST3FIx7tLQioig5g1U8S4zeFXavKVIDnju+vHTauDHYzIfoegO4GyulfkihzeH6aRkgEVXnhKHhmgHsfpm8z0qTqd9ERyg0DVWnkHb5ke3bhu95Cu/snBid4Adr3hSoMGXSbkkp0oSX3Cn7EDg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=windriver.com; dmarc=pass action=none
+ header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=windriver.com;
+Received: from SA1PR11MB796993.namprd11.prod.outlook.com
+ (2603:10b6:806:51a::24) by IA0PR11MB7934.namprd11.prod.outlook.com
+ (2603:10b6:208:40d::12) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 13:59:17 +0000
+Received: from SA1PR11MB796993.namprd11.prod.outlook.com
+ ([fe80::95f6:cbad:d705:67cb]) by SA1PR11MB796993.namprd11.prod.outlook.com
+ ([fe80::95f6:cbad:d705:67cb%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 13:59:17 +0000
+From: "Kalmath, Roopa" <Roopa.Kalmath@windriver.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Jason Schonberg <schonm@gmail.com>
-Subject: [meta-oe][PATCH] nodejs: upgrade 26.13.1 -> 26.14.0
-Date: Tue,  1 Dec 2026 08:30:06 -0500
-Message-ID: <20261201133007.1974572-1-schonm@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [meta-python][wrynose][PATCH] python3-pillow:fix CVE-2026-112403 CVE-2026-112398
+Date: Tue,  1 Dec 2026 19:28:54 +0530
+Message-ID: <20261201135855.119033-1-Roopa.Kalmath@windriver.com>
+X-Mailer: git-send-email 2.49.1
+X-ClientProxiedBy: SEWP216CA0024.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2b6::6) To SA1PR11MB796993.namprd11.prod.outlook.com
+ (2603:10b6:806:51a::24)
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR11MB796993:EE_|IA0PR11MB7934:EE_
+X-MS-Office365-Filtering-Correlation-Id: c705fd1f-ef48-46fe-634f-08df4fb34a2d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|52116014|38350700014|10067099003|260925022911599003|260925021911599003|260925021311599003|11063799006|56012099006|261021121427099003|261009223027099003|261102123227099003|261022115727099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|18002099003|6133799003|13003099007|3023799007;
+X-Microsoft-Antispam-Message-Info: sP/WBURk3DlIbSySS96ekMgzl8QcsEiF/BMfjC05kH/kDxjWBcYUKbrf01XhUo5d974By/BZAWONtq40rjTTJ0fi/Mt/EAaNsmHHE3ZLoL4p+SezdWLTmNRS+zzK5dyejcc7vOe2UP2Z8AGIA2X2oSMQrGDyR7RAqeP8zl0nrZsr40bsscmiinsCDyDwxXF32Tg1cvLEi8yD0s0f2zATmD98WFO0FVC/WHoML3X5jDiVY/HrX63hTd3RdeR8SoTR8FYbvqLEkGHz0A0lmERne4NlAOFo/bo02HdveVer2M7kGKQhTzASMWpvN+2VyDrt3MqOxjrkDH8YoDuJmd/B9KOD9n71xflFe+e4YNLWefKtNSQCyR8d+WKq09vF38HxQbWUcGrLwsUCgc97xPDe8LdleLHiWVHz8zH/GqLfd6kDpSqm1LXvKj+Q5mez4I+EMZm3RGbRPQenOljMEeHyA90uK1QGvT6WmptGkTFBEAFNKoXAp5joQsyuhtJqOXSD91BXpgx60aEEb+MwXQsgfoE5JotXnsSIzNk9cuCBjVEiXXI5gr0gpw5LC1/RybxyloDqacbn7YtgvjAPUyziu5bsvpvcRcLeocQb71/f8PET5+zSQCFNWk7xR8saEFZTcpwbGCEBZsmm+iwiAVvHt6OSMq1EKxEDu/oit2B7BUNVFXqU7Vjh5eM3HT6dPIeJ8FopxWlzYXbGKL0XBNC2h9eW5TjyROsYIKyk09N2r00=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR11MB796993.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(52116014)(38350700014)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(11063799006)(56012099006)(261021121427099003)(261009223027099003)(261102123227099003)(261022115727099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(18002099003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?3KOmUQtUTR+njXH8aqLGplEHWvUoNMlerruoUayG00S8vXuPSRoYvQzu2Baz?=
+ =?us-ascii?Q?3Wpx5gbzXv5VxFBlQykok4ptWdQUTRXbMwIz7IrzCTf3jLVrBgg74fwyrbCF?=
+ =?us-ascii?Q?KsNluoELAGoUVDK3I4x6kTwE1mHVWqA3RiT3X01GqIit/0YhCbrVHtsH9o4O?=
+ =?us-ascii?Q?SQo9hmUiT8z/HROMFf+ZxoMQKMI9HqprbNriJa2Hxc6i1YCy4ww74UHK0s/M?=
+ =?us-ascii?Q?Awfl7XriLlT630hNsiDWlXugavMu8B/3pEFUtaP39UFbQhgAw4w2VbAPlz5e?=
+ =?us-ascii?Q?oAE3e17Qal4QEHBHdzmSp9mxShBr6+FWZahRFLbNDu66P/2vrNhx8E/VBLgt?=
+ =?us-ascii?Q?YLhNnjGDm4Pys3/uaZMvYAh1H6Hx+g4rejhYfzOiuXgrSELSYSNwFF4vUbYK?=
+ =?us-ascii?Q?2fqvyQkFjsXpDsCPWISPt4FaQYqljEVDGf8QOhQKfVfAkriaBACgEFIBD7nM?=
+ =?us-ascii?Q?SV3T/B/9NR2JfkFu1apLvNSy1/8BqPz2TCp+nL9gCX9I4NqbW9SjZB1tCGjn?=
+ =?us-ascii?Q?VyELG6iha4zs7wbXhfTWwJWdZV0IWvvKGSizrQI6XaeDt7GlTSPZj4lvfBYi?=
+ =?us-ascii?Q?JRXhQzAXnBIrYsLQoZYV1095+J2mn4udRnWYTc265s1blxlFsbKV76hEJXWq?=
+ =?us-ascii?Q?h6vMiCY5ZvpMprBw7FljQneuTt9lz27N05tEQ1ZLivL/jI3gh/Wjf+MagjH5?=
+ =?us-ascii?Q?SRA2wZ52i5J7bN2Arv2JmwAtY43LJ3JrPNmG17R1mn1rJqN5XyxffG6xMfeH?=
+ =?us-ascii?Q?5/1svnbEPnwt8tn4k9fj3BFHDrHaxjh1ngaZ+dNzrsdF/SQHcb5+Rd6Erzul?=
+ =?us-ascii?Q?rV2ZCqtB+wbbSlkW/xT6DRCP9Ad5zl9FZIL/WBQndY/6lCskucH62XKg8Jb0?=
+ =?us-ascii?Q?YLGIQ3OfNmUKhsceKAMdbp+oIRIt5Jiq65C7wRTddQB0Z9AehxtfCPqWMP7M?=
+ =?us-ascii?Q?nDp4i8YZjI28sgtKwkFOi2w9neBL2xLY5KH9SIAoZjdJI+z0O+EdsnHQV0Uq?=
+ =?us-ascii?Q?9G/lB5GZQBuWi6S3CZP4dhhCjmhntRh+wYQNkSxk4blts86JOTa0/dtO0qXP?=
+ =?us-ascii?Q?Ib/VV5Oy4rTWWDikz3P0BdqOIPRqZQS8Wu3psYxj/Mr2x1wGVzcR7t/fB88s?=
+ =?us-ascii?Q?0wbxQmxXKq0Tt+AsD1IJoSOr5f1HPyHaKuK26P6Ni2JyYpS7IKnW2uH+LU/C?=
+ =?us-ascii?Q?BMKRo6TXsGvc0YL49znlTzXFlZyEugm4lUuunTx8FGtJ2RbJcLofG2TzcfjV?=
+ =?us-ascii?Q?KE9B3/rcL8pdqVdRbeJq716OCe3CcwcW0sbQHNnKc3L7iyzn1ORclp3edNO6?=
+ =?us-ascii?Q?Cvkk1Eev1Vu7mnXJAMaa7Fo4Ze7woKVeEX5IVq5OiCMCn9nBTJ4HixpKGfQq?=
+ =?us-ascii?Q?KdvIDqUNmwFnRB8v3i5g09A7+0ARPDOKUuNkx0tbFH0/LYWznYPS0j4IxAnh?=
+ =?us-ascii?Q?KG0akfqkcFvsXBOoM31gaEHgBf+OtZhK1556J/5AhG7WndsN14ufg1//LqRU?=
+ =?us-ascii?Q?sh3DgXgm5ad3XcLrX6yY2aV9MVVRA+Gr4icgRrA3QpW/adeBfJlV413LobD5?=
+ =?us-ascii?Q?xhf2Dhm1A0VeKuyPE6Y4HosqilksZMvewhC2phTfacbV9XkpJ++8HRp02rGv?=
+ =?us-ascii?Q?RPu4gMln7m6Qeido2digJ5Pja0TgzEYj+66PrjIE76TwprMBVTn2huFaglqR?=
+ =?us-ascii?Q?bbb5hBAZFGleZSEsMCqgdZ8+amnY3g7tN/4DLevRoZeMeL1Th66gbiUEQvb3?=
+ =?us-ascii?Q?ovw7ua5btfYr3f9lNbg6DkUv9dH99Ys=3D?=
+X-Exchange-RoutingPolicyChecked: PnYvmqkO0b5IH9Grn0UKy6yz+cAJ2xk3qJsGZdLWw11TH/y2l2qtT12dBgS0DdNyxn9hBwA0rEosLMO7cNd1Wp2BH8/MNEp/sd5NfFlv1aaUpyTgQkArIvm7nFFfLcRAzIuKp9RpgtgutIKVsAbkWqEcY+8ertU+bBRVOikQqs9Qk+Av95LKx4th6mgM0ve54QNLCjjdU7O5G2qMoz1GdvmvydGCHwKOf/G7RHGVwsOIsOZauyj23PPhvhjOqsd/exFpYj7KYZ+wDIKDaScVQ9PRfhKMDZI+KG6bDs7q9IyB4VNu4laKk8lS3Kn9rAE2gtnVBM358WjXzlKBE4x+tw==
+X-OriginatorOrg: windriver.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c705fd1f-ef48-46fe-634f-08df4fb34a2d
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR11MB796993.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 13:59:17.4550
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7+x5sXfKiskOzJT4vaHGyRdRA08XkdVl1Er85M+cwHVOKBg7uifL4D55CmHJvDDYXmVwoE93bLqZRp+uBUqnPxNMQHCCPfT6i/fimLTJUro=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR11MB7934
+X-Authority-Analysis: v=2.4 cv=TbEDJhQh c=1 sm=1 tr=0 ts=6b0ed2b9 cx=c_pps
+ a=iw7oLBvYkO7Cn1VXvgkbEg==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=bi6dqmuHe4P4UrxVR6um:22 a=iKiJcTA2PjBS6x5JeXcw:22 a=NEAV23lmAAAA:8
+ a=t7CeM3EgAAAA:8 a=FvlJRdF6AAAA:8 a=YgUHPIzzOw9RoO8fJgcA:9
+ a=FdTzh2GWekK77mhwV6Dw:22 a=QLZTDCKk5HCdsrdKW35d:22
+X-Proofpoint-ORIG-GUID: jftCpGq7Y2d0HgQOYcwNKdZWpRSNSUvx
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDA1NSBTYWx0ZWRfX/dV6SECgPg3a
+ 1l//TX+pponhwI0cNGkbZTbW/wl0DHvc87mZchKyfD5jH9b/bs4+T4ch3dtjllLDEYSrW2T2vnP
+ y3X+Mq2w8iplTQqyDtAQ5Zcu5YUdMgrLh8Y00S/rBgO3niar0O2eU+7h5teWSCDMIhVI102YiG5
+ D0M3Ypa9dwBqbSkMdLfenj/hGixuO7vZRKgeQCR9rD2ahK/80QhEpVZHxQXUicASi+weXjZTjlR
+ 4paAOF0/vYXT2mMVXW/x1jvHSnXbgE4CWNaMGwsprB935unh1KWpo43Tk2MsGcNFZ0kqIe4Q32F
+ tlOuRfv4VgmA+lRbbEbRgpEGwarpl6fW0U9BKqDftEwzsLfjwmEYYBMB8+UI8ms82rhsSJeMAv4
+ aLb0RFhCRBWZ3nodzm+126VU8sOcwvBpUHM5c1D/SUdytfnC/hyf4qRUcaHjNZGW/zTN1SAyC1k
+ gKndD8yk3QkG+sOmm9w==
+X-Proofpoint-GUID: jftCpGq7Y2d0HgQOYcwNKdZWpRSNSUvx
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDA1NSBTYWx0ZWRfXySI+bnO+NZYt
+ rC0/rqCRnpykjGU96JWKREh4Q5FE2iZjhOoQthsiRUmXsCSFluSKok05+SCXxniy000sKNwEHbU
+ F+DwEaJ9eMQh+gb0Mk7eJIZWSUMKWCxpOM1DkaiQJxBfD+nc0Y9/
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 priorityscore=1501 bulkscore=0 adultscore=0
+ suspectscore=0 clxscore=1011 malwarescore=0 lowpriorityscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612010055
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 13:30:18 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133750
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 14:01:58 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133751
 Content-Type: text/plain; charset="utf-8"
 
-Drop backported V8 patch which is now included in the new version.
+Reject JPEG streams whose scanlines are wider or have more components
+(#10131).
 
-Changelog: https://github.com/nodejs/node/releases/tag/v26.14.0
+Upstream commit:
+[https://github.com/python-pillow/Pillow/commit/242a059aedc1935097d9aa1dc3f099750467ba75]
 
-Signed-off-by: Jason Schonberg <schonm@gmail.com>
+Signed-off-by: Roopa Kalmath <Roopa.Kalmath@windriver.com>
 ---
- ...y-case-equivalents-of-BMP-characters.patch | 235 ------------------
- .../oe-npm-cache                              |   0
- ....13.bb => nodejs-oe-cache-native_26.14.bb} |   0
- .../{nodejs_26.13.1.bb => nodejs_26.14.0.bb}  |   3 +-
- 4 files changed, 1 insertion(+), 237 deletions(-)
- delete mode 100644 meta-oe/recipes-devtools/nodejs/nodejs-26/0011-v8-handle-supplementary-case-equivalents-of-BMP-characters.patch
- rename meta-oe/recipes-devtools/nodejs/{nodejs-oe-cache-26.13 => nodejs-oe-cache-26.14}/oe-npm-cache (100%)
- rename meta-oe/recipes-devtools/nodejs/{nodejs-oe-cache-native_26.13.bb => nodejs-oe-cache-native_26.14.bb} (100%)
- rename meta-oe/recipes-devtools/nodejs/{nodejs_26.13.1.bb => nodejs_26.14.0.bb} (98%)
+ .../CVE-2026-112403_CVE-2026-112398.patch     | 80 +++++++++++++++++++
+ .../python/python3-pillow_12.2.0.bb           |  1 +
+ 2 files changed, 81 insertions(+)
+ create mode 100644 meta-python/recipes-devtools/python/python3-pillow/CVE-2026-112403_CVE-2026-112398.patch
 
-diff --git a/meta-oe/recipes-devtools/nodejs/nodejs-26/0011-v8-handle-supplementary-case-equivalents-of-BMP-characters.patch b/meta-oe/recipes-devtools/nodejs/nodejs-26/0011-v8-handle-supplementary-case-equivalents-of-BMP-characters.patch
-deleted file mode 100644
-index a1b1e9d71a..0000000000
---- a/meta-oe/recipes-devtools/nodejs/nodejs-26/0011-v8-handle-supplementary-case-equivalents-of-BMP-characters.patch
-+++ /dev/null
-@@ -1,235 +0,0 @@
--From e455d955bd6b7a7549106d1b9d7ae5bb3b9e77b4 Mon Sep 17 00:00:00 2001
--From: Jakob Linke <jgruber@chromium.org>
--Date: Fri, 9 Oct 2026 12:41:30 +0200
--Subject: [PATCH] v8: [regexp] Handle supplementary case equivalents of BMP
-- characters
--
--Unicode 18 adds U+1DF95, which simple-folds to U+00DF. This creates the
--first case-equivalence class spanning BMP and supplementary characters:
--{U+00DF, U+1E9E, U+1DF95}.
--
--Discard supplementary characters from the generator's non-unicode
--closures before calling Canonicalize, which requires UTF-16 code units
--and otherwise CHECK-fails with ICU 79. Apply the same filtering in
--runtime non-unicode closure.
--
--Generate SupplementaryEquivalentsSet and desugar its BMP characters into
--character classes under /iu and /iv, allowing literals to match
--surrogate pairs.
--
--Backreferences with differing UTF-16 character widths remain unsupported
--and are tracked in crbug.com/571793821.
--
--IgnoreSet is unchanged with ICU 78 and with ICU 78.2 patched to upstream
--Unicode 18 case data. With the patched data, the generator succeeds,
--SupplementaryEquivalentsSet is {U+00DF, U+1E9E}, and regexp tests pass
--in release and debug.
--
--Bug: 571232615, 571668686
--Change-Id: I9eacb273a74c66e17f0cfb1b256e863f2718c130
--Reviewed-on: https://chromium-review.googlesource.com/c/v8/v8/+/8548134
--Reviewed-by: Patrick Thier <pthier@chromium.org>
--Commit-Queue: Jakob Linke <jgruber@chromium.org>
--Cr-Commit-Position: refs/heads/main@{#110522}
--
--Fixes the build with system ICU 79.1 (Unicode 18), where
--gen-regexp-special-case aborts with "Check failed: ch <= 0xffff".
--
--This is the V8 change adapted to the RegExpCaseFolding layout of the
--V8 13.6 bundled with Node.js 24; the test changes are dropped.
--
--Upstream-Status: Backport [https://github.com/v8/v8/commit/f607706154eabc4a949628a88b38dbe95cd2274c]
--Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-----
-- deps/v8/src/regexp/gen-regexp-special-case.cc | 18 ++++++++++
-- deps/v8/src/regexp/regexp-parser.cc           | 18 +++++++---
-- deps/v8/src/regexp/special-case.h             | 47 ++++++++++++++++++++++++++-
-- 3 files changed, 77 insertions(+), 6 deletions(-)
--
--diff --git a/deps/v8/src/regexp/gen-regexp-special-case.cc b/deps/v8/src/regexp/gen-regexp-special-case.cc
--index 86f6b21..98f7097 100644
----- a/deps/v8/src/regexp/gen-regexp-special-case.cc
--+++ b/deps/v8/src/regexp/gen-regexp-special-case.cc
--@@ -9,6 +9,7 @@
-- 
-- #include "src/base/strings.h"
-- #include "src/regexp/special-case.h"
--+#include "unicode/uchar.h"
-- 
-- namespace v8 {
-- namespace internal {
--@@ -17,6 +18,19 @@ static const base::uc32 kSurrogateStart = 0xd800;
-- static const base::uc32 kSurrogateEnd = 0xdfff;
-- static const base::uc32 kNonBmpStart = 0x10000;
-- 
--+// Removes supplementary code points from |set| and returns whether any were
--+// present. Since Unicode 18, the case closure of a BMP character can contain
--+// supplementary code points (U+1DF95 LATIN SMALL LIGATURE LONG S WITH
--+// DESCENDER S case-folds to U+00DF LATIN SMALL LETTER SHARP S). Non-unicode
--+// ignoreCase matching compares UTF-16 code units, so a supplementary code
--+// point never matches a BMP character and does not take part in Canonicalize.
--+bool RemoveSupplementary(icu::UnicodeSet& set) {
--+  constexpr UChar32 kFirstSupplementary = static_cast<UChar32>(kNonBmpStart);
--+  if (!set.containsSome(kFirstSupplementary, UCHAR_MAX_VALUE)) return false;
--+  set.remove(kFirstSupplementary, UCHAR_MAX_VALUE);
--+  return true;
--+}
--+
-- // The following code generates "src/regexp/special-case.cc".
-- void PrintSet(std::ofstream& out, const char* name,
--               const icu::UnicodeSet& set) {
--@@ -51,6 +65,7 @@ void PrintSpecial(std::ofstream& out) {
--   icu::UnicodeSet current;
--   icu::UnicodeSet special_add;
--   icu::UnicodeSet ignore;
--+  icu::UnicodeSet supplementary_equivalents;
--   UErrorCode status = U_ZERO_ERROR;
--   icu::UnicodeSet upper("[\\p{Lu}]", status);
--   CHECK(U_SUCCESS(status));
--@@ -63,6 +78,7 @@ void PrintSpecial(std::ofstream& out) {
--     }
--     current.set(i, i);
--     current.closeOver(USET_CASE_INSENSITIVE);
--+    if (RemoveSupplementary(current)) supplementary_equivalents.add(i);
-- 
--     // Check to see if all characters in the case-folding equivalence
--     // class as defined by UnicodeSet::closeOver all map to the same
--@@ -112,6 +128,7 @@ void PrintSpecial(std::ofstream& out) {
--       UChar32 canonical = RegExpCaseFolding::Canonicalize(c);
--       current.set(c, c);
--       current.closeOver(USET_CASE_INSENSITIVE);
--+      RemoveSupplementary(current);
--       current.removeAll(ignore);
--       for (int32_t j = 0; j < current.getRangeCount(); j++) {
--         for (UChar32 c2 = current.getRangeStart(j);
--@@ -124,6 +141,7 @@ void PrintSpecial(std::ofstream& out) {
-- 
--   PrintSet(out, "IgnoreSet", ignore);
--   PrintSet(out, "SpecialAddSet", special_add);
--+  PrintSet(out, "SupplementaryEquivalentsSet", supplementary_equivalents);
-- }
-- 
-- void WriteHeader(const char* header_filename) {
--diff --git a/deps/v8/src/regexp/regexp-parser.cc b/deps/v8/src/regexp/regexp-parser.cc
--index 2792cd0..dd883c3 100644
----- a/deps/v8/src/regexp/regexp-parser.cc
--+++ b/deps/v8/src/regexp/regexp-parser.cc
--@@ -10,6 +10,7 @@
-- #include "src/regexp/regexp-ast.h"
-- #include "src/regexp/regexp-macro-assembler.h"
-- #include "src/regexp/regexp.h"
--+#include "src/regexp/special-case.h"
-- #include "src/strings/char-predicates-inl.h"
-- #include "src/utils/ostreams.h"
-- #include "src/utils/utils.h"
--@@ -156,6 +157,10 @@ void RegExpTextBuilder::FlushText() {
-- 
-- void RegExpTextBuilder::AddCharacter(base::uc16 c) {
--   FlushPendingSurrogate();
--+  if (NeedsDesugaringForIgnoreCase(c)) {
--+    AddClassRangesForDesugaring(c);
--+    return;
--+  }
--   if (characters_ == nullptr) {
--     characters_ = zone()->New<ZoneList<base::uc16>>(4, zone());
--   }
--@@ -238,15 +243,18 @@ bool RegExpTextBuilder::NeedsDesugaringForUnicode(RegExpClassRanges* cc) {
--   return false;
-- }
-- 
---// We only use this for characters made of surrogate pairs.  All other
---// characters outside of character classes are made case independent in the
---// code generation.
--+// Desugar supplementary characters with case equivalents and BMP characters
--+// with supplementary equivalents. Other atoms are folded during code
--+// generation.
-- bool RegExpTextBuilder::NeedsDesugaringForIgnoreCase(base::uc32 c) {
-- #ifdef V8_INTL_SUPPORT
--   if (IsUnicodeMode() && ignore_case()) {
--+    if (c <= unibrow::Utf16::kMaxNonSurrogateCharCode) {
--+      return RegExpCaseFolding::HasSupplementaryEquivalents(
--+          static_cast<base::uc16>(c));
--+    }
--     icu::UnicodeSet set(c, c);
---    set.closeOver(USET_CASE_INSENSITIVE);
---    set.removeAllStrings();
--+    RegExpCaseFolding::CloseOver(set, RegExpCaseFolding::Mode::kUnicode);
--     return set.size() > 1;
--   }
--   // In the case where ICU is not included, we act as if the unicode flag is
--diff --git a/deps/v8/src/regexp/special-case.h b/deps/v8/src/regexp/special-case.h
--index 753c923..80b88a3 100644
----- a/deps/v8/src/regexp/special-case.h
--+++ b/deps/v8/src/regexp/special-case.h
--@@ -7,8 +7,8 @@
-- 
-- #ifdef V8_INTL_SUPPORT
-- #include "src/base/logging.h"
--+#include "src/base/strings.h"
-- #include "src/common/globals.h"
---
-- #include "unicode/uchar.h"
-- #include "unicode/uniset.h"
-- #include "unicode/unistr.h"
--@@ -71,9 +71,17 @@ namespace internal {
-- // another character. Characters that match no other characters in
-- // their equivalence class are added to IgnoreSet. Characters that
-- // match at least one other character are added to SpecialAddSet.
--+// Supplementary code points are ignored throughout: non-unicode matching
--+// compares UTF-16 code units, so they can never match a BMP character.
--+//
--+// The generator additionally emits SupplementaryEquivalentsSet, the BMP
--+// characters whose Unicode case closure contains supplementary code points.
--+// This set is used for unicode-mode matching, see HasSupplementaryEquivalents.
-- 
-- class RegExpCaseFolding final : public AllStatic {
--  public:
--+  enum class Mode { kNonUnicode, kUnicode };
--+
--   static const icu::UnicodeSet& IgnoreSet();
--   static const icu::UnicodeSet& SpecialAddSet();
-- 
--@@ -108,6 +116,43 @@ class RegExpCaseFolding final : public AllStatic {
--     // h. Return cu.
--     return cu;
--   }
--+
--+  // Close a set of characters under case equivalence, preserving its
--+  // original members. Non-unicode inputs must be UTF-16 code units.
--+  static void CloseOver(icu::UnicodeSet& set, Mode mode) {
--+    if (mode == Mode::kUnicode) {
--+      set.closeOver(USET_SIMPLE_CASE_INSENSITIVE);
--+      return;
--+    }
--+    DCHECK(!set.containsSome(0x10000, 0x10ffff));
--+    if (IgnoreSet().containsNone(set)) {
--+      CloseOverNonUnicode(set);
--+      return;
--+    }
--+    if (IgnoreSet().containsAll(set)) return;
--+    // Ignored characters neither contribute nor acquire equivalents, but
--+    // must remain in the result if they were explicitly present.
--+    icu::UnicodeSet ignored(set);
--+    ignored.retainAll(IgnoreSet());
--+    set.removeAll(IgnoreSet());
--+    CloseOverNonUnicode(set);
--+    set.addAll(ignored);
--+  }
--+
--+  // Whether c has supplementary Unicode case equivalents.
--+  static bool HasSupplementaryEquivalents(base::uc16 c) {
--+    return SupplementaryEquivalentsSet().contains(c);
--+  }
--+
--+ private:
--+  static const icu::UnicodeSet& SupplementaryEquivalentsSet();
--+
--+  // Requires a set containing no IgnoreSet characters.
--+  static void CloseOverNonUnicode(icu::UnicodeSet& set) {
--+    set.closeOver(USET_SIMPLE_CASE_INSENSITIVE);
--+    set.removeAll(IgnoreSet());
--+    set.remove(0x10000, 0x10ffff);
--+  }
-- };
-- 
-- }  // namespace internal
-diff --git a/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-26.13/oe-npm-cache b/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-26.14/oe-npm-cache
-similarity index 100%
-rename from meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-26.13/oe-npm-cache
-rename to meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-26.14/oe-npm-cache
-diff --git a/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_26.13.bb b/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_26.14.bb
-similarity index 100%
-rename from meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_26.13.bb
-rename to meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_26.14.bb
-diff --git a/meta-oe/recipes-devtools/nodejs/nodejs_26.13.1.bb b/meta-oe/recipes-devtools/nodejs/nodejs_26.14.0.bb
-similarity index 98%
-rename from meta-oe/recipes-devtools/nodejs/nodejs_26.13.1.bb
-rename to meta-oe/recipes-devtools/nodejs/nodejs_26.14.0.bb
-index 5d968b0f36..183fa59f35 100644
---- a/meta-oe/recipes-devtools/nodejs/nodejs_26.13.1.bb
-+++ b/meta-oe/recipes-devtools/nodejs/nodejs_26.14.0.bb
-@@ -29,14 +29,13 @@ SRC_URI = "https://nodejs.org/dist/v${PV}/node-v${PV}.tar.xz \
-            file://0006-deps-disable-io_uring-support-in-libuv.patch \
-            file://0007-positional-args.patch \
-            file://0008-custom-env.patch \
--           file://0011-v8-handle-supplementary-case-equivalents-of-BMP-characters.patch \
-            file://0012-v8-Fix-static_assert-in-discarded-constexpr-branches-for-gcc-12.patch \
-            file://run-ptest \
+diff --git a/meta-python/recipes-devtools/python/python3-pillow/CVE-2026-112403_CVE-2026-112398.patch b/meta-python/recipes-devtools/python/python3-pillow/CVE-2026-112403_CVE-2026-112398.patch
+new file mode 100644
+index 0000000000..06e7d6031e
+--- /dev/null
++++ b/meta-python/recipes-devtools/python/python3-pillow/CVE-2026-112403_CVE-2026-112398.patch
+@@ -0,0 +1,80 @@
++From 242a059aedc1935097d9aa1dc3f099750467ba75 Mon Sep 17 00:00:00 2001
++From: Andrew Murray <3112309+radarhere@users.noreply.github.com>
++Date: Tue, 6 Oct 2026 16:25:03 +1100
++Subject: [PATCH] Reject JPEG streams whose scanlines are wider or have more
++ components (#10131)
++
++Co-authored-by: Andrew Murray <radarhere@users.noreply.github.com>
++Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
++Co-authored-by: Jeffrey 'Alex' Clark <aclark@aclark.net>
++
++CVE: CVE-2026-112403 CVE-2026-112398
++
++Upstream-Status: Backport [https://github.com/python-pillow/Pillow/commit/242a059aedc1935097d9aa1dc3f099750467ba75]
++
++Backport Changes:
++Context-adapted to the Pillow 12.2.0 tree. The upstream commit targets
++Pillow main. The functional security change is carried in this file:
++   - src/libImaging/JpegDecode.c
++     (ImagingJpegDecode: reject the stream when output_width exceeds
++     the tile width, or when output_components * output_width exceeds the
++     scanline buffer size, before decoding scanlines.)
++     The upstream hunk applied unchanged, with no offset and no change
++     to the logic.
++
++Test changes:
++   - Tests/test_file_jpeg.py: test_wider_than_tile is carried over from
++     upstream. The test body is unchanged. Only the hunk context was
++     adjusted, because the @mark_if_feature_version decorator sits
++     between test_truncated_jpeg_throws_oserror and test_qtables in
++     12.2.0, so the test is inserted above that decorator.
++
++No functional difference from upstream in the security fix.
++
++Signed-off-by: Roopa Kalmath <Roopa.Kalmath@windriver.com>
++---
++ Tests/test_file_jpeg.py     |  8 ++++++++
++ src/libImaging/JpegDecode.c | 11 +++++++++++
++ 2 files changed, 19 insertions(+)
++
++diff --git a/Tests/test_file_jpeg.py b/Tests/test_file_jpeg.py
++index 5103a76..e5ceaba 100644
++--- a/Tests/test_file_jpeg.py
+++++ b/Tests/test_file_jpeg.py
++@@ -559,6 +559,14 @@ class TestFileJpeg:
++             # Test that the error is raised if loaded a second time
++             with pytest.raises(OSError):
++                 im.load()
+++    
+++    def test_wider_than_tile(self) -> None:
+++        # The decoder's scanline buffer is sized from the tile extents,
+++        # so a JPEG wider than its tile must be rejected
+++        with Image.open(TEST_FILE) as im:
+++            im.tile = [im.tile[0]._replace(extents=(0, 0, 64, 64))]
+++            with pytest.raises(OSError, match="broken data stream"):
+++                im.load()
++ 
++     @mark_if_feature_version(
++         pytest.mark.valgrind_known_error, "libjpeg_turbo", "2.0", reason="Known Failing"
++diff --git a/src/libImaging/JpegDecode.c b/src/libImaging/JpegDecode.c
++index 05cb375..bf12ea9 100644
++--- a/src/libImaging/JpegDecode.c
+++++ b/src/libImaging/JpegDecode.c
++@@ -241,6 +241,17 @@ ImagingJpegDecode(Imaging im, ImagingCodecState state, UINT8 *buf, Py_ssize_t by
++                 break;
++             }
++ 
+++            /* The scanline buffer was sized from the tile extents and the
+++               unpacker, not from the JPEG header, so make sure the lines
+++               libjpeg is about to produce actually fit in it. */
+++            if (context->cinfo.output_width > (JDIMENSION)state->xsize ||
+++                (size_t)context->cinfo.output_components * context->cinfo.output_width >
+++                    (size_t)state->bytes) {
+++                jpeg_destroy_decompress(&context->cinfo);
+++                state->errcode = IMAGING_CODEC_BROKEN;
+++                return -1;
+++            }
+++
++             state->state++;
++             /* fall through */
++ 
+diff --git a/meta-python/recipes-devtools/python/python3-pillow_12.2.0.bb b/meta-python/recipes-devtools/python/python3-pillow_12.2.0.bb
+index f1d5b66434..150fd1cd2e 100644
+--- a/meta-python/recipes-devtools/python/python3-pillow_12.2.0.bb
++++ b/meta-python/recipes-devtools/python/python3-pillow_12.2.0.bb
+@@ -18,6 +18,7 @@ SRC_URI = "git://github.com/python-pillow/Pillow.git;branch=main;protocol=https;
+            file://CVE-2026-59203.patch \
+            file://CVE-2026-59205.patch \
+            file://CVE-2026-112393.patch \
++           file://CVE-2026-112403_CVE-2026-112398.patch \
             "
- SRC_URI:append:class-target = " \
-            file://0009-Using-native-binaries.patch \
-            "
--SRC_URI[sha256sum] = "a7f6204ff63b6a2cd274d48903285abb86ed53a99070e532d4c2fd787457d9e6"
-+SRC_URI[sha256sum] = "41986f2c0cca26730f1861865b4f2ef51b15abc16865f564ca20f87010aad622"
+ SRCREV = "3c41c095064200a02672d89cc5ff629eaf4b0d4f"
  
- # Even-numbered majors are the LTS lines
- UPSTREAM_CHECK_URI = "https://nodejs.org/dist/"
 -- 
-2.43.0
+2.49.1
 
