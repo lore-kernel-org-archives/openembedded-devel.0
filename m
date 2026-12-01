@@ -1,151 +1,108 @@
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.20884.1796156236720866935
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.20592.1796156361631519536
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 12:17:16 -0800
+ Tue, 01 Dec 2026 12:19:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=GUuDm6kO;
- spf=pass (domain: gmail.com, ip: 209.85.216.47, mailfrom: bbnpreetsingh@gmail.com)
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso5301764a91.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 12:17:16 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Zgt1tSmX;
+ spf=pass (domain: gmail.com, ip: 74.125.82.182, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386c71feeeaso9736051eec.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 12:19:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796156236; x=1796761036; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jfuK4NwKlRpH5J4kXOmeKb7VdjeOEyvH9tucQwlAApk=;
-        b=GUuDm6kON2ySokL4teaIHPwLR3d0Br5aFe8sCNcmCCnKIIO0VCygrt5pWsbNLSSQ6j
-         yYOfAsbmsup/iJdrqizijxE4YnmOicZMV25LWy6J1BypHgOEmUIBvWHIO2vdpstBid+Z
-         mMbqRzW7aGdzIcWtQwUBLpFqz+iD9LN0c43pFUfO3LAFtZhYkgfxpaOAdzKLIR2ccfVz
-         E8f+D7Uznqu64DsKuPfnkJzmic6NFlllyo5AayaM8MQXODSBmSNOCpIAfYfZ6Lar/fuZ
-         vx8BnEr2GF+DRoZOGEeUiRZJmC5vwo/Al1GAmshyAavrbqAdW32CHmCkYFLY2nU31JYo
-         7A4Q==
+        d=gmail.com; s=20260707; t=1796156361; x=1796761161; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=hn8YdcIax76KHFTxRcAPawPLeXh8aStjDlcHk9ibM1I=;
+        b=Zgt1tSmX1k7dBoYI1xCb9fxM0QIX1jqKhSWbWWCGogx4hKJm+ZSH3a6jPI8qEILJL6
+         BuxSiEz8XGrK35X+sRA3XVJGS5y4BKUu2Aathg51Y9cCFFv4tvnT0W/pK0qd9Z/toTBv
+         PSDcxu6A8mjbQEB8Dk0FdAJZQHxGKJ8WrMN/fAalW7iSTm4O3wjcCd14wlh9KxNxdM8P
+         U4TmklalyPCj0QZzg//5VhL4JBt4RmfVcHWSpKTR1ycc6gO7xE5uZN5UDZ4wBVyIh58H
+         fd4XjRAQ80G8aKHX6M6g0wtlmsPGa5Wi62fv28ZTAuk5qbHpUCuLCpj/FJRFKi/wCXTX
+         u/Tg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796156236; x=1796761036;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jfuK4NwKlRpH5J4kXOmeKb7VdjeOEyvH9tucQwlAApk=;
-        b=gd4ALclJgdUSf7LkTqMAYqrIurVjdK7ZVUCm7Xmzyt2mbAD51dLcRFjFhthyAfBjBz
-         msHFGgrl3TRlG8qzVaL12yMmS5IBV2612Z9JHrCvybt1itlx/yxOgiVOe9DFkFKBZyv4
-         Xwx0jAzdbh63czuUsgPvlky+m7fvunDWNXWoK5dKIw5AJ6dHZuTbxbYZf5QQ3d6efnlj
-         SpxkRvAGvMwrwpoIKNRnHDftD4yj/pOcW5iQ4FKv9NCYdwVw1tOoBwY0gVzwdoiTQZkJ
-         RljFhLclMY+Leb1Zsx06LIX7u16sLlJSSMn4/H8X3HTk0P9zMoZJp3ccF3pSL6fm1zY1
-         5N+w==
-X-Gm-Message-State: APuU4Z8JY3XVCBKc4DvTmKut9JQBxLIZMB2Gzl5tDszgyLHUuYGhsVK2
-	utnoWa/LY/RxRoS4aoS4iQolp3Zl7D+vh0yA3gFi1ENAAjgmBCdAQRiyUHTldyTp
-X-Gm-Gg: AZFdTZfFUfbHKTSmMPAbe+pJ+GyTCPn901aSE9xaoWsqlo9WByNNCG7Nrprc/AeRxC1
-	fCBN2v11DjUBN0pSU17iMTSp7GNzriPmvzQIkSpjJp9OI5Dwd7Un08FX8mgo/i4p4Y3dCeHD+ei
-	SC12OiUDzUVG/WEopFjbbRI7pl+UEnPEHMhskrJ6kiX35FYLv+7Kiv9O9vxBZfFZ1kr/IOyGI+R
-	icO7HwWTlv2kLcGYURKnZF7lGlq7FhW7EUV+Qb8o4aYlp3jEitJvtYibEjeCZM5gRest3Ra1sGI
-	1Zn8U2vvpB26uhWP6MHki1KJ2F22rC2UtpRStfgLjG1d8aX7OjX9KFkWoYDzaZdRAS56moj4IXn
-	6Ugt0MPIW5csWAzaWHMuEejYB3lTYvokWThvSr0/QhFLCwYnUVHpQEEUwfX98hoOTVMXXB14aTx
-	oYES/9A4PP8LBQ4q0Wr9rikBWVKdSOF3spZH3AMtEzNp2vsP+EfrfbL04XhWWS3VAhYj7yTKGG2
-	Cv0pChX24uAuSAV/B0dfycUkvG3xsqw7uN5HXA3lnvdHAluAYwG1sDj17Ecwd2FifhIXTqDZP+E
-	BsmU2/X4ByilLQOJsAa77x9pf1Wfnk0O7KztNj6E7+//eB/R44QWYVLrbBMSqSri
-X-Received: by 2002:a17:90b:58ef:b0:3b5:532a:eef0 with SMTP id 98e67ed59e1d1-3b5532aefe8mr13075565a91.59.1796156235808;
-        Tue, 01 Dec 2026 12:17:15 -0800 (PST)
-Return-Path: <bbnpreetsingh@gmail.com>
-Received: from localhost.localdomain ([108.180.159.198])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad92c07sm60162721a91.13.2026.12.01.12.17.15
+        d=1e100.net; s=20260707; t=1796156361; x=1796761161;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=hn8YdcIax76KHFTxRcAPawPLeXh8aStjDlcHk9ibM1I=;
+        b=XmryfKbd8r6r0oHOB1oV31iWjZZBfevcecKLGxhlo48k7vD5P5obkoYqXmFJREH64K
+         RR7Qe5JJFiXDLUzLZg6fAIfbQe3G+gzLgKJkyGMP7N5RkCqR9vr6phCUWPxXmp+Y9u3+
+         XkPMXUnxG4OZtm35ZTRxn/Q9sb8J5SxB3CeR5tS2tF0nrw1gJe4EDA1BmBvo37quLUNi
+         UpDbmbKlFxPqmBZo9/z5wMmG+xQ0S/8U5sWreOJFeZJrlb0cDpESsCDokUqeLsRIacrq
+         uSiALxvL823nDuubRtWC9TW26S5CjjM5D0fbObGyeo43UoaeUQdOdeHvUblwO3hJpUTc
+         3cmQ==
+X-Gm-Message-State: APuU4Z+nf+0I+765R+8pV84C+oEJEEWdpDvJgFEgkVEAZY2ka88XGvMf
+	O3kXCX7Q+UV3efmY9BkvG9TEU2XBjmojzwgGZJFLwKsyJuDmChxhYq9Wf7qP9fKW
+X-Gm-Gg: AZFdTZc3EfXxHfbUL65gICJ8PJnJhX9Is/1R1g8pCGx6LTDPfEVrZtyMK5YoQyMXXFu
+	mmPMOgs+vm1cgJr2jaiUb7AhvhoqpqIoHDymKkJYiyGgFQjTo73M6t7OpQ4iLkb7n3Vqqie5/Lt
+	WLiRjoy/LPk7DuBWavzQ2ef2YKvae2FZuZbZ7Uj1v8QfgfhxDGnj/RXMkxTb5CajrDc3IrWEroy
+	ZJStDcpLQoUCLQvy8hC6O+RvY/Et8pRQR/awSVfGLd3f9IplypLNrYvETw57qfqWXVeSMOXIbyF
+	Rpm+CutoDo9x98aTpZpOGLFfVsxInAqbV9rd3QzSvtponHp81s4D8sbL1v1LPDeVXjm+FZEyrZd
+	K2gSBI/2mQNE3iCoo9feCkyUSo2gOtrl8FbqsSlRCdRbuT6d3DbAPXb7fTskXM3vgIhkAf7B8Fi
+	5dUgrsEJ+3tWXPjBHwO4qXROhM9Vfd8cFJ9VYnFNAbzIKdbTB8GETs8yBXhBUNMXDEIyPoCYIYK
+	dwAa0DPHz9lij3f/TxvjogGzLDAdwG1GdKsxUNgp26mw1RTFtLJWH5oVD/ymvWAD32bniWPDjUM
+	VtT9iuRPWzG5MkcmPSq3dnThVSwdxQlpWqnR1cFSeTOScf4qOuRTN1KsUkwf3yFVtGwJNCM74XL
+	HgW9830TzbdeerWRSwnhfsphtzRvXVHuYFuhplJx692mgaIlntdp9YX+UsBb1cb0GzjOPI8GyHT
+	UzzRjsIDmKniiTjlmQnIc0jUehSZXf+OfqFQQX3NGd9/pKBjMWNuiK47/Ea5ml0qlmqiC/pxN6K
+	DwIUjoWr71wF2AIRhIOi5xPq9rkpGykRongBfkTZVx5CERokNvLpos0hoiObXcwfvdd0fDJoTd3
+	9sVG
+X-Received: by 2002:a05:7300:bf11:b0:368:7c2d:a612 with SMTP id 5a478bee46e88-3856fe59b16mr36964331eec.10.1796156360581;
+        Tue, 01 Dec 2026 12:19:20 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e96bdsm103932895eec.7.2026.12.01.12.19.19
+        for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 12:17:15 -0800 (PST)
-From: Babanpreet Singh <bbnpreetsingh@gmail.com>
+        Tue, 01 Dec 2026 12:19:20 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Khem Raj <raj.khem@gmail.com>,
-	Babanpreet Singh <bbnpreetsingh@gmail.com>
-Subject: [meta-networking][PATCH] pgbouncer: add recipe
-Date: Tue,  1 Dec 2026 20:17:15 +0000
-Message-ID: <20261201201715.7-1-bbnpreetsingh@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [meta-oe][PATCH] pcp: Mark the libvalkey parallel build patch as submitted
+Date: Tue,  1 Dec 2026 12:19:18 -0800
+Message-ID: <20261201201918.148752-1-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201084556.2108816-1-khem.raj@oss.qualcomm.com>
+References: <20261201084556.2108816-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 20:17:19 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133762
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 20:19:29 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133763
 Content-Type: text/plain; charset="utf-8"
 
-PgBouncer is a lightweight connection pooler for PostgreSQL.
+Sent upstream as https://github.com/performancecopilot/pcp/pull/2816.
+Use the subject of the upstream commit and sign off with the same
+address as the From: line.
 
-AI-Generated: Uses Claude (claude-opus-5-5)
-Signed-off-by: Babanpreet Singh <bbnpreetsingh@gmail.com>
+AI-Generated: Uses Claude Code
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../pgbouncer/pgbouncer/pgbouncer.service     | 18 ++++++++
- .../pgbouncer/pgbouncer_1.26.1.bb             | 42 +++++++++++++++++++
- 2 files changed, 60 insertions(+)
- create mode 100644 meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.service
- create mode 100644 meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb
+Applies on top of "pcp: Fix parallel build race in vendored libvalkey".
 
-diff --git a/meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.service b/meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.service
-new file mode 100644
-index 0000000000..212b02d7a6
---- /dev/null
-+++ b/meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.service
-@@ -0,0 +1,18 @@
-+[Unit]
-+Description=Connection pooler for PostgreSQL
-+Documentation=https://www.pgbouncer.org/
-+After=network-online.target
-+Wants=network-online.target
-+
-+[Service]
-+Type=notify
-+User=pgbouncer
-+RuntimeDirectory=pgbouncer
-+LogsDirectory=pgbouncer
-+ExecStart=/usr/bin/pgbouncer /etc/pgbouncer/pgbouncer.ini
-+ExecReload=/bin/kill -HUP $MAINPID
-+KillSignal=SIGINT
-+Restart=on-failure
-+
-+[Install]
-+WantedBy=multi-user.target
-diff --git a/meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb b/meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb
-new file mode 100644
-index 0000000000..f01c29d3c4
---- /dev/null
-+++ b/meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb
-@@ -0,0 +1,42 @@
-+SUMMARY = "Lightweight connection pooler for PostgreSQL"
-+HOMEPAGE = "https://www.pgbouncer.org/"
-+BUGTRACKER = "https://github.com/pgbouncer/pgbouncer/issues"
-+LICENSE = "ISC"
-+LIC_FILES_CHKSUM = "file://COPYRIGHT;md5=d5f4369a96e12a98e8695033381d6c28"
-+
-+SRC_URI = "https://www.pgbouncer.org/downloads/files/${PV}/${BP}.tar.gz \
-+           file://pgbouncer.service \
-+           "
-+SRC_URI[sha256sum] = "00886a2994b4844cd37110970df777772cfc42a74c400522c82fba509a3f42d9"
-+
-+UPSTREAM_CHECK_URI = "https://www.pgbouncer.org/downloads/"
-+UPSTREAM_CHECK_REGEX = "pgbouncer-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
-+
-+DEPENDS = "libevent"
-+
-+inherit autotools-brokensep pkgconfig systemd useradd
-+
-+EXTRA_AUTORECONF += "-I ${S}/lib/m4"
-+
-+PACKAGECONFIG ??= "openssl cares ${@bb.utils.filter('DISTRO_FEATURES', 'pam systemd', d)}"
-+PACKAGECONFIG[openssl] = "--with-openssl,--without-openssl,openssl"
-+PACKAGECONFIG[cares] = "--with-cares,--without-cares,c-ares"
-+PACKAGECONFIG[pam] = "--with-pam,--without-pam,libpam"
-+PACKAGECONFIG[ldap] = "--with-ldap,--without-ldap,openldap"
-+PACKAGECONFIG[systemd] = "--with-systemd,--without-systemd,systemd"
-+
-+EXTRA_OEMAKE += "dist_man_MANS="
-+
-+do_install:append() {
-+    install -d ${D}${sysconfdir}/pgbouncer
-+    install -m 0644 ${S}/etc/pgbouncer.ini ${D}${sysconfdir}/pgbouncer/
-+    install -D -m 0644 ${UNPACKDIR}/pgbouncer.service ${D}${systemd_system_unitdir}/pgbouncer.service
-+}
-+
-+USERADD_PACKAGES = "${PN}"
-+USERADD_PARAM:${PN} = "--system --home-dir /nonexistent --no-create-home --shell /sbin/nologin --user-group pgbouncer"
-+
-+SYSTEMD_SERVICE:${PN} = "pgbouncer.service"
-+SYSTEMD_AUTO_ENABLE:${PN} = "disable"
-+
-+CONFFILES:${PN} = "${sysconfdir}/pgbouncer/pgbouncer.ini"
--- 
-2.43.0
+ ...ild-Make-vendored-objects-depend-on-their-symlinke.patch | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
+diff --git a/meta-oe/recipes-support/pcp/pcp/0001-build-Make-vendored-objects-depend-on-their-symlinke.patch b/meta-oe/recipes-support/pcp/pcp/0001-build-Make-vendored-objects-depend-on-their-symlinke.patch
+index e12e4dd1c6..608d2cbc07 100644
+--- a/meta-oe/recipes-support/pcp/pcp/0001-build-Make-vendored-objects-depend-on-their-symlinke.patch
++++ b/meta-oe/recipes-support/pcp/pcp/0001-build-Make-vendored-objects-depend-on-their-symlinke.patch
+@@ -1,7 +1,7 @@
+ From 80c93b77f2abba2fd63f04ee8902754d00cdfe39 Mon Sep 17 00:00:00 2001
+ From: Khem Raj <khem.raj@oss.qualcomm.com>
+ Date: Mon, 30 Nov 2026 23:28:21 -0800
+-Subject: [PATCH] build: Make vendored objects depend on their symlinked
++Subject: [PATCH] build: fix parallel make race for vendored libvalkey and inih
+  sources
+ 
+ libvalkey and libpcp_web symlink the vendored libvalkey and inih sources
+@@ -18,8 +18,8 @@ make an object can be compiled before the headers are linked:
+ 
+ Make $(OBJECTS) depend on the linked files instead.
+ 
+-Upstream-Status: Pending
+-Signed-off-by: Khem Raj <raj.khem@gmail.com>
++Upstream-Status: Submitted [https://github.com/performancecopilot/pcp/pull/2816]
++Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+ ---
+  src/libpcp_web/src/GNUmakefile | 2 +-
+  src/libvalkey/src/GNUmakefile  | 2 +-
