@@ -1,93 +1,297 @@
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5982.1796108246959509529
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.6188.1796109523314602667
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 30 Nov 2026 22:57:27 -0800
+ Mon, 30 Nov 2026 23:18:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=uIG6t8Aa;
- spf=pass (domain: gmail.com, ip: 74.125.82.171, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38644aedba1so19287615eec.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 22:57:26 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=CNrVeDl2;
+ spf=pass (domain: gmail.com, ip: 74.125.224.48, mailfrom: raj.khem@gmail.com)
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67990a45e02so11808930d50.3
+        for <openembedded-devel@lists.openembedded.org>; Mon, 30 Nov 2026 23:18:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796109522; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EcygFVFdKKOBBDKiFcbG81ewwuzr2JBgDO45f7/z4JOH9uHDa+dc/KPoCo2cTl9rOX
+         iFAm7pFPrl7sKd4HlBl7K0MJgAvhBqDmi2FuJgyTJaD53pp2L8UNTnU548sh3Ujj+oPx
+         WkMg3uYY6YxA1c5UEg9lE73mGwmhPlhgvHbU5tTqYEsqHdAIMwSYWZkxDhDD4oFV0mzI
+         pJ1Icgi2KJFb6sioa153viM3JtBjK0OC1c2huyUNhcWFGWfYZaUtW/N91Ng+2+52RQdw
+         pZRJGL2G9sUk1AQpNBdMWZ5NgL9ynLXXhW3H8VCV7fttCiqmURtaHws3QWdMoh313FRZ
+         +zAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=GAOMe3rsUUgNTsYAflbWYoxjrIuRR0ir6dDrV2JnPaU=;
+        fh=sQq4UwMItvi2zQkbQsQ7gG/lHqOQ30Mc0djsN0hkevw=;
+        b=bJAdk5TUqpvadSxTDOcLjVmo7SJBn+GPI+G2gYr7th2lsoimcMODTZJP/YCVIE5lo+
+         Y0/IzPfn2N+UXt2CLQyF7RwVCYTqFGiEwcWJhFZ/ZRFVqJuSmNZLL/nrHC7SaqWFFjaE
+         1//M+SbkvdW60y0kJo9ZqIqMnMAOZ+mqrZefScTxv9RkVbcK3RIcgds/5NP2JRItJBBp
+         yXe0n7R4GxARdxLaWjSy5owDnJ+zerikxQ/Z87AyO7vOTQnIfpPochm9h3yQSvBSXh36
+         UlST+YYc4upl92tDBLmwES5LBp6d5BkIJItgXOEpkrMIeF4txW6UjRXHHFOdX/4JF+NJ
+         6Log==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796108246; x=1796713046; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ZIePQQ+if3KfjXqiusXt19sH+56+D1bwQF2FRfKICIE=;
-        b=uIG6t8AaSw4PC5v0fvc98r9fsX+2rV/lc/j5AScoztcMg0TeXjsGGFKCHY/ebB4xE8
-         P55ZOWW9Z2hBivDHUK5OMj/iIViDiqIZ5Zbot4lgJyAzSKYGXOx7qTR2FPiaia09lSGy
-         YBPzgEQQ2yOPbckKIlZ56djUE4150oIrm7g6N5VhlHDAlGEb5S510rPQdT6LfV4Fstwq
-         VE8xI2tlVTU+O5SP2bDap+M8+dkfo645HWhZJJUt1bPi3fIir29gCa83dVnooND8t7Gf
-         QqL9SdI5nHW3KtE1d7FOcqXzgJ/oPfo2GyrS1shi6+1xXjLoh/VfRy+W+tRmL5irctbX
-         OElA==
+        d=gmail.com; s=20260707; t=1796109522; x=1796714322; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GAOMe3rsUUgNTsYAflbWYoxjrIuRR0ir6dDrV2JnPaU=;
+        b=CNrVeDl2SgqYqVQDh2ei0Sx1o45lVctn3inPlwx2aoAHTWtYO5xT0XX0AQD75eElcG
+         8SmxLAx7RCKR5Ai5qNlAtQDlPjS3jtS5dE5PKd0LPGVMXNPocPGBlGSGLxKyQJ6c4poq
+         qRRqnjdFiUKDq5DcPwuDdNW+ojQIw0Orj3noPq4afzD8HI/t48Gg2NXVACsD2/b4zMxb
+         CNWb0G3uOVrrWuwNZc8hxRpe/epA6R7MvZ3ksSCXUtLD1dl6wNlv0sjq7Z6ebgKo+u/f
+         dMcymKnXCBuylxGcfff7H6Xm5FWGPNM3vKnSJyzsOMjeXR0c0tlYtpWn/c1/RxH1oi2f
+         2tpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796108246; x=1796713046;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=ZIePQQ+if3KfjXqiusXt19sH+56+D1bwQF2FRfKICIE=;
-        b=zUuVfd0ePO06Jbulkz3ky1s+PDSVwTrd6Phw7S1ySFPd7ttjqUk7EYi/vDMkouTw39
-         Cwol5c0jC8x+KcXst45zm1YNqzbBLRLDpgz8ZDKJU+PFp4coNJjltS5Nmy/06fuK2AKc
-         zJ1Cca3lZ1Pz9QhR3GG3w9MBtrVQ6B9yykgzeHqm0ncYaY+zjZvLzCZY3yFRMW1xp7vE
-         2CVR7OuS7Uok2Satc6yPKx7zykhOkoR20uswGY7gUsGMJMGK9CXXfVP9yoG2DhJDtsou
-         xSPcyuGpb5BDTCREFhN5U9W+7jFaNmAhMZlYjJD9uI75sFBlVP3mDB9uPFJuVUfsIjXY
-         QCyQ==
-X-Gm-Message-State: APuU4Z/v8RQEH1Ab0/U6OzsZiaKWmJ0m4P4Afl+EcfbwGME6Z4m0orP9
-	qBUNWbrIhVcemSW4NjMPdYLUQlFiS8CdS6RuYQP5+AtaNM/pjMA5U0L8duT2ttud
-X-Gm-Gg: AZFdTZd1oZUvq7KMTnhax0M7V6OalpBcZN2MXeodTNC93wYc9ExIEGmFXBM1WDR2Ti8
-	ouM/xVvb2xN+Ya1VWc2TKwpAdS8GY8qxAVd4QGXW+3v0QM8f0gAxwPKX6nbJsV4MdlZc8vkAwcT
-	l+bTHO2ZiXyPE/8KTXydPDcgMLgRSQyIFOaWsudsX9H+gMeYDYQt2Hj2T2u7PkHxaHo+solLUC1
-	VTYuqMeuLYI8MN3eGJampSN8dmDaDljQqCgpTMUm73T6wumGCCygqJORM69ni+wZqGg1uY/fEk4
-	ybNVLs1PFHpCZMrA4dOtBlDDVVuIpg2/3ndMNFVZexsS6M91+cPHgRWKMLJCcJcgBxslyXwKz2u
-	pm+sdoHRkjIEJn5atVIFGqFnh8wnodavRoG6+rr5VOxR0w3pF66sbqT0q1YPa4xK6KApiA/VK9R
-	dNC4wTnfBfwbFo6f4s5wwHPvrW7UxxRGhwIkApAtHjsoi7ac1H090bJiwW4yq11MVIH/BGpIJZ4
-	Tr2HOh814zo1+e5rKzNYvYWGtexB1XWefTj17ZTGSqd/LOieZLZzOL+/qZYBWOOIW9ok6Wm1fQj
-	1oul8zlt9YFyy6uELaZgya3uCNK4DaFgkmzYsO9bvVfgmrwwPXKE+hfNBdR2AgkP4oMrSDJkA9X
-	TvCMeXavvRm82rmiDXe4fUa7KnjGyF1Tju+WKYI/A4XlpWY3Vn6lM4zNvleGsCI3XIl+oIjf1Uw
-	V2M0H/PgUa/qRTRTcU6DUV7RDUx+fqu3X1D9CDPOrlpieANechqEhEWI28suw39nK3kyaEjTRxC
-	XA+lbkm/AQtABXg7aUcLupzfosGtgibtqKZVFdS5MOHZz+TRu1d4h9t/yDiLY4PJ75V64NfVBrp
-	RIJd
-X-Received: by 2002:a05:7300:6881:b0:386:9ffb:33b4 with SMTP id 5a478bee46e88-3869ffb51abmr32152884eec.33.1796108246058;
-        Mon, 30 Nov 2026 22:57:26 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386aaae4960sm72122062eec.18.2026.11.30.22.57.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 22:57:25 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: openembedded-devel@lists.openembedded.org,
-	Tim Orling <tim.orling@konsulko.com>
-Subject: Re: [meta-perl][PATCH 3/5] libauthen-sasl-perl: add perl-module-tie-handle to RDEPENDS
-Date: Mon, 30 Nov 2026 22:57:24 -0800
-Message-ID: <20261201065724.893019-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201021139.2312947-4-tim.orling@konsulko.com>
-References: <20261201021139.2312947-1-tim.orling@konsulko.com> <20261201021139.2312947-4-tim.orling@konsulko.com>
+        d=1e100.net; s=20260707; t=1796109522; x=1796714322;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=GAOMe3rsUUgNTsYAflbWYoxjrIuRR0ir6dDrV2JnPaU=;
+        b=eOcuK+nTBEKIGBHRDrM0xhbx79fWjViRnXprk6yesF6aaXVExafS21adg2QhdcH1M1
+         Aw2ZcG1oKPmMkN/0/o2GIssQZlLdV4fk/z2tokc+e2y8MDTJyzCLG2aZRZqm86YwbdfV
+         4wZrPe8LqHoPgVRfhgjdhkAadbFPIpmxhmo/gw/d+jASc3cmtOXVciDsg1F2PgswAwN+
+         ZDE6w3soGdUexQE5I4kVlrckxA3AVNoIxtLx37cDEgFybH/xOW71ZT5Kek8mLkbqkQvc
+         Dpm44PTkT20wGKI7wksfWcsoA1/npyHw1g5ODZ9HrHQR+v+hywPxYXBGoKYQHoQLgibZ
+         w7QQ==
+X-Gm-Message-State: APuU4Z8PoYKtyh0BL54XRPw7xQcdEFYw4e89o230KHk9XDSvKDTJODs2
+	1WP80mCQRIISfprhZL5LPmvKkm1KOyD1levYwjP05niV7v5OVA6gZvAFFCzLIqPTWxpJGmb5v1G
+	DsY9XYAQaqzRoPTPWeAZVwhMtAwuefEc=
+X-Gm-Gg: AZFdTZdZYsnW6caN/mEJt8zp6SMWsVywjLVheWMtNB/hiWGrVjidd0U8Z35Wj4XVxhJ
+	S8wFAnik+fj3q5qOCZop4pmC3GoOOSJptrrmVNi6wuOo51uCo594JdYMDzw6kooXjX12CivuWIa
+	zpspx4D1Z0B5D+qD/kzbSHGMXz3i2mDbVH5k5V42xtUVCEC2Ni0wiIzkjAXx7PVU0UR/KD7IxP3
+	h2yWglW4iEpmwiq/QU96bnqNJnR7RTbvB3mM5YwkFJ0D4w6NvNHejAjCIezzp7CDPa+aFQ6m6Ht
+	RATeoEcEwMIvYzLKF/oCEBumES/JCKRwo97vPyeMaK7gddVcg0FHFFZvOpJV0bCjlnOmPxxfZni
+	j9v43K6z0evsOuFvXXblh9SlxWn+Cqzc89NwBniLztFZcxkacPEO/2FbjPmMd3gHOHYJ1OiBKzz
+	NpIfVjWQas4e55YNT0BiAk1Bavg5pDurlXiLY4IjU6w69/Q9BYD+Np4NGgqXiZS0UjkKt7Q6Sks
+	APtstgR8gNWHGRjJln9eWbTskqM5ymS9iwaq7wf6Nw/5dTsqlEclb0vX51Uv7S7XSOx/CsYeysX
+	Q1DbWBrUzZIJHCDjysaKJ6743X3Uqn/NFnKwP7Zfi+hoIUJFqn4vIXTyUpPw6jFQLIDCqTWRYk7
+	Jyu12uE7T/qR8USoKaUA7KA==
+X-Received: by 2002:a05:690e:b8d:b0:679:cc49:55cb with SMTP id
+ 956f58d0204a3-67df44b8ae6mr18185983d50.99.1796109522271; Mon, 30 Nov 2026
+ 23:18:42 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201064921.3966046-1-anuj.mittal@oss.qualcomm.com>
+In-Reply-To: <20261201064921.3966046-1-anuj.mittal@oss.qualcomm.com>
+From: Khem Raj <raj.khem@gmail.com>
+Date: Mon, 30 Nov 2026 23:18:16 -0800
+X-Gm-Features: Aa3M54p1HvftL4ScVqK0Zr_2KpGNNMIwylmRPU_X9v6Of-1NUn2fU5O0nLDK_3I
+Message-ID: <CAMKF1soCxEhDOvfHqiw0oiB=eQROJ+MeAY4cvaUNtUZ5oCcTwQ@mail.gmail.com>
+Subject: Re: [oe] [PATCH] php: fix build of the bundled xxHash with -Og
+To: anuj.mittal@oss.qualcomm.com
+Cc: openembedded-devel@lists.openembedded.org
+Content-Type: multipart/alternative; boundary="0000000000000d828a06618d5631"
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 06:57:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133741
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 07:18:49 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133742
 
-On Mon, Nov 30, 2026 at 6:11 PM Tim Orling <tim.orling@konsulko.com> wrote:
-> -RDEPENDS:${PN} = "libcrypt-urandom-perl libdigest-hmac-perl"
-> +RDEPENDS:${PN} = "libcrypt-urandom-perl libdigest-hmac-perl perl-module-tie-handle"
+--0000000000000d828a06618d5631
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Two more are missing:
+On Mon, Nov 30, 2026 at 10:49=E2=80=AFPM Anuj Mittal via openembedded-devel
+<anuj.mittal=3Doss.qualcomm.com@lists.openembedded.org> wrote:
 
-lib/Authen/SASL/Perl.pm, two lines above the require this patch fixes:
+> From: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
+>
+> With DEBUG_BUILD enabled, php and php-native fail to compile
+> ext/hash/hash_xxhash.c with GCC 14 and newer:
+>
+>   ext/hash/xxhash/xxhash.h:4786:1: error: inlining failed in call to
+>   'always_inline' 'XXH3_accumulate_512_sse2': function not considered
+>   for inlining
+>
+> The bundled xxHash marks its XXH3 vector paths always_inline but only
+> reaches them through function pointers. It drops the inline hints when
+> __NO_INLINE__ is defined (-O0, -fno-inline) but not for -Og, which
+> can't be detected at compile time. Upstream xxHash closed this as not
+> fixable in code [1] and documents XXH_NO_INLINE_HINTS as the way to
+> compile with -Og [2].
+>
+> Define XXH_NO_INLINE_HINTS when -Og is selected.
+>
+> [1] https://github.com/Cyan4973/xxHash/issues/943
+> [2] https://github.com/Cyan4973/xxHash#binary-size-control
+>
+> Signed-off-by: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
+> ---
+>  meta-oe/recipes-devtools/php/php_8.6.0.bb | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+>
+> diff --git a/meta-oe/recipes-devtools/php/php_8.6.0.bb
+> b/meta-oe/recipes-devtools/php/php_8.6.0.bb
+> index b6cbf02a2f..69eb79a42c 100644
+> --- a/meta-oe/recipes-devtools/php/php_8.6.0.bb
+> +++ b/meta-oe/recipes-devtools/php/php_8.6.0.bb
+> @@ -127,6 +127,18 @@ CFLAGS +=3D " -D_GNU_SOURCE -D_LARGEFILE64_SOURCE -g
+> -DPTYS_ARE_GETPT -DPTYS_ARE_S
+>  # default when cross compiling
+>  # See https://bugs.php.net/bug.php?id=3D60109
+>  CFLAGS +=3D " -DHAVE_LIBDL "
+> +
+> +# The bundled xxHash in ext/hash marks its XXH3 vector paths
+> always_inline but
+> +# only reaches them through function pointers. It drops the inline hints
+> on its
+> +# own when __NO_INLINE__ is defined (-O0, -fno-inline) but never for -Og=
+,
+> and
+> +# GCC 14 and newer no longer resolve those indirect calls at -Og, so
+> +# hash_xxhash.c fails to build with DEBUG_BUILD. Upstream xxHash closed
+> this as
+> +# not fixable in code and documents XXH_NO_INLINE_HINTS as the supported
+> way to
+> +# compile with -Og:
+> +# https://github.com/Cyan4973/xxHash/issues/943
+> +# https://github.com/Cyan4973/xxHash#binary-size-control
 
-  use bytes;
-  require Tie::Handle;
 
-"use bytes" is compile time, so Authen::SASL::Perl still fails to load
-without perl-module-bytes.
+Get rid of these comments, they are already in the commit message.
 
-lib/Authen/SASL/Perl/OAUTHBEARER.pm and XOAUTH2.pm both do "use JSON::PP",
-so those mechanisms need perl-module-json-pp.
 
-With perl-module-tie-handle in RDEPENDS:${PN}, it can also be dropped
-from RDEPENDS:${PN}-ptest.
+>
+> +CFLAGS +=3D "${@bb.utils.contains('SELECTED_OPTIMIZATION', '-Og',
+> '-DXXH_NO_INLINE_HINTS', '', d)}"
+>
 
--Khem
+Perhaps use CFLAGS +=3D "${@oe.utils.vartrue('DEBUG_BUILD',
+'-DXXH_NO_INLINE_HINTS=3D1', '', d)}"
+
+
+> +
+>  LDFLAGS +=3D " -ldl "
+>  LDFLAGS:append:libc-musl =3D " -lucontext "
+>  LDFLAGS:append:riscv64 =3D " -latomic"
+> --
+> 2.55.0
+>
+>
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+> Links: You receive all messages sent to this group.
+> View/Reply Online (#133740):
+> https://lists.openembedded.org/g/openembedded-devel/message/133740
+> Mute This Topic: https://lists.openembedded.org/mt/122530635/1997914
+> Group Owner: openembedded-devel+owner@lists.openembedded.org
+> Unsubscribe: https://lists.openembedded.org/g/openembedded-devel/unsub [
+> raj.khem@gmail.com]
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+>
+>
+
+--0000000000000d828a06618d5631
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
+mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Mon, Nov 30,=
+ 2026 at 10:49=E2=80=AFPM Anuj Mittal via openembedded-devel &lt;anuj.mitta=
+l=3D<a href=3D"mailto:oss.qualcomm.com@lists.openembedded.org">oss.qualcomm=
+.com@lists.openembedded.org</a>&gt; wrote:<br></div><blockquote class=3D"gm=
+ail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,=
+204,204);padding-left:1ex">From: Anuj Mittal &lt;<a href=3D"mailto:anuj.mit=
+tal@oss.qualcomm.com" target=3D"_blank">anuj.mittal@oss.qualcomm.com</a>&gt=
+;<br>
+<br>
+With DEBUG_BUILD enabled, php and php-native fail to compile<br>
+ext/hash/hash_xxhash.c with GCC 14 and newer:<br>
+<br>
+=C2=A0 ext/hash/xxhash/xxhash.h:4786:1: error: inlining failed in call to<b=
+r>
+=C2=A0 &#39;always_inline&#39; &#39;XXH3_accumulate_512_sse2&#39;: function=
+ not considered<br>
+=C2=A0 for inlining<br>
+<br>
+The bundled xxHash marks its XXH3 vector paths always_inline but only<br>
+reaches them through function pointers. It drops the inline hints when<br>
+__NO_INLINE__ is defined (-O0, -fno-inline) but not for -Og, which<br>
+can&#39;t be detected at compile time. Upstream xxHash closed this as not<b=
+r>
+fixable in code [1] and documents XXH_NO_INLINE_HINTS as the way to<br>
+compile with -Og [2].<br>
+<br>
+Define XXH_NO_INLINE_HINTS when -Og is selected.<br>
+<br>
+[1] <a href=3D"https://github.com/Cyan4973/xxHash/issues/943" rel=3D"norefe=
+rrer" target=3D"_blank">https://github.com/Cyan4973/xxHash/issues/943</a><b=
+r>
+[2] <a href=3D"https://github.com/Cyan4973/xxHash#binary-size-control" rel=
+=3D"noreferrer" target=3D"_blank">https://github.com/Cyan4973/xxHash#binary=
+-size-control</a><br>
+<br>
+Signed-off-by: Anuj Mittal &lt;<a href=3D"mailto:anuj.mittal@oss.qualcomm.c=
+om" target=3D"_blank">anuj.mittal@oss.qualcomm.com</a>&gt;<br>
+---<br>
+=C2=A0meta-oe/recipes-devtools/php/<a href=3D"http://php_8.6.0.bb" rel=3D"n=
+oreferrer" target=3D"_blank">php_8.6.0.bb</a> | 12 ++++++++++++<br>
+=C2=A01 file changed, 12 insertions(+)<br>
+<br>
+diff --git a/meta-oe/recipes-devtools/php/<a href=3D"http://php_8.6.0.bb" r=
+el=3D"noreferrer" target=3D"_blank">php_8.6.0.bb</a> b/meta-oe/recipes-devt=
+ools/php/<a href=3D"http://php_8.6.0.bb" rel=3D"noreferrer" target=3D"_blan=
+k">php_8.6.0.bb</a><br>
+index b6cbf02a2f..69eb79a42c 100644<br>
+--- a/meta-oe/recipes-devtools/php/<a href=3D"http://php_8.6.0.bb" rel=3D"n=
+oreferrer" target=3D"_blank">php_8.6.0.bb</a><br>
++++ b/meta-oe/recipes-devtools/php/<a href=3D"http://php_8.6.0.bb" rel=3D"n=
+oreferrer" target=3D"_blank">php_8.6.0.bb</a><br>
+@@ -127,6 +127,18 @@ CFLAGS +=3D &quot; -D_GNU_SOURCE -D_LARGEFILE64_SOURCE=
+ -g -DPTYS_ARE_GETPT -DPTYS_ARE_S<br>
+=C2=A0# default when cross compiling<br>
+=C2=A0# See <a href=3D"https://bugs.php.net/bug.php?id=3D60109" rel=3D"nore=
+ferrer" target=3D"_blank">https://bugs.php.net/bug.php?id=3D60109</a><br>
+=C2=A0CFLAGS +=3D &quot; -DHAVE_LIBDL &quot;<br>
++<br>
++# The bundled xxHash in ext/hash marks its XXH3 vector paths always_inline=
+ but<br>
++# only reaches them through function pointers. It drops the inline hints o=
+n its<br>
++# own when __NO_INLINE__ is defined (-O0, -fno-inline) but never for -Og, =
+and<br>
++# GCC 14 and newer no longer resolve those indirect calls at -Og, so<br>
++# hash_xxhash.c fails to build with DEBUG_BUILD. Upstream xxHash closed th=
+is as<br>
++# not fixable in code and documents XXH_NO_INLINE_HINTS as the supported w=
+ay to<br>
++# compile with -Og:<br>
++# <a href=3D"https://github.com/Cyan4973/xxHash/issues/943" rel=3D"norefer=
+rer" target=3D"_blank">https://github.com/Cyan4973/xxHash/issues/943</a><br=
+>
++# <a href=3D"https://github.com/Cyan4973/xxHash#binary-size-control" rel=
+=3D"noreferrer" target=3D"_blank">https://github.com/Cyan4973/xxHash#binary=
+-size-control</a></blockquote><div><br></div><div>Get rid of these comments=
+, they are already in the commit message.</div><div>=C2=A0</div><blockquote=
+ class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px so=
+lid rgb(204,204,204);padding-left:1ex"><br>
++CFLAGS +=3D &quot;${@bb.utils.contains(&#39;SELECTED_OPTIMIZATION&#39;, &#=
+39;-Og&#39;, &#39;-DXXH_NO_INLINE_HINTS&#39;, &#39;&#39;, d)}&quot;<br></bl=
+ockquote><div><br></div><div>Perhaps use CFLAGS +=3D &quot;${@oe.utils.vart=
+rue(&#39;DEBUG_BUILD&#39;, &#39;-DXXH_NO_INLINE_HINTS=3D1&#39;, &#39;&#39;,=
+ d)}&quot;</div><div>=C2=A0</div><blockquote class=3D"gmail_quote" style=3D=
+"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padding-le=
+ft:1ex">
++<br>
+=C2=A0LDFLAGS +=3D &quot; -ldl &quot;<br>
+=C2=A0LDFLAGS:append:libc-musl =3D &quot; -lucontext &quot;<br>
+=C2=A0LDFLAGS:append:riscv64 =3D &quot; -latomic&quot;<br>
+-- <br>
+2.55.0<br>
+<br>
+<br>
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
+Links: You receive all messages sent to this group.<br>
+View/Reply Online (#133740): <a href=3D"https://lists.openembedded.org/g/op=
+enembedded-devel/message/133740" rel=3D"noreferrer" target=3D"_blank">https=
+://lists.openembedded.org/g/openembedded-devel/message/133740</a><br>
+Mute This Topic: <a href=3D"https://lists.openembedded.org/mt/122530635/199=
+7914" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/m=
+t/122530635/1997914</a><br>
+Group Owner: <a href=3D"mailto:openembedded-devel%2Bowner@lists.openembedde=
+d.org" target=3D"_blank">openembedded-devel+owner@lists.openembedded.org</a=
+><br>
+Unsubscribe: <a href=3D"https://lists.openembedded.org/g/openembedded-devel=
+/unsub" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org=
+/g/openembedded-devel/unsub</a> [<a href=3D"mailto:raj.khem@gmail.com" targ=
+et=3D"_blank">raj.khem@gmail.com</a>]<br>
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
+<br>
+</blockquote></div></div>
+
+--0000000000000d828a06618d5631--
