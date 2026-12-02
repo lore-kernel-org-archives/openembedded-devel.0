@@ -1,208 +1,229 @@
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.29116.1796185096136115108
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.30126.1796191221304783092
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 20:18:16 -0800
+ Tue, 01 Dec 2026 22:00:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=aC7ABw2B;
- spf=pass (domain: konsulko.com, ip: 209.85.128.179, mailfrom: tim.orling@konsulko.com)
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b0d126f631so111097237b3.2
-        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 20:18:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796185095; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RNcXtAirk2D+sa0X4yN603pIJaCiD1NVGLnTQaWA8wEEpZtGHuxF2t94xYdqKwGGpa
-         vR2SdKwO4z8eQpNeqNf84+/Q1p68Ano1RJ71mBsxgZmDTfssydWc8MnpCCqB/IaCQt9f
-         VgaaS8O3r+6dGTU0B1DcmIMGIW1lUrbR0Ne9UUd1YmmSZm6L6+8oCMpgPiq8DbUv7NsO
-         RPb7sq0cstHoUO4CtQd1adMAMdfb0yy7fufaLxLo/a/iH9LKu+1Ib8g94VfcGRO8XClJ
-         9HRdI6sTt7aJjy+kh5A457vKkE+atP7GBHgm+zUJBFXUyPsXhHFgX4dAVU9QNjNrHAtA
-         D4Hw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=tr4lnFpewRBUnxan5P5Vj04jWtLf8j8Tp6WIbUeSo44=;
-        fh=kqtH9RvdTS8z4R7bH+N1q4tJTvX5kZFkdgAseXKYH84=;
-        b=UQnuvVgxbUGjcbOkVJTMp6HSt3wJTqYHYHxPpL+vehd+wTDZlIqMhatgAMp7nmBLAl
-         5CEPehRR+ew1mRmsKTYEnyWYOPa5kZpkv22o/hYXGuyd2OtN6nqGdestxUH9NNT94XKV
-         PT/SSvufchPSUDpCS63LPFpSYhjUoajFGlyKjmU+LxpvDkNHI+TViWLY4NZ63uBy1lYQ
-         yfPJcT/0L9+Nr3o2upHmCjUctFiLQmrZheJv6YfcTlQElrrBzDKr5o6VkwHVCWl3XPWI
-         oGvuNWqF8c9p0lS7cTukJZdGNGJxVOt2L/KaQQPBEiOgbHm3kE+ebQWrbvw1eRc8i4rI
-         50GQ==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=dN8UJ/9p;
+ spf=pass (domain: gmail.com, ip: 209.85.216.50, mailfrom: bbnpreetsingh@gmail.com)
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so8104338a91.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 22:00:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796185095; x=1796789895; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tr4lnFpewRBUnxan5P5Vj04jWtLf8j8Tp6WIbUeSo44=;
-        b=aC7ABw2BR81OICzVUMWOeZuwrjRBnh6roym5d+GPrFUHzNsXc1Tbvzdn3nqFqg1JiI
-         ale8BlPbeIMJCeAgb4QPoKbxJDL7FtzHFmkze9aKMhLg51VE/vpvRdZLnVpU1x2J08JO
-         2Pg/9p6CCJhVcs1mry/klz02H84NEOX8lcc6M=
+        d=gmail.com; s=20260707; t=1796191221; x=1796796021; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+Pj8DX2w9torD0sb97mYquqg83hblb6fnZn7DOISbdw=;
+        b=dN8UJ/9pkq1MTpU0r9VPdzZQNGnb4Eakodo0Tn+I/3PZTkChhZGH79EWs9++LPYL/6
+         97LItFfHE9x6pVIS8gw4bTafN/sN0MJUYx9PmAO0Xlcq0fErDoXnBm/x8rPtqNazE//m
+         MMICZ4o4HFAPMvGZjgNNlbQwUw1x0/xeNt9UWsO964HClsXGUR+zoM7E18+Zt2lJ6PMI
+         4HhgR9f8zeg0hYvKmOygoA5/eIbRCisle5+o0MVsj085C2/GAic14Y3MdtaKs2ZMuYQs
+         991OJdXcch6FL6Pw4ORF2jq/LpSPyvAtr0XlmgaVgGKzKYdVL++UG7MnKGlFBbCqj6DY
+         czOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796185095; x=1796789895;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=tr4lnFpewRBUnxan5P5Vj04jWtLf8j8Tp6WIbUeSo44=;
-        b=lpxBka4bGQZ7ezVy9/cyzzLbUgwajL+dse04JhV1w/YhiWCG6een1wf4vf81xJFsjC
-         5L7uvGf5ZLMjlE531p9MGpkVYhocJYFX7qC9li8fr67y3dJ7KzpTEtyGWlU2ZiNCx3Hi
-         HYf+69QxsbVVGxeVkl9d7lGv/hst0+erKTpNQF4XO4/VCwT/vMh/t8Ql9pTJ7kfDlXy0
-         khPlPhnITuYns31s+Nn8K11ul4jyYwKkwr74hKLCHkfExvJQWltnv08w6GBB3e3fqWQq
-         sgmy5CZ0OIeRXTaqlBRHoPc3UK6C7dQsYpafaoTU6LK7uHU6h0oeMydO7gMkwsQ9ufzH
-         YavA==
-X-Gm-Message-State: APuU4Z/Kpoo1MFsAlk4mPpSjg4Vv9RtjkFXbxU664f6xm/QK9eUH/l8p
-	9UTsYg9wX/XgIrlZEfIVLeljjPs2diF5LJeSdI9u8jaIo26zkiuRBXxr/Cz939ZYKSssa2jGT97
-	gW1CHUYWypY7I7i72xOSR/IQKs1VcJBnKpwjxhdVrxq5TgFGZsnMTlP4=
-X-Gm-Gg: AZFdTZcYvFFkPP9DkXR8Uk/05mTJxSFisKYcqjg8yuMje3EeO55Bf81W+XsidxDLwUF
-	wvmQZVtnjzDKac9vNcwUJnDlMQNYjeYKvoLTtalhQLdJZcS74Svv8VPWEI+cLDHijJBCpT1GG73
-	EB5ZqAxgePUgJNQYXyxuMD9UvUUbcwLjzUQKzt3jqR0dNcib2DyWJ3WTehR6NkTal0WZ5UsVHsl
-	qnVB7VwsaNkkULkBRwpesbW5ScYEkgxzL1OiA6HNl2nGH9ZYxPJy9Ab86tEXgx/+e7O5+MiuHW6
-	EucL4es4z5BnnPVIJKLZ3oUTjwCjy3O7tG6gYRnzc9s0aoh/IBbpQqJ6A53H8FwueSeOotTaZlV
-	wyijiNFzx5JbfRjIpmGEXPzmIKSJAESN9F1DBKC8oLBeVnAnHQCtjHOy0TEL9CbsEaxUNiYyCk4
-	U1dlqTBK4qKUmvTuaqdg==
-X-Received: by 2002:a05:690c:c15:b0:8b3:27b8:2bd2 with SMTP id
- 00721157ae682-8b52042f569mr177750657b3.10.1796185095206; Tue, 01 Dec 2026
- 20:18:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796191221; x=1796796021;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+Pj8DX2w9torD0sb97mYquqg83hblb6fnZn7DOISbdw=;
+        b=rotROyfqsqBZl7Mn1Y0FOqVxtXq2XVJpBUdV3JKLniCCytDKSd/rb4ear0/h5F0Ckv
+         t28DTZo5YoW+VDuFaohhZAhEpG2yOHzqBptF7Qy/D5XWiAPdLiMpnMIj9MXomVYhrm24
+         jMFaDY4mwOrtfsXXEuYyupk9g0bOoBxwjr043gEEYQun3VWShXfEXG1JYvSpJQBY/H39
+         FuS2g5wtNyOrBFdA5exgXv8HSwEdfklPh3GBiigrofr7a5W5FmSxSgbdFdos5446PHHf
+         H0INJHfMPOVPWWNjPVfXZCgc6zQBbHFOYwe2F5juNr6wPDUhwlW0yQHgsXaIkCfxAsQb
+         thGg==
+X-Gm-Message-State: APuU4Z+IXNS4Qnxhh4LA7AnQFInQoaGNbitobuq4fuV0ZsIuOZ/zzXaM
+	kdM4z8RVjKNbqDBX5dmsEsNOtdoJ2Iv3tfg+mwva1R30Wh48rmzUDaQRF/F8ccPllgWIGA==
+X-Gm-Gg: AZFdTZezu71qhoxohapi/+IbtAgYEWTfE4kwcKO49cIC3hsBb+5lhBOhkRA/KgmiTfD
+	+L954T5DQ9M16c7aefdmsMEgEHARviNHnBe+lluxLahBqEysRTPgMe5Dj2otaNjwGzxgnOLlGOq
+	wJYb4Fa9zPR/slNTAmLAiPS7XAhKPImNgideoOKxiCw6D+Aig7Gr5wYQnITzKfU08LNVG0udtnN
+	7KYe0DEQVOqfwKuuCj5RsxMeTkvvaOHPLd16CXihSoxp1jecwvaRi8ROaSyzakzk5a2CPosfGUa
+	G0U/ixLoVJ6dKSLvpevsaQbnjGVtXX0B+2rYr8lqRXBBMMd6fzcGDoTiSxDrgto9TttOHEkuXes
+	mnHsSyTvGEF8kJJfkdp/NTiDOHJI6pH40BIzDpkpC9ZyXVBwJFk4OLaO8XI++rrEc/PSxr/MzeT
+	LEZ5x8LTgSV8DyCuc5OFuisA2ttCTWnixiBrC+chsnSiK2BAzEnaryRXiyTgVhpR9t1n0LoJo8v
+	OJYcmn8GTdK7rM0wRmwZ+Plshb5Bg1iH+AiUgY3Q3tmkuSsA3DNrF+07p6QXDKZXCyGAlIlJqzw
+	3EO/cT+bNjcJ3MpVbZxsHn1T126ziQ6ukoIkus168YXmIhs4iNmrszREu3iy2tQ=
+X-Received: by 2002:a17:90b:2e47:b0:3b4:a63:d56d with SMTP id 98e67ed59e1d1-3b41c7e119bmr40262784a91.1.1796191220392;
+        Tue, 01 Dec 2026 22:00:20 -0800 (PST)
+Return-Path: <bbnpreetsingh@gmail.com>
+Received: from localhost.localdomain ([108.180.159.198])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5a17a9bd1sm7075259a91.9.2026.12.01.22.00.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 22:00:19 -0800 (PST)
+From: Babanpreet Singh <bbnpreetsingh@gmail.com>
+To: openembedded-devel@lists.openembedded.org
+Cc: Khem Raj <raj.khem@gmail.com>,
+	Babanpreet Singh <bbnpreetsingh@gmail.com>
+Subject: [meta-networking][PATCH v2] pgbouncer: add recipe
+Date: Wed,  2 Dec 2026 06:00:18 +0000
+Message-ID: <20261202060018.7-1-bbnpreetsingh@gmail.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
-References: <20261201015526.1956497-1-tim.orling@konsulko.com> <20261202013748.1713433-1-khem.raj@oss.qualcomm.com>
-In-Reply-To: <20261202013748.1713433-1-khem.raj@oss.qualcomm.com>
-From: Tim Orling <tim.orling@konsulko.com>
-Date: Tue, 1 Dec 2026 20:18:04 -0800
-X-Gm-Features: Aa3M54qVzqw0PmHleVRzuOeblfwmGR0rhVy-JR2HWmChRo4ssXoUvL3ZE_Hc8t8
-Message-ID: <CAOyo-86ecDroHUsgAm8rtzATEZ5+QwEu6GGqC9Kj52rhKiQgDQ@mail.gmail.com>
-Subject: Re: [meta-oe][meta-perl][meta-networking][PATCH v2 00/26] perl
- recipes: add missing base, DynaLoader and other perl-module RDEPENDS
-To: Khem Raj <raj.khem@gmail.com>
-Cc: openembedded-devel@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="0000000000008d09f906619eee8b"
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 04:18:17 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133801
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 06:00:27 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133802
+Content-Type: text/plain; charset="utf-8"
 
---0000000000008d09f906619eee8b
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+PgBouncer is a lightweight connection pooler for PostgreSQL.
 
-On Tue, Dec 1, 2026 at 5:37=E2=80=AFPM Khem Raj <raj.khem@gmail.com> wrote:
+AI-Generated: Uses Claude (claude-opus-5-5)
+Signed-off-by: Babanpreet Singh <bbnpreetsingh@gmail.com>
+---
+ .../pgbouncer/pgbouncer/pgbouncer.init        | 56 +++++++++++++++++++
+ .../pgbouncer/pgbouncer/pgbouncer.service     | 18 ++++++
+ .../pgbouncer/pgbouncer_1.26.1.bb             | 56 +++++++++++++++++++
+ 3 files changed, 130 insertions(+)
+ create mode 100644 meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.init
+ create mode 100644 meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.service
+ create mode 100644 meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb
 
-> Hi Tim,
->
-> Several patches still miss modules that are needed at load time. They
-> only work today through the perl-module-dynaloader -> carp -> exporter
-> RDEPENDS from the oe-core change that is in master-next, not master.
-> On current oe-core, perl-module-dynaloader RDEPENDS only on config,
-> strict and vars, and perl-module-carp only on perl.
->
-> Missing perl-module-exporter:
->   05/26 libdigest-sha1-perl  SHA1.pm:8  require Exporter;
->         (exporter stayed in ${PN}-ptest when dynaloader moved to ${PN})
->   06/26 libterm-readkey-perl ReadKey.pm.PL:322
->   16/26 libcurses-perl       Curses.pm:57
->   17/26 libfile-fnmatch-perl FnMatch.pm:8
->   20/26 libpcsc-perl         PCSC.pm:32
->   21/26 libtext-iconv-perl   Iconv.pm:8
->
-> Missing perl-module-carp:
->   16/26 libcurses-perl         Curses.pm:56  use Carp;
->   18/26 liblocale-gettext-perl gettext.pm:34
->   19/26 libnet-libidn-perl     _LibIDN.pm:7
->   08/26 liburi-perl            URI.pm:46     use Carp ();
->
-> 13/26 libdbi-perl: lib/DBD/File.pm:154-155 does "require File::Spec;
-> require Cwd;" at package level, so perl-module-file-spec and
-> perl-module-cwd are needed too.
->
-> Smaller nits:
-> - 08/26 liburi-perl: libmime-base32-perl in RDEPENDS:${PN} is only for
->   the otpauth: scheme (URI/otpauth.pm), which is loaded on demand, so
->   every URI user now pulls it in. libmime-base32-perl also has no native
->   variant, while liburi-perl has BBCLASSEXTEND =3D "native", so
->   liburi-perl-native can no longer be built.
-> - 11/26 libconfig-general-perl: the commit message says Config::General
->   uses bytes, but nothing in Config-General-2.69 does; perl-module-bytes
->   can be dropped.
->
-> I'll work on this tomorrow. Focused on my YP Summit presentations today.
+diff --git a/meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.init b/meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.init
+new file mode 100644
+index 0000000000..5a153cd97b
+--- /dev/null
++++ b/meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.init
+@@ -0,0 +1,56 @@
++#!/bin/sh
++### BEGIN INIT INFO
++# Provides:          pgbouncer
++# Required-Start:    $local_fs $remote_fs $network
++# Required-Stop:     $local_fs $remote_fs $network
++# Default-Start:     2 3 4 5
++# Default-Stop:      0 1 6
++# Short-Description: Connection pooler for PostgreSQL
++### END INIT INFO
++
++DAEMON=/usr/bin/pgbouncer
++CONF=/etc/pgbouncer/pgbouncer.ini
++PIDFILE=/var/run/pgbouncer/pgbouncer.pid
++
++test -x $DAEMON || exit 0
++test -f $CONF || exit 0
++
++stop() {
++	start-stop-daemon -K -q -p $PIDFILE -x $DAEMON -s INT
++	for i in 1 2 3 4 5 6 7 8 9 10; do
++		[ -f $PIDFILE ] && kill -0 "$(cat $PIDFILE)" 2>/dev/null || return 0
++		sleep 1
++	done
++}
++
++case "$1" in
++start)
++	echo -n "Starting pgbouncer: "
++	mkdir -p /var/run/pgbouncer /var/log/pgbouncer
++	chown pgbouncer:pgbouncer /var/run/pgbouncer /var/log/pgbouncer
++	if start-stop-daemon -S -q -p $PIDFILE -c pgbouncer -x $DAEMON -- -d $CONF; then
++		echo "done"
++	else
++		echo "failed"
++		exit 1
++	fi
++	;;
++stop)
++	echo -n "Stopping pgbouncer: "
++	stop
++	echo "done"
++	;;
++reload)
++	start-stop-daemon -K -q -p $PIDFILE -x $DAEMON -s HUP
++	;;
++restart)
++	$0 stop
++	$0 start
++	;;
++*)
++	echo "Usage: $0 {start|stop|reload|restart}"
++	exit 1
++	;;
++esac
++
++exit 0
+diff --git a/meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.service b/meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.service
+new file mode 100644
+index 0000000000..212b02d7a6
+--- /dev/null
++++ b/meta-networking/recipes-support/pgbouncer/pgbouncer/pgbouncer.service
+@@ -0,0 +1,18 @@
++[Unit]
++Description=Connection pooler for PostgreSQL
++Documentation=https://www.pgbouncer.org/
++After=network-online.target
++Wants=network-online.target
++
++[Service]
++Type=notify
++User=pgbouncer
++RuntimeDirectory=pgbouncer
++LogsDirectory=pgbouncer
++ExecStart=/usr/bin/pgbouncer /etc/pgbouncer/pgbouncer.ini
++ExecReload=/bin/kill -HUP $MAINPID
++KillSignal=SIGINT
++Restart=on-failure
++
++[Install]
++WantedBy=multi-user.target
+diff --git a/meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb b/meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb
+new file mode 100644
+index 0000000000..f4eaca0f44
+--- /dev/null
++++ b/meta-networking/recipes-support/pgbouncer/pgbouncer_1.26.1.bb
+@@ -0,0 +1,56 @@
++SUMMARY = "Lightweight connection pooler for PostgreSQL"
++HOMEPAGE = "https://www.pgbouncer.org/"
++BUGTRACKER = "https://github.com/pgbouncer/pgbouncer/issues"
++LICENSE = "BSD-1-Clause AND BSD-3-Clause AND ISC AND PostgreSQL"
++LIC_FILES_CHKSUM = "file://COPYRIGHT;md5=d5f4369a96e12a98e8695033381d6c28 \
++                    file://src/common/base64.c;beginline=6;endline=6;md5=e3aa2c2a657829cd2a61898e8fdde49b \
++                    file://src/common/sha2.c;beginline=23;endline=48;md5=f924a973f231ccd44fa85d7938a71ece \
++                    file://include/common/uthash.h;beginline=1;endline=21;md5=894975335149e863524c4d27839e8cfa \
++                    "
++
++SRC_URI = "https://www.pgbouncer.org/downloads/files/${PV}/${BP}.tar.gz \
++           file://pgbouncer.init \
++           file://pgbouncer.service \
++           "
++SRC_URI[sha256sum] = "00886a2994b4844cd37110970df777772cfc42a74c400522c82fba509a3f42d9"
++
++UPSTREAM_CHECK_URI = "https://www.pgbouncer.org/downloads/"
++UPSTREAM_CHECK_REGEX = "pgbouncer-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
++
++DEPENDS = "libevent"
++
++inherit autotools-brokensep pkgconfig systemd update-rc.d useradd
++
++CLEANBROKEN = "1"
++
++EXTRA_AUTORECONF += "-I ${S}/lib/m4"
++
++PACKAGECONFIG ??= "openssl cares ${@bb.utils.filter('DISTRO_FEATURES', 'pam systemd', d)}"
++PACKAGECONFIG[openssl] = "--with-openssl --with-root-ca-file=${sysconfdir}/ssl/certs/ca-certificates.crt,--without-openssl,openssl,,ca-certificates"
++PACKAGECONFIG[cares] = "--with-cares,--without-cares,c-ares"
++PACKAGECONFIG[pam] = "--with-pam,--without-pam,libpam"
++PACKAGECONFIG[ldap] = "--with-ldap,--without-ldap,openldap"
++PACKAGECONFIG[systemd] = "--with-systemd,--without-systemd,systemd"
++
++EXTRA_OEMAKE += "dist_man_MANS="
++
++do_install:append() {
++    install -d ${D}${sysconfdir}/pgbouncer
++    install -m 0640 -g pgbouncer ${S}/etc/pgbouncer.ini ${D}${sysconfdir}/pgbouncer/
++    install -m 0640 -g pgbouncer /dev/null ${D}${sysconfdir}/pgbouncer/userlist.txt
++    install -D -m 0755 ${UNPACKDIR}/pgbouncer.init ${D}${sysconfdir}/init.d/pgbouncer
++    install -D -m 0644 ${UNPACKDIR}/pgbouncer.service ${D}${systemd_system_unitdir}/pgbouncer.service
++}
++
++USERADD_PACKAGES = "${PN}"
++USERADD_PARAM:${PN} = "--system --home-dir /nonexistent --no-create-home --shell /sbin/nologin --user-group pgbouncer"
++
++INITSCRIPT_NAME = "pgbouncer"
++INITSCRIPT_PARAMS = "start 65 . stop 35 0 1 2 3 4 5 6 ."
++
++SYSTEMD_SERVICE:${PN} = "pgbouncer.service"
++SYSTEMD_AUTO_ENABLE:${PN} = "disable"
++
++CONFFILES:${PN} = "${sysconfdir}/pgbouncer/pgbouncer.ini \
++                   ${sysconfdir}/pgbouncer/userlist.txt \
++                   "
+-- 
+2.43.0
 
-THANK  YOU, for all the extra checks. This is proving harder than it seemed=
-,
-although not any harder than expected. Previously this workflow involved
-many hours of build/boot cycles for each recipe, manually. If you have any
-ideas on how to help automate these checks, let's compare notes.
-
-Thanks
-> -Khem
->
-
---0000000000008d09f906619eee8b
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
-mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Tue, Dec 1, =
-2026 at 5:37=E2=80=AFPM Khem Raj &lt;<a href=3D"mailto:raj.khem@gmail.com">=
-raj.khem@gmail.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote=
-" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);=
-padding-left:1ex">Hi Tim,<br>
-<br>
-Several patches still miss modules that are needed at load time. They<br>
-only work today through the perl-module-dynaloader -&gt; carp -&gt; exporte=
-r<br>
-RDEPENDS from the oe-core change that is in master-next, not master.<br>
-On current oe-core, perl-module-dynaloader RDEPENDS only on config,<br>
-strict and vars, and perl-module-carp only on perl.<br>
-<br>
-Missing perl-module-exporter:<br>
-=C2=A0 05/26 libdigest-sha1-perl=C2=A0 SHA1.pm:8=C2=A0 require Exporter;<br=
->
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 (exporter stayed in ${PN}-ptest when dynaloader=
- moved to ${PN})<br>
-=C2=A0 06/26 libterm-readkey-perl <a href=3D"http://ReadKey.pm.PL:322" rel=
-=3D"noreferrer" target=3D"_blank">ReadKey.pm.PL:322</a><br>
-=C2=A0 16/26 libcurses-perl=C2=A0 =C2=A0 =C2=A0 =C2=A0Curses.pm:57<br>
-=C2=A0 17/26 libfile-fnmatch-perl FnMatch.pm:8<br>
-=C2=A0 20/26 libpcsc-perl=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0PCSC.pm:32<br>
-=C2=A0 21/26 libtext-iconv-perl=C2=A0 =C2=A0Iconv.pm:8<br>
-<br>
-Missing perl-module-carp:<br>
-=C2=A0 16/26 libcurses-perl=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0Curses.pm:56=
-=C2=A0 use Carp;<br>
-=C2=A0 18/26 liblocale-gettext-perl <a href=3D"http://gettext.pm:34" rel=3D=
-"noreferrer" target=3D"_blank">gettext.pm:34</a><br>
-=C2=A0 19/26 libnet-libidn-perl=C2=A0 =C2=A0 =C2=A0_LibIDN.pm:7<br>
-=C2=A0 08/26 liburi-perl=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 URI.pm:46=
-=C2=A0 =C2=A0 =C2=A0use Carp ();<br>
-<br>
-13/26 libdbi-perl: lib/DBD/File.pm:154-155 does &quot;require File::Spec;<b=
-r>
-require Cwd;&quot; at package level, so perl-module-file-spec and<br>
-perl-module-cwd are needed too.<br>
-<br>
-Smaller nits:<br>
-- 08/26 liburi-perl: libmime-base32-perl in RDEPENDS:${PN} is only for<br>
-=C2=A0 the otpauth: scheme (URI/<a href=3D"http://otpauth.pm" rel=3D"norefe=
-rrer" target=3D"_blank">otpauth.pm</a>), which is loaded on demand, so<br>
-=C2=A0 every URI user now pulls it in. libmime-base32-perl also has no nati=
-ve<br>
-=C2=A0 variant, while liburi-perl has BBCLASSEXTEND =3D &quot;native&quot;,=
- so<br>
-=C2=A0 liburi-perl-native can no longer be built.<br>
-- 11/26 libconfig-general-perl: the commit message says Config::General<br>
-=C2=A0 uses bytes, but nothing in Config-General-2.69 does; perl-module-byt=
-es<br>
-=C2=A0 can be dropped.<br>
-<br></blockquote><div>I&#39;ll work on this tomorrow. Focused on my YP Summ=
-it presentations today.</div><div><br></div><div>THANK=C2=A0 YOU, for all t=
-he extra checks. This is proving harder than it seemed,</div><div>although =
-not any harder than expected. Previously this workflow involved</div><div>m=
-any=C2=A0<span style=3D"background-color:transparent">hours of build/boot c=
-ycles for each recipe, manually. If you have any</span></div><div><span sty=
-le=3D"background-color:transparent">ideas on how to=C2=A0</span><span style=
-=3D"background-color:transparent">help automate these checks, let&#39;s com=
-pare notes.</span></div><div><br></div><blockquote class=3D"gmail_quote" st=
-yle=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(204,204,204);padd=
-ing-left:1ex">
-Thanks<br>
--Khem<br>
-</blockquote></div></div>
-
---0000000000008d09f906619eee8b--
