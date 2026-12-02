@@ -1,65 +1,65 @@
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.30250.1796191585726041226
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.30601.1796191579943807442
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 22:06:25 -0800
+ Tue, 01 Dec 2026 22:06:19 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Kjm/11T7;
- spf=pass (domain: gmail.com, ip: 74.125.82.43, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a3c08d6928so19525513c88.0
-        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 22:06:25 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=l2M+Y7Bd;
+ spf=pass (domain: gmail.com, ip: 74.125.82.182, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386cf1041cdso13317917eec.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 22:06:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796191585; x=1796796385; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796191579; x=1796796379; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Ib8WgFt8HH6drRlhnB+c7rZwH7tx7W6jehJLAPlzlYQ=;
-        b=Kjm/11T7P23VapHxvpg6A1r5tNAunVrH6p7LYSb6D/jxfUVbTjk7fuWkm6VzHmH4Hc
-         Ez7ReUu01D/o2v4wCNsj5JnQ/7+YJ/rsBmDjv5YHUGyTcf7XAq3zCTw0yhx21d8K8w8/
-         l3nR0t4ZQjgsMJr9S97GaDkX+YxUz7QSbSxIRNnkcKYaX2VyyNcFEEAe+pn9C9n7NNEO
-         qCTCBAf7Jvi85gTOuzKwhwIE0okORtyyZ/gy9ytlmFr7YSMQuUo+t8MROLFZt3YA9f9x
-         +thmq8ze/udqdiWOuEwEYYKPur8V+HbpE5i1zKGlQhs7m8K3I+ITt6ijQQBhd7S9gP7B
-         NjxQ==
+        bh=acnXcrJoE59zsa+L+3I8awPxRAPptbQjB+gEhTpf5ZE=;
+        b=l2M+Y7BdmTueRE+VmrzAix8oagxclEPOYqREllBXPlpyf3Sg9krXOO5hE1hNd0+l0T
+         6cSlXKihpqht/yN6P//1Y3hpy8PyHlx7HORjeu84UUjwR2H7ueZE3c6N7CbgijtIaNSF
+         xs57+LxZO83T40pqozjUE2OyB3DUt2nZVCaIf60lDnvG7ASdG0FZMHqFvyI9R5OR8lYA
+         dvP6MMq6NmwZ8r03Ur8xZv63WmojzKEJxhN3hGF1qKtnqzr4DQfp39ovJuOzvwT37MDj
+         IYNylGfUH8MSBvIE9aqKVCyzmnBvQCbBxlXjNBksRq3fkAnn0p+I9f3pN2ghSZaBCm4j
+         KYXA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796191585; x=1796796385;
+        d=1e100.net; s=20260707; t=1796191579; x=1796796379;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=Ib8WgFt8HH6drRlhnB+c7rZwH7tx7W6jehJLAPlzlYQ=;
-        b=FLfmwc3oYyb+l3bl580b5GlcZa95u4Ke0Fp3XtYO098VsY5KGqf7V1sNwVKqDHBUv5
-         HgpT8r7zkyt+KaAsc2BSvSMoPJFjV1t981wqVgwwuxYmUHOlbteSoOTgbKOr27v9lULJ
-         FFu8gQlANrI1rDktn0SWdC2DEgHCDt30k3PQTt258D/8itncDlQ+c8Kf/A48Et/XWqF3
-         MYvJS2BFosxpWaJoNOyLFtwEphvfhIb2BdZ0GtXZ6L2bJBUsnq3LGdja6n/Q66cv3lf/
-         TXApahoUZ0EvmrhW7U3/yDsZp5CKuYYRxfELt3TyZxWbDnFhVUL/8JozRicOmndJZ9uA
-         kSoA==
-X-Gm-Message-State: APuU4Z9ijA6FMThZfONJdnvlCJWvsglOa62igQd2nOxcuEJSFz6SASrP
-	b/YuoEBhquAtJEYvaj52cRjxxHnZ5pgFfS8pJbMTgV/KyPKlgANmeiUjcLOoX34K
-X-Gm-Gg: AZFdTZcqgkJCdoEjFZ6HIypTfWfUk+tA0s6YXJ2RHUGKWEsCMpsuuRFL1V+WTu5VMJK
-	OOICvK49fZ4m5x2W51dqqZhkM3sTgUas/pwqlW/Usxg3TAA3kuN3Nc/FdSQVZxN9WXm2bHX6/TK
-	Ecc7zpoYWR9sZdU+7/QExpJ2INmG+6UtZN2a62GbKsd6l2Qb0g5wBZ1E+VQAMW2A94w5pnPGDmL
-	L+eiSIjTmlim2y1nPlOHH7KUSgxAQTd6GRQnGpHgPD4z2WRM8ZtoI7zr9PrKJIY6yfXJQc57Snt
-	h4UDCZccG0sUuJ8gBg3hIsmcidqt3u0qxso2bZfNrUaX120FvlVUvh1AapmcmGF1zyz4LxND57P
-	R3iekAkZzGZkscIx4d92z7KwegJ0KX7wzzwW7J4Gm1+OvHQGywuga+QG1QiyP2TVWt8GBie5Ffy
-	sXIg4dNN/Bc90Te/QyutrqTdla6hRnsotR6uHtYnu2cichqkLKvxHud4auxr97Ypy5MpxgvyIN3
-	ly/04wTb5tmWiltMsiQkzWuFiPh1rvDdxKw+7steQhCyj2EhNkqkdGxxfz45YX7PxXV3bKE2FDT
-	NfZQV/mypw//4T0e4XvjskJveehpQd7ojV3qJoQ0EhMCN5q5wlgM6D5e/ntiez6yU2fEFm3tUgG
-	HmjzUdLb0EtUrGvcYDIBVoa6KzZZnYR5yfl8xaRgMWkG1udqENCm5eh7biQKB5VidyS/vZB+wbk
-	L5OdoPD5ONLbPvqU7Au9/y8nEhsLM5Wc/fOCRTxRX2bjE/TZxmGzR5F+KfldyWLQvVT8tHhEzfz
-	7Z2HhiZKm7D81rdtX3aKQME9e4RylrHfQTm7g6aqQ0dvYkWMNg6SqBj4aqwUeSpVtK1g/Y8HiNW
-	94oy0v0gZLGRfiO5uHYVy5UjJg==
-X-Received: by 2002:a05:701b:2919:b0:1b2:32e1:3bb4 with SMTP id a92af1059eb24-1b55688d431mr33514514c88.18.1796191585051;
-        Tue, 01 Dec 2026 22:06:25 -0800 (PST)
+        bh=acnXcrJoE59zsa+L+3I8awPxRAPptbQjB+gEhTpf5ZE=;
+        b=0fD7UMC9k7Ge0neMw8Ks6y4Fdnwix6y+URsiTvWKKLRacfpIlU7WP0t7tM63pl5tcf
+         ekABvtMHQEj1whkTxu+IiJSVpry0sg54EBS+ylm4Ix+zPT4Q++TE3bhj9UOkbEq3Zjex
+         VE7l1q+AXoGk38kSjJXNB446wAzOVryyxwhdO5nHOzXwGBgPAd/wFj8+BIzAch0ieoNu
+         TZlFg3UbKwSnpK6SM8VJubzfQKYaSuqyjnhqrfBVVugiw9StoFHjPClepksK7PHoS5nG
+         vQh8jzvUrXEYO/93tlCHIeh+kNzbL39xFT5tWLP7Vj+UFshXe/fW0WLQ0b+HkYbUABvp
+         N49Q==
+X-Gm-Message-State: APuU4Z8sl6Zdat7OFLe90oQ0PUp0+Rc+hi/1BEH0sCe6YxoTr015UBbK
+	che+ih9kX057WpRG3vgnywnZoiCiEDaaNLlfFw4csvecLpMm6NqJQriJm+bRODjQ
+X-Gm-Gg: AZFdTZd/o3yJEw2E+WrnLd6O01hgNGkGOCH0jogUKVon1TfFT2FzX5/CGqtoSJ/Gpp5
+	Sxf6NOowcP/ExZOe4ugn66VnUz6KpkJYwbzWLqeI6VWNAbuhtyGjWXIK7hTJ0aWKNXNgCz8dTkC
+	Kq1E27cQB18lM6fPW4JaiWcsVPtAmisSs4N25vSaK8nV60om3Ie1XQeVKmnC9caGV2toTX1qEjG
+	ECx7l+BgJ8nPv1LB/OjSnp/rnlWw1o2g5wzVvncU4tcqn5MOwotO8jAFwnwpaNiWGkojpzB7Wst
+	pQcMC6oRSwc+LfyOizt73DXrXv9qPeP0oLOd8pVelthmhs700z9o3mJeEqe9rB2VFAf+ZvJ4uXb
+	sKXrz5nMtqrBkwXjUAVkGXvR0oi2k7ltMS8+FiJ2bh+z5rVbbibolQCz3ri/eovosCOL8SyKWs2
+	lTNLHCa5fxPZnKQt14go3hzvfU7oRDuhh1GQYdEXbDwt3RTsuBfJiQpuHcnRg/HWDHpdADich8t
+	M7XqwBl3Q6wUItzj0ilSag4v/T1StsjWNOoZpV7UhBlNySr6hQSNVV7te/0kA/wMocWJrJyP5Zh
+	aPO0iZqbwPTFr0wHHysFIDd5vRTpUtyVqydvq+mBcNN7sJ5/FJUyxAv10aNkXczGmQ9ReN8vlif
+	sj9d3HAWO2FP3E7afXIybh1vRQVJdoRUl1O8WzdyYNDumTG2/EsRLjZvQc+hBc5JlR4Zeoj4A3f
+	mCVtJqD41gxXaD0DxpAfBCNKLtMTMPen1HtTl6ZDY38lXTe1w9lwNDkS8Lq5vz886mWThe4lD47
+	va1mTKBnH551MemstI9JIbaVkWlQmJ2foTz1HBFEnTWe0vX4XjG+HCSksjsflMTTUa+vp+rcA0N
+	x9P7oR+Lx0NOTqhfOhRJL14vMA==
+X-Received: by 2002:a05:701a:cc83:10b0:1b5:94b9:2c90 with SMTP id a92af1059eb24-1b594b92dffmr16258230c88.27.1796191579154;
+        Tue, 01 Dec 2026 22:06:19 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm90498541c88.8.2026.12.01.22.06.24
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm90498541c88.8.2026.12.01.22.06.18
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 22:06:24 -0800 (PST)
+        Tue, 01 Dec 2026 22:06:18 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 12/12] libatasmart: Fetch the 0.19 release tarball
-Date: Tue,  1 Dec 2026 22:06:12 -0800
-Message-ID: <20261202060612.3378528-13-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 06/12] tclap: Build from the 1.4.0 release tarball
+Date: Tue,  1 Dec 2026 22:06:06 -0800
+Message-ID: <20261202060612.3378528-7-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202060612.3378528-1-khem.raj@oss.qualcomm.com>
 References: <20261202060612.3378528-1-khem.raj@oss.qualcomm.com>
@@ -67,45 +67,54 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 06:06:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133822
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133816
 Content-Type: text/plain; charset="utf-8"
 
-git.0pointer.net no longer serves the repository (every request
-redirects to a placeholder page), so fresh fetches only worked from
-source mirrors. SRCREV was the v0.19 tag; use upstream's 0.19 release
-tarball from 0pointer.de instead, which is still served. The Makefile.am
-patch applies unchanged.
+tclap 1.4.0 (and 1.6.0) are published only as SourceForge release
+tarballs; the git repository has no tags for them, only 1.4.0-rc1/rc2.
+The recipe built a snapshot of the 1.4 branch and its upstream check
+could never see a release, so it was declared UPSTREAM_VERSION_UNKNOWN.
+
+Fetch the release tarball and check the SourceForge file listing
+instead. The check now sees 1.6.0 as the next version.
+
+License-Update: copyright year range extended to 2017-2026
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../recipes-support/libatasmart/libatasmart_0.19.bb   | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ ...ibjson-perl_4.05000.bb => libjson-perl_4.11.bb} |  0
+ meta-oe/recipes-devtools/tclap/tclap_1.4.0.bb      | 14 +++++++-------
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+ rename meta-oe/recipes-devtools/perl/{libjson-perl_4.05000.bb => libjson-perl_4.11.bb} (100%)
 
-diff --git a/meta-oe/recipes-support/libatasmart/libatasmart_0.19.bb b/meta-oe/recipes-support/libatasmart/libatasmart_0.19.bb
-index d669f505cb..c8d3b2fb74 100644
---- a/meta-oe/recipes-support/libatasmart/libatasmart_0.19.bb
-+++ b/meta-oe/recipes-support/libatasmart/libatasmart_0.19.bb
-@@ -4,17 +4,16 @@ LIC_FILES_CHKSUM = "file://LGPL;md5=2d5025d4aa3495befef8f17206a5b0a1"
- 
- DEPENDS = "udev"
- 
--SRCREV = "de6258940960443038b4c1651dfda3620075e870"
--SRC_URI = "git://git.0pointer.net/libatasmart.git;protocol=http;branch=master \
-+SRC_URI = "http://0pointer.de/public/${BP}.tar.xz \
-            file://0001-Makefile.am-add-CFLAGS-and-LDFLAGS-definiton.patch \
+diff --git a/meta-oe/recipes-devtools/perl/libjson-perl_4.05000.bb b/meta-oe/recipes-devtools/perl/libjson-perl_4.11.bb
+similarity index 100%
+rename from meta-oe/recipes-devtools/perl/libjson-perl_4.05000.bb
+rename to meta-oe/recipes-devtools/perl/libjson-perl_4.11.bb
+diff --git a/meta-oe/recipes-devtools/tclap/tclap_1.4.0.bb b/meta-oe/recipes-devtools/tclap/tclap_1.4.0.bb
+index 2b9f10514e..1031220c45 100644
+--- a/meta-oe/recipes-devtools/tclap/tclap_1.4.0.bb
++++ b/meta-oe/recipes-devtools/tclap/tclap_1.4.0.bb
+@@ -8,14 +8,14 @@ objects, such as IntArg, FloatArg, and StringArg. While the library is not stric
+ compliant with the GNU or POSIX standards, it is close. \
  "
-+SRC_URI[sha256sum] = "61f0ea345f63d28ab2ff0dc352c22271661b66bf09642db3a4049ac9dbdb0f8d"
+ LICENSE = "MIT"
+-LIC_FILES_CHKSUM = "file://COPYING;md5=5c64b2e8cc50917b2744a90950faa7cd"
++LIC_FILES_CHKSUM = "file://COPYING;md5=79e4a7d0162e3a5de4c399b35829ca01"
  
--# Upstream defunct: 0.19 (2012) is the last release and git.0pointer.net no
--# longer serves the repo (all requests redirect to a placeholder page), so
--# there is no listing or tag source to check.
-+# Upstream defunct: 0.19 (2012) is the last release. git.0pointer.net no longer
-+# serves the repo and the 0pointer.de/public/ listing returns 403, so there is
-+# nothing to check against.
- UPSTREAM_VERSION_UNKNOWN = "1"
+-SRCREV = "81b3d2a0c47895c22e9bb8c577f5ab521f76e5d2"
+-# The 1.4 line has only -rc tags so far (1.4.0-rc1/rc2), which the checker skips;
+-# older stable tags are "vX.Y.Z". Marked unknown until 1.4.0 final is tagged.
+-UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
+-UPSTREAM_VERSION_UNKNOWN = "1"
+-SRC_URI = "git://git.code.sf.net/p/tclap/code;branch=1.4"
++SRC_URI = "${SOURCEFORGE_MIRROR}/tclap/v${PV}/tclap-${PV}.tar.gz"
++SRC_URI[sha256sum] = "413014a7e68740d9aa972a058532e3e9959b4af7509d6ae7b11a8c1828378567"
++
++# Releases are published as tarballs only; the git repository has no tags for them
++UPSTREAM_CHECK_URI = "https://sourceforge.net/projects/tclap/files/"
++UPSTREAM_CHECK_REGEX = "/files/v(?P<pver>\d+(\.\d+)+)/"
  
--
- inherit autotools lib_package pkgconfig
+ inherit cmake
  
- do_install:append() {
