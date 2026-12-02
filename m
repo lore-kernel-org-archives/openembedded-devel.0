@@ -1,123 +1,98 @@
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.30232.1796191574610498332
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.30594.1796191577255036899
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 22:06:14 -0800
+ Tue, 01 Dec 2026 22:06:17 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=D9H06hSw;
- spf=pass (domain: gmail.com, ip: 74.125.82.46, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5b93bdc2dso4073905c88.0
-        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 22:06:14 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=j6quoU2q;
+ spf=pass (domain: gmail.com, ip: 74.125.82.52, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so7308240c88.1
+        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 22:06:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796191574; x=1796796374; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ywuWGXDthBd+nyRvlGCpJwuxXUm2Igy+KA5a5MEJRQk=;
-        b=D9H06hSwG2zMXpaCZAKPU9CUIlqaAc7KLTlVH4lzgE+0h0RXHFnUcVnnE7uCwLHWK8
-         t1F4lvl3lYat+u+kwJa7kx6TYpwjjDM3InIZIdXe98s2UFkV5WmndFzSC4mMtVQSrkzR
-         ccBTGzFJLjDmCqafwI/2dKcsJpMsMKH1nahfuu8VEOcCH9Eu1ee/5ybIYqG3A+qnOLz6
-         Cicp/z4ticgYRRAkXksaxbepyHGmVwOEV3eBbhmx2CzffofL3eJncuqDfRe+oc9t5q2V
-         /S46DAG7KwRYBjT27pr5Y28jTVq1xxEWJ2X/8CIAhs+cRaJMBSPxHoWlzZt3lrWlzTuF
-         /6gg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796191574; x=1796796374;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1796191577; x=1796796377; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=ywuWGXDthBd+nyRvlGCpJwuxXUm2Igy+KA5a5MEJRQk=;
-        b=SXILtmlYwXlasLpU/XJlQYdcXyXP8khCZ5PrX3Rgu6tJUv4IQNDDT7pLkj1fI5MZUW
-         lSuIh2G4ZsNq1f/BwPIODE0NZg/ZerTOa21DqOzEKFA6yip1xO5n6BGXuyqzKF01mXef
-         +AntbFzLx9OJvXjRiClvbFRfF0oZpXneZkGTU0SShls/T1j0O4Ht/JHfocEQbXJS2vDb
-         So/w/rn3BUvk+tmNqGPiPL6S4qNksmM63WaFVcoB12GpBADmXP/f8WAGkeNUEf+24Z6F
-         eiLk0gZiZg23dFirJB/1FE5D9U+lyQqDXD6BPr7TuN0L+fRALHsrR/vAi6YFEh9WnX7c
-         t2WQ==
-X-Gm-Message-State: APuU4Z9uC+CR3+AuMRTXYHV3PIyjrLkzwXfd34KA8h9oW9fInqkjwwqZ
-	wPbADRboyzkG9zEdJck+uzeBYiRUHlPnZsdzus+7HwPr3ybU8a39i5FAVg9HCiIP
-X-Gm-Gg: AZFdTZfmyrVU4Uv25w2O7wbOpsWMSYzcc9qrIS1aLk9znFyGQwJLFAm/302bYPslzA5
-	ShsHPTRW7S/qY8cpvegOkd0pyoOTekJQ5XfgZGL2J9JG1wM8vXyVbsmUDEKip2IyoGDTfyFcLkb
-	V8m3WrVegESHXfSgY0A8xSvxOsfIAOVSVz1qV8TQhikQ8G5dYvtjwTPtkxpuQajq0MO3bGh6Mls
-	/OOsgkeVqEmUr/ftDFiZK/DP0xPkrHJTdR/7T/YFcnFu+m8e8wX4fDahRPBoIjcHQhU8spRhMUi
-	DCJFwQLA7vd1dBS+jz1/O1e3PEiu31lJNTz1M1ZQH1sLnEA7VEs08N3yFjg0uwEJtz0PmY4BmPb
-	pFqDOG5yQ/yR0UkYNqprO3jzo9cfk809jbN5X/G4BO4eWoQJds+bvUui10XOQalknn/e6vVO07J
-	unG3XImy4MzStIsDzfpuuaci05FJMioRoH/Vli50mFnNYs8p+pn+Of4avm2PluyZgi72DeO6hpJ
-	YcCcmwu5T10HckX7xBaqnPSYd9VGOj6heB90CMmbpji+rwZOKvFDmdBzQH8QaPGE2UN652mqyMO
-	pIiOqv6lbeAVLg0t9o/31Qf00W2sh3VJjcHy02he7SaR3Rg8AmhfPvcSULHx0HYmik6yTHQd5ik
-	dt/tFMmpdJe10vji80hpX+0VL9sxF2R9NE6U6+9dLWIQPsoWFGjz7Ra9C77E2FszTDJE62OCLp2
-	oays9ks5ImVc55ZjCvGRqWc82sCWUhndpwm/YDSY4bBbX4itUe0EptyCycXZLca3+t/5FsPHQLM
-	VgFQsc3dZFr5LGGlJZum+3SW83iydmO1kQqbIBZ51HeX3qclGGAZa/J3J/MH2DYJklXEZoKCsD8
-	eUt9
-X-Received: by 2002:a05:7022:3f07:b0:19a:8e3e:530e with SMTP id a92af1059eb24-1b5568650c0mr41808983c88.8.1796191573879;
-        Tue, 01 Dec 2026 22:06:13 -0800 (PST)
+        bh=4JgOIqFwiAhJFSeURw81baW3tK0Uhh6I6vjfRRLmp1c=;
+        b=j6quoU2qWVLggwwRgeiyZK9ajMyqD09gN1oxmgnQZxsCgZhVVlv4bDrhSbGxr6LmH5
+         zye72Dd7WMdo8RQsPXt71Utlk2BB0W/3OruLCU4Q4t0RpgVplC9lUoE/Unh4k8+wIXWH
+         rtL0o3dJZGNxWe6XyXxLGHF9+kzPsY2qUpeV1Vb/8pPD/OZLWZE2j4Lr5FsLbwNDgRbY
+         g8aQrTGIJI713AsGbFadDwqUrwwBdxBueuX9swqK+VKhP57qpe+C2ScMTHB+A4WoYADP
+         n5CV/7tAPFDUgM1OWnLdYmm7WMs6XOg0696MRx2eZOaX2dvuEeOH9GaYJQEGKzEoWCVq
+         Vw/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796191577; x=1796796377;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=4JgOIqFwiAhJFSeURw81baW3tK0Uhh6I6vjfRRLmp1c=;
+        b=dYwyraeFmTwNZv2Zvk1MQ+Udx3SRSXlRa4jfav0a51+4JWouHsezGnBWnNaYt3r910
+         iSZKP1HeTCfdKbfoU5R6R43+PaHkYqNYDv9kjSKVFBrGeAtazs6L36Tfg5dfqXeuvv5c
+         nWB2it2pPYff5u90aKnfeZMHVh03dpP12gRaRU0KPN1+h+bzovH/xMkNEKYEvaR6pZy7
+         dmBYl9gjwo4q8zoWY4lnXjaF7QZF10QnaY3CO11+RIuepLTLdDim4Z4QTewilroJDK+V
+         IFnQXa4le4xrU7ys91wjn+Sx9LMQl4nfUNO89vn/P0mzeu4hzTDwD0Ne21v1wLKu1+xL
+         CxGQ==
+X-Gm-Message-State: APuU4Z+TMCk9xpADmCZ6IEH0+K0IdZkPfpGf57fLc04cpsm63nThYHI2
+	xKumO9sXwEPii9nK8uhBEWJfOM7lypmAqr7kSxe0qPluTycLwIwR8UP/YtKdCVql
+X-Gm-Gg: AZFdTZdbIayDec3q7G0d2PRd5S/InY57rLwiAuAPpmY0aj93VE19uEXKBmrrqmbRiLp
+	PwjKIsm0PR7LFCHUQ7L9L5uBujtwj9IlEdeV7U8c7W87lBghCo4RtX71GwayiFLcRTFr5OD2GWr
+	OZnSeqqK/j6MKqNbHseErIECswSfDBYWatElUgorwKyaUOWvfbkIqnyAUEKxJptjJduuwV+WyRz
+	TX1wHp2E6CbSKOyWf2FjlqWSr5WpS2eXx96GJaXE/6fi+R3n2LIwMk4FxvXwJr3AbOKoXrA5ZMK
+	XUdgLX9xrpEpXwp3kKNAwb8T/dfOeiiMlglc3RuCrSq9oapNrsQaQLaE6d/f1R1aHjpwAT4ExXl
+	6AYlkTfB9ZHiCJ9gSt/9NY2f/pJ8HkuVw/N/Xob3QeaSmg0Xxcrd9bMH100H+UUw8xD4XvgQARi
+	fevhzdEeTo5ejacPmi6BqEUIIyu2g59d4n27a8g9IskB9JQss8ALi1wevYO/UD8xDfsCgmo/SQX
+	VsZlwSbb1NAPw7gI0yNi03bx4aDWrwIBJ/z6eFTe2jb/mhThzoI6/VE++ZoDZrDXYjbU+PkYe7T
+	9vvM84dhtY5nE3/xcdvEJ3zNmWVTNSGa7w4wFYKbrbb1kY3QfrXZgZAOMy5f9z9mdl4e6G/bHwX
+	DtTHwMcrHTHms9EvuEUZidWOHSqkAdLQ7lb5rEORhYYSmab8XcDv59dfZuz8mW5qIMA40KLaxvI
+	Nr0pTR+m+M9A1R+bKUx5NnHMZMTLirAv+HDeDywd5xvSOHIeBSKl63ZhFnhZ2WOezG6Z8NjXs40
+	ULVccviQw/5+WICBLC3qrhHzTwxjVKWu/Yk+B7A6EUKpcZL08T+5u3wU89NxpTUvWQ0rUJtCQ+s
+	koKp
+X-Received: by 2002:a05:7022:f51b:b0:1b5:10cf:c458 with SMTP id a92af1059eb24-1b5568af41amr29711035c88.23.1796191576474;
+        Tue, 01 Dec 2026 22:06:16 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm90498541c88.8.2026.12.01.22.06.13
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm90498541c88.8.2026.12.01.22.06.15
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 22:06:13 -0800 (PST)
+        Tue, 01 Dec 2026 22:06:16 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 00/12] Fix broken upstream version checks in meta-oe
-Date: Tue,  1 Dec 2026 22:06:00 -0800
-Message-ID: <20261202060612.3378528-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 03/12] ttf-ubuntu-font-family: Check the Ubuntu ports pool for new versions
+Date: Tue,  1 Dec 2026 22:06:03 -0800
+Message-ID: <20261202060612.3378528-4-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202060612.3378528-1-khem.raj@oss.qualcomm.com>
+References: <20261202060612.3378528-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 06:06:18 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133810
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133813
 Content-Type: text/plain; charset="utf-8"
 
-devtool check-upgrade-status reported these recipes as UNKNOWN or
-UNKNOWN_BROKEN. Each check was tested against the live upstream listing
-or tags, and the changed recipes were built (plus v4l2rtspserver for
-live555 and libblockdev for libatasmart).
+archive.ubuntu.com now returns 403 for pool directory listings, which
+made the check UNKNOWN_BROKEN. ports.ubuntu.com serves the same
+fonts-ubuntu pool directory.
 
-Check-only fixes: source-highlight, spdm-utils, ttf-ubuntu-font-family,
-wvdial, wvstreams, wifi-test-suite.
+AI-Generated: Uses Claude Code
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ .../ttf-fonts/ttf-ubuntu-font-family_0.83.bb                 | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Recipe changes needed to make the check work:
-- tclap: build from the 1.4.0 release tarball; releases are tarball-only
-  (the check now reports 1.6.0)
-- libjson-perl: 4.05 -> 4.11 with PE = "1", dropping the zero-padded
-  CPAN PV that sorted above every newer release
-- live555: 20260112 -> 2026.06.24 with PE = "1", using upstream's dotted
-  version
-- ttf-ipa, ttf-takao: PV renamed to upstream's 00303 / 00303.01 (sorts
-  above the old PV, no PE needed)
-- libatasmart: fetch the 0.19 release tarball; git.0pointer.net no
-  longer serves the repository
-
-Based on master-next.
-
-Khem Raj (12):
-  source-highlight: Match only release tags in the upstream check
-  spdm-utils: Track master commits in the upstream check
-  ttf-ubuntu-font-family: Check the Ubuntu ports pool for new versions
-  wvdial: Check the Debian pool for new versions
-  wvstreams: Check the Debian pool for new versions
-  tclap: Build from the 1.4.0 release tarball
-  libjson-perl: Upgrade 4.05 -> 4.11
-  live555: Upgrade 20260112 -> 2026.06.24
-  ttf-ipa: Use upstream's compact version as PV
-  ttf-takao: Use upstream's version as PV
-  wifi-test-suite: Track master commits in the upstream check
-  libatasmart: Fetch the 0.19 release tarball
-
- .../wifi-test-suite/wifi-test-suite_10.10.1.bb     |  9 +++++----
- meta-oe/recipes-connectivity/wvdial/wvdial_1.61.bb |  7 ++++---
- .../recipes-connectivity/wvdial/wvstreams_4.6.1.bb |  7 ++++---
- ...ibjson-perl_4.05000.bb => libjson-perl_4.11.bb} | 11 +++++------
- .../spdm-utils/spdm-utils_0.7.2.bb                 |  6 ++----
- meta-oe/recipes-devtools/tclap/tclap_1.4.0.bb      | 14 +++++++-------
- .../{ttf-ipa_003.03.01.bb => ttf-ipa_00303.bb}     | 11 ++++++-----
- ...tf-takao_003.03.01.bb => ttf-takao_00303.01.bb} | 10 +++++-----
- .../ttf-fonts/ttf-ubuntu-font-family_0.83.bb       |  5 +++--
- .../{live555_20260112.bb => live555_2026.06.24.bb} | 13 +++++++------
- .../libatasmart/libatasmart_0.19.bb                | 11 +++++------
- .../source-highlight/source-highlight_git.bb       |  2 ++
- 12 files changed, 55 insertions(+), 51 deletions(-)
- rename meta-oe/recipes-devtools/perl/{libjson-perl_4.05000.bb => libjson-perl_4.11.bb} (59%)
- rename meta-oe/recipes-graphics/ttf-fonts/{ttf-ipa_003.03.01.bb => ttf-ipa_00303.bb} (74%)
- rename meta-oe/recipes-graphics/ttf-fonts/{ttf-takao_003.03.01.bb => ttf-takao_00303.01.bb} (79%)
- rename meta-oe/recipes-multimedia/live555/{live555_20260112.bb => live555_2026.06.24.bb} (89%)
-
+diff --git a/meta-oe/recipes-graphics/ttf-fonts/ttf-ubuntu-font-family_0.83.bb b/meta-oe/recipes-graphics/ttf-fonts/ttf-ubuntu-font-family_0.83.bb
+index d33130c35d..1248797b74 100644
+--- a/meta-oe/recipes-graphics/ttf-fonts/ttf-ubuntu-font-family_0.83.bb
++++ b/meta-oe/recipes-graphics/ttf-fonts/ttf-ubuntu-font-family_0.83.bb
+@@ -14,8 +14,9 @@ SRC_URI[sha256sum] = "61a2b342526fd552f19fef438bb9211a8212de19ad96e32a1209c039f1
+ 
+ # assets.ubuntu.com has no browsable listing and design.ubuntu.com intermittently
+ # serves brotli-encoded HTML that the wget fetcher cannot decode, so check the
+-# Ubuntu archive pool. Match only plain releases, not +git snapshots.
+-UPSTREAM_CHECK_URI = "http://archive.ubuntu.com/ubuntu/pool/main/f/fonts-ubuntu/"
++# Ubuntu ports pool (archive.ubuntu.com now returns 403). Match only plain
++# releases, not +git snapshots.
++UPSTREAM_CHECK_URI = "http://ports.ubuntu.com/pool/main/f/fonts-ubuntu/"
+ UPSTREAM_CHECK_REGEX = "fonts-ubuntu_(?P<pver>\d+(\.\d+)+)\.orig\.tar"
+ 
+ S = "${UNPACKDIR}/ubuntu-font-family-${PV}"
