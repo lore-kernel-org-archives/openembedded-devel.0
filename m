@@ -1,79 +1,88 @@
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.26691.1796174803571739230
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.27165.1796175464036411382
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 17:26:43 -0800
+ Tue, 01 Dec 2026 17:37:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=R8THoeRN;
- spf=pass (domain: gmail.com, ip: 209.85.215.175, mailfrom: bbnpreetsingh@gmail.com)
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cdb2e0062bbso4584095a12.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 17:26:43 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=tWLGJuSH;
+ spf=pass (domain: gmail.com, ip: 74.125.82.49, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a2af4c8d00so1636717c88.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 17:37:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796174803; x=1796779603; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796175463; x=1796780263; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rdfTEDJxKBbuCLQdUo36r95UQYZdtUfZVkbCBrBvYd0=;
-        b=R8THoeRNPbCRmp70Zk+ZhvO+pa62ZCtQwTVAWVI9EEOHaUsop1s7Ja0q4Qf6mzehAh
-         IeHvdcFJfnbX2K5o2noce2+B+Vg5I9jvucKTdsRZZEZ1h+xjCrqi9Bdlbg8ikLsfTb7d
-         /4Ed01DROwHhJVHDMRGLnzSlN8RnFYb2JD0Ih6kwKsI5iAIkkaJjl2AbMDfcmCUmd7ra
-         ucBYzLtnvig6bCpPJ2QcRbVIRtznPS6Evq+50RQNOs5Fm8EsaHoF6HZBO0wJbu5rU6vb
-         nuT3UvtwNh6XQWosO01DYbDOC9bWTcNxxKXUv49Kxm4Bfs8qQJ4/svDlWbsxP3sJlstD
-         reJA==
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=C504lz3Ku7shzeY+e+XCk7ZKMgcKGIqmDx3xEzThnSE=;
+        b=tWLGJuSH5nTlVI0BW3U9I8NtYgwgQeAic1CqcfUB8Ma1rxVeFqqnPgpoP4djk4LkFp
+         vbr7izzqhxBerEWMzgLnliLLCCLtp/ogHXkuTyw0jiV8WTbP2mKFUMb/4mVx3y+dgAnF
+         JzcI6KNqA78C616xkeX6eiMPUCkIx7MkqprJSMRrpr2+0NhxUhLN6s1TBGS1L6VY1pUF
+         UmGUcOQILUNB1EbIdEBDaVxXIJ7wkgcEi3rv/dEDg6rlyv9UxtnFLE2gJZMuG5/LMvmR
+         8zscc+5HPVY0wpPn7a0GoZGHydrXzDcFZtrh/qua+lh46K/UboYlV+iO+MOuNtArEooq
+         EBbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796174803; x=1796779603;
+        d=1e100.net; s=20260707; t=1796175463; x=1796780263;
         h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rdfTEDJxKBbuCLQdUo36r95UQYZdtUfZVkbCBrBvYd0=;
-        b=zDHtOCyMqDCLSJSesRxjVZkwjd2L9TxcegiGQ/bq4dPNOkzIa3sawO1WWtlna4KATD
-         ROWscgWrZYoQc3JrkZV3PQjSdeNc7ZUMBiodk49CPfbKP3ew+fxpieFFRXV7v6+A6wgo
-         TKNvLbGmJCtAJGA7KXgKmy7woFwr4078iuSIOLlJJBqbtjwmnt7w5+wieYrMlvY6ACaz
-         P9tYWCVDIIExQA/OdEndxWScEGDyUOFLmsfaOsRLlMJ52qzHHMS2aPUpHT1Q4bFv1Bh6
-         HuZOa/rhiKk+29UDQOX1Z7HT40EfDjssgPva0iF5nmEnLpoAaaH8xXTQlXe0IFIK+W3+
-         niBg==
-X-Gm-Message-State: APuU4Z8xido0VBDl4k3/3fNxUTrY4dE030gP/nO+m9265iAz4AbwTfzp
-	bQn28Q8XB7pWdYRn9Tz5msXOfP6QFlNHi0tFlSzAT0odJQlKe/xqtmqo
-X-Gm-Gg: AZFdTZf2uzzpknIguOiPOQKISXjdtXV5xhc+WGopsoRr/C5ng0O19yC++Qlj7KytgWR
-	Xj+7OxqUKevvMvVs3S3mEvygmQ7SB0DyhegheBe2nyKZPMuYgDuYqmpa+5zaw/8c4GYlMEupPFf
-	dTZJ/PFIVwg1/Z3/imUjge4wCqJnzbUYwALrc8aW+7RA5I5D7b2EjNW+Y3W4uU3qAjY0BnV3YBO
-	BvNlv5sBDdBZgMvWauatOy018kgQOU7k1qLAjHbUy3Owr6FJ+ULivL93XvoFoY5lf/ka5rHowVQ
-	YG/s0rBKGOpHDTF2vwztI+NPerbM+K8hcXjwWtFQIQhhN/M0WYXUnYNRya9UkJ5kq9HhRnA9oNK
-	byNyk72JCb09AFKFbe1lFpOANpnGL68pA4lBuXrdQsXKTmAvoGKtmdIvjYH23twCnBaqfbanE1f
-	pAdY3EhkKzDxuX7OBQCdLLHaSCEiPtrsShkF63/WiCntWQtdh1pyECtgLNZGMN/wfeRHXHWM2hZ
-	7imIJMhqPufFGePnfp3aFoqNMpIUkBFIPDOSpIAj07XlvoHN1nV1izj4+xtC+19tD/i1sgw0kC8
-	CC4/wcB6bSefvyLAwtqLyI3XVsjDgBkuaCodr24Vy2kCmVVMvfGX/7U9CgF5B5o=
-X-Received: by 2002:a17:90b:2f8f:b0:3b0:ad59:7199 with SMTP id 98e67ed59e1d1-3b41c942629mr35268774a91.32.1796174802837;
-        Tue, 01 Dec 2026 17:26:42 -0800 (PST)
-Return-Path: <bbnpreetsingh@gmail.com>
-Received: from localhost.localdomain ([108.180.159.198])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b56bb13205sm16488305a91.14.2026.12.01.17.26.42
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=C504lz3Ku7shzeY+e+XCk7ZKMgcKGIqmDx3xEzThnSE=;
+        b=Q/TCNh2RocnbsNOGSPKDLYGTjRiu6V4R0R4FH8Q5U4eFaVIgq/KSHHxRCQTY8qiMLC
+         l6Miamh9sRl7pIzicZgl0qtqAFuah/LtmJtJObkchKicnl+SgtGUCGgOOLZkRA/IsKMp
+         9s1XAyh5P3GfZQK9LkAnqzP0sn10690kIlokqhRamakMC0rM6s6wG0PHTi7+7zUBXpBz
+         nYN+gsteTtWSG+msG9gSRc9j4uN9tobMxjLdRNYBycP5gnyO9QhQqzSKHu149w+VpvSD
+         nM/ZH9EpKnsDFYQbJQfVtMGENUGBElA4PhC2SlxKVN3WowEoq1uQTEQtwa9WcsIytHUw
+         9kZQ==
+X-Gm-Message-State: APuU4Z9a2PfUN/rXcMHsTU1ZRqbbacnaO7lyDW2VnGfXYXk9C4ChgLEx
+	sMppOpN454LmhZ0/D2Cuei1MgZVkHPCUny5cEf5mBZiP8rdtsuHPCChF8j0J3pLE
+X-Gm-Gg: AZFdTZf176YYODisITSzd1Jdt1XDNBQspLHZN+XbgeSJFETp+Gh9CfQIErIONMkvLDM
+	XJPVEAiw3Ocwlr7hIdXwrWVTg6n0yIOgo2Nw744UolUaamdRIDuX2Wl6cwpbhoFxcxh3Ctdk1BZ
+	YmCFUXuVOSAKtYsaW3T3amKC9YX9iuU8iwVIIT/SzvOw/TIbpwJMCb/Eo39+K/+f1NHCgomQLgh
+	qxx43GChKrJlgWcGGjby/xBGdhYeVQkEYHbKyxbHTHKZbTCZqWoXqZTwpB2YUErZkb4Mbri9f+4
+	KvrxyV11FnLJ8kaLH0vDPtKvHegGygNDQ3//6G6caJ674ZI/p8n13qBdf0HQq/ZI7sDWs0/KfrM
+	1uQrylx9jx/3++Xv3yYDTTbDBKfF9InbAHE51a0irS7KteQPy1dXxNnMIvhGQy59Qt8RcrUAty8
+	OJAkUeL9z5vqDsc2OAAcAObmax3PiK9YmiuzprZkZGCv5948FATPaiZgCVRNGuFQs0azCDCMKxm
+	6FSI9DCmK6H4VTl9o3ukNNzQlmhTB0R8+vxTTLtVJVxXzalmh4Hl2EMvBfQNdh+ffkfnicbJc49
+	WM6aIA5R+eIgzow+VFlKlnirXC0kXJWDsLksRsyIsATnIE35RjxSkOkqr5s1vi2AVdTUd/sVTSB
+	xhoK5Nrwyp+TVhW2wxUWsBoD4W9Qo0NMB4EGQ6Hmic9kX/x1fA8SesN75s3WLJ0URKzE2BySFVr
+	A33HpxEKb0II1J8s4MBvhjkA3WEyeAM3y1V6H8xyE2tZS3de2n9uoxJccfgA7AJIPVU1lPUMesf
+	tfYTIHGG1xYwowGNNojJ0ur7z91yJMueASadCRRDuHF9JcfMMkc6QyY79jk5Ajv2Q925as/IiG9
+	lDJn5lUBXoR0LfSlcP0aMw6L9Q==
+X-Received: by 2002:a05:7022:1587:b0:168:3243:c911 with SMTP id a92af1059eb24-1b556903a3bmr46489424c88.37.1796175463306;
+        Tue, 01 Dec 2026 17:37:43 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm89010844c88.8.2026.12.01.17.37.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 17:26:42 -0800 (PST)
-From: Babanpreet Singh <bbnpreetsingh@gmail.com>
-To: Khem Raj <raj.khem@gmail.com>
-Cc: openembedded-devel@lists.openembedded.org,
-	Babanpreet Singh <bbnpreetsingh@gmail.com>
-Subject: Re: [meta-oe][PATCH 2/3] ptest-pgxs.bbclass: add class for PGXS extension tests
-Date: Wed,  2 Dec 2026 01:26:41 +0000
-Message-ID: <20261202012641.7-1-bbnpreetsingh@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202005321.1361217-1-khem.raj@oss.qualcomm.com>
-References: <20261202005321.1361217-1-khem.raj@oss.qualcomm.com>
+        Tue, 01 Dec 2026 17:37:42 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+To: openembedded-devel@lists.openembedded.org,
+	Leon Anavi <leon.anavi@konsulko.com>
+Subject: Re: [meta-python][PATCH 18/18] python3-versioneer: Upgrade 0.29 -> 0.30
+Date: Tue,  1 Dec 2026 17:37:41 -0800
+Message-ID: <20261202013741.1713367-1-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201203145.3954930-18-leon.anavi@konsulko.com>
+References: <20261201203145.3954930-1-leon.anavi@konsulko.com> <20261201203145.3954930-18-leon.anavi@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 01:26:45 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133790
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 01:37:45 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133793
 Content-Type: text/plain; charset="utf-8"
 
-Hi Khem,
+On Tue, Dec 1, 2026 at 12:31 PM Leon Anavi <leon.anavi@konsulko.com> wrote:
+> Upgrade to release 0.30:
 
-Thanks for the careful review, and for catching the schedule path. I
-have sent v2 with your points addressed.
+This breaks python3-constantly, whose pyproject.toml has
 
-The pg_regress path I left as it is: in the class ${BPN} is the
-extension's name, so ${libdir}/${BPN} would point to the wrong place.
-Happy to change it if you had something else in mind.
+  requires = ["setuptools>=68.2", "versioneer[toml]==0.29"]
 
-Thanks,
-Babanpreet
+so do_compile fails with:
+
+  ERROR Unmet dependencies ...:
+          versioneer[toml]==0.29
+                  wanted: ==0.29
+                  found: 0.30
+
+I have a patch for constantly that drops the exact pin; it should go in
+together with this upgrade.
