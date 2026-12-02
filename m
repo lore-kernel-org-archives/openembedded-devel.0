@@ -1,48 +1,49 @@
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.26680.1796174759294508919
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.26681.1796174759989175999
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 17:25:59 -0800
+ Tue, 01 Dec 2026 17:26:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=yQNvt45V;
- spf=pass (domain: gmail.com, ip: 209.85.216.42, mailfrom: bbnpreetsingh@gmail.com)
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b439e37813so6641267a91.3
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=TQzBojCQ;
+ spf=pass (domain: gmail.com, ip: 209.85.215.173, mailfrom: bbnpreetsingh@gmail.com)
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ccca948203aso8613385a12.3
         for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 17:25:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796174759; x=1796779559; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/81wBREcR7qFySRPP4+6sjfqrlQ1VnE6MN+U/r17Vus=;
-        b=yQNvt45Vb4JafAlbNVacfNCBKjjXj+/ZtsacAAgyQGemzF6T2BU/tK5s8ySTZ9LgAU
-         3tIpdSY5dJDNthL7ZFev9VZUeKbojDQ0413mwoCMbhTDEs3FPsZfFE4gcpJvinBpjhI1
-         f7O/HMHfkihmbfSwxFko3Yn+mGojVcC/AlrdXKd3kIgJYmyQ+ZLf/hUuI8rZ7a6KcM9f
-         EA3xbGtvoxRRmkNdDe+EAx0+vFHCQdbC7E6PYiHFdx2xtqeKDOHkkoplSiMnKtuL6t0m
-         vs821LfV3Uc83oFzXj00nVG5W1idcnZRop4VpBI4xYEbTCg1qYXARbtjEldNnJjBhMdp
-         m/ag==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1+age7qeCU46lZMfYL2jBGU5tkiqT9+xLChYGQhxx9U=;
+        b=TQzBojCQbYRbEeF6VsZlTCb8jlEJaAWhdpwqH7fKrWJrAR/0aHFZT7ZMDcY9j7eWBT
+         WWRG9VKBVREKfkdB209nK8X4lZX29wUo3TF3+zeXkKNGrVBbUr7LzftvxjmYS0nOdJSA
+         l/yWmRaFuyicpWWYDHt3DtaSyN65VB38ouHYqHS6B8bHn/9HX4/vTR97n9APPfbA1M1z
+         J1pGrJBYVCfV1Bs49VDnNBpu0XbakArphdthgKF/j8xQgNOdmIMRGLqVv3GQuDRz9KwH
+         CioqeXVWJqnuHBULlxpWXQRXUv5dmzsnu+7nbt5A0ddJR+oEDVaxH1iOujSvJ8QFsA4o
+         VwzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796174759; x=1796779559;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/81wBREcR7qFySRPP4+6sjfqrlQ1VnE6MN+U/r17Vus=;
-        b=w2BO9Zjgnk2x1Uwm0oQ2JAccmyx1/m6aw1gQU1GczUqC4+YON3VIWRQtOwXyYYjjCx
-         clc1iohYBL0QhdleVXtXm8p+aVQNVcmdt+fE9C3lCHij1iXbgpW3NbQv5k+w2B0UiQBA
-         owRQ8VDNSiNLa3Uifr+YL40Spzh8VqenpC5VQdjkPWlw6oKZ4GpHxy1gyqtwG+LBK97O
-         /so9gE+Ntae2xsPioBRHKaCcygMI5y9uiFOwNhGDXYbtmm54HaUvUvbrjN10eq7LeQ7u
-         L7rrJD9hu1jcL2bEZ0PNm09IpURl6AOBuRAtblRdbTRlIpPYP7iWsAX+aUx109gTwYKu
-         gyMQ==
-X-Gm-Message-State: APuU4Z8IIPsvUb71G7ANIklNevedTc3fZmHMaF7FsIPiIvCBkdF8qqlE
-	iWJVT5+08bB/xK39xr1ZkL2KTw8AYJgDfUSAq4WBu5+IntEotaS6SS8EucX9R5Y4UUwoVg==
-X-Gm-Gg: AZFdTZeyMMzyGHsvD1qFWWb1FOtDvQ6Hpr9tFXH5ZkxRDwnH4+7/zOsZfd18N8JQp0p
-	Zqr5HlI4eGrl/3t5neDS/7OtLUr+xyW5nzjD+5EmK5RHYMiv8T5Zwr00L/SBCDUHOWOwhPTpEwr
-	Rvr5BgtmcoDDxcACssKs6yd9mzGO8aZoBXrp7W1lScyS+iyYmjTYxPrOiRQ5NWS9AE/P0rbC693
-	GVNF7hAXo+4LITb/JXJ0ROrntilMaOtuAv5NC3APrzUVOmWNAuM1XQVa1Lf1VrSJls4nvEJ3xhC
-	v7ffQi7LALWomVn91ZHDDuq8N1Fyk8tcw2yus4SwVwOH/frIsbzR9wKSpo7vCbBrcAsbjyuE0+P
-	tn9KzjwMXIRleZa1x5aXZkxly04xeN4K2P6QqppJr+5BScA9HkK8tHRWzi57cEhm1tlmvjnIcIS
-	NAsoQXgLfQhgCIDYG7lh/OFjgkiUDDkD+HGF2RrbQlGbs6Uw41qBDjvB5LGm7YeR9GyZv6Esy7x
-	yoSsHv4/euC0r0C5TwPLpV/+rGAr2FqzjFiOHvr9op2dWT/HUCkSDfy5+Rf0/HQvpNeF6XA2uo8
-	BG0y1puITXQ+oFD8vSupWyNpvEIkry948h6b/QDsGVHdrhWJv3imKuAlOC30mZ4=
-X-Received: by 2002:a17:90b:2407:b0:3b5:728d:2d20 with SMTP id 98e67ed59e1d1-3b5728d2ed0mr7419485a91.50.1796174758623;
-        Tue, 01 Dec 2026 17:25:58 -0800 (PST)
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1+age7qeCU46lZMfYL2jBGU5tkiqT9+xLChYGQhxx9U=;
+        b=C9igk4chcUdEuIkWhs2V7USsyzxLMp3In2h3fMi5ojswhX9yOjwOjPu9VAg3l2WM5C
+         U5XVU5FTi+GFH/XU4X8s1xn5rl7dZn3Z2Di6SxWFWwtiGMROBYqXfD8u0WgzeRefRwEj
+         Nt/itmjUDfm9CFndOmaDkl6PcHgxHHv0tTA/lvaIKPk6t04e9Und6YnjQQpaSd6/KYwz
+         1xuzoB7GmkD2fdZkNJyw8I7PdJe+msDz7yJR9PEWv82a1wewfQNXY7LHxWqRRnNoV0XJ
+         oq5wM6lIY0E5a1uM9yJpzK1++dFULXfT++2Pg4lt7VfMtosXcqpodtF9wg4SsnIzFA3U
+         NaCQ==
+X-Gm-Message-State: APuU4Z8d4/EtJ63KvLEIvDpW54SybsjWynZtLf5+NEQu/WyyeU1XaewR
+	TSX9Io6L7P/cVhClc5CwcXYFCw1RmgWIzq0150qUnfpTQz2YXVx2acRjIP0FsIRzPOFPSA==
+X-Gm-Gg: AZFdTZeYf1dGxcRHObm9m5IFeOTE8DM+j6XGYr7ho103DEpNV34/HZWOJwyjOUa1Z/M
+	F13ynXKgxWWzKuy3zzWHVhNSjLFXfWT9USUAK1bAYoY6Fx+3IYw4jrQ9hVPrrRa10uij5ThOPXQ
+	84S7rmfgf1ARoeEMA7ZfXTqfz5OcyRehvy1GOVZnmvQN7lV5d43sJQMB/poqKr5QqXIoERX+7ol
+	IBgSHi4eaHO1QWNGIjzo1yhnVOwcQaHp85Z23somotO0FJfjE1vu6bCvlR/BXHce+wV01DUImx/
+	yrSj0f2jc0Te6eYwZ5qT/i5OV0QiIDcNkMr4g7UeYA7RY7+DA7SwrXr9DknF1tblNiJuQAyeW3H
+	Rn1J5lsUGO72btHYCiNoHPjVipulGxMybirUz98M9Q8Q59kVg/z3jwuhTdrsy0HnA/JCfsdEupq
+	EaaBjGBk7VDUnh8PsAF0J9mq6wG6bLwxeVDlFIcDEa+Lldgoit8071kuSO3Jjyfe/nT2hNpiF+7
+	4kg5CJ25qvrSMjggWx+9MMpQakFfbfBXm3fwbL4SE0ZKhs5r8/xYvwc00/YojJ8qj8KEOGe1GFy
+	n+6kWakGd8CgyhIkuq0uwuWyWbG9yT1Qyr1vzZK8pocZYpK7m78QszNVxSMFwSY=
+X-Received: by 2002:a17:90b:4b05:b0:3a0:516d:9f88 with SMTP id 98e67ed59e1d1-3b41c911c9emr36028848a91.26.1796174759180;
+        Tue, 01 Dec 2026 17:25:59 -0800 (PST)
 Return-Path: <bbnpreetsingh@gmail.com>
 Received: from localhost.localdomain ([108.180.159.198])
         by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad0a33fsm60875753a91.6.2026.12.01.17.25.58
@@ -52,34 +53,53 @@ From: Babanpreet Singh <bbnpreetsingh@gmail.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <raj.khem@gmail.com>,
 	Babanpreet Singh <bbnpreetsingh@gmail.com>
-Subject: [meta-oe][PATCH v2 0/3] ptest for PGXS extensions
-Date: Wed,  2 Dec 2026 01:25:54 +0000
-Message-ID: <20261202012557.7-1-bbnpreetsingh@gmail.com>
+Subject: [meta-oe][PATCH v2 1/3] postgresql: package pg_regress in postgresql-regress
+Date: Wed,  2 Dec 2026 01:25:55 +0000
+Message-ID: <20261202012557.7-2-bbnpreetsingh@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202012557.7-1-bbnpreetsingh@gmail.com>
+References: <20261202012557.7-1-bbnpreetsingh@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 01:26:15 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133786
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133787
 Content-Type: text/plain; charset="utf-8"
 
-Run the regression tests of PGXS extensions as ptest, starting with
-pg-cron. pg_regress gets its own package for this.
+Extension ptests need pg_regress without postgresql-server-dev, which
+now recommends the new package so installcheck keeps working.
 
-v2 follows Khem's review; per-patch notes are below the ---.
+AI-Generated: Uses Claude (claude-opus-5-5)
+Signed-off-by: Babanpreet Singh <bbnpreetsingh@gmail.com>
+---
+v2: postgresql-server-dev recommends postgresql-regress
 
-Babanpreet Singh (3):
-  postgresql: package pg_regress in postgresql-regress
-  ptest-pgxs.bbclass: add class for PGXS extension tests
-  pg-cron: add ptest support
+ meta-oe/recipes-dbs/postgresql/postgresql.inc | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
- meta-oe/classes/ptest-pgxs.bbclass            | 108 ++++++++++++++++++
- .../include/ptest-packagelists-meta-oe.inc    |   1 +
- meta-oe/recipes-dbs/pg-cron/pg-cron_1.6.8.bb  |   4 +-
- meta-oe/recipes-dbs/postgresql/postgresql.inc |   5 +-
- 4 files changed, 116 insertions(+), 2 deletions(-)
- create mode 100644 meta-oe/classes/ptest-pgxs.bbclass
-
+diff --git a/meta-oe/recipes-dbs/postgresql/postgresql.inc b/meta-oe/recipes-dbs/postgresql/postgresql.inc
+index 00545ec74e..8d9ca10955 100644
+--- a/meta-oe/recipes-dbs/postgresql/postgresql.inc
++++ b/meta-oe/recipes-dbs/postgresql/postgresql.inc
+@@ -359,7 +359,7 @@ postgresql_fix_sources () {
+ }
+ PACKAGESPLITFUNCS =+ "postgresql_fix_sources"
+ 
+-PACKAGES =+ "${PN}-client ${PN}-client-doc ${PN}-server-dev ${PN}-timezone \
++PACKAGES =+ "${PN}-client ${PN}-client-doc ${PN}-regress ${PN}-server-dev ${PN}-timezone \
+     libecpg-compat libecpg-compat-dev \
+     libecpg libecpg-dev libecpg-staticdev libecpg-doc \
+     libpq libpq-dev libpq-staticdev \
+@@ -421,6 +421,9 @@ FILES:${PN}-timezone = "${datadir}/${BPN}/timezone \
+     ${datadir}/${BPN}/timezonesets \
+ "
+ RDEPENDS:${PN} += "${PN}-timezone"
++FILES:${PN}-regress = "${libdir}/${BPN}/pgxs/src/test/regress/pg_regress"
++RDEPENDS:${PN}-regress += "${PN}-client"
++RRECOMMENDS:${PN}-server-dev += "${PN}-regress"
+ FILES:${PN}-server-dev = "${includedir}/${BPN}/server \
+                           ${libdir}/${BPN}/pgxs \
+ "
 -- 
 2.43.0
 
