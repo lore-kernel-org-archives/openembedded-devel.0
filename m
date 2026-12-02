@@ -1,100 +1,111 @@
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.30596.1796191578851964131
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.30250.1796191585726041226
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 01 Dec 2026 22:06:18 -0800
+ Tue, 01 Dec 2026 22:06:25 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=ssqGeDdf;
- spf=pass (domain: gmail.com, ip: 74.125.82.52, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b546061d58so4795230c88.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 22:06:18 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Kjm/11T7;
+ spf=pass (domain: gmail.com, ip: 74.125.82.43, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1a3c08d6928so19525513c88.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 01 Dec 2026 22:06:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796191578; x=1796796378; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796191585; x=1796796385; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=vBZB8GCdVJiyOM7Y6Y6M3Cxmp4Qz3LLUUdUXaQeXiJM=;
-        b=ssqGeDdfRaHcXIVb5FGvJItnu6+WP95wma1Xlz/mx24UQHr9ZDHLyeFWI0JD/bYdQk
-         MY0dlJ7BIZBFJgw+Yd6qqEFvE+QYPv1xpXKOamrIoZC8gGzuHz2A66jBGCyBIaYx5Nar
-         bsAZqeQ/l0qFRzk0mq0sjP7tfW8BseEkRjDbsOI6qWYqf9s//VeZCcFDr5dPXohL+UML
-         0zA8XUtIoC4KRDj9o61a972BuvFPuR96/M+QcMIyl2tVBXwej9c++D2u/N88OKd/+8w/
-         I7bgadTXPu1f96ozjdnFVK0C6TcS+u9bxbcZ06xb0zPT/9dZiBXKP21uH4qlFHR4EMvr
-         T1IA==
+        bh=Ib8WgFt8HH6drRlhnB+c7rZwH7tx7W6jehJLAPlzlYQ=;
+        b=Kjm/11T7P23VapHxvpg6A1r5tNAunVrH6p7LYSb6D/jxfUVbTjk7fuWkm6VzHmH4Hc
+         Ez7ReUu01D/o2v4wCNsj5JnQ/7+YJ/rsBmDjv5YHUGyTcf7XAq3zCTw0yhx21d8K8w8/
+         l3nR0t4ZQjgsMJr9S97GaDkX+YxUz7QSbSxIRNnkcKYaX2VyyNcFEEAe+pn9C9n7NNEO
+         qCTCBAf7Jvi85gTOuzKwhwIE0okORtyyZ/gy9ytlmFr7YSMQuUo+t8MROLFZt3YA9f9x
+         +thmq8ze/udqdiWOuEwEYYKPur8V+HbpE5i1zKGlQhs7m8K3I+ITt6ijQQBhd7S9gP7B
+         NjxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796191578; x=1796796378;
+        d=1e100.net; s=20260707; t=1796191585; x=1796796385;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=vBZB8GCdVJiyOM7Y6Y6M3Cxmp4Qz3LLUUdUXaQeXiJM=;
-        b=LkhpD/2G9dsyXnJvb3NBbviThmuWh6b2iVnFv/m1ZuaL+zFUlikJNkKdEL/Trj75e2
-         dRVT6wH5AzthPlcCMk8yjBTQiGZ7Nug26+GjZyuMd0Pm8ub4cwXpQbX+gRNYNzfJAnfs
-         QFxHWYIpW/mZr9Cchr+h+l+AX4Q7kgC74iSb0v3sDoh+yVH6fYhPKrwoLU/A05W1prE3
-         R3G0YW88Wn0pHVaQr9EjOpOIaULc7vU/jnK4sYYBm28t0ASsP7xOIXrlsuZGRhTG2tj3
-         hwuTJKgB635e6GJME05/ZvdFin18web8vorpBXrxPbY7RJLMOffKHhlCw33Jv0Sfyvc7
-         WSKA==
-X-Gm-Message-State: APuU4Z9jFhbfBdm0c+oRWg5U/grG4ay1V8szib70cDZ4jOjzEyL/rcZj
-	oubDe0WUuJSWJEZNmjoAEZlobcy1FXM79WqZ/Yjrn8jAQkjjpE7acR9FXPmaZsgV
-X-Gm-Gg: AZFdTZf4VZd/9afs6D1GZncxGHH8j7UbHSy3NvDY6rfPqEUSSYs8/ZcoYUFn14lByzu
-	foDhiWizC1popuqsXk23UkTBTVEC9vFH6itnsJmNEXDr4guA/wmexBIqQk/VZcNprALSun324rP
-	0OAObOGBi7mQPR+sie2EHJ4qWdK5XcNGpiwONZCjMIwQQhRYlMpkXbtCQQlprjOrNUZZKSf2OaK
-	M+Ofk5pOvoZVTiXn2FBLr776mfwSOZsm5etByEmlyKDZjLjWSjnzpjyLGa1Z3pBEkB7t5vPR5gl
-	7UHgIHYCSZHcPZKeIpQKgFz+gdckDz5+vafQ99J7iZw/i5A3ui/g5UWiqth7+SLIwmykQYvP/z2
-	EYFHNkswJXKnVm0Uo3k2lZtZlXLbklemCKCSHCJmgLN5F46//41dL8MCU4zFVaJ2XHrMkyxZFLA
-	Zt1NkcVWdC9jzRRD0/E0WdH5kFH+33aZRFBmFC+C4LTaWjbQdokRRGF7Qcxqr0blbo0Tbsvppxm
-	6moI9XehYdu1WfQzY2av8+wH+qNIhig9QPhBKW2tWWuMRXleFY9FKRhjJcTt+CFLocZ/qzRee/B
-	HWRZ9fOUDcfJSdhiABXXLL/pHp9Ey8W5XGpyPTqHjR8yXxmb3J261xIqCVH7QJ0hd6qNbALc+4g
-	qzGMN8zxYQKj9CFmP7lpxWChsOq+9OSnmHnQI6fRz9/Y1kfkhuLMbswyG8WnVKyIG39wQTHZAYg
-	xRErZEzRdPLGy/AKEsCMBTPd9xfEvZrXALnn1zMcDFlmT3ULU+IFiSGVmQM4w+AYiavE1hgfAPd
-	oEwPLnXPgjKI3jOIuQe0LawunyNxi7a28nTwy4IwrECLxWRIhVoJE0Mq/KM05lA+4onYvJ6qXqy
-	OpLQCthILCY45Q2W6ZE1q3vVBQ==
-X-Received: by 2002:a05:7022:3b8e:b0:1b5:32d7:7d73 with SMTP id a92af1059eb24-1b5568f3283mr46959961c88.30.1796191578216;
-        Tue, 01 Dec 2026 22:06:18 -0800 (PST)
+        bh=Ib8WgFt8HH6drRlhnB+c7rZwH7tx7W6jehJLAPlzlYQ=;
+        b=FLfmwc3oYyb+l3bl580b5GlcZa95u4Ke0Fp3XtYO098VsY5KGqf7V1sNwVKqDHBUv5
+         HgpT8r7zkyt+KaAsc2BSvSMoPJFjV1t981wqVgwwuxYmUHOlbteSoOTgbKOr27v9lULJ
+         FFu8gQlANrI1rDktn0SWdC2DEgHCDt30k3PQTt258D/8itncDlQ+c8Kf/A48Et/XWqF3
+         MYvJS2BFosxpWaJoNOyLFtwEphvfhIb2BdZ0GtXZ6L2bJBUsnq3LGdja6n/Q66cv3lf/
+         TXApahoUZ0EvmrhW7U3/yDsZp5CKuYYRxfELt3TyZxWbDnFhVUL/8JozRicOmndJZ9uA
+         kSoA==
+X-Gm-Message-State: APuU4Z9ijA6FMThZfONJdnvlCJWvsglOa62igQd2nOxcuEJSFz6SASrP
+	b/YuoEBhquAtJEYvaj52cRjxxHnZ5pgFfS8pJbMTgV/KyPKlgANmeiUjcLOoX34K
+X-Gm-Gg: AZFdTZcqgkJCdoEjFZ6HIypTfWfUk+tA0s6YXJ2RHUGKWEsCMpsuuRFL1V+WTu5VMJK
+	OOICvK49fZ4m5x2W51dqqZhkM3sTgUas/pwqlW/Usxg3TAA3kuN3Nc/FdSQVZxN9WXm2bHX6/TK
+	Ecc7zpoYWR9sZdU+7/QExpJ2INmG+6UtZN2a62GbKsd6l2Qb0g5wBZ1E+VQAMW2A94w5pnPGDmL
+	L+eiSIjTmlim2y1nPlOHH7KUSgxAQTd6GRQnGpHgPD4z2WRM8ZtoI7zr9PrKJIY6yfXJQc57Snt
+	h4UDCZccG0sUuJ8gBg3hIsmcidqt3u0qxso2bZfNrUaX120FvlVUvh1AapmcmGF1zyz4LxND57P
+	R3iekAkZzGZkscIx4d92z7KwegJ0KX7wzzwW7J4Gm1+OvHQGywuga+QG1QiyP2TVWt8GBie5Ffy
+	sXIg4dNN/Bc90Te/QyutrqTdla6hRnsotR6uHtYnu2cichqkLKvxHud4auxr97Ypy5MpxgvyIN3
+	ly/04wTb5tmWiltMsiQkzWuFiPh1rvDdxKw+7steQhCyj2EhNkqkdGxxfz45YX7PxXV3bKE2FDT
+	NfZQV/mypw//4T0e4XvjskJveehpQd7ojV3qJoQ0EhMCN5q5wlgM6D5e/ntiez6yU2fEFm3tUgG
+	HmjzUdLb0EtUrGvcYDIBVoa6KzZZnYR5yfl8xaRgMWkG1udqENCm5eh7biQKB5VidyS/vZB+wbk
+	L5OdoPD5ONLbPvqU7Au9/y8nEhsLM5Wc/fOCRTxRX2bjE/TZxmGzR5F+KfldyWLQvVT8tHhEzfz
+	7Z2HhiZKm7D81rdtX3aKQME9e4RylrHfQTm7g6aqQ0dvYkWMNg6SqBj4aqwUeSpVtK1g/Y8HiNW
+	94oy0v0gZLGRfiO5uHYVy5UjJg==
+X-Received: by 2002:a05:701b:2919:b0:1b2:32e1:3bb4 with SMTP id a92af1059eb24-1b55688d431mr33514514c88.18.1796191585051;
+        Tue, 01 Dec 2026 22:06:25 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm90498541c88.8.2026.12.01.22.06.17
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm90498541c88.8.2026.12.01.22.06.24
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 22:06:17 -0800 (PST)
+        Tue, 01 Dec 2026 22:06:24 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 05/12] wvstreams: Check the Debian pool for new versions
-Date: Tue,  1 Dec 2026 22:06:05 -0800
-Message-ID: <20261202060612.3378528-6-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 12/12] libatasmart: Fetch the 0.19 release tarball
+Date: Tue,  1 Dec 2026 22:06:12 -0800
+Message-ID: <20261202060612.3378528-13-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202060612.3378528-1-khem.raj@oss.qualcomm.com>
 References: <20261202060612.3378528-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 06:06:19 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133815
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 06:06:29 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133822
 Content-Type: text/plain; charset="utf-8"
 
-The Google Code archive has no HTML listing, so the recipe was declared
-UPSTREAM_VERSION_UNKNOWN. Upstream is dead (4.6.1 is the last release);
-check the Debian pool instead.
+git.0pointer.net no longer serves the repository (every request
+redirects to a placeholder page), so fresh fetches only worked from
+source mirrors. SRCREV was the v0.19 tag; use upstream's 0.19 release
+tarball from 0pointer.de instead, which is still served. The Makefile.am
+patch applies unchanged.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- meta-oe/recipes-connectivity/wvdial/wvstreams_4.6.1.bb | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../recipes-support/libatasmart/libatasmart_0.19.bb   | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/meta-oe/recipes-connectivity/wvdial/wvstreams_4.6.1.bb b/meta-oe/recipes-connectivity/wvdial/wvstreams_4.6.1.bb
-index a4c81142af..59f0953b35 100644
---- a/meta-oe/recipes-connectivity/wvdial/wvstreams_4.6.1.bb
-+++ b/meta-oe/recipes-connectivity/wvdial/wvstreams_4.6.1.bb
-@@ -28,9 +28,10 @@ SRC_URI = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.
+diff --git a/meta-oe/recipes-support/libatasmart/libatasmart_0.19.bb b/meta-oe/recipes-support/libatasmart/libatasmart_0.19.bb
+index d669f505cb..c8d3b2fb74 100644
+--- a/meta-oe/recipes-support/libatasmart/libatasmart_0.19.bb
++++ b/meta-oe/recipes-support/libatasmart/libatasmart_0.19.bb
+@@ -4,17 +4,16 @@ LIC_FILES_CHKSUM = "file://LGPL;md5=2d5025d4aa3495befef8f17206a5b0a1"
  
- SRC_URI[sha256sum] = "8403f5fbf83aa9ac0c6ce15d97fd85607488152aa84e007b7d0621b8ebc07633"
+ DEPENDS = "udev"
  
--# The code.google.com/archive page is generated using Javascript from a JSON file and does not
--# allow devtool to find the latest version
--UPSTREAM_VERSION_UNKNOWN = "1"
-+# The code.google.com archive has no HTML listing; upstream is dead, so check
-+# the Debian pool instead
-+UPSTREAM_CHECK_URI = "https://deb.debian.org/debian/pool/main/w/wvstreams/"
-+UPSTREAM_CHECK_REGEX = "wvstreams_(?P<pver>\d+(\.\d+)+)\.orig\.tar"
+-SRCREV = "de6258940960443038b4c1651dfda3620075e870"
+-SRC_URI = "git://git.0pointer.net/libatasmart.git;protocol=http;branch=master \
++SRC_URI = "http://0pointer.de/public/${BP}.tar.xz \
+            file://0001-Makefile.am-add-CFLAGS-and-LDFLAGS-definiton.patch \
+ "
++SRC_URI[sha256sum] = "61f0ea345f63d28ab2ff0dc352c22271661b66bf09642db3a4049ac9dbdb0f8d"
  
- COMPATIBLE_HOST:libc-musl = "null"
+-# Upstream defunct: 0.19 (2012) is the last release and git.0pointer.net no
+-# longer serves the repo (all requests redirect to a placeholder page), so
+-# there is no listing or tag source to check.
++# Upstream defunct: 0.19 (2012) is the last release. git.0pointer.net no longer
++# serves the repo and the 0pointer.de/public/ listing returns 403, so there is
++# nothing to check against.
+ UPSTREAM_VERSION_UNKNOWN = "1"
  
+-
+ inherit autotools lib_package pkgconfig
+ 
+ do_install:append() {
