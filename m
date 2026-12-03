@@ -1,62 +1,62 @@
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.11814.1796296537848057462
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.11616.1796296544917339103
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 03:15:37 -0800
+ Thu, 03 Dec 2026 03:15:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=E0PAF5cu;
- spf=pass (domain: gmail.com, ip: 209.85.216.44, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so8058466a91.1
-        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:15:37 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=p/NOTKus;
+ spf=pass (domain: gmail.com, ip: 209.85.216.42, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so6003330a91.3
+        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:15:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296537; x=1796901337; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796296544; x=1796901344; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EAeahs7pGAy3vQH+BdAdfWzbRIMGSa2ArUUVXf4Z8qE=;
-        b=E0PAF5cuoFOaKzIP8LlhCmKL6ntEyx9JNyVsI2THnIWRP2wP7/luFWSTG/6CQ7rs4T
-         fVgRZ4LVpfezIbcgWH1ItnocSwb0bOZ9qIB7es2Ya7SR9NwwTEMe0Erf+ab430h4V9eS
-         NsJ3aGcbKlYl7IyJrat60D59CEiPWDJzFEfeg/IQJpv3dG8/e7uOddJ06SqHuA49vSvb
-         8o1U0EEsX8oxS3RvUy5fjS+TgkT4tvpwhFT2zi/KPVRWJ1rUX3hUmRWE52Z+3sWfOsyw
-         Do/fAJsUALFpyuDS5qbfOLDXvczSxbgDKQ62Cg4Zvm+pAbNRsveiy7dojlb2CZWPJIId
-         op+g==
+        bh=Gs/HK1K00wGPvk7YW9bUq24nAIl3xlk5d86SKUBh7hw=;
+        b=p/NOTKusDJ/vemO+zw2ZHcpw62d05zPhyi6jXzBeIxSKkefc+meDWgT1qllABbBTe3
+         b4iF1KmHy0rhcVVzEbinuFj/fU1/VLoBA2Tp38T6M2sT8/84UOgkdQJYSZSUBYh2l2E1
+         m5SmFDs4xRnoz3iPT93RmVMcLY+YVgsbB1gVIxiA99tc6Gf4RsL6C57X1zS8lRzQHMCF
+         OkvYegyIrc7p7JsneWtHdF/4jE4+CkkBlHRYVCSiEhNcpk3B7h3f9NVdDyRQ65hEWVml
+         Fi9SfHgd2OfQ/qSpMEoMjaEptCFnRhow6vD3UxBLz/3VyM0FnX375j4/x8DpZjsoOqNz
+         DYJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296537; x=1796901337;
+        d=1e100.net; s=20260707; t=1796296544; x=1796901344;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EAeahs7pGAy3vQH+BdAdfWzbRIMGSa2ArUUVXf4Z8qE=;
-        b=1R1pf/6gbOnJ+EJHcSSzBtsEIgTe7TDVSIzulHfkU2FT287Gt7xpXWQ5gKtePnnpim
-         nqhPaELMIh9wLvVmONzkok4ZhwoRFnIMJxetwTCL1kN7m5bcRSHyMRSn1P3mZpAUFESB
-         CAdPWo2DDH0Nds7rL+F7ej3MQlCw3SXjiUDjHfM5HMsEa6zW7MH00fdUzVWCKBsM33Ui
-         yEuNo+Tw+ehBZNXKrFEjdMo8BIixzNQcFLdD5nGryM80jCGUa+ipZzN3QgcC9MWtGbA7
-         H+LNLV4tw+IRbWQDHEDDYo4gHw5p2yIYBbfDdMpKzTyUi4oPe917ixxYiLwQ0kP6l1uH
-         IEag==
-X-Gm-Message-State: APuU4Z9FQzRk3qN8QNh4/dXP7yoy1H+muD+3bxldaeSk0Gn0uQKIxjMZ
-	PTJiVxHApNFpPhuRHm1KhRM2D6/jlQtKFN5Am2xJvkK7bRyJuflxNvcPnnUGcw==
-X-Gm-Gg: AZFdTZf0LKUag0BXJY/a/w5lJSOIZaYfyMYRbiBoQObuEbLu/6qOQbI+zqOzC5y9WeC
-	zQ61M9VMeTg++EtIS8tMgmmGASS+0RXU3eijOgV06alWxUn4TQzOMgZymvyTIFpliUKLWODakZE
-	eFB34gYcUAZRH8mnJtMNFHQa36rrrEZrQ+2YkcJMJtOXkbnhXBqUT988yN29Lt38kL1VRhkjgsf
-	lXVeK2Q7nC7xYurK64F8f5saZ77RtHwrOawHojjyUdKK8gEejro5BfiXxz5iulORuCeE7avyj0X
-	O5HEYDJgri6VtQR592YO28egaXocJCDv9LF3TVxFSRzbBnxfddlMFbP8DFYRUhIJ7gZbzsGadjg
-	z93TEUvfuLngcXFmFZxSIk38YPkJl3YcDd8XgzfEfyFYpdByS9ehjxocnBLFRI/IjIpYpVKC9qw
-	eNB5HQl2QdNJ9va3TmKY6V2rTZWwukYJ4/ETVTu1ndZ7NDr0nmzFemUPGGkr4DN4OzFTlYrS5H/
-	lQvxlOe6kksKPZxto68b0reA8cGS7b2zC7ehdbxcy1m/Zu8VQFm+IvgvQUkaxEoWTDX7AYtUXQj
-	lmsUfDOdLx/tYUi8L8eKTEHZOVr54Yk60u6P/4z4uo0+w4eFc775AUYRKu7OVwZPwL7KyOg0cUU
-	MwOPqR3YeHMZS+j/APLVdCw==
-X-Received: by 2002:a17:90b:180e:b0:3a4:f8da:2478 with SMTP id 98e67ed59e1d1-3b41c9e4a2dmr46003398a91.29.1796296537291;
-        Thu, 03 Dec 2026 03:15:37 -0800 (PST)
+        bh=Gs/HK1K00wGPvk7YW9bUq24nAIl3xlk5d86SKUBh7hw=;
+        b=JeLQ17ln1/jF02dyJRSEGomB1XDuC3U7Ax/EKViRx90yZGfJ8PlvnRa8xAPq/qDo9O
+         X9lmKWxx//t+HEzghlbuqOlVDkR0Oaeqh2QkjcUOsMrNLrnXSNcUmVpfzlWE5f4rlc8P
+         kXsVLxksJdI4VAt9Dwr2oOhXkFdzU79Po35Aq77VLTRheMyPuNnxDGWIn8rGeqGXuh5p
+         994d7dOMNGxCbB3VN5PwoVOdQ2c9/z3+BhO6tGhIotqZLs7k6pT1j+CCeJ0Vw18ALnQX
+         k4WyTGTqukZ/duHyf3V/0ktRYOdE2csQDYbhF2+Z+RuTYfu43yNlY5yVHyEHe70LpX5K
+         9rLw==
+X-Gm-Message-State: APuU4Z+dYsljhA3u/znp+ph9eyzqikvnsL2bEmo/ktWPHnLJoMtkIP6c
+	v+M3gPtzbJP14Ds3JV/drbxiUYQ1QUr7pS78rCiELdNpxtuSgbKFh4zxBwnFZg==
+X-Gm-Gg: AZFdTZcxy9RZvZT6Hkl1nr7nmcpJTtYzAa7biU+vpzKWgHLNy61WLV3ZSMICuKq+Ep7
+	p/LLTViwlH+NqCsN0acALJYrfz9I13AouYMI1rZVoKeptT551Qwa7oZJGWpiCHfhMF+9G9c5RgT
+	pMizrdKA69IAiUQrXxyYuY/DhdwI8pWvkYMGbiI1TgUss0jaZlzFrVa+/GX+WuDPdnuOQ/1jxFN
+	RiZAJm1DMnbVeOZY/penWQWjL4vuROvjIAJMSbVwW/IAKThHPYYRXdBU1bl9z0t6bvNAqJt3AMM
+	zqPnM10dpHc6+800txT97t6mOKzBpFbDyT11GbfpHqy+JQxIp0L5JRvGNNXeRqY50U6p/MY/gJd
+	CqVL0MV9Ubg0THKMGJznjU4enuhP47Mwl82w8c0BBsNh6Ph1Trigr6KwXQkyA6yoWhPALdPRFNd
+	jSJNwGhLbZ7Wxwr4PD8lPNbmPXfjogjKUzcQ8xPkds6RcAfPP8RUUEVevKMI+j0cbt84DSXP8El
+	p7f1HKZ+DV4kMsU9P0TDsDFU9XX9J1cRCJqgSId0jkqi2I6biQEEy31Oh28fN4nXCKBAvAOIVDE
+	IiqOqWLpqeMw3n7pzQ1LV+2+qts7KMLQdmGaOZ5huDPnffrHIQctxSFMlLsabIP00+Gm8WKDClz
+	InJrcso4iQCcJGnSbn1PE/w==
+X-Received: by 2002:a17:90b:3b86:b0:3b3:fe22:2739 with SMTP id 98e67ed59e1d1-3b41c9c34b5mr42582227a91.54.1796296544290;
+        Thu, 03 Dec 2026 03:15:44 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.15.34
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.15.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:15:37 -0800 (PST)
+        Thu, 03 Dec 2026 03:15:43 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
 	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-oe][blacksail][PATCH 26/95] iperf3: upgrade 3.22 -> 3.22.1
-Date: Fri,  4 Dec 2026 00:12:57 +1300
-Message-ID: <20261203111406.4182597-26-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-oe][blacksail][PATCH 28/95] libgpiod: Show the output of failing tests in ptest log
+Date: Fri,  4 Dec 2026 00:12:59 +1300
+Message-ID: <20261203111406.4182597-28-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
 References: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
@@ -64,45 +64,32 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 11:15:47 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133916
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133918
 Content-Type: text/plain; charset="utf-8"
 
 From: Khem Raj <khem.raj@oss.qualcomm.com>
 
-Bug fix release: iperf3 builds with OpenSSL 1 again, fixing a
-regression in 3.22; the 3.22 release notes gain an erratum about the
-swapped CVE IDs CVE-2026-101283 and CVE-2026-101276.
+run-ptest wrote each test's output into a file in the image, so an
+intermittent gpiod-glib-test failure in testimage left nothing to debug.
+Print the output when a test fails.
 
-3.22.1 is tagged on the 3.22.x branch, not on master.
-
-AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit cb39c2bcc13a749dec2693f2ffda95ce547b9b74)
+(cherry picked from commit 6f348d558d24459e547c1c3e812e7fe23299abd6)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../iperf3/{iperf3_3.22.bb => iperf3_3.22.1.bb}               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
- rename meta-oe/recipes-benchmark/iperf3/{iperf3_3.22.bb => iperf3_3.22.1.bb} (90%)
+ meta-oe/recipes-support/libgpiod/libgpiod-2.x/run-ptest | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.bb b/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.1.bb
-similarity index 90%
-rename from meta-oe/recipes-benchmark/iperf3/iperf3_3.22.bb
-rename to meta-oe/recipes-benchmark/iperf3/iperf3_3.22.1.bb
-index e6d60f611b..84a1bbcc09 100644
---- a/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.bb
-+++ b/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.1.bb
-@@ -12,12 +12,12 @@ BUGTRACKER = "https://github.com/esnet/iperf/issues"
- LICENSE = "BSD-3-Clause"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=f2eb355b6d3b9d63b6b7a861cdc62440"
+diff --git a/meta-oe/recipes-support/libgpiod/libgpiod-2.x/run-ptest b/meta-oe/recipes-support/libgpiod/libgpiod-2.x/run-ptest
+index eae172116f..8403102d4d 100644
+--- a/meta-oe/recipes-support/libgpiod/libgpiod-2.x/run-ptest
++++ b/meta-oe/recipes-support/libgpiod/libgpiod-2.x/run-ptest
+@@ -20,6 +20,8 @@ run_one_test() {
  
--SRC_URI = "git://github.com/esnet/iperf.git;branch=master;protocol=https;tag=${PV} \
-+SRC_URI = "git://github.com/esnet/iperf.git;branch=3.22.x;protocol=https;tag=${PV} \
-            file://0002-Remove-pg-from-profile_CFLAGS.patch \
-            file://0001-configure.ac-check-for-CPP-prog.patch \
-           "
- 
--SRCREV = "926bd905501b792bd082d2200d1d1a84aa543e3a"
-+SRCREV = "acc0ed500fb2c421999948a72bb6a9e05af528d8"
- 
- RDEPENDS:${PN} = "libgcc"
- 
+ 	./$testbin > ./$testbin.out 2>&1
+ 	if [ $? -ne 0 ]; then
++		# keep the details of intermittent failures in the ptest log
++		cat ./$testbin.out
+ 		echo "FAIL: $testbin"
+ 	else
+ 		echo "PASS: $testbin"
