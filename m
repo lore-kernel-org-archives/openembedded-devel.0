@@ -1,199 +1,96 @@
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.11619.1796296553528089225
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11828.1796296566467921994
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 03:15:53 -0800
+ Thu, 03 Dec 2026 03:16:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=KWDHs4Ux;
- spf=pass (domain: gmail.com, ip: 209.85.215.170, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cdb75699c7cso5511528a12.2
-        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:15:53 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=chznWaMO;
+ spf=pass (domain: gmail.com, ip: 209.85.216.52, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so4528277a91.3
+        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:16:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296553; x=1796901353; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796296566; x=1796901366; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3BqHBjy0CjFNBlUIL0m3bcwhmNQjd6roaDUzg+rF+24=;
-        b=KWDHs4UxKGUKWWQp/FfRmENLOeQsflG/13miBhxWpOCnPAHoPxAdC0JCG7uv4uUTzU
-         3dd6OqjUKBvRoBTwEhLEerRvkXWGEUWv16xT/+b1gn5Dv0pu+Rw3imI0kBROn/2qZ6LW
-         ivKhWso4D6LrrAG34KjFQeIKcBwWQ+ZaMDNCLobOCL4htplXz0mIPQmJguNfgfBXnYLK
-         cSsRfMMJgSZlp+Syn5hk/FGmg3wvpwX5Sx0p8HRSrPXjbtFUAJwUjgcx1TSwfeqEVmNw
-         VaPJt1l4m5Y+qhWkzxyMh/q4IeirtDl+iXQjTs2coc63g2uTF6tMNyEgLajr11TF8JC4
-         4YCw==
+        bh=O8wcbE3zLABnomzh5CZQRGtpdZjlFk2x730eL1lgKaU=;
+        b=chznWaMOvuRS31DwJq/CG6yDHxI1kif2UxnvfOBuEv8TTRQtDgSE4HM8im3eTiJdu5
+         sz4dkvRGETsXBFKAqEpHp63yfVKwgq71UxgV2YHomQS4I1WykDYcl/r0jrGyXso/fsqJ
+         PgJoC4crpMFDIkK/oFLa9eQkGFDZeXs6Vlt0yzNu1aMjCepr7+Wa4kER/VTH0TSBxU7u
+         nynKXW55h0+J3w/IWSTR3DvcyWb+qGNt06ciHhvypeLPpGBMm3OXL4q7xjwM3W9uauJQ
+         VQMnkk1nFFm4W1v1Arnvg8XwMJSCT57MyDJhj6RyT8WmGFz5nsTS2vc9otZxzLiOME46
+         vriA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296553; x=1796901353;
+        d=1e100.net; s=20260707; t=1796296566; x=1796901366;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3BqHBjy0CjFNBlUIL0m3bcwhmNQjd6roaDUzg+rF+24=;
-        b=2t4A/twBhHA0M5AGocyZ7izYNi/UcEfjgxJ9Sl5V5yYgs2u09Fr5F0XddWR1N0hD5i
-         l8ZdCvNnEFGN0dTmR85S4GFv+V6bqUropLClnh0u5HuFmwKPwugjRPGrpzrHe/4p1iSN
-         P6XL0x2Nzizdc2v8PLfnhvkoVPRkpGkS91ulI0DioyUK8HtDgzJlUo5oQ6rxbn7MH/JT
-         YnPXYI7D82QU4x+r+l4K9G5xPHNw7tEvdsyb27zhtBxWwLscwADsusAry0u1pM/dEmNj
-         AhCOQa44ewFz6KqYzogOgN1dVhQlvhFSfSPStrDp44VcN4z5Wy7M4ZTepJoz3sGF0MKU
-         DqpQ==
-X-Gm-Message-State: APuU4Z91hT2u23iNdumPysJcPHgE2RgDx7kKfJaqHYN7rOTgPWE5NJPc
-	Ab7wSiqUa4jR6D19jjNm2Mulwtpoy4Cu1SWpHjLmECg32oT3PNpUxc7a+m+0/MSX
-X-Gm-Gg: AZFdTZe01VjPkM51+11nnF6AQqMnzujdy4NjmWuuiln0jRjTxJp6hR6wuADUSfHcmed
-	Jl8/hIpRCuc1ja3TGkOd7QL7+aURy/RpMuFYcH16QHIuJAeEdPD30F6bsMnwDjov+Ndv1d7eMHP
-	H6znZH3WXi4pvO0/ehnL7nPBRXr5d4B93+qSqdOu5u3s1j8NJu0CGZnQB25SzzqUQlofKKe4UF+
-	bwUTv9u/osyBF6TC7uW9oAE26Iun1lC5cCZ58gveW4KoIBFKOSKipkQBMHFjUqEE2FkqqKHPIZR
-	yV7I0sOXSHXILuSSlJXuFARXt4DeFptboCW/VOTjBwLHo/Kl6bw6kbFhAOWKwC+OTBNBcdnJNjm
-	eINgRy+3WQuWa+H8VrBFvNAq/R/5kbsGrarUzBmRtckZ+X1LfC0JVsvNuuXzYqJaFLZgPGQxI3L
-	l1/RleyoHo6E5THplrl9c12XgD/0jDaH3lNT5A7MrI7XhpfKlIXAGfjgxChMS/QgQVUru/o6t9y
-	8j9ldd+hhlVajJapKA8hGNojT612dha59m6EH8qFqEYdfdbFYCUgECIAG32WIX8oA0UBrlYiD5G
-	aBA535wK7luT/jfGqkLvOawlij/nzuwlY+X6mxtIEPzOGrgnlH1l/+JY0QGREEoB/0Fu8pBcs5M
-	2+m/RZ80gErYEN4WrU+9Fkg==
-X-Received: by 2002:a17:90b:2f8c:b0:3b3:af8e:ea8d with SMTP id 98e67ed59e1d1-3b41c92a403mr43182710a91.39.1796296552800;
-        Thu, 03 Dec 2026 03:15:52 -0800 (PST)
+        bh=O8wcbE3zLABnomzh5CZQRGtpdZjlFk2x730eL1lgKaU=;
+        b=p+2iPO94izCETJ+9KLNJYcI06y8u52ZnJuHi+XwQVEG64iyV/3GNWQ1AWwvs5+Unlu
+         VHo398zw6vTnyEdU+F1u2YKXyJDiFl4Ui5qNlcBQbGv9wEUWIHjEjuQzKydHBr6/wd45
+         h6jCIRo9Y4+xzAxse2OcvEPqywt8pfRjVwUfA4jyaWZSFfoyTKM5dufm66Mtn7xPlHVG
+         IvXibBaBkN1YDsjQt2jcZLMkVQCTFfK6IxweTs74zLBlGzbbwX34+m07ln+WM3hHx5mh
+         7sN0YpvhwIYVZugExK0TCEOteFOFIbK9UhuBCWh5ZumNA/Rt92fod6omShra1ci68pAZ
+         TPNQ==
+X-Gm-Message-State: APuU4Z+1FTdyfClbl/Sdz9jP2iNlJTE3kdG3dmH7ycWjt5xRz/QumXnh
+	I3tkJlbVJWiEWxWjyKMzkq2laQKgcpemDQfDkt+ERdLTKC4b0PRHEWwKm+vr6Por
+X-Gm-Gg: AZFdTZc3P4XIWbJnmmJ7qExykv4n9ur76sDHeDTEbvFlqLkRVh9EihCoSF1pDKHTK4B
+	lK2r3s/pj9XIhrIzhEnUXeBG2sMHGbCZDjzQoEbWj+shQg28+NkABJOugvdNw75BA1FAsbbnUho
+	++/i9OXBJ5JpXWWsYYB+OJEK1CQbzLMw/HE/MI7jPoeHzxCGyHmyY0NLZSbDwI1kBrGpMiU+mBW
+	ConDOnW4Qw9EVwXtB6faNGyyiZC+gxvgkOrRCwD9JtpLxQcfOJts6QCxq3F6JBDM8bTx0crm2+4
+	VzXIrgATlJd45vwktyNcWv7h771NFoB3KnZIFbXLFvZoVMbRlw7jAYi6E5vUNyjIEE7cYtIVpOn
+	GTHN4t0stA7JXQ5aKaeSFXSB8SHP8SAFHDeCqmnsu8VP9fO7VvzbqoW2DJlI512+mbo97dQXgPY
+	v2DUUNiYKCGafnGk9gkP2gSuwK9PkBPrD2nE/aT2HAuh6kXuS39yH9A3tXY82rlYKCsTd56rFbk
+	R28wH97/gRvt05HM+aJCrfWIlWebBZ6iUkvbt28Aqnq3bUMnLDlacTfshEsPB2yxsmTRJkDw5RS
+	yr1L0fs6Gg0KvFkVwDbFupeQmWeMmDb5Mp3xh8PWABFa63iMOXKhr3PUti+VoYYTpAqbJkG967c
+	acgv1o0mtxUDPUNXUGARbNg==
+X-Received: by 2002:a17:90b:278c:b0:3b3:b0e5:57ee with SMTP id 98e67ed59e1d1-3b41c97ac48mr47311289a91.54.1796296565818;
+        Thu, 03 Dec 2026 03:16:05 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.15.50
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.16.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:15:52 -0800 (PST)
+        Thu, 03 Dec 2026 03:16:05 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
 	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-oe][blacksail][PATCH 31/95] libgpiod: Fix intermittent gpiocli monitor ptest failures
-Date: Fri,  4 Dec 2026 00:13:02 +1300
-Message-ID: <20261203111406.4182597-31-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-oe][blacksail][PATCH 35/95] pcsc-lite: upgrade 2.5.1 -> 2.5.3
+Date: Fri,  4 Dec 2026 00:13:06 +1300
+Message-ID: <20261203111406.4182597-35-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
 References: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 11:15:58 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133921
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 11:16:08 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133925
 Content-Type: text/plain; charset="utf-8"
 
 From: Khem Raj <khem.raj@oss.qualcomm.com>
 
-test_monitor_all_lines_on_request and test_monitor_multiple_lines_by_name
-toggle one line twice, with another line in between, before reading any
-event. gpio-sim delivers both changes of the first line as one interrupt
-when they happen before it is handled, so the rising edge is lost:
-
-  ASSERT: '41610700648 falling "foo" 41610665414 rising  4' did not
-  match '[0-9]+ rising\s+"foo"'
-
-  ASSERT: '45056166795 falling "foo" 45056147828 rising  "xyz"' did not
-  match '[0-9]+ rising\s+"foo"'
-
-Wait for each event before triggering the next one. In a qemux86-64
-guest this took the tests from 12 and 13 of 20 runs failing to none,
-and ptest-runner libgpiod passed 12 of 12 runs on the rebuilt image.
-
-The fix is the v2 patch sent upstream, which squashes the two tests'
-fixes into one commit as the maintainer asked.
-
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit e10a938eb1c72b843f50e6acbe8dfbb2ce63c34c)
+(cherry picked from commit e615d1ca9776c0eb082577f6c0e07ee5dc22744a)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- ...s-wait-for-each-event-in-the-gpiocli.patch | 82 +++++++++++++++++++
- .../libgpiod/libgpiod_2.3.2.bb                |  1 +
- 2 files changed, 83 insertions(+)
- create mode 100644 meta-oe/recipes-support/libgpiod/libgpiod-2.x/0001-dbus-client-tests-wait-for-each-event-in-the-gpiocli.patch
+ .../pcsc-lite/{pcsc-lite_2.5.1.bb => pcsc-lite_2.5.3.bb}        | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-support/pcsc-lite/{pcsc-lite_2.5.1.bb => pcsc-lite_2.5.3.bb} (97%)
 
-diff --git a/meta-oe/recipes-support/libgpiod/libgpiod-2.x/0001-dbus-client-tests-wait-for-each-event-in-the-gpiocli.patch b/meta-oe/recipes-support/libgpiod/libgpiod-2.x/0001-dbus-client-tests-wait-for-each-event-in-the-gpiocli.patch
-new file mode 100644
-index 0000000000..394a73baf5
---- /dev/null
-+++ b/meta-oe/recipes-support/libgpiod/libgpiod-2.x/0001-dbus-client-tests-wait-for-each-event-in-the-gpiocli.patch
-@@ -0,0 +1,82 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Khem Raj <khem.raj@oss.qualcomm.com>
-+Date: Wed, 25 Nov 2026 15:37:49 -0800
-+Subject: [PATCH] dbus: client: tests: wait for each event in the gpiocli
-+ monitor tests
-+
-+test_monitor_all_lines_on_request and test_monitor_multiple_lines_by_name
-+pull one line up, a second line up and the first line down again in
-+quick succession and only then read the monitor output. gpio-sim raises
-+the line interrupts through irq_sim, so two changes of the same line
-+that happen before the interrupt is handled are delivered as one
-+interrupt, and as edge detection is set to both edges the kernel derives
-+the edge type from the line value read in the handler. The rising edge
-+on the first line is then lost and only a falling edge is reported,
-+timestamped after the rising edge on the second line:
-+
-+  ASSERT: '41610700648 falling "foo" 41610665414 rising  4' did not
-+  match '[0-9]+ rising\s+"foo"'
-+
-+  ASSERT: '45056166795 falling "foo" 45056147828 rising  "xyz"' did not
-+  match '[0-9]+ rising\s+"foo"'
-+
-+The tests fail intermittently, in 12 and 13 of 20 runs respectively, in a
-+qemux86-64 guest.
-+
-+Wait for each event before triggering the next one, like the gpiomon
-+tests in gpio-tools-test.bash do. In test_monitor_multiple_lines_by_name,
-+matching the next line of output instead of searching all of it also
-+makes the test verify that the change of line bar, which is not
-+monitored, is ignored.
-+
-+Fixes: a5ab76da1e0a ("dbus: add the D-Bus daemon, command-line client and tests")
-+Upstream-Status: Submitted [https://lore.kernel.org/linux-gpio/20261125234308.4052324-1-raj.khem@gmail.com/]
-+AI-Generated: Uses Claude Code
-+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-+---
-+ dbus/client/gpiocli-test.bash | 20 ++++++++++----------
-+ 1 file changed, 10 insertions(+), 10 deletions(-)
-+
-+diff --git a/dbus/client/gpiocli-test.bash b/dbus/client/gpiocli-test.bash
-+index 5160f57..ebddcbf 100755
-+--- a/dbus/client/gpiocli-test.bash
-++++ b/dbus/client/gpiocli-test.bash
-+@@ -1376,14 +1376,14 @@ test_monitor_multiple_lines_by_name() {
-+ 	dut_run gpiocli monitor foo xyz
-+ 
-+ 	gpiosim_set_pull sim0 1 pull-up
-++	dut_regex_match "[0-9]+ rising\\s+\"foo\""
-++
-+ 	gpiosim_set_pull sim0 5 pull-up # This should be ignored
-+ 	gpiosim_set_pull sim0 11 pull-up
-+-	gpiosim_set_pull sim0 1 pull-down
-++	dut_regex_match "[0-9]+ rising\\s+\"xyz\""
-+ 
-+-	dut_read
-+-	output_regex_match "[0-9]+ rising\\s+\"foo\""
-+-	output_regex_match "[0-9]+ rising\\s+\"xyz\""
-+-	output_regex_match "[0-9]+ falling\\s+\"foo\""
-++	gpiosim_set_pull sim0 1 pull-down
-++	dut_regex_match "[0-9]+ falling\\s+\"foo\""
-+ 
-+ 	gpiodbus_release_request "$request"
-+ }
-+@@ -1421,13 +1421,13 @@ test_monitor_all_lines_on_request() {
-+ 	dut_run gpiocli monitor -r "$request"
-+ 
-+ 	gpiosim_set_pull sim0 1 pull-up
-++	dut_regex_match "[0-9]+ rising\\s+\"foo\""
-++
-+ 	gpiosim_set_pull sim0 4 pull-up
-+-	gpiosim_set_pull sim0 1 pull-down
-++	dut_regex_match "[0-9]+ rising\\s+4"
-+ 
-+-	dut_read
-+-	output_regex_match "[0-9]+ rising\\s+\"foo\""
-+-	output_regex_match "[0-9]+ rising\\s+4"
-+-	output_regex_match "[0-9]+ falling\\s+\"foo\""
-++	gpiosim_set_pull sim0 1 pull-down
-++	dut_regex_match "[0-9]+ falling\\s+\"foo\""
-+ 
-+ 	gpiodbus_release_request "$request"
-+ }
-diff --git a/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb b/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
-index eb1c454f8c..244e6ff7dc 100644
---- a/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
-+++ b/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
-@@ -25,6 +25,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${BPN}-2.x:"
+diff --git a/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.1.bb b/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.3.bb
+similarity index 97%
+rename from meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.1.bb
+rename to meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.3.bb
+index 8fa9f1041e..b4494ef6bb 100644
+--- a/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.1.bb
++++ b/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.3.bb
+@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=9637dc508442c2f458df6444fca97e09"
+ DEPENDS = "autoconf-archive-native flex-native"
  
- SRC_URI += " \
-     file://gpio-manager.init \
-+    file://0001-dbus-client-tests-wait-for-each-event-in-the-gpiocli.patch \
- "
+ SRC_URI = "https://pcsclite.apdu.fr/files/${BP}.tar.xz"
+-SRC_URI[sha256sum] = "bfcfe38a20afc49849c6bf55325e38f449fc4b26d3923fdc32b969ae41a8741b"
++SRC_URI[sha256sum] = "fe2bb733ecf95e52768907eb00da9f9f3daf180960283e514a05dcc090afa3bd"
  
- SRC_URI[sha256sum] = "dc48fb87cd72019745acb201599caf559556b5d913844df0ed011067d19e9a6b"
+ inherit meson systemd pkgconfig perlnative useradd
+ 
