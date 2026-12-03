@@ -1,61 +1,61 @@
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.11876.1796296705090386852
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.11675.1796296707674979521
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 03:18:25 -0800
+ Thu, 03 Dec 2026 03:18:27 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=qqCROTWY;
- spf=pass (domain: gmail.com, ip: 209.85.216.51, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso7066948a91.2
-        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:18:25 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=gYv7OkkC;
+ spf=pass (domain: gmail.com, ip: 209.85.216.54, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so8995317a91.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:18:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296704; x=1796901504; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796296707; x=1796901507; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SpfBcBCKNkQqQzS6EUxKhnk9+lidk/gTkM2scBpQtuA=;
-        b=qqCROTWY9qZTL2T5O+Trxqx93qMD5NT8bJJ0o9tM6yeAW5Z2eBBZIWZcpXkcZEuuB8
-         44eBGw6TJKIqQiUoTa749+233Rr4kv6KAOOEaVXm5xBDXLZ15zkwLdqjQ3lb4UVygL7L
-         XR4J7zsM+98qRPZcfGUGiiS3Zl8sdiJbWAM7Zu5M0u0KnyvOGbzqacmd7ylVmYZrh5FZ
-         ckLtEeFFkzEW1r8fxhaiYxj5o9WZm/G4UV0gzYTdF0WW3EjHAvZDra019Vu1RfNTeBPl
-         FJTkisf6oGQTNBdA/JFMqpCFWB0u1CaXO/xzBx2p2F/a8QET0aWqolqCPCsH/qdjZ0gr
-         koIw==
+        bh=1gepTL57U9u00JDjRkjW/0z0aGEOTQLoGtzDIueFiQc=;
+        b=gYv7OkkCJww0C38fbm52j1cYNI389iChwV+rYcEjbxVksUPnsWEnTRQWUkMV+m8Zvy
+         24WzhA6YuLk4fE4F5ETFoF2d19Vuaap9dMFRdj7lRTAzyars1p+NgNaeQKOjw0gK2/dp
+         MenbBmLD6rsKPbnUWOpZYCYPeoEKaxQUJl8z6ZwxWWmCnFcokffWQSZ6LVPUi9q3C8+9
+         UOg98QdzuHavvNkL6CJ2B3z4Yrr24skDVJi/+73wqsfFlMPj5+3LdYcWazrVvG+6YWL6
+         C0t0Y1U9jXu+ULa47h6pz4tXVZOR0D4BWheACG2bxEyTIX5V0vEdr4nrNnL6DfFM5uIF
+         jsug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296704; x=1796901504;
+        d=1e100.net; s=20260707; t=1796296707; x=1796901507;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SpfBcBCKNkQqQzS6EUxKhnk9+lidk/gTkM2scBpQtuA=;
-        b=a1j33R+Sy2hrH0C+LqmUl8UqLRM9AhOwqja2d2S7bxL5KmM0DF8AlNCVgEi6EUDw7a
-         HhJxV9x9+2vRENyJKZpcQBDZuwU0UiJxX8SvkB7IJGHZAMA+eITbcCNpmOus6hxKYiP2
-         ckunp9ipl6WsBR2MZYFQIu3zGuT+p1xLbSeDp1gokSfdn6jnEV8tUsxSoNLyVYEP3gak
-         jU9mKUWLxc34S83D4x3naM52LbPMJOpz3mEYOPusJq/gux73AhIhPCgbhPUdlWWhT0dx
-         ASF/2tThfPcAWPpFFxK4UDPXRoksdBtV8Kz8QlLEw214o2rd19WK/ZoSJKH7f+WKDQHf
-         sIDQ==
-X-Gm-Message-State: APuU4Z/q2zKxvSWWC2cRXE4gXmMLChCioj2Y1zT4TbIZdlnsu2LIn4bD
-	fhH6H9UpiaDnoApJWVY1x/hzgZkEvqHtfETj9Fon1JS+4qir6I6HYe+tbFoGHKf0
-X-Gm-Gg: AZFdTZez+2s2ZQ98B9yss/uG5eXuLw3ocT5ua91te7zZIOqxA7+W/bwQyhHIJ0Yd9QV
-	JjWwyHGkwKKhYsqIA0mspjzrMfQsE2BSxuThAsDMffOXhnVEBZWMnBncdu9B8iYLk+uTyfRZv+w
-	cI0Wj8/bpSvxrfb21Q+mijqLIsI0Lr5krh8sAJ/438cytp4PZpE5Qb8X5Xxb5Xhz7Uz1vPNp/MH
-	/CKqGZ8BMqVqcPQxDs0tV4tjOmRooia5OC+PSNij48vNikKLD4Pefnu8QT4rwSPWGKS2UIfYVLV
-	Q30rxdV0g4PaHaW6HSBCKppcf9NHonmlNA6k+kuOqUtXu3kRFMD7V8rgqBahA6SIKb+LBMjMoGm
-	CsIkcInZQLeDzCa0w1rOxAV6DS0GPthBuvPQSOWaahPShTRfPg9eOGmYN4aWY0JOWjs+pJ12tiF
-	rUQ7ycD2o1ieXskmyjqi/tXJYBClp8YSOx1wDZx2yN0bzrD5u1erSfYdGZ7JysZL2vvF/5LtUhR
-	zX5rZB9G/qlVsGnTfGJkmQUuhFs+OkJgDDFTR8H5Cer1upf1dvElPHtDfWQXYm7frQTzQQ2gJe3
-	SuU6PApFlfMZSeQW2uDu95RgsDQZBizAsaTEz+dE/T45ETd1cLIUFi5gEFdFCXPeaE7IICfC6Mj
-	byTIjztkPM4wDGaVR74uOnA==
-X-Received: by 2002:a17:90b:3f0f:b0:3a0:b312:1fbe with SMTP id 98e67ed59e1d1-3b41c9006d4mr60367039a91.23.1796296704405;
-        Thu, 03 Dec 2026 03:18:24 -0800 (PST)
+        bh=1gepTL57U9u00JDjRkjW/0z0aGEOTQLoGtzDIueFiQc=;
+        b=ADLYvaFYab7LOG8St0vuBvs39q3D7DpKgmkkZ3gCxOI23F6M/k2KPTzPbw90qeohtj
+         1C3JXrcaDIy53MA5Ee+0j/P6p4WrTEvRaufDKwo57nzKcCdwwiACQp1vjojfMISDrrno
+         1/BRRID7dnKFinsbSdpAv5G0VNBXjeu4TZ4RtlnAFtiTSG9tR+3hGNBGzYLgEBVYVHi4
+         BPthdg0xcuKp2PdVvtcv76Jo/rVzwjuxO0rjFJXLOWA4Bsq+UgbYs+0vJBDJmXzyFJU0
+         AZ0vWYVqIHjfWGBBLTHL9HKMbLcgjOLJaDR2GvdhAYVBkmygogdBcEDbqExctK+BklQU
+         d8wQ==
+X-Gm-Message-State: APuU4Z/J0MEwyDvd2pV5KkxRd1UOWw9S0fd1be2nqfwPcrBxNjSk+L4T
+	aBPvN/50gBwRtqSXVQ2ZnTINMszTaCKDMCa4q5PN5QlcOP8j729na0hSpR/IvgvF
+X-Gm-Gg: AZFdTZc7PBfLBYUJ28Mfnr1NfnJYQu/SyXBWuf5dT3SjC50MAYQMi7x0pfMKni4bOYT
+	V3LHy9gKv0VEo7T8QSP0qoqgfHQUPUk3j/rZ7FiC6BwxGfLHihSZg+zzhTDI1YbO/vCvQMK27xK
+	ZY/k1GN/MpTl0neUIwPgzesYbj4k3o/nQlO6K8hAmRUdTFrt1RQ0lrI+rum3GhTq2STQoIUWoGj
+	+Y13obElWJliRmZDZ8WuMpdsIHBj03Qs5J2wEMgvGFqEiOQcysKdabbJ2L9dFxPoJcsHaDO9z1B
+	WZFf/6aQS1Y3/OQurE+Zlhpfd2g2Pa8hCT+G+h6dVhylbbs2Hd8wt2+G4Ev4519K6jXSQkk/B7s
+	FiD0NVf5hyc81/ACSxwSeYUBz7y/7UShHvH79g+OWahLc0u9CBfMBiiKtCyKwrJHaXnbnG/bcc8
+	sNCeuyTFuiWS9/6eM5pwIfJMtZw6v4vLg2HzgNokQhC9S0iEMGTq5NCE3A7TgCz4LOE83uoLC9b
+	CWms+XSViEFEb9yzAw23pBevCVIg0x0JWhurnSiaA4/pGUrw0WlB1dMkEzhT6IuzSeasUV4snIR
+	W7xdcSOPCkfeDc01ZcXYvybYHFLP7ypRFbQqfhtFzahOsGilLLGea1fhg0C6hc7RFZ2ybG375cD
+	8KeZ4Sb1OWRoaP8r6zssKpc1Lut07VjdONsnbYE80aE0=
+X-Received: by 2002:a17:90a:d2c7:b0:3b1:21d9:4c3d with SMTP id 98e67ed59e1d1-3b41c9324bcmr40122967a91.39.1796296707084;
+        Thu, 03 Dec 2026 03:18:27 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.18.22
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.18.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:18:24 -0800 (PST)
+        Thu, 03 Dec 2026 03:18:26 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
 Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-oe][blacksail][PATCH 77/95] valkey: upgrade 9.1.3 -> 9.1.4
-Date: Fri,  4 Dec 2026 00:13:48 +1300
-Message-ID: <20261203111406.4182597-77-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-python][blacksail][PATCH 78/95] python3-virtualenv: upgrade 21.7.8 -> 21.7.16
+Date: Fri,  4 Dec 2026 00:13:49 +1300
+Message-ID: <20261203111406.4182597-78-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
 References: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
@@ -63,33 +63,33 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 11:18:31 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133967
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133968
 Content-Type: text/plain; charset="utf-8"
 
 From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
 Changelog:
-https://github.com/valkey-io/valkey/releases/tag/9.1.4
+https://github.com/pypa/virtualenv/blob/21.7.16/docs/changelog.rst
 
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../valkey/{valkey_9.1.3.bb => valkey_9.1.4.bb}                 | 2 +-
+ ...thon3-virtualenv_21.7.8.bb => python3-virtualenv_21.7.16.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-extended/valkey/{valkey_9.1.3.bb => valkey_9.1.4.bb} (98%)
+ rename meta-python/recipes-devtools/python/{python3-virtualenv_21.7.8.bb => python3-virtualenv_21.7.16.bb} (87%)
 
-diff --git a/meta-oe/recipes-extended/valkey/valkey_9.1.3.bb b/meta-oe/recipes-extended/valkey/valkey_9.1.4.bb
-similarity index 98%
-rename from meta-oe/recipes-extended/valkey/valkey_9.1.3.bb
-rename to meta-oe/recipes-extended/valkey/valkey_9.1.4.bb
-index 40e8a9cd75..bca742b64a 100644
---- a/meta-oe/recipes-extended/valkey/valkey_9.1.3.bb
-+++ b/meta-oe/recipes-extended/valkey/valkey_9.1.4.bb
-@@ -15,7 +15,7 @@ SRC_URI = "git://github.com/valkey-io/valkey.git;branch=${@oe.utils.trim_version
-            file://0001-src-Do-not-reset-FINAL_LIBS.patch \
-            file://GNU_SOURCE-7.patch \
-            "
--SRCREV = "29173b67508b2de4c0f0ed551f3b47cf19fc3ca8"
-+SRCREV = "8efb5bb3dd3b69f707777352a105bbea911affd3"
+diff --git a/meta-python/recipes-devtools/python/python3-virtualenv_21.7.8.bb b/meta-python/recipes-devtools/python/python3-virtualenv_21.7.16.bb
+similarity index 87%
+rename from meta-python/recipes-devtools/python/python3-virtualenv_21.7.8.bb
+rename to meta-python/recipes-devtools/python/python3-virtualenv_21.7.16.bb
+index 820db11d71..78fe695681 100644
+--- a/meta-python/recipes-devtools/python/python3-virtualenv_21.7.8.bb
++++ b/meta-python/recipes-devtools/python/python3-virtualenv_21.7.16.bb
+@@ -6,7 +6,7 @@ HOMEPAGE = "https://github.com/pypa/virtualenv"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=0ce089158cf60a8ab6abb452b6405538"
  
- RPROVIDES:${PN} = "virtual-redis"
+-SRC_URI[sha256sum] = "1dc49c790072a9072cb1803f9bd62aa69cd583077cada32390f75505cdc64c9b"
++SRC_URI[sha256sum] = "d3fcf6954a07121c2b61efcb96419e2f40b3718d558998f13a7314e32cc42723"
  
+ BBCLASSEXTEND = "native nativesdk"
+ inherit pypi python_hatchling
