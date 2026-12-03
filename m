@@ -1,62 +1,62 @@
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.11792.1796296498449994729
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11795.1796296500908002039
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 03:14:58 -0800
+ Thu, 03 Dec 2026 03:15:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=uvBhCW/2;
- spf=pass (domain: gmail.com, ip: 209.85.215.176, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cdb2e0062bbso5248453a12.1
-        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:14:58 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=SIoYUIx9;
+ spf=pass (domain: gmail.com, ip: 209.85.215.170, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cde1479f76fso7587133a12.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:15:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296498; x=1796901298; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796296500; x=1796901300; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zQOujTMHnfpj99lqnecDIsC46qj8GcwUcqmNZl42DI8=;
-        b=uvBhCW/2HRmLh1eCasnsdItR26sfDm1gTIPiwgw0lOzsjOns6+WQGI8JD31Z7RQnRY
-         YObg1LjJhXOH9K+7bcgiRxw+yD5rm1P6G2b6TW2bYkH2bFULaoITzzVnMHeLKxwo/TlO
-         rqqQN79otp95xKbF6+H6COWFHfOGbRGcY/qXdvoQ8aQ05C2O2Fwy9YPFZr2hjYf6BnT6
-         m+jPNPLjebnpkPf6sXTiaa27tmLzTbmZutCZ6ZgQjwCr+Z224PsFENBH3b62rkwRSTZF
-         Udvco2jMT2cfwrW/AsIqTisbkT2UMteu6Rqzv5kvOqbrF6Ijup+qUFye2+ymKllYI1t+
-         cYQA==
+        bh=T8DW0VQ3X4YdBfVTIjqfsQvJyWfoiudqrekbtHH2dH4=;
+        b=SIoYUIx9p7ZRhXnrcV4m0bIs7t5javNMgv++rESUyNyJ01g5egp6lzahR+16uUcOxU
+         9bTPNC/n4ALxkYFZwe2h5UKnC/1EEE1qbEtYtw2hJ3NGST/o2fZH9Xpf94Oh9Q3KjRXh
+         tWsD+L6KK1Ga7WLyfW9o0hB4tNf05NcpmwGxhagouPujAXyhLiog37tDG2/HCi4JdygZ
+         cXYJzypBp+NGU8eZwYKl7nzz3FMQujtCEyUw9RKEjamfNNeCsaOCn0YXl/vaCX9QoxjW
+         n/LOwvmLPsMsG9Q8VBUB5SQwTEO+WyyfQxt3gVSCeyNu9xEq94x6+0XF8cSlVOI/mzvG
+         9vXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296498; x=1796901298;
+        d=1e100.net; s=20260707; t=1796296500; x=1796901300;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zQOujTMHnfpj99lqnecDIsC46qj8GcwUcqmNZl42DI8=;
-        b=TBN2pbAOoo+WJoSxFbVWM9EvNIgpBepwgMpv7OD/MWKYjOlNUawg73qk22BYxlvoD2
-         KusqDtP9nubs5pPE/lvu96iNjESwKWw3TOt6B/c10psMIbxozk6cArmLYcC4BYGqEl59
-         +vQgVwn+Pr3DDQJyBEkksgjMJ0JhlF+sXaF+2VsJih0AiGqIZCJwTQT7EUS278FEb14j
-         fqIyiquTYMiiXSAF/aQ2nOXDddC/XCHCKccrgcBejj1a7GPtvJ2R30NdYoYO02c0N24q
-         RuxQqorFfNdyjn/1875idHBTS73YBcqWclQ3BzkbvWEHWj2FsQ0QutZm7Xht/jUVjG+l
-         52bA==
-X-Gm-Message-State: APuU4Z+vfLDtRDYYd47NFwsVF5rqZkCFiO56uWHzrdctUaLKKIXLqwMu
-	uWzpWwwuDWJlpJad+A5zrqucr7LNBJdPgqXewfLvpNPeqUzW6Xt5ct09J4EHDjXj
-X-Gm-Gg: AZFdTZfAJZCq954Whq19dXf2x9gteNu19q5WBHnJb4bOJUUopH0EpBdSjvHEvL0XV+H
-	MybEmOMGlBjlYU1nHIt1cvhhILVDQvGZSz+wGezR5xJIXaDSkXaVG93ik4J6b6jDzjvTAmxNLxG
-	KbcQop6Jk8zkJBDq5w9JiVcQ1MPETyFQoarp30aMKemRjXZ8O+zC5UCP4wYcFLkyeWQDVCovztJ
-	QmZ8OOZx+dJ5DcF9KsmMPaw99+gMLwhB7ChL23Yj7205wJb7qv1AA8kESIOwsdHvfi4pLId26Fq
-	LMS5uV/SWVqH50P7Fqli3HnblvG2hqAovzlVkiUyjvmvki1VWrldwauILdHwcx0UfXGS0AwXzDl
-	S9JQakCTiFFQV9yFlskrUrEKUQkHdMyoMGhGzgO93Gjtu3ePbu6mjptA0VI8xg6PJ7Ir+ys2SG+
-	j1zL+orbvXJgvH/yl5W2eKtKvCvYbVInEuSREJYYch76S5ytWGJZuG1GNMLs4viwJGUsCIu7aFC
-	dHMKR07JNfcrRz5/erzrXRsCOdPJbKb7ew8YuE5YuOX9WsohoVBP72cJS81bvtStl/IhmAcyx7X
-	+lN8ppgrE/ivFnAmM0RjBiRfIri7VOIv0rCm4PhdvmEDMShrcgo/LZEQSBs7c+OM26BCWSeVPmW
-	FSItz7v3hcWedOtRuRsT/jA==
-X-Received: by 2002:a17:90b:39a7:b0:3b0:ac2c:1619 with SMTP id 98e67ed59e1d1-3b41c961e33mr42126762a91.39.1796296497768;
-        Thu, 03 Dec 2026 03:14:57 -0800 (PST)
+        bh=T8DW0VQ3X4YdBfVTIjqfsQvJyWfoiudqrekbtHH2dH4=;
+        b=BhaFJbUtRjd2LaEkxhVzvy0JrnIt4nAPDhA1BEwrZZhHcZShVx1ln2HKAPaH+EGF1F
+         YZ6+m08dHaBHw/G3fhbAukFhMmeVH1j1lVcSeaV9zu6bPbzjb/B2L5X4McIUocwALGRQ
+         j9rjCf+t4l4VYUOJlYZYp+JSFD5YWRjemvYAtDJ5IZne0QqgfnTJ1XSumAZdtIVYcNPH
+         9eoZQH1HkLkCDpAIg3mjfIbWoSV7q3BaYvzPrA6/Bi/ZYDscenRAByKBd3trlc6UqQ7I
+         2Wwzp/Bk7okXGAabluegjCS4j/ZTu+KwyrAZ5huW5gXFxPI5h0N2P2aOlJP6fmzKb/wX
+         uDLg==
+X-Gm-Message-State: APuU4Z8SRlvZFMiwiBObP27zwycdWCMNScerYS5BA2NS2Zjz0TimXleK
+	8pHtoIW+6Ncthg3KL6j54rfZ7piGrJHwoE3eK97Qo9bt0JwUYpbid4XJ8FLrXoIP
+X-Gm-Gg: AZFdTZe9sQyN0W1BCrqn+57phfpKzDThAL38Vh68HGfqrt8K7DC5RYzoWUteYXb6Std
+	BTCC4zwGfkV3sYIm5Hyt6xjrKNevKx7rmd6Mk8fUYNNw1OP8T1G4C0jVC57GbGvJUGloCIyWiOa
+	iF9+Ltoevu5aPE11nDRbVJgLRXA1600KtrPymf9nQEyOflY2reumX6upfsOIBql58YLvg2hGgnN
+	YQiTLwJx0TIwoaHOXK81jluymASrHR9u9peEGkbCU89YiNuOR51nrrZ0dNZtrCwK9Vld5/mVVH8
+	6lS31GbwBaIjtjqT+rsWEP238JijrDRUbDYIi1gBPrY32+Y3eoF9wNgdu+iNmQDaqXqACwI0to0
+	x605wUJcWKAXUNm0eGA0zQYwPRBsBG6iVRsHpZCHr/s6Gh2huEKZ5pnloLN+n4wke4liLy7mmPW
+	0HtPbpypSCrUZVLCVSxq9hhl5g9WEv3eHxDOK0pnfq3YBnVWHX8rvskDcuTu3aNOWuHZp+HUHdU
+	BuTL4t/VhsrahPaLdrIVlUR1w9CEAR7x0nAZq+BmlCIJy+c4gTvhC2QW33By54YbL22muW0zVHH
+	wL0o7JnsOH2tHuwBao8/bcPcvF0egl1gP9ZtlUfF0ujkbB7fUFEQKh1+tmrNM4HC3jWJEjyVAwF
+	DkiTYED4FKnM8DHBA3jUilg==
+X-Received: by 2002:a17:90b:390e:b0:3b4:fcba:8f7d with SMTP id 98e67ed59e1d1-3b4fcba9627mr29384304a91.29.1796296500357;
+        Thu, 03 Dec 2026 03:15:00 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.14.55
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.14.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:14:57 -0800 (PST)
+        Thu, 03 Dec 2026 03:15:00 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
-	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-multimedia][blacksail][PATCH 13/95] libsrtp: upgrade 2.8.1 -> 2.8.2
-Date: Fri,  4 Dec 2026 00:12:44 +1300
-Message-ID: <20261203111406.4182597-13-ankur.tyagi85@gmail.com>
+Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>,
+	Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: [oe][meta-multimedia][blacksail][PATCH 14/95] openh264: upgrade 2.6.0 -> 2.7.0
+Date: Fri,  4 Dec 2026 00:12:45 +1300
+Message-ID: <20261203111406.4182597-14-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
 References: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
@@ -64,37 +64,39 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 11:15:07 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133903
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133904
 Content-Type: text/plain; charset="utf-8"
 
-From: Khem Raj <khem.raj@oss.qualcomm.com>
+From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
-Bug fix release: check tag and MKI length before RTP unprotect
-bounds (#845) and export the missing public cryptex functions in the
-Windows def file (#829).
+Changelog:
+https://github.com/cisco/openh264/blob/v2.7.0/RELEASES
 
-AI-Generated: Uses Claude Code
+Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit 1997359d3c5d0a475fcf8caf567e2d092948dc3d)
+(cherry picked from commit 61effc2777424309d3d2837c16703dcf4e1043ce)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../libsrtp/{libsrtp_2.8.1.bb => libsrtp_2.8.2.bb}              | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-multimedia/recipes-support/libsrtp/{libsrtp_2.8.1.bb => libsrtp_2.8.2.bb} (94%)
+ .../openh264/{openh264_2.6.0.bb => openh264_2.7.0.bb}        | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+ rename meta-multimedia/recipes-multimedia/openh264/{openh264_2.6.0.bb => openh264_2.7.0.bb} (86%)
 
-diff --git a/meta-multimedia/recipes-support/libsrtp/libsrtp_2.8.1.bb b/meta-multimedia/recipes-support/libsrtp/libsrtp_2.8.2.bb
-similarity index 94%
-rename from meta-multimedia/recipes-support/libsrtp/libsrtp_2.8.1.bb
-rename to meta-multimedia/recipes-support/libsrtp/libsrtp_2.8.2.bb
-index c364e095b8..bfcc8b9022 100644
---- a/meta-multimedia/recipes-support/libsrtp/libsrtp_2.8.1.bb
-+++ b/meta-multimedia/recipes-support/libsrtp/libsrtp_2.8.2.bb
-@@ -9,7 +9,7 @@ LICENSE = "BSD-3-Clause"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=2909fcf6f09ffff8430463d91c08c4e1"
+diff --git a/meta-multimedia/recipes-multimedia/openh264/openh264_2.6.0.bb b/meta-multimedia/recipes-multimedia/openh264/openh264_2.7.0.bb
+similarity index 86%
+rename from meta-multimedia/recipes-multimedia/openh264/openh264_2.6.0.bb
+rename to meta-multimedia/recipes-multimedia/openh264/openh264_2.7.0.bb
+index b210454efd..33f6301df6 100644
+--- a/meta-multimedia/recipes-multimedia/openh264/openh264_2.6.0.bb
++++ b/meta-multimedia/recipes-multimedia/openh264/openh264_2.7.0.bb
+@@ -11,9 +11,8 @@ DEPENDS = " nasm-native"
  
- SRC_URI = "git://github.com/cisco/libsrtp.git;branch=2_8_x_throttle;protocol=https;tag=v${PV}"
--SRCREV = "6ff02afa8d2dc3f2e8896af391d137c1c66ff6fa"
-+SRCREV = "448c27f9d976330f42f000000d6a0719b63dd073"
+ inherit meson pkgconfig
  
- UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
+-SRCREV = "19120fcb8f89b16126e9cfee096b2f0751554fdc"
+-BRANCH = "openh264v${PV}"
+-SRC_URI = "git://github.com/cisco/openh264.git;protocol=https;branch=${BRANCH} \
++SRCREV = "1bca62311e447fd9c39fc93de2c4b96cd5ce971c"
++SRC_URI = "git://github.com/cisco/openh264.git;protocol=https;branch=master;tag=v${PV} \
+            "
  
+ COMPATIBLE_MACHINE:powerpc64le = "null"
