@@ -1,63 +1,62 @@
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.11632.1796296590131083484
+Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11836.1796296596070747012
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 03:16:30 -0800
+ Thu, 03 Dec 2026 03:16:36 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=PYS+sW5Q;
- spf=pass (domain: gmail.com, ip: 209.85.215.182, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cde1479f76fso7587902a12.0
-        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:16:30 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=DorjU+Q9;
+ spf=pass (domain: gmail.com, ip: 209.85.216.52, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b413997581so9646363a91.2
+        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:16:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296589; x=1796901389; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796296595; x=1796901395; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IL/Sih8EnH2bcazBX/reBOYRrG1/vNi6K5GSvDerbzs=;
-        b=PYS+sW5Q9juNMBy77KyQV70SaR8uLlV2A4TSR2iuOsP6c0dJeInIW/iKVkFIutjjjw
-         ThBNiHEsfWyQD5gtDpjNBRiwCOjIjk3omA4mCUtlZM0aejKxz6SeM92SuZqEcWaUO2Bx
-         +7x4x411TuIXUVFU4tVcD1XFdctb8OSHvbkWlWNhVkr0/PbMSkGZV/dU7ck2Cw241srJ
-         fa2UNSdvbJP2NK7FEmo+IEhV3F1f6tDJXYeo7BQW2lMdda62nG0/abZjlROVYNzfLbbV
-         ybs47HbGxUgVDp1kcN5IjEHTjbxDWaQDz7iuHgzYAWgBWCC3GeSk4vkbCvkxA7hX2M3K
-         4+rw==
+        bh=0d2t2K3eflTlSkrK8SPJROelUBdN6lHY9SqB6TkCOv4=;
+        b=DorjU+Q92kbQFpOooz1Lc1c7DgUX9GXnW9DTIdPRA9hz9E+u6AgWu93Xr/1Qb5Df0S
+         yZlmV65GX0yF0frw12H554nidAu6q8q+C/+8uYpaVPaHc44AEyr9GBaRvCiIwPelt4IX
+         t5ML+ElFMIajGlYz9qTZZgrA3/KwPEdNosy8PhP4mzr8QLuK7DTfBEIVZofkVCs20dhP
+         d+NVSBIyjevuct5yvRtNwlYCqALHh+KeDAtGNR0ogS/87n1uJnbOClk3gBpLLJ+oa9fB
+         uhT9h8n1rp6cjPtkxJTlxiGFxdtzbh/f7GUHLuLMLov+LB8/CDCX1pySIbb9ia0rMtYH
+         Q38w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296589; x=1796901389;
+        d=1e100.net; s=20260707; t=1796296595; x=1796901395;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IL/Sih8EnH2bcazBX/reBOYRrG1/vNi6K5GSvDerbzs=;
-        b=f02Lqi9DIfkS/Mfr7bMnL/Bpc6k+NoiBT601cF5gWqVYb4LRaVpVrZKCd/VF33Of3H
-         HjWd3jTNeTMXQPm2ThxYxjNKVpE7xdBs82JxUibb4Ue+Ekh6xMQLVBYal+n6QXUO4yO5
-         M3CLCixAk2Xm1lP5gyV9GHMbqLkpd4w6XueN4A2VJT0Xr+T6aYhuv/GPzPfvnGXInF3y
-         Sxdt0ve8liGSrgN3csqAjiEoy4jqJaX5vNx5CLYH4862DOkhbkiOo3UhVnJ6lZ0A9GLB
-         /NGTCrBtZTLzmjrw8qEFsL/01+uY3/ZuvFU2+xMeJu92I5SRpncyHvcKP0kUYoeUsAVv
-         u7rA==
-X-Gm-Message-State: APuU4Z9npuYOLZiEKbtjGmLVio4lrkqufZ4j8zShsehut6Ak3fLLr56w
-	yrxlPhBVEYpA2Lob//+ZXjiKQtSMWhRW1a4CQRi/6/ZmH6uQiOKjlOhIK4w1mOJf
-X-Gm-Gg: AZFdTZcqvbjdHMMbgVAojxgRvvoRdvJrFgcoLy6ZQrNfjZOsjnOtBEjl86aIe1Bu5mm
-	Q6yHKF7fDg50auxGPD6eJYvb/LDiKlfQQ5t4R+59JTWF5V1qpdV/Q0wuVMM6zxpgy4eONJ5wa+N
-	JmI0xV895Adr6+eqRSA0J4SiFur3tHx780gx7+kN21sEXe65aTdLCd7zfRJq2cwE6KQlu0V1V3X
-	FKo3j6itqUJF3FbXew5ylQzQG/3YKjdlzij+ShfdqafoIidEqfv+JjsaX0qGtws7fCGBqJ8cF8k
-	/VhA8LCw+evPw8NKrrNeOSu0o1X9zT63Ifo03DivEHVk8dQlM/u5a4gmfKWoaBRHmxWt8Mnb7FU
-	fd7RZIaCiAFkxxykvLV+cH0i8tk1BLpslueLb6bkMgu5hVoABQdFB+QbCgZ6w4014/sf8KkM0zW
-	hOnXUSaWimVVFKeXUq5m7ilgHvAKhJAI9N48B9w47Lemw1vU54nvgvFjPL9MggzXqhSaXbL/52B
-	36x6dVEqsQtLLq0s6rR1glgntdnlQglD3+fu523PjOaKjkTkBwJ3ccDLO2EwMDPBmscw33vaMhU
-	KiJHDktLRDWLr0rX9sOGVuGOJkwuU6A7qVJkPK/B7+0MLTEjrhFoAnaWYjIAp7N2blOhpyuMsdR
-	PEiLlG8AV5ojWcxwD6uQeSg==
-X-Received: by 2002:a17:90b:5843:b0:3b5:776f:b4e8 with SMTP id 98e67ed59e1d1-3b5776fb60cmr14695915a91.65.1796296589387;
-        Thu, 03 Dec 2026 03:16:29 -0800 (PST)
+        bh=0d2t2K3eflTlSkrK8SPJROelUBdN6lHY9SqB6TkCOv4=;
+        b=IaBW+E+tFJHWzUWZv7kb9ww0FASZy9fEEX9yAETaZx6mF16TxNlmGFwY5CS4mjMsy4
+         Ta48nLNZQ9MbZVaXKo2G009dzHwY1ADouocpzmx277JOXGzbMkXDWLbTmdUwX/tmX/bN
+         M21g57rJ5P2ShnoDW+j+Kw53m7gLpObRQNugoQLnyeDmjugRXOM/ZO6J6ggnN1kN7anW
+         qjEeF7ysE/1a5wHlX48dTU7+GZ8bHUPUIjIdT1O7HyED+B2hVRNt5Y7RXVWzO555GGap
+         u4xPfk+b/2C46vZ0Ki2kTPDrEjk3MPjTwwnvfA63DUwFa3Q+/HRTEmDjx3Ux3xcCVcv6
+         0Kaw==
+X-Gm-Message-State: APuU4Z8bZ4XTWulGdipu+SQrqTa0MKxt2e8L2WeaDyd35LM6i05WV0CZ
+	bdgCciLnVrskjYQk0+TfJe7Yg15ID1UNP7Aj3hO7fRP70atBhHKW+lVuZ52i9kn8
+X-Gm-Gg: AZFdTZeAc4KqKwsMQZ1w/MM+N5PqO0IE62TYwI/81ss8gnkS/qkxS94uKzvFLrD/bh0
+	yxDgqir4QDqtvtgcUJ+OM7o4L/9Tn2wqG/9qS8k9IsfkmS64fNr1RsHY1iiokSKuRm6mBFcCQzS
+	YUwqTt8+rguM4esVUXPwC2BHJByMWD4DU/okgmH9uf3OaDyrySIEHFI9bu+3UsNv5p8lee/27qP
+	HoUOaU1A5dz3vwX3bRw2nBHNJb63apksVSM9EdoQxFK3LgXyOm8XKVUDuTMyXKAJnrp6SS/IgTW
+	a0VEBob0fUUHTSbpPIP5pZ5PxVDAjb8U4QkpxzekuC4fCb0d26dPytpIQ/hrr4KE52NTfj0zDuu
+	HmNZOnaUpwYBjm3KqUFR4lVnBYAGtT7c9mmPUKeHRs9ELw/8A2SL4f3ncnurRUp7s3tn7gfkhI8
+	3W7bmvE36tmxLiXxTZlSTp2aQQFv9GDUOgJS7ASgXZD1Bw+1UOFHPcPgsCLbiAKpjE3XoxF/FQM
+	1uDFKGvmel991QiJ38de30mAenUsviX/uDoxVMQdJWnwG4OPLtd7M7JKE4HhwQjD/rqcfFDsevN
+	zpZukFZSHJhznVVSB6p9XVqiKzJqPnaw7QN0X+E+Innt6kOvWouGFNSn/6XCpSow0oqbebx0s5F
+	8kmlvyoItYivotWxeYt6Y2g==
+X-Received: by 2002:a17:90b:240f:b0:3b4:ab19:ae09 with SMTP id 98e67ed59e1d1-3b4ab19af51mr22014640a91.52.1796296595468;
+        Thu, 03 Dec 2026 03:16:35 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.16.26
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.16.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:16:29 -0800 (PST)
+        Thu, 03 Dec 2026 03:16:35 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Leon Anavi <leon.anavi@konsulko.com>,
-	Khem Raj <khem.raj@oss.qualcomm.com>,
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
 	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-oe][blacksail][PATCH 42/95] usb-modeswitch-data: Upgrade 20251207 -> 20261111
-Date: Fri,  4 Dec 2026 00:13:13 +1300
-Message-ID: <20261203111406.4182597-42-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-perl][blacksail][PATCH 44/95] libauthen-sasl-perl: upgrade 2.2000 -> 2.2100
+Date: Fri,  4 Dec 2026 00:13:15 +1300
+Message-ID: <20261203111406.4182597-44-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
 References: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
@@ -65,38 +64,35 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 11:16:39 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133932
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133934
 Content-Type: text/plain; charset="utf-8"
 
-From: Leon Anavi <leon.anavi@konsulko.com>
+From: Khem Raj <khem.raj@oss.qualcomm.com>
 
-Upgrade to 20261111 that adds new devices:
+Fixes CVE-2026-86219, a replay attack in Authen::SASL::Perl::DIGEST_MD5.
 
-- [0bda:1a2b] Realtek Wifi Dongle
-- [046d:c26d] Logitech G923 Wheel (Xbox ed.)
-
-Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
+AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit a828ebf65a9fa5bb035cead69497fc1dfe2d749f)
+(cherry picked from commit 196886687457da3309d55d67171f1541535204c8)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- ...eswitch-data_20251207.bb => usb-modeswitch-data_20261111.bb} | 2 +-
+ ...authen-sasl-perl_2.2000.bb => libauthen-sasl-perl_2.2100.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-support/usb-modeswitch/{usb-modeswitch-data_20251207.bb => usb-modeswitch-data_20261111.bb} (84%)
+ rename meta-perl/recipes-perl/libauthen/{libauthen-sasl-perl_2.2000.bb => libauthen-sasl-perl_2.2100.bb} (92%)
 
-diff --git a/meta-oe/recipes-support/usb-modeswitch/usb-modeswitch-data_20251207.bb b/meta-oe/recipes-support/usb-modeswitch/usb-modeswitch-data_20261111.bb
-similarity index 84%
-rename from meta-oe/recipes-support/usb-modeswitch/usb-modeswitch-data_20251207.bb
-rename to meta-oe/recipes-support/usb-modeswitch/usb-modeswitch-data_20261111.bb
-index 3bced56f44..5da108b67d 100644
---- a/meta-oe/recipes-support/usb-modeswitch/usb-modeswitch-data_20251207.bb
-+++ b/meta-oe/recipes-support/usb-modeswitch/usb-modeswitch-data_20261111.bb
-@@ -7,7 +7,7 @@ inherit allarch
- DEPENDS += "tcl-native"
+diff --git a/meta-perl/recipes-perl/libauthen/libauthen-sasl-perl_2.2000.bb b/meta-perl/recipes-perl/libauthen/libauthen-sasl-perl_2.2100.bb
+similarity index 92%
+rename from meta-perl/recipes-perl/libauthen/libauthen-sasl-perl_2.2000.bb
+rename to meta-perl/recipes-perl/libauthen/libauthen-sasl-perl_2.2100.bb
+index 4d99672840..b9a7cedad7 100644
+--- a/meta-perl/recipes-perl/libauthen/libauthen-sasl-perl_2.2000.bb
++++ b/meta-perl/recipes-perl/libauthen/libauthen-sasl-perl_2.2100.bb
+@@ -14,7 +14,7 @@ RDEPENDS:${PN} = "libcrypt-urandom-perl libdigest-hmac-perl"
+ SRC_URI = "${CPAN_MIRROR}/authors/id/E/EH/EHUELS/Authen-SASL-${PV}.tar.gz \
+            file://run-ptest \
+           "
+-SRC_URI[sha256sum] = "8cdf5a7f185448b614471675dae5b26f8c6e330b62264c3ff5d91172d6889b99"
++SRC_URI[sha256sum] = "4f0f100aeed34b52977a94b7df973e7f0b8f92d167b09f2b249bab81e8590e57"
  
- SRC_URI = "http://www.draisberghof.de/usb_modeswitch/${BP}.tar.bz2"
--SRC_URI[sha256sum] = "0bb12d64aee5e467c31af61a53fb828ff7aa59c54a82ca85eeede4c5690bfa66"
-+SRC_URI[sha256sum] = "221507574da7d11debdba94e40cf164b59fb8b19be1a3ecbec76e348b7a4fa73"
+ S = "${UNPACKDIR}/Authen-SASL-${PV}"
  
- do_install() {
-     oe_runmake install DESTDIR=${D} RULESDIR=${D}/${nonarch_base_libdir}/udev/rules.d
