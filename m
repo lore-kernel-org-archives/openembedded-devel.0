@@ -1,63 +1,62 @@
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.11642.1796296617059433927
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11842.1796296613778143493
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 03:16:57 -0800
+ Thu, 03 Dec 2026 03:16:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=WMC0kaNx;
- spf=pass (domain: gmail.com, ip: 209.85.215.182, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cdb2e0062bbso5249094a12.1
-        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:16:57 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=smqt7xrA;
+ spf=pass (domain: gmail.com, ip: 209.85.216.54, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso5823215a91.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:16:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296616; x=1796901416; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796296613; x=1796901413; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fnKOlY+SMy/wuWFPpigUXnD7Po4Em93n0g32kt9ySrk=;
-        b=WMC0kaNx0f7p/4zXpJLSu4z8NoT1uCklkRIfMjbxVarfrJI0IjRr8Gdf394l5V/paL
-         qvMr1k9934IZHOcAFPeY2k+cW9fcu0lVSManMbA5Uo0qz3tdfK4JS3W3KWwYCxoT1mxh
-         Kkw1qpyiWGONOCB/GgERLJWTHKnTwiXWaP9PVQKTqXAV9oS+4zDy0rYZtcjDOXlgE8cc
-         PMFoPsuXX01A/NFtbuurVhm5axYLL/vhD4rExKE/BTEPP1xNEAza79CV+4EoCJrQJGYa
-         MSgnPPNNDuBGg+L95KyGxE2nIYTAAYojc9n7vnbX/ZWZt8sd4QrseOhP4XtZH0CDq7g7
-         8o/Q==
+        bh=cinlSq6DIbR7OiUA/iLA5A39ul94RQ9mWzfpvEw725E=;
+        b=smqt7xrAHNWxTGStZt9/YSuaHhCww5wbxVwPtmczc/zYandIlTKSGX95nLN1mOtQ/8
+         o4SuHYVnvGYIaf3TdGssHToQwUviqesb0vcvnriyto0ougZDNatKwHYYcEzKuiQLBSvb
+         42ydMUZzPpVd7Gw6uc6glgTuUP4FyOAhK7GeM/Iv37eH2leKdWdBlsenJ9u4PejEnHw1
+         VXFR8sZlHntntQNMMEJBs0fGtv64JJqmpm+AGHIvE6fYkJmice63hZ2wdX9afQFOdfEG
+         xbTpuUr2CYow20vRlrRT4WBTMgm7bQepQy5M6+cmx5Xky3bW2U3wR2O9JQYHUka9/Opm
+         +lLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296616; x=1796901416;
+        d=1e100.net; s=20260707; t=1796296613; x=1796901413;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fnKOlY+SMy/wuWFPpigUXnD7Po4Em93n0g32kt9ySrk=;
-        b=yLk9d/xPCCF5QEEXreGc7a3ot3Yhaq0X5AEiBQS8vzH4YxvtV89QP3BoFSz1jzLreV
-         40bqaQAQvK48oZxavUujeCUS9hM+kYHIbcREZeIHPFu0OaaHQWJAZJF4IUlFMdi5YikT
-         RZPi/eFwzYpeILojHWRTtKNK3+iWqAJ3p6qzh7IrcXDG23jAxLx6jVQqmvG4sb3wv9R1
-         SQ6IfQXUR3lKlA/2VCe+t+vci/212lEJsKrumBVKMTSzKDlDIn44JJ/v79OFqLlO8l7B
-         lW6B+9wFD2CaCg0Yi9dvZ6T1r5pNxVS4EYkM+NhB1KI4FyrUjGT39Iqt1Yrk/Sa2wcCg
-         0sNw==
-X-Gm-Message-State: APuU4Z/tjkPVF9XBMZwEKqmNlRWRG9wKlr24pfTw3NEUVj7UthNAEnPi
-	X8HEGLnDEuS5VxWL0zljjmM8yif0gJH5QqcalVUhvJuyPwzeMZxi7REbvCxFWxTA
-X-Gm-Gg: AZFdTZd7pVJjPrrqYuSxNhqzaEAJkAkU3G9daTunTEUjIES4BZ9GStDlNEK7Ner6MGn
-	GiSQTZeK2oL5ZzfNIEC2CqydX+h31z7bM3th4e7ahnO0VqNLjRke25C6j6WkqVTThFvghATAwgt
-	rrhFqEsnmGyri+WxNLY/1cGkaOWvSZoRwdyjj9Xmp89JwGWYg4HkZd6ekrul0c7c8S65tsM1z9m
-	RHqDeYsojtWfx1RMyvauiHERqEMUoAbUxIvEGRa3o5ln1Rmjku6wk1zUsZM2k5DvoLVQHcfYmgk
-	ELuar7IwmdT6WA68BtCR/8L3Rh55XkRStbt0qLb5t9JXstTAJC5yivrhKsYuAR8yIB+PmVkcARm
-	bjjUFj2b5LUuo9aY4AzV8e3SYM47C/7AlLg86t6HJBuc/7ywY2b2Fk83IsBBnP/21msgxkfPkSc
-	N2sRMZ+IKI/1o2nChGPZOtU2d9iBs3WmRKZ32EK8elheRY0zMtumyO4j6xTW6HPJm5Ogtz1jy/w
-	gLz+jKCF3qLMCgDk1PX7sc58R7/IG4u3HA/MGpx+w2RZXpgZxPV6rnc8lwbfpJpEfA+XE2fQSf/
-	Egt0k7fYF2jMDcjdZm0b/u+DiqltzwyWy5wM04B9SHX6iQdT9DsGmu2+thsaX/blPScCDi63Lix
-	/QE8QYVZys507lXqqi5RxyA==
-X-Received: by 2002:a17:90b:35c2:b0:3a8:c0cd:57f3 with SMTP id 98e67ed59e1d1-3b41c8e0c7emr37971965a91.18.1796296616224;
-        Thu, 03 Dec 2026 03:16:56 -0800 (PST)
+        bh=cinlSq6DIbR7OiUA/iLA5A39ul94RQ9mWzfpvEw725E=;
+        b=jgHwBYnTMqh9O/T/TVszzLMXWlp5Nk7w8R7IB7IX192p44GLtuAgEpVd9W1rJqk68f
+         rknWlDxAmdkESWh/efi12j+OJ6wRyDS8DojBPnw828DsXv+YMbfYmlyPuQesbcWcf40C
+         fk2Lt5s9FdXOF2NRS4J9ReiNaAoQE54OO3MbcrQ7UeQT+PyqC9kwFn1ikUJ3/ggk2eYm
+         OOLFK+lZtGvhWidq3VxXICV0ouCgYoqNQyn/8/TEmLN2DoflnD4aXy62WZSInTls0vWs
+         D9ifUl1T5vf8zTft5XUUChzhEcBMLiIg78Fgtv6GURpaUwVgKnSF24DucWpZ9u76u3JS
+         Pisg==
+X-Gm-Message-State: APuU4Z+JZ5RQP2a71nJRT5UqAFSzKNtHUlYFIx6W8YC86CJcNjszbq/d
+	tP6p1yNSdcvdbt5pcIQ5xvOfI4PsFot47zaastnYykyI/oI9ir16QBVS2gbV2IFs
+X-Gm-Gg: AZFdTZfbjicY4qF3Iq/PeD+e4iozrjvsv66pxtC7uhUTlT/lBY/cBU2Jf8/6P7HiTef
+	7WHad0YHEeTIUcovjKlCyFKQ1ooD/nA+EyDSd0mlk6I97OHqlgjCYp8Q8Jhwb7iaygzvRzzC+CV
+	x9gPrgHhDMyxufaU4aEIxCplWbikUmg9inctiq1F2vvbXK0pt6788ZOwbL4ASEZ1E3Bg/ZOI71b
+	sUqWlpWd5e7vdVkC8EhB6ZOR8rTozmV7/5PIRIsP+EDV5hOPrPi1l1kr7MwAoh8XsrZJuwrhuFI
+	zR+B4PHIwj2tZH8nT8LPjCdCwdqtkw+m44daL5xkLT2y6KLt01Mzb5wJlxyWOZUAyyxVoloOf3s
+	VJj0WqWdwYMVGZqI808+Z6Yi7iytkMDDIl2QmUwzYYvJevo4ao4QznfBB6S8YFHUbZGXQuncXSC
+	/aGdraHx0Mq0Tdx/r8q/1V+I0FWzGCWBxlsZvNW6aFJRxDiluJJQ6ayvSiJw5vBDO2+kZ1MnBiH
+	+UtzhG71J5bcvx0G5ZGbmxEjohFaVmr8lJ3pB3l/9huScy+mEkqmk/mLsW3V2dkXE8sUCegQi1N
+	CDv8xz7Gwa5zOiG+ICwhFhXcA07+OhsGbqaGonrvN+5lTsxc406ibthvmSZuL3Nw8CYQRCbEn0p
+	arUYx28XBf3jiz/Wxq+6pb1WR9ev/JwKJ9/ZIpYzFDqg=
+X-Received: by 2002:a17:90b:5407:b0:3b3:c998:6d6e with SMTP id 98e67ed59e1d1-3b41c961528mr40959862a91.37.1796296613010;
+        Thu, 03 Dec 2026 03:16:53 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.16.53
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.16.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:16:55 -0800 (PST)
+        Thu, 03 Dec 2026 03:16:52 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Leon Anavi <leon.anavi@konsulko.com>,
-	Khem Raj <khem.raj@oss.qualcomm.com>,
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
 	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-python][blacksail][PATCH 50/95] python3-parse: Upgrade 1.22.2 -> 1.22.3
-Date: Fri,  4 Dec 2026 00:13:21 +1300
-Message-ID: <20261203111406.4182597-50-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-python][blacksail][PATCH 49/95] python3-jdatetime: upgrade 6.1.0 -> 6.1.1
+Date: Fri,  4 Dec 2026 00:13:20 +1300
+Message-ID: <20261203111406.4182597-49-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
 References: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
@@ -65,37 +64,47 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 11:16:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133940
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133939
 Content-Type: text/plain; charset="utf-8"
 
-From: Leon Anavi <leon.anavi@konsulko.com>
+From: Khem Raj <khem.raj@oss.qualcomm.com>
 
-Upgrade to release 1.22.3:
+The new fold tests look up America/New_York and Asia/Tehran through
+zoneinfo; add python3-tzdata to the ptest RDEPENDS.
 
-- Preserve timezone offsets in strftime time-only results
+Changes:
+- Fixed: preserve datetime fold in datetime conversions.
 
-Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
+AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit c575fa84a42864a0901c7bab8ab32214891a18bd)
+(cherry picked from commit 13b59f29ab77df2568d0046c0027e7d21cba580a)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../python/{python3-parse_1.22.2.bb => python3-parse_1.22.3.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-parse_1.22.2.bb => python3-parse_1.22.3.bb} (86%)
+ .../{python3-jdatetime_6.1.0.bb => python3-jdatetime_6.1.1.bb} | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+ rename meta-python/recipes-devtools/python/{python3-jdatetime_6.1.0.bb => python3-jdatetime_6.1.1.bb} (92%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-parse_1.22.2.bb b/meta-python/recipes-devtools/python/python3-parse_1.22.3.bb
-similarity index 86%
-rename from meta-python/recipes-devtools/python/python3-parse_1.22.2.bb
-rename to meta-python/recipes-devtools/python/python3-parse_1.22.3.bb
-index 75a9a7b9d5..430a4538a9 100644
---- a/meta-python/recipes-devtools/python/python3-parse_1.22.2.bb
-+++ b/meta-python/recipes-devtools/python/python3-parse_1.22.3.bb
-@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/r1chardj0n3s/parse"
- LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=8ab458ad281b60e6f1b39b3feafbfc05"
+diff --git a/meta-python/recipes-devtools/python/python3-jdatetime_6.1.0.bb b/meta-python/recipes-devtools/python/python3-jdatetime_6.1.1.bb
+similarity index 92%
+rename from meta-python/recipes-devtools/python/python3-jdatetime_6.1.0.bb
+rename to meta-python/recipes-devtools/python/python3-jdatetime_6.1.1.bb
+index 5a7fcd7931..87f4a9cc8c 100644
+--- a/meta-python/recipes-devtools/python/python3-jdatetime_6.1.0.bb
++++ b/meta-python/recipes-devtools/python/python3-jdatetime_6.1.1.bb
+@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=c80be45b33471b4a23cf53d06a8172be"
  
--SRC_URI[sha256sum] = "8ff0b98202798b8cefa4f8fac06b670d6d00e5ec6ecbbacaf97ac0d0e93a54e6"
-+SRC_URI[sha256sum] = "7e79bb39c72c3bf1613510fd5cdffe5baa9a7873892bef1d4566f1672c8a42f4"
- 
- SRC_URI += " \
+ # The PyPI package omits some files for testing like tests/__init__.py
+ # so use the GitHub source instead.
+-SRCREV = "480b637d024555e1523b4652bd2b6c5b5fac33d4"
++SRCREV = "417d87bfc229987ce86b61992ae6d211a35c8f70"
+ SRC_URI = " \
+     git://github.com/slashmili/jdatetime;branch=main;protocol=https;tag=v${PV} \
      file://run-ptest \
+@@ -25,6 +25,7 @@ RDEPENDS:${PN}-ptest += " \
+     python3-core \
+     python3-pickle \
+     python3-unittest \
++    python3-tzdata \
+     python3-zoneinfo \
+     python3-unittest-automake-output \
+ "
