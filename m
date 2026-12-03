@@ -1,131 +1,123 @@
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.18814.1796317033824972388
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2085.1796322898945850582
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 08:57:14 -0800
+ Thu, 03 Dec 2026 10:34:59 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=NsYUJw8p;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: qualcomm.com, ip: 205.220.180.131, mailfrom: wenwfu@qualcomm.com)
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3EtuCA2315407
-	for <openembedded-devel@lists.openembedded.org>; Thu, 3 Dec 2026 15:41:56 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=jCsZ/vaRwY8yZFT7iv7SZ6H/FtueVXz/deB
-	p+daL7Ec=; b=NsYUJw8py1P9pd0k/mUuMAZqjBEoCIQ7IZZY2JyQvzYGTGaict+
-	DN43nkAZ4di0qXiZ/cfs2hR/b5IJJwqPKmHhFIHHyyxjXcnzk9WIN6j51npWvKiJ
-	w95VpRxwB6QDs3H2BMH23rgQvTgsOYinkgMy45b/Ct4zvf5yP5TTYg7uSAMdfGoj
-	CSZO85xKRh/gceLnivJ9AMlA0w4PLhku5NiFDOeaZ8HusfNwd+k5FLmVH6zNTonK
-	Ak8fHxsHQD5Bv+Q+CiJI/PjTlEM9WGX99HFLlQOIjUjd/pc2vJDUlxw+Gh65ZWRr
-	8GbYGu5Oa2EH2p54CrnsoqrPj1WZqjL9uOw==
-Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jb6dusbvd-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 15:41:55 +0000 (GMT)
-Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3FfrZ33717651;
-	Thu, 3 Dec 2026 15:41:53 GMT
-Received: from wenwfu2-gv.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B3FfrHM3717611
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 15:41:53 +0000 (GMT)
-Received: by wenwfu2-gv.qualcomm.com (Postfix, from userid 3975139)
-	id E4BFA3F2; Thu,  3 Dec 2026 23:41:52 +0800 (CST)
-From: Wenwen Fu <wenwfu@qti.qualcomm.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=JxQhUJHI;
+ spf=pass (domain: gmail.com, ip: 209.85.210.169, mailfrom: bbnpreetsingh@gmail.com)
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8b9c51097e2so66492b3a.1
+        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 10:34:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796322898; x=1796927698; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Hn3pa8a7HxwvW475i+xlP4JwcRqIdsnH1eX0dKtkENk=;
+        b=JxQhUJHIrn0hLTobUWpFPrg4mfDcLcbAV/23oXlEeBJRMI7viMIwNtFdVkw06TU0Tk
+         izldQLR+Zt8wDtmltikb4lZROiHt8QCL6aFb9l3EuNC3+2iRR86862ZfPyXUQUr67VRF
+         +RolLjXAfzCp3JNf6ZXAGUQHgQ72yMnU9HtYmrA4ty9e7q2L8HjdfrbUSdRWLM/eGNDB
+         3qfY/DK8blmE4nw27X8IjjMfEfrdgXE3z7t5RMF+KFkhb91E4xAtSSMzqaXsqYvOzTu+
+         1fALz/Tr0dXzCEtEnIX90XMp/H9vnaapqYOPA0Cm6/kbRVhlliRD4vOWSm3VTzDXS2os
+         NQRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796322898; x=1796927698;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Hn3pa8a7HxwvW475i+xlP4JwcRqIdsnH1eX0dKtkENk=;
+        b=pRa7dyNmD67SUlG80e/b76t/sU6ggpLVnRegSD5hueLSRj2sMXeh8f0h6l15YlA5JC
+         tnKTRepI3Gs3MN+YZXuNBvM9dhtv6m2MlT7FblrZ6U09jgDATjuNKiTEmxl+/S2jcBfQ
+         OLU3jIizL3DBYI6eMph4MkcPTSP4ZVIXOhegUkCLDnnvxt8Al0DMEW80RWs//RvYXCkG
+         xFeV09i4DL46s87HPr3kKpcsHK0doj/ONnLyjLDEx86lUs8+mJv/yb9dsgXm6F9bSxxm
+         dtpX0GJNTgXGYWfYxvsWR7sPaQ16HPSYMsRPtyaY6lqh277P4fTDUQLTjSDUxHsgpUeZ
+         Q5Vw==
+X-Gm-Message-State: APuU4Z+xoeQhP29iBn2qlHS4kzykyBfF/t/FrsghLGR+tgA0pcD1FrKu
+	LO/UY5kwEEZS7HyQqN3kWLA7so58Yd5Ibhe104QfUou9vZIUJcU1oFSuvO/5FXFj
+X-Gm-Gg: AZFdTZf4F1Ij5HGUKXQtObli+phF4GPvWazSda9JKfVIK9COfRoOHAupO0cJfpIp/gx
+	+o5TFWzb45jQsG9QTMx2TwBfLeca2zi39oRSyzD2dDpkOntSz4aOEivUO9h7p9ixOmcOx8phbfH
+	aw8SMvBBJfjJmxbgOB6tKKAXCysSo9Xp3feafd6FJ/1FYv4abE+1SuFDNdOt6vzOQSHrri+/9bZ
+	R9oENy6aO9em5UFecbfMGVM1W7eRcGfpMiFfYRrtlwLpkGPg65TXUjwYlq4qIrMZLDrnXc8Tc4p
+	jTN4ijlRWB7zIgjB/YtSXxJWyIqLUYeh+8IJWdqW42ZPb6Kje2zw24AwLBA2rqLWba39HNZ/OSR
+	UldGQb5w4BwbG7x0tMGsgt7vz8t4bpvc3/22ojXuNzC2LCDlhdJ7QUBa+65J3TjKezrq+rwYer8
+	SwLGIVeCJrhGHAE3+BSZWxV2stU0ytUg1i6oRYkXBEbx2FY369C95i7Ez4VcnEbI4tHHCRzfRn+
+	WZ41PMKwxjwDadONaiuMJuwmS5py+D7QlP3ZmH21WpdSSSKybbrseEbBAAXlO6chyxdcaABBDL0
+	0rtLzbg95dpYsm60K0ClMqFSBrutQ6EZ8Bagj6+t3J/IkOdEDed68Exejg==
+X-Received: by 2002:aa7:8503:0:b0:8dc:aeb3:6819 with SMTP id d2e1a72fcca58-8dcaeb36922mr2429512b3a.38.1796322898170;
+        Thu, 03 Dec 2026 10:34:58 -0800 (PST)
+Return-Path: <bbnpreetsingh@gmail.com>
+Received: from localhost.localdomain ([65.7.19.138])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f571sm23830146b3a.34.2026.12.03.10.34.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 10:34:57 -0800 (PST)
+From: Babanpreet Singh <bbnpreetsingh@gmail.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Wenwen Fu <wenwfu@qti.qualcomm.com>
-Subject: [meta-oe][PATCH] zram: trigger udev after initializing swap
-Date: Thu,  3 Dec 2026 23:41:50 +0800
-Message-ID: <20261203154150.1530040-1-wenwfu@qti.qualcomm.com>
+Cc: Khem Raj <raj.khem@gmail.com>,
+	Babanpreet Singh <bbnpreetsingh@gmail.com>
+Subject: [meta-oe][PATCH] ptest-pgxs.bbclass: read the tests from a subdirectory
+Date: Thu,  3 Dec 2026 18:34:56 +0000
+Message-ID: <20261203183457.7-1-bbnpreetsingh@gmail.com>
 X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-GUID: gPSJu5U0C6i6eyPoydMNMwF8SCII3bIm
-X-Proofpoint-ORIG-GUID: gPSJu5U0C6i6eyPoydMNMwF8SCII3bIm
-X-Authority-Analysis: v=2.4 cv=ZsJ4uN7G c=1 sm=1 tr=0 ts=6b118dc3 cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8 a=Z7_6aoLpncAiSz-8LikA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA2MiBTYWx0ZWRfX1Om3GyQ0rh/J
- HaHrCGSYiLiY7hrse110KgWOwsWmFuwC/MMS4wyKKpPhC1BamyFZw37blr1YUb1fEFMEaZJ+YKI
- olNjIkadknmWuymqfVEptLkfhwSXmk3beXOj4yQEnKhEMnncJ9zs/jtx1taFFWuEpYyp0F68SyP
- 2IFqrQ5FHgTm6BNSQ7s3wsz7tevyNNuT0+waock9MS6/yl21p3TBpQ81rFv024nCB5oPr69QeyM
- gJiGGO1VloeSoLpGVlTpEIIociLj4LtFAF9KVR+eJ/lnu7h/7i+7J6jdgLky1gGTZpywvleLY1P
- nZtGq4iQkoGgSu0VXb7ZOENJbeenjZm4iDDiTNezyEwO1ft07ydbV+AGqV0CPHLdltFFYY0PmBt
- jFliF7j0cK8RoIkgcRrFGOU/xZNHTV7LoakEbOC7rwsqvaEERFoOeyUaokS/LGssj4FVrsoCmH3
- SbtVx+5nHC5OLtwHDGg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA2MiBTYWx0ZWRfX7akrY+2qTl3E
- iML4+hk1jQ2/CXjC2sM9iT1jvB6uwKs5lp6u2J5SHBY+EZhgaTEeXqldaWJ1JWVGwzegcWsT1AP
- TP7ltZ9cqHeFc2+OjmiKDF87GiXKu0E=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_04,2026-12-03_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 spamscore=0 adultscore=0 malwarescore=0 bulkscore=0
- clxscore=1011 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612030062
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 17:07:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133987
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 18:35:05 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133988
 Content-Type: text/plain; charset="utf-8"
 
-When zram is initialized before real-root coldplug, systemd may still
-wait for udev to discover the device before activating swap. The initial
-capacity change from zero does not emit a change event. Trigger one
-after zram-swap-init completes so udev can process the initialized
-device earlier. Ignore trigger failures to retain the coldplug fallback.
+Some extensions keep their regression tests in a subdirectory with its
+own Makefile. PTEST_PGXS_DIR lets the recipe name that subdirectory.
 
-On rb3gen2-core-kit, median times after real-root PID1 startup decreased
-from 2.66 s to 1.71 s for zram device readiness and from 2.68 s to 1.78
-s for swap activation in alternating warm boots.
-
-AI-Generated: Uses Codex (GPT-6)
-Signed-off-by: Wenwen Fu <wenwfu@qti.qualcomm.com>
+Signed-off-by: Babanpreet Singh <bbnpreetsingh@gmail.com>
 ---
- meta-oe/recipes-extended/zram/zram/zram-swap.service | 2 ++
- meta-oe/recipes-extended/zram/zram_0.2.bb            | 5 +++--
- 2 files changed, 5 insertions(+), 2 deletions(-)
+A pg-repack recipe that uses this will follow once this is merged.
 
-diff --git a/meta-oe/recipes-extended/zram/zram/zram-swap.service b/meta-oe/recipes-extended/zram/zram/zram-swap.service
-index a4dc9514e6..502a560ab6 100644
---- a/meta-oe/recipes-extended/zram/zram/zram-swap.service
-+++ b/meta-oe/recipes-extended/zram/zram/zram-swap.service
-@@ -7,4 +7,6 @@ Type=oneshot
- RemainAfterExit=yes
- TimeoutStartSec=30sec
- ExecStart=@LIBEXECDIR@/zram-swap-init /dev/zram0
-+# Trigger device discovery after the swap signature is written.
-+ExecStartPost=-@BASE_BINDIR@/udevadm trigger --action=change /sys/block/zram0
- ExecStop=@LIBEXECDIR@/zram-swap-deinit /dev/zram0
-diff --git a/meta-oe/recipes-extended/zram/zram_0.2.bb b/meta-oe/recipes-extended/zram/zram_0.2.bb
-index 2c894c0230..458d145bfa 100644
---- a/meta-oe/recipes-extended/zram/zram_0.2.bb
-+++ b/meta-oe/recipes-extended/zram/zram_0.2.bb
-@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
- inherit update-rc.d systemd
- 
- RDEPENDS:${PN} = "kmod util-linux-swaponoff \
--    ${@bb.utils.contains('DISTRO_FEATURES','systemd','util-linux-zramctl','',d)}"
-+    ${@bb.utils.contains('DISTRO_FEATURES','systemd','util-linux-zramctl udev','',d)}"
- RRECOMMENDS:${PN} = "kernel-module-zram"
- 
- 
-@@ -32,7 +32,8 @@ do_install () {
-         install -m 0755 ${UNPACKDIR}/zram-swap-deinit ${D}${libexecdir}
-         install -d ${D}${systemd_unitdir}/system
-         install -m 0644 ${UNPACKDIR}/zram-swap.service ${D}${systemd_unitdir}/system/zram-swap.service
--        sed -i -e "s,@LIBEXECDIR@,${libexecdir},g" ${D}${systemd_unitdir}/system/zram-swap.service
-+        sed -i -e "s,@LIBEXECDIR@,${libexecdir},g" \
-+            -e "s,@BASE_BINDIR@,${base_bindir},g" ${D}${systemd_unitdir}/system/zram-swap.service
-         install -m 0644 ${UNPACKDIR}/dev-zram0.swap ${D}${systemd_unitdir}/system/dev-zram0.swap
-     fi
- }
+ meta-oe/classes/ptest-pgxs.bbclass | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-base-commit: 914fca8c896edcde152e8a77661840130bbcc517
+diff --git a/meta-oe/classes/ptest-pgxs.bbclass b/meta-oe/classes/ptest-pgxs.bbclass
+index 8e1eda3602..fd2832085a 100644
+--- a/meta-oe/classes/ptest-pgxs.bbclass
++++ b/meta-oe/classes/ptest-pgxs.bbclass
+@@ -17,6 +17,8 @@ inherit pgxs ptest
+ 
+ PTEST_PGXS_CONF ?= ""
+ PTEST_PGXS_CONF[doc] = "Extra postgresql.conf lines for the test server, separated by \\n."
++PTEST_PGXS_DIR ?= "."
++PTEST_PGXS_DIR[doc] = "Directory, relative to ${S}, whose Makefile lists the regression tests."
+ 
+ do_install_ptest() {
+ 	cat > ${T}/ptest-pgxs.mk << 'EOF'
+@@ -24,7 +26,7 @@ ptest-pgxs-vars:
+ 	@echo "REGRESS=$(REGRESS)"
+ 	@echo "REGRESS_OPTS=$(REGRESS_OPTS)"
+ EOF
+-	vars=$(oe_runmake -s -C ${B} -f Makefile -f ${T}/ptest-pgxs.mk ptest-pgxs-vars)
++	vars=$(oe_runmake -s -C ${B}/${PTEST_PGXS_DIR} -f Makefile -f ${T}/ptest-pgxs.mk ptest-pgxs-vars)
+ 	regress=$(echo "$vars" | sed -n 's/^REGRESS=//p')
+ 	conf=""
+ 	opts=""
+@@ -47,17 +49,17 @@ EOF
+ 
+ 	install -d ${D}${PTEST_PATH}/tests/$inputdir
+ 	for d in sql expected input output data; do
+-		if [ -d ${S}/$inputdir/$d ]; then
+-			cp -r ${S}/$inputdir/$d ${D}${PTEST_PATH}/tests/$inputdir/
++		if [ -d ${S}/${PTEST_PGXS_DIR}/$inputdir/$d ]; then
++			cp -r ${S}/${PTEST_PGXS_DIR}/$inputdir/$d ${D}${PTEST_PATH}/tests/$inputdir/
+ 		fi
+ 	done
+ 	for s in $schedules; do
+-		install -m 0644 ${S}/$s ${D}${PTEST_PATH}/tests/
++		install -m 0644 ${S}/${PTEST_PGXS_DIR}/$s ${D}${PTEST_PATH}/tests/
+ 	done
+ 
+ 	: > ${D}${PTEST_PATH}/tests/ptest.conf
+-	if [ -n "$conf" ] && [ -f ${S}/$conf ]; then
+-		cat ${S}/$conf >> ${D}${PTEST_PATH}/tests/ptest.conf
++	if [ -n "$conf" ] && [ -f ${S}/${PTEST_PGXS_DIR}/$conf ]; then
++		cat ${S}/${PTEST_PGXS_DIR}/$conf >> ${D}${PTEST_PATH}/tests/ptest.conf
+ 	fi
+ 	if [ -n "${PTEST_PGXS_CONF}" ]; then
+ 		printf '%b\n' "${PTEST_PGXS_CONF}" >> ${D}${PTEST_PATH}/tests/ptest.conf
 -- 
 2.43.0
 
