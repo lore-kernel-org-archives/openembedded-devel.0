@@ -1,65 +1,65 @@
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9385.1796284326126021133
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.9282.1796284332060882368
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 02 Dec 2026 23:52:06 -0800
+ Wed, 02 Dec 2026 23:52:12 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=JuLyjv6g;
- spf=pass (domain: gmail.com, ip: 209.85.214.173, mailfrom: raj.khem@gmail.com)
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f0414c1062so84566195ad.2
-        for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 23:52:06 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=kMXXttM8;
+ spf=pass (domain: gmail.com, ip: 209.85.216.50, mailfrom: raj.khem@gmail.com)
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so5192602a91.3
+        for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 23:52:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796284325; x=1796889125; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796284331; x=1796889131; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pYOFFzUievM2ocFrRVOX+Q6kWNmAckpK4ceJb3om7yI=;
-        b=JuLyjv6geg8d7QkUy0vFWneO8dUlBiolo7EYUsxf8Mvw+owbKckInnwzap6HVRDc0k
-         lkUC0EnJ1M82kiA4rBAQJqe5CwSccFA1jemDnYp0Jf7SLVFjnkz9sO2QvPwE2X2Z9ZGB
-         LmyPfnqOi4VKnJViILh7YpoJ/ASDjBok4cRG239m29dQ3JTQV59ksbciZaukhz4iYT5f
-         XE1wtWYStR7TduXUlv4lJ1w0YpLlVlcfFUeWO4RRQXPXJp1wpqK8UtdPR+EKGJkjUN7O
-         urkK9hfUuUT6jvNget+i9L82egjOqOkuohYYxUoJI7iw52V8XRCy1dgAzotXuT2qVvDL
-         cUFA==
+        bh=eTMEaPbNm/TC4iRX1L12u+LB4Nv6dqFXBJAk/NLw1VY=;
+        b=kMXXttM8oL3e87AvyOJf06JEsobxHqNM86cdrDUCCLJQ27vk2X2UNf5UNG/yV7D6Jg
+         6zLuwpcJ6hunnvccr3U14ptous3rUEz8NWMLmAlLazd2arrqM8PJqthctysP8+f0rjO2
+         Yl4CnHj9GxmUcquFinKokXbMZYZKXcnLcE77E7xYgptTi3koU7MyTzYg1P2FIwpFay27
+         fOAY3UcZ1H0/nCzAT9SRi7KLVvQuCJMz6SYbcc6OyWBHV0ADvtRy3rfW0arTOWq6Yera
+         1CAHf/at3EsMi9lZjIccoDu8iYM0Hw1ZBH0rVAWqTBXXXsih++ZvQwe6OWqES3LRdl/F
+         UGpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796284325; x=1796889125;
+        d=1e100.net; s=20260707; t=1796284331; x=1796889131;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pYOFFzUievM2ocFrRVOX+Q6kWNmAckpK4ceJb3om7yI=;
-        b=yqXKQEbOvc36A9ygR4r+YL7wvUa7veW87QEUJPpBv2/OCBYrPhhZasgBlrrmqLqosq
-         AL6S9DOn7Ryn0dQcZah+YjqTe0ltImNmBBLuObShZ6CogQUbRTtvUXST4VV8096p+x5L
-         MVZFpCh8mK5swwRtbhAVRIyKxcwvcNUuBxM6eZIN2w62OKc5RcMHIzYEbJ0RRoEf7mKF
-         1zP4zGzVUg37AP7Yqyf4hFHS9KoHF1GGu13skJkeFhJXgBKnwS0K8o7XnJ4kUtzWbaIN
-         s9pB2uYs2yBw17cYThLSD2X+paJ2eM5IbBoejRaq9D+Hidp4D3wOt6bGrNv8QFRX2x9Z
-         ROTQ==
-X-Gm-Message-State: APuU4Z+rl15ydMcNaaa7U8C1epgXeyZIaGAkNRKUBvYxDI5mXKQWzrMC
-	7nBaXyiyNhPFCbgP5Rvv5OWxRoav9zlWXLDc3f3QOBbQdcdcFntCYCZj3oW4uMx2
-X-Gm-Gg: AZFdTZefXd6IApXMehiWff2prckNni7no88HO5XLrIQKf9wxrDx7Ex5hL9vzzT7blah
-	N3VpXkp/OKH3BKru5PbBQ0hh30KDC3Knjgd4/z9JPlkOd9uKe2ALujfSoLZgba6I0NBYC/H673p
-	eCfHIL8xZzsxVN9DNF/55xvItCrVCySsTyqe/4uyHsn7696O41D4TiQG77IqAjogVDkAKcQEFrV
-	SUBmI6SKV5lGY1WakmNoX2m0+YxmTXvblzrVdBINgkRAoLMJYbKoeIPa3CnLqMTYsdKdTLS8WYy
-	+/B/AcaxBfsT9uqutfLVpAxwXdpoWRws1Dzdc5u7trRhlcKK8BkWZdWmledmjYYCKS6Y4hHOsvs
-	uh34ZrcaS6ISAvsvNN83oeeR0Hfc1qE3GZbKo2JQW4d0zdDnROkQJKxohcinQYRFpHpWMY25W7C
-	ZjPJOEaWih0NWc2elcvaeH/PtsL+zPFLuJv0dQeCNyXs5JFN/TxGmEGDctsqpdqwfYIACKifOae
-	oya6jM8hF6uiUgFeuJ3eToPkPirH46F8pVIkSROOBbt0kfgQOKdIchrD/QvAKM7mnLumub8q8zD
-	DEITb6wK4Fy/7D0BF4tkeDwdjsDDCi+TsmLEHUHBoAl4MmCQLQaidUy+LJzWWOXWfA9pY7PssWG
-	/9ZhVRKqZm7EfAIKUqkAM5OB+tGVz2x1b6el/Z7aDyGmeXI5DkM3umAvTRK4LZubh/kxI/Oe6m/
-	/JCqE0awIC27Ic9pJIfMzSRpf0zbYP7lbHfZmSJLfG/0CbCQl0T0AYP7zKvT5fkOdZwaPwcycD4
-	wl/MhR8MKGLHDDXhoulJhKt0Z9D4w9CQV/Nl/p3Q+2UNrq0qERaEgIo+eSMkjiesPexcgM4lao8
-	Qe2D
-X-Received: by 2002:a17:90a:ec88:b0:3b1:3e7a:6d8e with SMTP id 98e67ed59e1d1-3b41c8e0c73mr37932254a91.10.1796284325428;
-        Wed, 02 Dec 2026 23:52:05 -0800 (PST)
+        bh=eTMEaPbNm/TC4iRX1L12u+LB4Nv6dqFXBJAk/NLw1VY=;
+        b=RQnFGvM8C+4YRmmkR7tRECCOnYDt6Hh2bJt4aoeewZYTlGVeYySuIedeBVArUvgzgn
+         3/RBqrga4J1QBLnsuDHokDmr6X3KQuuSycu5QYQz2J6xFL+9bMzdeodSbKKMz7pMYxyw
+         F7+0b6sTzUyEyIXLh+6EORoWSmg3ezIX7enAlOc+n2WWNuEQAJ0o87ozy2CBcRfv2xU1
+         CJsC05xaT1QAYtcKCKOWIuCZlaOitBSNmEkB83yfV0Hri1lAgGpZxVIogfEc8OXc86Kz
+         vYmG46egJKyQPUYNTvJW0G//WMc6BmByGgFaxcrypa8VCjotbKlEMrzdn6S/UroFiK9O
+         KTAw==
+X-Gm-Message-State: APuU4Z8Z2dPUDUnSlBZ7gkIDnKMfR4PNbIrNfhtvTdpfKv3e0Ccmi5be
+	vHP+11Usn5mdzZ6pfrJWx01DVnspnb8slGGS059/l11PljwIXsHyGfZTA6Dy+0gJ
+X-Gm-Gg: AZFdTZekj1y8W9WYswGGXwsgGibpoAH7wMWqiwgKIWgVTy8628R/q8UxlGMl3nCXFh8
+	FZoItXU9BxI3V17xv4BJEUnSIS2/yne6ZHH4JCt51uShJXzgN0Bvk7xvsaQ8Y512HVBVW37aSOl
+	lI5tpRpZSrSr8OKkjtf99ZHWhbvYVjneHRuJhCSQu/o0Np47HDuuZLmEzHCurNCdimfLyL1gVUA
+	lWraKewRN4c4/hjEsbM0wx29+XAFP7LP6Inn3cWUpw5AUCn+7FILq9gG/ySJvw8rQuwChamPjmp
+	LjYNsnivG3Hb67qLNyH+45GhJKt3mv8Sz5eyEAkStT3sTwfCupsdZIyy1af1bKuKJyUto7qcHGn
+	SkEJYrGl273vXHBb6lH30nhczXWp20yXw9Bb8pllHkWfRPAjK6iZ+gaIhYhmlPJBEDKLbYaKNJt
+	TidmzbgmXt1XY7JNtiCZrZTlXT1hd6rLSTXRJQN1mt1LWnsH5kimQADsDf686MOw/h1v/5MjK/z
+	dWTbNCt0lhtFRRjx+Fu+XHXLixKFZQipNwROgWFZry5Q/O/leewmv2S39OYaCA/mdc5qnLRFqw2
+	J+PUTgl7JHOOULGJhM7QN1Scz88NtwNYilaTFRYDT8l40i1oqAyxQPnAFaYjz501y3HiBE7NAS3
+	T/+sqcd5FKjvtSxQInbIxCrchhua87V1wycL6NITVxYFhF7xi9ojadDexU9o4Vphf9BnLhA5uMm
+	KVrDrpDDAlzwZ4zUtN8eWSOtUFI6wk7oOy+tLPIWIanoGXAw8hZ5NKSXCpNMgBJGfZvneI22wpA
+	I/QC2zaVdoI1QFyAkL94G2TEhfD4es3lWnCmqj7alpwVFdpIZpBUtj/1vHyY5eBQeE91fWyLThl
+	913F
+X-Received: by 2002:a17:90b:48d0:b0:3b3:b5b8:1f43 with SMTP id 98e67ed59e1d1-3b41c97115amr47630619a91.62.1796284331441;
+        Wed, 02 Dec 2026 23:52:11 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b2156c2sm30558208a91.0.2026.12.02.23.52.04
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b2156c2sm30558208a91.0.2026.12.02.23.52.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 23:52:04 -0800 (PST)
+        Wed, 02 Dec 2026 23:52:10 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 01/13] bpftool-native: Upgrade 7.3.6 -> 7.3.7
-Date: Wed,  2 Dec 2026 23:51:49 -0800
-Message-ID: <20261203075202.3404502-2-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 07/13] libsdl3-mixer: Upgrade 3.2.4 -> 3.2.6
+Date: Wed,  2 Dec 2026 23:51:55 -0800
+Message-ID: <20261203075202.3404502-8-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203075202.3404502-1-khem.raj@oss.qualcomm.com>
 References: <20261203075202.3404502-1-khem.raj@oss.qualcomm.com>
@@ -67,45 +67,48 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 07:52:15 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133865
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133871
 Content-Type: text/plain; charset="utf-8"
 
-Linux 7.3.7 stable update. It does not touch tools/bpf/bpftool,
-tools/lib/bpf or tools/include; the BPF changes are kernel side
-(verifier, hashtab, arena, stackmap and cgroup fixes), so bpftool
-itself is unchanged.
+Stable bugfix release:
 
-Add UPSTREAM_CHECK_REGEX to match only the release tarballs on the
-kernel.org front page, so the mainline -rc snapshot tarball listed
-there is not picked up.
+- Lock tracks while mixing them, fixing potential multi-threaded races
+- Fixed an array index bug in MIX_SetTrack3DPosition()
+- WAV/AIFF: fix a stack overflow in FetchXLaw() and undefined behaviour
+  when shifting negative values
+- Fixed 32-bit timidity output; timidity license files corrected to
+  LGPL/Artistic (timidity is only built with the fluidsynth
+  PACKAGECONFIG, which enables MIDI)
+- Synced bundled dr_flac, dr_mp3 and stb_vorbis decoders; bumped
+  vendored libxmp, libgme and mpg123
+- Upstream now notes that the library is only intended for use with
+  trusted content
+
+Add UPSTREAM_CHECK_GITTAGREGEX so that only release-X.Y.Z tags are
+considered (prerelease-* tags also contain "release-").
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../{bpftool-native_7.3.6.bb => bpftool-native_7.3.7.bb}       | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
- rename meta-oe/recipes-kernel/bpftool/{bpftool-native_7.3.6.bb => bpftool-native_7.3.7.bb} (87%)
+ .../{libsdl3-mixer_3.2.4.bb => libsdl3-mixer_3.2.6.bb}        | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+ rename meta-oe/recipes-graphics/libsdl3/{libsdl3-mixer_3.2.4.bb => libsdl3-mixer_3.2.6.bb} (93%)
 
-diff --git a/meta-oe/recipes-kernel/bpftool/bpftool-native_7.3.6.bb b/meta-oe/recipes-kernel/bpftool/bpftool-native_7.3.7.bb
-similarity index 87%
-rename from meta-oe/recipes-kernel/bpftool/bpftool-native_7.3.6.bb
-rename to meta-oe/recipes-kernel/bpftool/bpftool-native_7.3.7.bb
-index b03db77111..61a3b1207f 100644
---- a/meta-oe/recipes-kernel/bpftool/bpftool-native_7.3.6.bb
-+++ b/meta-oe/recipes-kernel/bpftool/bpftool-native_7.3.7.bb
-@@ -4,13 +4,14 @@ of eBPF programs and maps."
- LICENSE = "GPL-2.0-only"
- LIC_FILES_CHKSUM = "file://COPYING;md5=6bc538ed5bd9a7fc9398086aedcd7e46"
- UPSTREAM_CHECK_URI = "https://www.kernel.org/"
-+UPSTREAM_CHECK_REGEX = "linux-(?P<pver>\d+(\.\d+)+)\.tar\.xz"
+diff --git a/meta-oe/recipes-graphics/libsdl3/libsdl3-mixer_3.2.4.bb b/meta-oe/recipes-graphics/libsdl3/libsdl3-mixer_3.2.6.bb
+similarity index 93%
+rename from meta-oe/recipes-graphics/libsdl3/libsdl3-mixer_3.2.4.bb
+rename to meta-oe/recipes-graphics/libsdl3/libsdl3-mixer_3.2.6.bb
+index 10df37632c..b039f00ee5 100644
+--- a/meta-oe/recipes-graphics/libsdl3/libsdl3-mixer_3.2.4.bb
++++ b/meta-oe/recipes-graphics/libsdl3/libsdl3-mixer_3.2.6.bb
+@@ -5,7 +5,9 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=df8f4d887d3997f6e9cf81bb7f43dbf7"
+ DEPENDS = "libsdl3"
  
- DEPENDS = "binutils-native elfutils-native"
+ SRC_URI = "git://github.com/libsdl-org/SDL_mixer.git;protocol=https;branch=release-3.2.x;tag=release-${PV}"
+-SRCREV = "72a81869b45e249e8e67102db4e98dd2441f05a1"
++SRCREV = "53390b72d605efddbd7385e6fcfcef592e9d82c0"
++
++UPSTREAM_CHECK_GITTAGREGEX = "^release-(?P<pver>\d+(\.\d+)+)$"
  
- inherit native bash-completion
- 
- SRC_URI = "${KERNELORG_MIRROR}/linux/kernel/v${@d.getVar('PV').split('.')[0]}.x/linux-${PV}.tar.xz"
--SRC_URI[sha256sum] = "8183d475a76a0faffa92d6cd500af421f589dfd0300a0f1060bb875e11d45723"
-+SRC_URI[sha256sum] = "c4cbb90c12f90d59e49320b9ab0b5e7b7de0c15dd56ede5bc0c81ba16b30e59d"
- 
- S = "${UNPACKDIR}/linux-${PV}"
+ inherit cmake pkgconfig
  
