@@ -1,62 +1,62 @@
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.11617.1796296550770457583
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11822.1796296556661397763
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 03:15:50 -0800
+ Thu, 03 Dec 2026 03:15:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=FIDUu1nU;
- spf=pass (domain: gmail.com, ip: 209.85.215.171, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cddc597d062so8418363a12.3
-        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:15:50 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=oqei1l/z;
+ spf=pass (domain: gmail.com, ip: 209.85.215.173, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso8521356a12.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:15:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296550; x=1796901350; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796296556; x=1796901356; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QnAc0FTxwZBvzSWL48k6CkZwugzqs18NNjtfI9xZDPI=;
-        b=FIDUu1nUBYFdvhWMZWIW0qAokITqDpVaJJD0Z3RvI1YXJ6DvPytm4txY41Ciygk89s
-         l77ulvHAM3wSC8RbccJJQicMyJgw2IdnKiExY7MO2hdKX6VrJtaBVB00gkYC1Jae/K3B
-         /dBYJyYbLRLSPr3WfBgYspf8cSwYYQrS3hvYouRTso4DkGFcKemb3DIrmOjAfJ0JmDwR
-         dL+67/N4JgzWG32MnoZe7NQJiRxbLMnhai/fQOnxapV7ATOqIwYBZams1ONX2ffFVB5+
-         yy7ISwh7beUgMzSAUJmGBdniJcGOEGYyyUbFr2CXuP5duzuaZvsmMaP13HQK8e9oJETw
-         ak6w==
+        bh=umhIY20smnDsbSdCSM6fjIu/4yp6KJJLHKlDZVmN4XY=;
+        b=oqei1l/z7QwpLiCU1d+/NeVpJKWiTQcWgRGi9UI2FfwG+JYxC0hpdxEAcufis6vLAM
+         f0qZJnIvLHLJ/gkaQDqzw0BXMjbkrSF8/enORJ5eInz2Q8MoIOBoKxoQqxzXxeXxDjxP
+         9/4ubTUzQl2QGHk/JyNnD2XneSfgzP0qZijCXx6KNBJQxuf+c8y50P7porrRqnXx2yZU
+         f9zY8BqYcofHOrSDeBYjnOMOp813HQO5urQz6M1/4KkCWYNY7AFl9qLeznxGLJOKuxGt
+         OsyOG7s6gaGNYkImsh/xvSAcNZi/9WGVgLN0WRooBKk5Fpma/nj4DAKQ5ElHqMqMVc5B
+         F+qQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296550; x=1796901350;
+        d=1e100.net; s=20260707; t=1796296556; x=1796901356;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QnAc0FTxwZBvzSWL48k6CkZwugzqs18NNjtfI9xZDPI=;
-        b=jG9v8KVACn8wuZMuDnttAFA0PRzS6atJJxaU1lEBrPabYpZosgVcdE7/6ziwIGFG0E
-         MKDJGdA5uezd51dQM37hkwTIiKzLI4IWk68ILCnliktnI90WHWM6YrHMsaA3jvoX5zpn
-         ohWFrOTzxL8+HQCx7EBD0sIKIdmhb4I6KaF9BiKWe0uaCwHAKvwlzaMrTVwolX7O9NGy
-         kLQFaHzr8TZCt4n9Ktcj6TCpppeBAN6i0t/g637ae9uno4uvply15TaeJCr73GhzSfhA
-         B/Ax5GWSUZciICg4au64033xRos/BMelxOFeOD6DJElxE9gm7tpy6sAmNrPSh6VxR8X8
-         STGA==
-X-Gm-Message-State: APuU4Z+ObauIPVP9S3mJcaTQcBFGSd987oLc2U7ovmGnsH54mQkAZGJz
-	huoHTE7weoUZXxKJ+0xteLKEl2rUtEK1KxSISND6gKekeAe9UufVeggTVJ3D1syo
-X-Gm-Gg: AZFdTZdYfqDp4+XWM8V8ptXw4G9DyZOaVU3xPgzlUsh7dpgj0phhUK240cZhxXfL9mQ
-	/PmkhoxpOR8351fI+BovrSfa+Akd/040RgOoXSK2Nqo40knsfj6nKcndDWgm3gmxQMdv+FckyeD
-	ZhnncMe5tO+GIY0iOCVjLs4XKyoxGCDNrd2B1w+GQI4Fku4KY8qjA/V/0vaWrbygXAq8UmMWsFr
-	pUcu7LkTaLr/jFm4TqndWBJIERikJgQDYzYtbOg1AOExayov0s3RITF2fpmA29Af78LY2XSgolS
-	MZLpkvLA08JvwGsELlB1sxIzqBaHu3JIvBu1+UDr8y97OtK85Z82LdBIB98BQ2pDJCa5vwVu8d5
-	rY+shcX1e8XRFQi7pwfZbgkpmtJKJAyyHYeHjMdKDfpI1PdezKSSPFIXowHYbxK3xzeEXZ9IXl+
-	Mu2tBBsKDm9+7i7yVzSAtwJdbH92gxGzs31hcdqKATcF0WPByjWn6zYVh7C598ui8GjLm9zPIYq
-	mj1BmaZv5jC98/Fol3uwuRsTK5tdPgc5DeAOTyDl2trArUARQylBWbFNXhws4ewko1pNIqv0UYu
-	lz/g5x+lO3ygY8p3NrD+cQEnGsbNCSlRIu9FbNcq4XdeZeHIreyrUCiejymvInc9ftTOPIEgxAM
-	w+MzPYh5X/OFZpl4KsnKYww==
-X-Received: by 2002:a17:90b:17cd:b0:3ac:6fcf:91d2 with SMTP id 98e67ed59e1d1-3b41c8fe3d1mr46584330a91.19.1796296550136;
-        Thu, 03 Dec 2026 03:15:50 -0800 (PST)
+        bh=umhIY20smnDsbSdCSM6fjIu/4yp6KJJLHKlDZVmN4XY=;
+        b=wkNdZ+LgmpjpFOwNez2Hu/hcY7YnB1NQ16nd8QDSCqbz359Sw9Bjy/d1wHTwhEwaXn
+         tb0/csszuvebS9unzyZ6PTIZfwgBc1TvYD/LJ9sNfh+FHYohzqHGwjBzTR1g+7Hp2m5a
+         vH0zFCEu/AN+xa3kiHVUp3JvE4OoDKR8tbOcW32OPzdS/5auxSgc4DbvlDAtkaQTVTYY
+         eyR/r4jQcTxoNOEtDEyJZao+uqCAsqeuPI8KQrJqMLt1xVh7UKjdihFOyc8Uj4TSZmJ+
+         UjXilS9xo47UNj7qxlCOhxe1cKMGl3DCzHPz3n9/WY4tzrDSse0iXjRheLWhaPU79kQ0
+         hFsg==
+X-Gm-Message-State: APuU4Z/jXdAb8cvMDaE4/0g7DoMAYlKNGBFRzzj2kyee+6gU1P5cu+3G
+	lGbvgqZWv7EZs3jHpakEEd13/nzhcEijb76kmNb3Zjn4dTa/XoDpwwc6YqSK07Ar
+X-Gm-Gg: AZFdTZeFjgUM+yXkxCQq8NDnrU6yiyKrr586xhm6rJSPRptrR1dnJByd9HqewviR5kw
+	4NrErSwMJQl2EbhBNHqDjhiO2e49WNHbApBTET3AbsF5krylfGkLv+y1kl7zG4xz7SlolNkJ+Qd
+	SFctg52XAUYDonNjTKUcLwWglI0/kzSVNvGdT3PcLjRj98BVGEK3X7DSLnc0UBbjmShciNj5JpD
+	7jrAMGTKdN82JiYmQCASCKm5c4QXw+Ar7QK8zx6mynzX2h+iQLHXQRpYt1gy5l1sn4dkkTwd2pZ
+	NF5Kt5WJ5e+XwOzxtG+img8VCDbttsWzuhkGUwVfEIHNpj+qpy3YF3x1VJuGFJAX5rxYCZxsP0N
+	0Kdp8uQdpwVOu1gdOtlQdyRtiFWzt5gd1jxNIQnGM4JrRBF0RslxfmU2dklg4bvab3FwYyX2vrW
+	rGpYtYhXeULEhwCLZOFwQl6hR+6JyWtrIvD5fOhBOA0nKr61VTkTOmubOIrRn0gdi5akgw+0XHY
+	qg32a/Ako+cYfgPDWT4aq/dgu6B/YvNezyS4jZGh1GXpOv3rTQax3TEiUXo57EBWQM+Mg8f2tN8
+	AL+24AHL9PlPYJQokwLKukHhVjbu+d/Liz2PJRVC0yU0JbpeZ4VDdiEX/kPFF36vAeEhd0uGYDR
+	gzM5oLFA1Z02e7G3c2Ij/5qnp
+X-Received: by 2002:a17:90b:1802:b0:3b4:e19:e127 with SMTP id 98e67ed59e1d1-3b41cb5009emr43023969a91.63.1796296556072;
+        Thu, 03 Dec 2026 03:15:56 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.15.47
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.15.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:15:49 -0800 (PST)
+        Thu, 03 Dec 2026 03:15:55 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
 	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-oe][blacksail][PATCH 30/95] libgpiod: Drop FILES for nonexistent gpiosim-dev package
-Date: Fri,  4 Dec 2026 00:13:01 +1300
-Message-ID: <20261203111406.4182597-30-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-oe][blacksail][PATCH 32/95] libmikmod: upgrade 3.3.16 -> 3.3.17
+Date: Fri,  4 Dec 2026 00:13:03 +1300
+Message-ID: <20261203111406.4182597-32-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
 References: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
@@ -64,31 +64,40 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 11:15:58 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133920
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133922
 Content-Type: text/plain; charset="utf-8"
 
 From: Khem Raj <khem.raj@oss.qualcomm.com>
 
-${PN}-gpiosim-dev is not in PACKAGES, gpiosim.h is packaged in
-${PN}-dev by the default FILES.
+Security fixes for crafted module files:
+- mmcmp depacker: heap buffer overflow writes
+- xpk depacker: out-of-bounds reads
+- 669, asylum and mtm loaders: out-of-bounds reads
+- unimod v5 loader: out-of-bounds writes and an uninitialized pointer
+  free
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit 6100c146ff0da405dcda4b1357ae888bbcb8ca6f)
+(cherry picked from commit 0f1f1196f24fa998e8cccafce17b19627cf1ab53)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb | 1 -
- 1 file changed, 1 deletion(-)
+ .../mikmod/{libmikmod_3.3.16.bb => libmikmod_3.3.17.bb}         | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-multimedia/mikmod/{libmikmod_3.3.16.bb => libmikmod_3.3.17.bb} (90%)
 
-diff --git a/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb b/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
-index 524a40c822..eb1c454f8c 100644
---- a/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
-+++ b/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
-@@ -59,7 +59,6 @@ PACKAGES =+ " \
+diff --git a/meta-oe/recipes-multimedia/mikmod/libmikmod_3.3.16.bb b/meta-oe/recipes-multimedia/mikmod/libmikmod_3.3.17.bb
+similarity index 90%
+rename from meta-oe/recipes-multimedia/mikmod/libmikmod_3.3.16.bb
+rename to meta-oe/recipes-multimedia/mikmod/libmikmod_3.3.17.bb
+index 54e92721a8..91e1c61434 100644
+--- a/meta-oe/recipes-multimedia/mikmod/libmikmod_3.3.16.bb
++++ b/meta-oe/recipes-multimedia/mikmod/libmikmod_3.3.17.bb
+@@ -8,7 +8,7 @@ DEPENDS = "alsa-lib texinfo"
+ SRC_URI = "\
+     ${SOURCEFORGE_MIRROR}/project/mikmod/${BPN}/${PV}/${BPN}-${PV}.tar.gz \
  "
- FILES:${PN}-tools += "${bindir}/gpionotify"
- FILES:${PN}-gpiosim += "${libdir}/libgpiosim.so.*"
--FILES:${PN}-gpiosim-dev += "${includedir}/gpiosim.h"
- FILES:${PN}-glib += " \
-     ${libdir}/libgpiod-glib.so.* \
-     ${libdir}/girepository-1.0/* \
+-SRC_URI[sha256sum] = "7b24e41468b0dfe7fae1104ae6a0d7c52e04a65e1851b268c7074e4d06685a53"
++SRC_URI[sha256sum] = "5bc13934eea726d6a8d6494ddce76b5a56a0388c1439bc48b857e384b164726b"
+ UPSTREAM_CHECK_URI = "https://sourceforge.net/projects/mikmod/files/libmikmod/"
+ UPSTREAM_CHECK_REGEX = "/(?P<pver>\d+(\.\d+)+)/"
+ 
