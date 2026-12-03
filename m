@@ -1,65 +1,65 @@
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.9269.1796284319421378732
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.9271.1796284320495058778
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 02 Dec 2026 23:51:59 -0800
+ Wed, 02 Dec 2026 23:52:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=vDecqBc5;
- spf=pass (domain: gmail.com, ip: 209.85.216.41, mailfrom: raj.khem@gmail.com)
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so6794760a91.2
-        for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 23:51:59 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=mfUURwwN;
+ spf=pass (domain: gmail.com, ip: 209.85.215.176, mailfrom: raj.khem@gmail.com)
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cdb75699c7cso5433020a12.2
+        for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 23:52:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796284319; x=1796889119; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796284320; x=1796889120; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RK1Zf6qsnVCOjoidhrZFHJGaiBvJpqf4vn6WUo0ZvOQ=;
-        b=vDecqBc5cAM5elw59Be7JnWb3gxFMPX/3xH9vSAzYpUZDyneNVxRra6bNrQN/um0Me
-         xHCgKiA/HPjVNWtW4JpmEVcCRqxgLngILQkGOVDblnGXR8cugz5tsQ1CIsOwAWa0HaH/
-         NXfpeSxZzM5k2NNqKQXMx/NWCWrNrV8BX6dxunaENYlTwAliUBEiLjmHBjy2M6CRL/1E
-         +HwGeBcEFI1yFwxK1//i1+y9wqeu0BikAzw5awjnUHqZE4RPjSoOr2OQB1OT3FmlN5dl
-         kCtpuOE8fVxlY+oLZNd5opfg5IHua9ghlfxKPJ3Z1zlhr4hBmYX2RhKbQDefs8zyxbdq
-         Qm/g==
+        bh=8z/2xiwDiUS/oX1bFe/d8UD52pPXrc9wGevXx3et4ms=;
+        b=mfUURwwN7o9y0JyC0szTscdLZjBwvy3CgBPMTDvzuqBVoQlrwV5tfAwcWnoXQW7Xa6
+         D7U34Lq11dST8cFDEwWsoJ0dxO1MKQoaIjD8YY2aiJTVgB4JefymLJD8PtLCHi9zuCy0
+         TaMrXeUH28TuHGV1cBLhwAQho/FITOrQ95qNUfsbOF+YYz5pBZFDsWQlP3GDIGQ8sKva
+         HR9pq27o2JgCRIstBXH8OZyqcnspwfv4CXSyAe7g7ykN4hhpl/IeRE9UlURAIx1HgL3g
+         2zXkulCpjfezr0ZJH00IUD3s0HIoYr9W2D2eazLT8H0jHdTz19ZNKoU07a/SCQzyR3SW
+         YwWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796284319; x=1796889119;
+        d=1e100.net; s=20260707; t=1796284320; x=1796889120;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RK1Zf6qsnVCOjoidhrZFHJGaiBvJpqf4vn6WUo0ZvOQ=;
-        b=u4vbaX0X+SeVE3TdAPHQE3FCRAZ8FF7xmLnCA9tyANxoz+Qb70ptkaro9lQS2MYa7n
-         49mpgy8I88DoGKpfgZpVJUqzGfmInC0AXdjqxQva+3X4kKfTVGYtHShX7/SImjBAXyGc
-         nJetgtSvhh8FRp4Z/NeUyAL3svxdn9qcS7HbwuRzVuOQrANZzaOG0cOu63Lq/luoFWmx
-         DvBPimQab/SJ61ghIIESGslLfVOYhINUg9OxH0vhjUBNe0uLdui2YOP/6c0Ja8A6DziL
-         5C9QvDv50WjgCSPUj+mHBgJtRderoTwxeKGsoaY7wiwizigpQ8Vcc+u9V1GfSniNFUY9
-         WUNQ==
-X-Gm-Message-State: APuU4Z9oinRjLo6mnXseGK+CRpaMq/oiz+3xQ8o9gWA4HMGuMjRDzlyn
-	SP8OSEYMgt+mO7relzVi/PCvrSfKMY1u6IjrUCpnv2UebCcMg7qK4r0rwb8G5Wyn
-X-Gm-Gg: AZFdTZesCNS729w4bXWiC0XzxtfpE4u2b/bs2LSHtwp9Kss11VILuzWrBGOy+Hjr7l/
-	NGGyCvEaToNDA6urkz/KhhuUGr5Qyza+DO+MSYRTWyorRvwbInfP3LZYGrSPL9gXri01FGc4URT
-	7IALmdYsYNHVcsMFNlvc28lKAXcWL5s9lwTs2Mx+WcirPjpTnu8HcxJMyVroplxzo7QgHFe9sR0
-	ghnN5hWQkNB/mxAjuFl6A3MSSrWhvSCODzjJBH090j53iTk2ifxUgJWUg8eVwMbdm7Zt6I47I3r
-	geW00Bm2mPnlq9ImPgTAsKLY2j2ORISIIbZLKoyc9/Gr3had48e46mm6QdFMrgoUXijdmx1i72o
-	+nqZhVN4F/ylJLq87uBICG+RFZ/JRRA+Tog9ktc0XsV2AcXTxZoENkUILGrhje35qzJDDEhfki2
-	G4BqLhpM2YWzD5X9H+iipXrbvEYyuOA6FAqy+zesnVJmfVYoDLYhW0lR4wcQp7ibLyyg7W9gsem
-	418gC4uZXyL0ylz2g4AvrzxbvOLR/YfE5V97CYl82vaeaTD1IgRwYtrFz1r8Y0BEiAeVQ7IzK/O
-	hRSHie2nzDy2/ADQhCfPlIA7F9QA3YkfoYG5yynpn3EqhdD9OpQgzxrNvO96hWmyoWyjoFg+tka
-	km57j3Smyi8K9H+2Lvc149bXvPMmO8e3ssosK1k7yIksik+k8c0k2YtFsIAYsri85hUGFX670Ve
-	9K1tBmRtg2jNDHtJ9QACbtTBFJnG7xuQQuMjwZQ5lxXO8tlDGuUO9i1JZVTHFQ4taQFtzyXN2HV
-	Sl0S9w+QLNTdzMqFB1OW8OHtdc6ItFOjsy/SrU6rY1C6CpccJUCRI2oxp5UMSB0ltC2HmBpTHXx
-	jERr
-X-Received: by 2002:a17:90b:248e:b0:3b5:9a2:c8ab with SMTP id 98e67ed59e1d1-3b509a2c972mr19618052a91.67.1796284318699;
-        Wed, 02 Dec 2026 23:51:58 -0800 (PST)
+        bh=8z/2xiwDiUS/oX1bFe/d8UD52pPXrc9wGevXx3et4ms=;
+        b=gfdvvntu6CcdhBDQkQj2PKs/TPRSHxDYDO0z4Awbt3XuNIMsg2u0U+y2yPbKOWY9xx
+         V5cheZj5XWwB2iVYwIKky8eNeiPX3o0EsCZwoCNgcr9BlvybJeS4UwpbY1/zBr6Qkh7f
+         sWgmBwu7G9+BjXv+8ZoEfmQNk9ZH5TPN7E0KkjeptigL29yrOYdOXpus4NB0PfRYdsRc
+         jFA/2Je7QL80v6FaRdAd9/A8PUj9Gkbyy/hL/YWv9OOEwmn14yBUDo/YLJUighZUU6x9
+         PmuXyr+s+CB6X6rqk/tZJ4ohmdpmc7lYdD/ZfPeUWTE+wxoJHtBRdXI4eL2XGiDNJGYa
+         N07Q==
+X-Gm-Message-State: APuU4Z+uPn9DGkgg6Cr7dJ8vUwCnuBQ7DG1ufGuoBa0y9cmIa/w7JGkg
+	JO3eOmnHwLumSBbyX++AiJSZ9dDZ6a10jKU9AWbVO8H2BPsVtBKwSQEc6xCGSdHY
+X-Gm-Gg: AZFdTZe3HMMOYUXyUXIB43QttgWacvq4WV5xjwWeRgWtr53ohmwvlv1z25HS7GqWbsx
+	wJObnWan/Mr815VfwsIAOmQT6lah+4XKEKn/mLRCWyF7HzMkpX1RrOtfG0de9lPg5i8KdTYLE9H
+	326KrG8NtcCrykEBFSXScPc4OC6oucYhN1uR/4AMOQtCvZdsJtXCA7Upxd0kZFyyMneDJtrGn47
+	EpJEFq2cY+z/OKeVYhVFlDwXlaX1ctrsV8qWJJEKaGf3lhSOc3Hx0Q5ndGqFpsXYCSLecgEj7S2
+	a71qMdG8qLMaKUKOlNmFkQlg2RTHKjRye+V8F31tlWQJ5AYpvVB1yIM8/kFXqMkHPo1M/ICg6tY
+	t1T/X84JtRHVipqc7IGSPeN8xyNDB8npKC1eSyO/9u3sNXKQUFsUdXJwlMnMGn7bCfHecKkFu1K
+	kSWGYqAfZdYdT551H8t3TB+FhygeD+GRD5EqVLndHWx2ZQHXQm957GKSjI8O+Db7sqaWhOGxPD+
+	8KSqLK6NYBANy6NLeqGgYssze4zX+V6bUb4BWNZJXuQEJhM6irb/hwx0tRZExE5HPoVHnJIuUgi
+	CAeyzAetqNi4F1zCTV1e1ZRhgoh6HDaXzhc2zgP848/gDbecBZZuhaHQucMyYkx/OOoCV7Vd2QG
+	bsgmO21v8BMWCHaRRoc9In7bclVPU8DVti19lkf+pWxfgugcaX+1psRHHKFzfTJk9c/XUE4uqq3
+	cviZrHR9n7H2TteETw4Bu3B6wBSM/PCnHNWPQEeghioIV4YE1rv7g2ZGBaynn4y6enTPbVhM/bd
+	Cbd79Tj0+m69eASh5iVOfOzNBk2ynz7muKXoEYIaZndbAbJ7EJnq0ZPH1HZGHGPy7/OQ8vtH0wm
+	LYfv
+X-Received: by 2002:a17:90a:ec88:b0:3b3:b0f4:1bed with SMTP id 98e67ed59e1d1-3b41c8d4855mr40797069a91.19.1796284319741;
+        Wed, 02 Dec 2026 23:51:59 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7996864sm3055198a91.14.2026.12.02.23.51.57
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7996864sm3055198a91.14.2026.12.02.23.51.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 23:51:57 -0800 (PST)
+        Wed, 02 Dec 2026 23:51:59 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 6/9] python3-msm: Upgrade 0.8.8 -> 0.9.0
-Date: Wed,  2 Dec 2026 23:51:47 -0800
-Message-ID: <20261203075150.3403376-7-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 7/9] python3-pystemd: Upgrade 0.15.3 -> 0.16.0
+Date: Wed,  2 Dec 2026 23:51:48 -0800
+Message-ID: <20261203075150.3403376-8-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203075150.3403376-1-khem.raj@oss.qualcomm.com>
 References: <20261203075150.3403376-1-khem.raj@oss.qualcomm.com>
@@ -67,92 +67,66 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 07:52:05 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133860
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133861
 Content-Type: text/plain; charset="utf-8"
 
-- Skills are now installed in the XDG data directory
-  ($XDG_DATA_HOME/mycroft/skills, i.e. ~/.local/share/mycroft/skills)
-  instead of /opt/mycroft/skills; MycroftSkillsManager gains an
-  old_skills_dir argument used to move skills from the old location.
-- The skills repo checkout moves to the XDG data directory as well and
-  the --repo-cache command line option is removed.
-- System packages are only installed through pako when a skill lists
-  some, and pip is run from PATH without the sudo fallback.
+Behaviour changes:
+- DbusMessage.get_path()/get_interface()/get_member()/get_destination()/
+  get_sender() return None for a missing header field (they used to
+  crash the interpreter); get_interface() no longer returns the path.
+- Using a closed DBus raises DBusError instead of corrupting memory;
+  sd-bus errors while building a message and unbalanced '(' in
+  signatures now raise.
+- DBus.match_signal no longer sets a metadata attribute on the callback
+  and keeps the callback alive.
 
-New runtime dependency pyxdg (the pyxdg recipe in meta-oe), added to
-RDEPENDS.
+Fixes and features:
+- Fix pystemd.run(wait=True/wait_for_activation=True) hanging forever,
+  and missing unit state changes with several queued signals.
+- Fix pystemd.futures on Python 3.14+ (no fork start method), with
+  User= on systemd >= 255, and leaking units/namespace fds.
+- Fix Unit.SetProperties raising NotImplementedError and
+  Manager.StartTransientUnit/SetUnitProperties shifting their arguments
+  when called on the object.
+- Fix leaked D-Bus messages, errors and file descriptors on failed
+  calls; buses are freed when garbage collected.
+- Add fd store helpers (daemon.notify(fds=), listen_fds_with_names,
+  store_fd(s)), delegate= for pystemd.run, utils.ns.join_namespaces
+  and many unit properties to KNOWN_UNIT_SIGNATURES.
+- Ship py.typed with stubs updated to systemd 259, and a PyInstaller
+  hook.
 
-The 0.9.0 sdist is broken: setup.py reads requirements/requirements.txt
-and requirements/tests.txt, which MANIFEST.in does not ship. Add a patch
-listing the runtime requirements inline.
+The build no longer requires wheel (setuptools >= 70.1), so drop
+python3-wheel-native from DEPENDS. Add python3-psutil to RDEPENDS: it is
+in install_requires and imported by pystemd.futures, but was missing.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...read-requirements-files-missing-from.patch | 30 +++++++++++++++++++
- ...hon3-msm_0.8.8.bb => python3-msm_0.9.0.bb} |  4 ++-
- 2 files changed, 33 insertions(+), 1 deletion(-)
- create mode 100644 meta-python/recipes-devtools/python/python3-msm/0001-setup.py-Do-not-read-requirements-files-missing-from.patch
- rename meta-python/recipes-devtools/python/{python3-msm_0.8.8.bb => python3-msm_0.9.0.bb} (76%)
+ .../{python3-pystemd_0.15.3.bb => python3-pystemd_0.16.0.bb} | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+ rename meta-python/recipes-devtools/python/{python3-pystemd_0.15.3.bb => python3-pystemd_0.16.0.bb} (79%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-msm/0001-setup.py-Do-not-read-requirements-files-missing-from.patch b/meta-python/recipes-devtools/python/python3-msm/0001-setup.py-Do-not-read-requirements-files-missing-from.patch
-new file mode 100644
-index 0000000000..3105ab8bc2
---- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-msm/0001-setup.py-Do-not-read-requirements-files-missing-from.patch
-@@ -0,0 +1,30 @@
-+From: Khem Raj <khem.raj@oss.qualcomm.com>
-+Date: Tue, 1 Dec 2026 23:10:00 -0800
-+Subject: [PATCH] setup.py: Do not read requirements files missing from the sdist
-+
-+setup.py reads requirements/requirements.txt and requirements/tests.txt,
-+but MANIFEST.in only includes LICENSE, so the msm 0.9.0 sdist does not
-+ship them and the build fails with FileNotFoundError. List the runtime
-+requirements inline and drop tests_require.
-+
-+Upstream-Status: Inactive-Upstream [lastcommit: 2022-02-01 lastrelease: 2021-05-20]
-+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-+---
-+ setup.py | 6 ++++--
-+ 1 file changed, 4 insertions(+), 2 deletions(-)
-+
-+--- a/setup.py
-++++ b/setup.py
-+@@ -41,8 +41,10 @@
-+     name='msm',
-+     version='0.9.0',
-+     packages=['msm'],
-+-    install_requires=required('requirements/requirements.txt'),
-+-    tests_require=required('requirements/tests.txt'),
-++    install_requires=[
-++        'GitPython', 'fasteners', 'lazy', 'pako', 'pyxdg', 'pyyaml',
-++        'requests'
-++    ],
-+     python_requires='>=3.6',
-+     url='https://github.com/MycroftAI/mycroft-skills-manager',
-+     license='Apache-2.0',
-diff --git a/meta-python/recipes-devtools/python/python3-msm_0.8.8.bb b/meta-python/recipes-devtools/python/python3-msm_0.9.0.bb
-similarity index 76%
-rename from meta-python/recipes-devtools/python/python3-msm_0.8.8.bb
-rename to meta-python/recipes-devtools/python/python3-msm_0.9.0.bb
-index a3bbd5d1a1..380dcc45a8 100644
---- a/meta-python/recipes-devtools/python/python3-msm_0.8.8.bb
-+++ b/meta-python/recipes-devtools/python/python3-msm_0.9.0.bb
-@@ -3,7 +3,8 @@ HOMEPAGE = "https://github.com/MycroftAI/mycroft-skills-manager"
- LICENSE = "Apache-2.0"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=e23fadd6ceef8c618fc1c65191d846fa"
+diff --git a/meta-python/recipes-devtools/python/python3-pystemd_0.15.3.bb b/meta-python/recipes-devtools/python/python3-pystemd_0.16.0.bb
+similarity index 79%
+rename from meta-python/recipes-devtools/python/python3-pystemd_0.15.3.bb
+rename to meta-python/recipes-devtools/python/python3-pystemd_0.16.0.bb
+index 9aec45aeeb..e8abba884f 100644
+--- a/meta-python/recipes-devtools/python/python3-pystemd_0.15.3.bb
++++ b/meta-python/recipes-devtools/python/python3-pystemd_0.16.0.bb
+@@ -2,12 +2,13 @@ SUMMARY = "Python bindings for interacting with systemd over DBus"
+ LICENSE = "LGPL-2.1-only"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=4fbd65380cdd255951079008b364516c"
  
--SRC_URI[sha256sum] = "a502aee54917cd394217b31c977a1ba3d9541a0120e0a045c49fd77b328e4a29"
-+SRC_URI += "file://0001-setup.py-Do-not-read-requirements-files-missing-from.patch"
-+SRC_URI[sha256sum] = "3fbed593800aa669f0af2f01edfc3b54de46e995e0bdf03c5ea3693bdeab8735"
+-SRC_URI[sha256sum] = "3533f6d287a1ffe39dbfffcf2f547454bb8ef7a169ac6a24e81f446ddb258802"
++SRC_URI[sha256sum] = "35309ed1935edb00e0e9aa1c38553fac7c0126eeb36cecd8179b6d837d7cf1b3"
  
- inherit pypi setuptools3
- 
-@@ -19,6 +20,7 @@ RDEPENDS:${PN} += " \
-     python3-pako \
-     python3-pyyaml \
-     python3-requests \
-+    pyxdg \
- "
- 
- do_install:append() {
+-DEPENDS = "python3-wheel-native systemd"
++DEPENDS = "systemd"
+ RDEPENDS:${PN} += "\
+     python3-xml \
+     python3-lxml \
++    python3-psutil \
+     python3-pprint \
+     python3-core \
+     python3-shell \
