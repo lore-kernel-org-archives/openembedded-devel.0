@@ -1,111 +1,172 @@
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9389.1796284331061897160
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9391.1796284336548538951
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 02 Dec 2026 23:52:11 -0800
+ Wed, 02 Dec 2026 23:52:16 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=wr/7RLa7;
- spf=pass (domain: gmail.com, ip: 209.85.216.44, mailfrom: raj.khem@gmail.com)
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b5489c6b26so2907341a91.2
-        for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 23:52:11 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=ZWZ0afiI;
+ spf=pass (domain: gmail.com, ip: 209.85.216.41, mailfrom: raj.khem@gmail.com)
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so509624a91.1
+        for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 23:52:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796284330; x=1796889130; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796284336; x=1796889136; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J14T1UEbniXp58BAe53geFXUq8aTO80Fu9n8StXtr1A=;
-        b=wr/7RLa7ZmCklBQSbTYw5pTRmtPO+CW/bKpYzUEPglh8Z+OA4+6VE+D6xHpjXwj5wU
-         MgVXZxp5hnGx0AMbFctLpUl0DjLzK3LYwt2AZPyyKOkSWMhrYJsESu1TJgbrYlpcjM4Q
-         WQNcVszM89woD0h8lAKwOThXLldIWjeGgYZZJ0gLwVxEsXtLYG1mcJmu9hwgOoVZorJW
-         lBycs4DnG+kMLi8OLQCxwh2I1eRh3vUMAucEDABSXs9Qfc3032PAWUJA7kcNPGP1x+0W
-         uTNBiGzB4laj5KpXUbHUSgVOAzIgTprBBJIkzJEKlbbrt+NlS3GhgqsDoKUGLVz3KzmY
-         /AJw==
+        bh=uYPWGbKvD2xjrv+kqSO84s1YV1IfsRlPrCymZv19+iE=;
+        b=ZWZ0afiI0V1E+DibtN2aD5DILDSU0E1ultZLPc4+m4OCY+4D+VHxWnu0/qM2ObuAy+
+         EEVma5J+0ZosA9FKt5gBDrnbSmPkdmKaceqMobTFWzuefVSAOSNXQpRifQZMLDTDsonu
+         Sl60sUpLmXeAPsUm9QiooRF5LVNWTujxovlOXX/GoGxWsrn0cHXNdPyoaTRDKtdClz5g
+         idPvPTXWsAeEOvxNcxxgQKvBKbj0pPTdDXugWy0ePtXijBqpg9IXOW1DozGjvFRoyomy
+         tVU5d+aDuyf9l4+uwLCVDKS+tL/qrXpi1aegFT4zo+Mr3VpToRuWDtuGErYbEBGM980h
+         MYbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796284330; x=1796889130;
+        d=1e100.net; s=20260707; t=1796284336; x=1796889136;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J14T1UEbniXp58BAe53geFXUq8aTO80Fu9n8StXtr1A=;
-        b=sf3dqNSIv+gOrZUlQlfMF5aB8KehboonrQgCyRlB+WHyixGG5AIks85mrhzC2E30YA
-         RIeGqb+eFaVhYw9f0RWSQVZaF0romaEXA6oNK466xJZGQRiVj9t1sV8hzv3Lz6XRFGOG
-         IaKPE/T10RU+ykVWaQAfoXd1zRRp0RcDQYTmXrJtMnnfi1HFxav+KDPbGsBXklEOmyka
-         GM5knAH7FcIyMXxzYjBJj0FnwdPegw+71mpo317K/Ak6EaqSDArY3T71474QTzOLYcSW
-         IA8eEycCq18qmW0NZggekVIrVfoz9mfxKew+rb5WvjCh2mVVLNL0hsxDiQIWeBIlarRD
-         XJxQ==
-X-Gm-Message-State: APuU4Z+RP/9nOhXhZeXDBxTabwi9ovuKxg88uwwib5XcBmzJ+1tLejJm
-	elM1H+YVrKx+6qeUFaFM1hrXMwTHWTFPV/teqvj0DUxnlhgqQYXRlOyMOvEPpGmV
-X-Gm-Gg: AZFdTZft2ENBd3h+o5Jsh4sKDxVqHNtg5l5ZCxAhPEXSaSQ3bu7bTRorXbPcKlM04LL
-	rSp3OAp4ypKDeRgKN2is+CT0BdiliKNxcWqxrziaRGsM/rP1tVYmItzM/uH8CBgFMJSrKrDSYEJ
-	cB6hKAmseudp3Esb4GQyGQCdtaJSJdtzFYwY6AcB8LT0+CkE55Bl7G2CdtzoEDxcWWyIZOjP9K2
-	WabIlwYXD8ETjh8Pn0ADaiBt404U/Xq+QU5dZByJXgFiMXTVgUqRvQx/XSuwET5zrh0EXA0Ley3
-	5vSPWPVZwVvM4s9WC/x0g823NKccP+o11CP2ZeWBRckTBzgGeg16suoWVZ+zYPvgcueg3lFlSgW
-	7izG89wIAh2fH7klIUyZbZPsuNBqQWehSAQrk8cZB6d8U+AlmH3nzhrUiIKhK//r1JY4gQj6k3x
-	14MuT+dizvYrFJL6z+NWVhQdkjd2XYoWRBfmLhHk8M9uM9teRa7bl58ut6FEf2zoBZTo2RRkIQy
-	0leGwD173eAnvPeWi/qrpwmkS18MPmOvd1OOfpX8fKZLT8zPiSZ0vCAZruKjMSa9PNBhGQt+MXz
-	t9ETmhTmmyNvYZ76Cu7RCUeKEZFaeo+i3ntE5Sm37MTUx7Yfzv7Wvhqu7E3GanD9158F/I/I2Sa
-	LuYxXnU1++487QgfxFUzKMKUcwbT16HRrXPqIyuZ5NaROQX68f+mtKLQUDpZSk6CaS5PKo1JAMR
-	TrdZ4aRfxq8s0jKYNax2km+1KOJRZmuw2/fZsTDf5rJ3iC45EYJbTFh0+VhVXuO0R1CK+JavECp
-	ivHSETZTKTfcNSMYkKzzxkZDpVgmFepZG9S+KmyK3M2X3XmIVSmtXzrnSk7wfOxRKY+1AuStOYw
-	F0FC
-X-Received: by 2002:a17:90b:17cd:b0:3b0:99f8:eba8 with SMTP id 98e67ed59e1d1-3b41c97c45emr44932928a91.66.1796284330370;
-        Wed, 02 Dec 2026 23:52:10 -0800 (PST)
+        bh=uYPWGbKvD2xjrv+kqSO84s1YV1IfsRlPrCymZv19+iE=;
+        b=p3WftJILk2i1nAIgdJQd0bLoFz/v54qfN84ATXj6WEKtY4LIjzo9DGQvyQKWuygDjT
+         NsxdqsFP/NNTcKLEERVkGCnCS2CnnkkQNqcovIcyQ4amGFAEGRVN0l8dX3nO2pXQGrAf
+         9PuIMurWjRi3mttwgIlVsb01W/BJOfJ+5m3AemnpTlsFM1LMww8j14usxP5LARgKaOSX
+         IKWxYA5UuHotDZef03YMFOv44b0soLbPTKF9Rt9qB+FostC2ibC7YyGYTFr9A78Agv9y
+         XN2xVpuE4v0SN6PQpehQSwtIxi97aMuMDV5EWXoOgighVGS2MJ8/PK5P7NU/7DiXevRg
+         7nyg==
+X-Gm-Message-State: APuU4Z82khgaEd3h8RPWfS86cvql5gT9AQPE0pZwmVNu+iMglE2+2X9k
+	JzsCo4Az643sHrcj7oRBSLLB5NAPbNxNbr/HNaOmSYRSJDh8c+o97TQ0g5oXKZEx
+X-Gm-Gg: AZFdTZdQu8wjy3Rrq1n6K9+Ua78QEy0AGj5jt4B5Kz/ICfu6dvHgixzIi9NONJl/2Sa
+	TviPAhm0a1YDFaQ31A77wjlz3D4z1zOfmARlFnLrgduIa2qjTr5i9nJKiZTgQPEYE4TYtnA48+w
+	8QpzeF/cwrJWakg/4tl0P6OO7BDn3uFqOsro5pB0UrtmM5IWxqr+KEZ5Rbbk6+oLaXYqnGvaoY5
+	7NiuiQUbjbmn+eMNYhT+S1ExCJzBdMhndCUmj5qcwfMyg/kksXe/IIVh81vvMo/3mtRXVMhUsAM
+	PIaMWotvV7uhiMh/jCIXV/TZOIecnOUshuKgrZ8yCx9kHrfyd1wUfVZX2Qr13tuCZ9hsd3SOHWR
+	X4uBRSzbrImoP2+wCYSx7o4MOjvUyA4J53P0ClU02tHKmKqyYLvD5fC4hP6/iGO+uzolvXqplPB
+	Q9IPbRSN7RM5jA88avHMMuZ5dEjB2WzSxjjQy/U4MaXanN6MlROsN85OXG9RjykFPU1hGdqLJD3
+	2CYyhm74Lnr4pi48sTNarMcaeKsZ9CZmpsrELTz1MGmwdRIB74gkDlr/Saj4u6qfvGu0dEcgapQ
+	OEzwuWn539d9OMUrhoKvs7aP8sOspcq9Auody4Do8X0NN6dd32EuVmwkOtjR4mxrwY8qKGT6It9
+	3Ebq8fyuiKlezqzaCbDH3MHSQ0TBHJOqKLUOXZRcmlxh0+S7VdTJicKwxBZRWj5MrlAd1jisqXq
+	/0I9Ub1DgSUey5BofdUwexFxBusnMcjWC8DGRqbkbs0BAK9JKpojpgZdcRUrBCjRP7+WRo55eST
+	SsXmewrBneAVbTSpy+aQyyX+OSVJwK2eK8fdR5iZAygjdH1JpKca6V6wR3JYpBNuzDBAV8WvPpd
+	QuK1
+X-Received: by 2002:a17:90b:4fc6:b0:3ae:3e9b:5265 with SMTP id 98e67ed59e1d1-3b5cb6ee7a7mr811076a91.26.1796284335803;
+        Wed, 02 Dec 2026 23:52:15 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b2156c2sm30558208a91.0.2026.12.02.23.52.09
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b2156c2sm30558208a91.0.2026.12.02.23.52.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 23:52:09 -0800 (PST)
+        Wed, 02 Dec 2026 23:52:15 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 06/13] libsdl3-image: Upgrade 3.4.8 -> 3.4.10
-Date: Wed,  2 Dec 2026 23:51:54 -0800
-Message-ID: <20261203075202.3404502-7-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 11/13] wtmpdb: Upgrade 0.76.0 -> 0.80.0
+Date: Wed,  2 Dec 2026 23:51:59 -0800
+Message-ID: <20261203075202.3404502-12-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203075202.3404502-1-khem.raj@oss.qualcomm.com>
 References: <20261203075202.3404502-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 07:52:16 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133870
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 07:52:17 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133875
 Content-Type: text/plain; charset="utf-8"
 
-Stable bugfix release:
+Bug-fix release:
+- pam_wtmpdb: fix pam_data usage
+- import: don't follow symlinks when importing wtmp files, handle
+  non NUL-terminated strings
+- rotate: don't delete data on a failed backup, create the backup file
+  atomically, require an argument for days
+- GetID (wtmpdbd varlink): check that the peer UID is 0
+- wtmpdbd.service: use DefaultDependencies=no
+- logout time is now always later than login time
 
-- Improved bounds checking when loading XCF files, fix a memory leak on
-  XCF load failure; fix a potential out of bounds read in the LBM loader
-  and improve LBM HAM image validation
-- Fixed loading 16-bit grayscale PNG files and grayscale PNG files with
-  less than 8 bits per pixel; handle tRNS and grayscale in animated PNG
-  frames
-- Upstream now notes that the library is only intended for use with
-  trusted content
+The wtmpdbd daemon option is now enabled by default and requires
+libsystemd >= 257, so the build fails without systemd in the sysroot.
+Add a systemd PACKAGECONFIG (default on with the systemd distro feature)
+that builds wtmpdbd plus soft-reboot detection and enables
+wtmpdbd.socket, and disables both otherwise.
 
-Add UPSTREAM_CHECK_GITTAGREGEX so that only release-X.Y.Z tags are
-considered (prerelease-* tags also contain "release-").
+Add UPSTREAM_CHECK_GITTAGREGEX to match only the vX.Y.Z release tags.
+
+Add a patch including <stdbool.h> in lib/basics.h: isempty() returns bool,
+which only builds with C23 compilers (GCC 15s default), not clang C17.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../{libsdl3-image_3.4.8.bb => libsdl3-image_3.4.10.bb}       | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
- rename meta-oe/recipes-graphics/libsdl3/{libsdl3-image_3.4.8.bb => libsdl3-image_3.4.10.bb} (81%)
+ ...-basics.h-Include-stdbool.h-for-bool.patch | 29 +++++++++++++++++++
+ .../{wtmpdb_0.76.0.bb => wtmpdb_0.80.0.bb}    | 10 +++++--
+ 2 files changed, 37 insertions(+), 2 deletions(-)
+ create mode 100644 meta-oe/recipes-extended/wtmpdb/wtmpdb/0001-basics.h-Include-stdbool.h-for-bool.patch
+ rename meta-oe/recipes-extended/wtmpdb/{wtmpdb_0.76.0.bb => wtmpdb_0.80.0.bb} (75%)
 
-diff --git a/meta-oe/recipes-graphics/libsdl3/libsdl3-image_3.4.8.bb b/meta-oe/recipes-graphics/libsdl3/libsdl3-image_3.4.10.bb
-similarity index 81%
-rename from meta-oe/recipes-graphics/libsdl3/libsdl3-image_3.4.8.bb
-rename to meta-oe/recipes-graphics/libsdl3/libsdl3-image_3.4.10.bb
-index 4dd1cf5447..aca72a73c2 100644
---- a/meta-oe/recipes-graphics/libsdl3/libsdl3-image_3.4.8.bb
-+++ b/meta-oe/recipes-graphics/libsdl3/libsdl3-image_3.4.10.bb
-@@ -7,7 +7,9 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=df8f4d887d3997f6e9cf81bb7f43dbf7"
- DEPENDS = "tiff zlib libpng jpeg libsdl3 libwebp libjxl"
- 
- SRC_URI = "git://github.com/libsdl-org/SDL_image.git;protocol=https;branch=release-3.4.x;tag=release-${PV}"
--SRCREV = "0891fc30428b518e7d018677bd6fa95c1a50f4c6"
-+SRCREV = "9c8724d8d375b5576571ab1da7dd4ae384406308"
+diff --git a/meta-oe/recipes-extended/wtmpdb/wtmpdb/0001-basics.h-Include-stdbool.h-for-bool.patch b/meta-oe/recipes-extended/wtmpdb/wtmpdb/0001-basics.h-Include-stdbool.h-for-bool.patch
+new file mode 100644
+index 0000000000..f602289a49
+--- /dev/null
++++ b/meta-oe/recipes-extended/wtmpdb/wtmpdb/0001-basics.h-Include-stdbool.h-for-bool.patch
+@@ -0,0 +1,29 @@
++From 59c00248b19eafc2e0632d0608c3d70c1488b8bf Mon Sep 17 00:00:00 2001
++From: Khem Raj <khem.raj@oss.qualcomm.com>
++Date: Tue, 1 Dec 2026 23:38:18 -0800
++Subject: [PATCH] basics.h: Include stdbool.h for bool
 +
-+UPSTREAM_CHECK_GITTAGREGEX = "^release-(?P<pver>\d+(\.\d+)+)$"
++isempty() returns bool, but basics.h does not include <stdbool.h>.
++That only builds where bool is a keyword (C23, e.g. GCC 15's default);
++with clang's default C17 it fails:
++
++  lib/basics.h:62:15: error: unknown type name 'bool'
++
++Upstream-Status: Pending
++Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
++---
++ lib/basics.h | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/lib/basics.h b/lib/basics.h
++index bb803a6..e03a17f 100644
++--- a/lib/basics.h
+++++ b/lib/basics.h
++@@ -3,6 +3,7 @@
++ #pragma once
++ 
++ #include <errno.h>
+++#include <stdbool.h>
++ #include <unistd.h>
++ 
++ #define _unused_ __attribute__((unused))
+diff --git a/meta-oe/recipes-extended/wtmpdb/wtmpdb_0.76.0.bb b/meta-oe/recipes-extended/wtmpdb/wtmpdb_0.80.0.bb
+similarity index 75%
+rename from meta-oe/recipes-extended/wtmpdb/wtmpdb_0.76.0.bb
+rename to meta-oe/recipes-extended/wtmpdb/wtmpdb_0.80.0.bb
+index 392ec0a452..7169b1eb95 100644
+--- a/meta-oe/recipes-extended/wtmpdb/wtmpdb_0.76.0.bb
++++ b/meta-oe/recipes-extended/wtmpdb/wtmpdb_0.80.0.bb
+@@ -5,19 +5,25 @@ LICENSE = "BSD-2-Clause"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=020090a00b69dd2af9ab82eb0003ea2c"
+ SECTION = "libs"
  
- EXTRA_OECMAKE += "-DSDLIMAGE_JXL=ON"
+-SRCREV = "89c0861f74e576c5ad0ec9f5302aa635a4e50dc6"
++SRCREV = "33fe03bad30243f588f588416e81acea9ca669db"
+ 
+ SRC_URI = "git://github.com/thkukuk/wtmpdb.git;branch=main;protocol=https;tag=v${PV} \
+            file://0001-pam_wtmpdb-Drop-pam_sm_chauthtok-from-the-version-sc.patch \
++           file://0001-basics.h-Include-stdbool.h-for-bool.patch \
+            "
+ 
++UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
+ 
+ inherit meson pkgconfig systemd features_check
+ 
+ DEPENDS += " ${@bb.utils.contains('DISTRO_FEATURES', 'pam', 'libpam', '', d)} sqlite3 "
+ REQUIRED_DISTRO_FEATURES = "pam"
+ 
+-SYSTEMD_SERVICE:${PN} = "wtmpdb-update-boot.service wtmpdb-rotate.service"
++PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'systemd', d)}"
++PACKAGECONFIG[systemd] = "-Dwtmpdbd=enabled -Dsystemd=enabled,-Dwtmpdbd=disabled -Dsystemd=disabled,systemd"
++
++SYSTEMD_SERVICE:${PN} = "wtmpdb-update-boot.service wtmpdb-rotate.service \
++    ${@bb.utils.contains('PACKAGECONFIG', 'systemd', 'wtmpdbd.socket', '', d)}"
+ 
+ EXTRA_OEMESON = " -Dpamlibdir=${base_libdir}/security"
  
