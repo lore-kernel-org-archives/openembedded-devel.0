@@ -1,62 +1,62 @@
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.11849.1796296632583615813
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.11648.1796296637466275096
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 03:17:12 -0800
+ Thu, 03 Dec 2026 03:17:17 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=j8srwy+y;
- spf=pass (domain: gmail.com, ip: 209.85.214.172, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f04fab527eso107121865ad.0
-        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:17:12 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=lpwgC4k6;
+ spf=pass (domain: gmail.com, ip: 209.85.216.42, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b487f44ee0so6823461a91.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:17:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296632; x=1796901432; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796296637; x=1796901437; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mmIX3zTiyM90k9SjiEQxK5EmywrvOOD5SfrSvFvaI7k=;
-        b=j8srwy+y14lRDZHoa+Hl0E9xL++1B90vCuHufYXbMF1SaQ2k9NJ6n0ZSh7z3MzKWmj
-         pSWHt+5VNckiM0BriQYY8c76UWIm1xZOzFYyev50qrpgbNc42Ns0u1ljyMwtbUw339fH
-         Jq68uVG3qa3a7iO9CT4dPhVqu1a6BpBck72scCmnZ/tDFKsCOmbffYMN9/XB/aLxr3eH
-         aKzYE6nc/3MbJ8zFZb2KvzNSMKLqvgYLGd2YHtTuGzu9LcX6cRCDM5/F9KVmWRnmNyl1
-         RKi5+hR/TFq1SAoRSymnWtIRhZo/2AQ3mhlouya8Sx56THq0a0aYhvexlB5wqosCzQGp
-         O+aQ==
+        bh=Ohdd6uK6OcnmgokPiu0IGoTOZKL9iFZWwdJfAUh92Hg=;
+        b=lpwgC4k65gwOkA8ibavhzeoDqSFkC5IpE524fsuuMvPJAEDgBwKFsGRW8sMFe+JAPn
+         3380eXqSBlU3byxaVu8k0dyFlPADkWJ/UkrQcVayh+NmpSU6s43ER5QwSX+Osl+3HL2W
+         h28eLNuOeFCmHDFBV1vAa0Dr9y/CWD+aar80D73Q6mbEvSpp9bsfa9M70j3BZ8zSncNs
+         CyaXRcAUteOLKus01oih195RZrJt/cZHEsDzrrIfPZmxpKZ7MsaLYgTA8WlwH+3ug9sK
+         qsHMQj8nq250nzX3dO+oJx2ZH7sD3VqGgV5v22HDQgjUS0eLAWjDfAnc1K1tgPMIXptE
+         6v9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296632; x=1796901432;
+        d=1e100.net; s=20260707; t=1796296637; x=1796901437;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mmIX3zTiyM90k9SjiEQxK5EmywrvOOD5SfrSvFvaI7k=;
-        b=dj2SzIoaJhqBcbuU46FGagMDLNq2RL6kCEdyKwqKCe3Oc+UK8m37nyRtf2qAFwSDNY
-         7n0h6wX6aB9rq0RzCFuiyZVK1G+z9ZCPdajA2v9CQXh5vAK4NuZQ57CeAeGcghmeLPLJ
-         yhHxP4Ue/+xfpszsR3tlzw7lTIMjSl6KHE7Pbh1qudXK35YV71LqSN0XqfJai/Bwnanz
-         5B7OgiW/XP37j2EZFjGKW7GphXKs94YGdFKZViynT7BBlNgDgUJVKElZaGD6jmwZKrYL
-         o9fL0Xysr+SHJflmRYss5NDN4HWg51HsymhgLCrgW/O+V/Yg5Dnw+ZrY8g33ZCPfzIjj
-         v14w==
-X-Gm-Message-State: APuU4Z+uEaImu4Q0KatHuhQpNxhe41Hrw3DYKESQY0DMuSLLBdX+h3gL
-	B/YIufGq6aPi2Y0UBpX+jsxtW0a0vwkJP+LPTQuh3EIlRdu6BU20YJf0bYcZVR60
-X-Gm-Gg: AZFdTZfCTBcFj/so22ncdTtS0Vos0Bq2UkC4sb7OUZCRDZFTusfZyYO+nDCmwcqJZ7d
-	+vHFO6VmJiKze38PfH9rbwEwMJ8y5vEMV4I2V0oXl0UwCd/80gS5K2rOt6TMH84hyi5MPQO/CG8
-	GsMX+fjrUMkCH98z8wq/7NJS8pGaFEJqb82YvjuJNlvEa7wWc+XpQeqNneWU4+gF6XiBaboVk1r
-	XbM/BVopTm1FyeBmFoQ5HZu3JlyVpI5XZU+pgmk3QmlmsmUwHZGY2Pozgit9UlOTScxl71img4p
-	dO4HG7mhtkZzfp16uuBJ9xKN/VpozjbNxnn6VK9uBcAIp4dCf8ivaUt2YXgPOUD9xViSsJvnOdr
-	DgQEeFB8ExzOFZ26NoSdfwqZFr1cZoC9krg7upSXhXR+wYb8GQiBG+F03/chtmcy3zgrxuzTDnu
-	yAagg1PCswYjgLnuvUVJ8TKl4nTC+efwBGHByZP7U8z9m2fsdjWgwTKrywUwuefVJhg10Kws3KL
-	vDrnbPieKo33xdDHMntg3xgBz0o7C16yPWxJWfAibqHKTcEBhJdiV0OA2c1LaqebmGfr9JDTJXb
-	fv8JZ2FBbA/K/kuEIcAhidSoKsWz0DMSbX/N9OQ3PLJlq9lkV74T/ySnDhtaMX1kWCJmB/96un8
-	n9s4djnfiq667z0x/K/6Aqw==
-X-Received: by 2002:a17:90b:3d4d:b0:3ac:95d7:2fa5 with SMTP id 98e67ed59e1d1-3b41c959e14mr43520528a91.44.1796296631568;
-        Thu, 03 Dec 2026 03:17:11 -0800 (PST)
+        bh=Ohdd6uK6OcnmgokPiu0IGoTOZKL9iFZWwdJfAUh92Hg=;
+        b=Ay6KhnqlK9qp3yZdW4beP/cWI6VWfA3EMxYjB+yaolxF2iXWLgHqyJtWelsSL3LDvx
+         PGBj9U0vBHwdIkLcyRu3DSw9bBslZg+3tLEa0IhB7v8ey7dkYCcXYx9/u09KM2nnCcQx
+         jNKtc9JipVTR70B65MGpnHh55b6jsKa6urlebaoLwweMgrGVf+Uy4xBDA/6lymW795fz
+         le2DFv1PJQhxwmrOvYe/ltq0kiVks5ae2qtZs4Gw7u7NuKIQOARQYW/1vFt4z6tzYjRZ
+         vzNqCHrD7yK/k2LxzFX44ROJD9jJROmq7c8gNGi8tWua6WoM5jl4VYcD60cD91DslEFN
+         hbSA==
+X-Gm-Message-State: APuU4Z/S/MZte9zQVNCrvDNN9Mlm+UFiFsE4ZjdV+UH/kB10lH9tC+I5
+	LC7RfcDe+U//yxDTK7dqnm6d9jM4vGjqfc7McTTPeDUGqfYkSggU0ksTh0vTs5o8
+X-Gm-Gg: AZFdTZfshC/Rd0irD64Ct/1Ab5nVPBDb5eUKhrNdPY1xnvO+6RjPmkJPNDha8m2unDJ
+	/A5aZeJecpQtJzc5I2Kx+6R5ig6RyW763AUV/+jR3rJxPX9UQpFY8f7q2TjcmT9mue951ul3a7x
+	znJ6JzMjkIXl/y0bTlQB1/EqxJWl/0qI4lY9IY4Io8GklYZm6FMrNFl3VPFseE0+ug/mnKp+Skz
+	l0jDQevwWbW2KXfYJ6qsjc0yeZZI/reTg4+XFfLRe8JyCVVaVeXJFSDKbtlAoYhdJJMv9iuUYuU
+	7f6nogE929iVAUYtNY7ClDp3ybE92z4vleLnSzAvnWKSBr9tunv6dK7Kc7Ih008mB3ct20AIE4U
+	D8iwMh5p+TMHVWf4MarIKzU38hrjg8pvtyLwLpw5iYuh+lbWJ96GacA4h4pj7KbSUSvJc3RvyU7
+	Q4AZ7qOop6sBWBUUSf/26RbkpqYryCjJqGOASiRLu88CzS2koSeJ/NZpoXEkoHqQ/IxY3Bepzzo
+	u0snbofnhABIRQCjhSkAjLqdPGnUQZcIFg4PrkiJUu8+eUZDTmOoG67hpicIpHD1Uv3ONnU2wjr
+	Ovpx+kL0II9TAKAy9ksVCEbxQJG7BwhIAl2Jf7QABYKx365ijOg5GJib8yRG84apWxpyeIEMON0
+	jRPDqmHgqOzQn0P2O7IlvYwkp
+X-Received: by 2002:a17:90b:1c08:b0:3b0:9deb:d990 with SMTP id 98e67ed59e1d1-3b41cafd549mr41938575a91.39.1796296636790;
+        Thu, 03 Dec 2026 03:17:16 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.17.09
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.17.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:17:11 -0800 (PST)
+        Thu, 03 Dec 2026 03:17:16 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
-	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-python][blacksail][PATCH 55/95] python3-send2trash: upgrade 2.1.0 -> 2.2.0
-Date: Fri,  4 Dec 2026 00:13:26 +1300
-Message-ID: <20261203111406.4182597-55-ankur.tyagi85@gmail.com>
+Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>,
+	Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: [oe][meta-python][blacksail][PATCH 56/95] python3-simpleeval: upgrade 1.0.7 -> 1.0.8
+Date: Fri,  4 Dec 2026 00:13:27 +1300
+Message-ID: <20261203111406.4182597-56-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
 References: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
@@ -64,76 +64,65 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 11:17:20 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133945
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133946
 Content-Type: text/plain; charset="utf-8"
 
-From: Khem Raj <khem.raj@oss.qualcomm.com>
+From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
-Drop tests/test_plat_mac.py from the ptest; it runs
-send2trash/mac/__init__.py from the source tree, which isn't installed.
+Changelog:
+https://github.com/danthedeckie/simpleeval/releases/tag/1.0.8
 
-License-Update: Line endings only.
+PTEST pass:
 
-Changes:
-- Security: fix path traversal on file restoration due to incorrect
-  path when trashing (CVE-2026-55788, GHSA-fgv9-r74r-hqmx).
-- Handle unavailable macOS version during backend selection.
-- Resolve symlinked home directories when choosing the trash device.
-- Improve legacy Windows error diagnostics; more Python 2 cleanup.
+root@qemux86-64:~# ptest-runner python3-simpleeval
+START: ptest-runner
+2026-10-16T03:38
+BEGIN: /usr/lib/python3-simpleeval/ptest
+...
+Testsuite summary
+# TOTAL: 164
+# PASS: 164
+# SKIP: 0
+# XFAIL: 0
+# FAIL: 0
+# XPASS: 0
+# ERROR: 0
+DURATION: 12
+END: /usr/lib/python3-simpleeval/ptest
+2026-10-16T03:38
+STOP: ptest-runner
+TOTAL: 1 FAIL: 0
 
-AI-Generated: Uses Claude Code
+Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit 8e0cfc7b50abb5103ad1ea1ef84cd636a7c0b677)
+(cherry picked from commit 0fd1d3c996c3bd1d8283deb0801e49d411b6a234)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../send2trash/python3-send2trash_2.1.0.bb    | 14 --------------
- .../send2trash/python3-send2trash_2.2.0.bb    | 19 +++++++++++++++++++
- 2 files changed, 19 insertions(+), 14 deletions(-)
- delete mode 100644 meta-python/recipes-extended/send2trash/python3-send2trash_2.1.0.bb
- create mode 100644 meta-python/recipes-extended/send2trash/python3-send2trash_2.2.0.bb
+ ...thon3-simpleeval_1.0.7.bb => python3-simpleeval_1.0.8.bb} | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+ rename meta-python/recipes-devtools/python/{python3-simpleeval_1.0.7.bb => python3-simpleeval_1.0.8.bb} (69%)
 
-diff --git a/meta-python/recipes-extended/send2trash/python3-send2trash_2.1.0.bb b/meta-python/recipes-extended/send2trash/python3-send2trash_2.1.0.bb
-deleted file mode 100644
-index f612e8137e..0000000000
---- a/meta-python/recipes-extended/send2trash/python3-send2trash_2.1.0.bb
-+++ /dev/null
-@@ -1,14 +0,0 @@
--SUMMARY = "Send file to trash natively under Mac OS X, Windows and Linux"
--LICENSE = "BSD-3-Clause"
--LIC_FILES_CHKSUM = "file://LICENSE;md5=a02659c2d5f4cc626e4dcf6504b865eb"
--
--inherit pypi python_setuptools_build_meta ptest-python-pytest
--
--SRC_URI += "file://run-ptest"
--SRC_URI[sha256sum] = "1c72b39f09457db3c05ce1d19158c2cbef4c32b8bedd02c155e49282b7ea7459"
--
--
--RDEPENDS:${PN} += "\
--    python3-io \
--    python3-datetime \
--"
-diff --git a/meta-python/recipes-extended/send2trash/python3-send2trash_2.2.0.bb b/meta-python/recipes-extended/send2trash/python3-send2trash_2.2.0.bb
-new file mode 100644
-index 0000000000..77ae719965
---- /dev/null
-+++ b/meta-python/recipes-extended/send2trash/python3-send2trash_2.2.0.bb
-@@ -0,0 +1,19 @@
-+SUMMARY = "Send file to trash natively under Mac OS X, Windows and Linux"
-+LICENSE = "BSD-3-Clause"
-+LIC_FILES_CHKSUM = "file://LICENSE;md5=05faa35ba1ca10b723f19d286c9d5237"
-+
-+inherit pypi python_setuptools_build_meta ptest-python-pytest
-+
-+SRC_URI += "file://run-ptest"
-+SRC_URI[sha256sum] = "e0ac412073f7984288908d9d8b8d13c82be69a615bb513d948fa2f053447970a"
-+
-+# the macOS backend selection tests run send2trash/mac/__init__.py from the
-+# source tree, which isn't installed
-+do_install_ptest:append() {
-+    rm -f ${D}${PTEST_PATH}/tests/test_plat_mac.py
-+}
-+
-+RDEPENDS:${PN} += "\
-+    python3-io \
-+    python3-datetime \
-+"
+diff --git a/meta-python/recipes-devtools/python/python3-simpleeval_1.0.7.bb b/meta-python/recipes-devtools/python/python3-simpleeval_1.0.8.bb
+similarity index 69%
+rename from meta-python/recipes-devtools/python/python3-simpleeval_1.0.7.bb
+rename to meta-python/recipes-devtools/python/python3-simpleeval_1.0.8.bb
+index a4fa42ba28..9af99be801 100644
+--- a/meta-python/recipes-devtools/python/python3-simpleeval_1.0.7.bb
++++ b/meta-python/recipes-devtools/python/python3-simpleeval_1.0.8.bb
+@@ -3,7 +3,7 @@ HOMEPAGE = "https://pypi.org/project/simpleeval/"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENCE;md5=aed013161b2a0bfa75e69eeb4e8a89e7"
+ 
+-SRC_URI[sha256sum] = "1e10e5f9fec597814444e20c0892ed15162fa214c8a88f434b5b077cf2fef85b"
++SRC_URI[sha256sum] = "b417f869c11f2de034eb919820a825f35d12ce99f63a43971947ce73679eb9ba"
+ 
+ CVE_PRODUCT = "danthedeckie:simpleeval"
+ 
+@@ -16,5 +16,6 @@ RDEPENDS:${PN} += " \
+ "
+ 
+ do_install_ptest:append() {
+-	cp -f ${S}/test_simpleeval.py ${D}${PTEST_PATH}/
++    install -d ${D}${PTEST_PATH}/tests
++    cp -rf ${S}/tests/* ${D}${PTEST_PATH}/tests/
+ }
