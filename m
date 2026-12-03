@@ -1,62 +1,63 @@
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.11644.1796296622958359431
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11847.1796296626316603839
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 03:17:03 -0800
+ Thu, 03 Dec 2026 03:17:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=OrcirHS9;
- spf=pass (domain: gmail.com, ip: 209.85.215.179, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-cdebab6fdb3so3816949a12.2
-        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:17:02 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=0MUKdk+v;
+ spf=pass (domain: gmail.com, ip: 209.85.216.49, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3ae691283ecso503579a91.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:17:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296622; x=1796901422; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796296626; x=1796901426; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eMUd5Ff9JiG6/IERN+j/dwRLj8X3TPFLYutqVCz6oMg=;
-        b=OrcirHS9uKOMWVQfrlKk2qLRYVTcdtfjEAdF0e16fmRj4uoXe4JJ9zAV0OHbCAk6H8
-         JYQ+1yzHfttC3Sra3DUYrbkrEDikTlPYJk0Occqqc9xglKSW9qzwqHnL91wPxJzwKRma
-         nr18N3F/iXqEJbars1grSvYUuW303u9ZZhf5LAH6/gphrsduN/ZabQhmIIjBNDIojnym
-         4kRfqBjMi79O9wTtaaj3IKeEkKDOkRhilno4aUv98WYN9GC48dxCZafaIeYWEMdHdYKQ
-         aL/y5RpLrOaOzknHYheWBiSFGswp6S8LetSAIE4b3IT8oJgBLgzDB0T5/wTIc/pBoa2J
-         rQpw==
+        bh=KMwhjrCpgomZ4KLZsmh/J1lKs8kYt3K7kkNjOa5ZMC0=;
+        b=0MUKdk+vV0fbU0/uMmuQwuXgMHEdw8WT4Hm+MXFWoAwAur7hFV4eSbW1xysZNeXKOP
+         0EpusveET+AsTS/dQZzi7p9ZZkGXbPQJG94JbyrOY6FMRnXbPhpjB4g8ria3AS4G33vX
+         +atEGmCqk5qBY5oyYfXzZesxCj5YFzM5JwlHdW6zTECxUmBwHYUdey3DfiWgIFiDghsK
+         gcxaWUD0ZDZeyWljP2LH3EhYpfSLadsRCZ2h+cG5l3n3E3o1+mhvzl7a5i2YlK4Q/OgM
+         7dQHo5r25e/WR/P0859Due5rT+M/OUgpsIPu4xik4T5MRAA8R2e3RVJeMx4f8KB1T4xQ
+         /KeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296622; x=1796901422;
+        d=1e100.net; s=20260707; t=1796296626; x=1796901426;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eMUd5Ff9JiG6/IERN+j/dwRLj8X3TPFLYutqVCz6oMg=;
-        b=xWJSsa3Cu2JfWMCPKGE/JIICVE3THgS5I9tirQ/EFV4UA3hSZUA+GCAZ8iE3Hi5M49
-         zq1OnsO1GXNtFWSvbczZm/j72G0xi3SKhSlpcAommgzGKtDDaCnb5pNzD9jDh9h5ZrE2
-         wcu8YCYOTt3JiRHH6AD7mvl+thuaA+yVo5RMY2Nws5t9ixdfiRFBuzFtJX/IecQ8HeND
-         V3X6quJ6WCcO60D5C2EIfiVth3l/hABic1QKrSpIal82J09JXeffY8Pnk5Ck5wgebKWY
-         T4fFfd3ZVypGcrQpvl/ckhenjpCDnktBKc9hza4oW0LWzx8RjPwcxih8LJ/Esn4l1JiP
-         tbmQ==
-X-Gm-Message-State: APuU4Z/wn6WiXJWLCDOvF+LyfO+3cXBDVvRrWJnX/yXVaowEjJI/JGPl
-	WIc2rVx3yXBff0WjnDzzckEjjsHI2tQlTuG59oY7hGDNz+6tVnq/BK0B2RxFIuBo
-X-Gm-Gg: AZFdTZdSwpZoFFTHssE0EWZTL32OaaVzFmrgfhzgO4miuLkPWOlE9giH/3L4d7LOBYM
-	gPaWa7aVJdAdRhE9NFkWNiu93v7ff0HR5FU9c2noZbbbXjfj+D0taheGmiJ/MKuvwQmecVrJskC
-	zHwmhGl5CpvhMd3QxwTCFRdd9+WhAOuAKquV5uK+p++JMUCIZmggfKohDHAYjrJRjVqdX8eKBtD
-	M2hcTkIZvJBzSbY5cCnLxijnMIV7bDNorBxuOsiJOB9JUSuoz9+is5jhq7nQ9RJecL9mI456pUC
-	66fE7McgR72didswRL4xt2FruOkxqICBpg9rQWnrZauZlXfbmSWl6R+x9aP6Zf5UegJa6imardt
-	/dXMiG4MXt/2iisHWr3InhTrkjw77dh3ooR8sqPaW6Xg99D8b+FqwAcMjuypaGZ5fAD/x4htDRz
-	uuJfdbHxqFwM1O2PD+XrNzP/bbkrueWGfBCsjBjEVWshBTH7Y4Yc6SDSeUGE0iOnUvjxW8O6yyN
-	q/LUcuyBZt32cJpbY2hazHcwAOEq5aRepxcpZE8WkZHP7qnvYuzRQYy9acC9Z2hH4w9wFAGKx2C
-	w15WZV9Rt+mHPzt7VRQf27r3eCurufzc7IcHbaTKmryl1+Z3A5HGSWgpby374R43O6pIU5qbL7y
-	uEz6DlVLOf+YLrMX79JniDg==
-X-Received: by 2002:a17:90b:1cc4:b0:3ac:ffb8:1809 with SMTP id 98e67ed59e1d1-3b41caea9e3mr38137824a91.39.1796296622314;
-        Thu, 03 Dec 2026 03:17:02 -0800 (PST)
+        bh=KMwhjrCpgomZ4KLZsmh/J1lKs8kYt3K7kkNjOa5ZMC0=;
+        b=ryjWINa35JGxKsl5c9OXgu1EUMBI0gfO+GR7KZJIEuGIXlfLT9JfoY1UZVtM6BoRdW
+         Q5SUl453X2RWRltuT/o9aJRFDX80YSHTy+z3o4mn988xgh4I9Qke5G5VnEdItUfzZ/ML
+         17TcomNqCa9tcmbBGnCyYPk/plZWahuZlNKCVhInlil4OKZekOcQlYdiJLx6vswgCQya
+         sq6cRsfn97OpE9iy7U4mrTDsa9in+UPPWjrjEjIPm3+ZuwV2XziM2XRcuwYzlv08sUlx
+         41j2KhGQ8wrgShL/BIUysf56Re6bx4g7puNT02VXVsTTBdnLZ7MJMOCtJ4tWB8wDfkAE
+         3PAA==
+X-Gm-Message-State: APuU4Z8z37ErazapFU2jspgQFkHnZN0usiEb2KHyun4U4bcn+08PzGHm
+	dqi74AHfNFOW5HfDxRlUFIs3cXaIp19mBpXZTF0tuarz7Y/kdqfJ615HT7yQ/eLB
+X-Gm-Gg: AZFdTZcvCEqhyMOpLnikKXJ8l6jazrdYnVFxGBy21K/E5vmjLPwriR5/ZD7oASGZDfq
+	S+UKWjDxohFThronSan4+crjej9dD1wLm8rGWvjZQN1XFftGfOSXmfgsX6838faxZ6RWPdVRZDP
+	FEDUONTMJylaqqKkcz38nSgunGv34o2H9vo+wMarBVSHdJrJbO4tG4N72kdggY1IO6+Q4wnaToC
+	/c2hzbc/LUCncMfvNWvHFFnjBeS+tQJ4GSTJCc4PE2bIcZp9ebTR/HTDSOH0VFmm76QL5fB6byx
+	e+0zK+Ovz8YIr9cc3GGCaRZrtpkicxxVRlCDOUXv9Wc0QthXvqDgPrlGUaEOzYn0P9P6d2Ky59b
+	JoDgC16hffCwZZFNVS/+Fx7VE+YHu58rIoTks7qngtakeeapPYR/EohU0E4/e7CDUjvOpPPFPfJ
+	m3t4Z0qJLfvcLXCDGfpWlY/J0bm7pXUUiWdAWkF8WHKCdbkeh9+WK+cre4OSSrdVRZSejIblyRD
+	q09H3d2gg97eVvA1kxDixVOT1A79oF1Hh1J5PnG8gKUCZF6WBcjDdhzVS+RT1a6tgIVLE8t0i01
+	0aZa3EUBw4X4u7usB9tEfP7r0RoE8xsYnKj69Gr7xjax3zdiKWc9ge2yQnAP9v0UTJMjp8VgXoB
+	0YtFqz1DKQCkjZB482jAPpmAG
+X-Received: by 2002:a17:90b:5684:b0:3b5:8f72:e476 with SMTP id 98e67ed59e1d1-3b5cb6571b7mr1117348a91.15.1796296625502;
+        Thu, 03 Dec 2026 03:17:05 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.16.59
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.17.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:17:02 -0800 (PST)
+        Thu, 03 Dec 2026 03:17:05 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
+Cc: Leon Anavi <leon.anavi@konsulko.com>,
+	Khem Raj <khem.raj@oss.qualcomm.com>,
 	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-python][blacksail][PATCH 52/95] python3-py7zr: upgrade 1.1.3 -> 1.1.4
-Date: Fri,  4 Dec 2026 00:13:23 +1300
-Message-ID: <20261203111406.4182597-52-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-python][blacksail][PATCH 53/95] python3-pybase64: Upgrade 1.5.0 -> 1.5.1
+Date: Fri,  4 Dec 2026 00:13:24 +1300
+Message-ID: <20261203111406.4182597-53-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
 References: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
@@ -64,46 +65,37 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 11:17:09 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133942
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133943
 Content-Type: text/plain; charset="utf-8"
 
-From: Khem Raj <khem.raj@oss.qualcomm.com>
+From: Leon Anavi <leon.anavi@konsulko.com>
 
-Changes:
-- Security: arbitrary file write above the extraction directory via
-  a symlink chain (incomplete fix of CVE-2026-23879, GHSA-jwx8-hv8g-
-  gjjq); containment now decided on the real path and member names
-  with ".." components are rejected.
-- Security: memory exhaustion when opening a crafted archive header
-  (GHSA-6pr6-cqpq-x889); extraction hang on a crafted COPY stream
-  (GHSA-v999-q5cj-95jg).
-- Fixes: PasswordRequired raised when writing with a crypto filter
-  and no password; extraction workers capped at os.cpu_count();
-  archiveinfo() on empty archives; non-seekable WriterFactory
-  handles; Bad7zFile on truncated headers; dry_run honored.
+Upgrade to release 1.5.1:
 
-AI-Generated: Uses Claude Code
+- fix: swap PyBuffer_Release and PyErr_Format to prevent
+  Use-After-Release
+
+Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit 38bfcdf09de341207cb782c44a688ee7df4fa8ea)
+(cherry picked from commit 36dcb28f2d27fc9be2684eac61ebf0fe5865eb86)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../python/{python3-py7zr_1.1.3.bb => python3-py7zr_1.1.4.bb}   | 2 +-
+ .../{python3-pybase64_1.5.0.bb => python3-pybase64_1.5.1.bb}    | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-py7zr_1.1.3.bb => python3-py7zr_1.1.4.bb} (95%)
+ rename meta-python/recipes-devtools/python/{python3-pybase64_1.5.0.bb => python3-pybase64_1.5.1.bb} (75%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-py7zr_1.1.3.bb b/meta-python/recipes-devtools/python/python3-py7zr_1.1.4.bb
-similarity index 95%
-rename from meta-python/recipes-devtools/python/python3-py7zr_1.1.3.bb
-rename to meta-python/recipes-devtools/python/python3-py7zr_1.1.4.bb
-index 1cbbe12fe4..102d4964eb 100644
---- a/meta-python/recipes-devtools/python/python3-py7zr_1.1.3.bb
-+++ b/meta-python/recipes-devtools/python/python3-py7zr_1.1.4.bb
-@@ -5,7 +5,7 @@ SECTION = "devel/python"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=4fbd65380cdd255951079008b364516c"
+diff --git a/meta-python/recipes-devtools/python/python3-pybase64_1.5.0.bb b/meta-python/recipes-devtools/python/python3-pybase64_1.5.1.bb
+similarity index 75%
+rename from meta-python/recipes-devtools/python/python3-pybase64_1.5.0.bb
+rename to meta-python/recipes-devtools/python/python3-pybase64_1.5.1.bb
+index a07c5042d5..19a8e094a3 100644
+--- a/meta-python/recipes-devtools/python/python3-pybase64_1.5.0.bb
++++ b/meta-python/recipes-devtools/python/python3-pybase64_1.5.1.bb
+@@ -5,6 +5,6 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=5042ea9bdb8e0560ebab12bceefcd3f7"
  
- SRC_URI = "git://github.com/miurahr/py7zr.git;branch=master;protocol=https"
--SRCREV = "e278bc05cc937ecd1ee62bc6a058db3a21e66614"
-+SRCREV = "c717d21171bdc66b6370040dc95a6ce9036f4d40"
+ inherit pypi python_setuptools_build_meta
  
- CVE_PRODUCT = "py7zr"
+-SRC_URI[sha256sum] = "545ab2a433769e3b8e1ce2b4f7b07218bbde202f4954fbfe52948b2522120727"
++SRC_URI[sha256sum] = "aa924f7c2e90349d472d7d57c3680de8d222a32c2d3d07f922ab2f60516e478d"
  
+ BBCLASSEXTEND = "native nativesdk"
