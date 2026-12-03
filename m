@@ -1,62 +1,62 @@
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.11828.1796296566467921994
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11825.1796296559674344080
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 03:16:06 -0800
+ Thu, 03 Dec 2026 03:15:59 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=chznWaMO;
- spf=pass (domain: gmail.com, ip: 209.85.216.52, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b532dfb874so4528277a91.3
-        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:16:06 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=aCV/deus;
+ spf=pass (domain: gmail.com, ip: 209.85.215.173, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cde0daf3a2aso6245173a12.3
+        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:15:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296566; x=1796901366; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796296559; x=1796901359; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=O8wcbE3zLABnomzh5CZQRGtpdZjlFk2x730eL1lgKaU=;
-        b=chznWaMOvuRS31DwJq/CG6yDHxI1kif2UxnvfOBuEv8TTRQtDgSE4HM8im3eTiJdu5
-         sz4dkvRGETsXBFKAqEpHp63yfVKwgq71UxgV2YHomQS4I1WykDYcl/r0jrGyXso/fsqJ
-         PgJoC4crpMFDIkK/oFLa9eQkGFDZeXs6Vlt0yzNu1aMjCepr7+Wa4kER/VTH0TSBxU7u
-         nynKXW55h0+J3w/IWSTR3DvcyWb+qGNt06ciHhvypeLPpGBMm3OXL4q7xjwM3W9uauJQ
-         VQMnkk1nFFm4W1v1Arnvg8XwMJSCT57MyDJhj6RyT8WmGFz5nsTS2vc9otZxzLiOME46
-         vriA==
+        bh=XLd5lWCDANQbJ3ALOhdLgK4tjuh6svaO1+RvP5nBAdk=;
+        b=aCV/deuswADg77Eatnn76l/TwTBzkamEWMp1iyCWyCPqedtK1xYEjIX4Qs8C+HGtQU
+         RQRIUhoJF98gYc9cUL+RbL1IvUGpMoswvrn5xhAjtS7AyTU0emWU0Ur0XYA9gymIG08C
+         41eiG4WGOHTqsCSNCIsFYyrdPLuqkOl9ByFYWxVIrubMUVI5gFqykUdFk0hm8omycSEV
+         piHOjFpbA7RlSNP4iY6Dpas1t0aHDmUzPwLy++EyLq1VODj/Tp1C2EozvsZwXNnqNGqi
+         M+oqIbyy6YD+GkJDZ1FuMHs5VX8FyOtQqc10byylGfPVeI7mHlgSElHzNJM+mKEnUj5N
+         IS6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296566; x=1796901366;
+        d=1e100.net; s=20260707; t=1796296559; x=1796901359;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O8wcbE3zLABnomzh5CZQRGtpdZjlFk2x730eL1lgKaU=;
-        b=p+2iPO94izCETJ+9KLNJYcI06y8u52ZnJuHi+XwQVEG64iyV/3GNWQ1AWwvs5+Unlu
-         VHo398zw6vTnyEdU+F1u2YKXyJDiFl4Ui5qNlcBQbGv9wEUWIHjEjuQzKydHBr6/wd45
-         h6jCIRo9Y4+xzAxse2OcvEPqywt8pfRjVwUfA4jyaWZSFfoyTKM5dufm66Mtn7xPlHVG
-         IvXibBaBkN1YDsjQt2jcZLMkVQCTFfK6IxweTs74zLBlGzbbwX34+m07ln+WM3hHx5mh
-         7sN0YpvhwIYVZugExK0TCEOteFOFIbK9UhuBCWh5ZumNA/Rt92fod6omShra1ci68pAZ
-         TPNQ==
-X-Gm-Message-State: APuU4Z+1FTdyfClbl/Sdz9jP2iNlJTE3kdG3dmH7ycWjt5xRz/QumXnh
-	I3tkJlbVJWiEWxWjyKMzkq2laQKgcpemDQfDkt+ERdLTKC4b0PRHEWwKm+vr6Por
-X-Gm-Gg: AZFdTZc3P4XIWbJnmmJ7qExykv4n9ur76sDHeDTEbvFlqLkRVh9EihCoSF1pDKHTK4B
-	lK2r3s/pj9XIhrIzhEnUXeBG2sMHGbCZDjzQoEbWj+shQg28+NkABJOugvdNw75BA1FAsbbnUho
-	++/i9OXBJ5JpXWWsYYB+OJEK1CQbzLMw/HE/MI7jPoeHzxCGyHmyY0NLZSbDwI1kBrGpMiU+mBW
-	ConDOnW4Qw9EVwXtB6faNGyyiZC+gxvgkOrRCwD9JtpLxQcfOJts6QCxq3F6JBDM8bTx0crm2+4
-	VzXIrgATlJd45vwktyNcWv7h771NFoB3KnZIFbXLFvZoVMbRlw7jAYi6E5vUNyjIEE7cYtIVpOn
-	GTHN4t0stA7JXQ5aKaeSFXSB8SHP8SAFHDeCqmnsu8VP9fO7VvzbqoW2DJlI512+mbo97dQXgPY
-	v2DUUNiYKCGafnGk9gkP2gSuwK9PkBPrD2nE/aT2HAuh6kXuS39yH9A3tXY82rlYKCsTd56rFbk
-	R28wH97/gRvt05HM+aJCrfWIlWebBZ6iUkvbt28Aqnq3bUMnLDlacTfshEsPB2yxsmTRJkDw5RS
-	yr1L0fs6Gg0KvFkVwDbFupeQmWeMmDb5Mp3xh8PWABFa63iMOXKhr3PUti+VoYYTpAqbJkG967c
-	acgv1o0mtxUDPUNXUGARbNg==
-X-Received: by 2002:a17:90b:278c:b0:3b3:b0e5:57ee with SMTP id 98e67ed59e1d1-3b41c97ac48mr47311289a91.54.1796296565818;
-        Thu, 03 Dec 2026 03:16:05 -0800 (PST)
+        bh=XLd5lWCDANQbJ3ALOhdLgK4tjuh6svaO1+RvP5nBAdk=;
+        b=eyQjVziWGK3qIdIDV5ifcXEwIjjUP8cyi5xpGpb4T7v6NHQIuSonLkOcHl2k8g94Sd
+         NF4QVl/JqOfJdcW6BzRRhZiDc4NKCZjw3NF5hSwYvglkFifW7C/47byhGwYvwjMpUkjo
+         Nn5BfURdiwaIDTnLwoSL15bfU3wahNqd7dYm+i6PxQRPPKQ+uslhDAPppSvaxdoJlj23
+         t2ipviNBxjnHYXdb0CnmWdNnuXvhs9d/4aaK9PjFU9dp/djn/qlWAY4RIMcGPKvWNAuD
+         tgcvopPm8xtlZFqu7J3CtShFc4tgIFjcJYf43DntN/wmN1HldRPc5x/wdnFRSXvdz8In
+         khMw==
+X-Gm-Message-State: APuU4Z9sxNYiopyrTpYAXe3ncJTFnLGh+IXAQhpaOzxDEtATIf16emUe
+	eoxxxkwkmKwE5y3aaQPjkZwz2c/dqZFTLdfiRPHHS40wkO3ytZfGQAkNswThSoOr
+X-Gm-Gg: AZFdTZff2Jj0cWQee5+wphIG5f3ZJH3BQA93SAQGnkoo/keDiQWwSjO6MQ84EPndH4w
+	xuyhhsEMsGoAlcTePd12Qz7AR1WdldCzUq6uqUYwZVLXbitbpo/9O/F/sD0vxa+NJxCccxAE8md
+	+iwJ+NrmBhw8SCj+DTKypq9JA2XfkVEYJuwdpVp496lLMnVv0Uq46jbOUNwx8Iq7SinDxRBqclM
+	DvZVOzggwmKueJPNS/tabCh7A0CJpXnRq/62FfIsOTnJ2qKaY5fsrHMhStSr0SX9GHyugZqGjTq
+	OwT26JcqT7yuDlf0raT4kRVJtInElCrW9vwc0Iut+gN/Ces+vRGz6lqD7BYjBWyhxRZGDw26vQA
+	9/kuJ5mb8bIfPQG6k61LqX7zYQ0ccOcM2K0ZXzZvZ7uvG5zc3w0hSK2ACd4RwU73b9KXUMYZAV+
+	C2aTJTkCCTZkgyZihhprqbp4oDCofe0xAoDF5Je/1E7nmaIvluxXDWQ7hg078pxAaDWYM2vgNfa
+	CprcmfRJV7aDrq8HrTUXsvvOMJbAmAUBc8w7aTpUAoPdT94dwdpi1CNhbuXF+wdT3I7BZKpVwAc
+	Ad4Ipk8GBmYGryrtmbgBK8Ny+hwYxrRkeALaQ16HqTJzOg3yJbl9PdjmbyNIm+0BrTnQEXWZcMb
+	huM8c1QwcIe/8rsHKoCQk8g==
+X-Received: by 2002:a17:90b:2f47:b0:3b5:cf2c:bec with SMTP id 98e67ed59e1d1-3b5cf2c0e65mr1131971a91.44.1796296559094;
+        Thu, 03 Dec 2026 03:15:59 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.16.03
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.15.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:16:05 -0800 (PST)
+        Thu, 03 Dec 2026 03:15:58 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
 	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-oe][blacksail][PATCH 35/95] pcsc-lite: upgrade 2.5.1 -> 2.5.3
-Date: Fri,  4 Dec 2026 00:13:06 +1300
-Message-ID: <20261203111406.4182597-35-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-oe][blacksail][PATCH 33/95] libstatgrab: upgrade 0.92.1 -> 0.92.2
+Date: Fri,  4 Dec 2026 00:13:04 +1300
+Message-ID: <20261203111406.4182597-33-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
 References: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
@@ -64,33 +64,63 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 11:16:08 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133925
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133923
 Content-Type: text/plain; charset="utf-8"
 
 From: Khem Raj <khem.raj@oss.qualcomm.com>
 
+Bug-fix release:
+- Fix buffer overruns when reading process command lines and when the
+  number of entries decreases between samples or grows from zero to one.
+- Fix use-after-free and double-free errors after empty or failed
+  statistics refreshes, and a memory leak when cleaning up user stats.
+- Initialise process session IDs on platforms which do not provide them.
+- Fix virtual memory usage calculation in the vm_stats example and the
+  build on OmniOS.
+
+Derive the release tag in SRC_URI from PV and anchor the upstream check
+regex on the release tag.
+
+License-Update: COPYING updated to the current FSF text; the FSF postal
+address was replaced by the https://www.gnu.org/licenses/ URL.
+
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit e615d1ca9776c0eb082577f6c0e07ee5dc22744a)
+(cherry picked from commit f0b46ebc467003e9ce09f48b2d1e02609710fd93)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../pcsc-lite/{pcsc-lite_2.5.1.bb => pcsc-lite_2.5.3.bb}        | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-support/pcsc-lite/{pcsc-lite_2.5.1.bb => pcsc-lite_2.5.3.bb} (97%)
+ .../{libstatgrab_0.92.1.bb => libstatgrab_0.92.2.bb}      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+ rename meta-oe/recipes-extended/libstatgrab/{libstatgrab_0.92.1.bb => libstatgrab_0.92.2.bb} (77%)
 
-diff --git a/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.1.bb b/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.3.bb
-similarity index 97%
-rename from meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.1.bb
-rename to meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.3.bb
-index 8fa9f1041e..b4494ef6bb 100644
---- a/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.1.bb
-+++ b/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.3.bb
-@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=9637dc508442c2f458df6444fca97e09"
- DEPENDS = "autoconf-archive-native flex-native"
+diff --git a/meta-oe/recipes-extended/libstatgrab/libstatgrab_0.92.1.bb b/meta-oe/recipes-extended/libstatgrab/libstatgrab_0.92.2.bb
+similarity index 77%
+rename from meta-oe/recipes-extended/libstatgrab/libstatgrab_0.92.1.bb
+rename to meta-oe/recipes-extended/libstatgrab/libstatgrab_0.92.2.bb
+index 85d3853f4c..89ffd9b4ac 100644
+--- a/meta-oe/recipes-extended/libstatgrab/libstatgrab_0.92.1.bb
++++ b/meta-oe/recipes-extended/libstatgrab/libstatgrab_0.92.2.bb
+@@ -2,19 +2,19 @@ DESCRIPTION = "Utilities to collect and visualise system statistics"
+ HOMEPAGE = "http://www.i-scream.org/libstatgrab/"
  
- SRC_URI = "https://pcsclite.apdu.fr/files/${BP}.tar.xz"
--SRC_URI[sha256sum] = "bfcfe38a20afc49849c6bf55325e38f449fc4b26d3923fdc32b969ae41a8741b"
-+SRC_URI[sha256sum] = "fe2bb733ecf95e52768907eb00da9f9f3daf180960283e514a05dcc090afa3bd"
+ LICENSE = "GPL-2.0-or-later"
+-LIC_FILES_CHKSUM = "file://COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263"
++LIC_FILES_CHKSUM = "file://COPYING;md5=570a9b3749dd0463a1778803b12a6dce"
  
- inherit meson systemd pkgconfig perlnative useradd
+ DEPENDS = "ncurses"
  
+ PACKAGES:prepend = "statgrab statgrab-dbg saidar saidar-dbg ${PN}-mrtg "
+ 
+ # don't use the git tag unless docbooc2x is available to build the manpages
+-SRC_URI = "https://github.com/libstatgrab/libstatgrab/releases/download/LIBSTATGRAB_0_92_1/libstatgrab-${PV}.tar.gz \
++SRC_URI = "https://github.com/libstatgrab/libstatgrab/releases/download/LIBSTATGRAB_${@d.getVar('PV').replace('.', '_')}/libstatgrab-${PV}.tar.gz \
+           "
+-SRC_URI[sha256sum] = "5688aa4a685547d7174a8a373ea9d8ee927e766e3cc302bdee34523c2c5d6c11"
++SRC_URI[sha256sum] = "ff559fcd4da75a4023af986c02c52ad51d4b68ae83fc0c8c461026126a8ebefa"
+ 
+ UPSTREAM_CHECK_URI = "https://github.com/${BPN}/${BPN}/releases"
+-UPSTREAM_CHECK_REGEX = "(?P<pver>\d+(\_\d+)+)"
++UPSTREAM_CHECK_REGEX = "releases/tag/LIBSTATGRAB_(?P<pver>\d+(_\d+)+)"
+ 
+ # Perl5 is for tests only
+ EXTRA_OECONF = "--without-perl5 --with-mnttab=/proc/mounts"
