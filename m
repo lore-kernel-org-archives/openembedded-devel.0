@@ -1,128 +1,130 @@
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9383.1796284322339846410
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.9278.1796284324777284239
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 02 Dec 2026 23:52:02 -0800
+ Wed, 02 Dec 2026 23:52:04 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=wwpKhnmt;
- spf=pass (domain: gmail.com, ip: 209.85.216.42, mailfrom: raj.khem@gmail.com)
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b439e37813so7691377a91.3
-        for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 23:52:02 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=IJN3c5xx;
+ spf=pass (domain: gmail.com, ip: 209.85.215.174, mailfrom: raj.khem@gmail.com)
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cdb2893531bso7566484a12.1
+        for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 23:52:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796284322; x=1796889122; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CB/GJNzoilJrCoU5zxTY/fsJ2aG3qDnkXWC3VRVoVU4=;
-        b=wwpKhnmt55ZZPbHhV73DRBdtpYhWMjYlRoDF7XumGy4iLkEz+Nlr7mQP0Coer30HV3
-         tsk0h8VHG0S4kBJjr080Rf+Oh+iHIhpxQMUnEldygXaPR+KEBKdhiMdibdCPnW9kyRb3
-         w8Opj/CXVh34CSWkDdpj1MzeemdWiLUcOkX+57T/LKyi7TreVPwGbLdlvEnz1Xpo+qUR
-         tJDzY41tfTcyYT4RCHmfVJAP1pI83V97NMbwgQn4lV2Ux8bR+mzZqH6BUAlR3gCjCWsZ
-         QuOYoQEan+CuFy1vdgQ6WylwMI3aqeQDcgmA5HNpdJqawUm/yRrUt44/VPGVl13tmePg
-         ISrw==
+        d=gmail.com; s=20260707; t=1796284324; x=1796889124; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K1AbVzTh3Ll84CDraVuSy88/F8VaPS3L+F5wtmBTkEo=;
+        b=IJN3c5xxjmJVndkf/D0u4r5OO3C2fUkSYragN6yWyrGCcA8VQYx8HweHDIRGA8raOh
+         SuLg+BY0RIuFQ+/eYuVmi+rPGpT2VDO0iSTiJnE9cQUwegcy8LAdN9G9bfIGOGceypN+
+         kH3FFQt7QNf39lDsAlpJM4WLDskUrWqVzM1EZztD1UNQ5XxkMBfTxDi6MZwyPiwXR7yW
+         DwT5w3R94QrB+vrHPrWeWTDptgmxdbHlFyfWZLiZzEIrchXm+vu0CeeYmv8wKj/sq+2m
+         mAML8N8Oy96kIyAjticR/QaZrLUybo/sNCx9I8Qj6PlWs5ewtbQU52D/LUjQR98W/cCK
+         IC8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796284322; x=1796889122;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CB/GJNzoilJrCoU5zxTY/fsJ2aG3qDnkXWC3VRVoVU4=;
-        b=ggmdwKC69nLbhS3N7PaqGwmjpWyVXVq+WfZskX55I0/cyArXZCmIAVv+nLRs0PT+uQ
-         a1e6BfkAhDwYM/meBsAv5F4932TNqVZwlv8xGJ3cyvhHhFqAzMEal92jVg5AAbTrha5f
-         45FGN8ddGO1i29Wt5EWBUzkAvU+5Te1EVg/pdSp5cMc942G6Vg2B8jCOMgZNT47mZb9S
-         vkimEUGfIN7XzX6rXpWXN8bj9FaOxKdCqZhm5iYpRsJDSTUWnPq57LvinAsTQptTyLE8
-         G6PoeKHpDGrR+ZMaW9uIHCk3XHAWLBUDusoY+AzolbwZzT/qNClEr1p1PUWCXkNJT5uK
-         MxZw==
-X-Gm-Message-State: APuU4Z+68D8lDuhPya5OL4zb4Kga/uq9PsjX1VVH61taNMA75V8O/3+Y
-	kSpm3QX2AoWKihkHZEcxsOqhXw8+XgTRr76cwdp3gWw6/AZTmZtVpsdBiizh65kZ
-X-Gm-Gg: AZFdTZeAwdjzdP/XQ/4JjuUnedd4BYRDxY9tyzUI2sfqp9fzSvpBrDR+sUpBDpDiE8Q
-	WxKWau/mP9fTD3ZWbXNScYmZ+IpYIgjZV13RJRUVXQabIJcYy3WXM9dTu+YBc90bySVSrh212KZ
-	xhqTFSihjEDPaVC0/4dqtMm62WP4hy06ULf5NgUaYMznL/QjePu97cxpmoMphBBftXB4996YjBk
-	7I8o79oyUEJhe3I9Ko32kamBXSRLK8fcbcBxxhH8ebXNJ9HWEm/9K2g9zEEllFsXgC7NEvxvhu8
-	yHJHyfl5RhL/TbJQ5gg9vNIgqboJxfyBEV371WoV1PKtzUNEBqayQZKrgjJVbTx4Qm/FtAkYnGv
-	FeS8+x3ZTgfbsfo+4HGdMQs/Cc+GQ7D3l7ibU+ASi4iu+SIvawn3uyjrYyUkq0zZgaXegizjOOF
-	kJqlludk8yppZJ+K8Zpj9JzFpuxwWW0dfkmsCFP0vr556/DC+XsndEFLkqsvqR9Xi4Ln/8Ot+A7
-	qb4vNHkU67MwxyaUf15tKmhtCeyX47xop/+xBk0H9ATiAFr9sC95fcnP+yb+mrrpPWpJU939TSZ
-	WMKj7tJB/B8xQZL1JrfZr+Xr9Xu0Oh0pngRdkkMsdKIhCC0TWsY/8pOyzIEVUOfAY5iewamxPav
-	BDHtjeLbS03EmS5bozFN+6xNdLO6bYnUeOsJilOSb9lOEVCdUKi1d1yYZmGUrR9TUbVuRKHkauc
-	nETrdZGbfQFWdP5WzZ12kBwoB8bN+7IcL0FAxp6Moq/rM20OVUR4wkD5Wfc9gTTr6zBT2B1b8ic
-	grBGZE+1tgB0UUAby0EVtY4cLp21LF+3XI/X9feTWHZRCPWlDhzqnBEIruFbiITH9R/yEMO8EVf
-	trop
-X-Received: by 2002:a17:90a:e70c:b0:3ac:96a3:77d5 with SMTP id 98e67ed59e1d1-3b41caea948mr35528729a91.36.1796284321639;
-        Wed, 02 Dec 2026 23:52:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796284324; x=1796889124;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K1AbVzTh3Ll84CDraVuSy88/F8VaPS3L+F5wtmBTkEo=;
+        b=rkhTyujMU4/1krdjUn16iJLmKPakIYLTHc+GvIGeFmxHFHRdtdrZ77LW+YMkSOctn8
+         n12eJ8sIWHs97vc1HdkvxBpQhun4dMfHz2b292StgAXIMVDXLsNjEMMnMYXfSs2yAfH8
+         FYmUI4b4/DYy43uS1XyJK00bYMRN3m3OAWOMxHlWQI3Mt+/6YnSrVNCNBA6mMLu4YjKC
+         ZS4fOvCpc4o86PqTMkm3LoYBYJ9vh+rh53wt9e7Te6ghGtyxwBuMM76rdQDyaH8llpBl
+         fpGjzQYoYvIVkqNRcEKfI5R1E9/hynB/SO5iq3rlhKUSx5VnhhVOT6ARyZCPG5081jAS
+         +LTQ==
+X-Gm-Message-State: APuU4Z8t96qSYTeUqGlWTVgoowOcIAFJ29VbBxc7j4iJpf2Ntb02uvy4
+	i7yl68GU1rR4Tw89cs0TDTarOF2PMuLweV3qX0uBVkn8+Fs7V30t+vwJNFPS4S8Z
+X-Gm-Gg: AZFdTZfS56ZdRTey8Bg2mIOC7mekU3wmYpFhNKfns+DBlu0GKcUllq4azqm17xM7ghv
+	eqsGFfFs3Tp6dWEhOX6jJoTk0I03zN8eY+AVpg9lfbwpNfw+1pLG7F/1leEAltnQsDxLzG6z1gB
+	DPkSLnumfxc0lQixmT4ngFqVnQUB0O/+/wasD9b/laiMzWqZb02B2DR36xtstbv4tgcIxcE296c
+	tzqfqF3r+5kBe3lL6bgkBcxxYG3F3cJLBKX2ekRVM8JfqTo8+sQqgIByh/rp3kLFl/ZiFdab2kb
+	6a87m1TkRaiZSuGvPL/FsIuX8eJQ1LkB17piuve5jtZucd7jFBLKGBFm+YiZx2bhO7o2Ti5P5Kr
+	AFBJSv6fH21xyIJZA1HuOk+hYbOhIdDYvEOA/IGMAASHQt9Wo//Hy3FYwKZbZ5nqPXd/5dxhfKK
+	sy8/kPDI3hWQpo1DVRwL52gscpFXPB0jv7xLmfzQZxy7Tpj4Su2jKQQIlr8qVwmNZZMjwuJabm2
+	x1GC4wRAK11tOwbZeBStZgUI5OB2TnmmX6zMfeY50ieUg8GvP6pFW+r5XDM23TXUfuV4udr5W7R
+	GarblQ1Wis4RT6BaZapO4xHMIQSWVJKHNcPcCms70MLyqjD3pQo43Nq5Dq0hGOHKqtA312rzAhz
+	CgW4F8UOhophkjPll73y0rfXi+5R6jktttKrMTlYnJJy39fTA6fR7/joQZhuD4a0wz/4kwXBk5D
+	5CVDCQ1oW7PAn2nn5AsNbozlaTTOjAdClIhFky2X+tI/swIz7v4GP23hCcBDFMs0M+jrCqbJTcf
+	XZ9uWkgksw9laqeNl0G6OyKcDb5GHiBxJMN+edBBaFU0SaMlV2OCllwcCkekLLghi3M0AvcxEh8
+	4VGThOeO7aggunhlte5LDuEMfQ==
+X-Received: by 2002:a17:90b:17cd:b0:3ab:4f1:4f76 with SMTP id 98e67ed59e1d1-3b41c900b24mr43653308a91.24.1796284324112;
+        Wed, 02 Dec 2026 23:52:04 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7996864sm3055198a91.14.2026.12.02.23.52.00
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b2156c2sm30558208a91.0.2026.12.02.23.52.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 23:52:01 -0800 (PST)
+        Wed, 02 Dec 2026 23:52:03 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 9/9] python3-tox: Upgrade 4.67.17 -> 4.67.19
-Date: Wed,  2 Dec 2026 23:51:50 -0800
-Message-ID: <20261203075150.3403376-10-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 00/13] Recipe upgrades for meta-oe
+Date: Wed,  2 Dec 2026 23:51:48 -0800
+Message-ID: <20261203075202.3404502-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203075150.3403376-1-khem.raj@oss.qualcomm.com>
-References: <20261203075150.3403376-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 07:52:05 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133863
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133864
 Content-Type: text/plain; charset="utf-8"
 
-4.67.18:
-- Security fixes for 38 advisories, mostly in config substitution
-  (host variables, {[section]key} references, ${NAME} expansion in
-  deps, multi-line INI/TOML substitutions) and masking of URL
-  credentials and secret flags in errors and warnings; also create a
-  recreated environment in its own directory instead of a replaced
-  symlink's target, keep the work directory owner-only, and reject
-  -r/-c/constraints URLs with schemes other than http, https and file
-  (GHSA-x6h3-7262-cprp, GHSA-fr8f-x54h-mj7x, GHSA-w693-j59x-jf7r,
-  GHSA-rvc4-v86f-44w7, GHSA-jm68-4p79-vjpq, GHSA-jvqj-vmh8-rh5h,
-  GHSA-h3hp-7hf3-v24x, GHSA-x5cf-5q6w-j9mr, GHSA-8c6w-xxj9-xw7v,
-  GHSA-973j-cr58-r5j4, GHSA-r896-w2xg-246c, GHSA-25fg-rr6h-j853,
-  GHSA-cg5x-g2vr-5pqm, GHSA-rpq3-qxcr-j53q, GHSA-hrj9-4287-r44r,
-  GHSA-9f32-7248-w2cv, GHSA-652r-w8g3-hqqx, GHSA-8g3g-cp8x-2xf2,
-  GHSA-32wg-pmq5-f6ph, GHSA-46m6-vxc8-x459, GHSA-4ch2-rc75-f96w,
-  GHSA-5r79-84x3-f5fq, GHSA-7f9v-qph2-3pfw, GHSA-92rh-4qvm-r7q5,
-  GHSA-94cx-46r6-fg4m, GHSA-h3gv-qq8x-xvmx, GHSA-hq5q-qhh5-xrhm,
-  GHSA-jj6v-45f9-r696, GHSA-p792-5wh6-qq5c, GHSA-pjfj-p8g9-hh9q,
-  GHSA-q3rp-hcjj-58cf, GHSA-qmw7-263r-wf3g, GHSA-qpvr-c299-fj87,
-  GHSA-qvr7-gm47-pc48, GHSA-rx4r-9qj4-rx5v, GHSA-v2f9-v2c6-c3v8,
-  GHSA-ww48-327h-hvj8, GHSA-xxc6-7758-898f).
-- Read a dotted patch version (py3.12.1) from environment names and
-  refuse undeclared -e environments whose Python version is unreadable.
-- tox -p without a value is limited to the CPU count; unknown -f
-  factors are reported and fail the command.
-- Bug fixes for sdist extraction on Python 3.11.0-3.11.3, TOML files
-  passed with -c under another name, out-of-range --hashseed,
-  --exit-and-dump-after and negative commands_retry.
+Version upgrades, most with upstream-check fixes, and a note on why
+libflux is not upgraded on its own.
 
-4.67.19:
-- Plain tox now honours TOX_PARALLEL and the user config parallel key
-  like tox p does; invalid values are a usage error.
+Security relevant:
+- liboauth2 2.4.1: GHSA-7x8v-4x57-72gj, a cached token verification was
+  shared across verifiers (no CVE assigned).
+- mercurial 7.2.5: vendored zstd 1.6.0 for CVE-2026-124851, plus Rust
+  dependency advisories.
+- neovim 0.12.7: trusted path and rmd syntax code injection fixes.
+- freerdp3 3.34.1: many robustness fixes; upstream will publish CVE IDs
+  later.
+- libsdl3-image 3.4.10 and libsdl3-mixer 3.2.6: bounds checking and
+  stack overflow fixes in image/audio loaders.
 
-AI-Generated: Uses Claude Code
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- .../python/{python3-tox_4.67.17.bb => python3-tox_4.67.19.bb}   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-tox_4.67.17.bb => python3-tox_4.67.19.bb} (93%)
+Khem Raj (13):
+  bpftool-native: Upgrade 7.3.6 -> 7.3.7
+  cmocka: Upgrade 2.0.2 -> 2.0.3
+  freerdp3: Upgrade 3.33.1 -> 3.34.1
+  libdeflate: Upgrade 1.26 -> 1.27
+  liboauth2: Upgrade 2.4.0 -> 2.4.1
+  libsdl3-image: Upgrade 3.4.8 -> 3.4.10
+  libsdl3-mixer: Upgrade 3.2.4 -> 3.2.6
+  mercurial: Upgrade 7.2.4 -> 7.2.5
+  neovim: Upgrade 0.12.6 -> 0.12.7
+  thingsboard-gateway: Upgrade 3.8.6 -> 3.8.7
+  wtmpdb: Upgrade 0.76.0 -> 0.80.0
+  simpleiot: Upgrade 0.36.3 -> 0.36.9
+  libflux: Document why it is not upgraded on its own
 
-diff --git a/meta-python/recipes-devtools/python/python3-tox_4.67.17.bb b/meta-python/recipes-devtools/python/python3-tox_4.67.19.bb
-similarity index 93%
-rename from meta-python/recipes-devtools/python/python3-tox_4.67.17.bb
-rename to meta-python/recipes-devtools/python/python3-tox_4.67.19.bb
-index 1fddb29e80..ab8599f402 100644
---- a/meta-python/recipes-devtools/python/python3-tox_4.67.17.bb
-+++ b/meta-python/recipes-devtools/python/python3-tox_4.67.19.bb
-@@ -6,7 +6,7 @@ HOMEPAGE = "https://tox.readthedocs.org/"
- LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=11610a9d8fd95649cf8159be12b98cb7"
- 
--SRC_URI[sha256sum] = "8b170aa8d97cd3020f221fb876902aa70878b9fcbdbd1440ab3a33502b6c4d4e"
-+SRC_URI[sha256sum] = "b9e57faab4f49219f65551ceb13e8c2df827b0bd4069e9f9ed6d21b899674106"
- 
- BBCLASSEXTEND = "native nativesdk"
- inherit pypi python_hatchling
+ ..._3.8.6.bb => thingsboard-gateway_3.8.7.bb} |  4 ++-
+ .../recipes-dbs/influxdb/libflux_0.200.0.bb   |  4 +++
+ ...-ssl.HAS_TLSv1_2-as-authoritative-wi.patch | 26 +++--------------
+ ...{mercurial_7.2.4.bb => mercurial_7.2.5.bb} |  2 +-
+ ...{libdeflate_1.26.bb => libdeflate_1.27.bb} |  4 ++-
+ .../simpleiot/simpleiot-go-mods.inc           | 10 +++----
+ .../simpleiot/simpleiot-licenses.inc          | 10 +++----
+ ...impleiot_0.36.3.bb => simpleiot_0.36.9.bb} |  2 +-
+ ...-basics.h-Include-stdbool.h-for-bool.patch | 29 +++++++++++++++++++
+ .../{wtmpdb_0.76.0.bb => wtmpdb_0.80.0.bb}    | 10 +++++--
+ ...image_3.4.8.bb => libsdl3-image_3.4.10.bb} |  4 ++-
+ ...-mixer_3.2.4.bb => libsdl3-mixer_3.2.6.bb} |  4 ++-
+ ...ative_7.3.6.bb => bpftool-native_7.3.7.bb} |  3 +-
+ ...{freerdp3_3.33.1.bb => freerdp3_3.34.1.bb} |  3 +-
+ ...{liboauth2_2.4.0.bb => liboauth2_2.4.1.bb} |  4 ++-
+ .../{neovim_0.12.6.bb => neovim_0.12.7.bb}    |  4 ++-
+ .../{cmocka_2.0.2.bb => cmocka_2.0.3.bb}      |  4 +--
+ 17 files changed, 81 insertions(+), 46 deletions(-)
+ rename meta-oe/dynamic-recipes/meta-oe-python/recipes-connectivity/thingsboard-gateway/{thingsboard-gateway_3.8.6.bb => thingsboard-gateway_3.8.7.bb} (96%)
+ rename meta-oe/recipes-devtools/mercurial/{mercurial_7.2.4.bb => mercurial_7.2.5.bb} (96%)
+ rename meta-oe/recipes-extended/libdeflate/{libdeflate_1.26.bb => libdeflate_1.27.bb} (78%)
+ rename meta-oe/recipes-extended/simpleiot/{simpleiot_0.36.3.bb => simpleiot_0.36.9.bb} (98%)
+ create mode 100644 meta-oe/recipes-extended/wtmpdb/wtmpdb/0001-basics.h-Include-stdbool.h-for-bool.patch
+ rename meta-oe/recipes-extended/wtmpdb/{wtmpdb_0.76.0.bb => wtmpdb_0.80.0.bb} (75%)
+ rename meta-oe/recipes-graphics/libsdl3/{libsdl3-image_3.4.8.bb => libsdl3-image_3.4.10.bb} (81%)
+ rename meta-oe/recipes-graphics/libsdl3/{libsdl3-mixer_3.2.4.bb => libsdl3-mixer_3.2.6.bb} (93%)
+ rename meta-oe/recipes-kernel/bpftool/{bpftool-native_7.3.6.bb => bpftool-native_7.3.7.bb} (87%)
+ rename meta-oe/recipes-support/freerdp/{freerdp3_3.33.1.bb => freerdp3_3.34.1.bb} (98%)
+ rename meta-oe/recipes-support/liboauth2/{liboauth2_2.4.0.bb => liboauth2_2.4.1.bb} (87%)
+ rename meta-oe/recipes-support/neovim/{neovim_0.12.6.bb => neovim_0.12.7.bb} (94%)
+ rename meta-oe/recipes-test/cmocka/{cmocka_2.0.2.bb => cmocka_2.0.3.bb} (93%)
+
