@@ -1,125 +1,121 @@
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8637.1796280692254467355
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.9265.1796284313588756226
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 02 Dec 2026 22:51:32 -0800
+ Wed, 02 Dec 2026 23:51:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=xd02xpJB;
- spf=pass (domain: gmail.com, ip: 209.85.210.170, mailfrom: raj.khem@gmail.com)
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a594d313a3so8969375b3a.1
-        for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 22:51:32 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=YDPh5ISK;
+ spf=pass (domain: gmail.com, ip: 209.85.216.54, mailfrom: raj.khem@gmail.com)
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b487f44ee0so6714581a91.0
+        for <openembedded-devel@lists.openembedded.org>; Wed, 02 Dec 2026 23:51:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796280692; x=1796885492; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=28HOfQUV2v6851bthuMn1jQfBVH7voktepNFw8EKspk=;
-        b=xd02xpJB5qZGlGW6pQMJqh1/zoMTLPkPyKd1QbHNZ+/43BUPWoehGSk3HLQeEeUNEo
-         9tR3ux9NcBTZia04zwLfDocxZqFGmxH4UjNN3+bf0X/B2BDmbnlisftlyRlGXq3yg/6o
-         0/AIdlWeNpxoap2SBYzZlVvulx5EYSNO+kpu2mbQrPSOgGeQAhVbQatoZQuntvjiyDR9
-         eADkV2ecI9lGwi1iXVnOOHctFm6TC2V5EngiZ0s/mWYJl1W2zHWVlvz+zhyxRWSEALzs
-         UlmCkQS6TdL/Qsd4QZSik0v6yOw37itho/Jkk28DZJvQMwyPovUKB1hDAq6+2v+IcStL
-         3ceA==
+        d=gmail.com; s=20260707; t=1796284313; x=1796889113; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NBU67bhcjjdZXwAUlTXSuLLtHBPKYCf6yQBpuX2Wgaw=;
+        b=YDPh5ISKB16sTiGsmYqbaednINSB1iBDp07oNcezGKEELd2fb9d7B7Z/fGmLh6019Q
+         YOClukN+ZEYK62tNG1rvNH8r2yWCG/8zcmEmC+WhhK9iDYK6b/l3pdCTZ1b+xPjlUDTt
+         EcPdlbKuAj/wjBALN0ZNlNyaPn+E40vgPAXtOPppheoFoc6XC45CAo9/cdSCgIDIn7Ne
+         5o4hRUBHY5AaUsllKhOhMgV0KtpVR40i1Z5v6iqMbBp12Ea4J+s3WFAN+FLHV87Of2l2
+         K2QxVXwktzohtXPHHv8/QaWYUtg+2BkphdwD+PrNngi4BWkXLgOsYDwShh3/yOHXq287
+         qd4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796280692; x=1796885492;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=28HOfQUV2v6851bthuMn1jQfBVH7voktepNFw8EKspk=;
-        b=k7eGECPc5ES6IN34p9EAIPfnV1J2H9jfcp7ml04/g8zavbkyguOd4dWoQMWLsTNsOw
-         v0FHtrEccF3H8nOcw5hCdVBIFmRj1wHxPQzldbSp6HQDKcxVAmFu8VdVPVOk8XtGphrG
-         ojd2b6qWMvUadiwI4PespSpItPZ9kTATo+Y+zSSseogsLASeyt781LyOyzi6Uc7EDEce
-         LC2qWrVaEQUvYZIk1bqz0ZyIhRyASAjR6lbkmYtdVbSrL2nvEGkl0YTRuLvIepJoze6L
-         4nz9uk3/EmlgIkWm2J27ZQwDyNd2afiI4xdxAvvqOX/Ndcivr1NO7NPEAMdbkDduhs8V
-         S4gg==
-X-Gm-Message-State: APuU4Z/zcSNS3CCQmVKFx2nMGb9bp5E99qk7IacWKa03NpnCEcldQO+b
-	39FzhglAoK6WvTMi0n/FAPV9ZLucGQpZ7l99L06OhsiiPZ6x0Hpuz/v/
-X-Gm-Gg: AZFdTZfjuKMTPunSiZmS3VpW2LZXsG8fHhItwqsj0YuL940qxntFiWTvc/TQzbVWJNQ
-	suGNC78kiE+nY44pgRlfUry5FHtoiBQ+GEpFuUNtPUFMZPB4Mtn+b4MFs3MYE9kupzDoQyP9S8A
-	A6Pccop9qh5LhfZ0YDJaOQps+4cVF2XlTzGDJGJgdAvwLo+QY398T0AesE7I5ypiCyW9MWbSzQj
-	E+UJo1ph3Dms75yJJED6bEd6Ua48doJuV1KW40XwlroSD6dtRsrIvnFmUgCfcUP85vOCltiGJKJ
-	/ZvuV5mdnO5VpZ/52d4cOK96aArjuQfg2mNrrEicVgN3jNaidgsTIrcS8EMrN3xE/yNRqLzDN5h
-	gBZBA7YUFmP5aplM2BCtdPKWs8GonwxDNnMWK6XiQdFFA+Q9N1D2i00s2/g9NozCqCVNsYIYzrg
-	lWhunyG/oh/267Gi+SPR/M1sJQ8zBx7hUE0P39DFsh6+kIsEROo2INqOvixaYBVNe+yKSLsj8ch
-	srQTkFYZDQrjpsT2i+KCjENnKBx0Vry+3gnWCyYKoCr4Ze0F+lxsmQ0lcxo0UUaGSEArmlHZNwr
-	Sb51kx69hcG5gCkIC+QICOzrjYnoJm05byMAnkAcc/jIGFIB+bKqQYGFhIZyUlG1FAnEtRfishw
-	zyelLHMJ/7Y2hZgoxZZLFUco+cArCit13G+1uTvZrNPEgqxah4w/VhAP9QO2CgQtlcsLlCLIroC
-	kcV08FaQO/pgYDSl+yIp661tESlvq60jCq3ACwRdX0iSdzfWxX41MlQCnbId8Oe0mA/ruXTM6h/
-	mVjl83YhU1m7vj5ATep7XdN0CIpDhWrib1ShcgU0kujAeewHVuKO7XwWArBNQw1b4kzaCLpiLdS
-	rSif0tNygCIF4KyW/tK8EZn45g==
-X-Received: by 2002:a05:6a00:2393:b0:890:92c9:9630 with SMTP id d2e1a72fcca58-8c87dddc030mr43705205b3a.60.1796280691554;
-        Wed, 02 Dec 2026 22:51:31 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796284313; x=1796889113;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NBU67bhcjjdZXwAUlTXSuLLtHBPKYCf6yQBpuX2Wgaw=;
+        b=Td6Q8cG+qUpTu251bORslqHWhGJ1Fg2B/Obknbt0k6ukuafbO/buwv2kUQmbhNNiO+
+         cVuBBWXOgwOCyHSwtRrSEZI+83nugPjVlOg3p8opncLGJSAnVh8o501arg5ZFm67g53n
+         Dh6UsAmzZ79aFiGdzTiR5m4MZjBlPkIUWA4SpeRuTj7X1f0wlgUqBQR650P2d9D7BxZ6
+         riyiVYifpLJfmY/CSttfW79DITLuRCfrVfX5G8ji9SjcuxcDjg39xiKmKg91ddAx09FF
+         VZvCsgn22J66gmHLmc6yN0cpasnJ4jO2pX0rptihe4I+gW98rCURvM1Q1FvpsIEMHz7g
+         UBBg==
+X-Gm-Message-State: APuU4Z8LPJubkcZK1DBd3h1bfnLSr65AeEcMIvHf3zkLfviNUPXjvEkF
+	/GuuaU3EajU3K87KXY2APmGcMIzQ0IhcH/1mrQfYdFRSec3VUkONKqHaCsmNqGyJ
+X-Gm-Gg: AZFdTZeX6lP8xVzdh6jNL08BBN9BSlb4nO2oXD/Pb3AymyaLvdLyH1ep831o7Jw/GJc
+	8ou20vPfVkwUjY9i51AK5QzM1kYxF2V97gSFhRTOG88sS/HeCvAG7SoN0f0uccl/yx55BLPkzzu
+	rEw7Hoaa+SNSDe1Is4PREkZdTWpzDTF84JXaLZ0V8iOHmhAm721km4AnDTyZygD2LOUR8W6/7Zh
+	TVf/TglbZwM7GVIwo97bdurhqpur9VDaIc9k4GTUbWfVyNtHsbyedmxfdKgEs7rJgBiIaehtp6p
+	XREAOvbbXa3a4ogPBsuWsDbFH6/4UU1EJUFWdRpXvCq2B3vAwTzO2b0uHmgyZsa6wJ3lVEk4z+n
+	GFopA34WXnEu8I3HOmnI9GrqgfufL0/mzZi+ixZeYS9NpCVRP8EoZ62uXI9htm72Q0EZx/zSonU
+	pSz2KIOKTAajdheIqiszRyN8yx4NgAmhKavkOcfkXVVyJk+0M2BzEoPr+M2WPqMFUgGjqPXPzRD
+	dyx3Q/Mnwh/iFbqnyt/yU85gPz8mepmtHKPLFI+8JCfvDz8nNSojbPinEmNGrqXDJXljrrxXcXr
+	LiuM1k4Y2gutmAJzl4Ym4C30WYnWllrALhUJHsSoRH9Vf1CrnRCfKGe+H4epQsftE0cafH46dZM
+	+LbLLtQcKl1V0MF5a27aPRN+dHvtAk5pMSRULeNWT+zZXgFKqSySXeXLhAZHpNvHF04j3Rz5oQV
+	VnfsuG2cGd1AhTZWby+esyz+9BTckQ5cFejJO/xSYQ7wG4gNe81Qrereh/U5xg5J4drBpge0Ycm
+	z8IuyfbhJSQy3+JbpU8mXzwTppCu6XM5avp6zP799wBuzBRtVvAmxiT7U7NxHwDfrnOVxzs2okf
+	1GfU
+X-Received: by 2002:a17:90b:3912:b0:3b3:b632:7f1b with SMTP id 98e67ed59e1d1-3b41c9b2be0mr46773744a91.12.1796284312740;
+        Wed, 02 Dec 2026 23:51:52 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e4d7basm22557383b3a.21.2026.12.02.22.51.30
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7996864sm3055198a91.14.2026.12.02.23.51.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:51:31 -0800 (PST)
+        Wed, 02 Dec 2026 23:51:52 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: ahmed.chrif@ensi-uma.tn
-Cc: openembedded-devel@lists.openembedded.org
-Subject: Re: [meta-oe][PATCH] classes: add a systemd-confext image class
-Date: Wed,  2 Dec 2026 22:51:29 -0800
-Message-ID: <20261203065129.3354440-1-khem.raj@oss.qualcomm.com>
+To: openembedded-devel@lists.openembedded.org
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 0/9] Recipe upgrades and dependency fixes for meta-python
+Date: Wed,  2 Dec 2026 23:51:41 -0800
+Message-ID: <20261203075150.3403376-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CA+HrRZdsfH+6uuUXKTpMDL7hcK6pUG=wC95vnqo4X0zTMQGHMQ@mail.gmail.com>
-References: <20261118225022.70660-1-ahmed.chrif@ensi-uma.tn> <CA+HrRZdsfH+6uuUXKTpMDL7hcK6pUG=wC95vnqo4X0zTMQGHMQ@mail.gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 06:51:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133853
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 07:51:55 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133854
 Content-Type: text/plain; charset="utf-8"
 
-Thanks for the patch, and sorry for the delay. A confext class is
-useful, but this one needs some rework.
+Version upgrades plus missing runtime dependencies found while
+checking them.
 
-I built two images with it on qemux86-64 (squashfs), one with
-IMAGE_INSTALL = "systemd-conf" and one with "chrony". Each is about
-5 MB, and well over half of the files are outside /etc. More
-importantly, it ships everything the regular rootfs construction
-writes to /etc, and systemd-confext merges all of that over the
-host's /etc:
+Notable:
+- python3-tox 4.67.19: 4.67.18 fixes 38 security advisories, mostly in
+  config substitution and credential masking (GHSA IDs in the commit).
+- python3-marshmallow 4.4.0 asks for flit_core>=4; a patch lets it build
+  with the flit_core 3.12 in oe-core.
+- python3-msm 0.9.0 moves skills from /opt/mycroft/skills to the XDG
+  data directory, and its sdist needs a patch to build.
+- python3-pystemd 0.16.0 has behaviour changes (missing header fields
+  return None, a closed DBus raises DBusError) and adds python3-psutil to
+  RDEPENDS.
+- python3-imgtool and python3-qface gain missing RDEPENDS (pyyaml,
+  coloredlogs).
+- python3-cmake carries a License-Update: the BSD-3-Clause text moved to
+  cmake-licenses/LICENSE.rst; the license is unchanged.
 
-  /etc/machine-id          (empty file, hides the host's machine ID)
-  /etc/ld.so.cache         (built for the extension's libraries only)
-  /etc/ld.so.conf
-  /etc/ssh/ssh_host_*      (same host keys on every device, if the
-                            distro pregenerates them)
-  /etc/timestamp, /etc/version, /etc/buildinfo
-  /etc/systemd/system/sysinit.target.wants/run-postinsts.service
+Khem Raj (9):
+  python3-cachetools: Upgrade 8.0.4 -> 8.0.5
+  python3-cmake: Upgrade 4.4.5 -> 4.5.1
+  python3-gcovr: Upgrade 8.8 -> 8.9
+  python3-imgtool: Upgrade 2.5.1 -> 2.5.2
+  python3-marshmallow: Upgrade 4.3.1 -> 4.4.0
+  python3-msm: Upgrade 0.8.8 -> 0.9.0
+  python3-pystemd: Upgrade 0.15.3 -> 0.16.0
+  python3-qface: Add missing python3-coloredlogs dependency
+  python3-tox: Upgrade 4.67.17 -> 4.67.19
 
-The empty machine-id is the worst of these: once the extension is
-merged, systemd sees the machine ID as uninitialized. Copying
-sysext-image works for sysext because only /usr and /opt are merged
-there; for confext the class has to control what ends up in /etc.
+ ...s_8.0.4.bb => python3-cachetools_8.0.5.bb} |  2 +-
+ ...-cmake_4.4.5.bb => python3-cmake_4.5.1.bb} |  4 +--
+ ...hon3-gcovr_8.8.bb => python3-gcovr_8.9.bb} |  6 ++--
+ ...tool_2.5.1.bb => python3-imgtool_2.5.2.bb} |  4 +--
+ ...l-Allow-building-with-flit_core-3.12.patch | 25 ++++++++++++++++
+ ..._4.3.1.bb => python3-marshmallow_4.4.0.bb} |  3 +-
+ ...read-requirements-files-missing-from.patch | 30 +++++++++++++++++++
+ ...hon3-msm_0.8.8.bb => python3-msm_0.9.0.bb} |  4 ++-
+ ...md_0.15.3.bb => python3-pystemd_0.16.0.bb} |  5 ++--
+ .../python/python3-qface_2.0.14.bb            |  1 +
+ ...-tox_4.67.17.bb => python3-tox_4.67.19.bb} |  2 +-
+ 11 files changed, 74 insertions(+), 12 deletions(-)
+ rename meta-python/recipes-devtools/python/{python3-cachetools_8.0.4.bb => python3-cachetools_8.0.5.bb} (86%)
+ rename meta-python/recipes-devtools/python/{python3-cmake_4.4.5.bb => python3-cmake_4.5.1.bb} (83%)
+ rename meta-python/recipes-devtools/python/{python3-gcovr_8.8.bb => python3-gcovr_8.9.bb} (77%)
+ rename meta-python/recipes-devtools/python/{python3-imgtool_2.5.1.bb => python3-imgtool_2.5.2.bb} (71%)
+ create mode 100644 meta-python/recipes-devtools/python/python3-marshmallow/0001-pyproject.toml-Allow-building-with-flit_core-3.12.patch
+ rename meta-python/recipes-devtools/python/{python3-marshmallow_4.3.1.bb => python3-marshmallow_4.4.0.bb} (85%)
+ create mode 100644 meta-python/recipes-devtools/python/python3-msm/0001-setup.py-Do-not-read-requirements-files-missing-from.patch
+ rename meta-python/recipes-devtools/python/{python3-msm_0.8.8.bb => python3-msm_0.9.0.bb} (76%)
+ rename meta-python/recipes-devtools/python/{python3-pystemd_0.15.3.bb => python3-pystemd_0.16.0.bb} (79%)
+ rename meta-python/recipes-devtools/python/{python3-tox_4.67.17.bb => python3-tox_4.67.19.bb} (93%)
 
-Suggestions for v2:
-
--  After the rootfs is built, drop everything outside /etc, and fail
-   (or at least warn) on files that must not be overlaid: machine-id,
-   ld.so.cache/ld.so.conf, ssh host keys, passwd/group/shadow,
-   os-release. Skipping the rootfs postprocess commands and the
-   ldconfig run that write /etc would avoid most of them.
-
--  Keep PACKAGE_EXCLUDE += "os-release" from sysext-image.
-   systemd-confext refuses an image that contains /usr/lib/os-release,
-   and an /etc/os-release in a confext would replace the host's ID
-   and VERSION_ID, the very fields it is matched against.
-
--  Document that a merged confext makes /etc read-only unless
-   systemd-confext is run with --mutable=, since the class comment
-   mentions systems whose /etc is writable through an overlay.
-
--  Most of the class duplicates sysext-image. Please move the common
-   part (naming, extension-release file, xattr) into a shared class
-   and parameterize the hierarchy (/usr/lib vs /etc), so a fix lands
-   in both places. EXTENSION_NAME = "${IMAGE_LINK_NAME}.${IMAGE_FSTYPES}"
-   is one example: it breaks as soon as IMAGE_FSTYPES has more than
-   one entry, in both classes.
-
--  An oe-selftest that builds a small confext image and checks it
-   contains only /etc and the extension-release file would make this
-   much easier to accept, and it would catch the issues above.
-
-Thanks,
--Khem
