@@ -1,96 +1,104 @@
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.11804.1796296522517356898
+Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11812.1796296534664104121
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 03:15:22 -0800
+ Thu, 03 Dec 2026 03:15:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=b7dlDI/n;
- spf=pass (domain: gmail.com, ip: 209.85.214.176, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f0458cc9easo110956095ad.3
-        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:15:22 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=qwCFxh0M;
+ spf=pass (domain: gmail.com, ip: 209.85.215.181, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso8521114a12.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 03:15:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796296522; x=1796901322; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796296534; x=1796901334; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hWq3hnIkucKBGYoEIttgmJluEVntvj+YFoZzNTj4ZVM=;
-        b=b7dlDI/nonh4ULRlAZWjPNnOcOtzhf5HbWg10Z8mPjO5mISo9b0PxzqflN6TmRgUje
-         5UB9Ml3So3ojfq8C/m0u6R/7vuTV2XEwY10df1N0/15nsYhRPI+iJ5c74oJjrOB+aqCi
-         nGgRmXT9tO9lHuugLQuOF3yrtud90g6XAQH+wnWRzu7uOnT/JQMmE85EAi2aWSWT6LcI
-         sUVv9qS4OvxMikaXM/xeWRLAWd6VwG+eaacZv69jBkbcKkEIqp1zzamdW+o/O/zN8GYc
-         sbYMRhFmuMOMIR4hQUbBV+FYZ701kfW10sOAmlS7mQiv60ctU5H2l19IlOpTiE9dHwUg
-         fiEQ==
+        bh=psl+bS08LGQl4sAfireVnYJKFEGYdrE4NncXAUtd/BU=;
+        b=qwCFxh0MW5TddKYEer5JSV8GHkS4FbJAQ0zk7ieTSXZ1jWDJOJHAOQG/TLMCHSzltv
+         Nm5wHAbxK3+UJBET19821PX6ljK5CwXhVmevTswu53mqbj0FLSU4JVlDdq6BR6lI7s5z
+         UMT1TGfqEK8LMBJrziPWK7et/TDF5BoXFQn7ERayV7KHUqSTyNj15RNlmfWgh8ZLVyij
+         M37pWBKTBDKiOxp+sb2lyljT2WERQCWdhHkJr1erxJQNLSIm1FzZB67xMQk1nMKLlXob
+         Jh6k75GVGIWnvuB7EMVXL1lxBTUc9hr+svSc4iI/fZM3fh+XUIYgbxi+kxFdWGfyHlrW
+         HgnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796296522; x=1796901322;
+        d=1e100.net; s=20260707; t=1796296534; x=1796901334;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hWq3hnIkucKBGYoEIttgmJluEVntvj+YFoZzNTj4ZVM=;
-        b=x6dp+pP6NpaMc6VaLxCL3gbT4XpNJyNWrJfLfXSvayLtMxOliTbGHnPN9GlTcXLBB/
-         GRr3gzFYWqrCSoL9XXa4Iujjx/pXP2a5TkI9LyARlJPIxmmxXoB+n5Jsbc5Azp8/3LvE
-         1eRyS+aVWoc43qsvdT61ZkWMZiogKwnHRG8oqvKUQ6l7/92B4N5wY1Uasa6vf1sooLcq
-         rETMMKOZGxPDeqP6n7++Y3EsSidCImyfQV3QrF7puIcSbWmrvFLfseYWtcuY0/LHH7ip
-         6TwNYB1FtqHRuOgWJOXpIEXQbdMdOVxMycYbcnm8SJgsSwgjCyaEBUM/ywTZMyfVfyou
-         32yg==
-X-Gm-Message-State: APuU4Z+o7FOo1W8+oq9s6KHngBlQYgWzp3sBRBtTlqqzV5A98aPm1mJv
-	NJmJmKrXphW9+w+SU+t1DdXulu+OMFp4Qljr7QeQb0nTHHD+1XjF0YG+T5TUj7hd
-X-Gm-Gg: AZFdTZeMno/7XpB9+1VS5khl0rjZQCX5MY8mznyzcaZveMC/qJp6+VjyCxJ1VfywOV5
-	8HWJMRFmmd4FC559X1SnQmyV+cGsNg5GQ6N/Cz2Vh9ToQO2PmxbDiUSw4/gza+lXFupxGgjRHZK
-	T4KLnQ7B6EEwI0y6bmn35Z0yDrJhDswqIVc79i14gMdWB1uYf8D2h/VXNt0MCHCjlKB0VWproXa
-	q8PO4oCwpb8LzFWaTmz2pyH3Wu1qgqv0tHwNdPY5iUzxAbsPw40PtUn2vsswx1Jg3QLp39mAcK/
-	DqoFmmyU6DoGWyRXG+FJYth7aw1JPL3LNXk1arLn+y1/pSC69Lphz1Qkdhr9RNVAEpzu5p7Dyqm
-	zcrJiXpz3va4Sfc7WcCA0Z9wE+vNUeD56C6WXYXRWOFfMlNFN27mpULQDCRB4yNp1Cb2w0L4Pgl
-	NHOqCiuXYS+TxtPQRDoqhKkXDtjZTRD9Jwqtzbmd327Tvk56Yzs6uOjqJPGTacOdKvTqqrUv/vC
-	n4TWiTzZV5sOmMOdBZlcr0cGl+PRUksQEs9/Xsop6tvHPZNEfu9/mdm0ZduNwUokHQL74Iah7sT
-	OmkVEBf64CJM8oR0sonGW5EVEKPAh1cSiIwv6JPWgEriXlCfXgpyw74MtoZwTitdINNVoY1QgjG
-	vJoa8/nwFNVcrGSRSf2C0qQ==
-X-Received: by 2002:a17:90b:390b:b0:3b3:b858:cc92 with SMTP id 98e67ed59e1d1-3b41c97ac6bmr43300878a91.63.1796296521640;
-        Thu, 03 Dec 2026 03:15:21 -0800 (PST)
+        bh=psl+bS08LGQl4sAfireVnYJKFEGYdrE4NncXAUtd/BU=;
+        b=0hEJ/Ekx+inmu9Z9zN5jgZcw4/bPUf0XUq/D4+2hbkL/eFiatHFtxYQV1fhkhD7HgB
+         vmJ7s+Du0a5HGCqO0R5VeYWDJWL1GBmzngnXotg9peXc0sgKF4PlV4WACZ+CqE0Jv4ff
+         eA+zNp0NgYVSivVigMwW+OdmvkaTgRRkau9tPKG5rphKCbCrI/3RA0b/saiAnxGiOICU
+         pkrkzho6L7HUfhHo+TKXx0xZrCTfi0UhMgxOmBj0T8PLoUswTqj12XTYxUp+0BMqvHli
+         IBh5z4dFuTUtKqeSZaK8CuwtAPBF25K4f5FerELh8olqkTv+glEcU4Sm992yJ1WLEOtt
+         +o1A==
+X-Gm-Message-State: APuU4Z+i6crAB2r0uDrFKPDN0s2ykAk0fG05o22NeEe56EN+3XjUm6OY
+	eRG0VU4Lv+2acNP9VpR1JW+S36JX4hHZpmNE11Q7FKrR/2bro2rydT8L6HofjYA1
+X-Gm-Gg: AZFdTZfTwqcePo1TIPJsXu5D97euzXmE26jjWgka7yLfdoTFEWBU+qkmGJw5f3S5wxF
+	LuR8CCcJKh6mty74kdX234T+ZUO1pkXToqzEa0dg/W3NhVhmVsuUMY/dCLjmJ6NyCS+HwD+qqUh
+	FrsGgZqx1TcQ1hBM8HsWLxRPZEQ95k8655cFUFsC5M1CbELzhOO8wQe4BS6H4P3E1LJ1iG7WScI
+	PVAbZcpKc8/58D5hOIhcSHWFw+iotYe8KPDemJ9lQa0QmTXZO4j6ZJ62ua3kWGhj+BSeMoXB/Z+
+	K3PB/+MAwFTwSKwCVif5pYC9wWEUWpZlZLBe/h1Fr1dW547vJy9Bdjw7GyQ3bb8nf/bltAvvveV
+	DBXVnoj+G7fKZrS5h4Gvio2/pDKd2B6zuQy8IE8nib9mwone7BBozaHjg+6NngmRVltBB7KsZR3
+	e6oU5DJix36hPF75cchYmqJa7G1uTgySdGGwD2NAUX39YiCvVJcKbOiUiGo0I3eBOd2yrSJUMCj
+	QrERN2WEeiHxOcNiUMm/4pkG0CZIDyg7oI1xkJC2uPJv8Th0RtLh8lri6R2BJNqjYmboM2NVs8G
+	SGfVHwJDJtu1oHhcDWkiwUhyJucI8uoFYCW4U4UVE+fJe76YPDaaz6aCNRFdnkWlnABTJ8ophxI
+	MMBR6GDFV4bpshEoEshnJ5Q==
+X-Received: by 2002:a17:90b:2516:b0:3b5:67cd:80a7 with SMTP id 98e67ed59e1d1-3b567cd823emr11253457a91.17.1796296534049;
+        Thu, 03 Dec 2026 03:15:34 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.15.19
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm3890436a91.12.2026.12.03.03.15.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 03:15:21 -0800 (PST)
+        Thu, 03 Dec 2026 03:15:33 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>,
-	Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [oe][meta-oe][blacksail][PATCH 21/95] boot-time-analysis-tools: upgrade 0.7.1 -> 0.7.2
-Date: Fri,  4 Dec 2026 00:12:52 +1300
-Message-ID: <20261203111406.4182597-21-ankur.tyagi85@gmail.com>
+Cc: Chen Qi <chenqi_hycx@cetc.com.cn>,
+	Khem Raj <khem.raj@oss.qualcomm.com>,
+	Ankur Tyagi <ankur.tyagi85@gmail.com>
+Subject: [oe][meta-oe][blacksail][PATCH 25/95] iperf3: fix do_configure failure for native variant
+Date: Fri,  4 Dec 2026 00:12:56 +1300
+Message-ID: <20261203111406.4182597-25-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
 References: <20261203111406.4182597-1-ankur.tyagi85@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 11:15:27 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133911
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 11:15:37 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133915
 Content-Type: text/plain; charset="utf-8"
 
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+From: Chen Qi <chenqi_hycx@cetc.com.cn>
 
-Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
+For native recipes, the prefix variable is not '/usr', resulting
+in iperf3-native searching for wrong location for ssl.h.
+
+Fix to use the correct location to find ssl.h.
+
+With this fix, iperf3, iperf3-native, nativesdk-iperf3 all succeed
+to build.
+
+Signed-off-by: Chen Qi <chenqi_hycx@cetc.com.cn>
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit c7e6e4ddeef1412abd3538594e7ec457ea155f28)
+(cherry picked from commit c3377db45bd338a41874409d0a512d8b0be35c24)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- ...nalysis-tools_0.7.1.bb => boot-time-analysis-tools_0.7.2.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/dynamic-layers/meta-python/recipes-devtools/boot-time-analysis-tools/{boot-time-analysis-tools_0.7.1.bb => boot-time-analysis-tools_0.7.2.bb} (93%)
+ meta-oe/recipes-benchmark/iperf3/iperf3_3.22.bb | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/meta-oe/dynamic-layers/meta-python/recipes-devtools/boot-time-analysis-tools/boot-time-analysis-tools_0.7.1.bb b/meta-oe/dynamic-layers/meta-python/recipes-devtools/boot-time-analysis-tools/boot-time-analysis-tools_0.7.2.bb
-similarity index 93%
-rename from meta-oe/dynamic-layers/meta-python/recipes-devtools/boot-time-analysis-tools/boot-time-analysis-tools_0.7.1.bb
-rename to meta-oe/dynamic-layers/meta-python/recipes-devtools/boot-time-analysis-tools/boot-time-analysis-tools_0.7.2.bb
-index 2a65e7e463..31530eb609 100644
---- a/meta-oe/dynamic-layers/meta-python/recipes-devtools/boot-time-analysis-tools/boot-time-analysis-tools_0.7.1.bb
-+++ b/meta-oe/dynamic-layers/meta-python/recipes-devtools/boot-time-analysis-tools/boot-time-analysis-tools_0.7.2.bb
-@@ -5,7 +5,7 @@ LICENSE = "Apache-2.0"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=1c2e0cc0dec0b709fe547806b55737b0"
+diff --git a/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.bb b/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.bb
+index 31da6f52b9..e6d60f611b 100644
+--- a/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.bb
++++ b/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.bb
+@@ -26,7 +26,10 @@ inherit autotools
+ PACKAGECONFIG ?= "openssl"
  
- SRC_URI = "git://gitlab.com/CentOS/automotive/src/boot-time-analysis-tools.git;protocol=https;branch=main;tag=${PV}"
--SRCREV = "2409ce37e7389d8079bdb8740cb6a44b505fb8d4"
-+SRCREV = "f55dc0c2fa826e80fed6fd32254697a91cabe61c"
+ PACKAGECONFIG[lksctp] = "ac_cv_header_netinet_sctp_h=yes,ac_cv_header_netinet_sctp_h=no,lksctp-tools"
+-PACKAGECONFIG[openssl] = "--with-openssl=${RECIPE_SYSROOT}${prefix},--without-openssl,openssl"
++PACKAGECONFIG[openssl] = "--with-openssl=${OPENSSL_ROOT},--without-openssl,openssl"
++
++OPENSSL_ROOT = "${RECIPE_SYSROOT}${prefix}"
++OPENSSL_ROOT:class-native = "${RECIPE_SYSROOT_NATIVE}${prefix_native}"
  
- inherit setuptools3 features_check
+ CFLAGS += "-D_GNU_SOURCE"
  
