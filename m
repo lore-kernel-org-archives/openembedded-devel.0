@@ -1,102 +1,95 @@
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2056.1796344052177481106
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2057.1796344054470106282
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 16:27:32 -0800
+ Thu, 03 Dec 2026 16:27:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=WaQs4ZAE;
- spf=pass (domain: gmail.com, ip: 209.85.216.41, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b421e8d111so252917a91.3
-        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 16:27:32 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=iXdfh/oU;
+ spf=pass (domain: gmail.com, ip: 209.85.214.174, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f07a960666so4147215ad.1
+        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 16:27:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796344051; x=1796948851; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+9wwEqgWpXicngrGFwCTVZlgFfKs1SP2Apt8SsTuGnU=;
-        b=WaQs4ZAEK03f8MgAZUrk5x21DP8O8PFN6vfuOeAVU6I/xSQXwT5rRLDcGj4hYrzinc
-         HzB6zVnulgFH8dbwmpsj4XgiTp/mvBmpuj+/1nFxq83tUCdQuyTtX7bRyoGmeZWkEXeX
-         AWln2kCWVrNEG3EaI37J5sUB172yAaNDLUPqNse7HMcubKevdGQVj4yrjgt9nYVnL8vc
-         TphV30OIx51iYxMk5r+4NhaZh3YAqmh0BfUzy1bwc8Qb3RW9CpmTFLmcR/jL9kVfFTYd
-         hH9Zk7fBF7iASzqsq90QKRf8noGMz0Zm6T+a3IcWo5UuIMcRAyBh7Q3af6F2gXfnZGhY
-         72Yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796344051; x=1796948851;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796344054; x=1796948854; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+9wwEqgWpXicngrGFwCTVZlgFfKs1SP2Apt8SsTuGnU=;
-        b=qeHUFrq7tB2EvJXLqQHW7oZdFemoeukj+RqO4ziuLVlmzxf2hZ9yVMuMZZwzu0swJO
-         6pjkGCitkoOZg/yj+dw8oD8cjRwYUsu5nJSmHL8OnxH00B8geXXPEa29zv10xr89QUc7
-         1voTLRib+wv4iQHE1LvHRWLYQ13KGIn95MqQ5a2hi4mg85qCSA1OlZZXw+xGAPzw/F+V
-         eGRpJ8dg8b96NtO5MOvPQcBiiFpFfVx75sydmgGNnIfCmPhTt1xKyP9kpfQ1dmlbBcjp
-         cfwGEUzwTMwqIRH/yiyz4iaRvNQgJDNPfEGmCr2ESK/XwEebZMVQOD6BA/QSak2Lphqi
-         BuOQ==
-X-Gm-Message-State: APuU4Z92S9O4w6/R/A8W3kdgrVmPCIokc4E8xsmC/Im553if3GCA69oh
-	e6BhiVqSgqVJWgvM9nUdolwH8DGDyVnebkewqmgKR+srjn5Ty0vfUu54iuq2W3Cv
-X-Gm-Gg: AZFdTZc2euUopvSkqW5w2dTwkVQaclSzev9TxNZ1WGwkqFuNnLfTprxMNjdxNbu29KB
-	xB+N7ahtgdKIyOifHoSMeS25WPD0CttPqmJMCDGnv41DLCHqgHdfpZ3/kizbHe65xEv0zuBFBLs
-	qJWg4na1u0MnWCmTOaQeAe//1mD1CXKf/yCb4rPmQTPj5fRzLR862p5qzMZeA8EUpewSfioTbDI
-	RsgoRZtJgy+k1SdlR109EIVsaEm+N5yVOmwQmopVM66mavPn+Wnkjwxc+O5CdRpTkFHoq4/7qA6
-	rtx2APSZvY6F+uQh5LMjgLfXBXwpufMUXmGHBZ6YVTs3QGA3yGhTBOVF5vhY7PV9mzGY/srWTYc
-	QolNPdkyAMBUp2bKLi+IY1LUj6myiAebePndoXY0jKM7RMfgxB4N5iLIX+7T/8HmDk/WyzTJ+Vz
-	qRSxJlm+9eW3PwPjKFRCI2kHhspbAimZEKAbuyBffS51W+0HXt/dBRVuEtMVO2lsc35Fa+ZeMSg
-	yT+4a8u8YjmS3rj5O/VpjQAcWq05JILezzIELWbjHUdqhmuObHC/+UsBIr8rEBsoxR5lA/VtSje
-	HVFVcTWdLHf4gfzBD6RYarmbSvzgs1dOwgkK+YlWD79JTK5bkDP43m9ffyIBbXKvbFRMNxPtt92
-	1gTcwe7dkDhAkqXW8IUoExg==
-X-Received: by 2002:a17:90b:3bcb:b0:3ac:b2e6:317d with SMTP id 98e67ed59e1d1-3b5e067ec10mr197896a91.35.1796344051510;
-        Thu, 03 Dec 2026 16:27:31 -0800 (PST)
+        bh=8ZsXC5NCGqe1TD3Hozxic3fqk9PnQiTBy2tyGP+mgVo=;
+        b=iXdfh/oUM5X3nQdd5jMArSxowefxobNFexAINLorYUSiabadODQeTg0ABJuv+fONAa
+         B7i2cXEIOAGKC3SMaNx4WjKaJzlr1H0+6pjkZcYIR41XtBirA99GLMbZelSxeNOwIlD6
+         IpsmOmwPU3P3R9pJvJ4B2Oi75oQPYcD66Mnqaz1WxVb0sxvnxzznBvBxHQI1PeTbWIs9
+         0qR9jHq3c3DT3SQrUEJHbKTAGQ4J1Wn56P+JRVyYWZ+qJD4Udl2APLM00wa4eaTftSS4
+         rAcM04k7vocexGZmBF7mrvWC1cF8cctMXEz34iwy0ceI2nvnoyrMufu4iauA6zxsMdyG
+         iB2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796344054; x=1796948854;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8ZsXC5NCGqe1TD3Hozxic3fqk9PnQiTBy2tyGP+mgVo=;
+        b=dtiS5sHKmkS3xmmEE0gNIqLSCaMG0QksAenoZ/Gk/axGBbdvxbc6Lhrrj0WO2RXBv7
+         4sXmMvxVzFSwDZxbrr0JplZGy3Wo+FNkmdT/PLOSI+rTnnyDecfRC/RxgOELC/RdfXmo
+         QiEL7qPRTW8m3B3UO7eZYNQcE33JyEDtO5wkFPXD2OyW00K/yU2+3ERNSltupOcRJ1qQ
+         X6AS5n9bdljjJqZeQIIiktNfptwdadQt+KZ+kPUM5v2aD2Dt1Mppa0Rs0gjHLIYnypW0
+         O7Y0qi0Nm8hTkOa7/uklBcD2s24DkkMgrBYcDUpHuYO/BPs3Wsy9LCZP/Z4rt06zLqS/
+         DmMw==
+X-Gm-Message-State: APuU4Z92Luftj3Efa0P+prlIzCq3uFJ+b9tkvBbTOq6vbQGSOheEAdMU
+	1pJYFWqHn2BWhlJqaZRXKErtm1ksV51HuPx45WsxWCs7sh4KL9vKAaXhiOuDJN4O
+X-Gm-Gg: AZFdTZdZ+5os5N8N4R3Y/nUGRXRgC/gSuV3XTFhERzB9GdBWv7/p9iEbTUqRfhsQOf1
+	I8eWOn2ZN9v9ixKwUHdGoKS3lHlj2NihCJd6EEn9h5nSETKncI/6rDplaeEMfpgoSMiyWRTZx06
+	j12FsORPxiiWDaT00aQdDKr87J2XOjIC6+vLkhmiEJ/4+mzk5hlsYkQ9v29Gy+JEQK+wekGFgi9
+	zlkGtLB41RQVoeRlQA1NWt7PvIvxn4nA88Qu7JG/1Seyjlsr5AmEcX/p0sQiHjdxLpgpxRoeCAV
+	pUnXFPPfFx35kezVmHr97nCZv8UdKX8U4ZeoqlWC36teIcq535J3saBawZnJdbDlVctbvngCYrn
+	6PtweTd4GAIdizqGJdcb1qX10+LyKypbAmrRt9BDjnPewNb81mE+ynFfC2FgN4KjVm3M0hTNo5I
+	7wPt/NRANBOkiBNEnsBAuzNKFRcObPQoL+QdgO1oiOsZO30j2rv+D2S+9zUd3PKoOwlGnZ3UEKg
+	jmVxZL7SGRV9S81zcgev+ox75ssLXEiuNHpL3bhc513xXUSLtXF/iFhKaRNYajkYlZLnBIGNLfn
+	aYQUDSK9fAtG8oFs+qUT8yG3G0PfMtcqWOwT9aQNSPnU8qR/NKdz+IMCZU1xYvZ2oio+UuwGfue
+	9ZGGcBsxtQEAfmn/oMhAHmHZTNcMmmz4EmEO+Kd2SVX8=
+X-Received: by 2002:a17:90b:5844:b0:3ab:2737:3395 with SMTP id 98e67ed59e1d1-3b5e0694b67mr181729a91.42.1796344053741;
+        Thu, 03 Dec 2026 16:27:33 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm6699486a91.0.2026.12.03.16.27.28
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm6699486a91.0.2026.12.03.16.27.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 16:27:31 -0800 (PST)
+        Thu, 03 Dec 2026 16:27:33 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Leon Anavi <leon.anavi@konsulko.com>,
-	Khem Raj <khem.raj@oss.qualcomm.com>,
-	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-python][blacksail][PATCH 1/7] python3-msgpack: Upgrade 1.2.2 -> 1.2.3
-Date: Fri,  4 Dec 2026 13:27:17 +1300
-Message-ID: <20261204002723.1372667-1-ankur.tyagi85@gmail.com>
+Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
+Subject: [oe][meta-python][blacksail][PATCH 2/7] python3-paramiko: upgrade 5.0.0 -> 5.0.1
+Date: Fri,  4 Dec 2026 13:27:18 +1300
+Message-ID: <20261204002723.1372667-2-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261204002723.1372667-1-ankur.tyagi85@gmail.com>
+References: <20261204002723.1372667-1-ankur.tyagi85@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 00:27:42 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133990
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/133991
 Content-Type: text/plain; charset="utf-8"
 
-From: Leon Anavi <leon.anavi@konsulko.com>
+From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
-Upgrade to release 1.2.3:
+Changelog:
+https://github.com/paramiko/paramiko/compare/5.0.0...5.0.1
 
-- Fix memory leaks in the C extension when map key validation or
-  container hooks fail. See GHSA-j586-36cw-2gc2.
-- wheels: also build for pyodide using emscripten.
-- Support packing Python 3.15 frozentdict (PEP 814)
-- Reject negative array and map header sizes
-
-Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit d3a72d8543e76a2e94696c71b378c1df3ea0e80b)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../{python3-msgpack_1.2.2.bb => python3-msgpack_1.2.3.bb}      | 2 +-
+ .../{python3-paramiko_5.0.0.bb => python3-paramiko_5.0.1.bb}    | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-msgpack_1.2.2.bb => python3-msgpack_1.2.3.bb} (83%)
+ rename meta-python/recipes-devtools/python/{python3-paramiko_5.0.0.bb => python3-paramiko_5.0.1.bb} (84%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-msgpack_1.2.2.bb b/meta-python/recipes-devtools/python/python3-msgpack_1.2.3.bb
-similarity index 83%
-rename from meta-python/recipes-devtools/python/python3-msgpack_1.2.2.bb
-rename to meta-python/recipes-devtools/python/python3-msgpack_1.2.3.bb
-index d71a99fa74..09e1180635 100644
---- a/meta-python/recipes-devtools/python/python3-msgpack_1.2.2.bb
-+++ b/meta-python/recipes-devtools/python/python3-msgpack_1.2.3.bb
-@@ -6,7 +6,7 @@ inherit pypi python_setuptools_build_meta ptest-python-pytest
+diff --git a/meta-python/recipes-devtools/python/python3-paramiko_5.0.0.bb b/meta-python/recipes-devtools/python/python3-paramiko_5.0.1.bb
+similarity index 84%
+rename from meta-python/recipes-devtools/python/python3-paramiko_5.0.0.bb
+rename to meta-python/recipes-devtools/python/python3-paramiko_5.0.1.bb
+index 7936d8e9a6..f81e1f7b41 100644
+--- a/meta-python/recipes-devtools/python/python3-paramiko_5.0.0.bb
++++ b/meta-python/recipes-devtools/python/python3-paramiko_5.0.1.bb
+@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/paramiko/paramiko/"
+ LICENSE = "LGPL-2.1-only"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=fd0120fc2e9f841c73ac707a30389af5"
  
- PTEST_PYTEST_DIR = "test"
+-SRC_URI[sha256sum] = "36763b5b95c2a0dcfdf1abc48e48156ee425b21efe2f0e787c2dd5a95c0e5e79"
++SRC_URI[sha256sum] = "5c2d9e6293a221f8bb39a65de198a8ce3350390cbd4578a559c1bc016c1d7f2d"
  
--SRC_URI[sha256sum] = "9eb0b0e602064527a045ea28c4f174ed69383587e29cebe28947e3b84106eb2a"
-+SRC_URI[sha256sum] = "32edb81a2b5eb7cd7c9d941b2bfbbb082fd2cd09e0e725930316af6b708db186"
  
- RDEPENDS:${PN}:append:class-target = " \
-     python3-io \
+ inherit pypi python_setuptools_build_meta
