@@ -1,221 +1,230 @@
-Received: from aer-iport-2.cisco.com (aer-iport-2.cisco.com [173.38.203.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.4420.1796376765084045632
+Received: from aer-iport-8.cisco.com (aer-iport-8.cisco.com [173.38.203.70])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.6870.1796387381540419000
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 04 Dec 2026 01:32:45 -0800
+ Fri, 04 Dec 2026 04:29:42 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=VDtLUnio;
- spf=pass (domain: cisco.com, ip: 173.38.203.52, mailfrom: cvirendr@cisco.com)
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=LLdlZubS;
+ spf=pass (domain: cisco.com, ip: 173.38.203.70, mailfrom: yurade@cisco.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=5387; q=dns/txt;
-  s=iport01; t=1796376765; x=1797586365;
+  d=cisco.com; i=@cisco.com; l=6291; q=dns/txt;
+  s=iport01; t=1796387381; x=1797596981;
   h=from:to:subject:date:message-id:mime-version:
    content-transfer-encoding;
-  bh=GF8bm6CRmmXx1U0/cAOcZXwQoubhc68gpe2VG58Jttg=;
-  b=VDtLUnioMWwItsCsu+QLdoIJXT0NlqFC+nJrzRzVmGzLH+22u7OVkj1q
-   FZAqfPRads+37B1QOcSuaeg/PJgj6qWiL9MxhANZOU2mtf/vTgzAVs2tP
-   pLl/MlkacSukPLYEKLqFm5TnyEoWYPEzCniyM2nTH2zO6hr5mSjZGSXBT
-   xI5d9q8bcWMbpyk0ZqBgrj/hHKvku7TBef0NrPApbg629qiY1VHMjQyHN
-   bojMUNKGXKDEIqW6P/VNX7sh7LQEk59KN7o0AnGZXLoReVOk37ffkJsL8
-   Ix7sLNrWfEz8iITjuNH9AAxT5aHdfhMnbnCNuDd+DOolYbjNPOQPEkhWc
-   A==;
-X-CSE-ConnectionGUID: oqe8HEBURDKr/Zxp312X0Q==
-X-CSE-MsgGUID: +lc+QIXXSl+rulBVhC8SQQ==
-X-IPAS-Result: =?us-ascii?q?A0BcAgBNhxJr/9JK/pBaglmCV3VhQkkDlCmCIYEWimOSN?=
- =?us-ascii?q?IF+DwEBAQ9EDQQBAYQ/jmwCJjQJDgECBAMCAwEBAQEBAQEBAQEBAQoBAQUBA?=
- =?us-ascii?q?QECAQcFgQ4Thk8NkBIBLQsBcgMBAlojIYMCAYJ0AgERuBcbN4F5M4EBg2kCA?=
- =?us-ascii?q?z8BUNszAQsUAYE4hUKIJ10YAYR+Jxt9gRCBFYJ0doEFgVwBAQKIJASDLoFUG?=
- =?us-ascii?q?AZkjA8CgUiJVUiBHgNZLAFVEw0KCwcFgWgDNRIqFW4yHYEjOxeBBxsGBYEcg?=
- =?us-ascii?q?R6BEoEDW4ErJl4hgQaBdgKCUYIAAgFGQQ4HRVMJJUMSRyQiCBIJARMaLAqBG?=
- =?us-ascii?q?jU8CSY/FQxnCxoFYQgCDQxyORAwHCQvBRcmPBsHgQwnHRsXDgIoBhUhC4ELG?=
- =?us-ascii?q?gUHNBgNSBEsNxUZBD5uB5R6giN1BgEBPBw1ASuCLCKTA5AvgiGhEYQthHaHL?=
- =?us-ascii?q?5U7GjOFW6UYC5h9iRyEb4EXlT2Ea4FoPIFHCwdNIxU7gmcJShkPjjmCA4Fog?=
- =?us-ascii?q?X+CCIJJxxIkNQIJAy8BAQcCBw4DC4FokgABAQ?=
-IronPort-Data: A9a23:CnMve6Lcl94+1uhhFE+RhpQlxSXFcZb7ZxGr2PjKsXjdYENShjICy
- GocXWHQa/aLM2D1LdBwaIm08hsAsZPWz4c3HAUd+CA2RRqmiyZq6fd1j6vUF3nPRiEWZBs/t
- 63yUvGZcoZpCCea9k3wWlTYhSEU/bmSQbbhA/LzNCl0RAt1IA8skhsLd9QR2uaEuvDnRVnc0
- T/Oi5eHYgH8gWYoajt8B5+r8XuDgtyj4Fv0gXRmDRx7lAe2v2UYCpsZOZawIxPQKqFIHvS3T
- vr017qw+GXU5X8FUrtJRZ6iLyXm6paLVeS/oiI+t5qK23CulQRuukoPD8fwXG8M49m/c3+d/
- /0W3XC4YV9B0qQhA43xWTEAe811FfUuFLMqvRFTvOTLp3AqfUcAzN1pFUxmHaAyx9xbInsJx
- +wAc2lXXki60rfeLLKTEoGAh+wqIdOuOMYUvWttiGmIS/0nWpvEBa7N4Le03h9p2pwIR6uCI
- ZVFL2A2NHwsYDUXUrsTIJkgnf2lgHXlWzZZs1mS46Ew5gA/ySQvjOW8aIGPKrRmQ+0Wmk3bn
- 0P2z1/9QQsHMPahyRHVyUuV07qncSTTHdh6+KeD3vlyjVuew2YeBBEbWR63rOe0jma6WslDM
- AoT4icooK04+UCnQ9W7WAe3yENopTYVVsAVF6gx7xuAj/KFpQ2YHWMDCDVGbbTKqfMLeNDj7
- XfR9/uBONClmOf9pa61nltMkQ6PBA==
-IronPort-HdrOrdr: A9a23:Xg2Hv6uZlts5QopGwn6jkTbL7skDRtV00zEX/kB9WHVpm6uj5q
- KTdZsguyMc5Ax9ZJhCo6HiBEDjexLhHPdOiOF7V4tKNzOIhILHFu1fBPPZowHIKmnZ6vNX07
- tmfuxVDd39CkU/sOPBiTPIdurJBLK8gceVbSC09QYIcT1X
-X-Talos-CUID: 9a23:lH0wZWNDMXp05O5DXzBqpG45MP0fXl7Hi0XAOxThU1YxcejA
-X-Talos-MUID: 9a23:OcLmeAtlnfCzDPzzjM2nxzVpd/5J05SVDAMXjJEshcmvZRdJAmLI
+  bh=wAU6dMGOMYAz+HPx8/GpmtKaOnhNLXklbBqnDs6PXks=;
+  b=LLdlZubSJgTpxdystYovjYYvHSjhKirnjZvUEyoqs4umCyXqjXoVa6Qz
+   3aU8CrWyGtoxkazh7RwH757DGdd+klSHjvAh2JC5q2IgNytOagcvFxhiw
+   DzfIcMYy9aoieRtLMe/q35UXXw/J5zsjt27Fw7q9C4rXZkzTir5BX6TdA
+   jU6/iCRSORMTSsEiNPwewNb5q0GDGvyS3bB7ePRwt1AbsU3ZX3HjEvbmx
+   kE0whunZLb8ll3jFUncMig8f/QecuYveWAOYirJQXtTCeEGtFOlaXbIEa
+   b3Z/MeE5MJfXIecCrPioYKx8cv7W4ZHMVIOS8Dh4MFjQ7wLF9Og/4YmD3
+   Q==;
+X-CSE-ConnectionGUID: xUGglYhcQ0y8NZ1xCrD7Yw==
+X-CSE-MsgGUID: GG82sGQOQC29QgkeAn9l5g==
+X-IPAS-Result: =?us-ascii?q?A0DJAgBhsRJr/9NK/pBRCYJZgld1YENJlCyCIYEWilOSR?=
+ =?us-ascii?q?BSBag8BAQEPRA0EAQGEP45sAiY1CA4BAgQDAgMBAQEBAQEBAQEBAQEKAQEFA?=
+ =?us-ascii?q?QEBAgEHBYEOE4ZPDZASATgBGAFZAwECFjkLIyGDAgGCOgM3AxG4V4IsgQGDK?=
+ =?us-ascii?q?QE/AkNQ2EwNcoFoAQsUAYE4hUKDAIUnXRgBRIQ6JxuBSUSBFYJ0doEFgRpCA?=
+ =?us-ascii?q?QGBGRtrhgcEgy6BVH0FjA8CgUiJVUiBHgNZLAFVEw0KCwcFgWgDNRIqFW4yH?=
+ =?us-ascii?q?YEjOxeBBxsGBYEcgR6BEoEDW4ErJl4hgQaBdgKCUYIAAgFGQQ4HRVMJJUMSR?=
+ =?us-ascii?q?yQiCBIJARMaLAqBGjU8CSY/FQxnCxoFYQgCDQxyORAwHCQvBRcmPBsHgQwnH?=
+ =?us-ascii?q?RsXDgIoBhUhC4ELGgUHNBgNSBEsNxUZBD5uB5R6eIIVCwctBAxRARMYfwZzD?=
+ =?us-ascii?q?Cgykl+SZKAgcYQtjCWPPwSFeBozhVulGAuYfY4LhAuSSYRrgWoBOYFHCwczG?=
+ =?us-ascii?q?ggbFTuCZwlKGQ+OOYNrgX+DZcdZJzICCTIBAQcCBw4DC4FokgABAQ?=
+IronPort-Data: A9a23:kfBYHa2O1J0h98PmHPbD5YZwkn2cJEfYwER7XKvMYLTBsI5bpzVRz
+ WcdCmyAO6mDY2Wnfop1bI61oxlSsceBzYc3GgFt3Hw8FHgiRegpqji6wuYcGwvIc6UvmWo+t
+ 512huHodZ5yEzmE4Ef3b9ANlFEkvYmQXL3wFeXYDS54QA5gWU8JhAlq8wIDqtYAbeORXUXX6
+ Lsen+WFYAX7gmQsbjpNg06+gEoHUMra6WtwUmMWPZinjHeG/1EJAZQWI72GLneQauF8Au6gS
+ u/f+6qy92Xf8g1FIovNfmHTKxBirhb6ZGBiu1IOM0SQqkEqSh8ajs7XAMEhhXJ/0F1lqTzeJ
+ OJl7vRcQS9xVkHFdX90vxNwS0mSNoUekFPLzOTWXcG7lyX7n3XQL/pGHHwZMokp+u1OWXAe0
+ 85BOBsXQk+ymLfjqF67YrEEasULJcTxeYdasXZ6wHSAVbAtQIvIROPB4towMDUY35wSW6yDO
+ 4xGNXw1NU2ojx5nYj/7DLovgf2hinTXeDxDo1XTrq0yi4TW5FIriOS2a4GJEjCMbep6zhyDi
+ Vvhxk+jUygVN9G2z2uBr33504cjmgu+Aur+DoaQ8eZnhlCWzGEfBBAaEFe2v/S9okq/QM5Eb
+ UsM9ywjqKI/+ECmQp/6RRLQnZKflhcRQZ9UVuY98gzIk/KS6AeCDW9CRTlEADA7iPILqfUR/
+ gfht7vU6fZH6dV5lVr1Gm+okA6P
+IronPort-HdrOrdr: A9a23:ynNX+aHZIU/3lZx2pLqE2MeALOsnbusQ8zAXPidKOH5om6Oj+f
+ xG8M536faWskdzZJhfo7G90cC7KBu2n6KdirN/AV7NZmXbUROTTL1K3M/F3yDqHTH4+6p20K
+ dtdLU7NfjLZGIK6PoTJGKDYrEdKB7tytHNudvj
+X-Talos-CUID: 9a23:zj8hLWOvxSVQwu5DSBRI+0olGsscKmyN6kWJM2SiJTlYV+jA
+X-Talos-MUID: 9a23:HPeScAvu3Q2z+IC3zs2nqx4ybtxH2oOXIxpcqJoFtuCCZCgtNGLI
 X-IronPort-Anti-Spam-Filtered: true
 X-IronPort-AV: E=Sophos;i="6.29,78,1794873600"; 
-   d="scan'208";a="64590328"
-Received: from aer-l-core-09.cisco.com ([144.254.74.210])
-  by aer-iport-2.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 04 Dec 2026 09:32:43 +0000
-Received: from sjc-ads-22317.cisco.com (sjc-ads-22317.cisco.com [171.70.24.49])
+   d="scan'208";a="62043334"
+Received: from aer-l-core-10.cisco.com ([144.254.74.211])
+  by aer-iport-8.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 04 Dec 2026 12:29:37 +0000
+Received: from sjc-ads-7871.cisco.com (sjc-ads-7871.cisco.com [10.30.222.158])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by aer-l-core-09.cisco.com (Postfix) with ESMTPS id BD9BE18000839
-	for <openembedded-devel@lists.openembedded.org>; Fri,  4 Dec 2026 09:32:42 +0000 (GMT)
-Received: by sjc-ads-22317.cisco.com (Postfix, from userid 1893823)
-	id 5F51CCC1288; Fri,  4 Dec 2026 01:32:41 -0800 (PST)
-From: "Virendrasinh Chauhan" <cvirendr@cisco.com>
+	by aer-l-core-10.cisco.com (Postfix) with ESMTPS id 6EA6B18000B59
+	for <openembedded-devel@lists.openembedded.org>; Fri,  4 Dec 2026 12:29:37 +0000 (GMT)
+Received: by sjc-ads-7871.cisco.com (Postfix, from userid 1889728)
+	id 2047DCC1611; Fri,  4 Dec 2026 04:29:36 -0800 (PST)
+From: Yogita Urade <yurade@cisco.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][scarthgap][PATCH] rsyslog: fix CVE-2026-129837
-Date: Fri,  4 Dec 2026 01:32:39 -0800
-Message-ID: <20261204093239.4073066-1-cvirendr@cisco.com>
-X-Mailer: git-send-email 2.44.1
+Subject: [oe][meta-python][wrynose][PATCH 1/2] python3-sqlparse: Fix CVE-2026-84305
+Date: Fri,  4 Dec 2026 04:29:34 -0800
+Message-Id: <20261204122935.2451864-1-yurade@cisco.com>
+X-Mailer: git-send-email 2.35.6
 MIME-Version: 1.0
-X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-22317.cisco.com [171.70.24.49];TLSv1.3;TLS_AES_256_GCM_SHA384;256
-X-Outbound-SMTP-Client: 171.70.24.49, sjc-ads-22317.cisco.com
-X-Outbound-Node: aer-l-core-09.cisco.com
 Content-Transfer-Encoding: 8bit
+X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-7871.cisco.com [10.30.222.158];TLSv1.3;TLS_AES_256_GCM_SHA384;256
+X-Outbound-SMTP-Client: 10.30.222.158, sjc-ads-7871.cisco.com
+X-Outbound-Node: aer-l-core-10.cisco.com
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 10:48:28 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134030
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 12:29:49 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134031
 Content-Type: text/plain; charset="utf-8"
 
-This patch applies the upstream fix as referenced in [2], using the
-commit shown in [1]. NVD details for this CVE are in [3].
+Backport upstream's reindent fix, which measures offsets by
+walking backward through tokens [1] for CVE-2026-84305 [2].
 
-[1] https://github.com/rsyslog/rsyslog/commit/59c3657b02ae81426220ec6dd504dff2b395ce6e
-[2] https://github.com/rsyslog/rsyslog/security/advisories/GHSA-5pc2-f2v7-5w5p
-[3] https://nvd.nist.gov/vuln/detail/CVE-2026-129837
+[1] https://github.com/andialbrecht/sqlparse/commit/a51df6d9e2d31b44be9adb6bc8732517db6bf96b
+[2] https://nvd.nist.gov/vuln/detail/cve-2026-84305
 
-Signed-off-by: Virendrasinh Chauhan <cvirendr@cisco.com>
+Signed-off-by: Yogita Urade <yurade@cisco.com>
 ---
- .../rsyslog/rsyslog/CVE-2026-129837.patch     | 109 ++++++++++++++++++
- .../rsyslog/rsyslog_8.2402.0.bb               |   1 +
- 2 files changed, 110 insertions(+)
- create mode 100644 meta-oe/recipes-extended/rsyslog/rsyslog/CVE-2026-129837.patch
+ .../python3-sqlparse/CVE-2026-84305.patch     | 119 ++++++++++++++++++
+ .../python/python3-sqlparse_0.5.5.bb          |   1 +
+ 2 files changed, 120 insertions(+)
+ create mode 100644 meta-python/recipes-devtools/python/python3-sqlparse/CVE-2026-84305.patch
 
-diff --git a/meta-oe/recipes-extended/rsyslog/rsyslog/CVE-2026-129837.patch b/meta-oe/recipes-extended/rsyslog/rsyslog/CVE-2026-129837.patch
+diff --git a/meta-python/recipes-devtools/python/python3-sqlparse/CVE-2026-84305.patch b/meta-python/recipes-devtools/python/python3-sqlparse/CVE-2026-84305.patch
 new file mode 100644
-index 000000000..bff228acc
+index 0000000000..2955dcfd3d
 --- /dev/null
-+++ b/meta-oe/recipes-extended/rsyslog/rsyslog/CVE-2026-129837.patch
-@@ -0,0 +1,109 @@
-+From 59c3657b02ae81426220ec6dd504dff2b395ce6e Mon Sep 17 00:00:00 2001
-+From: Rainer Gerhards <rgerhards@adiscon.com>
-+Date: Sat, 14 Nov 2026 08:12:38 +0000
-+Subject: [PATCH] Fix weekday formatting for low-year timestamps
++++ b/meta-python/recipes-devtools/python/python3-sqlparse/CVE-2026-84305.patch
+@@ -0,0 +1,119 @@
++From a51df6d9e2d31b44be9adb6bc8732517db6bf96b Mon Sep 17 00:00:00 2001
++From: Andi Albrecht <albrecht.andi@gmail.com>
++Date: Sat, 25 Jul 2026 08:52:26 +0200
++Subject: [PATCH] Measure reindent offsets backwards to avoid quadratic CPU use
 +
-+CVE: CVE-2026-129837
-+Upstream-Status: Backport [https://github.com/rsyslog/rsyslog/commit/59c3657b02ae81426220ec6dd504dff2b395ce6e]
++ReindentFilter._get_offset() reports the column a token starts on and is
++called once per group. It rebuilt the statement prefix from the start of
++the statement on every call, so reindenting a list of N parenthesized
++tuples cost O(N^2). A ~12 KB payload sized just below MAX_GROUPING_TOKENS
++occupied a worker for seconds (CWE-1333, GHSA-cfqr-cjx5-5jcm).
++
++Measure the current line by walking backwards from the token and counting
++characters instead, which stops at the preceding line break rather than
++touching the whole statement. Formatting output is unchanged, verified
++byte for byte over the test corpus and 147 option combinations.
++
++Both vectors reaching the offset calculation are covered by the new
++benchmark: IN (...) tuple lists via _process_parenthesis() and
++_process_identifierlist(), VALUES lists via _process_values().
++
++CVE: CVE-2026-84305
++Upstream-Status: Backport [https://github.com/andialbrecht/sqlparse/commit/a51df6d9e2d31b44be9adb6bc8732517db6bf96b]
 +
 +Backport Changes:
-+- Adapt test registration in tests/Makefile.am to the 8.2402.0
-+  TESTS/TESTRUNS layout because it has no TESTS_DEFAULT list; the
-+  regression test itself is unchanged.
-+- Omit runtime/AGENTS.md because it contains contributor guidance and
-+  does not affect runtime behavior.
-+- Preserve datetime.c's target-version final newline; the upstream
-+  newline-only change is not needed for the fix.
++- Omitted CHANGELOG because its upstream master hunk conflicts with the
++  wrynose 0.5.5 changelog history; the entry is documentation-only and
++  is not needed for the security fix.
++- Omitted the upstream benchmark script; it is development tooling and is
++  not required for the production fix.
 +
-+Signed-off-by: Virendrasinh Chauhan <cvirendr@cisco.com>
++Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
++Signed-off-by: Yogita Urade <yurade@cisco.com>
 +---
-+ runtime/datetime.c                  |  1 +
-+ tests/Makefile.am                   |  4 ++++
-+ tests/timereported-weekday-range.sh | 36 +++++++++++++++++++++++++++++
-+ 3 files changed, 41 insertions(+)
-+ create mode 100755 tests/timereported-weekday-range.sh
++ sqlparse/filters/reindent.py | 66 +++++++++++++++----
++ 1 file changed, 53 insertions(+), 13 deletions(-)
 +
-+diff --git a/runtime/datetime.c b/runtime/datetime.c
-+index 22dc7d0..1334808 100644
-+--- a/runtime/datetime.c
-++++ b/runtime/datetime.c
-+@@ -1204,6 +1204,7 @@ int getWeekdayNbr(struct syslogTime *ts)
-+ 	}
-+ 	wday = ((36525*g)/100) + ((306*f)/10) + ts->day - 621049;
-+ 	wday %= 7;
-++    if (wday < 0) wday += 7;
-+ 	return wday;
-+ }
++diff --git a/sqlparse/filters/reindent.py b/sqlparse/filters/reindent.py
++index 9fb232f..96b603a 100644
++--- a/sqlparse/filters/reindent.py
+++++ b/sqlparse/filters/reindent.py
++@@ -25,25 +25,65 @@ class ReindentFilter:
++         self._last_stmt = None
++         self._last_func = None
 + 
-+diff --git a/tests/Makefile.am b/tests/Makefile.am
-+index 70b0a60..6ebaeaf 100644
-+--- a/tests/Makefile.am
-++++ b/tests/Makefile.am
-+@@ -1,4 +1,5 @@
-+ TEST_EXTENSIONS=.sh
-++TESTS_WEEKDAY_RANGE = timereported-weekday-range.sh
++-    def _flatten_up_to_token(self, token):
++-        """Yields all tokens up to token but excluding current."""
++-        if token.is_group:
++-            token = next(token.flatten())
++-
++-        for t in self._curr_stmt.flatten():
++-            if t == token:
++-                break
++-            yield t
++-
++     @property
++     def leading_ws(self):
++         return self.offset + self.indent * self.width
 + 
-+ if ENABLE_TESTBENCH
-+ 
-+@@ -56,6 +57,7 @@ check_PROGRAMS += journal_print
-+ endif
-+ endif # if ENABLE_JOURNAL_TESTS
-+ TESTS = $(TESTRUNS)
-++TESTS += $(TESTS_WEEKDAY_RANGE)
-+ 
-+ if ENABLE_ELASTICSEARCH_TESTS_MINIMAL
-+ TESTS +=  \
-+@@ -3085,6 +3087,8 @@ EXTRA_DIST= \
-+ 	omamqp1-basic.sh \
-+ 	omamqp1-basic-vg.sh
-+ 
-++EXTRA_DIST += $(TESTS_WEEKDAY_RANGE)
+++    def _current_line_len(self, token):
+++        """Returns the width of what's already emitted on *token*'s line.
 ++
-+ ourtail_SOURCES = ourtail.c
-+ msleep_SOURCES = msleep.c
-+ omrelp_dflt_port_SOURCES = omrelp_dflt_port.c
-+diff --git a/tests/timereported-weekday-range.sh b/tests/timereported-weekday-range.sh
-+new file mode 100755
-+index 0000000..c8a45ef
-+--- /dev/null
-++++ b/tests/timereported-weekday-range.sh
-+@@ -0,0 +1,36 @@
-++#!/bin/bash
-++# SPDX-License-Identifier: Apache-2.0
-++# Regression for low-year RFC5424 timestamps reaching weekday formatters.
-++# A negative C remainder previously indexed before wdayNames/one_digit and
-++# could crash rsyslogd. Exact formatted output and processing of later valid
-++# messages are the oracle.
-++# shellcheck disable=SC1091,SC2086
-++. ${srcdir:=.}/diag.sh init
-++export NUMMESSAGES=6
-++export QUEUE_EMPTY_CHECK_FUNC=wait_file_lines
-++generate_conf
-++add_conf '
-++template(name="weekday" type="string"
-++         string="%msg%:%timereported:::date-wdayname%/%timereported:::date-wday%\n")
-++:msg, contains, "case:" action(type="omfile" template="weekday"
-++                              file="'$RSYSLOG_OUT_LOG'")
-++'
-++startup
-++injectmsg_literal "<165>1 0001-01-02T00:00:00Z h a - - - case:low2"
-++injectmsg_literal "<165>1 0001-01-06T00:00:00Z h a - - - case:low6"
-++injectmsg_literal "<165>1 0001-01-07T00:00:00Z h a - - - case:low7"
-++injectmsg_literal "<165>1 1970-01-01T00:00:00Z h a - - - case:epoch"
-++injectmsg_literal "<165>1 2026-11-13T00:00:00Z h a - - - case:current"
-++injectmsg_literal "<165>1 2024-02-29T00:00:00Z h a - - - case:leap"
-++shutdown_when_empty
-++wait_shutdown
-++LC_ALL=C sort "$RSYSLOG_OUT_LOG" > "$RSYSLOG_DYNNAME.sorted"
-++mv "$RSYSLOG_DYNNAME.sorted" "$RSYSLOG_OUT_LOG"
-++export EXPECTED="case:current:Fri/5
-++case:epoch:Thu/4
-++case:leap:Thu/4
-++case:low2:Mon/1
-++case:low6:Fri/5
-++case:low7:Sat/6"
-++cmp_exact
-++exit_test
-+-- 
-+2.39.5
-+
-diff --git a/meta-oe/recipes-extended/rsyslog/rsyslog_8.2402.0.bb b/meta-oe/recipes-extended/rsyslog/rsyslog_8.2402.0.bb
-index 26cee77cb..91759ad55 100644
---- a/meta-oe/recipes-extended/rsyslog/rsyslog_8.2402.0.bb
-+++ b/meta-oe/recipes-extended/rsyslog/rsyslog_8.2402.0.bb
-@@ -27,6 +27,7 @@ SRC_URI = "https://www.rsyslog.com/files/download/rsyslog/${BPN}-${PV}.tar.gz \
-            file://0001-tests-disable-the-check-for-inotify.patch \
-            file://CVE-2026-19654.patch \
-            file://CVE-2026-19654-regression.patch \
-+           file://CVE-2026-129837.patch \
+++        The tokens preceding *token* are visited last one first, so the walk
+++        stops at the line break that starts the current line.  Rebuilding the
+++        statement prefix from its start instead made every caller
+++        O(statement), and the callers running once per group (tuple lists,
+++        identifier lists) quadratic in the number of groups -- a CPU
+++        exhaustion vector (GHSA-cfqr-cjx5-5jcm).  The walk is inlined and
+++        counts characters rather than collecting them: both matter, since a
+++        line without any break still has to be measured token by token.
+++        """
+++        length = 0
+++        node = token
+++        while node is not self._curr_stmt and node.parent is not None:
+++            parent = node.parent
+++            # ``Token`` doesn't implement ``__eq__``, so ``index()`` is an
+++            # identity lookup and safe against tokens sharing a value.
+++            stack = parent.tokens[:parent.tokens.index(node)]
+++            while stack:
+++                prev_ = stack.pop()
+++                if prev_.is_group:
+++                    stack.extend(prev_.tokens)
+++                    continue
+++
+++                value = prev_.value
+++                size = len(value)
+++                if not size:
+++                    continue
+++                lines = value.splitlines()
+++                if len(lines) == 1 and len(lines[0]) == size:
+++                    # No break in here.  ``splitlines()`` hands back the value
+++                    # itself in that case, so this costs a scan but no copy --
+++                    # which is what keeps a long break-free line affordable.
+++                    length += size
+++                    continue
+++
+++                # ``value`` holds the break that starts the current line.  The
+++                # sentinel keeps a trailing break from collapsing, so ``lines``
+++                # always has one entry more than the number of breaks.
+++                lines = (value + '.').splitlines()
+++                tail = len(lines[-1]) - 1 + length
+++                if tail:
+++                    return tail
+++                # Nothing but a break to our right, and ``splitlines()`` drops
+++                # that empty line -- so the line to measure is the one before.
+++                if len(lines) > 2:
+++                    return len(lines[-2])
+++                length = len(lines[0])
+++            node = parent
+++        return length
+++
++     def _get_offset(self, token):
++-        raw = ''.join(map(str, self._flatten_up_to_token(token)))
++-        line = (raw or '\n').splitlines()[-1]
++         # Now take current offset into account and return relative offset.
++-        return len(line) - len(self.char * self.leading_ws)
+++        return self._current_line_len(token) - len(self.char * self.leading_ws)
++ 
++     def nl(self, offset=0):
++         return sql.Token(
+diff --git a/meta-python/recipes-devtools/python/python3-sqlparse_0.5.5.bb b/meta-python/recipes-devtools/python/python3-sqlparse_0.5.5.bb
+index 61fe759ede..62d0318f84 100644
+--- a/meta-python/recipes-devtools/python/python3-sqlparse_0.5.5.bb
++++ b/meta-python/recipes-devtools/python/python3-sqlparse_0.5.5.bb
+@@ -11,6 +11,7 @@ SRC_URI += "file://CVE-2026-54284-1.patch \
+             file://CVE-2026-59893.patch \
+             file://CVE-2026-59894.patch \
+             file://CVE-2026-71491.patch \
++            file://CVE-2026-84305.patch \
  "
  
- SRC_URI:append:libc-musl = " \
+ CVE_PRODUCT = "sqlparse"
 -- 
-2.44.1
+2.35.6
 
