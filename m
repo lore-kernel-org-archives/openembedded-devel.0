@@ -1,177 +1,125 @@
-Received: from aer-iport-2.cisco.com (aer-iport-2.cisco.com [173.38.203.52])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9227.1796394559122799963
+Received: from aer-iport-5.cisco.com (aer-iport-5.cisco.com [173.38.203.67])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9229.1796394560340077607
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 04 Dec 2026 06:29:19 -0800
+ Fri, 04 Dec 2026 06:29:20 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=YHyj9d8d;
- spf=pass (domain: cisco.com, ip: 173.38.203.52, mailfrom: hthakar@cisco.com)
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=VgKvv1jX;
+ spf=pass (domain: cisco.com, ip: 173.38.203.67, mailfrom: hthakar@cisco.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=3919; q=dns/txt;
-  s=iport01; t=1796394559; x=1797604159;
-  h=from:to:subject:date:message-id:in-reply-to:references:
-   mime-version:content-transfer-encoding;
-  bh=7KehQYTJ0GMl/FdG9Ld+YNhZD2b1kArIDnRjneNqBB4=;
-  b=YHyj9d8dg4lLzQZCjCxZEEFR+kXCYomcLUq9PWvS4vD5OAVsffzLRvu0
-   YIxN1YEuJvz6/HA/DBFbaiqJV62nySWS45fo9aZ/Kktgp2204F4QXFSA+
-   JJmq4I4BFgXVlA6zIr+PVd+b3km6C53Ah2sW6TxaZLz3JVg10myoYbJuI
-   vgOtGnRmAQ5h2766ZPkI7XAXFWSeJoSOMOz6ONNHEw403x3igxiCzI7Yu
-   tCXNHe/LXSbYenaZz4kYeA3re3w70LdWJsfqQIhO5G8uQHcFanYR78ZJ+
-   dp10TGfP27m+AhJ29NcEw8efhuEB95kwKSbDt2dqrEbRlSyIryYEGap+y
-   g==;
-X-CSE-ConnectionGUID: F+z3ZdEnRFOUCBl9E1op7w==
-X-CSE-MsgGUID: dh7k5c1mRwqNybLQdxp0rw==
-X-IPAS-Result: =?us-ascii?q?A0BOAgC8zBJr/9NK/pBaglmCGD91YUJJA4RWj1OCIQOLZ?=
- =?us-ascii?q?pJEgX4PAQEBD0QNBAEBhD9GAo4kAiY0CQ4BAgQDAgMBAQEBAQEBAQEBAQEKA?=
- =?us-ascii?q?QEFAQEBAgEHBYEOE4ZPDZASAQIBAyMECwEYAT0JEwMBAgMCJgICIAsjCBAJg?=
- =?us-ascii?q?wIBgjoDNwIBEZ05myR6fzOBAYMpAYFU2EwNgloBCxQBgQouhUKDACABhQZdG?=
- =?us-ascii?q?AGEficbG4FygRWDaoEFgRpCAoEnhBWCagSCInoSgVSGNgOGWAKBSIlVSIECH?=
- =?us-ascii?q?ANZLAFVEw0KCwcFgWgDNRIqFW4yHYEjOxcvWBsGBYEcgR6BEoEDW4ErJl4hg?=
- =?us-ascii?q?QaBdgKCUYIAAgFGQQ4HRVMJJUMSRyQiCBIJARMaLAqBGjU8CSY/FQxnCxoFY?=
- =?us-ascii?q?QgCDQxyORAwHCQvBRcmPBsHgQwnHRsXDgIoBhUhC4ELGgUHNBgNSBEsNxUZB?=
- =?us-ascii?q?D0BbgeUeoMfAYENAStWgRZATqUnoCBxCiiDe4wljz+FfBozqnMLmH2OC4QLk?=
- =?us-ascii?q?WEbTYRrgWg8gVlwFYMiCUoZD445gR8BAoJJzAMkNQIJAy8BAQcCBw4DC4Fok?=
- =?us-ascii?q?ACCAAEB?=
-IronPort-Data: A9a23:oPwTtaKVqZbuGeF9FE+RhZQlxSXFcZb7ZxGr2PjKsXjdYENS0DNUy
- zAZWz3VOauIMWT9ftF0O4my/EoHusfRyYc1TAYd+CA2RRqmiyZq6fd1j6vUF3nPRiEWZBs/t
- 63yUvGZcoZpCCea9k3wWlTYhSEU/bmSQbbhA/LzNCl0RAt1IA8skhsLd9QR2uaEuvDnRVnc0
- T/Oi5eHYgH8gWYoajt8B5+r8XuDgtyj4Fv0gXRmDRx7lAe2v2UYCpsZOZawIxPQKqFIHvS3T
- vr017qw+GXU5X8FUrtJRZ6iLyXm6paLVeS/oiI+t5qK23CulQRuukoPD8fwXG8M49m/c3+d/
- /0W3XC4YV9B0qQhA43xWTEAe811FfUuFLMqvRFTvOTLp3AqfUcAzN1AT1NtD4E1/NxZJlxl3
- /hJBWkKdk+c0rfeLLKTEoGAh+wqIdOuOMYUvWttiGiBS/0nWpvEBa7N4Le03h9p2pwIR6uCI
- ZVFL2A2NXwsYDUXUrsTIJIinO6rj2PXeDxDo1XTrq0yi4TW5FItjuOxaIGEEjCMbclVwUXFr
- TvDxXvgJAAQEOWT2SLd6G3504cjmgu+Aur+DoaQ8eZnhlCWzGEfBBAaEFe2v/S9okq/QM5Eb
- UsM9ywjqKI/+ECmQp/6RRLQnZKflhcRQZ9UVuY98gzIk/KS6AeCDW9CRTlEADA7iPILqfUR/
- gfht7vU6fZH6dV5lVr1Gm+okA6P
-IronPort-HdrOrdr: A9a23:yTLLHa1ZWPRCSDdulgHq/QqjBJAkLtp133Aq2lEZdPUzSL3+qy
- nOpoV+6faaslgssR0b9OxofZPwIk80lqQFhLX5Q43CYOCOggLBR+tfBMnZsl/d8kbFmdK1u5
- 0NT0EHMr3NJGk/q9rm6w+lFNtl6tyG/Ke0wdr69R5WPGdXg2UK1XYANu5deXcGPTV7OQ==
-X-Talos-CUID: =?us-ascii?q?9a23=3Aue/QyWhq1bGmmLZuzK6kaOYnkDJuXD7Pl0XcDkm?=
- =?us-ascii?q?CJ0FUY5eRGHLJ/7s7jJ87?=
-X-Talos-MUID: 9a23:1v9NFwXZWJ97tizq/DPs2zI/P55t2bu3LlEHtawKq9HcLzMlbg==
+  d=cisco.com; i=@cisco.com; l=2379; q=dns/txt;
+  s=iport01; t=1796394560; x=1797604160;
+  h=from:to:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=uhtT0YIMwshHY582FWRoYStpst65dp5hChxTan4bq+Y=;
+  b=VgKvv1jX82LjYeoIUWB2Y/CuLrKk/FmJFrqHsa1n19YVLykiqtwlTlWA
+   +HQIURrewnh5OPeNsasbIIOCRTb+WsoelwmBc9K8Z8PA6Bjxj4K6Bwq0C
+   Jswcl6nu2brIFr3o8eG5+T7Uz0vodVu7oyzAVmg2ArvL8P8+yDAbkg7UJ
+   KPwFAQ5JvA0fiZe2VJOTXrhgjXQV6gNJW0CGFJA+4MuJaH+JOkVo+j3l0
+   noWk3AZhAnM2wF48d+k2mugeTtTbz6s2IVqduPsQhHWQzmOkOv2cuAVBl
+   1o6fjBRz6vSflS76YeeQThy+Fgw4K+qdGb7rVzaYczpRNBPzDmE4BTHtM
+   w==;
+X-CSE-ConnectionGUID: j6POSIORQmmzTX11kQPudw==
+X-CSE-MsgGUID: n625ekocReC99DP63Z+tYA==
+X-IPAS-Result: =?us-ascii?q?A0BJDAC7zRJr/9BK/pBaHAEBATwBAQQEAQECAQEHAQGBZ?=
+ =?us-ascii?q?QKDSmFCSZNcAU+CIZ4tgX4PAQEBDxQCJxQEAQGTKwImNAkOAQIEAwIDAQEBA?=
+ =?us-ascii?q?QEBAQEBAQEBCgEBBQEBAQIBBwWBDhOGTw2QSwEYARtCXESDAgGCdAIBEbhKg?=
+ =?us-ascii?q?iyBAYMpAYFU2z8VgTgBhUGIJ3aEficbG4FyhH+CYQQYghOFeQSCInoSglYJj?=
+ =?us-ascii?q?AaBSolVSIEeA1ksAVUTDQoLBwWBaAM1EioVbjIdgSM7F4EHGwYFgRyBHoESg?=
+ =?us-ascii?q?QNbgSsmXiGBBoF2AoJRggACAUZBDgdFUwklQxJHJCIIEgkBExosCoEaNTwJJ?=
+ =?us-ascii?q?j8VDGcLGgVhCAINDHI5EDAcJC8FFyY8GweBDCcdGxcOAigGFSELgQsaBQc0G?=
+ =?us-ascii?q?A1IESw3FRkEPm4HlHqDH4EPK4FsFxAZMggUpSehEQoog3uMJZU7GjOqc5kIj?=
+ =?us-ascii?q?guWVIRrgWg8gVlwFTuCZwlKGQ+XN8ZwJDUCOwIHAgcOAwuTaAEB?=
+IronPort-Data: A9a23:6DXC8a+Qc8hLNuVnPPCoDrUD1H+TJUtcMsCJ2f8bNWPcYEJGY0x3m
+ GtNCDyFOPbeYDCmc9kiYYm/pElXvpWAyd5rTVFsq3tEQiMRo6IpJzg2wmQcns+2BpeeJK6yx
+ 5xGMrEsFOhtEDmB4E/rYuK8xZVF/fngbqLmD+LZMTxGSwZhSSMw4TpugOdRbrRA2bBVOCvT/
+ 4mjyyHjEAX9gWAtaDpIs/vrRC5H5ZwehhtJ5jTSWtgT1LPuvyF9JI4SI6i3M0z5TuF8dsamR
+ /zOxa2O5WjQ+REgELuNyt4XpWVTH9Y+lSDX4pZnc/DKbipq/0Te4Y5nXBYoUnq7vh3S9zxHJ
+ HqhgrTrIeshFvWkdO3wyHC0GQkmVUFN0OevzXRSLaV/wmWeG0YAzcmCA2k0Y7U/wcdQO1hL8
+ O4kGGlUbSm7mu6plefTpulE3qzPLeHiMZlavjRryivUSK55B5vCWK7No9Rf2V/chOgXQaqYP
+ ZdFL2UzKk6YM3WjOX9PYH46tOe0hnD8eidwo1OOrq1x6G/WpOB0+Oa3aICKIo3XLSlTtkDG/
+ D/L/GPyOBwxZY2z8WTewDGwt8aayEsXX6pXTtVU7MVCh0WewGEWAhAaWVa35PW0lEO6c9ZeM
+ FAPvC02oK4/8UamQtXwU1u/unHsg/IHc9NdCag+rQqK0KeRu1nfDWkfRTkHY9sj3CMreQEXO
+ payt4uBLVRSXHe9EBpxKp/8QeuOBBUo
+IronPort-HdrOrdr: A9a23:0xovzKjgwji7L1JXEt6DoxZgdHBQXuoji2hC6mlwRA09TyX+rb
+ HNoB1173HJYVoqNU3I+urwW5VoP0m8yXcd2+B4Vt2ftWLd11dAQrsP0WKb+V3dMhy70PJB3q
+ F9dKU7ItjxAV9myfve2mCDYrMdKB3tytHOuQ8YpE0dKT1XVw==
+X-Talos-CUID: 9a23:Fy1gI2PoCNTHc+5DWndf03U1Pfocd3jP8EeJekyBMXtlV+jA
+X-Talos-MUID: 9a23:zTi0pQhgj/UEumvyBs45ZsMpMpkyvqmtD0s3nL5X6uW8a3dCeCuspWHi
 X-IronPort-Anti-Spam-Filtered: true
 X-IronPort-AV: E=Sophos;i="6.29,78,1794873600"; 
-   d="scan'208";a="64634039"
-Received: from aer-l-core-10.cisco.com ([144.254.74.211])
-  by aer-iport-2.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 04 Dec 2026 14:29:17 +0000
+   d="scan'208";a="62027095"
+Received: from aer-l-core-07.cisco.com ([144.254.74.208])
+  by aer-iport-5.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 04 Dec 2026 14:29:16 +0000
 Received: from sjc-ads-2020.cisco.com (sjc-ads-2020.cisco.com [171.70.61.208])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256
 	 client-signature RSA-PSS (4096 bits) client-digest SHA256)
 	(Client CN "ciscoit-managed-infra-smtp-auth.cisco.com", Issuer "Internal Private TLS SubCA" (verified OK))
-	by aer-l-core-10.cisco.com (Postfix) with ESMTPS id AD47718000B59
+	by aer-l-core-07.cisco.com (Postfix) with ESMTPS id A99281800021F
 	for <openembedded-devel@lists.openembedded.org>; Fri,  4 Dec 2026 14:29:16 +0000 (GMT)
 Received: by sjc-ads-2020.cisco.com (Postfix, from userid 1887505)
-	id 5C682CC124C; Fri,  4 Dec 2026 06:29:15 -0800 (PST)
+	id 59203CC124B; Fri,  4 Dec 2026 06:29:15 -0800 (PST)
 From: "Hetvi Thakar -X (hthakar - E INFOCHIPS PRIVATE LIMITED at Cisco)" <hthakar@cisco.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-python][scarthgap][PATCH 1/3]  python3-virtualenv: fix CVE-2026-102938
-Date: Fri,  4 Dec 2026 06:29:13 -0800
-Message-Id: <20261204142915.2633237-2-hthakar@cisco.com>
+Subject: [meta-python][scarthgap][PATCH 0/3] python3-virtualenv: Security fixes
+Date: Fri,  4 Dec 2026 06:29:12 -0800
+Message-Id: <20261204142915.2633237-1-hthakar@cisco.com>
 X-Mailer: git-send-email 2.35.6
-In-Reply-To: <20261204142915.2633237-1-hthakar@cisco.com>
-References: <20261204142915.2633237-1-hthakar@cisco.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Outbound-Client-TLS: VERIFIED;sjc-ads-2020.cisco.com [171.70.61.208];TLSv1.3;TLS_AES_256_GCM_SHA384;256;ciscoit-managed-infra-smtp-auth.cisco.com
 X-Outbound-SMTP-Client: 171.70.61.208, sjc-ads-2020.cisco.com
-X-Outbound-Node: aer-l-core-10.cisco.com
+X-Outbound-Node: aer-l-core-07.cisco.com
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 14:29:25 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134033
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134034
 Content-Type: text/plain; charset="utf-8"
 
 From: Hetvi Thakar <hthakar@cisco.com>
 
-This patch backports the upstream fix in [1], identified by the
-upstream security advisory in [2], to virtualenv 20.25.3.
+This three-patch series addresses five virtualenv CVEs in the
+Scarthgap python3-virtualenv 20.25.3 recipe.
 
-[1] https://github.com/pypa/virtualenv/commit/a30f995461043acb6cacbf3a890951563ccf7140
-[2] https://github.com/pypa/virtualenv/security/advisories/GHSA-9h9j-4vrj-gf7g
+The series is based on the earlier 12-patch Scarthgap series
+currently under review:
 
-Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
----
- .../python3-virtualenv/CVE-2026-102938.patch  | 59 +++++++++++++++++++
- .../python/python3-virtualenv_20.25.3.bb      |  1 +
- 2 files changed, 60 insertions(+)
+  https://patchwork.yoctoproject.org/project/oe/list/?series=53782
+
+Apply the earlier series first. The CVE-2026-102938 and
+CVE-2026-102930 backports use the write_file helper introduced
+by the CVE-2026-113721 fix. The digest backport also uses the
+seed RECORD exclusive-write fix carried in patch 12.
+
+The three commits backport fixes for CVE-2026-102938,
+CVE-2026-113713, and CVE-2026-102930. The CVE-2026-102930
+commit carries the main digest fix and five supporting source
+patches. The private wheel staging patch also addresses
+CVE-2026-113714 and CVE-2026-113717.
+
+Hetvi Thakar (3):
+  python3-virtualenv: fix CVE-2026-102938
+  python3-virtualenv: fix CVE-2026-113713
+  python3-virtualenv: fix CVE-2026-102930
+
+ .../python3-virtualenv/CVE-2026-102930.patch  | 285 ++++++++++++++
+ .../python3-virtualenv/CVE-2026-102938.patch  |  59 +++
+ .../python3-virtualenv/CVE-2026-113713.patch  |  36 ++
+ .../seed-isolate-pip-install.patch            | 104 +++++
+ .../seed-isolate-wheel-cache.patch            | 287 ++++++++++++++
+ .../seed-pypi-verified-https.patch            | 178 +++++++++
+ .../seed-require-wheel-digests.patch          | 205 ++++++++++
+ .../seed-verify-wheels-before-caching.patch   | 359 ++++++++++++++++++
+ .../python/python3-virtualenv_20.25.3.bb      |   9 +
+ 9 files changed, 1522 insertions(+)
+ create mode 100644 meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-102930.patch
  create mode 100644 meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-102938.patch
+ create mode 100644 meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-113713.patch
+ create mode 100644 meta-python/recipes-devtools/python/python3-virtualenv/seed-isolate-pip-install.patch
+ create mode 100644 meta-python/recipes-devtools/python/python3-virtualenv/seed-isolate-wheel-cache.patch
+ create mode 100644 meta-python/recipes-devtools/python/python3-virtualenv/seed-pypi-verified-https.patch
+ create mode 100644 meta-python/recipes-devtools/python/python3-virtualenv/seed-require-wheel-digests.patch
+ create mode 100644 meta-python/recipes-devtools/python/python3-virtualenv/seed-verify-wheels-before-caching.patch
 
-diff --git a/meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-102938.patch b/meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-102938.patch
-new file mode 100644
-index 0000000000..42e267ad8b
---- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-virtualenv/CVE-2026-102938.patch
-@@ -0,0 +1,59 @@
-+From a30f995461043acb6cacbf3a890951563ccf7140 Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Bern=C3=A1t=20G=C3=A1bor?= <gaborjbernat@gmail.com>
-+Date: Thu, 17 Sep 2026 18:06:12 +0200
-+Subject: [PATCH] 🐛 fix(create): keep pyvenv.cfg values on a single line (#3247)
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
-+
-+CVE: CVE-2026-102938
-+Upstream-Status: Backport [https://github.com/pypa/virtualenv/commit/a30f995461043acb6cacbf3a890951563ccf7140]
-+
-+Backport Changes:
-+- Retain 20.25.3 path normalization and the exclusive write_file used by
-+  the CVE-2026-113721 backport. Apply the upstream one-line check to keys
-+  and normalized values immediately before serializing each field.
-+- Omit the upstream property tests, fuzz task, test configuration and changelog.
-+
-+Signed-off-by: Hetvi Thakar <hthakar@cisco.com>
-+---
-+ src/virtualenv/create/pyenv_cfg.py | 12 +++++++++++-
-+ 1 file changed, 11 insertions(+), 1 deletion(-)
-+
-+diff --git a/src/virtualenv/create/pyenv_cfg.py b/src/virtualenv/create/pyenv_cfg.py
-+index ae8aa30d0d014d8cb8891d4be5d8b7a46074bd01..82beb28908504bb59a4364dcf56827c9e6f6b5dd 100644
-+--- a/src/virtualenv/create/pyenv_cfg.py
-++++ b/src/virtualenv/create/pyenv_cfg.py
-+@@ -6,6 +6,9 @@ from collections import OrderedDict
-+ 
-+ from virtualenv.util.path import write_file
-+ 
-++# The reader uses str.splitlines() and the format has no line escaping.
-++_LINE_BOUNDARIES = ("\n", "\r", "\v", "\f", "\x1c", "\x1d", "\x1e", "\x85", "\u2028", "\u2029")
-++
-+ 
-+ class PyEnvCfg:
-+     def __init__(self, content, path) -> None:
-+@@ -36,7 +39,7 @@ class PyEnvCfg:
-+         text = ""
-+         for key, value in self.content.items():
-+             normalized_value = os.path.realpath(value) if value and os.path.exists(value) else value
-+-            line = f"{key} = {normalized_value}"
-++            line = f"{_one_line(key)} = {_one_line(normalized_value)}"
-+             logging.debug("\t%s", line)
-+             text += line
-+             text += "\n"
-+@@ -63,6 +66,13 @@ class PyEnvCfg:
-+         return f"{self.__class__.__name__}(path={self.path})"
-+ 
-+ 
-++def _one_line(text):
-++    """Keep a configuration field on a single line."""
-++    for boundary in _LINE_BOUNDARIES:
-++        text = text.replace(boundary, " ")
-++    return text
-++
-++
-+ __all__ = [
-+     "PyEnvCfg",
-+ ]
-diff --git a/meta-python/recipes-devtools/python/python3-virtualenv_20.25.3.bb b/meta-python/recipes-devtools/python/python3-virtualenv_20.25.3.bb
-index ac2e376b40..88f5146cc5 100644
---- a/meta-python/recipes-devtools/python/python3-virtualenv_20.25.3.bb
-+++ b/meta-python/recipes-devtools/python/python3-virtualenv_20.25.3.bb
-@@ -25,6 +25,7 @@ SRC_URI += "file://CVE-2026-22702.patch \
-             file://CVE-2026-113721.patch \
-             file://CVE-2026-113722.patch \
-             file://seed-record-exclusive-write.patch \
-+            file://CVE-2026-102938.patch \
- "
- SRC_URI[sha256sum] = "7bb554bbdfeaacc3349fa614ea5bff6ac300fc7c335e9facf3a3bcfc703f45be"
- 
 -- 
 2.35.6
 
