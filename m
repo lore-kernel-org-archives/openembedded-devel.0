@@ -1,65 +1,65 @@
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3871.1796409143581863792
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3872.1796409144427368720
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 04 Dec 2026 10:32:23 -0800
+ Fri, 04 Dec 2026 10:32:24 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=bvM/sbDJ;
- spf=pass (domain: gmail.com, ip: 74.125.82.53, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so2216788c88.1
-        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 10:32:23 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=CXmv1E8L;
+ spf=pass (domain: gmail.com, ip: 74.125.82.178, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38699cf08dfso1624272eec.1
+        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 10:32:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796409143; x=1797013943; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796409144; x=1797013944; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nd7RkpB/ijOXHUGuzO2J5mzRZrtj6FamrLyZGJPA1M4=;
-        b=bvM/sbDJ/cHbCPGkV2HHEeaXCwPhnGypIf5/7yBSO3bS2yuxyw13dee6ifTSkMzxcL
-         oOb9lPFoRXsEUXPpVj8ALkkBJKkyc7BLy0GvZsHyvDXFtTG50PX6klq4z3xLAO1433b1
-         sT97BpS8+JOvj850MkRB0oEAbabAeZ3QY2EbGLl5Pmd+YP3VwX/58RuM4uzHFL8tYPGh
-         RDnsWKKIn8lyqbO1/nMazaqsuDzHPXycy/OZsiim0hV4zewuN9nhfQ3410H7EQA9UksG
-         5N+AWPT1EFUDXs0UwgrDqOdtSPzfBGl9nZ/uXWjB0nh3yc6FRQGNA6PJjkyovDS0YwqP
-         4zWw==
+        bh=pT1rWy8jVFvqUAsakXLa/EDYNRTOyRrO6XeMPuSKfyQ=;
+        b=CXmv1E8LU6ZPgpLTUkdW0SrBB8G2otASTz7QPBPUghf/F9LmE4BVlfTD8G7lVDCcgJ
+         7kQ8CWmNKEfGljvQATDr8ZlRSJf5Foj02cKyYVglIRoINFZU8HuXt0CcXJ4q9n4zqMGA
+         gaheKPpVty4KRUY69CycdE/yqWb8pRwPPmWD0Odze3xqrgVXEP7ss/ZZPeassD0zrxMx
+         fWLbolOhUaOCuPOh3jqbQmugJsarYe5QXgjWoJPMRXyz1+g1ykJnJcdixASAIQsL2ukJ
+         tiHjpQLPMNaneiUs2eQI1yv6gR03V4VdyjvtBsqoyWOcacr2Lemjv8ryqtFNWru4tbiV
+         wP4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796409143; x=1797013943;
+        d=1e100.net; s=20260707; t=1796409144; x=1797013944;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nd7RkpB/ijOXHUGuzO2J5mzRZrtj6FamrLyZGJPA1M4=;
-        b=GTWsJ6GTnqPAJnoEc1+Oje5DAgC5YhYit/VHgnaniQcgXnDCwX8uXPmzDWU45k5mft
-         /7jaV6BhA0q3D3Bg8hJYy9A6dwcGZ1i97Rw/gaq74SoAdFFTzBsd8fP51TekTEysoUAp
-         MMOzTOWPa4at5o9UqaO0X5mloUQJOX1nicnHmSij5QFKagAy+ouI5gk5HMFAyG92AbNJ
-         kEXp/tug/QUOa9ywoAsLdYmbTQ/d1fJyA0JhHFuJbAie1f4z+N9zLBGR4lO28Wtky4hw
-         KQx/hiaWETi67LJG8eH8bZ0wjqaJzT4AYuMhfHo0RkkPAX9z05tGUlEjpNBgM/j4skoA
-         eFlw==
-X-Gm-Message-State: AB4q+uEkelrQOxelLZ/emFDaI6SL3qZOAQb9IbUjXEIxMIr0KMhpDK0Q
-	WHmUVy4o+kc3CoDhr47NWrnyCJkp6PaBCAJoUVKZ8mngXIdqOhMkd6RPjUEfuOoy
-X-Gm-Gg: AZFdTZd5eYmkN7wbVfzJFMI2blUzjhxue+Ng9m5Ct75f2yDd1q8zjqPgHwVFCOiWnud
-	cFkWKi3TS1KzFi3tzvIpfoqWdKSnoUe5n0SYFv5rgfaF5vYktqv0HNOlOIEHGnnEnM2/tGD4L4D
-	oGj5ijrMJTm9Os49gnq0JIkRaG6bGC34FVViwl9bxk5cOvB5Ht6is4DMDot38jhe6+aV6ZV/28S
-	0/FU2XJHyTX4omd0Hhass8x7RsrjWgmAuX332SuvoVZc0uPEEHExYSuwGfHFPB+KXGsEcjbBsq2
-	ZX2ZSv+q8GeniehO9Vw0HlO25ahdGwiaHVdFO4K6GHDiCGs/q3wcBWR5KjxRgzHKfFDlyXksEHk
-	BaQBpHoSBfcBfaxTDZEhBSlDuaxLhrJxKHb1fC3Bbj41hWfLtRjDzfVW5AIL8/ZmcOl3XQd2KdE
-	Bqrh8GsVJLE2q0mWqaXXnIw32usPCYPQYhcyheVzAmELbjKQTHNBzAii4xEuc1D5ReuQJa91Xtv
-	1W0xVMCYB11RFHl8i/JqZfG39bAC8VlaVPqrJsQsg1xShD6M63whr8DD4pzfTdDO4vlxUei1I3p
-	uVZtNYKasuk7koM8pIpJvP+R2gO2mrxf1Z5EskbdkzuY28Il56xepxuXIPqo6nyLoSF4RGm0Eao
-	b7Nf2aUMoFdfDTjCgU3do9tGuC+dbA5Dts77W+MJTl3rYMBopQLAU/b5HN7jVSAMOQ67ExB+9MV
-	qA1XQsYQYgx1twn8PWIPYoMGGbVksKtrWpiq0pSxuJLh523F04rytvKip/xy0WlKCbHZR3AKqGG
-	EYPtIxWSm2wdGi3RV4/cABfGOEkf0yjZCqI6CnxbD6Vs6xQIa4AI9faK6hS46lwFfYLVpsTXKFq
-	qN6F
-X-Received: by 2002:a05:7301:4712:b0:385:fa10:ee3d with SMTP id 5a478bee46e88-38752157413mr2574685eec.19.1796409142887;
-        Fri, 04 Dec 2026 10:32:22 -0800 (PST)
+        bh=pT1rWy8jVFvqUAsakXLa/EDYNRTOyRrO6XeMPuSKfyQ=;
+        b=PrEUlXP29gSdS76OK3BgXnqEhCNOy1JBkPVNFwp8At8gpsFgGpn27zIsDzt+syHEgB
+         bRoolfuA76+bkiTa6Lwt/Gn8ONar59/AqYXa/fGCEgxPFIVsPbyXgfJl7WdkE4SMACAI
+         13c/Bw9dxfRlkNz92RwhAuZINqQRXt5mmdnQfGquOp+KRbiitasXivBMPdTCwNZQvrc0
+         nNzr9WLwXP88cNAK0Dd8TifRk8mZsgJyRehTWFKuSoLXsVvdmhz1dPYdXdXNcZTT3Ys0
+         DZJEALSvo/mtPLJepx+mAEqkZPVCtsDL7mKcFhL/rWWkAVBQZoSi6Zvv6c2UV919uX31
+         lKhQ==
+X-Gm-Message-State: AB4q+uG7ghOGTOQSHpBCoTmGwmxGp1P9dI9PzoGAnZisdwXxV7JbCpWt
+	lSayrJC2/Q1Lis5pEEVq2M8MezNSyWGiNlODC4pUO/rpm6sKf0VG9YfQlZ6fLNYz
+X-Gm-Gg: AZFdTZdl0waJUIl5FI6k9VIFosuRgK+7LyhLZAcsYkfcHMI2mhR5En1nSVRTeYbcnHO
+	2zh9Iq6/gBVvGjzhipI4/UAcdGcWh256C0tca+YDNbTJH2PSaWpVjO8mBzVtY6G364l2uaIJjBu
+	ri6zrnhAVe6NogUROrdU7UwbiRKlbAZJB56Bwvy3dbgee6Qhj+xR2w2Z7OP/DF8MaR1ccfM0u40
+	SkbkPao1ocBU+WCvGagRFYphLP7ni74VF4azIRrwa/i/wtOsTrMTx6QQpss2sUE/qn+9P8DEesa
+	YGWrFiP37tHiM+NSV0YcehpLaMAFBOQp8HTOdvnhVWhKZfFxwmjYl4xN/K8lWAx+qChTuPA1GDj
+	7XwGVp+ndnMOHk7e7XpbscsAKxNT7sQw+VsLbzdWtK9tGipGm7yDHjcfWzDuoAxqvq0RbE5EPcG
+	TxW9KIU8BNrLFbYtA369nUSFW7686XYnaSQDO/UYT7+Mo7j+trvwomNjdYlQcKjy9isgwWDrtlb
+	EIrDpfgPiQThVz8DYbw1/HFYoL+SyyNQHqKW/iEiUvEJtelTJi39OsnbNyxnbbweAsOMHJodbGY
+	X4SXk3siJ6I12DA2GG9FdTGO9q5CSC2nIKNi7p47Enlnj7wDdm1LYSK9kJmMf2QLR0Xogc1jSrn
+	//E7S0gMLFJXZQTWAmDZ6EhVHlTYyG6PRJZBa8cGw0uUBWA3IyUPgUe3yq+DjtQdsIc5zk1OENP
+	foCoJjXHbZRLIgSvYwxrnZ1gitFrvKk1H8N1+NHO73pto7xscAxUj0B/PJ3DuR0qFePW2pYLxM+
+	B/FW3n57xIAtwS0lbBxxIQfZfnaPD4GrsLrYCipMxqjWNHK54tZIWYtUDCBjtZMP2ofVqE/7rGq
+	BSAvrZva1RGnK8DyDcYVk+qA4w==
+X-Received: by 2002:a05:7300:fb8a:b0:36c:b7b4:407e with SMTP id 5a478bee46e88-387521455e9mr3484345eec.22.1796409143749;
+        Fri, 04 Dec 2026 10:32:23 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm11189231eec.14.2026.12.04.10.32.22
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm11189231eec.14.2026.12.04.10.32.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:32:22 -0800 (PST)
+        Fri, 04 Dec 2026 10:32:23 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 07/13] kmscon: Upgrade 10.1.2 -> 10.1.3
-Date: Fri,  4 Dec 2026 10:32:05 -0800
-Message-ID: <20261204183211.546018-8-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 08/13] audit: Upgrade 4.2.1 -> 4.2.2
+Date: Fri,  4 Dec 2026 10:32:06 -0800
+Message-ID: <20261204183211.546018-9-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204183211.546018-1-khem.raj@oss.qualcomm.com>
 References: <20261204183211.546018-1-khem.raj@oss.qualcomm.com>
@@ -67,39 +67,38 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 18:32:25 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134045
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134046
 Content-Type: text/plain; charset="utf-8"
 
-Bug-fix backports: redraw the frame if a page flip fails, avoid
-assigning one plane to multiple displays, recreate the shared hardware
-cursor on activation, and pass unknown issue escapes through. The PAM
-config is installed to /usr/lib/pam.d instead of ${libdir}/pam.d.
+Remote TLS connections now reject peers that do not select the
+configured PSK. libauplugin uses a new saved-queue format and migrates
+old queues automatically (records may be replayed once). Fixes
+dispatcher and listener startup, V0 dispatch truncating events, and
+rejects malformed GSS and remote V2 frames. Adds Landlock audit types
+and fchroot to the syscall table.
 
-10.1.3 is tagged on the v10.1.x branch, so fetch from that branch, and
-add UPSTREAM_CHECK_GITTAGREGEX to skip the old kmscon-N tags.
+Add UPSTREAM_CHECK_GITTAGREGEX to skip the beta and old audit-* tags.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../kmscon/{kmscon_10.1.2.bb => kmscon_10.1.3.bb}            | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
- rename meta-oe/recipes-graphics/kmscon/{kmscon_10.1.2.bb => kmscon_10.1.3.bb} (95%)
+ .../recipes-security/audit/{audit_4.2.1.bb => audit_4.2.2.bb}  | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+ rename meta-oe/recipes-security/audit/{audit_4.2.1.bb => audit_4.2.2.bb} (97%)
 
-diff --git a/meta-oe/recipes-graphics/kmscon/kmscon_10.1.2.bb b/meta-oe/recipes-graphics/kmscon/kmscon_10.1.3.bb
-similarity index 95%
-rename from meta-oe/recipes-graphics/kmscon/kmscon_10.1.2.bb
-rename to meta-oe/recipes-graphics/kmscon/kmscon_10.1.3.bb
-index 8bb54d1c7a..6c09b262f1 100644
---- a/meta-oe/recipes-graphics/kmscon/kmscon_10.1.2.bb
-+++ b/meta-oe/recipes-graphics/kmscon/kmscon_10.1.3.bb
-@@ -20,8 +20,9 @@ DEPENDS = "\
-     zlib \
- "
+diff --git a/meta-oe/recipes-security/audit/audit_4.2.1.bb b/meta-oe/recipes-security/audit/audit_4.2.2.bb
+similarity index 97%
+rename from meta-oe/recipes-security/audit/audit_4.2.1.bb
+rename to meta-oe/recipes-security/audit/audit_4.2.2.bb
+index 4a764a1257..c7bf65ddd5 100644
+--- a/meta-oe/recipes-security/audit/audit_4.2.1.bb
++++ b/meta-oe/recipes-security/audit/audit_4.2.2.bb
+@@ -12,7 +12,8 @@ SRC_URI = "git://github.com/linux-audit/${BPN}-userspace.git;branch=master;proto
+            file://auditd \
+           "
  
--SRC_URI = "git://github.com/kmscon/kmscon;protocol=https;branch=main;tag=v${PV}"
--SRCREV = "bd3efdf5c33e2a7049621fb4973e25f72f83cfe8"
-+SRC_URI = "git://github.com/kmscon/kmscon;protocol=https;branch=v10.1.x;tag=v${PV}"
-+SRCREV = "690243bc900a5c27d2ac2562514b868fc37ba155"
+-SRCREV = "00659601cc23dc243bb0f451977636ff77fcf80f"
++SRCREV = "6926b5ae987e6d2c8873b3e0fe55496db3eea98c"
 +UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
  
- SRC_URI += " \
- "
+ inherit autotools python3targetconfig update-rc.d systemd bash-completion
+ 
