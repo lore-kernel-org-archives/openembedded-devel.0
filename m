@@ -1,158 +1,223 @@
 Received: from mx0b-000eb902.pphosted.com (mx0b-000eb902.pphosted.com [205.220.177.212])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2815.1796406343482173761
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2925.1796406666010887181
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 04 Dec 2026 09:45:43 -0800
+ Fri, 04 Dec 2026 09:51:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@garmin.com header.s=pps1 header.b=b82rcDMD;
- dkim=pass header.i=@garmin.com header.s=selector2 header.b=tdUtA7pa;
+ dkim=pass header.i=@garmin.com header.s=pps1 header.b=sHDqh3x7;
+ dkim=pass header.i=@garmin.com header.s=selector2 header.b=nADD3JiA;
  spf=pass (domain: garmin.com, ip: 205.220.177.212, mailfrom: prvs=7798d92f63=colin.mcallister@garmin.com)
-Received: from pps.filterd (m0220298.ppops.net [127.0.0.1])
-	by mx0a-000eb902.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4Ei0bE3229116
-	for <openembedded-devel@lists.openembedded.org>; Fri, 4 Dec 2026 11:45:42 -0600
+Received: from pps.filterd (m0220299.ppops.net [127.0.0.1])
+	by mx0a-000eb902.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4Ei1ee3230433;
+	Fri, 4 Dec 2026 11:51:04 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garmin.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=pps1; bh=PYgokSwtMx+Z0GJHMqnSGukGCZT
-	D1+O73qIhIc6MWBg=; b=b82rcDMDVbHJO0eRGW3/5lCzDmt3ne5fC4kgO2l3Te0
-	Q5cT6Hup10hnQSaB51h0aDn5+PGDW7VIE1o1fQX9MTOiZT6FkHsN0q5cc/RclkEr
-	Up+fEDdD0wlIhagYKPodb3tsgJltQOO6+J4qkkR8V+fepXGtg0WnqOZTfDxfeynT
-	EW59V0tATAiTwTA8kQRVbTYiABmGxQHgmATgXD9DjfwDhkKs7yc7SCpIV9YHkCJd
-	f81Qh8Vk04xJ2iGee/BK+0L/GJxJM7Ss8r7roNvy+ROT+55w3xpL0sYNW/NvPdug
-	vD6ARdRNa0kmd2VxMsjlGSZ3Xf1Ao2g5PUpLcqX5IWA==
-Received: from dm1pr04cu001.outbound.protection.outlook.com (mail-centralusazon11020105.outbound.protection.outlook.com [52.101.61.105])
-	by mx0a-000eb902.pphosted.com (PPS) with ESMTPS id 4jbu2gh28p-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 11:45:42 -0600 (CST)
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pps1; bh=KWMlG
+	4VQBnOP9IoCoatamFtnMOQ1XqpQW+uoJ5X65Kg=; b=sHDqh3x7En7QY7at1/W5e
+	ZRyeiPrxiIEXn66OEUntXuzTHKNEX59dvng3Kxy3rzhPWOT+o+l7cQZJjCdNiVi0
+	eqcb33lBvG6gUeiMNPbMLREgs0PpyY+Tvh9C9Lt/BRtudgJHwZacRAuMFhIAhRlF
+	9TP8lw+nmKDd7Z1R5+h3OFkmz5wkFRv80FQ2L2ZeytSRDcHGa1lLRbYj50NTAlG1
+	MyOV3HZbJ/86r3W9NjnAePnR0RcxRAw8IvaXb+S1AnSdDhwZaULB7l2pvYzKA/EJ
+	QoiwmyWlREBT6JNwnGl5ApBNxSi+TsPfg9AV5MhKyOvElndZIwdNtQoELm/djcAI
+	Q==
+Received: from sj2pr03cu001.outbound.protection.outlook.com (mail-westusazon11022109.outbound.protection.outlook.com [52.101.43.109])
+	by mx0a-000eb902.pphosted.com (PPS) with ESMTPS id 4jbq94sfty-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 04 Dec 2026 11:51:04 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UpWHAsB66kOp5ax8ZrjrfnYcto9dtx9t0aq82V0u0HLVqy/C9/UhB3v8E8supCpHPzrYDMhTY2ke/0aocPglGVAjiFt3g4jQeBEIKyTlHPozamC8X7mPWc1vLsKsDOP+r39/l27fPEnyl2gefh78SeCTaRsAhCdn/4bf2ZMVgipFme3/Jp2mp8z16qvYfGFsjeLTWeOid0XUClhX9Pyep1jSD7XHCA2qKiGm6bxwPcreDUgUygwNrWZScO9J/KTbI1YwqPg8ra7VjVHo5zmNKF8m2rlc49+XqiF9y1gvg3DLQae2zEHCTLUgafc33QjUMx9kbFRFankC8035pIDH9Q==
+ b=Up94N88p93tKoGeNpO6p4ncbvNHzP9qEE7Z4nPR/1MMoJZu3cVYKP/ENJtsqmJlMaxpPyY3SSUyrcWPeYovA5h+aro1c196u10XFWqhHgEUYytyFh2XIR3gzLCujIIqWgqJv8n6KhTjjaDIgpyUz8D0olfHeKMkGihlw7XywOb8rRWon5QOk3Fhb7YuARUqHnudTpkuX4LI67tSzCOomAkOPHkmOR3FWB+UsMJlAFeMio3bwAh0XSlt1G+ePry++cvSK6BNN8+VCuS6Z2HlZ1DyQk5tC2h+n3jJGTjFxuRMehy4sSkO4WNyRvr/p/tn+FZl6NTlL5P2doSCHJXJ7Tg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PYgokSwtMx+Z0GJHMqnSGukGCZTD1+O73qIhIc6MWBg=;
- b=fE+OTDsr7yINMBT14aSEi/Jahy2oPU5eLYBuwmSBqdFQYp2ZIzZ6wok/sRpTmU/Azd+5kvUrT1jj3m88bnNz7pBFiorRvWJUzXCjJTThZd7LxlxfYi+Ejq16cbNSfxAFFfidFP8SEYOKFB1hVqCMcaxYjl9fPxLSStRbQVEI1I/CWve98T0IU+julD4sL0N6s2jc7Xd6ie65hcxkEWo+mCU+9n4aYJ2JoUzqIKLXhRUpEKE9ff93chRM0dB2zOJi+BsNmU10Y36VEIB4Q6JVBTGCz0gaeqlUxCMPApwjp5ANkgQuEkgoVtESkNzQzqN8j+VNdpTaxKQ6fcvDBm9Ljw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 204.77.163.244) smtp.rcpttodomain=lists.openembedded.org
- smtp.mailfrom=garmin.com; dmarc=pass (p=reject sp=reject pct=100) action=none
- header.from=garmin.com; dkim=none (message not signed); arc=none (0)
+ bh=KWMlG4VQBnOP9IoCoatamFtnMOQ1XqpQW+uoJ5X65Kg=;
+ b=yFUwkSDTt4jtmnQT8d1nN3o6p+SipKRac6xabDaww0jhNL4nt5E8NiWqMtkWMeBbcfXLfsQLCnlfyxv6N8gpQpqwG80Ke1lm0sHlpeltkRItVz1gxW5oIPwevr/Qyz6cR2vJx6qmiRqfEG447Xh7W89RFmimK18Ti8vIrrlcjpFdzEL/Fro40kmSTRfQdtjLouIJ3KrDvA/7bnVKi1xIqHmkNBV8/fDzgZ/URol3jQpOpw8OnJts6lqlwD7murBKt0KCdTvQBGtsVx7xiER+VyppQJQ9r+zNoJI6ocSQMImxxX+Q81z5hPnet7pHep1mPxequGmdoUTrWlNg4+RVTg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garmin.com; dmarc=pass action=none header.from=garmin.com;
+ dkim=pass header.d=garmin.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garmin.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=PYgokSwtMx+Z0GJHMqnSGukGCZTD1+O73qIhIc6MWBg=;
- b=tdUtA7paFO/CosQDR/GjTppcs1bXg9rLlIpnfFYZkkfF4inSzav1jLdShVtJ4xLkzLX93ZG1Jk+2JVCFGj4E3sllYjBk17JsBvVvHTltfBiQgjbi1k8BW2To3cEyZ0JeYyjbGEZHBPi9IzlhwZgcxSlmOsGi5tLr0nczizNbPdCJYIN7x46qoLLdOVGuijRNSXA4IRfEiMM6mjUZtSZvZdshx9a6IA1Aqp5HkxdZZkPEuM84joaMpTq7kg6b/j71bbD9NHMArctILNY0nly0XPISWnbRY1Xc2sOO5pJM3UocB5Yr2AkNdnXbV4RQKr0Nu/JSihLCyGWd9v96PzkVxA==
-Received: from PH7P220CA0126.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:327::11)
- by SA0PR04MB7468.namprd04.prod.outlook.com (2603:10b6:806:ef::21) with
- Microsoft SMTP Server (version=TLS1_2,
+ bh=KWMlG4VQBnOP9IoCoatamFtnMOQ1XqpQW+uoJ5X65Kg=;
+ b=nADD3JiAmET4ZcDB4JYc6jU6OE9dVTRtFfB1roITDH1jpN5BbHPQda89t5lra+lDFCGzyZoNBpJvWh6PypFv4bYRr9ZkFtx+1ECndnERdS1IAontMJLC9rKhv+SOzG1pHsoXtSP+YxU+UMsAw7hP6TVaaHKX9Fhb6eHo8l5Nw6KnI6PvV3hYRCFacFKbjC9Fs3DuN7j4raPA2UYG2CX910GPFzgumV6Lks/pwsy8Cwwq2LkNLLxJMaoJsIchhBjStkDIf4ZEc1Ey3KrBDee+KOmx3oPqmyoaGjfCVc4ef8mZqum2GAEc1Y293SBZELXy8ASZRDC1VvwGSmkMRZDFRQ==
+Received: from CH8PR04MB994480.namprd04.prod.outlook.com
+ (2603:10b6:610:332::17) by DSVPR04MB993671.namprd04.prod.outlook.com
+ (2603:10b6:8:420::13) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Fri, 4 Dec
- 2026 17:45:38 +0000
-Received: from PH5PEPF0000002D.namprd04.prod.outlook.com
- (2603:10b6:510:327:cafe::3f) by PH7P220CA0126.outlook.office365.com
- (2603:10b6:510:327::11) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 17:45:38 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 204.77.163.244) smtp.mailfrom=garmin.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=garmin.com;
-Received-SPF: Pass (protection.outlook.com: domain of garmin.com designates
- 204.77.163.244 as permitted sender) receiver=protection.outlook.com;
- client-ip=204.77.163.244; helo=edgetransport.garmin.com; pr=C
-Received: from edgetransport.garmin.com (204.77.163.244) by
- PH5PEPF0000002D.mail.protection.outlook.com (10.167.243.7) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 17:45:37 +0000
-Received: from KC3WPA-EXSE04.ad.garmin.com (10.65.32.87) by cv1wpa-edge1
- (10.60.4.251) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 11:45:47 -0600
-Received: from cv1wpa-exse01.ad.garmin.com (10.5.221.21) by
- KC3WPA-EXSE04.ad.garmin.com (10.65.32.87) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Fri, 4 Dec 2026 11:45:19 -0600
-Received: from ola-jnrkg73.ad.garmin.com (10.5.209.17) by smtp.garmin.com
- (10.5.221.21) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Fri, 4 Dec 2026 11:45:19 -0600
+ 2026 17:51:02 +0000
+Received: from CH8PR04MB994480.namprd04.prod.outlook.com
+ ([fe80::7677:c728:3bd7:c3cd]) by CH8PR04MB994480.namprd04.prod.outlook.com
+ ([fe80::7677:c728:3bd7:c3cd%6]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
+ 17:51:01 +0000
 From: "Colin McAllister" <colin.mcallister@garmin.com>
-To: <openembedded-devel@lists.openembedded.org>
-CC: Colin Pinnell McAllister <colin.mcallister@garmin.com>
-Subject: [PATCH] python3-gcovr: Add missing runtime dep
-Date: Fri, 4 Dec 2026 11:45:12 -0600
-Message-ID: <20261204174512.906391-1-colin.mcallister@garmin.com>
-X-Mailer: git-send-email 2.56.1
+To: "openembedded-devel@lists.openembedded.org"
+	<openembedded-devel@lists.openembedded.org>
+CC: Khem Raj <raj.khem@gmail.com>
+Subject: Re: [meta-webserver][kirkstone][PATCH] nginx: set CVE_PRODUCT
+Thread-Topic: [meta-webserver][kirkstone][PATCH] nginx: set CVE_PRODUCT
+Thread-Index: AQHdhBciNK0bk3Qt+0+Ek1/f4dSoOLdNJwD+
+Date: Fri, 4 Dec 2026 17:51:01 +0000
+Message-ID: <CH8PR04MB99448055AF399BBECAAA9C6AC2F44A2@CH8PR04MB994480.namprd04.prod.outlook.com>
+References: <20261204174432.905976-1-colin.mcallister@garmin.com>
+In-Reply-To: <20261204174432.905976-1-colin.mcallister@garmin.com>
+Accept-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_f3ff6d80-3782-4df6-bf6c-659f84558040_Enabled=True;MSIP_Label_f3ff6d80-3782-4df6-bf6c-659f84558040_SiteId=38d0d425-ba52-4c0a-a03e-2a65c8e82e2d;MSIP_Label_f3ff6d80-3782-4df6-bf6c-659f84558040_SetDate=2026-12-04T17:50:47.803Z;MSIP_Label_f3ff6d80-3782-4df6-bf6c-659f84558040_Name=Confidential;MSIP_Label_f3ff6d80-3782-4df6-bf6c-659f84558040_ContentBits=1;MSIP_Label_f3ff6d80-3782-4df6-bf6c-659f84558040_Method=Standard;
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garmin.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CH8PR04MB994480:EE_|DSVPR04MB993671:EE_
+x-ms-office365-filtering-correlation-id: cdd0fddf-9c8b-4606-7d36-08df522f2932
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|18002099003|22082099003|38070700021|56012099006|261026140227099003|261102123227099003|261028144727099003|261022105027099003|261026121527099003|261022075727099003|261021121427099003|10067099003|261009223027099003;
+x-microsoft-antispam-message-info: Pk9a+tY+nnZBYUjr/V6zhdB18lMxAW33bYnRpIs7zuQgZaiE8ZLpFiHHmRSjCb6d5+De7F96FnBQhGf0S+xFKd+iB6oqhOC/8/3TFlutl3Y5s2tJPfr532s9aVbReEUPiPnz0nhFIOCpvE/d2Tl14FxyYK30VoXiYOr9YR1AmrvhVf1Q+zNzicILjOe7lXPZBLmFHNYvHWmtwnWHbN8xqn2xHaKsuR63QiJDiRsaqBq2ZGN0Hnp5o+rvGv/qdGUMjWDqtgw95RLc9GgE0T6P3S3kgKaeOw+kObVzQcD2h1YvdWcYZ7rddoR0AwoaVK+9D2/jJtosUkOeodSevRrRf1KpDgr59OePDIIRfCJFU9d+ct3IMZtw31ENqUZU7pr8UTUt2whfKP4Qwvn4sYcz1Zo1+mCGqovF/fWQWdJnMsNn9++cn9mAj5554arzRzEmB0D8lk7N8rYwMeSX4dI2DBn5doMI1SCn7wBbUJHBjW74TNstskOBlz+U/KIlyK1Fn9Iq7AJPSDDgckJzxxcylzjZD3tWFNpVt0HFksWB8pEWiOWaWHgZHbQHvLp7udC3+8mjThgXum4FJrQRBm/393NWSAb3nfXxM2wmprBxmKviA0APsZsJQZeRgvghvOoU292tSwnMojHjAotNQPALiHLrUu2IrIENCbPel4++ZK2bgtBacEEGlxHtPyeyUqp6qkREH+SNRRxbZmhkmTLrvw==
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH8PR04MB994480.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(18002099003)(22082099003)(38070700021)(56012099006)(261026140227099003)(261102123227099003)(261028144727099003)(261022105027099003)(261026121527099003)(261022075727099003)(261021121427099003)(10067099003)(261009223027099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?JxgAH6MilT03YIkoGD4zqylvXDXG76SMYnbdQg3zcz6bs6KC2dWBDz0IMf?=
+ =?iso-8859-1?Q?XHxKVSDdkSftS2AK4iejmX61g26QtNJIEGhAL7uDFKVjncovSJqMeVv1C4?=
+ =?iso-8859-1?Q?LULs572Mlph00jKvw3SscVjjZCB/WycCla05pXrFloGmJph1ixTt9zGBYV?=
+ =?iso-8859-1?Q?dc44VwdViNUfTxTrGDHsGePGvC7BG4zR/qk2bKL3S0oAdPMpneZ1yvqsJv?=
+ =?iso-8859-1?Q?6+5Az3Sc+wyzJZt7CRj1VG5DJHgCd6GVWDkGTBnAk8EbcC/hi1UF0idb6C?=
+ =?iso-8859-1?Q?LJrmuV3VNaF10BXK/aW4COoQlplLx2KJvBOm0AnE9oq1+jMxdJ2lRsI1WT?=
+ =?iso-8859-1?Q?7TAjPAODPS5QPbrrTX/W+/j9GQ/Y6TUdRY6WzcbBECUZLiOWiPIr/+4ClN?=
+ =?iso-8859-1?Q?Dx+rDa6hNcfXoeNlbdXpjOSkRjEUL4kn3mPJ7UxNOsbFdkc9gOcpdVnMrC?=
+ =?iso-8859-1?Q?i4bPDco4fQRcDLOaqr14+bU8iTiUihRlxbMXHMHXnCCcW7AVoHd+ZIFqyk?=
+ =?iso-8859-1?Q?Q6JjDyr8qz2Jm0FSxFxD/cRpf2uCUPn9VUvK9YbVmEEm7CasUSh9bC/WPx?=
+ =?iso-8859-1?Q?ZVZIA8TEFpTTKE0C3dE++fpsyugPHjq/+SdplHHeT9Xl8cQfw0gWEdDirh?=
+ =?iso-8859-1?Q?hrHFnAo4NVAvB0YUd1rQ7xEbn9t/nr7j/DwsgiOQTaAWNQOO42i+VnZqxA?=
+ =?iso-8859-1?Q?o9nMZX1xIc04VtRKa+KR8O9dM5F+1yx38xjmFYnciTw/ADYzETMY55m2Dr?=
+ =?iso-8859-1?Q?fSYkWLRoHUsgKh8AeDFaas1l3jvsuD1qLeCiFuJsrkIXOHxhfZmtGoqmzR?=
+ =?iso-8859-1?Q?SYxn48Yij4OhoRFLgwkIK+46xq2Xm4pq3QQRMlAt7ecXQCMynbniZf+B6m?=
+ =?iso-8859-1?Q?Vs44IG+wbpj/+QerDJROnFanekc6bxD4j97TeN4pCi20GIo33O9HyWNPpo?=
+ =?iso-8859-1?Q?BKGqxT0JCGrh4LRseZ6FZemKRvV+kLmMTfV3Qg7Ywec61ZM/MBm81zH0tI?=
+ =?iso-8859-1?Q?+nlmKRNSgrn+OQLTfFwrmFu76ljDMwZHidNnno9/uRS0OZPXo/ojPFQNuV?=
+ =?iso-8859-1?Q?fptL9S+ijRRXxzuNk927TDNnmbwYjtQz1ZxiCcz9IRSfKw4Sq2ACNzUxL2?=
+ =?iso-8859-1?Q?hd/rt6yMNtdEMx4YzlBC6Lo34BlTTbyAf3VtR77Piz26/XW4KDuVQYC2lB?=
+ =?iso-8859-1?Q?IXsDPOHHLWhf8Q0/wyBwXD8OT0JeoTZTBNntFBhA4KKs3hn97OLGZUMl1S?=
+ =?iso-8859-1?Q?hNO0vtoYUeU6vvvckeSekdsXEV2YB4cGDDBM6c8BteWZEO+yvN48VyADDl?=
+ =?iso-8859-1?Q?fSoGQw2KLgJgJDrPTNBXSHoOmW3fD3si/+5bcuOBSqLdPvUut+Ucm3d34d?=
+ =?iso-8859-1?Q?iGt5NYP1k09LejjYJ9Le+qtscue/JzlxJGJw2vaKTdIYCrM5XjAu0WqDi3?=
+ =?iso-8859-1?Q?hKBWB1ecyY6QxuO28gDBzC7CqJyuHyeG8uJNjmcnIEdEvmIaNPXo/DYdFo?=
+ =?iso-8859-1?Q?iz9TKHNCm5Ndo4wGTuBoJ8jS+vp+bCfXx/y4/iURb1TItFmFE3PCg19QfD?=
+ =?iso-8859-1?Q?9fNUO7rNaSbKgI/gbElnbny0S4uCkzMbuzZG3str6luoHWL3vxZX5EQzwI?=
+ =?iso-8859-1?Q?bFp2kY3sp0K8UtP5sRSGY7rGdNG0oyy4S0Dn22Udi1TY0PBlkrUdREGAil?=
+ =?iso-8859-1?Q?EEGmO5wiK3YnRscHYf0Qu6kgrZL1cLzU3JEVP2xr9qfbKE7Avx1MVg/S+Q?=
+ =?iso-8859-1?Q?qaA7iVvp7SJdsOCvb6xgm1Pc+O4d+z7do1WTUPanKEOuCBYdkjHfzsiCbf?=
+ =?iso-8859-1?Q?AIAMj1E23Re2J/S1B4ad5d8WygIas0I=3D?=
 MIME-Version: 1.0
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH5PEPF0000002D:EE_|SA0PR04MB7468:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4ac3f177-e3d6-496d-5e59-08df522e6830
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|82310400026|376014|36860700016|1800799024|6133799003|18002099003|10067099003|56012099006|261022075727099003|261009223027099003|261021121427099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: OTLeuj9HRxayIn/JyQApKkOZAQ1dwSTo8WisS2bcTN5i/ailkIOBujntu7lVLibyq+zoaIBpNhKiCo0w8r671+tbgAFNKjeNkSZph7WoklPBAySCN/H9SyVnpOvAooUTswFFWWZ/IPlUzGqSvRfjXxyQnvJd8Wu729KJLUBVeUl26F9snSnWkwf16GOFU6+7wTdhuIUa5WuolLHzKcipSjsSnKQzdAZ6mqo3kWlQjEYzyOdY9Adk1JgPdAXA+USlZ8xRZ84MANA4Pzdygqj1OOEdigSikIyd5dtiUXEIqoemO78Fylfi0ZCLCd8kiMVR0DweK1E4jx/fiRJ9lzX0x3VQ2Y2PdDwMF4dLXJHXC43DXLUSy7U98b35+FNS5FhDPRKj5LNNN50qba2/p6jGh5WHEooq5cldPUuqRC9o6o56AgRTCZNC15xZDipsH9ELHTBmPYVgYQsCxf5PqS2kicQyau7Eosg7tKxybpdwjT/O/Qqb195kMzLp6lHw9foa7YEDNNNchBG87gIpdnl3NSFzPSeCKmL7qJgYeiZBqSxWEH1/OF/+IIXM7niTZJxLwy3ZqCCilBcPWXxNAGIwAkGuMGDOQG9KqmOP3Jui2Vpb6gODXruLKGtbKdtLoaFEs9ovXzN8b2eGNjCZDkHNjwoBDprr3/wSH6r2QgqVk0OOCaWbf3Ah6VZsYfykvX3ENz7dXywX/cZp/HKFWER4Kg==
-X-Forefront-Antispam-Report: CIP:204.77.163.244;CTRY:US;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:edgetransport.garmin.com;PTR:extedge.garmin.com;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(36860700016)(1800799024)(6133799003)(18002099003)(10067099003)(56012099006)(261022075727099003)(261009223027099003)(261021121427099003)(261102123227099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: NYrpvO3bCvXg+oz84+FGIh1mCx5FPAHyLwGUu8to3WN6JjLVrcDqYK7b9R8ToWaw/vuUJDR5XVd7pD1GZV+V4QgBRE08/uzrC6S1grNrQVvorFqddb/dmeT1RTLBylPdOuMqE/mzFvl5Jk8QQmVChYENPyJry/BA75E/AM5sI4RoFsF9WY/oOXPtv9W1zidltyQ30LO6xCncJmbl5blg2I26yZprlGv21pfaPCbzZ5A8A2uHGfZ7LTjDbwjlhamoTnmM936ttki5Kiqy6ve5FxkMktUp0XYPJ2LlXa2uN/GpoTuQhy8Efv2fAIC8e8usq+7jg9mt954i/qmwy6V2cp4VVuHBIhNqjX0vpM+lDrRG+dJAwL9Rt5YHCJPAucuT8X/slE28cw7b2Q1xfcvAzdnVxBrPt0BgzxR3QbGvw+UpKYMsmVquJRMDDcRrlkeH
-X-Exchange-RoutingPolicyChecked: SfPjG0VJ7GK6VLI4iNQvSFw0/Zb+mt8bOMflxuJ4KL7RwoLu2sMOedMQmXgNOkyaPx1THJmkHZ3yN5FCUcZWf/9sF6NObpzzlwIoBtM9EO7jcRoE8uqf7uoadqK8QDGqt8qi9iclp9fg1jiP6OjuM9aBZdB/l9yILpsojdJQPi75e/OYdMtFwo1QlkqwdaymE2rkxPyfSOVJgmv76AuKDnbksELOKs5j5McjYziFf0UjoWq99DZ792Uqvopb0+c4i1xbewn/RWUIDEsl471YFB5ljLKOxhh3c1cQMejRhKq+0cdrMDkC0+2sBM91f82Hfzxviz3b27uzZW4ofnM2rA==
+X-Exchange-RoutingPolicyChecked: IRdMLnR0fAMR1QMPr3y7wiGXKOSI4humL9xWBqtcRFOsWixk+ZAr9R78rB+YJPVHkFVGi8LLHqkmxIM9D2YntOzd8LsZB610oqtL2TmqSY3qc4F6DVKhI3/TXI7A+PQPio7cnNCw8acKYgArtV3XUy5NzjlRunoxESPrggVKux82DaK8euhXfHk+WV6Vy63hX2uFyx4K4U2shT+xPLtQfazRCXXG9+/fWC7Hy55tr4lcMzP2bfRcRVdeg9ruafR3Gt6OKtE0G5Jcs43EQ/9fxYrx6WWMyh/Qi9llzSLOdW5pbpqPXxk3rUzWl33R9qc+wRQMy9na3rZs1uN3AisdsA==
 X-OriginatorOrg: garmin.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 17:45:37.8248
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CH8PR04MB994480.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: cdd0fddf-9c8b-4606-7d36-08df522f2932
+X-MS-Exchange-CrossTenant-originalarrivaltime: 04 Dec 2026 17:51:01.7412
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4ac3f177-e3d6-496d-5e59-08df522e6830
-X-MS-Exchange-CrossTenant-Id: 38d0d425-ba52-4c0a-a03e-2a65c8e82e2d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=38d0d425-ba52-4c0a-a03e-2a65c8e82e2d;Ip=[204.77.163.244];Helo=[edgetransport.garmin.com]
-X-MS-Exchange-CrossTenant-AuthSource: PH5PEPF0000002D.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR04MB7468
-X-Authority-Analysis: v=2.4 cv=WPLqzXsR c=1 sm=1 tr=0 ts=6b12fc46 cx=c_pps
- a=SfbXOumlQYQ7ptoTXzRROw==:117 a=YA0UzX50FYCGjWi3QxTvkg==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=qm69fr9Wx_0A:10
- a=VkNPw1HP01LnGYTKEx00:22 a=mT958ORwFhrKhj1UMJhN:22 a=-qBwG8KMVPI9w3eMNSEA:22
- a=NbHB2C0EAAAA:8 a=2IJhdFEJls3hyhxxaJEA:9 a=5yU3S35YU4bGjq-dph-N:22
- a=Bho9c0fBagfJEIQBS7DQ:22 cc=ntf
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA3MCBTYWx0ZWRfX5GEO8Wl3CvUU
- 1zXXM9YsboR2gYLuIqnwwS3PoTZHfg+Gv8VMQ4ExRLCis1YjptbIDUvPKoRC+83oRZGi2QQyjYH
- 5vM8ggE4ThBVqFz4e0Zjy92ydXLCQSA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA3MCBTYWx0ZWRfX7jl0sr9vaHl6
- dDBFq7GsINNYfsUAn5P6sUdRJf5+jalqJ9KM6khua+zh2qcnZdRX06wyCELU3cX3qHrkLxWWBmb
- A9TdBMbUILUhh5a367OSHoxawj4aYkMus3SZyPaDsswJQ5h1iKe6njo9/iwNnYkCjkyZN7nqFET
- SaVrSDax6EzZb1TBPxXrGO6XcoGuqL52YHofhfA5q0ba6pcXCuVvncZAQro32LcyOhb09XHIxFh
- uN6kUchRE2GxQawBn7TM9iHBLr7NK5o8DRpsEQfePBC7gVVD4pnhcE/cENQKnOePKA/9CxebTnO
- j8Efc4cVTNgwXEWY3CGFDv4LU1055Q3TueWO9HXHWiXs/quroiSbz17ECmTg806vugLTSu5GUPf
- xDyYX/TNCfBgXIxQe7lW//Hze5p9+TuRiQ0xDzROoybTzhmlTFGzrUDNZSvZWn9dyNhCgDKpQL7
- a5KUNlNpkMCBRMf4er6NZguFZAXRytzGbLekbmX4=
-X-Proofpoint-ORIG-GUID: OZIZsRrurz8h2rL_GBmmeYQfaMmwmARX
-X-Proofpoint-GUID: OZIZsRrurz8h2rL_GBmmeYQfaMmwmARX
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 38d0d425-ba52-4c0a-a03e-2a65c8e82e2d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: VKVILXW40pj62DC5LrIe2Yf4ZAXCmvZHUrge0K5JMjgHc3P8SPGEeL6pa4O9ZM78TfOW+8UP+jxjNrKVk2tYJltXYQz/qjr7FxppRo6Sf6I=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR04MB993671
+X-Proofpoint-GUID: nyr5gc9fr3fOrNBQjvrAZqbpBgc4L0Ym
+X-Proofpoint-ORIG-GUID: nyr5gc9fr3fOrNBQjvrAZqbpBgc4L0Ym
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA3MCBTYWx0ZWRfX6paBykoKO4vr
+ j9RaTvIPPL+aG9FAb4hjRbagaDznri0SA1E6ub33T+HaFQKrcLJEcjqYPj/+5KXNMUcWgCegwe7
+ JNE0aJZ5vCVn1nJsYzsbIvho4Mm940o=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA3MCBTYWx0ZWRfX1L4SMK1lH+37
+ 8npf4e0KZRqJ4+aiyqHdHRhh9YAI0+FCBMajhmcahPzr7S+Kg6CNCYjFbb9M8BKTGPAvTyfQiKs
+ 3wbLeJc2XyDGiP9wgVjLvOdrxeDI6+jnuZlKRWVhCpGdmrpEpI1JCE1yMJFft7/N58Zv50KObou
+ IhbXgMDVBH2fFM2oYYQW/zi9s8N9qgdve3zulOrMcUTnORQgg2noI29qZ/dx5UDuwH0FjuKqexM
+ GLfTQ8yIkJ2YbxQr9vhzfdThf2u8CqyyTqRvZBybQs2BQBXcNiz5FSlGrwOoP1+eM0pDXQN+Pu9
+ TKyi0U/hedbwuuFUFB0IeHGo6qaCMisUAR/IojSi/2eT0clmH/cZoK2m60R+oYpD9UTUtFsGp07
+ oS10uh5dLgwgpJhWtNfUBC5TD5YjmHL41VJVh3N3LO5Tv5VTHdPplCBzH/4v9YRF+vp+aRg3WGS
+ 0Sa647uwK0Cj5YJr+4w==
+X-Authority-Analysis: v=2.4 cv=cNl1IVeN c=1 sm=1 tr=0 ts=6b12fd88 cx=c_pps
+ a=lEAIQdlJR7AYAfTETB4wFQ==:117 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
+ a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=8nJEP1OIZ-IA:10
+ a=pUM-KoujPXoA:10 a=qm69fr9Wx_0A:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=mT958ORwFhrKhj1UMJhN:22 a=YfTmIFYy1-V6Nr2o1wUd:22 a=NbHB2C0EAAAA:8
+ a=Q4-j1AaZAAAA:8 a=pGLkceISAAAA:8 a=vv5atAUE--bN44ZxKSMA:9 a=wPNLvfGTeEIA:10
+ a=9H3Qd4_ONW2Ztcrla5EB:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 impostorscore=0 suspectscore=0 spamscore=0
- priorityscore=1501 bulkscore=0 phishscore=0 malwarescore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc=notification route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612040070
-Content-Transfer-Encoding: 8bit
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 suspectscore=0 impostorscore=0
+ spamscore=0 adultscore=0 phishscore=0 priorityscore=1501 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040070
+Content-Language: en-US
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 20:09:17 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134086
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 20:09:27 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134087
 
-tomllib is imported by the gcovr module so it should be listed as a
-runtime dependency.
-
-Signed-off-by: Colin Pinnell McAllister <colin.mcallister@garmin.com>
----
- meta-python/recipes-devtools/python/python3-gcovr_8.8.bb | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/meta-python/recipes-devtools/python/python3-gcovr_8.8.bb b/meta-python/recipes-devtools/python/python3-gcovr_8.8.bb
-index cdfc007986..3af6a951f9 100644
---- a/meta-python/recipes-devtools/python/python3-gcovr_8.8.bb
-+++ b/meta-python/recipes-devtools/python/python3-gcovr_8.8.bb
-@@ -26,6 +26,7 @@ RDEPENDS:${PN} += " \
-     python3-multiprocessing \
-     python3-pygments \
-     python3-setuptools \
-+    python3-tomllib \
- "
- 
- BBCLASSEXTEND = "native nativesdk"
--- 
-2.56.1
-
+This is an old patch that I mistakenly resubmitted. I wasn't paying attenti=
+on. Please disregard and ignore, my apologies for the noise.=0A=
+=0A=
+Colin=0A=
+________________________________________=0A=
+From: Colin Pinnell McAllister <colin.mcallister@garmin.com>=0A=
+Sent: Friday, December 04, 2026 11:44=0A=
+To: openembedded-devel@lists.openembedded.org <openembedded-devel@lists.ope=
+nembedded.org>=0A=
+Cc: Gyorgy Sarvari <skandigraun@gmail.com>; Khem Raj <raj.khem@gmail.com>; =
+Pinnell McAllister, Colin <Colin.McAllister@garmin.com>=0A=
+Subject: [meta-webserver][kirkstone][PATCH] nginx: set CVE_PRODUCT=0A=
+=0A=
+=0A=
+From: Gyorgy Sarvari <skandigraun@gmail.com>=0A=
+=0A=
+=0A=
+=0A=
+nginx has a long history, and has used multiple CPEs=0A=
+=0A=
+over time. Set CVE_PRODUCT to reflect current and historic=0A=
+=0A=
+vendor:product pairs.=0A=
+=0A=
+=0A=
+=0A=
+Signed-off-by: Gyorgy Sarvari <skandigraun@gmail.com>=0A=
+=0A=
+Signed-off-by: Khem Raj <raj.khem@gmail.com>=0A=
+=0A=
+(cherry picked from commit d25aadbbb53d54382b4b82b1f78a69d4d117fd28)=0A=
+=0A=
+Signed-off-by: Colin Pinnell McAllister <colin.mcallister@garmin.com>=0A=
+=0A=
+---=0A=
+=0A=
+=A0meta-webserver/recipes-httpd/nginx/nginx.inc | 2 ++=0A=
+=0A=
+=A01 file changed, 2 insertions(+)=0A=
+=0A=
+=0A=
+=0A=
+diff --git a/meta-webserver/recipes-httpd/nginx/nginx.inc b/meta-webserver/=
+recipes-httpd/nginx/nginx.inc=0A=
+=0A=
+index 6a53a50505..ec64f80cab 100644=0A=
+=0A=
+--- a/meta-webserver/recipes-httpd/nginx/nginx.inc=0A=
+=0A=
++++ b/meta-webserver/recipes-httpd/nginx/nginx.inc=0A=
+=0A=
+@@ -190,3 +190,5 @@ USERADD_PARAM:${PN} =3D " \=0A=
+=0A=
+=A0=A0=A0=A0 --home ${NGINX_WWWDIR} \=0A=
+=0A=
+=A0=A0=A0=A0 --groups www-data \=0A=
+=0A=
+=A0=A0=A0=A0 --user-group ${NGINX_USER}"=0A=
+=0A=
++=0A=
+=0A=
++CVE_PRODUCT =3D "nginx:nginx f5:nginx_open_source f5:nginx"=0A=
+=0A=
+--=0A=
+=0A=
+2.53.0=0A=
+=0A=
+=0A=
+=0A=
