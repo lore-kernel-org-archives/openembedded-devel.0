@@ -1,94 +1,91 @@
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3477.1796349506833877273
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1779.1796362152348073930
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 17:58:26 -0800
+ Thu, 03 Dec 2026 21:29:12 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=zGAdsw6s;
- spf=pass (domain: gmail.com, ip: 209.85.210.174, mailfrom: bbnpreetsingh@gmail.com)
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8a06cc097c7so320960b3a.0
-        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 17:58:26 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=RZ0zxmz6;
+ spf=pass (domain: gmail.com, ip: 74.125.82.48, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b589050416so488069c88.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 03 Dec 2026 21:29:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796349506; x=1796954306; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AuZTAfp+8F6o+M8y9McFFGlrWrX9JcTDNEAdbdqYmHM=;
-        b=zGAdsw6sIzIW6kyGOm5CgfoDwfE23LWGIi3VDqhAVx9NAuUTxno/YLML/pNqVO8sjr
-         jokNnEeJFgkevqlGnFoaoHu5s+Os6LKc87Yke1r6lw33hJviu6tJOwLZ6bS2JjCCMDna
-         xoKJLcUuReECAG6WpJjb7mWwJwOJbcvC/ZobL2vrMLqXEHTajPnWtIcvWzeAzRvkUUuO
-         oGLX0uMPBJHNgXj1XWKVIO4GdHECvFcD3DzhPrUa4OxAXKSirz4cuf6ncNWAfVd/a1Fd
-         CBHtgzjKdg3uaZWPn/kCOcJkvz66gRM7i5uvPddgOp4pETJ4JBfK7BfbMQDeyHzAblUX
-         htyg==
+        d=gmail.com; s=20260707; t=1796362151; x=1796966951; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JhT09xFsW+Myub6Z1vofVjb2kbgLbRTbHel0M4Bp5E8=;
+        b=RZ0zxmz6PYCXzKmBVJ6eyYDaMnd/IoCOlZE9WPTEJp95cp8D/pWeGhoswZ2MgMsiMu
+         VtUaC4Ant8kflbRlXIItgnTwhspfFmS7IQYAV47w+XpOvefKlbWu6iqr6Gh2DsYE5aJC
+         mAEiRN0Fxw3818pFQ3DxterE5++uAjeGg8g1YkE3eaBy9U9+KVQL6h9gtKQuO2cJe9RQ
+         F08xJt6Xoox+pmdOc7sfZzomDgqE4ytCgWcDRHYK66JqXMRSc4+QBZY22l7UmQIxdsla
+         xqzxd/yRT5CrFnpJT3l6d3O58gvlvwRLwd8JY2v4bMwY2wz4aFPmBUmrEVsUvvGP7QgZ
+         AHig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796349506; x=1796954306;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AuZTAfp+8F6o+M8y9McFFGlrWrX9JcTDNEAdbdqYmHM=;
-        b=is+dXb7eXMdgxz1m2AYFp1hludB7hzoeUh/HokLi2/8VUQI0TqIAjaJrX83o2K0663
-         FfBXeOB/RNMSJazuLytSHM1cSNrxZ8SyqHXZdddG5B1piTg4XyTYYkJGda1SxSyq+JqF
-         P7EwalZZS0qj+jCHhL+nJCZUbooA8p87STwKrLuPxEv4QxWWRpwCR/kbuUcT8BODetQw
-         xiPc3/VwJI2EU9lPCJexvK/EMdhIprmXxb9vtufOQhYyVElb358arG9y6ndzdXVXO6Ar
-         K8KE4lVFPKjJbVUpJdZUbRqRA7Dii1RYL0KO/YW20JCb6qpL0c5tmfJ9Z/QUpi3VTHyr
-         V3eg==
-X-Gm-Message-State: APuU4Z/AZi4tQavFiiggm6r9xvnAmOR0jITzBTXpuYUmcreQuIAc4yIH
-	FIO2PZRxWayCTujJ88reDZ8c5Ip/VelXinlocQwMsrGtMQ4pw7G96WLnA46IP02u
-X-Gm-Gg: AZFdTZfl8mG188WzuBTZs9LlsrKj5SL58caKrVR5GPWplve+n6lLtpi+cyVXIXOMmG5
-	kDvs+pFg/qTjLwuABrClGHNr2vhc6go1qORXFc4I3VQMqG0eCj6hLqhLaoLhR8FP1NB5sirwSmy
-	6SO5nuBvreQ9Jui0HTAKE1axGkpy1nZ+zPS/L5zs4enZTNji2LFSjM7TfYRde3QkOUWpbUkn/gs
-	0sJWKdaLUvRDlzq3sEVuJ6a+S5WFFGDRnOOPOHw2raBYsAsqZFfT8D2l6t/CfJZdbhlQtjuHYAC
-	BayV89mU3CwrIYAfhsZIhlEqPdrodUwXtK1B94DTWb0Ylx5Oq3k9IZ9orCSJv1YjCi3qqbCAd4N
-	jBBc2yKgKrMU+6AZty0VB2l0tBdEHQVu/oIVeXLSYd3NRgohKSLflcxJS3RwmPcyOBnZMgCLihk
-	JJnp8hE0C2EkzbhxxF6oyiP9BDEOkbJWXaGl8pItbtdgEGhKP/9bU4t60w5MqDQt+fzztwN39ys
-	Qxic4yrnrH9GywuThAmQ0IEjGJXAj3F7mRzlKV7tv6yOweON0xdasKmLU77/7Bp/dfuz8+Yr+yM
-	o2WfWzmzm5aFEq5crLG4l1FbqbWwSaM3w0qThDrqp/DlpCu6kk87ihN9XlurkcQ=
-X-Received: by 2002:a05:6a00:2345:b0:8b3:ce6d:8481 with SMTP id d2e1a72fcca58-8de2c37057emr678483b3a.16.1796349506116;
-        Thu, 03 Dec 2026 17:58:26 -0800 (PST)
-Return-Path: <bbnpreetsingh@gmail.com>
-Received: from localhost.localdomain ([108.180.159.198])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de128c407asm473370b3a.30.2026.12.03.17.58.25
+        d=1e100.net; s=20260707; t=1796362151; x=1796966951;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JhT09xFsW+Myub6Z1vofVjb2kbgLbRTbHel0M4Bp5E8=;
+        b=NUMRnVVSfy57BIteX5jVK5YNUcrS0yynEg/K5P723Ip4cp+IK1h1lzSyN4vplZeMRs
+         6lfGfhVEUVFBO1nHR5DzwsAB41Q5IKz1E1/FIGuowd5yDw95LrgsinuthgMihFjGp7FJ
+         2YZld8u+UEHIGqh7vlmxodfDjQTgXVvpxfwlB8C79nfSWLyHDtptObzVgW3I9/32TzBm
+         a+9egGt59v7DEC1mgqvPLeXzccqmENLoHr+QWt4tFkwcTfdjcOhSpU3qbqJG2T6irNem
+         6pDazMxOE59PsrNJcVNR4YfAo1opUdhj5qu8wZ1dZVYI5zrL8cewF5AD6h0uQRSZdtHP
+         tH/A==
+X-Gm-Message-State: APuU4Z9cqOLVn5LdJkH3r9Qm7/XgJcfPNsk0PX81Z4luK/1E75ppthVS
+	i18sr4T/vgPwtKklRLP6Ag0BbkvXo9Md/p2rlqqX3vAKbnIdKLHB0ejvfEmFQN8v
+X-Gm-Gg: AZFdTZcN7d4HeUGCRbQg5YbE2ws575KtygnV08yJLFv2iX1VYjxlGV/xU/VhBhOpB9h
+	seSveJF2tEJfIGU5JV8xYUTUYiEhBLq0Qq/B0N6y8w1iP7MlE9qr8rvoOHzUeV+v+YKKsHaMCZ4
+	v2Jj4eugR42FeyzdLLi8lw/TUXIIlseJdi8PRUYrV2de90Cd/a/Lz2AH6xVlXx76q9UteehxmiO
+	Kfa0oqtZMwx9t67Eh3ENnTbpbT7ADgrFq5dzek+gB2HszfYfS2qbWdXbEEs2iwdMEqiuEptEIn/
+	7t+tCsJ3Suv1dNZt+n47oIGm1WVv+RpB3QUlD14qEafFC5kVdMwpBlQe127sUjyl5RWp11eOsbW
+	tgRFbVqrCtqV+r3QpK5Y0l0Gad2VzlDPfjIkT/vAhrq8WoX1s8kIKyLQQM9jgiT3KUw7ZJLmrvH
+	6kOVcE6ucWptj5G9HGreIHDZq4cdw1mcLF0NzCfv7ErqJVIOoOeOvS8yeAz0t65zpAFHAb9EvwY
+	C4JPwQj+u2Rc+MwVzj5JNVlPfAK8/knjQD3kzejGlCUB36iQ0zdxAxFYTYc+75m/1jToTG9KTkd
+	2vE77DAqRL4GMSlmHjLrfwpl4L6aVuJkyYRqLzoyd0QbGtlxRLo/gjOoSnnl2zixDdWMGDsgj8o
+	4V4tbPtGZ/WBaFWWiqxhEaP1NHbjoEaAho8p1OWmG2k9l40GTZczDayB/ouX5zZyF3f5j4BdRrs
+	kRHlIkrTXv7YQjEyWhqwuIfwgEsBW+mrGyXxwj4G1CDBbOiTykoXBOE2kwnXXa//PtsYwSPY0aa
+	46J+Slsbp6Muj6lylTK51PdcCf+3qkMzgjXnPsjAubcn5mFO6+Dfwa62SEfGqw7abIa/RWVzcFT
+	dd6U
+X-Received: by 2002:a05:7301:b05:b0:386:3e56:d039 with SMTP id 5a478bee46e88-387520f0939mr1073734eec.9.1796362151349;
+        Thu, 03 Dec 2026 21:29:11 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5626sm3200438eec.17.2026.12.03.21.29.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 17:58:25 -0800 (PST)
-From: Babanpreet Singh <bbnpreetsingh@gmail.com>
+        Thu, 03 Dec 2026 21:29:10 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Khem Raj <raj.khem@gmail.com>,
-	Babanpreet Singh <bbnpreetsingh@gmail.com>
-Subject: [meta-oe][PATCH 3/3] ptest-pgxs.bbclass: create the test database as UTF8
-Date: Fri,  4 Dec 2026 01:58:23 +0000
-Message-ID: <20261204015823.7-4-bbnpreetsingh@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204015823.7-1-bbnpreetsingh@gmail.com>
-References: <20261204015823.7-1-bbnpreetsingh@gmail.com>
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: [meta-xfce][PATCH] xfce4-pulseaudio-plugin: Drop the pavucontrol recommendation
+Date: Thu,  3 Dec 2026 21:29:07 -0800
+Message-ID: <20261204052907.2195244-1-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 01:58:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134001
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 05:29:17 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134002
 Content-Type: text/plain; charset="utf-8"
 
-The test server is initialised under the C locale of the target, which
-makes the database SQL_ASCII, and tests with non-ASCII text fail with
-"conversion between UTF8 and SQL_ASCII is not supported".
+pavucontrol was removed from meta-oe ("paprefs/pavucontrol/
+python3-pulsectl: remove the recipes"), so nothing provides it any
+more. It was only recommended as the mixer that the plugin's
+"Audio mixer..." menu entry starts; without it that entry has nothing
+to launch, the volume control itself is unaffected.
 
-AI-Generated: Uses Claude (claude-opus-5-5)
-Signed-off-by: Babanpreet Singh <bbnpreetsingh@gmail.com>
+AI-Generated: Uses Claude Code
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- meta-oe/classes/ptest-pgxs.bbclass | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../pulseaudio/xfce4-pulseaudio-plugin_0.5.1.bb                 | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/meta-oe/classes/ptest-pgxs.bbclass b/meta-oe/classes/ptest-pgxs.bbclass
-index 89f482ba53..4c18ea84f5 100644
---- a/meta-oe/classes/ptest-pgxs.bbclass
-+++ b/meta-oe/classes/ptest-pgxs.bbclass
-@@ -91,7 +91,7 @@ chown -R postgres:postgres "$WORK"
- LOG="$WORK/pg_regress.log"
- { su postgres -c "cd $WORK && $PG_REGRESS \
-       --temp-instance=$WORK/tmp_check --temp-config=$WORK/ptest.conf \
--      --bindir=$PGBIN --dbname=contrib_regression \
-+      --bindir=$PGBIN --dbname=contrib_regression --encoding=UTF8 \
-       $REGRESS_OPTS $REGRESS" 2>&1; echo $? > "$WORK/rc"; } |
-     tee "$LOG" |
-     sed -n -e 's/^ok [0-9]* *[-+] *\([^ ]*\).*/PASS: \1/p' \
--- 
-2.43.0
+diff --git a/meta-xfce/recipes-panel-plugins/pulseaudio/xfce4-pulseaudio-plugin_0.5.1.bb b/meta-xfce/recipes-panel-plugins/pulseaudio/xfce4-pulseaudio-plugin_0.5.1.bb
+index 2fa76351a4..e9080898fc 100644
+--- a/meta-xfce/recipes-panel-plugins/pulseaudio/xfce4-pulseaudio-plugin_0.5.1.bb
++++ b/meta-xfce/recipes-panel-plugins/pulseaudio/xfce4-pulseaudio-plugin_0.5.1.bb
+@@ -18,5 +18,3 @@ PACKAGECONFIG[libnotify] = "--enable-libnotify,--disable-libnotify,libnotify"
+ PACKAGECONFIG[libcanberra] = "--enable-libcanberra,--disable-libcanberra,libcanberra"
 
+ EXTRA_OECONF = "GLIB_COMPILE_RESOURCES=${STAGING_BINDIR_NATIVE}/glib-compile-resources"
+-
+-RRECOMMENDS:${PN} = "${@bb.utils.contains_any('DISTRO_FEATURES', 'opengl vulkan', 'pavucontrol', '', d)}"
