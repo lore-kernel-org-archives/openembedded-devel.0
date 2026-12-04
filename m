@@ -1,141 +1,336 @@
-Received: from MA0PR01CU012.outbound.protection.outlook.com (MA0PR01CU012.outbound.protection.outlook.com [40.107.57.67])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2013.1796364990661314902
+Received: from aer-iport-8.cisco.com (aer-iport-8.cisco.com [173.38.203.70])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.2952.1796368665002324359
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 03 Dec 2026 22:16:31 -0800
+ Thu, 03 Dec 2026 23:17:45 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@bmwtechworks.in header.s=selector1 header.b=TbiEz/2o;
- spf=pass (domain: bmwtechworks.in, ip: 40.107.57.67, mailfrom: upstream_ip-sh@bmwtechworks.in)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uXJdTgYhTfmSgCSFlEB1L9I75lhNdqHEQUNI4W9gsHCrJqNUO/uFq5TMZJZ6GmWFx4LqDkEANcOgFxgoQhYp5VqshciAd3JyYLSaCsTa3QwS8XiLaEuRYVrrCcWNsZsxV/LF+OP9IbV2pEGlyXrpa+SZ2PVlQuu+Ipd5Lboc5Uj4aZuRTHUQxx8yMNcsziN4HGsAGvzfobGDGEgXF7uOBhf6D5lCM4tRblflKlN4dC86hKN4xZPcel+KmdjoCojdKaa2S1BWDPNprev5Gmt+6WYIJKHtNddbiRNK+gJytGFxDGidD+lu2bFadtOGv/ovprdTYsc09KcqbGhU7r2iYQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=qNcbsXVjqwI8jI/tIczz42OhElcyPKg35q6G0HD6f9Q=;
- b=t5XO7rJ670HeNY7JEU2P2mP1RdRYow3RSfu9wrAXoG0jhYQPKxieH+y1t0nTomgxO75hMRLcICAPWnnouTViW6q9E0nor0LJKVVw+iEUkfvgZB94ppdl39TTx5BjCKFz0sRCacFUC4912xF4zw/leh7mJw2SqNsLz4yBtxpWa7KKmy3aNQsMKTsC414/x4AzLNwTiiVQPeuc4eu7SHfgi0B2g4O/5oifRXIxnezjcAP6B42P4k2Jk1DHmYEhiOS20LTpnEEfyb25yAoYE6qz06nNjYV4pK40Ez5bux7Bum7K4K2HgOfmQJjTq4HX0i5vyIR2M9IBTLkNyBAKyRdXMQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bmwtechworks.in; dmarc=pass action=none
- header.from=bmwtechworks.in; dkim=pass header.d=bmwtechworks.in; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bmwtechworks.in;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=qNcbsXVjqwI8jI/tIczz42OhElcyPKg35q6G0HD6f9Q=;
- b=TbiEz/2oDWaSkJGFhwbws2irEf2pjDfXGCXU31vvq02DL7rvz94WS/H75DXnzd05QkALp30eq6PkleJhsrv9q3GAx4512vFO2RyExqGGEf/Etnvqv/+5So8WpKh/YJyEPNFo054WG28WKKBexvSMOtlz/JYnbPtQWAOiCo76e/9a2To+GCKkVCtzi51sY838YfJUhShjamIAIGhS/c60ahPOfdwbUvdKGl7M+PphoeJ3spy8e9burGSyu8XO2kTAf+rnWsXLf22oaYUk5cVXtvICmQNMjPVMp27u/ndHGcIvKa9r+uAHhIyoF/WC1Ifuh9MpZ28q6RnyhGpoVNgomg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bmwtechworks.in;
-Received: from MAUP287MB4780.INDP287.PROD.OUTLOOK.COM (2603:1096:a01:1a3::20)
- by MAYP287MB3689.INDP287.PROD.OUTLOOK.COM (2603:1096:a01:14b::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Fri, 4 Dec
- 2026 06:01:41 +0000
-Received: from MAUP287MB4780.INDP287.PROD.OUTLOOK.COM
- ([fe80::bfdd:13d0:6cd2:f14]) by MAUP287MB4780.INDP287.PROD.OUTLOOK.COM
- ([fe80::bfdd:13d0:6cd2:f14%2]) with mapi id 15.21.0688.011; Fri, 4 Dec 2026
- 06:01:41 +0000
-From: Suresh H A <UpStream_IP-SH@bmwtechworks.in>
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=VOSqogUc;
+ spf=pass (domain: cisco.com, ip: 173.38.203.70, mailfrom: braychur@cisco.com)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=cisco.com; i=@cisco.com; l=9259; q=dns/txt;
+  s=iport01; t=1796368665; x=1797578265;
+  h=from:to:subject:date:message-id:in-reply-to:references:
+   mime-version:content-transfer-encoding;
+  bh=S+P+GsvUjugJ93TiliEiijzLQOzBG97YI/wiBeUr0nQ=;
+  b=VOSqogUcg2DkeFR72dJTtcQ3U1MW4c0GWGx7YoDAoz8GqttNkc8NSfFc
+   9EFipL3qqQKub4MqNJT3GKVbafQrrQgcLAoa2w4aqG7l1wQZ1SNevvv+F
+   fgb48dLYR3Ii8d9UrNh39jrWJnvFDVVT12wqgCF2B9pJQAaqCmLbkdcGB
+   u882ODWhUOwDynIBrcgRCpruuSrvDxkVWVppvKw4r5AMogQuGXu8ONylm
+   IwKp6wO1de/hhvdMPO0V//fng6QyMujqBA5BbBxs6hnf+VBk04QAi7oj5
+   NjA7ZOppvrElRbVweHJTriIeSh1facR0M44xakTF+KgzLh+QvqeOCDkK5
+   g==;
+X-CSE-ConnectionGUID: 6DVi9ABSRt6ruhNFznKr/g==
+X-CSE-MsgGUID: v8GOQYyyTqGAzCWWCOwS5A==
+X-IPAS-Result: =?us-ascii?q?A0AcAAC0ZxJr/85K/pBaHAEBAQEBAQcBARIBAQQEAQGBf?=
+ =?us-ascii?q?AcBAQsBglZ1YUJJjHSHOIIhA4ETilMQkjSBfg8BAQEPRA0EAQGEP0YCjiQCJ?=
+ =?us-ascii?q?jQJDgECBAMCAwEBAQEBAQEBAQEBAQoBAQUBAQECAQcFgQ4Thk8NkBIBAgEDM?=
+ =?us-ascii?q?gEYAT0cAwECLyALIwgQCYMCAYI6AzcCARG5BoIsgQGDKQE/AkNQ2EwNcoFoA?=
+ =?us-ascii?q?QsUAYE4AYVBgwCFJ10YAYR+JxuBSUSBFYJ0doEFgRpCAQGBOIZuBIMugVSNE?=
+ =?us-ascii?q?QKBSIlVSIEeA1ksAVUTDQoLBwWBaAM1EioVbjIdgSM7F4EHGwYFgRyBHoESg?=
+ =?us-ascii?q?QNbgSsmXiGBBoF2AoJRggACAUZBDgdFUwklQxJHJCIIEgkBExosCoEaNTwJJ?=
+ =?us-ascii?q?j8VDGcLGgVhCAINDHI5EDAcJC8FFyY8GweBDCcdGxcOAigGFSELgQsaBQc0G?=
+ =?us-ascii?q?A1IESw3FRkEPm4HlHqDHwEVRCETASUFAS9sGTgMDCCTP5I+oCBxhC2MJY8/h?=
+ =?us-ascii?q?XwaM4QEgVeSQ5JVC5h9jguEC5FhGANNhGuBaDyBRwsHTSMVgyIJShkPjisOC?=
+ =?us-ascii?q?4NggX+DZcgpJDUCCTIBAQcCBw4DC4FokAGBfwEB?=
+IronPort-Data: A9a23:pq5PX6sHD3MtaGOSAbaJ4MPK1OfnVAFfMUV32f8akzHdYApBsoF/q
+ tZmKW/Sa6qPN2L8ct5yPY/kp05Q6JCByNJmSwBprHo9ECgUgMeUXt7xwmUckM+xwmwvaGo9s
+ q3yv/GZdJhcokf0/0nrb/656ykmiMlkf5KkYMbcICd9WAR4fykojBNnioYRj5Vh6TSDK1vlV
+ eja/YuFaTdJ5xYuajhKsvjb9Es21BjPkGpwUmIWNKgjUGD2zxH5PLpHTYmtIn3xRJVjH+LSb
+ 47r0LGj82rFyAwmA9Wjn6yTWhVirmn6ZFXmZtJ+AsBOszAazsAA+v9T2Mk0NS+7vw60c+VZk
+ 72hg3AfpTABZcUgkMxFO/VR/roX0aduoNcrKlDn2SCfItGvn3bEm51T4E8K0YIwpMpJADBn3
+ 8ciNG4XcxClqfCw46j8Rbw57igjBJGD0II3s3x6iDWcBvE8TNWbHuPB5MRT23E7gcUm8fT2P
+ pZFL2AyMFKfP1sVYgl/5JEWxI9EglH1aTRJo1KIv4I84nPYy0p6172F3N/9JIXbFJ0ExBnwS
+ mTu4TTWJSgrJc2j0BWs4FmTucToghimcddHfFG/3rsw6LGJ/UQUEBAQWF6xrPW1h0L7V99BJ
+ kg8/is1sbN081SmSNT4VRC0rHOI+BkGVLJt//YS4QyXj66R6AGDCy1cE3hKaccts4k9QjlCO
+ kK1ou4FzAdH6NW9IU9xPJ/Nxd9uEUD59VM/WBI=
+IronPort-HdrOrdr: A9a23:KU7zlaGs9pdJnnHmpLqExMeALOsnbusQ8zAXPidKOHhom6Oj+f
+ xG8M536fawskdzZJhCo6HkBED/exLhHPdOiOF7V4tKHjOW2ldAR7sM0WKN+VHd8lXFltJ15O
+ NHb7V0DsH2ABxRiMb35xT9LvMbqeP3l5xBQYzlvg5QpcYAUdAH0ztE
+X-Talos-CUID: 9a23:kSpatGAjlu9ONef6E3dLyk9FM+oeSGGD1mrQBWGqD0VzD7LAHA==
+X-Talos-MUID: =?us-ascii?q?9a23=3AzTwa+AwNTjB1wGaGJGWkQSoni9WaqLr+J2c0oIQ?=
+ =?us-ascii?q?Xh9CrHD5bBAi2qyuMH6Zyfw=3D=3D?=
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-AV: E=Sophos;i="6.29,78,1794873600"; 
+   d="scan'208";a="61990927"
+Received: from aer-l-core-05.cisco.com ([144.254.74.206])
+  by aer-iport-8.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 04 Dec 2026 07:17:43 +0000
+Received: from sjc-ads-22316.cisco.com (sjc-ads-22316.cisco.com [171.70.24.48])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aer-l-core-05.cisco.com (Postfix) with ESMTPS id AFF3A1800020B
+	for <openembedded-devel@lists.openembedded.org>; Fri,  4 Dec 2026 07:17:42 +0000 (GMT)
+Received: by sjc-ads-22316.cisco.com (Postfix, from userid 1893719)
+	id 61513CC1289; Thu,  3 Dec 2026 23:17:41 -0800 (PST)
+From: Bansi Raychura <braychur@cisco.com>
 To: openembedded-devel@lists.openembedded.org
-CC: Suresh H A <UpStream_IP-SH@bmwtechworks.in>
-Subject: [poky][scarthgap][PATCH] curl: mark CVE-2026-80231 as not applicable
-Date: Fri,  4 Dec 2026 11:31:33 +0530
-Message-ID: <20261204060133.42098-1-UpStream_IP-SH@bmwtechworks.in>
-X-Mailer: git-send-email 2.43.0
-X-ClientProxiedBy: PN2PR01CA0091.INDPRD01.PROD.OUTLOOK.COM
- (2603:1096:c01:27::6) To MAUP287MB4780.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1a3::20)
-Return-Path: UpStream_IP-SH@bmwtechworks.in
+Subject: [meta-python][wrynose][PATCH 2/2] python3-gunicorn: fix CVE-2026-134821
+Date: Thu,  3 Dec 2026 23:17:40 -0800
+Message-Id: <20261204071740.1640834-2-braychur@cisco.com>
+X-Mailer: git-send-email 2.35.6
+In-Reply-To: <20261204071740.1640834-1-braychur@cisco.com>
+References: <20261204071740.1640834-1-braychur@cisco.com>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MAUP287MB4780:EE_|MAYP287MB3689:EE_
-X-MS-Office365-Filtering-Correlation-Id: c4a63cb5-ff45-40c4-a751-08df51cc1104
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|52116014|55112099003|18002099003|38350700014|10067099003|56012099006|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261022075727099003|261021123027099003|261026121527099003|261026130827099003|261021133027099003|261021135927099003|261026140227099003|261026135527099003|261022113327099003|261021130227099003|261022115727099003|261009223027099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: 1uLiEGBBkdE0O+/BBKhIAgBb3RFrbSdXhw/NrBZkXKENow2eY38zLFWq3TTzjTdC5yayPPgRFCNEm9g+fLBfjCBNVVuQvEElOPXUjJTe6pY8Rtol4QVXkDIwC925AdYHoT9vOCIOEnmyWcJ6L7jsnbHPkrtbj+SwSTQwEx3K94iKqKKDfgeR/CowxPyIxthG4hf56R1eua3CeoNSjPpQMMDdVQ34TE30sBQkL+bD53FgPLVGR8+VjgM4PP0FFntOb5eJEtb4ehvMpu9CtHmcWPGsc8CDREQW7ZzKiS+NvI+KzLMrYWbrUxUC/Co9Ck8rtVR63ocbdrQ1NnVKIu5054c3+7dOqqsv1RtPYx65XZkOBDBQ1EPoWoqciodDWJO01mzoMpP5tzvjqSMxBzwTXoZmSXvhcdjugcCodF0Pm2TWSYJpWdj2hKHzLPpwnPqNnq/HM8jHUNvTppJ/mVETpLF+O8ZkUlqqkvSQ1mMdvr4ixnmRlOZ3ErkHFVU7mJiaCvjJ3LttpXx1zkfh98lCwe/zrui0zkeQF8al4xZTuZbBPUVacMr8hpIonN/2bQDGRi1UpyGCfIX2c6ujDyEOa6/tTOutmNz0oP725a6YZKWzoh2DHaCThUT4597r49VKKVs2ABwzSHGKLanY3zzAmk0/j5chRTsTQL0pWmflo3h6WYyZpBrGLgAHkSNvgeN1nVtumIc3ndXDzTpu/WM72byhzC7LFdx9+arewi9/bns=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MAUP287MB4780.INDP287.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(52116014)(55112099003)(18002099003)(38350700014)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261021123027099003)(261026121527099003)(261026130827099003)(261021133027099003)(261021135927099003)(261026140227099003)(261026135527099003)(261022113327099003)(261021130227099003)(261022115727099003)(261009223027099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?sQrPTJ8lOJchsRnjGS6Nt++WYsjTLAON50jJqbeu8Vb+Jjid/N37qfWTCUNk?=
- =?us-ascii?Q?F2IPerzQ5ke8N1AQIP5Up08PDggLPh9EEJfP/DjTgCNHO+mG7oYYx1F4LXzx?=
- =?us-ascii?Q?bnW5/GeOVdoMI23eJfufRDxyuH6h1U2224SifSxLJTsH1zgjdWck1nmNnBxh?=
- =?us-ascii?Q?siYxdL3Ym9GD67DR9N4ypsb6cyfdR2n9cTtuXH8UJysukmP+NBzhrz0tZmUX?=
- =?us-ascii?Q?GcHMtq4ACo2xnGc4X5MO+ShyulFSpDvkwSMhcs9sks4YbXKwUP4u1TkNQjOW?=
- =?us-ascii?Q?ruydI5IR72FqsAARcMy68mLtRyfjARjvegqkiLSszxbisBtJrDwk3o374CO3?=
- =?us-ascii?Q?SoU0RO2qYu1sTstWaQ/fH+GLg2RDKnxYsDK7rkAbdAG/PJp2nVKI0bro/Hs7?=
- =?us-ascii?Q?bGEx9piEMdAYGYk2861h6tXCk2iFZosjWwWOY/AFNvAaTav8f6mIuEr+uiDl?=
- =?us-ascii?Q?vFD3zaxvrfJr/fAFxd7fNixGv+H+HJyLQBmTTIHDZ5CBUxnpb6qzm0e/BvDM?=
- =?us-ascii?Q?oMDialyYHzUtiphzZqfYj/3c/U5eQCaHAHau0IVHWx3e7L/OihJanNpuPsTK?=
- =?us-ascii?Q?8WpehF/Dc/8jowTNcvsmCoXoX0/Liu4L8pmmalcxybk03TGKPLLnCii8CNCR?=
- =?us-ascii?Q?Nc7XhdlVly/A5KHgXjVwSmcNjCvitmEOuQZECma9KwIRMPGolBLUw/m1/BDN?=
- =?us-ascii?Q?MJKT8AGxjNcHgGU1eh0vHLV8e3DbXIlmnq5byVGzb7jlnti4pLlLa+YyodsU?=
- =?us-ascii?Q?Ejr7YAu20ziDBW7Yi3BINhaZWeKcTPNv8WwOSC3M9yBQfUXk0/QeRQ+EU0SS?=
- =?us-ascii?Q?T7Z/kSAdYuaSw29Qjn/jOHjVfXCLP2KFiyt7+UmcBr2hzT8otXdqAYaowsJ/?=
- =?us-ascii?Q?lO7vEaiQaonzuXYX/6AtqYsQii70mQcJF3yHx5CU2QRs/XsRikQnPpqumVZS?=
- =?us-ascii?Q?aKfcf/KNoWpox19frP4l+rPhm1GlcmsNtrXR4YwxB9UnieZAuIQIosMYf9Gd?=
- =?us-ascii?Q?LWuSJyKLpQ0pXQsqONEa19MNobbDax7Qgmmx2D+KRyrrAvFnvoRr0OY9If6Y?=
- =?us-ascii?Q?8O1HODrMNvDwWOTPts7MK/p5/MbtsQAUfVxgzhUUnhIHzLJY0XgVoaY72M6i?=
- =?us-ascii?Q?Be7knAEO9eqz1EUUxGfp3jO7VIup3/0ZMNcNDgfcCJg8iEGxJelKusM1EfaU?=
- =?us-ascii?Q?qIG3hrNEV1kxg6ZImqn6cPpzUNrWhPw2nlnn+Pbv0qCgbMslL/+9VD4a0aJO?=
- =?us-ascii?Q?wk5lnvWZrB4Fh5D8QtCdNsJozrqIQlw0vjYO5ejvJ8Eg9kOf513tWu0dk3K4?=
- =?us-ascii?Q?9aJRK8NyPFrnWk7QAD49Ph1ME7iL57zr9Vm70zP/j0zlEqaUYo5GPTeJZe3j?=
- =?us-ascii?Q?/Zy2crkUkvRlE98V9yR+HJZSO5BhTRyu/nBKHK9SYptjhcQ7nJ2wbr0d0R1R?=
- =?us-ascii?Q?fMKFVizrHX0v8EVCvMgwqW0KT/m9nMPOD18ZwzhemTNfZZtyblbj8vnWe0mV?=
- =?us-ascii?Q?o/nemkw6CYbH7J4vVGobIFSmbYBwYDBl+Ykrm/AAkA3E7SMQ6AB9UT/iARY0?=
- =?us-ascii?Q?JnsTfzxmQlrcu/VzjyXDZuefBa/d0C1E6xYjC04J0qfNf9g6menLG/TuANfu?=
- =?us-ascii?Q?u5snJE7iJXFDCvjanQCejrBSHIuUtCaX5lnWh6juE465leaEZRAfpAfTOy27?=
- =?us-ascii?Q?AT5Fu0qL5lyAHcwkS2LZXzKglxwm78C4bo09epMXXXiGMkdKz6Kwbm74nKCv?=
- =?us-ascii?Q?3tFv5NebpK5t+1MVJW6qpkhdLWsvHOQ=3D?=
-X-OriginatorOrg: bmwtechworks.in
-X-MS-Exchange-CrossTenant-Network-Message-Id: c4a63cb5-ff45-40c4-a751-08df51cc1104
-X-MS-Exchange-CrossTenant-AuthSource: MAUP287MB4780.INDP287.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 06:01:41.1887
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 970fa6fd-1031-4cc6-8c56-488f3c61cd05
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: QZ/GiJtEdVeh+lKgD0Cc3p2ZzjjmYheSJIB6gCP5U+Fq/iSDThOx3KSYl7SVj2WXU2kZ1Zy3meHSU7hmOuA5AKXH+JPV/B6Sjau04njX+WI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MAYP287MB3689
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-22316.cisco.com [171.70.24.48];TLSv1.3;TLS_AES_256_GCM_SHA384;256
+X-Outbound-SMTP-Client: 171.70.24.48, sjc-ads-22316.cisco.com
+X-Outbound-Node: aer-l-core-05.cisco.com
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 07:08:31 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134010
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 07:17:51 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134011
 Content-Type: text/plain; charset="utf-8"
 
-CVE-2026-80231 describes an issue in libcurl where HTTPS
-connections may be incorrectly reused when different Native CA
-Store settings (CURLSSLOPT_NATIVE_CA) are used.
+Backport the Gunicorn 27.0.0 fixes for CVE-2026-134821 to 25.3.0.
+The upstream fixes are in [1] and the public CVE record is in
+[2]. The embedded patches preserve individual commit provenance.
 
-The vulnerability is specific to Windows and macOS platforms that
-utilize the native certificate store. Linux-based Yocto targets use
-OpenSSL/GnuTLS certificate stores and do not exercise the affected
-code path.
+The python3-gunicorn package built successfully with this patch, and
+its ptest suite passed.
 
-Signed-off-by: Suresh H A <UpStream_IP-SH@bmwtechworks.in>
+[1] https://github.com/benoitc/gunicorn/commit/3007d5240e55190f85fff7180168d5aaa8377f30
+[2] https://nvd.nist.gov/vuln/detail/CVE-2026-134821
+
+Signed-off-by: Bansi Raychura <braychur@cisco.com>
 ---
- meta/recipes-support/curl/curl_8.7.1.bb | 1 +
- 1 file changed, 1 insertion(+)
+ .../python3-gunicorn/CVE-2026-134821.patch    | 217 ++++++++++++++++++
+ .../python/python3-gunicorn_25.3.0.bb         |   1 +
+ 2 files changed, 218 insertions(+)
+ create mode 100644 meta-python/recipes-devtools/python/python3-gunicorn/CVE-2026-134821.patch
 
-diff --git a/meta/recipes-support/curl/curl_8.7.1.bb b/meta/recipes-support=
-/curl/curl_8.7.1.bb
-index 4f6ffbbed5..945588c25f 100644
---- a/meta/recipes-support/curl/curl_8.7.1.bb
-+++ b/meta/recipes-support/curl/curl_8.7.1.bb
-@@ -72,6 +72,7 @@ CVE_STATUS[CVE-2026-9547] =3D "not-applicable-config: vul=
-nerable libssh backend is
- CVE_STATUS[CVE-2026-82209] =3D "not-applicable-config: public suffix list =
-support is disabled by the recipe with --without-libpsl"
- CVE_STATUS[CVE-2026-12064] =3D "${@bb.utils.contains('PACKAGECONFIG', 'lib=
-ssh2', 'unpatched', 'not-applicable-config: SCP/SFTP support is not enabled=
- in PACKAGECONFIG', d)}"
- CVE_STATUS[CVE-2026-19931] =3D "${@bb.utils.contains('PACKAGECONFIG', 'krb=
-5 negotiate-auth', 'unpatched', 'not-applicable-config: GSS-API Negotiate i=
-s disabled', d)}"
-+CVE_STATUS[CVE-2026-80231] =3D "not-applicable-platform: Affects only Wind=
-ows and macOS systems using libcurl Native CA Store (CURLSSLOPT_NATIVE_CA).=
- Linux/Yocto targets use OpenSSL/GnuTLS certificate stores and do not exerc=
-ise the vulnerable code path"
-=20
- inherit autotools pkgconfig binconfig multilib_header ptest
-=20
---=20
-2.43.0
+diff --git a/meta-python/recipes-devtools/python/python3-gunicorn/CVE-2026-134821.patch b/meta-python/recipes-devtools/python/python3-gunicorn/CVE-2026-134821.patch
+new file mode 100644
+index 0000000000..70e952c982
+--- /dev/null
++++ b/meta-python/recipes-devtools/python/python3-gunicorn/CVE-2026-134821.patch
+@@ -0,0 +1,217 @@
++From 0c7614b60a153bf0a4f400b419191dddc1d69e1e Mon Sep 17 00:00:00 2001
++From: Benoit Chesneau <bchesneau@gmail.com>
++Date: Sat, 7 Nov 2026 19:17:21 +0100
++Subject: [PATCH] asgi: bound lines that never get their CRLF
++
++PythonProtocol buffered a request line, header, chunk-size line or trailer
++until a CRLF arrived, with no limit, and rescanned the whole buffer on every
++read. Apply the request limits before the terminator, scan only new bytes,
++and count trailer lines against limit_request_fields.
++
++CVE: CVE-2026-134821
++Upstream-Status: Backport [https://github.com/benoitc/gunicorn/commit/3007d5240e55190f85fff7180168d5aaa8377f30]
++
++Backport Changes:
++- Check configured and disabled-limit fallback bounds with raw requests;
++  retain upstream trailer-count and split-read regression cases.
++- Insert the bounds constants after the exception declarations because
++  25.3.0 lacks the newer request-target constant. Preserve the same
++  two blank lines before the parser class, adding one separator line
++  relative to the upstream diff.
++
++Signed-off-by: Bansi Raychura <braychur@cisco.com>
++---
++ gunicorn/asgi/parser.py              | 52 +++++++++++++++++++++++++---
++ tests/test_asgi_parser_validation.py | 51 +++++++++++++++++++++++++++
++ 2 files changed, 98 insertions(+), 5 deletions(-)
++
++diff --git a/gunicorn/asgi/parser.py b/gunicorn/asgi/parser.py
++index ed0ff4c..ed0744f 100644
++--- a/gunicorn/asgi/parser.py
+++++ b/gunicorn/asgi/parser.py
++@@ -94,6 +94,13 @@ class ChunkMissingTerminator(ParseError):
++     """Chunk data not followed by the required CRLF per RFC 9112."""
++ 
++ 
+++# Bounds used while waiting for a line terminator when the matching limit is
+++# 0 (unlimited): the same values the WSGI parser and the C parser fall back to.
+++MAX_UNLIMITED_REQUEST_LINE = 1024 * 1024
+++DEFAULT_MAX_FIELD_LINE = 8190
+++DEFAULT_MAX_FIELDS = 32768
+++
+++
++ class PythonProtocol:
++     """Callback-based HTTP/1.1 parser (pure Python fallback).
++ 
++@@ -119,7 +126,7 @@ class PythonProtocol:
++         '_chunk_state', '_chunk_size', '_chunk_remaining',
++         '_limit_request_line', '_limit_request_fields', '_limit_request_field_size',
++         '_permit_unconventional_http_method', '_permit_unconventional_http_version',
++-        '_header_count',
+++        '_header_count', '_scan_from',
++         '_proxy_protocol', '_proxy_protocol_info', '_proxy_protocol_done',
++     )
++ 
++@@ -152,6 +159,7 @@ class PythonProtocol:
++         self._permit_unconventional_http_method = permit_unconventional_http_method
++         self._permit_unconventional_http_version = permit_unconventional_http_version
++         self._header_count = 0
+++        self._scan_from = 0
++ 
++         # Proxy protocol
++         self._proxy_protocol = proxy_protocol
++@@ -236,6 +244,7 @@ class PythonProtocol:
++         self._chunk_size = 0
++         self._chunk_remaining = 0
++         self._header_count = 0
+++        self._scan_from = 0
++ 
++     def finish(self):
++         """Mark parsing complete for EOF handling.
++@@ -434,9 +443,31 @@ class PythonProtocol:
++         self._state = 'request_line'
++         return True
++ 
+++    def _find_line(self, limit, error):
+++        """Return the index of the next CRLF in the buffer, or -1.
+++
+++        Only bytes not scanned on a previous call are scanned again, and a
+++        buffer that can no longer hold a line of at most ``limit`` bytes
+++        raises ``error`` instead of growing until a terminator arrives.
+++        """
+++        idx = self._buffer.find(b'\r\n', self._scan_from)
+++        if idx == -1:
+++            if len(self._buffer) > limit + 1:
+++                raise error
+++            # keep a trailing CR: it may be the start of the terminator
+++            self._scan_from = max(len(self._buffer) - 1, 0)
+++            return -1
+++        self._scan_from = 0
+++        return idx
+++
+++    def _line_limit(self):
+++        return self._limit_request_field_size or DEFAULT_MAX_FIELD_LINE
+++
++     def _parse_request_line(self):
++         """Parse request line, return True if complete."""
++-        idx = self._buffer.find(b'\r\n')
+++        idx = self._find_line(
+++            self._limit_request_line or MAX_UNLIMITED_REQUEST_LINE,
+++            LimitRequestLine("Request line is too large"))
++         if idx == -1:
++             return False
++ 
++@@ -490,7 +521,9 @@ class PythonProtocol:
++     def _parse_headers(self):
++         """Parse headers, return True if headers are complete."""
++         while True:
++-            idx = self._buffer.find(b'\r\n')
+++            idx = self._find_line(
+++                self._line_limit(),
+++                LimitRequestHeaders("Request header field is too large"))
++             if idx == -1:
++                 return False
++ 
++@@ -678,7 +711,9 @@ class PythonProtocol:
++         while self._buffer:
++             if self._chunk_state == 'size':
++                 # Looking for chunk size line
++-                idx = self._buffer.find(b'\r\n')
+++                idx = self._find_line(
+++                    self._line_limit(),
+++                    InvalidChunkSize("chunk size line has no terminator"))
++                 if idx == -1:
++                     return False
++ 
++@@ -750,7 +785,9 @@ class PythonProtocol:
++ 
++             elif self._chunk_state == 'trailer':
++                 # Skip trailer headers
++-                idx = self._buffer.find(b'\r\n')
+++                idx = self._find_line(
+++                    self._line_limit(),
+++                    LimitRequestHeaders("Request trailer field is too large"))
++                 if idx == -1:
++                     return False
++ 
++@@ -765,6 +802,11 @@ class PythonProtocol:
++                         self._on_message_complete()
++                     return True
++ 
+++                # Trailer lines count against the same field limit as headers.
+++                self._header_count += 1
+++                if self._header_count > (self._limit_request_fields or DEFAULT_MAX_FIELDS):
+++                    raise LimitRequestHeaders("Too many trailer fields")
+++
++         return False
++ 
++     def _is_valid_method(self, method):
++diff --git a/tests/test_asgi_parser_validation.py b/tests/test_asgi_parser_validation.py
++index 912aced..b3f2f06 100644
++--- a/tests/test_asgi_parser_validation.py
+++++ b/tests/test_asgi_parser_validation.py
++@@ -15,6 +15,7 @@ from gunicorn.asgi.parser import (
++     InvalidHeader,
++     InvalidHeaderName,
++     InvalidChunkSize,
+++    LimitRequestHeaders,
++     ChunkMissingTerminator,
++     UnsupportedTransferCoding,
++     ParseError,
++@@ -529,3 +530,53 @@ class TestHeaderNameWhitespace:
++                 b" Content-Length: 10\r\n"
++                 b"\r\n"
++             )
+++
+++
+++@pytest.mark.parametrize("limit", [0, 32])
+++@pytest.mark.parametrize("kind, fallback, error_name", [
+++    ("request", 1_048_576, "LimitRequestLine"),
+++    ("header", 8190, "LimitRequestHeaders"),
+++    ("chunk-size", 8190, "InvalidChunkSize"),
+++    ("trailer", 8190, "LimitRequestHeaders"),
+++])
+++def test_unterminated_lines_rejected_from_request(limit, kind, fallback, error_name):
+++    from gunicorn.asgi import parser as parser_module
+++
+++    parser = PythonProtocol(limit_request_line=limit, limit_request_field_size=limit)
+++    chunked = (
+++        b"POST / HTTP/1.1\r\n"
+++        b"Transfer-Encoding: chunked\r\n\r\n"
+++    )
+++    if kind == "request":
+++        prefix, line = b"", b"G"
+++    elif kind == "header":
+++        prefix, line = b"GET / HTTP/1.1\r\n", b"X:"
+++    elif kind == "chunk-size":
+++        prefix, line = chunked, b"a"
+++    else:
+++        prefix, line = chunked + b"0\r\n", b"X:"
+++
+++    bound = limit or fallback
+++    parser.feed(prefix + line + b"a" * (bound + 1 - len(line)))
+++    assert not parser.is_complete
+++    with pytest.raises(getattr(parser_module, error_name)):
+++        parser.feed(b"a")
+++
+++
+++
+++class TestUnterminatedLineBounds:
+++    def test_trailer_count(self):
+++        parser = PythonProtocol(limit_request_fields=10)
+++        parser.feed(b"POST / HTTP/1.1\r\nHost: a\r\n"
+++                    b"Transfer-Encoding: chunked\r\n\r\n0\r\n")
+++        with pytest.raises(LimitRequestHeaders):
+++            for _ in range(20):
+++                parser.feed(b"X: 1\r\n")
+++
+++    def test_line_split_across_feeds(self):
+++        """A terminator split between two reads is still found."""
+++        done = []
+++        parser = PythonProtocol(on_message_complete=lambda: done.append(1))
+++        for byte in b"GET / HTTP/1.1\r\nHost: a\r\n\r\n":
+++            parser.feed(bytes([byte]))
+++        assert done == [1]
++-- 
++2.35.6
++
+diff --git a/meta-python/recipes-devtools/python/python3-gunicorn_25.3.0.bb b/meta-python/recipes-devtools/python/python3-gunicorn_25.3.0.bb
+index 39ef057e1b..4bd067932c 100644
+--- a/meta-python/recipes-devtools/python/python3-gunicorn_25.3.0.bb
++++ b/meta-python/recipes-devtools/python/python3-gunicorn_25.3.0.bb
+@@ -15,6 +15,7 @@ SRC_URI += " \
+ 	file://CVE-2026-134820_p2.patch \
+ 	file://CVE-2026-134820_p3.patch \
+ 	file://CVE-2026-134820_p4.patch \
++	file://CVE-2026-134821.patch \
+ "
+ 
+ # python-misc for wsgiref
+-- 
+2.35.6
 
