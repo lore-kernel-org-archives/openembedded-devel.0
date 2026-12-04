@@ -1,180 +1,139 @@
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.4224.1796376381815793349
+Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4356.1796376384423081655
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 04 Dec 2026 01:26:21 -0800
+ Fri, 04 Dec 2026 01:26:24 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=F1k5EukB;
- spf=pass (domain: gmail.com, ip: 209.85.216.48, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b567ae3c66so390982a91.0
-        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 01:26:21 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=0tGGVdwZ;
+ spf=pass (domain: gmail.com, ip: 209.85.210.178, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so505929b3a.3
+        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 01:26:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796376381; x=1796981181; darn=lists.openembedded.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rnTjvP/14e3XxmEtAS0+Q16zJsV9Nz9wi9rzYpom8SI=;
-        b=F1k5EukBr1WIv224eLUMmbVOWVYMkifGuNv+Z1jwBZDCyrh/GAkVHk5XRFNZq5r64h
-         tfaZEJoCugNo5FibDvblE9JY9P/xdm2eAEaycqywPBH3iyKpvyzCgymQYFiC5kCJQGzg
-         5fqZiWb2GumCDDbqFfQHYuADBkUzHAzY7HUH47ojfVZWZhgDx+gEKIo97OrpJPSyYGSw
-         N7lIbZnpQbtHFGKIJWaOXexFygtcjFj/LPIj8koQbzZjSKUcTGuWisUDDneekuMBwY7o
-         IMlzhmp7N+EQLQIlA2bq3PkoOnC3S/Q2kifAaxKzKNuRArujcBP66hyxnZPJkWsrKDZX
-         CSmA==
+        d=gmail.com; s=20260707; t=1796376384; x=1796981184; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bpWin8VulUNY78feEcrRnpxMSmhL00U06R4JgtzKHSA=;
+        b=0tGGVdwZ99aBkR/NKfXtmeWWPXOZBCMchyeLrDvPorOnoOR70ukzyozmT2Ubiw45Qs
+         fh+1yBrIIOoLTs0RVE7OHtYs4hRGtjkaCvgLiH9f6Bqdw4GwXupJ/jh8x52vu/fruhrz
+         CSuEaMX9g5XRZn6dlEhK9sSOJbBEvLuIUChRNsbOXsfwc7ZhOiLg+crfWmKNYtGpR5U8
+         QGok/LwOhsxJEY/PmZOLKTQ3gpQrnSA9eZ7Lhgw0IWEQz5g9+yXbYzB1s7H8AQtWo2FH
+         KKZRdBpbWRV+335NnnNzxxrisl8yqtYwVA+MKWSZ/q805uJEoSO8SG713pCnfOmQek+5
+         WWTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796376381; x=1796981181;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rnTjvP/14e3XxmEtAS0+Q16zJsV9Nz9wi9rzYpom8SI=;
-        b=oYSA1FZiGT43bVDniygzV9ykbc+/wUG36KmI8ZS6Ud9Xvb7Aceaony/QfXfOE3ogAg
-         qCW6CgC5w2/uRcDPQgcg2gNkl1HK4IK3F1ypeYX4H8kFSlrFG5SQ9a14Wjn7AzRSAo6F
-         omfHowqbVZOgtieaJ6PFgTGF1FTn653dmrRp7BJefxXMKQE+rCnHIxjMfA1JvdVysrUn
-         SwB+D1hx8sIfQDHl79c1pUSwSkaeEOzjXrl3raEqQaol/0o+PEQTr981dyviPv2/qzqn
-         ZfdTKQ4RO1eBLCPaQqTDl7dYVTIW1lCox9kQ/iBPv+jsk3alZvzqJb1OglPseEjru5Bh
-         i1fA==
-X-Gm-Message-State: APuU4Z/6SPVHgpB2FORJcHJyAuahUnGyQj20rfa2DkmjAFIzucksUXL+
-	SEDfamwRVJJ47FgnO31USnXwGm2BQE/I92RTjpTgBzMA0H1oqZpePqczKHd3OQ9Z
-X-Gm-Gg: AZFdTZcFfs7Q7DU7JNNWs73tX1RVaEyGw3p0Yu/6fi80/hPiW3h1nA7HWm5WEkfi9dd
-	aOjhUTDmGVl1yXair4rR/gjca/g4DqVBZw+smDoG/TT8VpUsyllHfhl546kTLAzak/4FXN+ZDrj
-	eSK1DUkT+FCcwhyiOAgrzDnp0QZnVf577/0Rt5rrwcaHWaQOLKFXQt9AAx0T0srRCGoIcgl3WUk
-	WrJBJkvrWX/TL0/J8XMnV9/mvNN4sfyu/uHWkAP8myrWgGUTLHcBdNKLsnxf/LgBy76a+aPoUmk
-	iDVh0b5PTv2xOPJf+dZs9fbEG+pt7kkjP4SW/tqbyDbTcqrS6xWEEuI3DTLk85zg9wm47My8d8d
-	9SwMFO98l9xeM6LlWiqyta8ZIP2IJFrKmUtJu2WplTafUUEWAJdQttTUltwG67ttfdSv129Ps6n
-	2UURkcc7+kXqkyYciAzt9p7X5sSST+uWzIhS01G50+Mhmx5ylaMjvY1n1f8FvLaqbZoBB7L1hxz
-	JnGc2YPzeSZEHhECnlNqzjvXS8NXPR4nS0m54KK2fykv5AscNOMPnlZgN5p4JaBg+1/Uu3CxJ+a
-	lk1592xtfG9qtd0LrVeC0dUcXNJ9SYCNgV4RQXEunWXR+xt2E09IBpe6Y3u3XSRSHcU6eBa5kV1
-	6oNUhs97kv0zZO/AbpWbCKA==
-X-Received: by 2002:a17:90b:1d45:b0:3a8:495b:d64b with SMTP id 98e67ed59e1d1-3b5e054c21emr1271056a91.4.1796376381065;
-        Fri, 04 Dec 2026 01:26:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796376384; x=1796981184;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bpWin8VulUNY78feEcrRnpxMSmhL00U06R4JgtzKHSA=;
+        b=JwEK3DmGRrcWUQyKaipUGmPE4V56a+7BrUYNbK4a7yx45KZIeO/Pq2JyRQprPfYfzI
+         YOXfX4/AEUt9Tz7ht19xTEENohXu/kdQaX7q25AuuSX9OE5OOfZkDw9EhmH49NFb9Lok
+         tRH+xREy919rEIg/n60rkJciMS5fSmVkNnGuuuztl850CoCt52Ma2ooY1ZgGD+7XR0hD
+         SlwYYKYWRy5sXM73nu7xCzlqkIwjTViA1yav8lDlPT25FWzb9so5MgGduZxV8Adntzk+
+         MFHwCrVZCUOubAAX+d5J+J0a52fjE4+8xv0ieachnJ8/6TDmaN2f3KfikEI1Ae9fpFHt
+         hJ1g==
+X-Gm-Message-State: APuU4Z+YU7DwmjaX5bT5obVlnKYmdXv5hrNTT9pDRl+oAhtlaZ9zE7zM
+	BJNHejKNol5LjC1Lpm1MLWgP8veWNERYN4abKQG8DFyRm6EUo/vdAK/7PoTKM7wl
+X-Gm-Gg: AZFdTZdSaKQhBPVZ13gMpei6XiPHeAdp3c9Zp2N0M0QTgzOgKqtX+5kqbBPba0/5YsU
+	jO0oxsW82gMcLs9RJ5b+6WCldumuYggk47p4leHNPWPCdIVDQPDTjReaBACrqdOSwktZoJpE76S
+	m/nHoTOjiUz8ApOLpnOrOGtVeFRjEU+Y+uw6mLfaJPGaqBtcDKWKyE8P0hbvjnyv5DLgVHxtwmh
+	dIziwdNq2LR2B6PtfvQSOJSVaEjhXwQLGIDLyAvB0xTxtqAasdNHdy+XPqe5zq5ZoBSm5/zdxGE
+	QUXykDsNb1HbAo7CJoMsQc8GIYpgHd1wEF58of8HxyJ/9rtDJUKK7tWZOxbWxqiAvuWjjbalRRY
+	U2NWEODdqORTOPWPMjX1IiInCZWqy4aUTXCqmLSAty1QQh3jHkOZh+08N9WqLbY3b0yyGM2P8cN
+	PDF/TXy/bDDkzvyNfbBTI3OjPBpd82/DdgGAy45ijYoUd8mEv2344D3fYzKbGsoQnhVri8Q9ZYn
+	ZQlM6tDrk2VY4dGLmsxC5Dg73b4rsdH9o/tVW2SEuBTKwLnXQc9GFLAnfIN2q71wLcBHiRN+r6y
+	UX5/4eB7KRLTg6EPEOCGxymUHPhBJllK8YgF/p/SZ60fy/UrXv8I9s/+MJEC6slcw7ztu2fB9Sk
+	EJ/dHJRxuhXruFeAPxO+HTg==
+X-Received: by 2002:a17:90b:1d45:b0:3b3:9ce9:f747 with SMTP id 98e67ed59e1d1-3b5e065393emr1177389a91.19.1796376383637;
+        Fri, 04 Dec 2026 01:26:23 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm8472029a91.12.2026.12.04.01.26.18
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm8472029a91.12.2026.12.04.01.26.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:26:20 -0800 (PST)
+        Fri, 04 Dec 2026 01:26:23 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Jason Schonberg <schonm@gmail.com>,
-	Khem Raj <khem.raj@oss.qualcomm.com>,
-	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-webserver][blacksail][PATCH 2/10] apache2: upgrade 2.4.70 -> 2.4.71
-Date: Fri,  4 Dec 2026 22:26:01 +1300
-Message-ID: <20261204092609.2479561-2-ankur.tyagi85@gmail.com>
+Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
+Subject: [oe][meta-networking][blacksail][PATCH 3/10] freediameter: patch CVE-2026-139986
+Date: Fri,  4 Dec 2026 22:26:02 +1300
+Message-ID: <20261204092609.2479561-3-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204092609.2479561-1-ankur.tyagi85@gmail.com>
 References: <20261204092609.2479561-1-ankur.tyagi85@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 09:26:23 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134018
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 09:26:33 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134019
 Content-Type: text/plain; charset="utf-8"
 
-From: Jason Schonberg <schonm@gmail.com>
+From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
-Fix [buildpaths] qa issue in config_vars.mk
-  ERROR: apache2-2.4.71-r0 do_package_qa: QA Issue:
-  File /usr/libexec/apache2/build/config_vars.mk in package
-  apache2-dev contains a reference to the build host HOME directory.
+Details:
+https://nvd.nist.gov/vuln/detail/cve-2026-139986
 
-Changes with Apache 2.4.71
-
-  *) SECURITY: CVE-2026-119618: mod_http2: heap corruption and RCE in
-     assign_headers (cve.mitre.org)
-     Concurrent Execution using Shared Resource with Improper
-     Synchronization vulnerability in Apache HTTP Server's mod_http2
-     in assign_headers() can lead to RCE.
-     This issue affects Apache HTTP Server: from 2.4.55 through
-     2.4.70.
-     Affected releases of mod_h2 from GitHub: from 2.0.8 through
-     2.0.42.
-     Credits: Anthropic's OSS Scanner, as vulnerability
-     ANT-2026-MAPKT6MZ
-
-  *) SECURITY: CVE-2026-109163: mod_vhost_alias 1 byte stack buffer
-     overwrite (after CVE-2026-63292) (cve.mitre.org)
-     Stack-based buffer overflow vulnerability in Apache HTTP
-     Server's mod_vhost_alias (afterÂ CVE-2026-63292)
-     This issue affects Apache HTTP Server: 2.4.69 and 2.4.70.
-     Credits: Gustavo Aiello
-
-  *) SECURITY: CVE-2026-106023: mod_md NULL pointer dereference leads
-     to child process crash (cve.mitre.org)
-     NULL pointer dereference vulnerability in Apache HTTP Server's
-     mod_md during HTTP request processing.
-     This issue affects Apache HTTP Server: from 2.4.30 through
-     2.4.70.
-     Credits: hexb1n, Yang Song, and JiaSheng He of 360 Vulnerability
-     Research Institute, working with 360 TuLongFeng.
-
-  *) mod_md: MDHttpProxy and MDCACertificateFile can now be set per MDomain.
-     New directive MDHttpProxyCACertificateFile sets the CA certificates
-     used to verify an HTTPS proxy.
-     [Michael Kaufmann <mail michael-kaufmann.ch>]
-
-  *) mod_deflate: Read the gzip extra-field (FEXTRA) length as unsigned so a
-     length byte with the high bit set is no longer sign-extended, fixing
-     inflation of gzip streams that carry an extra field.
-     [arshiya tabasum <arshi bugqore.com>]
-
-  *) mod_remoteip: Apply RemoteIP{Trusted,Internal}ProxyList to the virtual host
-     they are configured in, and merge the proxy entries of the main server
-     and of the virtual host, logging a warning when both have some.
-     PR 70207.  [Arturo Bernal]
-
-  *) mod_dav: Fix handling of invalid or overflowing "Timeout:"
-     request headers, which could silently grant a lock with an
-     already-expired timeout instead of the RFC 4918 maximum.
-     PR 65788 [Arturo Bernal]
-
-  *) mod_http2: Correctly handle the asterisk-form of OPTIONS requests
-     instead of rejecting them as malformed.  PR 70195.
-     [Arturo Bernal <abernal apache.org>]
-
-  *) mod_http2: Fix duplicate logging of header limit violations.
-     [Michael Kaufmann <mail michael-kaufmann.ch>]
-
-  *) mod_http2: Fix a crash creating an HTTP/2 session with
-     "H2PushDiarySize 0" and debug logging enabled.  [Joe Orton]
-
-  *) mod_dav_lock: Fix dav_generic_load_lock_record() reading the
-     indirect-lock key length with the wrong width, which could read
-     back a wrong length on big-endian platforms. PR 70299
-     [Arturo Bernal]
-
-  *) mod_remoteip: Log a connection closed before a complete PROXY protocol
-     header was received at info level rather than as an error.  PR 63893.
-     [Joe Orton]
-
-Signed-off-by: Jason Schonberg <schonm@gmail.com>
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit 73ad47df724ac6d4ea7f6fb9d6fe2e40ccb0ddab)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../apache2/{apache2_2.4.70.bb => apache2_2.4.71.bb}           | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
- rename meta-webserver/recipes-httpd/apache2/{apache2_2.4.70.bb => apache2_2.4.71.bb} (99%)
+ .../freediameter/files/CVE-2026-139986.patch  | 41 +++++++++++++++++++
+ .../freediameter/freediameter_1.6.0.bb        |  1 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 meta-networking/recipes-protocols/freediameter/files/CVE-2026-139986.patch
 
-diff --git a/meta-webserver/recipes-httpd/apache2/apache2_2.4.70.bb b/meta-webserver/recipes-httpd/apache2/apache2_2.4.71.bb
-similarity index 99%
-rename from meta-webserver/recipes-httpd/apache2/apache2_2.4.70.bb
-rename to meta-webserver/recipes-httpd/apache2/apache2_2.4.71.bb
-index f34d622495..35c4b2f8b9 100644
---- a/meta-webserver/recipes-httpd/apache2/apache2_2.4.70.bb
-+++ b/meta-webserver/recipes-httpd/apache2/apache2_2.4.71.bb
-@@ -27,7 +27,7 @@ SRC_URI:append:class-target = " \
-            "
+diff --git a/meta-networking/recipes-protocols/freediameter/files/CVE-2026-139986.patch b/meta-networking/recipes-protocols/freediameter/files/CVE-2026-139986.patch
+new file mode 100644
+index 0000000000..e772b8aee8
+--- /dev/null
++++ b/meta-networking/recipes-protocols/freediameter/files/CVE-2026-139986.patch
+@@ -0,0 +1,41 @@
++From 05d4842b5e5038f816bef3aceecd98bda9f002a6 Mon Sep 17 00:00:00 2001
++From: Sebastien Decugis <sebastien.decugis@st.com>
++Date: Sun, 29 Nov 2026 16:05:25 +0100
++Subject: [PATCH] app_diameap: honor the EAP Length field of received responses
++
++Limit a received EAP Response to the length declared in its EAP header
++(RFC 3748, section 4.1), so that any octets beyond it are ignored and
++EAP method plugins never see a packet whose actual size differs from
++its declared one. Packets shorter than declared are still discarded.
++
++Extend the DiamEAP exchange test with a response carrying trailing
++octets.
++
++Reported-by: Deus Rex research team, Cyrex
++Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
++
++CVE: CVE-2026-139986
++Upstream-Status: Backport [https://github.com/freeDiameter/freeDiameter/commit/04cb69730fce0d9a58956ee798543a8127287e71]
++
++Dropped changes to doc and tests during backport.
++
++Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
++---
++ extensions/app_diameap/diameap_server.c | 4 ++++
++ 1 file changed, 4 insertions(+)
++
++diff --git a/extensions/app_diameap/diameap_server.c b/extensions/app_diameap/diameap_server.c
++index 329d6a2..bfa9775 100644
++--- a/extensions/app_diameap/diameap_server.c
+++++ b/extensions/app_diameap/diameap_server.c
++@@ -377,6 +377,10 @@ static int diameap_parse_eap_resp(struct eap_state_machine * eap_sm,
++ 		return 0;
++ 	}
++ 
+++	/* RFC 3748: ignore octets outside the EAP Length field. */
+++	eappacket->length = length;
+++	eappacket->ulength = length;
+++
++ 	eap_code code;
++ 	CHECK_FCT(diameap_eap_get_code(eappacket,&code));
++ 	if (code == EAP_REQUEST || code == EAP_SUCCESS || code == EAP_FAILURE)
+diff --git a/meta-networking/recipes-protocols/freediameter/freediameter_1.6.0.bb b/meta-networking/recipes-protocols/freediameter/freediameter_1.6.0.bb
+index 4d4d8f32ef..37c8c6ac55 100644
+--- a/meta-networking/recipes-protocols/freediameter/freediameter_1.6.0.bb
++++ b/meta-networking/recipes-protocols/freediameter/freediameter_1.6.0.bb
+@@ -24,6 +24,7 @@ SRC_URI = "git://github.com/freeDiameter/freeDiameter;protocol=https;branch=mast
+     file://install_test.patch \
+     file://0001-tests-use-EXTENSIONS_DIR.patch \
+     file://0001-bison-flex-Add-flags-for-carrying-user-specified-par.patch \
++    file://CVE-2026-139986.patch \
+     "
  
- LIC_FILES_CHKSUM = "file://LICENSE;md5=bddeddfac80b2c9a882241d008bb41c3"
--SRC_URI[sha256sum] = "1eefd7dc95836c5872894ce8e6a37f773d5a6764f0766869d39b8bcf0b1bafc3"
-+SRC_URI[sha256sum] = "2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62"
- 
- S = "${UNPACKDIR}/httpd-${PV}"
- 
-@@ -134,6 +134,7 @@ do_install:append:class-target() {
-            -e 's,-fdebug-prefix-map[^ ]*,,g; s,-fmacro-prefix-map[^ ]*,,g; s,-ffile-prefix-map[^ ]*,,g' \
-            -e 's,${HOSTTOOLS_DIR}/,,g' \
-            -e 's,APU_INCLUDEDIR = .*,APU_INCLUDEDIR = ,g' \
-+           -e 's,${HOME},,g' \
-            -e 's,APU_CONFIG = .*,APU_CONFIG = ,g' ${D}${libexecdir}/${PN}/build/config_vars.mk
- 
-     sed -i -e 's,--sysroot=${STAGING_DIR_TARGET},,g' \
+ LICENSE = "BSD-3-Clause"
