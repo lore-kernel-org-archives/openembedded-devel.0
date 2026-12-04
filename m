@@ -1,167 +1,96 @@
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3876.1796409149282963422
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3735.1796409151214572005
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 04 Dec 2026 10:32:29 -0800
+ Fri, 04 Dec 2026 10:32:31 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=B67nct+K;
- spf=pass (domain: gmail.com, ip: 74.125.82.170, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386bd881d39so2251848eec.1
-        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 10:32:29 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Lijwy3Hf;
+ spf=pass (domain: gmail.com, ip: 74.125.82.47, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b59dfe466bso1886250c88.1
+        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 10:32:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796409149; x=1797013949; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=og+VpJyJ0OFKO3OGgYpAR8u7JyuNiB/y709vroGmi44=;
-        b=B67nct+KkXM/AiegKpnHpVPhga3fF6nH4gnRpZcvkaH6tiUgHUveBrYj4RW+avTIj3
-         GWG4vMICY/zJ6vyaOcHlTJhXkdrlq0JHdggu23GLBLYpRDOm5ffYxXN6vkknLG7IDeGA
-         XQGxPnahWAk0V/aASnwezArYEyB42AsvWgI69X1ofKqY0vfqe7gYMWDzepDG1u1l01Fc
-         ztWp9MyoWdLWnaCV60WUvrmRYwaxUtZrSgqA+KWzgl3x9glgJk7Yk7eRcp5AwuUd8+xs
-         Z6nHop97+cOflUATAKXVp/PkO8QqOmJUxs33ONrwHz4895c3JIt7rzX5EUA3LbZsxhkO
-         1SmA==
+        d=gmail.com; s=20260707; t=1796409151; x=1797013951; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GVPtArcLONeIbFShawn7XaEBjP2yg1f78U1DuA45mxg=;
+        b=Lijwy3Hfx3z08zPOK32MGkmy4N8Pz89NSN7beyJkz3/5b7E9v2q/L0ztfrzuaoD21j
+         G/yPqbjQe2iOeOr+xy7DM0h9ZtklRbUYlZp+pbvdj8I0hZE10a/IZZ3SYmkbMD2Jn9af
+         RCrqLm/KRngHWFiIiq4aQZln+aAkhisnY1766iDLWxFLwOdiqSfsvVrfXlZ+RSND3dIo
+         7Uj9fIjyW5w88HL12Fs7cMkQd24twiMfbWnA/GKyVR4B9QEeF1txV121FrYP6QKsLIgo
+         wJgXIN5rpEz7PeWT0IHWnptW/+3YjTljZukGsmzsvqiPMS8Je53zBHiFwGUi8eNBa0WT
+         eSPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796409149; x=1797013949;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=og+VpJyJ0OFKO3OGgYpAR8u7JyuNiB/y709vroGmi44=;
-        b=uP30rEX0yZgqnq/vlfh4Ic1A3lP6IdvQsRqYHYgr8Bt0GVQg1Uq0quqXhEo8O+DhFj
-         xy++ajwGT64s8cCkKvIttywIjEJSZW1NssjuSdGgBG/P4+/6DB8jzJx6g4CGSKXH63my
-         F+iP5ruHIO/iauKHjFeJZWMJOzRE8+eDJ2sfPGXt5Gc+puiX3dDq8d8V6Q9ThyiMqzPX
-         B+tjWQla2lK2Ow9uTCdef/mglKORCFb/KGRm7aBHLmkwtOcYrPMFgJPcYvNJjU/xp9AC
-         Rn2N6xdX3RBmunJHk8ViKqgn/hrRi0O3yYhTNQIBbfZkMhAhHtklrG5Ia0fs/ZYpGjVj
-         Q+bg==
-X-Gm-Message-State: AB4q+uHGWsgwgEC+asEGhG+tCHp2+NW0uETA7DhzCergsvtCyz7rSBYy
-	m6vyWDr5+m+8BQYPfce6/GLRk4KwK2dVS53E7sChV0aTYJv7HWKMGRB2TFNOgg42
-X-Gm-Gg: AZFdTZeFOBHbENYUjtjLBTzkURsH9G1Vz63LMJw9eni56thvZ1116Hz6XjyXF6Qwa/m
-	qJrxc4TmnJLZSvY0K7U7QyH4tKsLiIAMnJfoAM4HkEcUudnZiP1kPj/CBbOi33Ed4RMNNWtnQMc
-	cIY0kINGL8XEO91Pa7sA/ybMbTe0+Lwb2tqwwZFRxOeSgXFXhh/F5haYkfa5vKff5WaA3TE5/tw
-	NWjVl0PESXCnD/wG+fiv+IEvbmcHyWlAAPYaKukH32bS8Y32uQO7wrgvL9NvkRTeQk27usEAF5O
-	LoPWWt8myjHVvqkj38KTmBe+j8sDYwhBTHPyHyCZwMuE3DcRtexQQT3DPbsKqCqc7bReoXPxgqq
-	fdhFByqRx60RHeHTQ7tZfhEpEx5WA5qNI67YKbk89iTQ3v3kgv9z7wVD4mPlCSxT0YWjZY91rsx
-	D3B64zuEaTFpfZkaEniXw1pv45MUP4YKZJ+HGUwWVnqF2maDdNYN237IuZTeScv4PSSak1DJ7VW
-	RPEIDMZ39//RMEUmONFExtnU1gHYJ/qh7lcSpnsZSxvHd3ZLxhliZgWdFHqS14I8cZV2AWM0cU3
-	V730qV/aIGuePnahWotaBLH+sONJv6pauwYDNFxnINMz4xiDRMuSjkJHzfRkRZe9EWI2NLEB5UH
-	Mpdsi52mk2APjBPXFeFivig1i3SzgVr3msuVyY5reb09OJhtVJTD+AjOnwR4z7cJpnUTklTYvYh
-	HrOLpikzOeJe9QXkzpaVu83sjpDny7et/Tn5uI2RyXsSrdSFf7+tbq39f/tZqoU0F1QKcQC0Dng
-	J46rloK7XnCENKm9/WyKM9+bn608dnfExXo9pa+e1zF/OdsEQCYaCxgUMnWGwQAhV2TxOO/8Jar
-	BXbrqq1tzjHeakrT6Nel26VdLQ==
-X-Received: by 2002:a05:693c:41d3:20b0:386:b3e6:e741 with SMTP id 5a478bee46e88-387521516c8mr2821935eec.26.1796409148468;
-        Fri, 04 Dec 2026 10:32:28 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796409151; x=1797013951;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GVPtArcLONeIbFShawn7XaEBjP2yg1f78U1DuA45mxg=;
+        b=mW8hyyQKPIsJhHklu+A2hEs3OXjd0Kf7lUiSID5XvTHu10bcxOeQnZLvvv6P1epsBF
+         59zOvIRLcPcz5jw4PbSea0njvJjZNSxHFCLBwRjyGvrQ86Rfw6sP2MLvWeHMO3/38sYf
+         zRiqODLBJZnxAjZuhNN4c4tRpqk6M9bcprFme9BGZv5mPzwVNHIuJOt18RCgpswTm2h+
+         dbbDfTtUnp7fxWn/7vcCl08ImiV0yVkXpICB6ot/vQxtNglDeDyi+FL9G9RVjtVHZIZj
+         llmew/cw/nCjjneCabxwClL000clvNKhVMzynajGzkngPwZmizT5J5Iibljas9SU5Gd1
+         Jw1Q==
+X-Gm-Message-State: APuU4Z+JXw/VFgRURQ+8bScfo6+gRQNlcKwjAlLT1swu7G0V4VE7+5V1
+	vX7mmeR7h18lmb/i7xm8TnCeNxSinzo4aVcgjwDv6cpmYihIJefYFEM06gXLrqn8
+X-Gm-Gg: AZFdTZe2UwyS5jB3mRSfh/JyliFRui4UjEp1Z2zR5Smng85oteJwyMOAXuaG7QWduKz
+	bqPiNrFJgXwH8YpYUqRSe2JqXuSwChrziJ4Rt6PhKhr6LTZUe7Fdpv1Fb5KpMsCn8k5EseccWno
+	OVyquCynj18T4SbNaS1bN48c84mo5x0zn0KpdX6FZ4QJLZw0iPc8tVzxvxkOpv54y/mNjwxxQ6V
+	GP0mfMmgZa21e6X4qfR6TzA4dvzEcZlqqjbqaeC4XbkCogobQwRNnQ9KLvJU8HO+sqCRICaT1a1
+	RtJVd2z+kn17hjjmMfIP0POd4xdLrlLAXgFZ1VhfvZMbp0yHAnvO4tfPVYnaIsR7qVtcm53inhU
+	ZzpuQd/3w4DegWDLXKQ06lTKGVBSqxpTwFQ6bPa7VrwVOgjP8zfvAKpcMWJZwuTKfG3o7iM+GS8
+	Ib3seePcL4WdbRPkgl63mofDG5i9b/nHelPuTSf0QKUfhKfnQnuqbdT7rnWoZKhoAZJPPasK8ln
+	+dk98rZu+ZLML/9yYJNJ2k7x9TlgyA1CCj5ZYPSfGvoc5KAOZvdd06oum4pX/Qj/HAhOg7LeFnB
+	nYJUvnCGYko212uNUbLGdzi5AEdkZ/iWbvnmH6VeS2QcBNN3Uugnoo6PnaJRdsAA2IyQBQ4EB4o
+	d8jQHyjbNZqt2rd46YaTJT3NpG9DdEjJ0IIYDGDjXEkNy6GcYrIl/XcmvJjR0yp65ZY+TAmJQcG
+	/oXNhXUyQYIXYOfBY4NIqjV7/cjZM/i9iRgMljXI2LZ7jqzX/4B5EAInVPiNHxFj3xOYUv51aHT
+	xF7zEe5ztN9J/A5qSP20CkBkK/AyUmZ0l9loU1VFNeVJcrTdmBM/VSuDVARM9nBpv/2QS7bnULN
+	EeAM
+X-Received: by 2002:a05:701a:c9d0:10b0:1b2:4f97:27d7 with SMTP id a92af1059eb24-1b5d7114b22mr2348616c88.36.1796409150384;
+        Fri, 04 Dec 2026 10:32:30 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bcc82sm11189231eec.14.2026.12.04.10.32.27
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm10664135eec.19.2026.12.04.10.32.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:32:28 -0800 (PST)
+        Fri, 04 Dec 2026 10:32:29 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 13/13] libpulse: Add recipe
-Date: Fri,  4 Dec 2026 10:32:11 -0800
-Message-ID: <20261204183211.546018-14-khem.raj@oss.qualcomm.com>
+Subject: [meta-gnome][PATCH 0/4] meta-gnome: gnome-shell 51.2 and build against libpulse
+Date: Fri,  4 Dec 2026 10:32:24 -0800
+Message-ID: <20261204183228.546082-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204183211.546018-1-khem.raj@oss.qualcomm.com>
-References: <20261204183211.546018-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 18:32:35 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134051
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134052
 Content-Type: text/plain; charset="utf-8"
 
-oe-core removed the pulseaudio recipe (pulseaudio: remove the
-recipe) and replaced pulseaudio with pipewire in DISTRO_FEATURES. GNOME
-still needs the PulseAudio client library: gnome-shell,
-gnome-settings-daemon and gnome-control-center all build their bundled
-libgvc volume control against libpulse and libpulse-mainloop-glib, and
-none of them has an option to build without it. Binary distributions
-ship the client library next to PipeWire for the same reason.
+gnome-shell, gnome-settings-daemon and gnome-control-center build their
+bundled libgvc against libpulse and libpulse-mainloop-glib, with no option
+to disable it. pulseaudio is gone from oe-core, so these recipes could not
+be built. Depend on the new libpulse recipe in meta-oe and drop
+pulseaudio from REQUIRED_DISTRO_FEATURES.
 
-Build only the client side of pulseaudio 17.0 (-Ddaemon=false): libpulse,
-libpulse-simple, libpulse-mainloop-glib and the command line tools
-(pactl, paplay, pacat, ...) in libpulse-utils. At runtime the libraries
-talk to PipeWire through pipewire-pulse.
+Depends on "libpulse: Add recipe" from the meta-oe series sent alongside.
 
-Add it to meta-oe so that recipes in other layers, such as meta-gnome,
-can depend on it.
+Also upgrades gnome-shell 51.1 -> 51.2 and drops a patch that is now
+upstream.
 
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- .../libpulse/libpulse_17.0.bb                 | 67 +++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 meta-oe/recipes-multimedia/libpulse/libpulse_17.0.bb
+Built for qemux86-64 with clang.
 
-diff --git a/meta-oe/recipes-multimedia/libpulse/libpulse_17.0.bb b/meta-oe/recipes-multimedia/libpulse/libpulse_17.0.bb
-new file mode 100644
-index 0000000000..1c3600c542
---- /dev/null
-+++ b/meta-oe/recipes-multimedia/libpulse/libpulse_17.0.bb
-@@ -0,0 +1,67 @@
-+SUMMARY = "PulseAudio client libraries"
-+DESCRIPTION = "The PulseAudio client libraries (libpulse, libpulse-simple and \
-+libpulse-mainloop-glib) and command line tools, built without the sound \
-+server. Applications using them talk to PipeWire through pipewire-pulse."
-+HOMEPAGE = "https://www.freedesktop.org/wiki/Software/PulseAudio/"
-+BUGTRACKER = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/issues"
-+SECTION = "libs/multimedia"
-+
-+# The client libraries are LGPL-2.1-or-later; BSD-3-Clause and MIT code is
-+# shared with the server in src/pulsecore.
-+LICENSE = "LGPL-2.1-or-later AND BSD-3-Clause AND MIT"
-+LIC_FILES_CHKSUM = "file://LICENSE;md5=0e5cd938de1a7a53ea5adac38cc10c39 \
-+                    file://LGPL;md5=2d5025d4aa3495befef8f17206a5b0a1 \
-+                    file://src/pulsecore/filter/LICENSE.WEBKIT;md5=49defbaffddf8c51faf606ff7fc3b1f7 \
-+                    file://src/pulsecore/rtkit.h;beginline=6;endline=29;md5=3f00ff966716ae0817c31576d1473528 \
-+                    "
-+
-+SRC_URI = "https://www.freedesktop.org/software/pulseaudio/releases/pulseaudio-${PV}.tar.xz"
-+SRC_URI[sha256sum] = "053794d6671a3e397d849e478a80b82a63cb9d8ca296bd35b73317bb5ceb87b5"
-+
-+UPSTREAM_CHECK_URI = "https://www.freedesktop.org/software/pulseaudio/releases/"
-+UPSTREAM_CHECK_REGEX = "pulseaudio-(?P<pver>\d+(\.(?!99)\d+)+)\.tar"
-+
-+S = "${UNPACKDIR}/pulseaudio-${PV}"
-+
-+DEPENDS = "glib-2.0 libsndfile1 m4-native"
-+
-+inherit meson pkgconfig gettext bash-completion
-+
-+# The glib mainloop symbols in the version script are only defined in
-+# libpulse-mainloop-glib, so lld's default --no-undefined-version fails.
-+LDFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'ld-is-lld', ' -Wl,--undefined-version', '', d)}"
-+
-+EXTRA_OEMESON = " \
-+    -Ddaemon=false \
-+    -Dclient=true \
-+    -Ddoxygen=false \
-+    -Dman=false \
-+    -Dtests=false \
-+    -Ddatabase=simple \
-+    -Dglib=enabled \
-+    -Dgsettings=disabled \
-+    -Dgtk=disabled \
-+    -Dorc=disabled \
-+    -Dopenssl=disabled \
-+    -Dvalgrind=disabled \
-+    -Dzshcompletiondir=no \
-+    -Drunning-from-build-tree=false \
-+"
-+
-+PACKAGECONFIG ??= "dbus ${@bb.utils.filter('DISTRO_FEATURES', 'ipv6 x11', d)}"
-+PACKAGECONFIG[dbus] = "-Ddbus=enabled,-Ddbus=disabled,dbus"
-+PACKAGECONFIG[ipv6] = "-Dipv6=true,-Dipv6=false"
-+PACKAGECONFIG[x11] = "-Dx11=enabled,-Dx11=disabled,virtual/libx11 libxtst libice libsm libxcb"
-+
-+PACKAGE_BEFORE_PN += "${PN}-simple ${PN}-mainloop-glib ${PN}-utils"
-+
-+FILES:${PN}-simple = "${libdir}/libpulse-simple${SOLIBS}"
-+FILES:${PN}-mainloop-glib = "${libdir}/libpulse-mainloop-glib${SOLIBS}"
-+FILES:${PN}-utils = "${bindir} ${libdir}/pulseaudio/libpulsedsp.so"
-+FILES:${PN} += "${libdir}/pulseaudio/libpulsecommon-*.so"
-+FILES:${PN}-dev += "${libdir}/cmake ${datadir}/vala"
-+
-+# pa-info is a bash script
-+RDEPENDS:${PN}-utils = "bash"
-+
-+CONFFILES:${PN} = "${sysconfdir}/pulse/client.conf"
+Khem Raj (4):
+  gnome-shell: Upgrade 51.1 -> 51.2
+  gnome-settings-daemon: Build against libpulse
+  gnome-control-center: Build against libpulse
+  gnome-shell: Build against libpulse
+
+ .../gnome-control-center_51.2.1.bb            |  4 +--
+ .../gnome-settings-daemon_51.1.bb             |  3 +-
+ ...c-only-include-x11-headers-if-HAVE_X.patch | 30 -------------------
+ ...nome-shell_51.1.bb => gnome-shell_51.2.bb} |  4 +--
+ 4 files changed, 6 insertions(+), 35 deletions(-)
+ delete mode 100644 meta-gnome/recipes-gnome/gnome-shell/gnome-shell/0001-shell-app-usage.c-only-include-x11-headers-if-HAVE_X.patch
+ rename meta-gnome/recipes-gnome/gnome-shell/{gnome-shell_51.1.bb => gnome-shell_51.2.bb} (93%)
+
