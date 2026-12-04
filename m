@@ -1,101 +1,105 @@
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.4233.1796376401948284746
+Received: from aer-iport-8.cisco.com (aer-iport-8.cisco.com [173.38.203.70])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.4821.1796378314761721951
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 04 Dec 2026 01:26:41 -0800
+ Fri, 04 Dec 2026 01:58:35 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Jr+LuH8m;
- spf=pass (domain: gmail.com, ip: 209.85.216.42, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b520f1604fso400567a91.2
-        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 01:26:41 -0800 (PST)
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=M85X8Jrb;
+ spf=pass (domain: cisco.com, ip: 173.38.203.70, mailfrom: yurade@cisco.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796376401; x=1796981201; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r721/T2ik68xKfuAkc5C0EXR6+zVfDTlJSFWOQePBgY=;
-        b=Jr+LuH8mVXUqGB0EOMh2dAvOC8U6VqZ/2zdSdoTlOX/iAD4x8S5DNthlJdSvWESOWH
-         5eZ+zJ8LNkWa9gdF+13A8hzc9tT3ylICmohoXPt2oUuaPd8ixQ23sHhblh4ldUIaDrrn
-         oApUtnY023nDJaUxbh/kSBsxAbZ2Vhej13aBkInmXn6NJ48UdGsrM5cwiphthsKjyoQ8
-         Fg4gzRh8QnwjfLNo/SQLHPiUnTRu6N8z0oc6sWdUOmE2paXAZFxEMnVJhqYsT4a0v7FU
-         r8rMykRMH4Gdix9kslMfmfkOYYYcmCq58saNxfr9EadmX7YujtvaHyH/n4oK46NyvjMV
-         VtDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796376401; x=1796981201;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r721/T2ik68xKfuAkc5C0EXR6+zVfDTlJSFWOQePBgY=;
-        b=QVP8A2Rdfd9l1WZ36UeUQ109IrHnOtUlVbaAM4WX/54DGZEYj98yMmea/j0qRjZ50k
-         q8ti9gK+TSFPbDQkBFHzkC06IMuSIWADr5JT68Pcs7VgBd4bYronq6sR3LzIlb9k7H29
-         wDo9IZIZ3JFPSwhHSvGkXNlmLCVYnbZ66dZWnkWazKIHnpJ6AxMVvQhJJlIR6BfzyuoA
-         Sbzw0zTU4At2JNM4Ylqpnluf+j/865OMHsH77tY0IKjItNQTmfnlvqLqZTRMzOfszFAZ
-         ExN9u9Jvh6opOj2XQmIl6RMWEFrTjp5tN46o7TSHmBpSSph98oSKHGaCKRJqLh5T+BlP
-         0TnQ==
-X-Gm-Message-State: APuU4Z8lrJbFOwQIIiQyMCiwekZv6QCNh6Sp7o/QhZTRip4iigIzNZeO
-	1rsGpnNzEBQYnRUXLhfQiXvsWf0uvHj/ccMQE/UWoeDkMj8xVDAZTKlM4BVqnZbS
-X-Gm-Gg: AZFdTZf+U+Jvm0RYC31zTnfAh1KRsMxPURoL+saCwKJ4yDDwYA6UUDqEohnauRYtXdZ
-	vmbdZSDlK73zztThzhAvdy9IHO6WUPe3Q2ClpAKdLGUvY4MVEaSBcVvDW4SjTlWBcOMKwFbY6aM
-	IsmrMU18padRGqkJHcKj4rlJz2QtwRpSiqDcZGFWbS1uVeMwjuNebIe+YF3/Q5hkJk9mvuObAKk
-	7CHGaCN1canNLBp1+BeS0cKW59muVegiWNiJndjjR5lmY5bdA+TflP9Oobee0hROjDGWnu1Fa9F
-	rzIO2Hlr8isp5RSrr+zwj8ap+vqG9c9C+8gi6TFHpMapcNmbPnwaDgxL/T+VCYG5ISOGsPqovyC
-	/El/PYExmqbVoWx5Yp8eFpC2TQOzXF7mAjZyRJfWW3YJRxn4o9P0FyEwMRtNhrzUDw6d1OrbYEz
-	DIdM0kt9FtPKcYN2sPUwxCi7M6begwAbXkdmZZBfjd+aJG0LN00j3TCX5nXdL6FpM8Qm175kN/h
-	hrznjBGuMgFxQ/Hq80+jd6BN5+gsX+C9/9YAVXJNmLJbpV1eFeWI4P7CLipgH+Af4rs9BA0r55B
-	EGm6C2xWCZ8n8Is6AOYR+jYrgphmFwqaIkb2UKB33C00/W/r3aZswaC6nX66gSsEs+/6u1Usqyi
-	feXJNwts20oTaOn+faPH7ow==
-X-Received: by 2002:a17:90b:3f0b:b0:3b4:574:3bd6 with SMTP id 98e67ed59e1d1-3b5e06fcc00mr1160362a91.66.1796376401336;
-        Fri, 04 Dec 2026 01:26:41 -0800 (PST)
-Return-Path: <ankur.tyagi85@gmail.com>
-Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm8472029a91.12.2026.12.04.01.26.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:26:41 -0800 (PST)
-From: ankur.tyagi85@gmail.com
+  d=cisco.com; i=@cisco.com; l=1238; q=dns/txt;
+  s=iport01; t=1796378314; x=1797587914;
+  h=from:to:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Sq1JXgp07YqmYccnKvWngS4/+TRuJcmzSrHf9FTkJs8=;
+  b=M85X8JrbSeUdhbe6zutS7ykovjhbFASTGXuDlbB7MXApfwQ+5dqXuTh9
+   IZnaGfUc1E9YZ+VyDIXU0a6tfCIEDG2ULFV3av+raXJTfzpsclfb9YlEP
+   PAO8SgopMEBrvlsDnaBROGnnbi4cN+w2JbUQYac9dXMgYpcVz2XLkP/m8
+   VjnIglhUmhBeN0Feg1TDKWxMbF+uG3w6XuxJWqkT5hQW7N39OzH6nzPxh
+   T7cDu5iTTl2JMNR/zg5bfq3wSLMjiM2cPZiXnhD0RdfoGKQJc4XzMmBHF
+   DyBiNIlqaB5met2YSAA97JDulpHAqXh42zfoUCkCgDldpO8V07kC0uI8y
+   Q==;
+X-CSE-ConnectionGUID: oPgwd3sXQzKQb3Iyc1DjqQ==
+X-CSE-MsgGUID: hSIOfC3DTTOEmiVZ3Jj5NQ==
+X-IPAS-Result: =?us-ascii?q?A0BAAgCSjRJr/9RK/pBaglmCV3VhQkkDlCmgToF+DwEBA?=
+ =?us-ascii?q?Q9EDQQBAYQ/jmwCJjQJDgECBAMCAwEBAQEBAQEBAQEBAQoBAQUBAQECAQcFg?=
+ =?us-ascii?q?Q4Thk8NkEsBGAGBOUSDAgGCdAIBEbhkgiyBAYMpAT8CQ1DZS4FoAQsUAYE4j?=
+ =?us-ascii?q?Wl1AYR+JxuBSUSBFYNqgQWBXAKCLYV5BIMumgRIgR4DWSwBVRMNCgsHBYFoA?=
+ =?us-ascii?q?zUSKhVuMh2BIzsXgQcbBgWBHIEegRKBA1uBKyZeIYEGgXYCglGCAAIBRkEOB?=
+ =?us-ascii?q?0VTCSVDEkckIggSCQETGiwKgRo1PAkmPxUMZwsaBWEIAg0McjkQMBwkLwUXJ?=
+ =?us-ascii?q?jwbB4EMJx0bFw4CKAYVIQuBCxoFBzQYDUgRLDcVGQQ+bgeUeoMfgQ4sgiyld?=
+ =?us-ascii?q?aERhC2MJZU7GjOqcwuYfY4LllSEa4FoPIFZMxoIGxWDIglKGQ+OOSeDRIUTy?=
+ =?us-ascii?q?HskNQIMLwEBBwIHDgMLgWiSAAEB?=
+IronPort-Data: A9a23:En3XJq5MqYICfCymPfRVgwxRtG3GchMFZxGqfqrLsTDasY5as4F+v
+ mQaXDuHaPmIZmT8Kdxwa4Tk9kIFsJLRzoI2GwBr/Hs3Zn8b8sCt6fZ1gavT04J+CuWZESqLO
+ u1HMoGowPgcFyGa+1H1dOi78BGQ7InQLpLkEunIJyttcgFtTSYlmHpLlvUw6mJSqYDR7zil5
+ 5Wo8qUzBHf/g2QqazhMt/rawP9SlK2aVA0w7wRWic9j5Dcyp1FNZLoDKKe4KWfPQ4U8NoaSW
+ +bZwbilyXjS9hErB8nNuu6TnpoiG+O60aCm0xK6aoD66vRwjnVaPpUTaJLwXXxqZwChxLid/
+ jniWauYEm/FNoWU8AgUvoIx/ytWZcWq85efSZSzXFD6I0DuKxPRL/tS4E4eOrUX5eosGlF35
+ 98hImssfxvaq+Cv+efuIgVsrpxLwMjDNY4F/3UlxjbDALN/GNbIQr7B4plT2zJYasJmRKqCI
+ ZBENXwwMFKaOkcn1lQ/UPrSmM+5m2P2fzBwo1OOrq1x6G/WpOB0+Oa3aIOKK4XQLSlTtkajh
+ 0XI1D/VPi09Gdme9wje0HDxoNaayEsXX6pXTtVU7MVCh0WewGEWAhAaWVa35PW0lEO6c9ZeM
+ FAPvC02oK4/8UamQtXwU1u/unHsg/IHc9NdCag+rQqK0KeRul/fDWkfRTkHY9sj3CMreQEXO
+ payt4uBLVRSXHe9EBpxKp/8QeuOBBUo
+IronPort-HdrOrdr: A9a23:qc6er6E6ru1N6DcbpLqE2MeALOsnbusQ8zAXPidKOH5om6Oj+f
+ xG8M536faWskdzZJhfo7G90cC7KBu2n6KdirN/AV7NZmXbUROTTL1K3M/F3yDqHTH4+6p20K
+ dtdLU7NfjLZGIK6PoTJGKDYrEdKB7tytHNudvj
+X-Talos-CUID: =?us-ascii?q?9a23=3AUlqOP2m1xw05RwntbipPerUOB/TXOXrlw2jceFS?=
+ =?us-ascii?q?IMHRKcbfOaE6boY9mivM7zg=3D=3D?=
+X-Talos-MUID: 9a23:eCdDSwUdtpDj+e7q/D/XpRZsH5xE35iJJUUMr6ddmcvZExUlbg==
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-AV: E=Sophos;i="6.29,78,1794873600"; 
+   d="scan'208";a="62017912"
+Received: from aer-l-core-11.cisco.com ([144.254.74.212])
+  by aer-iport-8.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 04 Dec 2026 09:58:31 +0000
+Received: from sjc-ads-1246.cisco.com (sjc-ads-1246.cisco.com [171.70.58.188])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256
+	 client-signature RSA-PSS (4096 bits) client-digest SHA256)
+	(Client CN "ciscoit-managed-infra-smtp-auth.cisco.com", Issuer "Internal Private TLS SubCA" (verified OK))
+	by aer-l-core-11.cisco.com (Postfix) with ESMTPS id 4181E180007D7
+	for <openembedded-devel@lists.openembedded.org>; Fri,  4 Dec 2026 09:58:31 +0000 (GMT)
+Received: by sjc-ads-1246.cisco.com (Postfix, from userid 1889728)
+	id E8695CC12A6; Fri,  4 Dec 2026 01:58:29 -0800 (PST)
+From: Yogita Urade <yurade@cisco.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>,
-	Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [oe][meta-multimedia][blacksail][PATCH 10/10] libheif: upgrade 1.23.6 -> 1.23.7
-Date: Fri,  4 Dec 2026 22:26:09 +1300
-Message-ID: <20261204092609.2479561-10-ankur.tyagi85@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261204092609.2479561-1-ankur.tyagi85@gmail.com>
-References: <20261204092609.2479561-1-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-python][wrynose][PATCH] python3-tornado: set status for CVE-2026-137540
+Date: Fri,  4 Dec 2026 01:58:29 -0800
+Message-Id: <20261204095829.3376814-1-yurade@cisco.com>
+X-Mailer: git-send-email 2.35.6
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Outbound-Client-TLS: VERIFIED;sjc-ads-1246.cisco.com [171.70.58.188];TLSv1.3;TLS_AES_256_GCM_SHA384;256;ciscoit-managed-infra-smtp-auth.cisco.com
+X-Outbound-SMTP-Client: 171.70.58.188, sjc-ads-1246.cisco.com
+X-Outbound-Node: aer-l-core-11.cisco.com
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 09:26:43 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134026
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 09:58:41 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134027
 Content-Type: text/plain; charset="utf-8"
 
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+CVE-2026-137540 affects Tornado's StaticFileHandler on Windows, where
+NTFS alternate data stream paths can bypass the static-file path checks.
+Mark the CVE as not applicable for this recipe's supported
+platforms.
 
-Refer to changelog for behaviour changes.
+See the upstream advisory [1] and Debian tracker [2].
 
-Changelog:
-https://github.com/strukturag/libheif/releases/tag/v1.23.7
+[1] https://github.com/tornadoweb/tornado/security/advisories/GHSA-p3r8-9mfh-25p7
+[2] https://security-tracker.debian.org/tracker/CVE-2026-137540
 
-Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit 25d5d0d4cfa5d1c5bcfd6b9a3fb79dcedce94ae8)
-Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
+Signed-off-by: Yogita Urade <yurade@cisco.com>
 ---
- .../libheif/{libheif_1.23.6.bb => libheif_1.23.7.bb}            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-multimedia/recipes-multimedia/libheif/{libheif_1.23.6.bb => libheif_1.23.7.bb} (96%)
+ meta-python/recipes-devtools/python/python3-tornado_6.5.7.bb | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/meta-multimedia/recipes-multimedia/libheif/libheif_1.23.6.bb b/meta-multimedia/recipes-multimedia/libheif/libheif_1.23.7.bb
-similarity index 96%
-rename from meta-multimedia/recipes-multimedia/libheif/libheif_1.23.6.bb
-rename to meta-multimedia/recipes-multimedia/libheif/libheif_1.23.7.bb
-index 1bffe00fbc..df1aaaff72 100644
---- a/meta-multimedia/recipes-multimedia/libheif/libheif_1.23.6.bb
-+++ b/meta-multimedia/recipes-multimedia/libheif/libheif_1.23.7.bb
-@@ -8,7 +8,7 @@ COMPATIBLE_MACHINE:powerpc64le = "null"
- 
- SRC_URI = "git://github.com/strukturag/libheif.git;protocol=https;branch=master;tag=v${PV}"
- 
--SRCREV = "f81f28ac014b1c28dee483ac45b72c6b05bc421a"
-+SRCREV = "12a259a5882dd99d45ec5fc77e296a3b620d1e2e"
- 
- inherit cmake pkgconfig
- 
+diff --git a/meta-python/recipes-devtools/python/python3-tornado_6.5.7.bb b/meta-python/recipes-devtools/python/python3-tornado_6.5.7.bb
+index dd61da78be..fc97201671 100644
+--- a/meta-python/recipes-devtools/python/python3-tornado_6.5.7.bb
++++ b/meta-python/recipes-devtools/python/python3-tornado_6.5.7.bb
+@@ -61,3 +61,4 @@ BBCLASSEXTEND  += "native nativesdk"
+ CVE_STATUS[CVE-2026-49853] = "fixed-version: fixed since v6.5.6"
+ CVE_STATUS[CVE-2026-49854] = "fixed-version: fixed since v6.5.6"
+ CVE_STATUS[CVE-2026-49855] = "fixed-version: fixed since v6.5.6"
++CVE_STATUS[CVE-2026-137540] = "not-applicable-platform: Windows-specific"
+-- 
+2.35.6
+
