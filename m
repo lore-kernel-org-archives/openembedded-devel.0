@@ -1,61 +1,61 @@
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.4225.1796376387113677207
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4358.1796376389329225467
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 04 Dec 2026 01:26:27 -0800
+ Fri, 04 Dec 2026 01:26:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=ZXMRxrUF;
- spf=pass (domain: gmail.com, ip: 209.85.216.51, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b413997581so517952a91.2
-        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 01:26:27 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=KpRoXfmJ;
+ spf=pass (domain: gmail.com, ip: 209.85.216.46, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so519006a91.1
+        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 01:26:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796376386; x=1796981186; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796376389; x=1796981189; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=c3NaSFwo7mL8dsoR8bcut0YblmGNkczOtKJ1AYI/7bI=;
-        b=ZXMRxrUF2JdLvEEtCVk3EU3fbjHFm0jQgTLYlZavGOY0pG1JZ3p+EtyxDq/gYA2k7c
-         o+x9SePlmzFmhYHhUMhpw+LOeSIeowW7GrLCywW+6j3AGUU/sQa3yUe9vtM9BaXK2h0o
-         j44hq16fljZ12E4mAcDSwblXxfd0stLw0By7o2U5zZfSIB3p8yZMQ2dunbxF4BSiqxE9
-         pxXGx9vkzdZ2qdehQyak//ieqAOPL9HFlm5Uc8wj7qmVPoG4DtGhv1gi6WPpgMJ8RfR9
-         dyPYATSaY2ZRFvK9z8etEbAl4IfC07TIwcpwP+AAAagxCvMsYtuacbM65iS01C1QLVrS
-         jqLw==
+        bh=V+137S3X7McFCgqrtkgQp+mSYAG1t5Z/OWn3n30drco=;
+        b=KpRoXfmJAkkVzIgeiVdC1WqH2kyp0zz9AGaFuUL30AgkkRNGob1vMG4yj4SA+0dtwM
+         j/MCsX7FBjwiAh3sn+BTAxwIgDFBX7h8hxLYt2R8zmIO2eivxcUDa5C/TnohDtj2Naqt
+         I46i6+/vvzhak17w5ZPyP5nEOBugs7fRBy4O/rTVVML/NP63ylcrAKut2joSPNCNYVo1
+         8m1t8UpH7CPwfWrLeCOicQRYBBLFdNisPnUccovOYWia4g6ICuNAOrcw5Edttu+NLsVl
+         cZZRmNcCY9gUv+T1yJaiH2Q7QTba3cXR9b+rPwTTF67fynpoiVnEnWqvZUb8bfOWuHpz
+         EH7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796376386; x=1796981186;
+        d=1e100.net; s=20260707; t=1796376389; x=1796981189;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c3NaSFwo7mL8dsoR8bcut0YblmGNkczOtKJ1AYI/7bI=;
-        b=kKi4lX6cNCfyC0L6pV+o/aAIzlOMXDEqAj0muJEv9c2QuQG+LNKH5QVkg3vR3fcjct
-         ict4LwgwAMPg91pubmDKNV1XhPoUlRVDqVhAOU4UvJ3fL9mV/LyHMGwz/7SIfccnRyT4
-         kTvxplEpwABLbfoUff9DJ5KJ2H2bZG/dZhj3ETJMclIQKAK579aqHTgX24ARSHAUvEUu
-         aoT/BHa4oGMsHbDHODsYrF+OzE2dbfJasBGngBqN69WmkGjIFrVDji0BQjYZdpGGM+DM
-         CYfBcci52KyNfLfsaCeWBDGxMJ/AIzLkwbT6qUelvbFfb9ZPFgcF9gotNOENFD5N5M5H
-         p7nQ==
-X-Gm-Message-State: APuU4Z/fO68QYk2abn/PXRFmGJzagZwQkrGXglSm77XDFYZjVcqsqsDK
-	HXCfptNev/jOAE/kwHgKI9mHMIxj48DTN0ve3f++j281uFOqIxnD/tymydM7a92T
-X-Gm-Gg: AZFdTZdL58yGWYHt7cbjwsZA2xsXhQKXqP5UatTZaVJMNPl0Ap7iI6sn8arQ7nc1VuF
-	zvYcsRJdEdn9D9Q0TOzvbN6cbweJ+B1w+5XzeE57BnExtI9esWVBl7BrLuM7cQYGNO4Mnw799i/
-	29dWOwCtJ+qJglD39K4/XXfuGhf+xZc1BMnlpA5jGGZouEA+2lsKCzncJspERqXoKZpzDtGYosE
-	7h7JjidyseB56UNBo7S4KRaqKqzhG7HUZv75BSERUGhbpir6V1+ZVGrweK6GD0ixHEwPWLuSC4d
-	FwaIss02FDVHuPCUZ8zn99zjkUvXlPHPw6p2cAqbXz3+5n9x2jQjfVtoFaBVN7ypDSIGKDoDRGF
-	0ZjbS8V9r7B2t37ctjTCmSRioqt67/s0EyO29iYocbxXLvUjieCzl/Nb9bt08l7pWwpXhbrvvU+
-	SjfTif17OcwsXqzlj2HFN2dH+BnEEsfowmS0LiU2E2Gq2AZKxbf+nGH2XG0y0ho6tHxaGN4HEmc
-	EF+lh11HgPaWARqhUZ/dBX1krthIuBtgQf2i4FtC7EgkMbJvXMJxvP/kSPKJwZ8X/p9ylkP3wex
-	nEhs9vWpRZqYSc78/GGSXTAU/nX1RHXVH/T4b1pQS+YZa3g1wxW6ck6I8QqlkPBmdu7RIMfb7u+
-	LVnv26gHmdw2ck8LNR6O4AgRLkNkSxegC38DTHoiDV7g=
-X-Received: by 2002:a17:90b:2743:b0:3b3:a74d:f848 with SMTP id 98e67ed59e1d1-3b5e0623fe0mr950125a91.15.1796376386202;
-        Fri, 04 Dec 2026 01:26:26 -0800 (PST)
+        bh=V+137S3X7McFCgqrtkgQp+mSYAG1t5Z/OWn3n30drco=;
+        b=ghV+D9SH7uRByf9H1fog4L5+km/Xc7iW/6desE4vUBfMSQqdlu8vFRVmWPuderwPc+
+         ltKDk7LllVeTS2bu83guyX/cmXvJ6Ky9JFSvIQHBhwC5uqbyPutTEx2QhnKaNUQqgbmv
+         ZH/Uep6fAYJb0ZoxEuO4n/vRqvqPUlt2iCKxpfa8gsDqNPcTxSOvT/3CnrlRJDLG17kQ
+         SDWxVzYHhWxECTIpMvWj0d+9qiNo1yq0oq9oHeF75mQUyP+xk9PEphk/A54D+cVIcKBs
+         F4abiSC3oZAz73r59cLIa10vo6d8q9k4brhvZ2ulTO6GpIYq/MOlZ57ATD7H6NHvfd9j
+         zmIQ==
+X-Gm-Message-State: APuU4Z+g4UqkXDD0tFY2mer7clapmEaP+9o3vUkml2g1LCBnmELUNXuD
+	ymBMs+4KftHrBU+3hubndT/dQSqOqQmOXcb41PL3OJsZp1rj+7gYDBd6PJcPWEVa
+X-Gm-Gg: AZFdTZffnrmj8x4Gzvwie/BzRVQp496L/AEAdw1SnoLZkNldR96ZnUjNgxZ490A647C
+	pYKp7EFuzvSDm9P0cZzBzBy8hgvIxhIuyjsl/f3iKrrbceOeeC51Sj7rNAQZnL+VtFyH5ueM5/L
+	QdIgTaVv/6fO3b57o3L7CJur/KBQpcyT8mheCtG1YMAPcmTBaZgbBdtwnGKjDzVC9QUFPfqn1SB
+	WeBYG9V5fLa6tx6T1MH54PQozvnsmZ3Q1lEwV/D/R/Mbq6ToJO3nqhavqo1BXyw5AgR3g2bVDoJ
+	reG8rDVkVuSrGXg8hjnKGMdq8n4T9G9FgT97qrIfZRLv8BvsCtMB0WgVQg6huzpQyorZbmibiq8
+	JSLro/AMRxNmlffxZSyOl0qo8JFQVacqgojuy4kN7wwMVUaMgUSbbELdur+5eJLpAKkHUUKFVwo
+	HKfROZPjyQw+DsA9IN50svSLvzI7k7mNuIMRlwr8gbwCowJo1jFWTgt8XIN5aFItSjaC/r/tC29
+	0rQ8h8lYfqKwmhWYgaruiSXT2waSiIKpxJD1eteCo3nG2eoVolJNZWUtSjRIZtDkV5Vk/5wmp+X
+	zNT/1X7RGt4pCbHTSZfbHYU/kIK3WmRNmon8FdlNTyw+t6ClKZOLKtHdL7Vl5D2yZVen0XMz70J
+	Ue0lBD6eGC8BJcyDHB9gmPw==
+X-Received: by 2002:a17:90b:248f:b0:3b5:35eb:5e9d with SMTP id 98e67ed59e1d1-3b5e053b55amr893799a91.3.1796376388572;
+        Fri, 04 Dec 2026 01:26:28 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm8472029a91.12.2026.12.04.01.26.24
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm8472029a91.12.2026.12.04.01.26.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:26:25 -0800 (PST)
+        Fri, 04 Dec 2026 01:26:28 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
 Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-oe][blacksail][PATCH 4/10] gammu: patch CVE-2026-138160
-Date: Fri,  4 Dec 2026 22:26:03 +1300
-Message-ID: <20261204092609.2479561-4-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-oe][blacksail][PATCH 5/10] gammu: patch CVE-2026-138161
+Date: Fri,  4 Dec 2026 22:26:04 +1300
+Message-ID: <20261204092609.2479561-5-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204092609.2479561-1-ankur.tyagi85@gmail.com>
 References: <20261204092609.2479561-1-ankur.tyagi85@gmail.com>
@@ -63,204 +63,145 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 09:26:33 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134020
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134021
 Content-Type: text/plain; charset="utf-8"
 
 From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
 Details:
-https://nvd.nist.gov/vuln/detail/cve-2026-138160
+https://nvd.nist.gov/vuln/detail/cve-2026-138161
 
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../gammu/gammu/CVE-2026-138160_1.patch       |  52 +++++++++
- .../gammu/gammu/CVE-2026-138160_2.patch       | 107 ++++++++++++++++++
- .../gammu/gammu_1.42.0.bb                     |   2 +
- 3 files changed, 161 insertions(+)
- create mode 100644 meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138160_1.patch
- create mode 100644 meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138160_2.patch
+ .../gammu/gammu/CVE-2026-138161.patch         | 109 ++++++++++++++++++
+ .../gammu/gammu_1.42.0.bb                     |   1 +
+ 2 files changed, 110 insertions(+)
+ create mode 100644 meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138161.patch
 
-diff --git a/meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138160_1.patch b/meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138160_1.patch
+diff --git a/meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138161.patch b/meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138161.patch
 new file mode 100644
-index 0000000000..e34517ca78
+index 0000000000..0ee4715272
 --- /dev/null
-+++ b/meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138160_1.patch
-@@ -0,0 +1,52 @@
-+From cf50057e24f2a5aaff6c18e81c27ed8426df1be4 Mon Sep 17 00:00:00 2001
++++ b/meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138161.patch
+@@ -0,0 +1,109 @@
++From b247f26702dd909dc5e80b8d19f69858a56f636f Mon Sep 17 00:00:00 2001
 +From: =?UTF-8?q?Michal=20=C4=8Ciha=C5=99?= <michal@weblate.org>
-+Date: Fri, 6 Nov 2026 10:21:53 +0100
-+Subject: [PATCH] Bound text backup decoding before copying fields
++Date: Fri, 6 Nov 2026 09:38:47 +0100
++Subject: [PATCH] Validate text backup MD5 checksum before copying
 +
-+CVE: CVE-2026-138160
-+Upstream-Status: Backport [https://github.com/gammu/gammu/commit/8063e55b23b575ee0dc645ce6e94d8bdade0c0cf]
++(cherry picked from commit 91f62b818edaa221276d898e19ad4d092c36cdcb)
 +
-+Dropped test changes during backport
++CVE: CVE-2026-138161
++Upstream-Status: Backport [https://github.com/gammu/gammu/commit/91f62b818edaa221276d898e19ad4d092c36cdcb]
 +
 +Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 +---
-+ libgammu/service/backup/backtext.c | 18 +++++++++++++++++-
-+ 1 file changed, 17 insertions(+), 1 deletion(-)
++ libgammu/service/backup/backtext.c | 10 ++++++-
++ tests/CMakeLists.txt               |  9 ++++++
++ tests/backup-checksum.c            | 44 ++++++++++++++++++++++++++++++
++ 3 files changed, 62 insertions(+), 1 deletion(-)
++ create mode 100644 tests/backup-checksum.c
 +
 +diff --git a/libgammu/service/backup/backtext.c b/libgammu/service/backup/backtext.c
-+index c6096749c..46ac756b4 100644
++index e05735343..017625c47 100644
 +--- a/libgammu/service/backup/backtext.c
 ++++ b/libgammu/service/backup/backtext.c
-+@@ -238,6 +238,11 @@ static gboolean ReadBackupTextLen(INI_Section *file_info, const char *section, c
-+ 		EncodeUnicode(paramname,myname,strlen(myname));
-+ 		readvalue = INI_GetValue(file_info, section, paramname, UseUnicode);
-+ 		if (readvalue!=NULL) {
-++			/* Decoding cannot increase the number of characters. */
-++			if (UnicodeLength(readvalue + 2) >= sizeof(decodedvalue) / 2) {
-++				myvalue[0] = myvalue[1] = 0;
-++				return FALSE;
-++			}
-+ 			DecodeUnicodeSpecialChars(decodedvalue, readvalue+2);
-+ 			if ((UnicodeLength(decodedvalue) + 1) * 2 >= maxlen) {
-+ 				decodedvalue[maxlen - 1] = 0;
-+@@ -273,8 +278,19 @@ static gboolean ReadBackupTextLen(INI_Section *file_info, const char *section, c
-+ 			strcpy(paramname,myname);
-+ 			readvalue = ReadCFGText(file_info, section, paramname, UseUnicode);
-+ 			if (readvalue!=NULL) {
-++				size_t decoded_length;
-++				if (strlen(readvalue + 1) >= sizeof(decodedvalue)) {
-++					myvalue[0] = myvalue[1] = 0;
-++					return FALSE;
-++				}
-+ 				DecodeSpecialChars(decodedvalue, readvalue + 1);
-+-				EncodeUnicode(myvalue, decodedvalue, strlen(decodedvalue) - 1);
-++				decoded_length = strlen(decodedvalue);
-++				/* The decoded string includes a closing quote. */
-++				if (decoded_length == 0 || decoded_length - 1 >= maxlen / 2) {
-++					myvalue[0] = myvalue[1] = 0;
-++					return FALSE;
-++				}
-++				EncodeUnicode(myvalue, decodedvalue, decoded_length - 1);
-+ 			} else {
-+ 				myvalue[0]=0;
-+ 				myvalue[1]=0;
-diff --git a/meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138160_2.patch b/meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138160_2.patch
-new file mode 100644
-index 0000000000..b0695cb7ba
---- /dev/null
-+++ b/meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138160_2.patch
-@@ -0,0 +1,107 @@
-+From 99104c8b758c9a130612ba3664298579a3d791ad Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Michal=20=C4=8Ciha=C5=99?= <michal@weblate.org>
-+Date: Fri, 6 Nov 2026 10:21:53 +0100
-+Subject: [PATCH] Bound text backup decoding before copying fields
-+
-+CVE: CVE-2026-138160
-+Upstream-Status: Backport [https://github.com/gammu/gammu/commit/f224198cc316b590ac0c853aa98cfbcf491a16fe]
-+
-+Dropped test changes during backport
-+
-+Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
-+---
-+ libgammu/service/backup/backtext.c | 56 +++++++++++++++++-------------
-+ 1 file changed, 32 insertions(+), 24 deletions(-)
-+
-+diff --git a/libgammu/service/backup/backtext.c b/libgammu/service/backup/backtext.c
-+index 46ac756b4..e05735343 100644
-+--- a/libgammu/service/backup/backtext.c
-++++ b/libgammu/service/backup/backtext.c
-+@@ -231,28 +231,27 @@ static GSM_Error SaveBackupBase64(FILE *file, char *myname, unsigned char *data,
++@@ -3289,7 +3289,15 @@ GSM_Error LoadBackup(const char *FileName, GSM_Backup *backup)
++ 	sprintf(buffer,"Checksum");
++ 	if (UseUnicode) EncodeUnicode(buffer,"Checksum",8);
++ 	readvalue = ReadCFGText(file_info, buffer, "MD5", UseUnicode);
++-	if (readvalue!=NULL) strcpy(backup->MD5Original,readvalue);
+++	if (readvalue != NULL) {
+++		/* An MD5 digest is exactly 32 hexadecimal characters. */
+++		if (strlen(readvalue) != 32 ||
+++		    strspn(readvalue, "0123456789abcdefABCDEF") != 32) {
+++			error = ERR_CORRUPTED;
+++			goto fail_error;
+++		}
+++		memcpy(backup->MD5Original, readvalue, 33);
+++	}
 + 
-+ static gboolean ReadBackupTextLen(INI_Section *file_info, const char *section, const char *myname, char *myvalue, const size_t maxlen, const gboolean UseUnicode)
-+ {
-+-	unsigned char paramname[10000],*readvalue, decodedvalue[10000];
-++	unsigned char paramname[10000], *readvalue, *decodedvalue = NULL, *converted = NULL;
-++	size_t source_length, decoded_length, converted_length;
-+ 	gboolean ret = TRUE;
++ 	num = 0;
++         for (h = file_info; h != NULL; h = h->Next) {
++diff --git a/tests/CMakeLists.txt b/tests/CMakeLists.txt
++index 13ed1b183..c3151b637 100644
++--- a/tests/CMakeLists.txt
+++++ b/tests/CMakeLists.txt
++@@ -104,6 +104,15 @@ if (WITH_BACKUP)
++     endforeach(TESTBACKUP $BACKUPS)
++ endif (WITH_BACKUP)
 + 
-+ 	if (UseUnicode) {
-+ 		EncodeUnicode(paramname,myname,strlen(myname));
-+ 		readvalue = INI_GetValue(file_info, section, paramname, UseUnicode);
-+ 		if (readvalue!=NULL) {
-+-			/* Decoding cannot increase the number of characters. */
-+-			if (UnicodeLength(readvalue + 2) >= sizeof(decodedvalue) / 2) {
-+-				myvalue[0] = myvalue[1] = 0;
-+-				return FALSE;
-+-			}
-++			source_length = UnicodeLength(readvalue + 2);
-++			if (source_length > ((size_t)-1) / 2 - 1) goto invalid_text;
-++			decodedvalue = malloc((source_length + 1) * 2);
-++			if (decodedvalue == NULL) goto invalid_text;
-+ 			DecodeUnicodeSpecialChars(decodedvalue, readvalue+2);
-+-			if ((UnicodeLength(decodedvalue) + 1) * 2 >= maxlen) {
-+-				decodedvalue[maxlen - 1] = 0;
-+-				decodedvalue[maxlen - 2] = 0;
-+-				dbgprintf(NULL, "String too long!\n");
-+-				ret = FALSE;
-+-			}
-++			decoded_length = UnicodeLength(decodedvalue);
-++			/* The decoded string still includes the closing quote. */
-++			if (decoded_length == 0 || decoded_length > maxlen / 2) goto invalid_text;
-++			decodedvalue[(decoded_length - 1) * 2] = 0;
-++			decodedvalue[(decoded_length - 1) * 2 + 1] = 0;
-+ 			CopyUnicodeString(myvalue, decodedvalue);
-+-			myvalue[UnicodeLength(myvalue)*2-2]=0;
-+-			myvalue[UnicodeLength(myvalue)*2-1]=0;
-++			free(decodedvalue);
-++			decodedvalue = NULL;
-+ 
-+ 			dbgprintf(NULL, "Cfg read: %s\n",DecodeUnicodeString(readvalue));
-+ 		} else {
-+@@ -278,19 +277,23 @@ static gboolean ReadBackupTextLen(INI_Section *file_info, const char *section, c
-+ 			strcpy(paramname,myname);
-+ 			readvalue = ReadCFGText(file_info, section, paramname, UseUnicode);
-+ 			if (readvalue!=NULL) {
-+-				size_t decoded_length;
-+-				if (strlen(readvalue + 1) >= sizeof(decodedvalue)) {
-+-					myvalue[0] = myvalue[1] = 0;
-+-					return FALSE;
-+-				}
-++				source_length = strlen(readvalue + 1);
-++				if (source_length == (size_t)-1) goto invalid_text;
-++				decodedvalue = malloc(source_length + 1);
-++				if (decodedvalue == NULL) goto invalid_text;
-+ 				DecodeSpecialChars(decodedvalue, readvalue + 1);
-+ 				decoded_length = strlen(decodedvalue);
-+ 				/* The decoded string includes a closing quote. */
-+-				if (decoded_length == 0 || decoded_length - 1 >= maxlen / 2) {
-+-					myvalue[0] = myvalue[1] = 0;
-+-					return FALSE;
-+-				}
-+-				EncodeUnicode(myvalue, decodedvalue, decoded_length - 1);
-++				if (decoded_length == 0 || decoded_length > ((size_t)-1) / 2 - 1) goto invalid_text;
-++				converted = malloc((decoded_length + 1) * 2);
-++				if (converted == NULL) goto invalid_text;
-++				EncodeUnicode(converted, decodedvalue, decoded_length - 1);
-++				converted_length = UnicodeLength(converted);
-++				if (converted_length >= maxlen / 2) goto invalid_text;
-++				memcpy(myvalue, converted, (converted_length + 1) * 2);
-++				free(decodedvalue);
-++				free(converted);
-++				decodedvalue = converted = NULL;
-+ 			} else {
-+ 				myvalue[0]=0;
-+ 				myvalue[1]=0;
-+@@ -299,6 +302,11 @@ static gboolean ReadBackupTextLen(INI_Section *file_info, const char *section, c
-+ 		}
-+ 	}
-+ 	return ret;
-++invalid_text:
-++	free(decodedvalue);
-++	free(converted);
-++	myvalue[0] = myvalue[1] = 0;
-++	return FALSE;
-+ }
-+ 
-+ static GSM_Error SaveVCalDateTime(FILE *file, GSM_DateTime *dt, gboolean UseUnicode)
+++if (WITH_BACKUP)
+++    add_executable(backup-checksum backup-checksum.c)
+++    add_coverage(backup-checksum)
+++    target_link_libraries(backup-checksum libGammu ${LIBINTL_LIBRARIES})
+++    add_test(backup-checksum
+++        "${GAMMU_TEST_PATH}/backup-checksum${CMAKE_EXECUTABLE_SUFFIX}"
+++        "${CMAKE_CURRENT_BINARY_DIR}/backup-checksum.backup")
+++endif (WITH_BACKUP)
+++
++ # Basic check for statemachine functionality
++ add_executable(statemachine-init statemachine-init.c)
++ add_coverage(statemachine-init)
++diff --git a/tests/backup-checksum.c b/tests/backup-checksum.c
++new file mode 100644
++index 000000000..39b470ffd
++--- /dev/null
+++++ b/tests/backup-checksum.c
++@@ -0,0 +1,44 @@
+++#include <gammu.h>
+++#include <stdio.h>
+++#include <stdlib.h>
+++#include <string.h>
+++
+++#include "common.h"
+++
+++static void check_checksum(const char *path, size_t length, int invalid_hex,
+++			   GSM_Error expected)
+++{
+++	GSM_Backup *backup = malloc(sizeof(*backup));
+++	FILE *file = fopen(path, "wb");
+++	size_t i;
+++
+++	test_result(backup != NULL);
+++	test_result(file != NULL);
+++	test_result(fputs("[Backup]\nFormat=1.04\n[Checksum]\nMD5=", file) >= 0);
+++	for (i = 0; i < length; i++) {
+++		test_result(fputc(invalid_hex && i == length / 2 ? 'G' : 'a', file) != EOF);
+++	}
+++	test_result(fputc('\n', file) != EOF);
+++	test_result(fclose(file) == 0);
+++
+++	test_result(GSM_ReadBackupFile(path, backup, GSM_Backup_Gammu) == expected);
+++	if (expected == ERR_NONE) {
+++		test_result(strlen(backup->MD5Original) == 32);
+++	}
+++	GSM_FreeBackup(backup);
+++	free(backup);
+++	test_result(remove(path) == 0);
+++}
+++
+++int main(int argc, char **argv)
+++{
+++	test_result(argc == 2);
+++	check_checksum(argv[1], 32, 0, ERR_NONE);
+++	check_checksum(argv[1], 31, 0, ERR_CORRUPTED);
+++	check_checksum(argv[1], 33, 0, ERR_CORRUPTED);
+++	check_checksum(argv[1], 99, 0, ERR_CORRUPTED);
+++	check_checksum(argv[1], 100, 0, ERR_CORRUPTED);
+++	check_checksum(argv[1], 400, 0, ERR_CORRUPTED);
+++	check_checksum(argv[1], 32, 1, ERR_CORRUPTED);
+++	return 0;
+++}
 diff --git a/meta-oe/recipes-connectivity/gammu/gammu_1.42.0.bb b/meta-oe/recipes-connectivity/gammu/gammu_1.42.0.bb
-index 353ee37f46..e8d926b996 100644
+index e8d926b996..98ba6204e7 100644
 --- a/meta-oe/recipes-connectivity/gammu/gammu_1.42.0.bb
 +++ b/meta-oe/recipes-connectivity/gammu/gammu_1.42.0.bb
-@@ -8,6 +8,8 @@ SRC_URI = "https://dl.cihar.com/${BPN}/releases/${BP}.tar.xz \
-     file://gammurc \
-     file://gammu-smsdrc \
+@@ -10,6 +10,7 @@ SRC_URI = "https://dl.cihar.com/${BPN}/releases/${BP}.tar.xz \
      file://0001-allow-build-with-cmake-4.patch \
-+    file://CVE-2026-138160_1.patch \
-+    file://CVE-2026-138160_2.patch \
+     file://CVE-2026-138160_1.patch \
+     file://CVE-2026-138160_2.patch \
++    file://CVE-2026-138161.patch \
  "
  
  SRC_URI[sha256sum] = "d8f152314d7e4d3d643610d742845e0a016ce97c234ad4b1151574e1b09651ee"
