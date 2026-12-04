@@ -1,105 +1,98 @@
 Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3888.1796409166728365524
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3890.1796409169226967765
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 04 Dec 2026 10:32:46 -0800
+ Fri, 04 Dec 2026 10:32:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=oaTtE1zk;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=fV78yQ/r;
  spf=pass (domain: gmail.com, ip: 74.125.82.47, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5f12565so1081355c88.1
-        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 10:32:46 -0800 (PST)
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1458279c88.1
+        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 10:32:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796409166; x=1797013966; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796409169; x=1797013969; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oOI5kLp/IE8q/9Ng6caj+CGVF2WqrpnpnuT5KPBnELY=;
-        b=oaTtE1zkNoJh/PQivuFNuRVSZTZcL1fkybNJQvo7QI0QwcDf2UCEHGTjhcLmdr+Kdh
-         X7x8sdNKVGMk5yclkNPs2ohPyqwYdYTlKNoXsj5RP28GKZmYJ0lttYqTbJ0l4i/AePq6
-         9vIKTbC1/0cEer+PBUcF0wEi2ml4JrXps1e7ctfLo+yA2pLTLWhkgrdJhdtrfaKG/cNR
-         Lw92TJ8pDhmqTFJfSlu5zcEVWc+8crAv9l/A1X9wTnow4Fa66xyoJ04W2QyCwdUaq8YP
-         Vj4CTPegIfndmBA/+CXaHOWAm0IY/aODqXQ9fTHPkbQ74JqmrjRTf19JaJI3a/FiaSqf
-         ouQA==
+        bh=WU7qhPTDRhajdqk7Vhvw9WlVq5zpWSXKjj4uGUP+bQU=;
+        b=fV78yQ/rgH02IuURF+MwqUc3KXAqE8uelSnuvfuB7tdEoCgqY1y0dd/4cjKQ30OQ4t
+         faAcgcIv00cuBgjxRpVK0JcSS+7+lK7npOa/K6GvPSbVi9dA4nFkGCcceAlv70flxPG9
+         Lutx1K6oKaGzbYigixIu/dXzv2lOm7Qi1keF4SCFW6kX8P92i8hHaSAbhNO+MFw/k5Bb
+         /lAUCPnXWEB91UCmMJtb5ghdJwV+9z8mgrsk8R9ZUOaEAtUH54Ema07dfIdNCcPou38i
+         rFb7c7wxdEtFFTjDRy0kzzHFadiHq8vMVKRe+h4PH6Fxb4tpoZOUprpfjvvMarTZC5FD
+         XWwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796409166; x=1797013966;
+        d=1e100.net; s=20260707; t=1796409169; x=1797013969;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oOI5kLp/IE8q/9Ng6caj+CGVF2WqrpnpnuT5KPBnELY=;
-        b=Fv06UPV6Eyufrqw2/eNhwxpquIXEViHgjd4+oVsamxu86J4PX8uC0zO+XS/NaM1S3X
-         aDy99YtRS1YgXufH621rTUWZU/+ck1aBkQc4Et5DEX3E05J6uhj1kcvVbnoMQIvNESk1
-         vKqocQDs3SFJ3pFgRu/kZBoQpd46hqWRPotT0XlCeae77LZ0SZsyO2eas2r2kxLU3nqN
-         SwrZPd8OU5mAh9FUic/M+ob+m9k18mGVaVHFQU2KjGtA9W8nK20JpehE4fdJalEbDktF
-         N9mRfpi10NwCEROCet15At1TeRopNHC7zoEhqt2dnZ3PzrtkQWp71rDfrCJI+PJb7PHK
-         qtxQ==
-X-Gm-Message-State: AB4q+uGRg+R8QSp15x3pRoQMdPisCIaxhjGrjM2ID5pQBJTjy/7q76kQ
-	DZh/ltt1sxXy3I1NnTNgFKfjFEFaY8Un9mrh7K0XBF1F3HGYpASIt4xvYiYmAN9f
-X-Gm-Gg: AZFdTZfL7Sfz8SkEcIFxptAUS6UGTRk2P4TCt/xUlPIsXueo/b5ES36RF+Lyuqw6gS0
-	QMdCNfztJwSiZ7DUpd5SgJBzMg+cDX9WTzTmHNI0VLmx94XXH9Av0/sIZcv0zQlTLrfTtEapDlr
-	niyl5h4g7FvrK7aQ0Fc4ioqpRiKXYYsUcsXMVjUPUqiqYgeXFBk2NLlcPTEtN/nCAtIb5jJ2NRG
-	PcJssU9u4M0ljyPs+M67mfx+g1975bm1wzdWr8V1GWex3VR/L4pLZW+h+RYfYdWh3/Xs+h04jep
-	hffHKMk/SfAa64iOfBU5jqEY1BlzUv4u423WMoCoOkBDIGm+VhbxLYEoqcbxTirXnR5qjiJgqOT
-	WriEjyyH/8T7vmVJUIOUmDvGVy5XZLzc3l6ywFzjnaNGKulU0ADuoHU7JHdJbClJ07dbhVWxB3G
-	XDLQBQlwBnu+j0+lkLOh7H7D1/Nw9JghmFmIsa5gBwXY0AFrYOM39QylljT3BJjp+b3FtUGaHe9
-	ahPXrTMedGQeXy0Po42OjCJGEm31HiAN1KyF/MeD5HMlljknk+hH3RtbgAVbeEuzMXnNx4wG3/9
-	X76zgYcC7wFCRT5FLOvMI51IXM2FLsSRrM2V/pvCe2yUf+QZmAsr5uVpHvXBiXgu5evDF2W0BhB
-	PqMnwUxL2LJfcKn6hLt3JznrsIEa9vdrpInJZkjh9lgR/KGJLIFf4eP1he91BJYQBS9gHs6IwkJ
-	DeA48EUH+NLG02nD8RVslvhYVnVB4MUo/PqyKsUYohev46vt3kNzjkeOeNBYN+KA5xozcJvKX33
-	qwXMnBoK4HSTDKTr+bh5qYBw70w4euzlFducfuN/XlGErottXHog24zXO06muiQLyWaPqNU3qNn
-	fpw7
-X-Received: by 2002:a05:693c:60c6:b0:387:47d9:aa0e with SMTP id 5a478bee46e88-387521e2745mr2762602eec.31.1796409165787;
-        Fri, 04 Dec 2026 10:32:45 -0800 (PST)
+        bh=WU7qhPTDRhajdqk7Vhvw9WlVq5zpWSXKjj4uGUP+bQU=;
+        b=jF88B4kK7KChsphzosoH46zUMHFyo6IWLpwxx7AmE2FT4RtBtvZ04Mw4ZmWnIymkuk
+         gGS8bozeaml7/kcXDorUdISk0c88vZwEPTOrI6aBwSS4OFEy7HbJogfMtUeJfY2lsrPd
+         CWvWWoWA2M7u6XnZzRnTZDgYqnzSNmhAGvGAbInU+fBKWT/nyQQBMRn6GQzBJS0A+ays
+         R45A52US+Hdj3I+5uTSyVCJ4Gz63AZXS18iWWO+XutFwlp/qpFDon5JovjXoFVI3Jl6P
+         8SnpRKa7eDEApZjppd1/+A5nz+QQlL3VFqKwUuwme7YxcwhgT/sryxo4nBEgU3wIjR4d
+         4aZw==
+X-Gm-Message-State: APuU4Z98rezZg9D+tZZ9xO5lC/39AjMEMADVxStE2Q8jI/SVtvb/H6+H
+	ACGB3s+sjyLI7LJu/AAzZuPb8E7gn8KwwZ1Zz4VGYrOjLBvXUNFGYn5vop88ANYr
+X-Gm-Gg: AZFdTZeU1806eqNGbdIsadfmYqFNpKokQAjuP3qyaTk1dZqe6vJuwxoexpuhEnrkgIT
+	UTg7lbLwKOoVRKbVnyvsWXoDasppCbaGrwy19mM7/qqBfMeONmBcfcffKg+llK1plzCkb8NM0dU
+	hgz0bp0+Oq7O8dIGBP+CClZJ6HTagSIpKfPKZwiwlzV3XJCPNN+cgxPbaaxiHgecInSIWKk/trL
+	l8qwRvzPQeHCAjk6FgWJkNh07vT9/tO9Eu5fd+VOUAYdjs3NnT30f0A2gRoCcs+bkMaZQKioNEU
+	fV67JxyiFo8Tp7mKVzqXv/iIvDhS8eSlAHafrl+gD9U4kBpylJCXPq4hYLYa7aIZuIhue0CwC77
+	o3vACcZ0rA+MvEDKyZ7fcYv1S1ZacLaJiL1UhtZcMmvHHARUCA+tLEzmjPv9P91RdQP7aYBfEMa
+	2Ne+Z0ZrbT2ovpjx+vS6CwFhcer0Ra3agJbcZVuIohmAuuC9wf+v1YcVMNyt7zAhgpjllGwmCER
+	90fuyKbd+vZm0CP8H8Y5DHEwjKGiAbe5afnCWQDKJsElHF670yVTexJLmCoqFULX8XGk39O1TET
+	a5iqqDSHwav6AeoxGMFUjsQXe3lAvU+VMOXYXPTRMtzJtkn4yriPa4QDM7hG1ntBiS59Ct6u9LT
+	BBwOxHFZINZZ07LhIhR/g1KimgrYrMQQ9Rc6p51FVHsAR3IepCG9TPxPTZ7LCs/gZClTkK8CNYB
+	yZYN05W9/f4vXW3glBhmfDzvoTNGL6F5vnOB9xstoW6auOZ4T1bNR89lrFb0sTLzQlluEOYuARo
+	KQyfZuMSR9F9wi2n/VRjW2e0w6Pql3pFiiKh+/2Fq052XOmvfpE884D3G6qsg0NCb27OgotWiQX
+	M0ew
+X-Received: by 2002:a05:701a:845e:10b0:1b5:4b48:b9ee with SMTP id a92af1059eb24-1b5d70febbemr2669344c88.26.1796409168625;
+        Fri, 04 Dec 2026 10:32:48 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207a50fsm9535553eec.1.2026.12.04.10.32.45
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d0e64sm8999768c88.2.2026.12.04.10.32.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:32:45 -0800 (PST)
+        Fri, 04 Dec 2026 10:32:48 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-networking][PATCH 5/5] openvpn: Upgrade 2.7.9 -> 2.7.10
-Date: Fri,  4 Dec 2026 10:32:37 -0800
-Message-ID: <20261204183238.546150-6-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 01/18] python3-aiohue: Upgrade 4.9.2 -> 4.9.3
+Date: Fri,  4 Dec 2026 10:32:29 -0800
+Message-ID: <20261204183246.546189-2-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204183238.546150-1-khem.raj@oss.qualcomm.com>
-References: <20261204183238.546150-1-khem.raj@oss.qualcomm.com>
+In-Reply-To: <20261204183246.546189-1-khem.raj@oss.qualcomm.com>
+References: <20261204183246.546189-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 18:32:47 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134065
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 18:32:57 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134067
 Content-Type: text/plain; charset="utf-8"
 
-Security release:
-- CVE-2026-142094: crash on malformed UDP packets
-- CVE-2026-135412: CPU starvation in the mbedTLS handshake with
-  oversized certificates; certificate serials over 40 bytes are now
-  always rejected
-- CVE-2026-142125: --dns-updown hardening on non-Windows platforms
-
-Also fixes compression corrupting queued broadcast packets, DCO status
-crashes and client-nat with IP options; --max-clients now raises the
-open files limit.
+Keep idle connections to the bridge open longer than the keepalive
+interval, return room and zone lights in the order of their children,
+and try https first when looking for a Hue bridge.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../openvpn/{openvpn_2.7.9.bb => openvpn_2.7.10.bb}             | 2 +-
+ .../python/{python3-aiohue_4.9.2.bb => python3-aiohue_4.9.3.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-networking/recipes-support/openvpn/{openvpn_2.7.9.bb => openvpn_2.7.10.bb} (98%)
+ rename meta-python/recipes-devtools/python/{python3-aiohue_4.9.2.bb => python3-aiohue_4.9.3.bb} (81%)
 
-diff --git a/meta-networking/recipes-support/openvpn/openvpn_2.7.9.bb b/meta-networking/recipes-support/openvpn/openvpn_2.7.10.bb
-similarity index 98%
-rename from meta-networking/recipes-support/openvpn/openvpn_2.7.9.bb
-rename to meta-networking/recipes-support/openvpn/openvpn_2.7.10.bb
-index 8b262f9acd..1045efce07 100644
---- a/meta-networking/recipes-support/openvpn/openvpn_2.7.9.bb
-+++ b/meta-networking/recipes-support/openvpn/openvpn_2.7.10.bb
-@@ -15,7 +15,7 @@ SRC_URI = "https://github.com/OpenVPN/openvpn/releases/download/v${PV}/${BP}.tar
+diff --git a/meta-python/recipes-devtools/python/python3-aiohue_4.9.2.bb b/meta-python/recipes-devtools/python/python3-aiohue_4.9.3.bb
+similarity index 81%
+rename from meta-python/recipes-devtools/python/python3-aiohue_4.9.2.bb
+rename to meta-python/recipes-devtools/python/python3-aiohue_4.9.3.bb
+index f326ec8c55..edaea9b3e3 100644
+--- a/meta-python/recipes-devtools/python/python3-aiohue_4.9.2.bb
++++ b/meta-python/recipes-devtools/python/python3-aiohue_4.9.3.bb
+@@ -4,7 +4,7 @@ SECTION = "devel/python"
+ LICENSE = "Apache-2.0"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=dab31a1d28183826937f4b152143a33f"
  
- UPSTREAM_CHECK_URI = "https://openvpn.net/community-downloads"
+-SRC_URI[sha256sum] = "3f1e0e33b5f9b4b75b305d852bea0693234acb669cb9d1625842755a28203462"
++SRC_URI[sha256sum] = "f85f136702321e24c8f467c2d5623b82b22cc422a59ba15dfe45fe9d44830efa"
  
--SRC_URI[sha256sum] = "c42a6ed892ddfe2d6e3317a5040f19bec5827564affb2fe3f2b3904a94daacb1"
-+SRC_URI[sha256sum] = "0584613ade97a5ab67bf3e7b99feaaf6a70d50f8a2600a66cc32ed2458d64d63"
- 
- CVE_STATUS[CVE-2020-27569] = "not-applicable-config: Applies only Aviatrix OpenVPN client, not openvpn"
+ inherit pypi python_setuptools_build_meta
  
