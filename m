@@ -1,65 +1,65 @@
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3749.1796409172858282973
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3750.1796409174395155720
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 04 Dec 2026 10:32:52 -0800
+ Fri, 04 Dec 2026 10:32:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=VOw9Dgr8;
- spf=pass (domain: gmail.com, ip: 74.125.82.52, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f9938cso1427180c88.1
-        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 10:32:52 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=DV9K8ISg;
+ spf=pass (domain: gmail.com, ip: 74.125.82.47, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-15ea896ddc8so1669570c88.0
+        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 10:32:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796409172; x=1797013972; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796409174; x=1797013974; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0HN/DkjPkFaxELfBaXXXF1YgjYQDNtpw7pGE/4EwNgs=;
-        b=VOw9Dgr8sWNxnq9zQy2ZY/lYDwkzaiSf7NB3RehZZt2Ycsnn2wrHfRf99/DbIcxw2u
-         ecACML2sWsI2prY19K/eER3HB53ZBPAY3H/mFCbA4nW92m6c98ZUrnY1pIumc/PFTb4I
-         6Dhex0HgBDdRTyGBVm7tQUNSdHy21WGjMCdcet3GdxCGDd58TAGZmD4tGMTEtVU4/A5z
-         6GpF5JrbKoF9ju14R4ECW7gUPWmJcv1F9Q8tFiestrZBEnm2pDxFzzlh7tZXoIbakgvU
-         huQ1r/JsT9TCk4wY+EqmMyZCZcNnwTVKiMrhvlUfCk4r/qFOFSPA+bI4qOp6ERcR7Txz
-         MkAA==
+        bh=lSXq0FCWAcliaTwJneSizUXyNxnTfu9HgcBZRiTYGM8=;
+        b=DV9K8ISgGF3g5BLTJ+poEDapwcF4aCay5J1TR66HMvNic4rBYI74W9jY/GWcMRF0Mv
+         OjTbTyPMDI91B+14y0UL9LY30rNy89y2gvquEvFSVxujOKUdpA6tudNbCAb8Z6or4YxY
+         rwELptl/IEQFLTBF7ymXnRgrtoF+BzzlxmZtnu6xs2aeVJKi/Vucuic/9VEAOTpZ/vfF
+         X8EYX0z9Jx9rS3vEniWGsEwDy9ZGGWkIWa7MfSWiyeFbqKhHl0MjIjj3DgPeM5CdQItB
+         pr8eupIlxqMcGsr1OKbTipbppjwJpeWsu2gDhW0mxNA+GqpiQU2mBgkRElKRBqJz5zwz
+         XMuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796409172; x=1797013972;
+        d=1e100.net; s=20260707; t=1796409174; x=1797013974;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0HN/DkjPkFaxELfBaXXXF1YgjYQDNtpw7pGE/4EwNgs=;
-        b=uxsbAxo7iz5vSeSo61Sk0T7PpkTOheb7kD7thb+B6x8AJbaet3HXABZpV8qdjb5Afw
-         RDc26PgRJi3qUOq1etmyeu5CSNdBwN4ysXF/7rcvposSn5MP+2fE7pb1w3ksyH6/Dzuq
-         4KPXb/2xlpDDw6CPGs31AA8vF7McjqwdzLWYdidw4mwB9joxhnscBZeSISfM1jDFMZjJ
-         zQf6pdb1UsuTXnmoQf6yQzzoSCBISv0cGrjiyCwoLsyN48bpKIO+hO6FyfKfaxe2oTtr
-         JvpaFxbUelBoYOIDBD2Bh9DlUXoKjlwF15J2mcPA/5GRH9Y70MZWS9DiwXAJfMWnuQsN
-         6rNQ==
-X-Gm-Message-State: APuU4Z9axKwtKqTsYA0arBTPBt7WEUQXdO/vQQQY883hn8sVisZAPMH7
-	VcU0v8gNN9XcpnGEAF3Gm4DLdpLcKEBOOMOVorUVoRjyoNUe62kooTAHc2/ywjjS
-X-Gm-Gg: AZFdTZfy+WYlca8wm70TXF0sIniuPmEGTPbWcQy6ZiHPyUGf3MXzfs0j6c0ePst9Fv0
-	OfuQJyUkC2fRiASN+4H8FDhVYBWiv+TmcvITIMtBYlsCKlnHWjihRo6qox95ZwRmt5NCHCggXon
-	eq0gYbLXJkCnp7Q0HjbEk80XStPnJZrYU5wkWkTXdUZRv0bKZK0+73TwU4NhT76aPmV/h8oM1FE
-	aGTElMwcRNNa9uRSolC1n63ccxk8X5/HVLXlcecYenY+kvcAkVEUIKL4S8CTiXUch3J7+wVx/Ye
-	D1JysAluTrc0NF8Tb6Ngab22Rek6iqrkQaR/DcW9zq39ELXf9eCG50gOb+0BSkxKgXqb4/Tgf0f
-	JsXypCclaUcEWt7qUyISl6cuk/9unGJeA2FnzlFXxxKCKn2Ci/iRz3TbRDddoHTd99jjCssYhUF
-	LO6IsPWaMeGxsraM7++D6j81lgYmxRwLDOtfa7ctEBTZSKodsy5l/cLMdeW08ojBFpA3wALFx4B
-	kToOzMlWyYO/CiTc/aFQBH2stds9AVNXLK4mnYmZcyKlJtojwIqcDY+NVa5tByy/Xap//xSNC03
-	emwqqHGIx6N1NmEE7LH8MhvJrdfrwSGbUVj7NaRdScXf0vbt103L3d9aYah8RJaxgp9QEU3dAoo
-	Am8YM0aPfDz+ebZXl7rfT6l9JE+T0UvQT4Fo4f3yU4Rlnxo7DAXCpdOqILH9gwrRRaYeO78pQkQ
-	OVlXAmUJ1LUoSmblcn4jBjLJtYgN/8YLg0t8xqTTkXNEOPSz+X80O0E8K/21WGR6jXA4tulWWrd
-	BIwha+VSKzXCnryu8dOG/9qBPCIVN59Z33+6P1S6dUR0HCm8y3wHa1mdpXg7WOqIn1CV3QT4Zw5
-	OFLq
-X-Received: by 2002:a05:701b:2704:b0:151:2e62:fe6d with SMTP id a92af1059eb24-1b5d7125d62mr2602111c88.22.1796409171963;
-        Fri, 04 Dec 2026 10:32:51 -0800 (PST)
+        bh=lSXq0FCWAcliaTwJneSizUXyNxnTfu9HgcBZRiTYGM8=;
+        b=BnB4xi6fZar8P2shP5uxxhmCdb8Y7TxwN9X6pEaNV8zX2JfokhUwOHqsnhlvtM9uc2
+         syduWbbuFd6ErOG/Fc2xgtatzS9VVst/VWKN3ZLhAriwaDzsg7RgRQNZVfRxD1tMCd4L
+         M7eIHiCCjd0IyO+ZEMaZ0qwaYuddA8uwTAS80pvfPDOkuSHHSVEY2SRRWcZPmCVR5Kv8
+         Gmw4qCcHbXNAihequi1MrdrTY/SBGJzhibv/w6L6QkPwcCaFBbKOYDQGII1yBopqrh5R
+         QitSE29+rY89WWz3mpU/FmC8VYxPzzM+N3qRxd6tKSKBrNkqFeTp3+ZEl8dBuilVjafY
+         IPOg==
+X-Gm-Message-State: APuU4Z9MXN92l1nzHRtgAnzoMYFeVjbJuxGou0r0Eg5WmgbDmHPDV9q7
+	8+S7LTxccyXZkP6FLcGVuVhm8ABCgzWebjm+xDwq8AiCtp4GFb7yyoYENa5QRrLP
+X-Gm-Gg: AZFdTZe24JsrHEsgi2HglUBOBmqd9IOVK/UmVkIPM/xld9Vd3qS4vmStIaVfZj0xEwX
+	mWt9OeX4e1r2J4A4llWRmQr/qceLRGZ8ImQaxa09Rl9p28fL4Nnloo7NBG5nI5T1rni4NX8ti70
+	ZxQNpmT3SDJjZZ15RUoEXSgOxjAWoH+qCYFb1iROk01bV3BiRyxwj3v2Ae/j5+dBHddPjIWIbi5
+	18dX8MwIxS0NsG8f7WD5rtr3zrll/1SkCaIkdygBde4M+1+mlbpw309g0PQ+7uApAaN5Npdsk1i
+	XXlFdziNRbxr5RM53s456KvKFXPsn8+PuwJISdpyY/ZM6OhVm21i44x+t7lkiIjcyLj+pi9L6YW
+	/nw3FxFAS0rdqMC8I96aBJRYceBYUrBFsGRobDs9bYw6nXH4wPleVF3vyS2g0oMQHHfYDBtCWen
+	VUfZ3i57XZbGVPdhFF86aknUKapiWb5gVBw6MQg+5bZgLJtimZPvO+vhMZCwDBee2/ZvTNbqYCt
+	NU0XLgRTnpRD1w/dOcQLBKWOlQAGs1ddrwBGLRtiDnn3VoL41nBOV7h8Wnyevt7foI7hXRlWkPc
+	sX8s+BcKOrLvRtXc8TvFzvid0XGND75+n/3oGYD2CpYUpOnkhoT3eBNR6wNtr2iOSPFs9mb/01i
+	dEOfdwXVZ2XBuxigop0akzPKo0GvXhAOBL3XzCo1FnnjtLBamHX/rFofNBsaIvPPgpE59JisbTb
+	zUMZEAh4s8ZHGrPOHSVuJGWKvX8KUL/K2Pnz0AhUKirYLE4DCZGqsyOFJtRlFONDgvwHN3H+pw3
+	rbAl8XGi5xqVnvpWRRyZfgVKfuKjZ3sbDM1DF58LsHtx2gYvmHyE60XtxdOrCl8DFFWMzTjb5YL
+	CoHK
+X-Received: by 2002:a05:7022:b059:20b0:1b3:aa92:b183 with SMTP id a92af1059eb24-1b5d70d4b5bmr2672731c88.15.1796409173705;
+        Fri, 04 Dec 2026 10:32:53 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d0e64sm8999768c88.2.2026.12.04.10.32.51
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d63d0e64sm8999768c88.2.2026.12.04.10.32.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 10:32:51 -0800 (PST)
+        Fri, 04 Dec 2026 10:32:53 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 05/18] python3-engineio: Upgrade 4.15.1 -> 4.15.2
-Date: Fri,  4 Dec 2026 10:32:33 -0800
-Message-ID: <20261204183246.546189-6-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 07/18] python3-fastapi: Upgrade 0.165.0 -> 0.165.1
+Date: Fri,  4 Dec 2026 10:32:35 -0800
+Message-ID: <20261204183246.546189-8-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261204183246.546189-1-khem.raj@oss.qualcomm.com>
 References: <20261204183246.546189-1-khem.raj@oss.qualcomm.com>
@@ -67,27 +67,31 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 18:32:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134071
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134073
 Content-Type: text/plain; charset="utf-8"
 
-Fixes an indentation error; no other changes.
+Fix multiple file upload pickers in Swagger UI; otherwise translation
+updates.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../{python3-engineio_4.15.1.bb => python3-engineio_4.15.2.bb}  | 2 +-
+ .../{python3-fastapi_0.165.0.bb => python3-fastapi_0.165.1.bb}  | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-engineio_4.15.1.bb => python3-engineio_4.15.2.bb} (84%)
+ rename meta-python/recipes-devtools/python/{python3-fastapi_0.165.0.bb => python3-fastapi_0.165.1.bb} (95%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-engineio_4.15.1.bb b/meta-python/recipes-devtools/python/python3-engineio_4.15.2.bb
-similarity index 84%
-rename from meta-python/recipes-devtools/python/python3-engineio_4.15.1.bb
-rename to meta-python/recipes-devtools/python/python3-engineio_4.15.2.bb
-index bed536229c..e65f4764ea 100644
---- a/meta-python/recipes-devtools/python/python3-engineio_4.15.1.bb
-+++ b/meta-python/recipes-devtools/python/python3-engineio_4.15.2.bb
-@@ -20,4 +20,4 @@ RDEPENDS:${PN} += " \
- 	python3-threading \
- "
+diff --git a/meta-python/recipes-devtools/python/python3-fastapi_0.165.0.bb b/meta-python/recipes-devtools/python/python3-fastapi_0.165.1.bb
+similarity index 95%
+rename from meta-python/recipes-devtools/python/python3-fastapi_0.165.0.bb
+rename to meta-python/recipes-devtools/python/python3-fastapi_0.165.1.bb
+index 57b0cfc7e7..3094e36b13 100644
+--- a/meta-python/recipes-devtools/python/python3-fastapi_0.165.0.bb
++++ b/meta-python/recipes-devtools/python/python3-fastapi_0.165.1.bb
+@@ -4,7 +4,7 @@ HOMEPAGE = "https://fastapi.tiangolo.com/"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=95792ff3fe8e11aa49ceb247e66e4810"
  
--SRC_URI[sha256sum] = "1a412e798a90c64fabe7b20798939ae6d4a03f34da8a33d5a21a25a8bbbc3612"
-+SRC_URI[sha256sum] = "e0e3e5229cc0caa586a97099c30ee9a547458b4ebae4635f72a6e171c82ab491"
+-SRC_URI[sha256sum] = "dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab"
++SRC_URI[sha256sum] = "d8c10e536963d61a40379cc9e7e3dc677b4be27061aa4c8b5332dea7ec30c4a8"
+ 
+ SRC_URI += "file://run-ptest"
+ 
