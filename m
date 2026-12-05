@@ -1,97 +1,94 @@
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1964.1796453674805030461
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1964.1796453676644748875
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 04 Dec 2026 22:54:34 -0800
+ Fri, 04 Dec 2026 22:54:36 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=YzS1hIgS;
- spf=pass (domain: gmail.com, ip: 74.125.82.179, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-385d8a00598so2354987eec.1
-        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 22:54:34 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=dXMp53Tu;
+ spf=pass (domain: gmail.com, ip: 74.125.82.169, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-387486ad5abso2660339eec.0
+        for <openembedded-devel@lists.openembedded.org>; Fri, 04 Dec 2026 22:54:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796453674; x=1797058474; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796453676; x=1797058476; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VGtnWkSeYYsLtqMO1eH+T/TYLrVdbUfpuHKXyPcf/sc=;
-        b=YzS1hIgSfDjXBXY2WQhGgex07hSg7RL7MZNdtnwhwU9Hil0jljVbuswQNojj4lCxB8
-         VowB4F0xT7PR4va+b9ZzJXvW1BiegnzuKwG7sxwRzlzDC5DqAcX88u5vLJcyVLvQnivr
-         2QTrqnhlzaEuPtOwhoQrWok9VVPHIqCv268wIT0fdpw8G5Go9LD2wVW3gFEJ7ob+y1Q+
-         hy8GTzr3Nu1l+GlHRpjpi1seEARLqvcWUwzCpbP0/BlBnB32XQD76/iLYpRJXTKqyxx9
-         BZZljjKpZrIs12zqI5t9cUF5M/i6QAgJam70LKK/qFdPxhYIsayR8QBCBpk4aCn7gE4K
-         YHRg==
+        bh=GpuNBP0fla0Lh0zPR0tVIpnzUZplVgiJfF6r4NTWvHE=;
+        b=dXMp53TuidTZnaes9i+rZDzZ7LvBbiLIMIX960fBGoXnQUuoByLPyRL3+r0qScCd4W
+         HnhfSPo5dQA0Kxbc6qRjwwKFUQnqnhfwmxDSJ5PlBAsIpMhxbJNzPEL2vsSmT14rXs3u
+         9dzTilDaqU44V7rC3NCWG8s2ur52TRfXriuyxKZwTrEINTfHFqRJ+7kN8FS9Drb3ZlMJ
+         URPMgw3SR5EgbXtgho61bfMulpjFr08tBCcwuVM+zM9Gr8gotVj8uTvpUXy65oV8AtFB
+         zvmeYED+bFfbZxXevER5GMQiaN2hSis9XT03oT2Bjw+uBrJDWvWDkfLbCKgsHS+gXx2o
+         rUGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796453674; x=1797058474;
+        d=1e100.net; s=20260707; t=1796453676; x=1797058476;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VGtnWkSeYYsLtqMO1eH+T/TYLrVdbUfpuHKXyPcf/sc=;
-        b=i57uqIlz/xZ643jS3ZOvO03ZcPWeT1zOnO8mLWIrVxGIMiwOPLo+y216PM8yoUVdjF
-         2ObvXwcZNcz3qBdT1pZ8Lu6b5hZgaiKWnugJ+w5iG7ZGIR2KyNuJ8Xm4V0CF+bk1KsQ4
-         XRikNksjhXvGX/m4WP4/qnw5Ykqk1ROxCKhvG3OlbXMEVbr0PoXekzKoB5gh0I6p0jgs
-         UXl+uD/wINEY4gTbdPPK+6Vk2g1HqjM9AomV/8gJVQJ3GlrH/FmOE1/eI+LmsGNvYm1H
-         mxnBMtEIs6jx89X9933XdzHxhBa59EEtjCyndUVFpmeTXY6Q2f++RV5Dt06OfrLPMAnD
-         HYeg==
-X-Gm-Message-State: AB4q+uH/rNxV5BBY/fVX1npGHrtcphKQJlev5EHWyJpcODFOHvhr/IFe
-	SkSbn2CZIjKMhXoLUhBoe00s7q+ZRz9k2yta465U31Z3fnxk7bXAnndTxAswhzxkr6A=
-X-Gm-Gg: AZFdTZddBinQ/JR8po1SuVsaKTSLW19G+cEUFB0P6sw9+uZpLtn4rOltV2MQvLN9ke2
-	/LiNrATgNS4o6wTUs8IUkK0a39KemB5/lYCFGUmF2JBv3nmMqCQWr9Uypuuz/k8EcFlg0I1P7wv
-	2CIBUQ+LKhqL36uFiAYFDYXB9tUEmVg12biwm05eEDxwcWp3ylHcfx92QAuBQ6fJ0W0WinpBKyf
-	DMZ1Jx/c0wilSaycJg12GrsvS0kRuJmJhwZgPMFTV1r2sWXJxRQ0To8szozc6mL8D4TAsjCvTfX
-	K1wfM8uvp3oYva7vfObNs5O33loO/1uln5w/AnhEEk71GKCvzi7miMf0MagvoaFVerpeUY8oyrC
-	lme4zJOm9XyO0FsflFkAKdT3bMUVCzB3QuZO0HdTQXX7zpbAMYgkphCCW8DhJTjz4x1GSacSfhX
-	aTRGlgTMy8S43mqcDdJC7L8sEzYT1yxndklsF4HMNeNAI8rP757M1lvxBcfMjq8S45y0qN1BRsC
-	L/ZZeQfq/Alkucd03mnOJlsKTP45/qYn8b7m2fe7nI803Z4fWtBfhsi6e0PiTZjyiFM6aNRKa3r
-	WjkSqjB1ujN6g68q0ABIIsDzi86HwKRfMqAsOK2W2ge5mDwRa2hfMQ9VaVPvwRcZZ5Kt80QTO10
-	R8i9WTwRx6Vrq5qw30eX7aTZ3gVgsm2687T/E6deU9tdZRunfdfZt2IyovPAVE2LxzO4260LD2w
-	YBjbyQok50YTmPb+H03pDx+i3b6d2ulBm37hLjW0aiUYIV/Tl979aRQqhqPHg8WpLyJD/zO5hgv
-	sMYLpyuX0Hq3sDbp688gREDoLFQN3ugY0fLGztUvga9KeLCx1bgpmgkYX1WiRpvrZf+5CSrn6wO
-	IP37MC8oEHNXqQk0/zqr4ce7Xg==
-X-Received: by 2002:a05:7301:550b:b0:386:9ffb:33b4 with SMTP id 5a478bee46e88-387521e7a98mr4309221eec.33.1796453674102;
-        Fri, 04 Dec 2026 22:54:34 -0800 (PST)
+        bh=GpuNBP0fla0Lh0zPR0tVIpnzUZplVgiJfF6r4NTWvHE=;
+        b=k0rE6YMQf1ln3O/pM9pI8j8zfzrg7ynmzrLbGilHZ8Fv4a2BFWzL+moQkZjaOF/UOH
+         qfu2oNQoUqSz3uh7Nlkiipq3MuPJRY1iflF69xZv2I9eFCPZ9BF095dWS2vLQuOXgYJE
+         1EKYqYlG5kdBL6pxbVZsG/rlm89pA/nbYpDmgFDiEWfe1uWkFTMpVLosqOuW48XV7w8x
+         iYS60uZL7aS+U80riSTPnMMUqBCFR5MaGPzkhC+o/zPOytvJbgSjIokMlPky38u5U1HF
+         ZQyrjSiiaNo/iY1r08sQQreaBsfZhze7K/69c1iyijXHzc38wJaYoRv+C+BUvsW6aTxq
+         Z85w==
+X-Gm-Message-State: AB4q+uGsx3Om017I832y4iYbH+IzT9KPIQZomJLgP75X0PFNNTr/TqKZ
+	F2X3Z5ZwcHBFr7hW7RzFpslw0yR5XdUBuYFhHdkgu5dYe/x6cxPWTBvAM+szwhu7vR4=
+X-Gm-Gg: AZFdTZfGutJ/vD9+cguUXDOYO3XMMThTeA7JWNzlXFl5mjs7ms+uuiEh2ePy45hbJfC
+	MMcjKjMXW3J5ZEQfASNUt6E2BrjT5QCudjf+YVVGRSjO/1/bVqvYtcSEV6DgBX5g9gKlGRiVosc
+	n2w+wdWMyqtrY/uAgl+zYvD6sDXZ+Nf/7tdpCyRh/0rFRrq1vmEr7R+EiemTwffl4fjIb7sDNEV
+	znTb+U5xyYt/fcQfD4ensAf+2f2vRwdId5xVeI0NYCajfZ7MRwFl5fc9JmRaaNQ9vU9tt6uCtbK
+	C8edMbCsblBvqUnDogU1WpkxBahGEMsO5Fx2ts0ZrA4Sa9+bJUEa/miYXynTACgODeJCjZhwCHg
+	JEWbeo86zrXctarEMS52PMbNGqKzGqhuWyd9+BCz58CLrz5QqXb1kHETfEtSqvM4iPI4Ld8k7Ql
+	WbG2wZ1HCe3wNuK96ykkBHoYICiSPJFpdR6Wmb9Egtgwb1piZUkxxwt7tvSFjMwBIDfaDNLb9tY
+	2Is0aGikn+AsvMDeWZCHK8HJFJHVmVeD9Wh4qRWtXhNHZ6W11w/LfsXhcpAxqilBHiVDAFYCoRE
+	T8DO0imuTiqgg5D0Juunc9KWVcaXdSqKNXBDe2B/EcCIy3JDdYjA32sXYI7kVbG3vflcIKaapQw
+	qvTg40tUbwX22NnL3D+pkZOJg8+NASTAIWurcJ22rVbBYu7yzGsS2o6FeyzSICrbVU6T5hwJ7Dr
+	Qy1Ng6X3ldKYH+uzMpb3wffpi03RokFVajTfquAPqbQgSfaVsVzNPrt0FKdLBc2Kq7MNod3mMlt
+	+2xMK7UlL3AZxJmLiICLL+QWh1WqkMlc/mTfyvRI/7rJLJGkG3h4dBeAm16UBdklXMNurhnZmgH
+	JoMm
+X-Received: by 2002:a05:7300:fe45:b0:387:58bf:9f7f with SMTP id 5a478bee46e88-38758bfa0f9mr2706879eec.35.1796453675971;
+        Fri, 04 Dec 2026 22:54:35 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm24139220eec.18.2026.12.04.22.54.33
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875221a4a3sm14911966eec.24.2026.12.04.22.54.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:54:33 -0800 (PST)
+        Fri, 04 Dec 2026 22:54:35 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH] nss: Upgrade 3.134 -> 3.135
-Date: Fri,  4 Dec 2026 22:54:32 -0800
-Message-ID: <20261205065432.1022825-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-perl][PATCH] libmozilla-ca-perl: Upgrade 20261105 -> 20261204
+Date: Fri,  4 Dec 2026 22:54:34 -0800
+Message-ID: <20261205065434.1022849-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 05 Dec 2026 06:54:38 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134105
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134106
 Content-Type: text/plain; charset="utf-8"
 
-Tightens TLS handshake state and record protection checks, rejects
-trailing data after an OCSP responder key hash, makes
-CERT_DupCertificate() return NULL when it cannot take a reference,
-protects PK11SlotInfo token information with the token lock and fixes
-dangling pointers found by a new sanitizer-based detector.
+Update the bundled CA list from the Mozilla repository as of
+2026-12-04; this removes the Buypass Class 2 and Class 3 root CAs.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- meta-oe/recipes-support/nss/{nss_3.134.bb => nss_3.135.bb} | 2 +-
+ ...zilla-ca-perl_20261105.bb => libmozilla-ca-perl_20261204.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-support/nss/{nss_3.134.bb => nss_3.135.bb} (99%)
+ rename meta-perl/recipes-perl/libmozilla/{libmozilla-ca-perl_20261105.bb => libmozilla-ca-perl_20261204.bb} (88%)
 
-diff --git a/meta-oe/recipes-support/nss/nss_3.134.bb b/meta-oe/recipes-support/nss/nss_3.135.bb
-similarity index 99%
-rename from meta-oe/recipes-support/nss/nss_3.134.bb
-rename to meta-oe/recipes-support/nss/nss_3.135.bb
-index d575178642..973704c757 100644
---- a/meta-oe/recipes-support/nss/nss_3.134.bb
-+++ b/meta-oe/recipes-support/nss/nss_3.135.bb
-@@ -33,7 +33,7 @@ SRC_URI = "https://ftp.mozilla.org/pub/security/nss/releases/${VERSION_DIR}/src/
-            file://0006-Fix-nss-multilib-build-on-openSUSE-11.x-32bit.patch \
-            file://0007-freebl-add-a-configure-option-to-disable-ARM-HW-cryp.patch \
-            "
--SRC_URI[sha256sum] = "bb3b300b457f44da9a9486917c3b33bbc5935ae3cdf60aa759a6880889439c50"
-+SRC_URI[sha256sum] = "47d7eee0f01d71180545ab3f20b55bbfafca7420ae764b2e0ef3cf5fbf93f819"
+diff --git a/meta-perl/recipes-perl/libmozilla/libmozilla-ca-perl_20261105.bb b/meta-perl/recipes-perl/libmozilla/libmozilla-ca-perl_20261204.bb
+similarity index 88%
+rename from meta-perl/recipes-perl/libmozilla/libmozilla-ca-perl_20261105.bb
+rename to meta-perl/recipes-perl/libmozilla/libmozilla-ca-perl_20261204.bb
+index 186ae18a9c..e8e1683ee4 100644
+--- a/meta-perl/recipes-perl/libmozilla/libmozilla-ca-perl_20261105.bb
++++ b/meta-perl/recipes-perl/libmozilla/libmozilla-ca-perl_20261204.bb
+@@ -10,7 +10,7 @@ LICENSE = "MPL-2.0"
+ LIC_FILES_CHKSUM = "file://README;beginline=32;endline=39;md5=51e666dce556490a1132e937ad3f8729"
  
- UPSTREAM_CHECK_URI = "https://ftp.mozilla.org/pub/security/nss/releases/"
- UPSTREAM_CHECK_REGEX = "NSS_(?P<pver>\d+(\_\d+)+)"
+ SRC_URI = "${CPAN_MIRROR}/authors/id/L/LW/LWP/Mozilla-CA-${PV}.tar.gz"
+-SRC_URI[sha256sum] = "b29dfd05d0f0038091fab9d7a184e8e476bc24fb5de5963cd23d21d262e0be10"
++SRC_URI[sha256sum] = "f945bd61c5188c36587981d89884f3c4d0e77f5eba759372da405eae71755966"
+ 
+ S = "${UNPACKDIR}/Mozilla-CA-${PV}"
+ 
