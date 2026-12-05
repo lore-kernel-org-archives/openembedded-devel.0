@@ -1,123 +1,149 @@
-Received: from OSPPR02CU001.outbound.protection.outlook.com (OSPPR02CU001.outbound.protection.outlook.com [40.107.159.47])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2562.1796457822552510859
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.2561.1796457927367672244
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 05 Dec 2026 00:03:43 -0800
+ Sat, 05 Dec 2026 00:05:27 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@leica-geosystems.com header.s=selector1 header.b=KFo3SPkW;
- spf=permerror, err=parse error for token &{10 18 %{i}._ip.%{h}._ehlo.%{d}._spf.vali.email}: invalid domain name (domain: leica-geosystems.com, ip: 40.107.159.47, mailfrom: johannes.schneider@leica-geosystems.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rcrUdrNSmqsb7v8r5sOdTM/pfmY69hZyqHYmUntqopjGAelFjUsERQMkAFdWf1aGXVVvWremMx3bPF3sLVFex3h5RqgfPUrCZP2GXIksKFCfsV3bdIuuta8T+mKNWIGwUO98Vp5+3/j08jzGtR6w+1uDA27JCTBw3s7HgMXjz0T8aT4VpWTU+bqAhFhSk/W4cHlNuv7EzwK1HyVie/MXrOQSPqwTonOH6gYsQowdE3ODAjs65nUEKYqdYseaiEMiB+cXqdyDozvX2nZACjc3oj/mkEdJhn/3PMhknS9zrZRnaILkbu9TFxwOkycVUTYOeozXO9jLJ1UVFnas770Rww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=r771fmBKMhiosvGLWf7wA93+JJsrzFosXofY/CuCVGc=;
- b=OB2Ce1YbMu7Y51Xd+ECwY1jT4nyvM7NfNO1gwZC7t7/dBexWmQ7BBTL+iQlDqHUkOzv6tKYMIdMoIYQ4fd5pZoaSKq+ZqCVe32fsr5DZuQtO78w4a27wEA1e0UrRKXZCA7jt0Zq1q9PGabGTR8cHsmnPjbCvKzosws6HqS6K7KXJIRSnzNIPL8MopgTA/UZSxYXkLOaQ4AhWk/Mu9szig8nXcNbJP7MXdmdaQ0O8u/TK2TuoLiKzFCvob2C1DeKU070XL+TbYPMWnqboZy/Q2SwIYdDym8R1+v8LuZQthF/FM010S+Ln7qWojliFVF+xb9sqtMIK2Nd7ygGEAThDEw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 193.8.40.99) smtp.rcpttodomain=lists.openembedded.org
- smtp.mailfrom=leica-geosystems.com; dmarc=pass (p=reject sp=reject pct=100)
- action=none header.from=leica-geosystems.com; dkim=none (message not signed);
- arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leica-geosystems.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=r771fmBKMhiosvGLWf7wA93+JJsrzFosXofY/CuCVGc=;
- b=KFo3SPkWUAMHg1tkcF/qHySQr7Dosy0OWtbkGW+gd7R+h7LBDkBC1JVLGYttRBetUjl47CV9vEAqTcybAy7xEfa2pFaP+wQmAQZqV0nCGR1B3CeSmEimJHHahM60miSpulSsRCxyivSU0tHICJKWnHbbdmlAZ6Yc2we8Sqc7Q/8=
-Received: from CPAP307CA0006.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:3::14) by
- PA2PR06MB9293.eurprd06.prod.outlook.com (2603:10a6:102:401::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
- 2026 08:03:31 +0000
-Received: from CPH1EPF00000519.eurprd04.prod.outlook.com
- (2603:10a6:380:3:cafe::64) by CPAP307CA0006.outlook.office365.com
- (2603:10a6:380:3::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Sat, 5
- Dec 2026 08:03:30 +0000
-X-MS-Exchange-Authentication-Results: spf=pass (sender IP is 193.8.40.99)
- smtp.mailfrom=leica-geosystems.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=leica-geosystems.com;
-Received-SPF: Pass (protection.outlook.com: domain of leica-geosystems.com
- designates 193.8.40.99 as permitted sender) receiver=protection.outlook.com;
- client-ip=193.8.40.99; helo=hexagon.com; pr=C
-Received: from hexagon.com (193.8.40.99) by
- CPH1EPF00000519.mail.protection.outlook.com (10.167.241.228) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Sat, 5 Dec 2026 08:03:29 +0000
-Received: from aherlnxbspsrv01.lgs-net.com ([10.61.228.61]) by hexagon.com with Microsoft SMTPSVC(10.0.17763.1697);
-	 Sat, 5 Dec 2026 09:03:29 +0100
-From: Johannes Schneider <johannes.schneider@leica-geosystems.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=ssFNlBuR;
+ spf=pass (domain: gmail.com, ip: 74.125.82.52, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-15ea896ddc8so2261180c88.0
+        for <openembedded-devel@lists.openembedded.org>; Sat, 05 Dec 2026 00:05:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796457926; x=1797062726; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vQM19T+ONjdKPji9H3c2/kjf5U8Zwauf668Hj0RHqjQ=;
+        b=ssFNlBuR9LIzA+ib0gCq5SpopJGExoeH580yKfU/wQkQ+eOYXCoughjIR1B11Pc5AZ
+         IUTxVACyWCmZzW6jnVozQXvSKIMalxMF2EZvHOOroqmnOTnCO4dtOxOqqCqGDJqf9fW9
+         67zkMaVTFjP3B9745ezdAYZgeV9ssBaxdPotHJI7oRvSvzgFnYmyEH6daXW6qJ4bKMGg
+         9VOWPI7XhXMWCrnoJcM/WHbAXsZn3Wg/04z/p+zd6qTKibXPNWsSOeZUT/2e+sKlV2Sb
+         TyxqcS5F6saYfkPchYo+x4Xr5qg6YIfoB2qakfos7wjCWNo/LvQDGDUSYFT0afIKgmtO
+         HIGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796457926; x=1797062726;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vQM19T+ONjdKPji9H3c2/kjf5U8Zwauf668Hj0RHqjQ=;
+        b=P5qTNPVMXZuWo15hMf39yHWD1qvmiog+16wvQEcbHdufw9tu12dc/75wVO/cQhAvYl
+         TZw1rgEZjA53n+7z+rq52Pz4fOgHFDbZCtWdgU8yu7Wm4p3FShWpF2HRnnriW3ARL5dg
+         P+iD/D08qXkdmDoXMZMv8jRt4tnETmJI40SDWoJ03aY0tR0P5+Y5amGuHlEYNJnN4ifI
+         QnvQOgiUYCwwv4IzuNBqwv5gkeDVJRwQj9HTl78WSAi88HtZN/ODYIBML1eW9+mdv1HV
+         Wupsstemoz5QGWIZbcPwb249ivhu2whkrCrTgzQUTc4rkoVy6TUClc4+MldfkZ/wABU4
+         dkJA==
+X-Gm-Message-State: APuU4Z/YpBTM3O50UkBhbgDvUHWvm26UUhIfaDRpTA4jePoFL1f6JYy8
+	o0z8QKHjP+ZEXA7KboHijCI9FynhwgdAR1ZFRQeqn0vZKXCTkfnv8sX4bJ4lLZZHQIU=
+X-Gm-Gg: AZFdTZd3yfHOxFEz9UgwFMGRWWsKGJdzVDMg/tsYpBErezyOZKS3dTb/BfGoYl9pvUG
+	+d4/PPpoJF4x0QQm99rr9BwscvrWI6OUG40zGslFsHTSFtW4SKj2wxaJYKoZVoo0XWEQjqUkluy
+	0MNe90f5k2w+LkpI2KUNEHMj2hyXvSngdIwa9UUHxMs2+Ai+hlfhBMHbtO1uPtlcFmjy6pnGJGP
+	3yo8v9H+FY6Zdwg1YZTX/4DTpId4QVj+BV7i3qCjfTNds5e9q10wwTvssIh2xgFpDbNOPk7Lwe5
+	6aJ/vPjP7mEbSwwOnBvjrAA1YwDgXZPAjwG+R9ucvlCGVzY5yDG8rmgHSzujuaDsRyTpFfsKUnQ
+	IxpqQ8k+jitebvDJMN9+oTFLGa1Zgon7Aknulwdf7TkEerULb/IMd7xYOwPgoSTtV4d5CmcSDCw
+	ASN9yDmOgIALRdfYZfcP1eF7IyPSw1CPqxfD3IIIZqElm7SqQ0hABUdlViF3F7fMNo9Uu1kUkpG
+	QvRm/VeFIGgGmjGzZwacq+GZvZEUQrWjp3hkQSW9C6g3TUAydg0sfjeR5j0T0jM4PAC/wwacNhh
+	LXKVeDLkOK/4uKHQ+pNmFNcvFohC7QGnDdgwE/rceYeoabjUMlB9vpxJSujzG36Iq6k21bbpmyF
+	hRWLTnzl1W62VsKs7twv4A0KdESse6VyV9JC1L8GLTEZYAfc6k8Z2YQU8XWSnuDGJaoLlO7NO89
+	67Zi6YCfcnEb3namL5MRFSgQ5GnOt87F0IQq9Yg7OOtbI+4zpFmJtrJHruupKf3LFtTbv+44JzP
+	J4NjLuTwFSy1M5hok2rsUZJBkdHiFKGhJZlSfLX/b/AsDi39WW3Vs0kbO8B7WqF8my1NfPaIF0I
+	oyqL
+X-Received: by 2002:a05:7300:83:b0:387:50d8:f9aa with SMTP id 5a478bee46e88-387521d80e3mr4271627eec.37.1796457925853;
+        Sat, 05 Dec 2026 00:05:25 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm22245371eec.7.2026.12.05.00.05.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 00:05:25 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-CC: Anuj Mittal <anuj.mittal@oss.qualcomm.com>,
-	Johannes Schneider <johannes.schneider@leica-geosystems.com>,
-	Roman Nazarenko <roman.nazarenko@leica-geosystems.com>,
-	Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][wrynose][PATCH 1/2] discoverable-disk-image: drop do_unpack deptask
-Date: Sat,  5 Dec 2026 08:03:28 +0000
-Message-ID: <20261205080329.1886963-1-johannes.schneider@leica-geosystems.com>
-X-Mailer: git-send-email 2.43.0
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH] python3-yappi: Fix a flaky gevent ptest
+Date: Sat,  5 Dec 2026 00:05:24 -0800
+Message-ID: <20261205080524.1026093-1-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Return-Path: johannes.schneider@leica-geosystems.com
-X-OriginalArrivalTime: 05 Dec 2026 08:03:29.0566 (UTC) FILETIME=[1D2CFBE0:01DD848F]
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CPH1EPF00000519:EE_|PA2PR06MB9293:EE_
-X-MS-Office365-Filtering-Correlation-Id: fc77daee-9630-4cb5-3342-08df52a63fde
-X-SET-LOWER-SCL-SCANNER: YES
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|82310400026|1800799024|23010399003|376014|18002099003|6133799003|56012099006|11063799006|261009223027099003|10067099003|261102123227099003|261026121527099003|261022075727099003|261022115727099003|261021121427099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: 7VZj0jotrTLb/63r6Zd3KA9z1OgEk7xROKz8XFf0xeX8/GngWAbG/w3FTe/dD6nP3x5e1W0lGQ5eBVfJIVoJY5yHS0tvymbrSuscSEq90zTqfPJE+tEJjE9tNMaJRH7RU5hYzDUkRa9g1pdmBNDGkY+7K7iWGq4MBEE/i3DhjjokE60CCEW/BpIl/AQNspjDJqqO++dX3GK87+se+6cFzYygRmpUPBeBJj8cF6K9TP8Z2eHmEaQbxyGckaRw1vfZshNNMqOAMP2FzEI4zZrY9DB4LU8LJDYQE4x4XCmrkcXGJvaZWamoHm+86tOWptE44QXHzK9LtCR2EutDIXzxjvjKjDed+O4SvrITDqMf40Omqg4mKjrPLMN/A6Kj3xEJhTLcKrA+95jxy00vvxUSMM2LfEcVjZIVurksRsUqh/K5wj6465Mw7JGmJwWTRPq1qUcI1d/CX1Mrv/EHKIY+toeiTJxIGmdOMOzl06nGKN4AxK21tVkxd1vsRLp22vGqqfqx4kRi+Qa9bMJCWlBVvwBb7A8b6E2aWQ5xjYs1h4RiIQDUp6JRPWjZ08ms/EdLMo3oHujRcpWibt44Y82AD3/2ll2rltKrDEuwskpwAxEn/ELkhCZ2j7whfr9D2Zs1x797BaykM6yl6a+ltBA5BX4Hb+HPQhfXJQ2Fb3qM8BO3aq7VByq9/og4LBtZIYYED0PI3o7bEL8TY+uIXMWbjw==
-X-Forefront-Antispam-Report: CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(1800799024)(23010399003)(376014)(18002099003)(6133799003)(56012099006)(11063799006)(261009223027099003)(10067099003)(261102123227099003)(261026121527099003)(261022075727099003)(261022115727099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 8K7JHQ5eAASCajSDdelCMzs5nnbhy0vcxdKIbOiAIexwFT0mE4dagDLrgW2EBhejbX7DQhk0myxyH7x2ru5pXHZ2B6P6wWkGCzPFeGjBE30JFzxo5wbO+SrFrz8bOgiXs7qlC8zBLyFhLKYsvbUC1BR1jkZYHXRlz+9dOVRU+CGKZFuZICoiDyj1+tSeGa1Zeztwqkx78KS5LNUpVWRXh0r5UM7o7dQ7TSj4cxB5LqTDrvfoWl/07R3w3JGCoqEkbZd2ywHdbQyHLeFqJzajANwIr2ksHcWC64rDbYgiC8sD3P+M6k5lc7WwDZ1sKPe9lRhNTKbalMp5HIPXqGBhlPOLqPBVUb/aQwJZLb9zqwdTleJPbCjDcqYx2J8yQ9Mzs30P5KESdrkNX3XGw5ooNppUwXoiYJZUgUN8ES5YcH2M4NXL9tSsq/FdIMp8uNWU
-X-OriginatorOrg: leica-geosystems.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 08:03:29.9039
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: fc77daee-9630-4cb5-3342-08df52a63fde
-X-MS-Exchange-CrossTenant-Id: 1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a;Ip=[193.8.40.99];Helo=[hexagon.com]
-X-MS-Exchange-CrossTenant-AuthSource: CPH1EPF00000519.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA2PR06MB9293
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 05 Dec 2026 08:03:49 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134109
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 05 Dec 2026 08:05:29 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134110
 Content-Type: text/plain; charset="utf-8"
 
-do_image_ddi depends on do_unpack of every recipe in DEPENDS. do_unpack
-has no setscene task, so whenever do_image_ddi runs, do_fetch and
-do_unpack are executed for all of them, even if everything else comes
-from sstate.
+test_context_cbks_reset_to_default expects the worker thread, which burns
+50ms of CPU, to sort before the main thread by total time. On a loaded
+QEMU guest the main thread can use more than that while gevent creates its
+hub, which swaps the order and fails the test. Look the stats up by thread
+id instead.
 
-The sources are not used: the DDI is built from IMAGE_ROOTFS, and
-systemd-repart, erofs-utils and openssl come from the native sysroot,
-which do_prepare_recipe_sysroot already populates through DEPENDS.
-
-Suggested-by: Roman Nazarenko <roman.nazarenko@leica-geosystems.com>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Johannes Schneider <johannes.schneider@leica-geosystems.com>
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit d3d340b5c1989a6b589eba4ac309e81270a71734)
 ---
+ ...ts-Look-up-thread-stats-by-thread-id.patch | 49 +++++++++++++++++++
+ .../python/python3-yappi_1.7.7.bb             |  1 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 meta-python/recipes-devtools/python/python3-yappi/0004-tests-Look-up-thread-stats-by-thread-id.patch
 
-Backport for wrynose: without it, every do_image_ddi run fetches and
-unpacks all of the image's DEPENDS, even when everything else comes
-from sstate. Cherry-picks cleanly.
-
- meta-oe/classes/discoverable-disk-image.bbclass | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/meta-oe/classes/discoverable-disk-image.bbclass b/meta-oe/clas=
-ses/discoverable-disk-image.bbclass
-index 1f3a7b08e1..02ad900d0f 100644
---- a/meta-oe/classes/discoverable-disk-image.bbclass
-+++ b/meta-oe/classes/discoverable-disk-image.bbclass
-@@ -134,4 +134,3 @@ oe_image_systemd_repart_make_ddi() {
- }
-=20
- IMAGE_CMD:ddi =3D "oe_image_systemd_repart_make_ddi"
--do_image_ddi[deptask] +=3D "do_unpack"
---=20
-2.53.0
-
+diff --git a/meta-python/recipes-devtools/python/python3-yappi/0004-tests-Look-up-thread-stats-by-thread-id.patch b/meta-python/recipes-devtools/python/python3-yappi/0004-tests-Look-up-thread-stats-by-thread-id.patch
+new file mode 100644
+index 0000000000..ef45a724e6
+--- /dev/null
++++ b/meta-python/recipes-devtools/python/python3-yappi/0004-tests-Look-up-thread-stats-by-thread-id.patch
+@@ -0,0 +1,49 @@
++From 11b7485d904da0fe2c5f3dc9bc71285a99b57f05 Mon Sep 17 00:00:00 2001
++From: Khem Raj <khem.raj@oss.qualcomm.com>
++Date: Fri, 4 Dec 2026 18:30:56 -0800
++Subject: [PATCH] tests: Look up thread stats by thread id in
++ test_context_cbks_reset_to_default
++
++The test assumed ThreadA, which burns 50ms of CPU, sorts before the main
++thread by ttot. The main thread also accumulates CPU time while gevent
++creates its hub for the greenlet, and on a slow or loaded machine (e.g.
++a QEMU guest) that can exceed 50ms, swapping the order:
++
++  AssertionError: 140529029749696 != 140528074962624
++
++Match the stats to threads by tid instead of relying on the sort order.
++
++Upstream-Status: Pending
++
++Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
++---
++ tests/test_gevent.py | 13 +++++++++----
++ 1 file changed, 9 insertions(+), 4 deletions(-)
++
++diff --git a/tests/test_gevent.py b/tests/test_gevent.py
++index ed9e6ae..882d51a 100644
++--- a/tests/test_gevent.py
+++++ b/tests/test_gevent.py
++@@ -151,13 +151,18 @@ class TestAPI(GeventTest):
++             len(tstats), 2, "Incorrect number of contexts captured"
++         )
++ 
++-        # First stat should be of threadA since it is sorted by ttot
++-        statsA = tstats[0]
+++        # Look the stats up by thread id: the main thread can use more CPU
+++        # than threadA (e.g. while gevent creates its hub), so the ttot
+++        # order is not fixed.
+++        stats = {s.tid: s for s in tstats}
+++        main_thread = threading.current_thread()
+++        self.assertEqual(set(stats), {t.ident, main_thread.ident})
+++
+++        statsA = stats[t.ident]
++         self.assertEqual(statsA.tid, t.ident)
++         self.assertEqual(statsA.name, t.__class__.__name__)
++ 
++-        statsMain = tstats[1]
++-        main_thread = threading.current_thread()
+++        statsMain = stats[main_thread.ident]
++         self.assertEqual(statsMain.tid, main_thread.ident)
++         self.assertEqual(statsMain.name, main_thread.__class__.__name__)
++ 
+diff --git a/meta-python/recipes-devtools/python/python3-yappi_1.7.7.bb b/meta-python/recipes-devtools/python/python3-yappi_1.7.7.bb
+index 9a0a38b9bc..8c4546fe76 100644
+--- a/meta-python/recipes-devtools/python/python3-yappi_1.7.7.bb
++++ b/meta-python/recipes-devtools/python/python3-yappi_1.7.7.bb
+@@ -8,6 +8,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=71c208c9a4fd864385eb69ad4caa3bee"
+ SRC_URI = "git://github.com/sumerc/yappi.git;protocol=https;branch=master;tag=v${PV} \
+            file://0002-Fix-import-of-tests.utils-to-enable-pytest.patch \
+            file://0003-Detect-suspended-coroutines-on-Python-3.15-and-newer.patch \
++           file://0004-tests-Look-up-thread-stats-by-thread-id.patch \
+            "
+ SRCREV = "d6593ea0bce0a13c65bd44511c3cee858b5985e8"
+ UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
