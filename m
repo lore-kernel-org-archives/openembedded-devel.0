@@ -1,129 +1,159 @@
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2610.1796458379486976805
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.2613.1796458382147389975
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 05 Dec 2026 00:12:59 -0800
+ Sat, 05 Dec 2026 00:13:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=YBMIpUuC;
- spf=pass (domain: gmail.com, ip: 209.85.214.169, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f06ff94acfso12062725ad.0
-        for <openembedded-devel@lists.openembedded.org>; Sat, 05 Dec 2026 00:12:59 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=B4Bkd2ZW;
+ spf=pass (domain: gmail.com, ip: 209.85.214.180, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f01f296937so13083975ad.3
+        for <openembedded-devel@lists.openembedded.org>; Sat, 05 Dec 2026 00:13:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796458379; x=1797063179; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796458381; x=1797063181; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Aol5YF7wk5BlC057BWbUBEVFtPt3COxBOPH4/mEMl0w=;
-        b=YBMIpUuCmbbP/RLu3BUONmbmqJmHOTlPbAfN38+nqAAiwCVgBa5qrfzuUDkKG6pjJu
-         EPzh93omu34mQtxPad/CLZRk0w3dDRPkEK7Qrf395BhGKDzwdUquuPmPkUgXbeUuJCXE
-         jh5Z/o2haZKrePL+EiJBcd6JT+6bPwK+EjF2mCU5pXhb1poEKVYHz1cJZC5+WouUkNGA
-         ZBxoDS3IZS14kAgWj0PZOoW9tZ8u7p6MmCdrhDaQPNpuOgqufnt28q33OzN216RDwZqj
-         fKQZrI8lzC/isugIIsSImO4YZbwb+v/cl1BklOzS4kWsRkaZMumlZZGkOjOrILS9O1Jl
-         J7kw==
+        bh=tS68lIab2q7mPAIuONgJsvYeOtGAAYMhrceKVmCiq98=;
+        b=B4Bkd2ZWP2GlA5E9q3UTMNRorH4K/0i7dugqCPfIX5gZiGnYCQ1XxqlOYejjNk6gKC
+         MGvxXdVKhHD1ZWj6BVWIgI2falww/VIuXOKLridGNsX1m6GIS5f1XrzdhYW50gBLLmXX
+         SKkgoE/ud7nxsGjAwkyN3sXvlpTxbu3I2wLgDfgA8n11nR8PDEZpe7uEZcGQIZ9UCG1m
+         JYaPVjbY4yI4tL+tlLR5/7EQaXnxdFFl9NLqVtAEJNd5tXpn5Fyf0fmcaVW4oTpigeLt
+         qUlNFHFOePfJ9Bnw0k4JhiljWC1q8Q3MjQcunXfV/B2bRGWH/esmlOSWj2fuhVwlKnBR
+         Cl/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796458379; x=1797063179;
+        d=1e100.net; s=20260707; t=1796458381; x=1797063181;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Aol5YF7wk5BlC057BWbUBEVFtPt3COxBOPH4/mEMl0w=;
-        b=WEWIKkf7Uaxaj3/g6F7gNqc5Z+SBPnXUhgvlBpKD9CDDyLm+0O6x6sckkBjInxyLI9
-         MntJyQegejrXSBq05+EgLZC5EakVbQ2t6KrJkq2Zxxm7vXLOoJQPD4MVRvp0GCfaKrba
-         UlGAbvt3/VeRP+JAtVbO4T3kNXTlDlJTTb6KmuV4bVw/QA75HV8XDDI8QtrEKsnE/hWg
-         J345X+PI5OjEX4fqn4ZA4KNHypQATHaRymFnHLdo1+mlQRh7kJZ/1r/yThWGprDf1eA+
-         MC+GR2SYAyIECvGuRm1SH/dLWOH+JknTsdyJTA5ItCuTQS3+Zn1cB2nWWz2ymNxgat8q
-         mgDg==
-X-Gm-Message-State: AB4q+uFg/zbzsQcl/5DEklV0nzELd35T100EoKZX2/nBvOsSYVhCm7r7
-	BTekLuUmSR5+kyi50VXsi8ABMYYUehLqu7MeatJWDgC4b1W7T9Z/w+7BQNkvqLP7
-X-Gm-Gg: AZFdTZdGXs4ant9/mCK9rNJHr+8mwR89RIMEaDXNYz67+UhnkWa4RlDXrl8LJiaFlLj
-	27pKUWlVmHgG1tYEoFzMvxVi1R1OS4KfedmVsb1CP2xXrRoFg8hcW7qTpXEZhaejTIaIC1HRYQ7
-	BxJggqwpx0yrfsIu9zfPRGBQQA3a/+bG2JmfIiQzTozhps0dGXd4rKHUzJBnGWjLjFusc3ZywVJ
-	UBl09u9Y8snZCoYDioiCqU5sn6Ljptcd+BXDp56+MUfWD3qxeIb51MXQAvE8fG15cpUo/w07J5C
-	ODS/6s7hgr6v0g9N4WyPxraB7HuwpluCL49pDoE9pkEct+916KB6aXuPjfWw/Ycng/FaOVSH2p8
-	ITXaH++S/GGX9x5Fmkd+qqYNQmdo9hz3/gY7R4qWaE1SKQXlWjkZ2KLoFn7/zd9wo6VB+ySTcEY
-	kj5jcbwQKhcrEvjPFG8ncWHsuTUqGeDfUF5ts/+zTMqxtPz/pr3skZmAP3JwPThVCpFKfTlfkGF
-	Sy9eRjeJGm5Wrv+pc931Ae1UpLKFtey4zXDlj3vdbUvi5d5xOW9QlEVG5nFVQnmLhsxzwRAkRBM
-	6ioKwNbas5uKIvr2ZzWlHDtp4QN3C4Wsfw65KBQ9wPhl6b606y+vWChE9scCc7BXKWKzGZEukmn
-	xnmCrHfPc4mX4BUgXiI0NR0EOqX/diw+EbSULuZqvE34=
-X-Received: by 2002:a17:902:ec8d:b0:2f0:3618:f170 with SMTP id d9443c01a7336-2f1ba26272fmr42896885ad.66.1796458378746;
-        Sat, 05 Dec 2026 00:12:58 -0800 (PST)
+        bh=tS68lIab2q7mPAIuONgJsvYeOtGAAYMhrceKVmCiq98=;
+        b=CJwOz0WzdULhl/GqWZoSmI7oW5oS8QbQgUlxt11c9byaFO7QkAptbTKwjWTZCxaIcj
+         yWSUA3qbHyMDiTunz2hhMFoQZAK8yvuyG0s9MhvGpjunI/aCQM++VOPd0mciWckm/qYR
+         b9DjUHaZqX+WC9PcGlqo6AxH5bstrq10pTPj19Zjc+axXb0WA8so57q5Si8c9PWE5cpH
+         XUHZP8noTjAvni5psD+bW3Br3E00l1cMrdwdaJdvTAu4choZkEkFO9eN96OPUlESVNXt
+         gswAv7BfKQvn32wVyi3LLHT6dmlDdTzzQ/h1uTCiioMklZqy3kq51PHnnc0J6re5AhO1
+         Y31w==
+X-Gm-Message-State: AB4q+uFewt3/gkBRx98qnPNxrzEFHnw/FDaotON3iV7KCLmwxhE1NO7J
+	rLWjzM5Tmjchfx4a3z5Moxv+B3Tcy0nb897VIM147EpAims5mrOH5INBJCKUZ1Zi
+X-Gm-Gg: AZFdTZdWpEU3iQoeeJAtir6ZExvzSVEO6YmO3YBSqJl1FALUzNj5C9Ib3T/vpDYccY0
+	AJ5vRWUBbc3P7v/d6Sneh04dBoS+25iVe70iqARL4UvOJfY90ebam4vY9ORIat1gfSQ3xJ4K2VI
+	3J+F5wWaWQl6zS/u2Wv2g8RdokTA0y9mehfLatMsfWs7Brbh7uUYrg9Jf+cgqiqbXSDEW3lBTva
+	Bcw4a8UU27w4cM2DQMCiYraot+0UXgZzn/GgAI9yX1VWBPTdEqfFEhgToRUbGNFwucoboYDJtVe
+	jsuf06bqTSSWXIhrTcaD79SJJQsSI7AaJWIViqjq5pN6Y/TIh+1FVN1BsQivHdzJGdRszPrK/qT
+	3nvk9zD6uIK5Wn4MOCfFU+g+JJJFzfnqjgFZMGtM9reU8E/f+OD6EQ7ebyvqxZdquzXwb9qPCr/
+	cmKMJpchrJwI2QaCHHI1pEHCc3VbQmefSsuzrGCDtzQN8fyGITd1Hg2OJlMsjvEmVaP86ynyOj1
+	S+ZkLkdu71pnaFSOHR9Wvj+I0sFQZQVFkxtEBAszam6G+QY5Rp1q80SKw6XHP0PDNkAxiz0L7bk
+	rfA+VUg2ZMC21tBMkW50021b7wmCuEn07lToircUzraubfK3b2aO0AriKVaY3LJ4AfkXo+yzjaF
+	5jstrcyZNpJR4w5tOAYZQniTr
+X-Received: by 2002:a17:903:2283:b0:2f1:3a0e:e66a with SMTP id d9443c01a7336-2f1ba245327mr44814075ad.61.1796458381549;
+        Sat, 05 Dec 2026 00:13:01 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.219.8])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791a308sm24187445ad.28.2026.12.05.00.12.55
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791a308sm24187445ad.28.2026.12.05.00.12.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 00:12:58 -0800 (PST)
+        Sat, 05 Dec 2026 00:13:01 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Leon Anavi <leon.anavi@konsulko.com>,
-	Khem Raj <khem.raj@oss.qualcomm.com>,
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
 	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-oe][blacksail][PATCH 2/3] hostapd: Upgrade 2.12 -> 2.12.1
-Date: Sat,  5 Dec 2026 21:12:35 +1300
-Message-ID: <20261205081236.3691247-2-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-oe][blacksail][PATCH 3/3] mercurial: Upgrade 7.2.4 -> 7.2.5
+Date: Sat,  5 Dec 2026 21:12:36 +1300
+Message-ID: <20261205081236.3691247-3-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261205081236.3691247-1-ankur.tyagi85@gmail.com>
 References: <20261205081236.3691247-1-ankur.tyagi85@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 05 Dec 2026 08:13:00 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134112
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 05 Dec 2026 08:13:09 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134113
 Content-Type: text/plain; charset="utf-8"
 
-From: Leon Anavi <leon.anavi@konsulko.com>
+From: Khem Raj <khem.raj@oss.qualcomm.com>
 
-Upgrade to release 2.12.1:
+Security and bug fix release:
 
-- EAP-TTLS: fix bounds checking for AVPs to avoid reading beyond the
-  end of a buffer, fix a potential double free on unexpected
-  EAP-Message AVPs
-- RADIUS: fix an issue in Message-Authenticator validation that could
-  result in process termination on receiving a malformed message
-- fix parsing of link reconfiguration to avoid reading beyond the end
-  of a buffer
-- fix off-by-one out-of-bounds read in NAN USD frame parsing
-- EAP-PEAP: fix bounds checking for SoH TLV, fix key derivation with
-  TLS 1.3 cryptobinding
-- fix SAE-PK KEK derivation for groups 20 and 21
-- fix SAE password tracking for cases where STAs change the password
-  they use
-- fix RSN overriding to not require RSN Selection element when a STA
-  uses the SNonce cookie
-- fix FT resource request processing to avoid cass that could end up
-  writing beyond the end of a buffer
-- fix FT VLAN ID determination with ft_psk_generate_local=1
-- fix DPP PKEX processing to not read beyond the buffer
-- fix DPP-over-TCP cases that could result in using freed memory or
-  dereferencing a NULL pointer
-- limit PMKSA caching to cases that use the same AKMP as the one that
-  was used when the PMKSA was created
-- clear FT PMK-R0/R1 cache entries on RADIUS DAS disconnect
-- use the newer wolfSSL API for EAP-FAST ticket handling
-- fix Session-Identifier derivation for EAP-SAKE
-- fix per-STA random IGTK generation for GTK/IGTK-disabled cases to
-  not use uninitialized stack memory
-- various other security improvements and hardening, and general fixes
+- Upgrade the vendored zstd to 1.6.0 for CVE-2026-124851; upgrade Rust
+  extension dependencies with advisories (RUSTSEC-2026-0391,
+  RUSTSEC-2026-0395 to RUSTSEC-2026-0406)
+- New storage.revlog.validate-incoming-content option, enabled by
+  server.validate, to check incoming revisions against their node id
+- rebase keeps the filelog ancestry of both sides of a merge; fix a
+  dirstate crash on files of 2 GiB or more, HTTP pushes hanging on
+  mid-request authentication and stale branchmap v3 heads
+- Several fixes for experimental changegroup v4 / delta-info
+- setup.py accepts ssl.HAS_TLSv1_3 in addition to ssl.HAS_TLSv1_2
 
-Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
+Refresh 0001-ssl-do-not-treat-ssl.HAS_TLSv1_2-as-authoritative-wi.patch:
+drop its setup.py hunk, which is fixed upstream by the HAS_TLSv1_3
+check; the sslutil.py part is still needed for OpenSSL 4.
+
+AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit 78655cb9fd056258716336f4671790db3a80bcf4)
+(cherry picked from commit e397c4650408dda229c8069928ae1855bd0c431e)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../hostapd/{hostapd_2.12.bb => hostapd_2.12.1.bb}              | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-connectivity/hostapd/{hostapd_2.12.bb => hostapd_2.12.1.bb} (94%)
+ ...-ssl.HAS_TLSv1_2-as-authoritative-wi.patch | 26 +++----------------
+ ...{mercurial_7.2.4.bb => mercurial_7.2.5.bb} |  2 +-
+ 2 files changed, 5 insertions(+), 23 deletions(-)
+ rename meta-oe/recipes-devtools/mercurial/{mercurial_7.2.4.bb => mercurial_7.2.5.bb} (96%)
 
-diff --git a/meta-oe/recipes-connectivity/hostapd/hostapd_2.12.bb b/meta-oe/recipes-connectivity/hostapd/hostapd_2.12.1.bb
-similarity index 94%
-rename from meta-oe/recipes-connectivity/hostapd/hostapd_2.12.bb
-rename to meta-oe/recipes-connectivity/hostapd/hostapd_2.12.1.bb
-index 7673ce0d38..6252b44da9 100644
---- a/meta-oe/recipes-connectivity/hostapd/hostapd_2.12.bb
-+++ b/meta-oe/recipes-connectivity/hostapd/hostapd_2.12.1.bb
-@@ -14,7 +14,7 @@ SRC_URI = " \
- "
+diff --git a/meta-oe/recipes-devtools/mercurial/mercurial/0001-ssl-do-not-treat-ssl.HAS_TLSv1_2-as-authoritative-wi.patch b/meta-oe/recipes-devtools/mercurial/mercurial/0001-ssl-do-not-treat-ssl.HAS_TLSv1_2-as-authoritative-wi.patch
+index e21376768b..265bed49cd 100644
+--- a/meta-oe/recipes-devtools/mercurial/mercurial/0001-ssl-do-not-treat-ssl.HAS_TLSv1_2-as-authoritative-wi.patch
++++ b/meta-oe/recipes-devtools/mercurial/mercurial/0001-ssl-do-not-treat-ssl.HAS_TLSv1_2-as-authoritative-wi.patch
+@@ -25,12 +25,14 @@ Only trust ssl.HAS_TLSv1_2 with OpenSSL < 4.0 and assume TLS 1.2 is
+ available otherwise. TLS 1.0 and TLS 1.1 are deliberately not assumed:
+ they are disabled in the default OpenSSL 4.0 configuration.
  
++The setup.py check was fixed upstream in 7.2.5 (it now also accepts
++ssl.HAS_TLSv1_3), so only sslutil.py needs patching.
++
+ Upstream-Status: Pending
+ Signed-off-by: Khem Raj <raj.khem@gmail.com>
+ ---
+  mercurial/sslutil.py | 13 ++++++++++++-
+- setup.py             |  9 ++++++++-
+- 2 files changed, 20 insertions(+), 2 deletions(-)
++ 1 file changed, 12 insertions(+), 1 deletion(-)
  
--SRC_URI[sha256sum] = "f43502561c28ba47ab77e18e1a973d07361c68cc8b14178e619bd5796b70eabd"
-+SRC_URI[sha256sum] = "994bfae6b4277401eb34a605c8183505408ee85eda4d9648366a4300aa04931c"
+ diff --git a/mercurial/sslutil.py b/mercurial/sslutil.py
+ index fd8333e..f278b26 100644
+@@ -61,23 +63,3 @@ index fd8333e..f278b26 100644
+      supportedprotocols.add(b'tls1.2')
+  if getattr(ssl, 'HAS_TLSv1_3', False):
+      supportedprotocols.add(b'tls1.3')
+-diff --git a/setup.py b/setup.py
+-index ca70bc0..18d958a 100644
+---- a/setup.py
+-+++ b/setup.py
+-@@ -12,7 +12,14 @@ import sys
+- import sysconfig
+- import tempfile
+-
+--if not ssl.HAS_TLSv1_2:
+-+# OpenSSL 4.0 removed the version specific TLSv1_2_method() API, so CPython
+-+# reports ssl.HAS_TLSv1_2 as False when built against it (see CPython issue
+-+# gh-146207). TLS 1.2 itself is still fully supported there and remains
+-+# selectable through ssl.SSLContext.minimum_version, so the flag can only be
+-+# trusted with older OpenSSL releases.
+-+has_tlsv1_2 = ssl.HAS_TLSv1_2 or ssl.OPENSSL_VERSION_INFO[0] >= 4
+-+
+-+if not has_tlsv1_2:
+-     error = """
+- The `ssl` module does not advertise support for TLS 1.2.
+- Please make sure that your Python installation was compiled against an OpenSSL
+diff --git a/meta-oe/recipes-devtools/mercurial/mercurial_7.2.4.bb b/meta-oe/recipes-devtools/mercurial/mercurial_7.2.5.bb
+similarity index 96%
+rename from meta-oe/recipes-devtools/mercurial/mercurial_7.2.4.bb
+rename to meta-oe/recipes-devtools/mercurial/mercurial_7.2.5.bb
+index de398d52a5..b707c3ae74 100644
+--- a/meta-oe/recipes-devtools/mercurial/mercurial_7.2.4.bb
++++ b/meta-oe/recipes-devtools/mercurial/mercurial_7.2.5.bb
+@@ -12,7 +12,7 @@ inherit python3native python3targetconfig
+ SRC_URI = "https://www.mercurial-scm.org/release/${BP}.tar.gz \
+            file://0001-ssl-do-not-treat-ssl.HAS_TLSv1_2-as-authoritative-wi.patch \
+            "
+-SRC_URI[sha256sum] = "85839e0f39e6cb893a88932aa36ef661759f3c5c5de4551ad26bd9df53cb71a2"
++SRC_URI[sha256sum] = "717da551ddd9feb301454cd9a24623122c15d5d1929a55b71afd8ae0c0b9e239"
  
- inherit update-rc.d systemd pkgconfig features_check
- 
+ # Constrain the version to digits-and-dots, otherwise the auto-derived regex
+ # also matches the X.Yrc0 pre-releases in the same directory and picks those.
