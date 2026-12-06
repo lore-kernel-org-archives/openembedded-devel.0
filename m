@@ -1,95 +1,130 @@
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3511.1796537450806405573
+Received: from mta-64-226.siemens.flowmailer.net (mta-64-226.siemens.flowmailer.net [185.136.64.226])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5058.1796549059559923545
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 05 Dec 2026 22:10:50 -0800
+ Sun, 06 Dec 2026 01:24:20 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=MU2RR//e;
- spf=pass (domain: gmail.com, ip: 209.85.216.47, mailfrom: bbnpreetsingh@gmail.com)
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso1136511a91.1
-        for <openembedded-devel@lists.openembedded.org>; Sat, 05 Dec 2026 22:10:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796537450; x=1797142250; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WXD6SflFw02oqZJ5Q23vIjbH2kygIkCpHmU0LRzFN6k=;
-        b=MU2RR//eLo01PLyDaRDRCgGBftVgEHZcVe1/pWb+F27RA8NYz1pIdz0F6FnXhqtSou
-         pvEmBiAOzcPGn/tajTuW6ZGfkX+satHkNkRFX8QJYfqvsxfXCdNIszxAEOnCvuCN1GJB
-         TDots7qWBSottDuzMlDt5ccU0rN4kHY3GhDvum/jJkgITFmInpTAOtq3aZgcBbgnahXQ
-         rqc/JSJEaFgBn1vPuGXomuaXOYoMv1yuR8U5YB+Jf+PxlkJNEW7YR6+mcSK4PhdP1M6i
-         bLrwOn059zcx0fMfTxjlf4afFdN+mSqe45NYpLNRNjByT5vgQ48lKL+GiTvm8XVpPNoO
-         PFHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796537450; x=1797142250;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WXD6SflFw02oqZJ5Q23vIjbH2kygIkCpHmU0LRzFN6k=;
-        b=c2soFRT6mv+vSy2p65lyUYkxTSXKeXvEh9v3ZVeu/XNbDug3XcqjchNinPJaiPvCul
-         4EeLzK7lp9TZjA+GTvWeRmr0Mc4z+yn2DJ7O8ToIebi93iN4/Hju2yFVkdByXoAz7nRM
-         GJriLU95A7dVIzGCUdCAVufnhn2nTbivtNuNnZndMwQQisTBvZ889BRYESWSFMDWIZZ/
-         oN/3KIjAm7EJSnINrPdXoO8fNm5LYqvUnYqurGxDf4BwQnBdGwQRWyrF5GQK30q3F5+E
-         KekTrDH5oVXcLqOq8YsNOacgGba98FrR0LD+fS1raI3rN/XobcSITzDNnAYwlzew675n
-         o0kQ==
-X-Gm-Message-State: AB4q+uG3M7CX4KpgOeNOH6qcCGrF9TUa9fCNj4LY7NXjGwfDipJ8crzP
-	5TEvxDhAdeoE2cfVVuNumbWH3HTbTqI3vlSuwpEHwpyKyUwWFnFW/6ynEViB2A==
-X-Gm-Gg: AZFdTZe+/MjohUgb6W77C2H6HJrJ+GpxrVak0s3oZP9mYi1O5sW4BgAY7SF5kNU3pNz
-	ZaKkj6x2Cq8atziV74uIOt/FinH0bulOBkX3oGeacdQ+56CTjx1NJm8eHuo5nC7U0i0b+lAv75V
-	mMOe0UXxlzntzfsCc8wui3nuFfuIt0dHzs+jA4JguEnT5cNeBGANM3+6JMaMKjBlmdCY7i6KPwQ
-	dNARK+zrELn9C3cZT4ZV9zRPUGzIVDoLjXJpZGGh+t9q2VsPZYMtBKC0uzj9u0Bo1R8lA7O1mxc
-	yHGCLTY2hoqWAr7WibHRQ9cxU6ValWxJ2Z+3Bk6wyiVJ2xBGXPvKjY1Ew6rCALKjEQpjYC9m1cR
-	/EmxhLV+1KCjuvoVee2qSaSXgWjD7E1rUr0gTNMG890RxOr4g3LwXDX7uT1UuY4gGt05HRuSYIT
-	8BE9n8jGHhpCrPo/Lmhu9GWeswHJuBZ4YNR5mgHfojTpfz/TcEQX4W77ndSXq0n8N33MCf84Jz9
-	/Z5VPs6V0D9LsJl/SdOgDrEDRhz433sP1XPnEZUSGGGaoXh3deSnC+/F7hW3qZu/DmUKdXIrVLL
-	cy3FAL940tPxVXI/Zo1oPVWRpxv8eudya4WlB3tNOEosr2vqgIRfM4zjRSmoRqeoERW6bCq7peL
-	LEAVxxsyu
-X-Received: by 2002:a17:90a:ec90:b0:3b5:1840:8e4 with SMTP id 98e67ed59e1d1-3b5e05d6715mr5435923a91.14.1796537450148;
-        Sat, 05 Dec 2026 22:10:50 -0800 (PST)
-Return-Path: <bbnpreetsingh@gmail.com>
-Received: from localhost.localdomain ([108.180.159.198])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f0101fcsm4117685b3a.1.2026.12.05.22.10.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 22:10:49 -0800 (PST)
-From: Babanpreet Singh <bbnpreetsingh@gmail.com>
+ dkim=pass header.i=peter.marko@siemens.com header.s=fm1 header.b=EEfmrrtW;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.226, mailfrom: fm-256628-202612060924154cbd3b38e00002079c-xe1eq4@rts-flowmailer.siemens.com)
+Received: by mta-64-226.siemens.flowmailer.net with ESMTPSA id 202612060924154cbd3b38e00002079c
+        for <openembedded-devel@lists.openembedded.org>;
+        Sun, 06 Dec 2026 10:24:16 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=peter.marko@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=jeE+qbw1Fpzw/5fP+Tv4qZD+dnqBBhVOVg1hoPFNQio=;
+ b=EEfmrrtWAxup+iIy7Z0MBQyyYu8KX2JgHq2IIItgzumopsTZqE6rvOPHrCbRAgcoDeXSvD
+ 6XqJ6iYqv4K/XbH3cvo4aFmCJ4GM4wBXV4vNV2ErkSaNSko28qeYEonfutErNuuCwiiP2+1F
+ JrML3JhNsgmkkiAgt5O3/ACVhgHQojZ9CdWc8h8kW5s2algDLfw9HS6d039C69Uto7baXU6M
+ FWMHwMTjlzUNKB4uc3GFKN+mGMjld+fZX6H/IIoRhpcz8NZfNTi1t+VfHYHTrFxzFfABJGMr
+ +70mFzUwVHNteX4zKoVdLTV3S3W+J8gsmrfCmK1r0CA8pA5CNZWAMv5w==;
+From: Peter Marko <peter.marko@siemens.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Khem Raj <raj.khem@gmail.com>,
-	Babanpreet Singh <bbnpreetsingh@gmail.com>
-Subject: [meta-oe][PATCH 3/3] ptest-pgxs.bbclass: treat an empty exit status as a failure
-Date: Sun,  6 Dec 2026 06:10:45 +0000
-Message-ID: <20261206061045.7-4-bbnpreetsingh@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261206061045.7-1-bbnpreetsingh@gmail.com>
-References: <20261206061045.7-1-bbnpreetsingh@gmail.com>
+Cc: Peter Marko <peter.marko@siemens.com>
+Subject: [meta-networking][scarthgap][PATCH] mosquitto: upgrade 2.0.22 -> 2.0.23
+Date: Sun,  6 Dec 2026 10:24:13 +0100
+Message-ID: <20261206092413.2827325-1-peter.marko@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-256628:519-21489:flowmailer
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sun, 06 Dec 2026 06:10:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134143
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sun, 06 Dec 2026 09:24:27 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134144
 Content-Type: text/plain; charset="utf-8"
 
-When the tests fill /tmp, the file holding the exit status is left
-empty and run-ptest stops with "sh: bad number", without a FAIL line
-or the log.
+From: Peter Marko <peter.marko@siemens.com>
 
-Signed-off-by: Babanpreet Singh <bbnpreetsingh@gmail.com>
+Release notes: [1] (scroll down to 2.0.23)
+
+Solves:
+* CVE-2026-126708 (https://github.com/eclipse-mosquitto/mosquitto/security/advisories/GHSA-878w-672v-qwmf)
+* CVE-2026-126763 (https://github.com/eclipse-mosquitto/mosquitto/securit/advisories/GHSA-5vjv-953v-pwfq)
+* CVE-2026-130491 (https://github.com/eclipse-mosquitto/mosquitto/security/advisories/GHSA-6hx2-p6j3-qrjg)
+
+Drop patch included in this release.
+
+Disable ADNS similarly as in 2.1.2 upgrade [2] to fix build error.
+
+[1] https://mosquitto.org/blog/2026/11/version-2-1-3-released/
+[2] https://git.openembedded.org/meta-openembedded/commit/?id=bc155291f179e79b48047adbebc177427c7c0ff9
+
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
 ---
- meta-oe/classes/ptest-pgxs.bbclass | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../mosquitto/files/2895.patch                | 38 -------------------
+ ...osquitto_2.0.22.bb => mosquitto_2.0.23.bb} |  5 +--
+ 2 files changed, 2 insertions(+), 41 deletions(-)
+ delete mode 100644 meta-networking/recipes-connectivity/mosquitto/files/2895.patch
+ rename meta-networking/recipes-connectivity/mosquitto/{mosquitto_2.0.22.bb => mosquitto_2.0.23.bb} (95%)
 
-diff --git a/meta-oe/classes/ptest-pgxs.bbclass b/meta-oe/classes/ptest-pgxs.bbclass
-index 70d9b80a87..a5013111bc 100644
---- a/meta-oe/classes/ptest-pgxs.bbclass
-+++ b/meta-oe/classes/ptest-pgxs.bbclass
-@@ -106,7 +106,8 @@ LOG="$WORK/pg_regress.log"
-     tee "$LOG" |
-     sed -n -e 's/^ok [0-9]* *[-+] *\([^ ]*\).*/PASS: \1/p' \
-            -e 's/^not ok [0-9]* *[-+] *\([^ ]*\).*/FAIL: \1/p'
--RC=$(cat "$WORK/rc" 2>/dev/null || echo 2)
-+RC=$(cat "$WORK/rc" 2>/dev/null)
-+[ -n "$RC" ] || RC=2
+diff --git a/meta-networking/recipes-connectivity/mosquitto/files/2895.patch b/meta-networking/recipes-connectivity/mosquitto/files/2895.patch
+deleted file mode 100644
+index d9432e749ec..00000000000
+--- a/meta-networking/recipes-connectivity/mosquitto/files/2895.patch
++++ /dev/null
+@@ -1,38 +0,0 @@
+-From: Joachim Zobel <jz-2017@heute-morgen.de>
+-Date: Wed, 13 Sep 2023 10:05:43 +0200
+-Subject: [PATCH] Mosquitto now waits for network-online when starting
+- (Closes: #1036450)
+-
+-See: https://github.com/eclipse/mosquitto/issues/2878
+----
+-Upstream-Status: Submitted [https://github.com/eclipse-mosquitto/mosquitto/pull/2895]
+-
+- service/systemd/mosquitto.service.simple | 4 ++--
+- 1 file changed, 2 insertions(+), 2 deletions(-)
+-
+---- a/service/systemd/mosquitto.service.simple
+-+++ b/service/systemd/mosquitto.service.simple
+-@@ -1,8 +1,8 @@
+- [Unit]
+- Description=Mosquitto MQTT Broker
+- Documentation=man:mosquitto.conf(5) man:mosquitto(8)
+--After=network.target
+--Wants=network.target
+-+After=network-online.target
+-+Wants=network-online.target
+- 
+- [Service]
+- ExecStart=/usr/sbin/mosquitto -c /etc/mosquitto/mosquitto.conf
+---- a/service/systemd/mosquitto.service.notify
+-+++ b/service/systemd/mosquitto.service.notify
+-@@ -1,8 +1,8 @@
+- [Unit]
+- Description=Mosquitto MQTT Broker
+- Documentation=man:mosquitto.conf(5) man:mosquitto(8)
+--After=network.target
+--Wants=network.target
+-+After=network-online.target
+-+Wants=network-online.target
+- 
+- [Service]
+- Type=notify
+diff --git a/meta-networking/recipes-connectivity/mosquitto/mosquitto_2.0.22.bb b/meta-networking/recipes-connectivity/mosquitto/mosquitto_2.0.23.bb
+similarity index 95%
+rename from meta-networking/recipes-connectivity/mosquitto/mosquitto_2.0.22.bb
+rename to meta-networking/recipes-connectivity/mosquitto/mosquitto_2.0.23.bb
+index 189250ea605..97fec0744a7 100644
+--- a/meta-networking/recipes-connectivity/mosquitto/mosquitto_2.0.22.bb
++++ b/meta-networking/recipes-connectivity/mosquitto/mosquitto_2.0.23.bb
+@@ -16,10 +16,9 @@ DEPENDS = "uthash cjson"
  
- if [ "$RC" -ne 0 ]; then
-     if [ "$RC" -ne 1 ] || ! grep -q '^\(not \)\{0,1\}ok [0-9]' "$LOG"; then
--- 
-2.43.0
-
+ SRC_URI = "http://mosquitto.org/files/source/mosquitto-${PV}.tar.gz \
+            file://mosquitto.init \
+-           file://2895.patch \
+ "
+ 
+-SRC_URI[sha256sum] = "2f752589ef7db40260b633fbdb536e9a04b446a315138d64a7ff3c14e2de6b68"
++SRC_URI[sha256sum] = "dc815cbd9f27db2fa7fcb06390f7ec1d65b5300827f4c1c7402e62ce9cfd5660"
+ 
+ inherit systemd update-rc.d useradd cmake pkgconfig
+ 
+@@ -36,7 +35,7 @@ PACKAGECONFIG[dlt] = "-DWITH_DLT=ON,-DWITH_DLT=OFF,dlt-daemon"
+ 
+ EXTRA_OECMAKE = " \
+     -DWITH_BUNDLED_DEPS=OFF \
+-    -DWITH_ADNS=ON \
++    -DWITH_ADNS=OFF \
+ "
+ 
+ do_install:append() {
