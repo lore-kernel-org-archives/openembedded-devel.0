@@ -1,95 +1,154 @@
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.1391.1796496431041328820
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.492.1796519026660618831
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 05 Dec 2026 10:47:11 -0800
+ Sat, 05 Dec 2026 17:03:46 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=q0gYWjle;
- spf=pass (domain: gmail.com, ip: 74.125.82.54, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-170135e43c7so4981237c88.0
-        for <openembedded-devel@lists.openembedded.org>; Sat, 05 Dec 2026 10:47:11 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=u2PcWeWc;
+ spf=pass (domain: gmail.com, ip: 74.125.82.175, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33fb4680717so1121892eec.1
+        for <openembedded-devel@lists.openembedded.org>; Sat, 05 Dec 2026 17:03:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796496430; x=1797101230; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OoksR01N4w/68/bP2fLbaVSoEcHAbDMM3sJZvr+Ga40=;
-        b=q0gYWjleBTRBwOUZv+U2zgiQfHSYX3S2xfV3ZttNUPogAgdIFo+aLxtarGQETMd17c
-         8VZlVdqeRtGza2fiGITEQj3WPykFLy7KbJbUyn2cBFZoHXgMu+7T8NG0Nsmj1hmIvHot
-         X6abEgKUBCEAlvoXXEljbBptjers51r5Pe95pKzX+/qm0oqGRzs0M85wGQxF8XIBapnS
-         elZtOZJkBE7/5D9gbji60IW/iw2pdlnkUDN+JCO+mVwu8RSGd5J5aWb8sIIRtIhaijKR
-         Ean5GMAegz0aX+AvlcGEzTyfleN6cNY+zE3N9vNyJFxhlMCIRmEgEqWIy4A65U4VbjHP
-         0uUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796496430; x=1797101230;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796519026; x=1797123826; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OoksR01N4w/68/bP2fLbaVSoEcHAbDMM3sJZvr+Ga40=;
-        b=G6iesFqyRP6922HOyFhCAi8KgG2yLKbkJDU9AQLR7faCk5xhgRMUQQwGdjYky+yM7R
-         jhuxbVuTyxzncqoUQhuyud2nFERkity/yVEssbzT+qvksaHpSsTdDz07OLzqkTylWX6B
-         oroyZRmg1FTuiar0tKMZqvva6HN7VHl97BW5ZAOXh38KOJQlUFqE6FQF1NNpwiut5Cmh
-         o6NcsXNm0uvuoCcOSpCKSwc3bN+0YmzaG1VDnSWqEj9SunGPhqinQdxt+lw8oOjsalvr
-         iddin9lZ1oxo2AW8VAjI38o9HEHt2qtLGhLPPnIfiLJFzSUEBCQF5OOQJ/n7NX/dzt3h
-         /yzQ==
-X-Gm-Message-State: AB4q+uGXKvBArbZdi+GESDFiqbN6Z3/b5yLEKQWFsT0WxYqVySTBaDNE
-	pXWWGZ/70tdwq+MzqVh5Vuo6oi7lgAMWmesu+X0KNXSmmE8dAtJjX31SqDgFmuZRlJjuRg==
-X-Gm-Gg: AZFdTZcwKK0tzVElE4Z+or+BqxDQc4s5nt3FpgJZ6RbINqPP1lZXU+3uJx3VdiYIgRF
-	J1AAJt/3OOFXFQPTfNmJvZBV7G7ACU2VNOuGA6LEeVneXcCg3IpaKvmsmDqdJPD/5QRh5NWs2oW
-	THynWINbHy2LIL2aqTi/0Eo3/gf7Tv+fE7hsT6QFgYqrz5UNVP2qStvvf6HF2jNdtilAgFzKSZe
-	gP9bhBP5vKx29adusmeZi+Nn8gVxbI08AQP57Aoahv/Iwcq2PfPJEKOjruZ1U/jDMsK9mXT924Z
-	LOCyZAOo43O+PwhGcBaJBLmM5gNwpPVuYZYqFFQYZHcxWPIFe0/JN1WKpmOWnyVzV/ie0MwU5TC
-	wvryUK0jLGwCDwQc1ySEIoL+cSYe6+xidqwmW5ngLE3fTo0+uzFgT21zBX0xhTyVLcQlouGHxMz
-	VHORqh07Ov6aWcS6bcDHnJ0aqryb94SEBSC6Y1wt7AvPAqCClc9OSpAKxt7GJqCQJNu182Pw4su
-	ciRwQAm28JJP/qzav9Sb+ZtDM9fpBTHkBEo9YWSYctVdIhuHKuBcrSzykx2UY4LtImF15FtRld0
-	bhYz6a9vqCnBr62TMkLsCbnCXH61q9PEtJUACEPYLkhoQwWFQTOTlfaDoN32eXD733OR6XrwxV7
-	eOyxXaMQlfUV16/0itZaQo4Hkw9gGK1ZFMGLnG31yiy6zjw+K6IdM0VEDRWdGMc/5YyYDp78VaY
-	a4Dlz3zP67JR72uosTQVqA+fhqZElJSwVNGe3dZ/0f9cTANyo6nCn7o8nt+OiCdJa5nNbf+5Ogb
-	hVebnCF37+S7yY918agyz/B1qmO2b4hMCDAJ3PTGgPj53TwRcrdTDGrU2zduBksKXz80V8gxpao
-	3q+M
-X-Received: by 2002:a05:693c:8098:b0:376:6530:248f with SMTP id 5a478bee46e88-3875212fff7mr6740831eec.24.1796496430221;
-        Sat, 05 Dec 2026 10:47:10 -0800 (PST)
+        bh=4n4CkC4D8jyipn8YuPGFRQ0p2fA/5Q0aq0N+JsiMIY4=;
+        b=u2PcWeWcaZzhhHb/RbRVB9UP1azQpixWkkA+RU+PIi0D4Gl8VbYEOpUpiRuo/PoJIR
+         DO62hatGKcYJ20NAh0iQUT8fYupfx5i31OvYD90XIvt1TOmmn/mnQwSU0kr1IdyJkiT/
+         uD9zm61D/KYzygvGe8LLNhZSuzBzsSQukWCTC8r92spFMu6hywUcZI1Yvo/ykk8yR/yI
+         hZZJg2xEZtaOR9R3KtLe4s/BZdsv1CrBen1n9GC4Jy6ACtGYDa+QUXYXbimgZqNQBbXF
+         D6fbURcMSf0ITDcKnlNts0a/7ezP7qzkFCjTNnQeoJHnrPBiQSLcZwZy/2q5BGO1oFsL
+         hrCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796519026; x=1797123826;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4n4CkC4D8jyipn8YuPGFRQ0p2fA/5Q0aq0N+JsiMIY4=;
+        b=wkto+7ha16uNDUwqeZWcyxn4xKEjDE2UuIN2C7ae/XFQcgOKFMA2U+SXJLXhEnZWQH
+         eB4IT/GD7CLMsPc8Fshn6RKckm2CESwo6LkRvk/kRn0BO3UgXbXUfXcpoF8871Jh4f9o
+         dFYL46Y0t0kvhIqNAHkgSyql0wU6bfsquRRP5IFKhPCQls82vKGCN+25FI+P2h+5yKAg
+         19bH3tLKtLv2A7n1daUFN/SfxGITC5afUZ7pL8EpTf8zwqo9zXojp4gcNREL+ZZgNn4T
+         x6t+nlMTtKYgRfa8GplXkAZNNSibopC61sNgggTT2T37voCGd30q0jE0DAqitgDDMY5V
+         sCeQ==
+X-Gm-Message-State: APuU4Z8h/fGjQoTlnEvOrOym+5imz7RY46MpuMLsLppcMRqKi/AupSbW
+	rvt5biz0y6iBKjOonu70v07TtcqqxILQ4XU7jko7IP8TjBlgQb/qiSabMrpAn0TRXGYGjg==
+X-Gm-Gg: AZFdTZfbkLzn6e1JFmoMv0XNHkXb2xZ0Xg8dsgiX8vaGOFjnEbHUtayDTxaC+V8EmSP
+	Lf4pdTKf4Fk4mKASawphJL43lKNshjIIG3yf4CwrIGvO1YPrDEJBmBqawX6X2ljMiCHuepr4y9v
+	s/hKg8Mia86o7yNdxy+2oEbdO17sLVpNiQG9KVS1tVvxF8pza7nhyy/5zvuq5PuaaEQDbqEaF+l
+	n9QWdQF5fzSfwAdwCYH+yuZl9QiABnetNB8HxlQtj+WkBpatQmgv/iPq4c1URuMuz45hHXXnEe3
+	8ua4STakyhk64Mv+05f7YbEP3XLNUoyHndcsqTROz5jRT63uuOynbm8Zo8L9S6xtQH8MmBC45Wm
+	DS0qrMKM+65lOCbc89dL8jDFGm2655w83KjpXw695uSzHK7SXn6hp7Pke4yPMttOeKiD94khUis
+	4M28Ze7UVEBA7YEb+q4sNeryYJuybo9s6/UurlTEbTL4Q6o63vgpId0s36MPgYyuGpPSRFVt4IH
+	zWxeCwbRZiXeAMN08yBSuOxJFS380XJ4psIbsWDZgr6LfhZebc+BonOFzcWbXHsh8ULguSLAmV4
+	AQ4h9JqP9RwBquACzLDotw7Fixl/+A9Bx7Vk3Km4wIQsJiTgr2Lcvwu8ysdsZAIWN8PxMHT4g1+
+	0VQXPvB3SPrvWzskUn2K9kQAoEovu3of9JAE9CndY68DwqbanumqiqlGqX2+dYM7pqrTnzG2QkV
+	Qd93mGCUsd+OgrDZJaHTaaxRPmQAuEMRbUpwcRFe1ZuJouls7tYY1vs9KKknY2CxjGH6fNhhPdH
+	ZGgivfB1LPzKIWe3ptB4E1OaOKUGDT/QmoxTBOiZtoSku8OqUvZEG6i6a6f8oOK4wycZXXwC5KF
+	vXmR
+X-Received: by 2002:a05:693c:63cf:b0:387:4b50:f0e7 with SMTP id 5a478bee46e88-3875217d870mr6571934eec.32.1796519025626;
+        Sat, 05 Dec 2026 17:03:45 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm35089208eec.18.2026.12.05.10.47.09
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875226fa94sm22980313eec.29.2026.12.05.17.03.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 10:47:09 -0800 (PST)
+        Sat, 05 Dec 2026 17:03:45 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH] hostapd: Add an upstream version check
-Date: Sat,  5 Dec 2026 10:47:08 -0800
-Message-ID: <20261205184708.1238160-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH v2] python3-yappi: Fix a flaky gevent ptest
+Date: Sat,  5 Dec 2026 17:03:43 -0800
+Message-ID: <20261206010343.1254178-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261205080524.1026093-1-khem.raj@oss.qualcomm.com>
+References: <20261205080524.1026093-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 05 Dec 2026 18:47:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134115
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sun, 06 Dec 2026 01:03:49 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134116
 Content-Type: text/plain; charset="utf-8"
 
-Point the upstream check at the w1.fi release directory, which lists the
-hostapd-<version>.tar.gz tarballs, and drop a stray blank line.
+test_context_cbks_reset_to_default expects the worker thread, which burns
+50ms of CPU, to sort before the main thread by total time. On a loaded
+QEMU guest the main thread can use more than that while gevent creates its
+hub, which swaps the order and fails the test. Look the stats up by thread
+id instead.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- meta-oe/recipes-connectivity/hostapd/hostapd_2.12.1.bb | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+v2: Upstream-Status is now Submitted [https://github.com/sumerc/yappi/pull/224]
 
-diff --git a/meta-oe/recipes-connectivity/hostapd/hostapd_2.12.1.bb b/meta-oe/recipes-connectivity/hostapd/hostapd_2.12.1.bb
-index 6252b44da9..f8f2c584fa 100644
---- a/meta-oe/recipes-connectivity/hostapd/hostapd_2.12.1.bb
-+++ b/meta-oe/recipes-connectivity/hostapd/hostapd_2.12.1.bb
-@@ -12,10 +12,11 @@ SRC_URI = " \
-     file://init \
-     file://hostapd.service \
- "
--
--
- SRC_URI[sha256sum] = "994bfae6b4277401eb34a605c8183505408ee85eda4d9648366a4300aa04931c"
- 
-+UPSTREAM_CHECK_URI = "https://w1.fi/releases/"
-+UPSTREAM_CHECK_REGEX = "hostapd-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
+ ...ts-Look-up-thread-stats-by-thread-id.patch | 49 +++++++++++++++++++
+ .../python/python3-yappi_1.7.7.bb             |  1 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 meta-python/recipes-devtools/python/python3-yappi/0004-tests-Look-up-thread-stats-by-thread-id.patch
+
+diff --git a/meta-python/recipes-devtools/python/python3-yappi/0004-tests-Look-up-thread-stats-by-thread-id.patch b/meta-python/recipes-devtools/python/python3-yappi/0004-tests-Look-up-thread-stats-by-thread-id.patch
+new file mode 100644
+index 0000000000..bd2ef59ecd
+--- /dev/null
++++ b/meta-python/recipes-devtools/python/python3-yappi/0004-tests-Look-up-thread-stats-by-thread-id.patch
+@@ -0,0 +1,49 @@
++From 11b7485d904da0fe2c5f3dc9bc71285a99b57f05 Mon Sep 17 00:00:00 2001
++From: Khem Raj <khem.raj@oss.qualcomm.com>
++Date: Fri, 4 Dec 2026 18:30:56 -0800
++Subject: [PATCH] tests: Look up thread stats by thread id in
++ test_context_cbks_reset_to_default
 +
- inherit update-rc.d systemd pkgconfig features_check
- 
- CONFLICT_DISTRO_FEATURES = "openssl-no-weak-ciphers"
++The test assumed ThreadA, which burns 50ms of CPU, sorts before the main
++thread by ttot. The main thread also accumulates CPU time while gevent
++creates its hub for the greenlet, and on a slow or loaded machine (e.g.
++a QEMU guest) that can exceed 50ms, swapping the order:
++
++  AssertionError: 140529029749696 != 140528074962624
++
++Match the stats to threads by tid instead of relying on the sort order.
++
++Upstream-Status: Submitted [https://github.com/sumerc/yappi/pull/224]
++
++Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
++---
++ tests/test_gevent.py | 13 +++++++++----
++ 1 file changed, 9 insertions(+), 4 deletions(-)
++
++diff --git a/tests/test_gevent.py b/tests/test_gevent.py
++index ed9e6ae..882d51a 100644
++--- a/tests/test_gevent.py
+++++ b/tests/test_gevent.py
++@@ -151,13 +151,18 @@ class TestAPI(GeventTest):
++             len(tstats), 2, "Incorrect number of contexts captured"
++         )
++ 
++-        # First stat should be of threadA since it is sorted by ttot
++-        statsA = tstats[0]
+++        # Look the stats up by thread id: the main thread can use more CPU
+++        # than threadA (e.g. while gevent creates its hub), so the ttot
+++        # order is not fixed.
+++        stats = {s.tid: s for s in tstats}
+++        main_thread = threading.current_thread()
+++        self.assertEqual(set(stats), {t.ident, main_thread.ident})
+++
+++        statsA = stats[t.ident]
++         self.assertEqual(statsA.tid, t.ident)
++         self.assertEqual(statsA.name, t.__class__.__name__)
++ 
++-        statsMain = tstats[1]
++-        main_thread = threading.current_thread()
+++        statsMain = stats[main_thread.ident]
++         self.assertEqual(statsMain.tid, main_thread.ident)
++         self.assertEqual(statsMain.name, main_thread.__class__.__name__)
++ 
+diff --git a/meta-python/recipes-devtools/python/python3-yappi_1.7.7.bb b/meta-python/recipes-devtools/python/python3-yappi_1.7.7.bb
+index 9a0a38b9bc..8c4546fe76 100644
+--- a/meta-python/recipes-devtools/python/python3-yappi_1.7.7.bb
++++ b/meta-python/recipes-devtools/python/python3-yappi_1.7.7.bb
+@@ -8,6 +8,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=71c208c9a4fd864385eb69ad4caa3bee"
+ SRC_URI = "git://github.com/sumerc/yappi.git;protocol=https;branch=master;tag=v${PV} \
+            file://0002-Fix-import-of-tests.utils-to-enable-pytest.patch \
+            file://0003-Detect-suspended-coroutines-on-Python-3.15-and-newer.patch \
++           file://0004-tests-Look-up-thread-stats-by-thread-id.patch \
+            "
+ SRCREV = "d6593ea0bce0a13c65bd44511c3cee858b5985e8"
+ UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
