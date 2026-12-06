@@ -1,114 +1,119 @@
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7278.1796563615276342846
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.7295.1796563657959600278
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 06 Dec 2026 05:26:55 -0800
+ Sun, 06 Dec 2026 05:27:38 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=o1m9T96r;
- spf=pass (domain: gmail.com, ip: 209.85.128.49, mailfrom: alex.kiernan@gmail.com)
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso24497295e9.0
-        for <openembedded-devel@lists.openembedded.org>; Sun, 06 Dec 2026 05:26:55 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=mOHNgWMw;
+ spf=pass (domain: gmail.com, ip: 209.85.128.46, mailfrom: alex.kiernan@gmail.com)
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so20135395e9.2
+        for <openembedded-devel@lists.openembedded.org>; Sun, 06 Dec 2026 05:27:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796563614; x=1797168414; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j2sjfrLo8W4xjORpLJTZKnZgQnjP2TuHNOrJY9UPdxA=;
-        b=o1m9T96rduciB/F3ThKA/jTs5A3n9v3IfkMoQPkiLMrt5qoc/WcFZbAdc0Jp0aRHQP
-         A7hs8+LuCwzoZe7/zGk7wrqTl/l8uqEicacvcKweK7Vn+oOvUF4GT13OIJZdL24HWI1n
-         dwjMW9gyGqF1lu8stf5qnzJznV3hkPEgjSDd36rZe+AlzlbSTC8yL8kh/yu5SiX7jaDN
-         hgVW5fiudP6msNn0O+Wp3DBEW46DsbGH0dfykf1vwNwx/g09r4wigm3tycEsITw9letj
-         i10zjjcfMSs2AbgJhtQlQO5//gHDqEnelcDZdEBFpmtEtIOCgsEI7njLS6+G7TLI08J9
-         OtLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796563614; x=1797168414;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796563656; x=1797168456; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j2sjfrLo8W4xjORpLJTZKnZgQnjP2TuHNOrJY9UPdxA=;
-        b=URkuBqEys9bEgeXkbIaDQfk3z/pWqCj44X+opAExTsXyCP6W9MTUfQLG4lvflu0mXJ
-         DAR2DFfIISaAcc6MZZZdvbAEitOR8B0GIumDGli7SPJRUXFOET+0EVKFRhiJ1jVAHR6l
-         a8dQ4y3Uvpt68N1joXINhiPRYJN2SnfNLaKvz92/5y5nX7GvxEAJQBZMdEvFKBhjEMWn
-         pWa3srsyv4eR20lqQhzWz6exPK8Zh+lBj3Sm9wJRi4WsHCk8lyIE+kYPlbI179KiTsU9
-         NUSONCt4Su1PGAStvESuR0z8udBZdSoCcyoT/7dCndFFZHM7+FgBG1/ULzZ3IMx/Mcpt
-         ciLA==
-X-Gm-Message-State: APuU4Z/EI5OiuLKWZ5Til8iY4f8Ixu27isLyJvksK/biS/wmuCajGNkd
-	wcmMR2cIMIaoucJm5mR4ZBCIuWe7BNoI/sM6NZH8xBl+AucpIzFLSium0YGXCg==
-X-Gm-Gg: AZFdTZdRLDCsNifLk0gXHTgHreFycYeGKD6g1dJiXI4Ub9jimiwfWhni7zEMuP8k6/7
-	zGE8aJxPPQ+8404gqxb/7RNgJ/yMc+cYrOjPutR+Njy+erFidDSLoSWeSPIqsF/gspOwjvUJrey
-	LravF7WVhty29mj9C0lf+v+oCAoYYzkaXIhiJx70RXMMNvEYhNJhrdPdwvHOxPcAeeHDylUlwOm
-	0HLnTg1QupwIMDF4EQGPi2gRNNRFBs8Qoychs4U2h9Ze4tej2ftorxab8DUFQrmXKtErbUCxJnH
-	e0uzlJ5n7AVdSYX+lA7bxhGHBvbzvDIWUr5canz40y7wAeTlTivVlewfCBrWsS7tsKs5aPT/L4Y
-	P0qaSlpsxN3UTdWTCxKsib2tURBQ+/yLZjjvJ0uTWMnUwviLVoC9Jbn//JTA10eD7kz1GRzamJv
-	RPpkyFNuTt+CjKyPi0R+wjfxCc87q9y2dSo9qoLHLevIBxYnhUpQ3Vg7Mue6YyKA0FgLxm0HUaL
-	Nn0tQkpDSy8YYT/Dg0zILXXperFUl3olTwwXn6Pu1mfWjiJTNxTgkYHIcxYQ1bkuhxkTQIz2Ldp
-	XXAHfXt92XAMdkWp+GwsTZUMxEE7jkMk+VF1nM4Z2Ffm49uf1sIKMjOjLpuSEpERzGxf86TAyG9
-	y2GM9FBwCr3Uu
-X-Received: by 2002:a05:600c:b96:b0:4bb:8636:dd7d with SMTP id 5b1f17b1804b1-4bbeb8c050bmr160604305e9.24.1796563613602;
-        Sun, 06 Dec 2026 05:26:53 -0800 (PST)
+        bh=qY0a9KBoIp5KGB1V0FxxSd8gpt9WvImlZbD12sHEQIE=;
+        b=mOHNgWMwky3fR6U/QUwj5qKjL20m41EE4zKGk1BUuedFkQbSVKz4G7SDrruDHVyTWZ
+         2yso8DthW9GSaHCskjYgVv/rchsR+byWd88gYZniorsh8NeNSuGgIcrRYqKlqIB7eyOc
+         7HmJNHYrbXEme9bmRonCU5bxO7mcUXS5mY7lFKLYMYH2cfvmifqG34DNeu5920//uYOC
+         jTKEPy1uxs9bJ7MF71Hxuz7PAw1LfgypnT11v+UYgMnAVsr03PWB8WiYTzrt+4axFPH7
+         TvIt1Kdtb1BqDldvzJowoy/IvqNHZGRz7eSWQjm9gJzfhKUAYVzHAZcF2hW+2Vv1B4we
+         1ftw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796563656; x=1797168456;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qY0a9KBoIp5KGB1V0FxxSd8gpt9WvImlZbD12sHEQIE=;
+        b=rjbxNGdvWYqI0CClaTo61yTN/7N/+MAMoVy1dDHP+0gtn7Ob7Kth7EbvJqDjgeBVEj
+         0T2M5dQL4o3o3z2IEQNVlUgrBRoPNXWO8FRg1jrYlsB4FhAVDDlcJ7AaXocCkUMRSROO
+         LBoGZhFRFa8eoDufVUAbvQwBl1hjAI2VeTHF9NTRUrN6cJZEN1bqZaSRo2YpnRjAHM86
+         qlXeHl6vGdMmfQQNN4SjlLbHk0TYrpRaOkwie04nbipU+IHQYGby4JUMsp3FbWOquHSQ
+         c40bHunhVsl6Hb9GFR7IBAx1R3FeOqMb0MmAdrvuzXYxgRpkA2dp7UKzPeAgnDXy02PH
+         l83A==
+X-Gm-Message-State: APuU4Z+swY5IWAc81TIatuAxe4/HeqU77wzRBADp1nr1hHHsFfLNLZyh
+	b3XPkC7V+1j94EKZwmVTsF1cB0y0gm5hJBJ1IHerlxH4v/662TlIqr6THym8fA==
+X-Gm-Gg: AZFdTZdtXNB71DTN/SpGqnz9NTlovQnKXjvKuCOxpVKH1moOkJdsJQQ/LUAOg4+faTE
+	1iCiDbIvnuN4FTZoHlCRCaciFBVYng5iAuGxecr6NrpmL7FNtmE+j+c7svauN5jXIfiRfO6RuY5
+	ZSw9IlKtlUOXWMCqx6Y3X+4A4E/FVaHnK9i8MX3qy2/svmIQ2fmTzR/RfdLE+FAzy/JtHApsNpW
+	CzoZgWFdzMmVLYHrgMdlCJzQoHY3AQlsrSnCb3u7I9ObEOiQNPURLoKDORhilI4Ss9bWoyrR/zH
+	tzHi34ehS47ZyyJg1g/IpYngaRRvb4FzxEEMzhCXRjyeQX0hnUgRSfFRGcT2UdSYziBpgx9mt1N
+	dwRjAiQ34BUAm7fDRu0yqmi6JLkryH5N6lbZmalV/QOAYaGb/Nvntt6jPFQqZWZFUEHlULurQ85
+	gcPqujSv6wl2R4EZkiOTpGspHSdvhaebA/a88XGbqRK8Y+jXr466mojyB+bxqN9twK51i5ViO2+
+	qX+sj2HOGQVr76lwYhjVFEhXIdoom1VToho0PGb2rDrlr0I2H05XBQX6f+eswsuBRTxnEEtUuDo
+	WmiCCTNp7yVDvuQpUjvwjLtp56WbuSgxGORbayUqI8wCcm9UhELoiM6z/+HVgK9EFpXwp6P0GRZ
+	N9Fvow7HOcWhgBwrf2KgK+Cr6J6Muxght3w==
+X-Received: by 2002:a05:600c:a085:b0:4bb:c0b7:6cbf with SMTP id 5b1f17b1804b1-4bbeb6eeddbmr164769895e9.2.1796563656334;
+        Sun, 06 Dec 2026 05:27:36 -0800 (PST)
 Return-Path: <alex.kiernan@gmail.com>
 Received: from localhost.localdomain (cust18-dsl93-89-130.idnet.net. [93.89.130.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea285a26sm194234005e9.7.2026.12.06.05.26.52
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea285a26sm194234005e9.7.2026.12.06.05.27.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 05:26:52 -0800 (PST)
+        Sun, 06 Dec 2026 05:27:35 -0800 (PST)
 From: Alex Kiernan <alex.kiernan@gmail.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Alex Kiernan <alex.kiernan@gmail.com>
-Subject: [meta-oe][PATCH 1/3] fatrace: add recipe
-Date: Sun,  6 Dec 2026 13:26:26 +0000
-Message-ID: <20261206132627.3617509-2-alex.kiernan@gmail.com>
+Subject: [meta-oe][PATCH 2/3] agec: add recipe
+Date: Sun,  6 Dec 2026 13:26:28 +0000
+Message-ID: <20261206132627.3617509-4-alex.kiernan@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261206132627.3617509-2-alex.kiernan@gmail.com>
+References: <20261206132627.3617509-2-alex.kiernan@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sun, 06 Dec 2026 13:27:05 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134145
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sun, 06 Dec 2026 13:27:45 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134146
 Content-Type: text/plain; charset="utf-8"
 
-fanotify-based file access tracer which reports the responsible process.
+C implementation of the age file encryption format.
 
-power-usage-report is split into its own package as it needs powertop
-and python3.
-
-AI-Generated: Claude Opus 5 (Claude Code)
+AI-Generated: Claude Fable 5 (Claude Code)
 Signed-off-by: Alex Kiernan <alex.kiernan@gmail.com>
 ---
- .../packagegroups/packagegroup-meta-oe.bb      |  1 +
- .../recipes-devtools/fatrace/fatrace_0.20.0.bb | 18 ++++++++++++++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 meta-oe/recipes-devtools/fatrace/fatrace_0.20.0.bb
+ .../packagegroups/packagegroup-meta-oe.bb     |  1 +
+ meta-oe/recipes-crypto/agec/agec_1.0.0.bb     | 23 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 meta-oe/recipes-crypto/agec/agec_1.0.0.bb
 
 diff --git a/meta-oe/recipes-core/packagegroups/packagegroup-meta-oe.bb b/meta-oe/recipes-core/packagegroups/packagegroup-meta-oe.bb
-index 6fdbd35f4181..44ca37fcdc6e 100644
+index 44ca37fcdc6e..52365b440580 100644
 --- a/meta-oe/recipes-core/packagegroups/packagegroup-meta-oe.bb
 +++ b/meta-oe/recipes-core/packagegroups/packagegroup-meta-oe.bb
-@@ -242,6 +242,7 @@ RDEPENDS:packagegroup-meta-oe-devtools = "\
-     debootstrap \
-     dmalloc \
-     ${@bb.utils.contains("PACKAGE_CLASSES", "package_rpm", "dnf-plugin-tui", "", d)} \
-+    fatrace \
-     flatbuffers \
-     ${@bb.utils.contains("DISTRO_FEATURES", "x11", "geany-plugins geany", "", d)} \
-     giflib \
-diff --git a/meta-oe/recipes-devtools/fatrace/fatrace_0.20.0.bb b/meta-oe/recipes-devtools/fatrace/fatrace_0.20.0.bb
+@@ -197,6 +197,7 @@ RDEPENDS:packagegroup-meta-oe-core:remove:riscv64 = "safec"
+ RDEPENDS:packagegroup-meta-oe-core:remove:riscv32 = "safec"
+ 
+ RDEPENDS:packagegroup-meta-oe-crypto = "\
++    agec \
+     botan \
+     cryptsetup \
+     fsverity-utils \
+diff --git a/meta-oe/recipes-crypto/agec/agec_1.0.0.bb b/meta-oe/recipes-crypto/agec/agec_1.0.0.bb
 new file mode 100644
-index 000000000000..b128e781968e
+index 000000000000..1be26a8522a8
 --- /dev/null
-+++ b/meta-oe/recipes-devtools/fatrace/fatrace_0.20.0.bb
-@@ -0,0 +1,18 @@
-+SUMMARY = "Report file access events, with the process that caused them"
-+DESCRIPTION = "fatrace reports file access events from all running processes, \
-+using fanotify."
-+HOMEPAGE = "https://github.com/martinpitt/fatrace"
++++ b/meta-oe/recipes-crypto/agec/agec_1.0.0.bb
+@@ -0,0 +1,23 @@
++SUMMARY = "age file encryption in C"
++DESCRIPTION = "agec is a simple file encryption tool that implements age \
++format in C with minimal dependencies. The tool supports asymmetric \
++encryption based on X25519, and a passphrase encryption based on scrypt."
++HOMEPAGE = "https://sr.ht/~min/agec/"
++SECTION = "console/crypto"
 +
-+LICENSE = "GPL-3.0-or-later"
-+LIC_FILES_CHKSUM = "file://COPYING;md5=d32239bcb673463ab874e80d47fae504"
++LICENSE = "0BSD"
++LIC_FILES_CHKSUM = "file://LICENSE;md5=1b78e29525f0a95762d6db9a34a36e4e"
 +
-+SRC_URI = "git://github.com/martinpitt/fatrace;protocol=https;branch=main;tag=${PV}"
-+SRCREV = "793b81894ee442d5b1c8fdeb1270ecd4e41b32c4"
++SRC_URI = "git://git.sr.ht/~min/agec;protocol=https;branch=master;tag=${PV}"
++SRCREV = "85ace80cc4137095ca204eba5e099be4e978d889"
++
++# libcrypto is used only for its random source
++DEPENDS = "openssl"
++
++EXTRA_OEMAKE = "'PREFIX=${prefix}'"
 +
 +do_install() {
-+	oe_runmake 'PREFIX=${prefix}' 'DESTDIR=${D}' install
++	oe_runmake 'DESTDIR=${D}' install
 +}
 +
-+PACKAGE_BEFORE_PN = "power-usage-report"
-+RDEPENDS:power-usage-report += "${PN} powertop python3-core"
-+FILES:power-usage-report = "${sbindir}/power-usage-report"
++BBCLASSEXTEND = "native nativesdk"
