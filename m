@@ -1,111 +1,121 @@
 Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.704.1796582662440287650
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.705.1796582663556187210
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 06 Dec 2026 10:44:22 -0800
+ Sun, 06 Dec 2026 10:44:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=yfoxNasD;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=wPTWNWsS;
  spf=pass (domain: gmail.com, ip: 209.85.214.182, mailfrom: bbnpreetsingh@gmail.com)
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f02b9c1f6fso17027495ad.0
-        for <openembedded-devel@lists.openembedded.org>; Sun, 06 Dec 2026 10:44:22 -0800 (PST)
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f05b465cd1so17587465ad.3
+        for <openembedded-devel@lists.openembedded.org>; Sun, 06 Dec 2026 10:44:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796582662; x=1797187462; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796582663; x=1797187463; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qNWnkOOoUMs5zH0iZGR/EX5qXOVpP6OOcEPHIOvNilg=;
-        b=yfoxNasDw1DNQXUQC2Ka1Hr+kthdNrkuTPpXBniRG+oJprVywcwmjaSxEY50gtkcxI
-         GzaseBamJprHwPxmRdT6LECk4vf7yjuLUxr+AnJywH5l/vPBx+wIVIFHsu+pktrZQMNY
-         b0aJinJohY0AIPF7FnitBtVybHBFNUHO528F1eWHga8o+qC/sMyosHxQo4uiiEu05PTb
-         NX9t8PZregeIE16gPvPjwysvUfdUWYsRX2C0y5Yum4MZErC+7fhMpI5ortg71+999SZR
-         DxiIzqSmmLBv7rvYR0DVOKCHIb2nxmQp8hVAXfZt3ZANiqWfh89A9rKfQa5uuYRn6Q0Y
-         rOIQ==
+        bh=AOJNNVEt3cLZVpF6/8zGoEuL99rraqRNI57GzKcQq1Q=;
+        b=wPTWNWsSNOJz9oUDlA/zOTFSDaQTj0uOET103AmNFfdpdodw0hC0Q5G6x3RZVId9jH
+         3Xt2vU5BAJbssFvXhrutr8EpQEzDLeLlg9ur+Qsqd/hiJh4zcksAQcOwUgiMfe7WA74N
+         NkuJtwgd0sR2EdN7UlG8SCKUXByJqqmKOme0QNGUDjhnrqvESoI3MleKoNP1xILoRn0T
+         5nDBPOMfjuUIz9bAz4GVdNTbS1H5IycirQtMyWbJqBjmUq+a9oQsD9EPB9fU70bPe5N1
+         mjsyuiLKaUxtyurAX4nK+uMgRBMuyiuZxQE+IGutfQgMpQ/LscVx/0qzXU8n8qSeZXqT
+         qGRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796582662; x=1797187462;
+        d=1e100.net; s=20260707; t=1796582663; x=1797187463;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qNWnkOOoUMs5zH0iZGR/EX5qXOVpP6OOcEPHIOvNilg=;
-        b=gCkAR375LJOcxp3Ro2GA8bZwHLlatB3n34YSprR4M7mFsgevVhHRtkVxLTa7RYOSJa
-         y+1s5MlNU56LK6IermSeeUe3q44vnV98a+eO7tWhOx/V6s0Abiv2wRFbhYHNfJ6Wp6h3
-         +E43SCOC9fJQ8wb9di7dqduz7a6rTwjegW0ZUQ0V7D+leUY+eQCU4lRgLILbtea/SDrQ
-         jc5bjwADP6GhMSTf0jJxlrjq5WyNk8azpklf7HX9V6QklnBsYZ6tCFfiRg8cDM37ttrb
-         lDHKA62jtZcCY0fZ9DLYZHuWUJUJQQVtWWnmqtIMlM73Ms0xYQbBYNIz/q2SCMLczqCZ
-         5+eg==
-X-Gm-Message-State: AB4q+uGBNfEi7v+GAXWhCzmR7D6O13TiJ5sfd5BnrS4MNDaESbG0vmP8
-	5l7RvEYOh8sMUMypUpIrkMa3t3g75sn5ohtsKlKLDnB0RtyXMd8J+RsDn5FWHniD
-X-Gm-Gg: AZFdTZeY7W6CK5K9eoBym+jBSJFmlHV1Fu/tqqDgye0dxlhJa54fiqCCbSujksjOp30
-	1gOdXVTmCB6DD93UYZYMSDWQHh/yEwESAghQK2bRugHjdKFQXRMn9YL8VCSggK+2/4NFz6eajuY
-	quclgF3KyVPEy/evDyi8ojiwjr6gkWS0DQTaGuLDRKb1/CNazwfW2URqICGCxN6Iv3OtAQJJvr5
-	/s+/XCQxss/E3Ap/VEf0N0BY9vw/wdbi+Q5vDP4LYIXTZElC48OvuAy13p9FpCv2ckTl1DD1sNl
-	xkqWHPgePB38xYl0935/96dsC30ooc4NIKcI1G2dxH5B4oSp+oM4rPKMJqeP95nWu+DMC51dSNd
-	ryUwwY+EINxWv5I4y58qBOuMNjSK6jOJ6O1XQKj/TyvgAiNc/DkwGJ7Yjs6WeHbogZCSZ7XlwHF
-	M2+gUeT+l+szMtPzYhTQPpc8bCQ3BY6RgO5dQD+pjGG7Y4oI3/cI8mvq3m26Loo2DCaGdpK6iCB
-	tESPdrZeTRlsPLUcA7WaaWKyVgcSQSngJtual9HtaYaQXvifrFjzvuUn8fmuaYlVSMssrPV87Jt
-	LtcWdM7OB5rfgNXqW6gPrczknzaHvvSNTqIbRHUUPFdk0z2/Dl1mzI9u/LC9xXk=
-X-Received: by 2002:a17:903:2b0f:b0:2f1:6b63:150a with SMTP id d9443c01a7336-2f1ba28158bmr58778025ad.20.1796582661733;
-        Sun, 06 Dec 2026 10:44:21 -0800 (PST)
+        bh=AOJNNVEt3cLZVpF6/8zGoEuL99rraqRNI57GzKcQq1Q=;
+        b=SUAFa8FFWJNneQE8GPkzcv9Gaf/eNKIodO0VToZ71dXoVQy6VK4BxhZMiDXIWVGL5x
+         Q5sK9ja85hRmdGU6hAdraVZpkBWepN+/lUnvDfUQ/jqEd4bgP9RXY/QNc2iN/n0OogY4
+         r1wOl+BNRBnJ+w7N4/8fib/nYYbjtYhxw4Uj545QCQ6TXHH6ZCq+NM04hKOWbmdYg6jD
+         kty5uaomfHoKigrUs9WFmurzZao/hjdWCWZD0yCfJZRo8SVpV/T2IkNrCUPyBkveyvlf
+         yIoZ3HzwrHXLr+tA0E1btRBaAQbzKgqpEzSMFChf9d9UGYejYLisRsLKBRcTWBvZW56I
+         6KGg==
+X-Gm-Message-State: AB4q+uF3jmOk0nxDoM/j9W1O655GmQno4vkR4BkWDraoedWanU7W6Zqo
+	tZvUVo4eQJjm4Qo03u/uAFoAe0fXMT374yFZiKRSjQYHTS3P9LsLB5mk4C6NyHxW
+X-Gm-Gg: AZFdTZfdQ+dEaUIpDU6Mg2i+z9ytRkigs1PVuUOD9sY20sDe1k2IYNWditHsz7XoRAM
+	cFlwn+l4swKPhxDvIFBZ6owlTYlPmw1KPkAXIuSNWaZUjJWyyqUQoM23iuCy9Orobq09xX1Spxx
+	pOll8IuGUx5k74HLoH9tXlMYY+gpJ8YpHAjb1v2/dEsBu6hgT3y1OABbP62W+DPDKcc61Ys5Uy2
+	8k4SRysMdb7LyZgcoq+5cW4q2W/wl5gofPZuaL/+ZUgM7WIYhaN6FR0McRqpoGkg4T5SzyLMYly
+	uJUj/h8JWhrKLo7X8FTUG+qqU0+IP9GajRZSyZzt1gkbGhnP75xZyDPfwlwI0YHzr4a4W0zNCrD
+	02oFO4DD+QZQJvtlSa3sHRRIGmdp1ia40fwOlDKLZ/VcREmLekFeymxgMo1CHYAxlW64eHsXaLS
+	c8tMAifGhjqrLKNDroqNJH2x0EKqRNXxKqwJxwotWGp+paxX+wooDvOOPgP5eP7rwzQGB2NEo4X
+	LctmDg3RCcQC+LLWd+OsGpNBjQFRCMygK5uehGqsVmrF2IBVWhlShjkpYA9W8RSsWdRRbf5Px1Y
+	CV5ozWz7ymsegmoERQwzueBHtsIOIFOcFHGOPWaTjrFemeLkGSIZag0TX8FDYxE=
+X-Received: by 2002:a17:902:e845:b0:2f0:21d5:7cc0 with SMTP id d9443c01a7336-2f1ba1f0437mr83749505ad.41.1796582662841;
+        Sun, 06 Dec 2026 10:44:22 -0800 (PST)
 Return-Path: <bbnpreetsingh@gmail.com>
 Received: from localhost.localdomain ([108.180.159.198])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c626sm36011495ad.35.2026.12.06.10.44.20
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c626sm36011495ad.35.2026.12.06.10.44.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 10:44:21 -0800 (PST)
+        Sun, 06 Dec 2026 10:44:22 -0800 (PST)
 From: Babanpreet Singh <bbnpreetsingh@gmail.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <raj.khem@gmail.com>,
 	Babanpreet Singh <bbnpreetsingh@gmail.com>
-Subject: [meta-oe][PATCH 1/8] hypopg: add recipe
-Date: Sun,  6 Dec 2026 18:44:11 +0000
-Message-ID: <20261206184418.7-2-bbnpreetsingh@gmail.com>
+Subject: [meta-oe][PATCH 2/8] pg-hint-plan: add recipe
+Date: Sun,  6 Dec 2026 18:44:12 +0000
+Message-ID: <20261206184418.7-3-bbnpreetsingh@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261206184418.7-1-bbnpreetsingh@gmail.com>
 References: <20261206184418.7-1-bbnpreetsingh@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sun, 06 Dec 2026 18:44:27 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134153
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sun, 06 Dec 2026 18:44:28 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134154
 Content-Type: text/plain; charset="utf-8"
 
-HypoPG adds hypothetical indexes to PostgreSQL.
+pg_hint_plan adds planner hints to PostgreSQL.
 
 Signed-off-by: Babanpreet Singh <bbnpreetsingh@gmail.com>
 ---
- meta-oe/conf/include/ptest-packagelists-meta-oe.inc |  1 +
- meta-oe/recipes-dbs/hypopg/hypopg_1.4.5.bb          | 13 +++++++++++++
- 2 files changed, 14 insertions(+)
- create mode 100644 meta-oe/recipes-dbs/hypopg/hypopg_1.4.5.bb
+ .../include/ptest-packagelists-meta-oe.inc    |  1 +
+ .../pg-hint-plan/pg-hint-plan_1.9.0.bb        | 23 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 meta-oe/recipes-dbs/pg-hint-plan/pg-hint-plan_1.9.0.bb
 
 diff --git a/meta-oe/conf/include/ptest-packagelists-meta-oe.inc b/meta-oe/conf/include/ptest-packagelists-meta-oe.inc
-index 09f78517e3..1a498d0370 100644
+index 1a498d0370..a52334e6e7 100644
 --- a/meta-oe/conf/include/ptest-packagelists-meta-oe.inc
 +++ b/meta-oe/conf/include/ptest-packagelists-meta-oe.inc
-@@ -25,6 +25,7 @@ PTESTS_FAST_META_OE = "\
-     gcab \
-     googletest \
-     hunspell \
-+    hypopg \
-     imagemagick \
-     jemalloc \
-     jq \
-diff --git a/meta-oe/recipes-dbs/hypopg/hypopg_1.4.5.bb b/meta-oe/recipes-dbs/hypopg/hypopg_1.4.5.bb
+@@ -83,6 +83,7 @@ PTESTS_SLOW_META_OE = "\
+     jsoncpp \
+     libusb-compat \
+     mariadb \
++    pg-hint-plan \
+     postgresql \
+     re2 \
+     rocksdb \
+diff --git a/meta-oe/recipes-dbs/pg-hint-plan/pg-hint-plan_1.9.0.bb b/meta-oe/recipes-dbs/pg-hint-plan/pg-hint-plan_1.9.0.bb
 new file mode 100644
-index 0000000000..a1fa8892ba
+index 0000000000..f43caaa26d
 --- /dev/null
-+++ b/meta-oe/recipes-dbs/hypopg/hypopg_1.4.5.bb
-@@ -0,0 +1,13 @@
-+SUMMARY = "Hypothetical indexes for PostgreSQL"
-+DESCRIPTION = "HypoPG adds hypothetical indexes to PostgreSQL. A \
-+hypothetical index costs no CPU or disk to create, and EXPLAIN shows \
-+whether the planner would use it for a query."
-+HOMEPAGE = "https://github.com/HypoPG/hypopg"
-+BUGTRACKER = "https://github.com/HypoPG/hypopg/issues"
-+LICENSE = "PostgreSQL"
-+LIC_FILES_CHKSUM = "file://LICENSE;md5=fd5e330374c6705d84fcf650c9daaa1b"
++++ b/meta-oe/recipes-dbs/pg-hint-plan/pg-hint-plan_1.9.0.bb
+@@ -0,0 +1,23 @@
++SUMMARY = "Planner hints for PostgreSQL"
++DESCRIPTION = "pg_hint_plan lets a query carry hints in a special SQL \
++comment that tell the PostgreSQL planner which scan methods, join methods \
++and join order to use. Hints can also be stored in a table and matched to \
++queries by query ID."
++HOMEPAGE = "https://github.com/ossc-db/pg_hint_plan"
++BUGTRACKER = "https://github.com/ossc-db/pg_hint_plan/issues"
++LICENSE = "BSD-3-Clause AND PostgreSQL"
++LIC_FILES_CHKSUM = "file://COPYRIGHT;md5=54c687e5cf7a79aeee1e9e0d18c3bf2b \
++                    file://COPYRIGHT.postgresql;md5=b961de42bc88612f4beb10259b1f8f00"
 +
-+SRC_URI = "git://github.com/HypoPG/hypopg.git;protocol=https;branch=REL1_STABLE;tag=${PV}"
-+SRCREV = "9ab5c4fd3701b14ca3c996da360bba9fa5e9b970"
++SRC_URI = "git://github.com/ossc-db/pg_hint_plan.git;protocol=https;branch=PG19;tag=REL19_${@d.getVar('PV').replace('.', '_')}"
++SRCREV = "4d3e9164dc2dc1b10dfe0c5e7a3cfe7983a8688d"
++
++UPSTREAM_CHECK_GITTAGREGEX = "REL19_(?P<pver>\d+(_\d+)+)"
 +
 +inherit ptest-pgxs
++
++DEPENDS += "flex-native"
++
++PTEST_PGXS_CONF = "shared_preload_libraries = 'pg_hint_plan'"
++
++RDEPENDS:${PN}-ptest += "hypopg postgresql-contrib"
 -- 
 2.43.0
 
