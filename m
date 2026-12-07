@@ -1,65 +1,65 @@
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12783.1796634896486526595
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12788.1796634900114245282
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 07 Dec 2026 01:14:56 -0800
+ Mon, 07 Dec 2026 01:15:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=caI0P6RV;
- spf=pass (domain: gmail.com, ip: 74.125.82.170, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386d1859e1cso3011245eec.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 01:14:56 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=oeFZAfL3;
+ spf=pass (domain: gmail.com, ip: 74.125.82.176, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386d1859e1cso3011289eec.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 01:15:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796634896; x=1797239696; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796634899; x=1797239699; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j/8yyKhhnORh9xB/rCOLY2BH7Q/Yisg8hJ0PFoA9X9Y=;
-        b=caI0P6RViZbm7OHKf4oGpyPMlVEpjhIfBoQuEApzp0QtYQ+DfbSlONEhF64MzLir3S
-         9WQGxGM7TpyqbZawJsSPLwxoVJa0DyqpNxKa8CxmZGbVYlIeNgaDqTaDtQe8DXuczfdQ
-         fPiq3c+cqbG4VJQGEUCFycOP6uEj8PQ4CBZyK3X8ay7LrHQ/LRLE8mCAwlI10fvzrWPm
-         DwBKYGJoE9f5BwDawZmZBhENSDso5mMD5NQIffDTBCfyoVhBrQt9DErmpQK37unUBE6c
-         u3/s/1gs+0B6qXBsmFmKvlXbQpCV7G0UQNhwvyVe0tCw6YIJtjNAytx1ADaQL1ph0HAy
-         hVRw==
+        bh=JdKwN05RzXdC4MRcqEO2GRhEvla3l1IszZmTZJDci00=;
+        b=oeFZAfL3v0MxYra2PZkABPLIIag70VaDraNROAt0+u8V6DIohy3TplpUahBaONLBxZ
+         M1D+t5X7UwDvgzi+GD/16+BxpN1kNBVZeapZXFhWjMDB1L+KbTIdB7kIpHewGwGQsZrb
+         OxwgiZJhJV7dG/8ymus3HPyqnE1bgdVIdt17akGat50le/zxTb9ecMsZHikEaltc37Xu
+         sRxJUEr6FoXH1wO//ddhXhRUKP4PF1TipJ52SQ1eWRkGqnwQtymfrnVKVwqhpI9LtAi9
+         pb0ouvOt+9ULNDTnpRh8gHjosg7mTmDEm1p1yBBHkREPMO2DdIdXxg0oReMhGBWxE0xl
+         crCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796634896; x=1797239696;
+        d=1e100.net; s=20260707; t=1796634899; x=1797239699;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j/8yyKhhnORh9xB/rCOLY2BH7Q/Yisg8hJ0PFoA9X9Y=;
-        b=ialHayFRsEutdSmju66cnBaEDSuwqzekFHz52bY2IKxUL1g0qibr+iWKgixcC1Fs0t
-         U1Qe6gaxnhNiJtb+yk7dCRkS58FQq1YG9MQBBku+AqYg7Z8lDwbtCzijeCnwz3DVA/eV
-         I+VuZE93NxWdMkdlL6vQVKLblNFLoiKKHHozBD03COU3ufOogl2/PWOV0AaDu9x08R0e
-         5+sIXVw4pAfT0kMPhLln/l9Lee/Jzc8QBlvABEGgLA8JZd5aSQVwxjnyRRk2c3Vpjtu/
-         ByqzMbT6hBmCgvrDBzzck5alUOlFC20KSzkMTFbBCXSGB8LFweH6mSxW24O0PcsrSxRJ
-         Siiw==
-X-Gm-Message-State: AB4q+uELkFWxzn3zSbSFe1pWRLS2MNMdDrz9BkVMUX4ZYL3JNSzeTiEh
-	QEvpnMnUK23acWICEgP+uQWahbGxKfQM8ZWH7ArpAgtBhqWqq2qyg3WopkXcCVPpvwQ=
-X-Gm-Gg: AZFdTZepbrav9VhEh9w3/UEF+gGrA+xyF3mIUllnKDgW2vWFdCKwskbSzvAGHgLKsHs
-	c89rTrKiZbZMory1+UMh12g1CKUPSzyPSuZ+RsFHz5dJl4xdupPUYitQHZr+YxNFR0AeqvtThS3
-	5xK2CvSOKWCZikxiYUq8N7/7GrfoMukTcFT+z7VRcESjH4b5xy2vQoc2TZGw1GQZJ5DvXnM0sLD
-	qbhAQMS7Fpr2saSM6rBdUt7Rwitd2aRqP+xo1Fh1cmjWlzEO0Cfma4ZPtcbiNOYgqb0JxBAJCpe
-	VN1dn6isP+xEl3XOxmaqb3c7DfuzUXyIJ4TKAGmlu481QiLOGE4jB6fuElQZGlmsbCu2+GDGMQj
-	+1kGJN4X+khExoJgb27mbSVkmS9KMLbRtGeX6EzdIUxLK+hrhmePg2RquRp3XvxsVIx8nwNgKP3
-	mcCH+mVrBgOlOiGkJbiddma1Q2S1uLTkASUwqF9f8iRmoj0/1sSu3uyNj3Zpdx3MFeLquc4Jj0V
-	C6YaxqYji4Xj/u6kF4Zq5iI5v0OEPC81F0wefMdIufOMt+anZ0fe2EHwxGUQXx43y45CVjy2LkG
-	dy5p5OPnuk1VnvXU32cyFzh8HeJbtH37qNoCI1pBqcPkVmsBl3dbpxfEgUDk4sgj2B3sUHbErEL
-	v68BW842liwQfKl5BV7MMJctGb3Z6KdNxjpAtMBdzoUw2fPYq6CxhKCGnmJ8pAdGgAbSB8LRKfZ
-	d8BeiagAXwG5FGyngeG2qFSK97eDkXkaHZBS6W51E8qGBV8F+HG+0yKSCzsZuqltnPvTzvwVTap
-	oKL4V0B/dfLmGa9ln13Cik2Ce7xk/g50rFjPmXUuXi0MfeNczgGtdqPDB9Df3/ah33HSfdfYp2i
-	44Vr
-X-Received: by 2002:a05:7300:e5c4:b0:381:761b:f335 with SMTP id 5a478bee46e88-387520b79afmr10490962eec.6.1796634895514;
-        Mon, 07 Dec 2026 01:14:55 -0800 (PST)
+        bh=JdKwN05RzXdC4MRcqEO2GRhEvla3l1IszZmTZJDci00=;
+        b=0IBHnyoN6hbw0QHv/gRVNRqdVdLWk+2C57dRhWRdEvJqVpF62YSf7AcDS8BCnwsyOb
+         A2rZALsASOwqt2Dlq9KlFvAd2Y2pwOHeVGF59RinZgdOfDORqz7kQqjFTDIov3Dw2wRV
+         ORO3Sun2GriVltYmxH8r484i1r4O9YRHFtsNSNdJt68qTftxfFcBL0ULrZAIIySEoCYY
+         4w2sD0tN7buMYdHjJDcUnAvVznvCYDsCMQ0/4AO8xYHiKjfCSb38Mcz92iLMeoPwnYyL
+         zQhdOj3VJE513mX2Qhp6C6Gjmi5CCDgzJ8KlgNHlFIBbfImoQvhAYLbGODHAoPZM/t+d
+         niWQ==
+X-Gm-Message-State: AB4q+uFwH+DlkI1jAbL/Zzc/vH69bgokRfl9Ig4O8YONtmKjbMOdU+rq
+	/JMvZzhqaOLXzA869HRLxvPG6VNx9sMynLdIp6CKKu+9aaIXCK6WoNLfjVWf2GP+cBI=
+X-Gm-Gg: AZFdTZc4TTm+7OQjw0EzYrJQOkbTT1rDWurQf4oiw3f8VtfPy7Sv/giwM8uNYmp6UvN
+	6Em1T2/hrt5RMdVFY2rizCBG8ELnDfeNs2PoAHYkkFBm3N+DFU0p37gtLJ/JORe2hFo/h0xlkbF
+	lkxJlMssRuN/Gj5UCLjt4q/FmTvtbdOcbodhbRnf5UHP5XcHSVCrEETrA6ujlt3FqfSB4w2uEmO
+	sZQ+SINpKf7UJG/h40goxUOF/Hi/WbbHGp50FqBfI4nNJF7kZj3tWrTds9xp3FReznpfKXmnjDr
+	2yzWwGwNOgF7myhV+mdwn1eDEud1iWv0otG2h6Mq0DmfU2/GRfw4xr5Ly0UjHUrTfVlWtlC3yy3
+	oY0q61wQ2ue/jP3EDdwyxdLrTGAdCDHuTgM7ugj9npHZeLlFMX6naZ0l+WbGd5UyJyL/0aLXGiK
+	F836deHFg4rcJqZFI97kc3LwZOCwaTeDjZMwNtoxiuwpFl4iMf51uxN3M6IKffXKbpi10yeUzvE
+	XWWRBpCOCauYKReOEqirs1QJ9tKUks4C9NEdD/GCfybjxgj6277yKy1BcizQjpUORdpxVnw95Go
+	bBD/rM9buGC4yopDDyC+51rKY0UqnLKG+HUUFFcdESG9KzmdrIzye2FNiCw4dNTRunvflqXNw/r
+	v4wRR49Ta6L8hyNtacD9JovHdu/K9mc6Hk0g7Pd3kutRLwEyB6Y0o84v2tBParxxGu5cHTmXCQ9
+	0ZoAloCl0LeSHc+nMp9knVCFMSsUmJdxLMZchYhIbmt/b7skuaDDJmJVXEnOVn4BSS9qL0NjKCq
+	pxH1GGo269K7Cp/z/U7J46RrOZ1eNjuW1P6TuoMOWjlRqdrkDHWHCEIqXi2NnyW9JmC1+0Ep1ZT
+	Q5LB
+X-Received: by 2002:a05:7300:881c:b0:387:174a:3905 with SMTP id 5a478bee46e88-38742cf7d3emr13918370eec.9.1796634899313;
+        Mon, 07 Dec 2026 01:14:59 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm39002663eec.15.2026.12.07.01.14.54
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm39002663eec.15.2026.12.07.01.14.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:14:55 -0800 (PST)
+        Mon, 07 Dec 2026 01:14:58 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 1/8] python3-black: Upgrade 26.10.1 -> 26.12.0
-Date: Mon,  7 Dec 2026 01:14:46 -0800
-Message-ID: <20261207091453.3768259-2-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 5/8] python3-semver: Upgrade 3.2.0 -> 3.2.1
+Date: Mon,  7 Dec 2026 01:14:50 -0800
+Message-ID: <20261207091453.3768259-6-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261207091453.3768259-1-khem.raj@oss.qualcomm.com>
 References: <20261207091453.3768259-1-khem.raj@oss.qualcomm.com>
@@ -67,35 +67,31 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 09:15:07 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134184
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134188
 Content-Type: text/plain; charset="utf-8"
 
-- Python 3.10 is no longer supported at runtime
-- new blackd-format client (stdlib only, formats files in parallel)
-- many crash fixes around '# fmt: skip' / '# fmt: off', --line-ranges,
-  walrus and nested tuples in with items, and bytes escape handling
-- stable style unchanged apart from bug fixes; 27.1.0 in January will
-  promote preview features
+- reject negative fractional version parts that truncate to zero
+- methods returning a new Version preserve subclass types
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../{python3-black_26.10.1.bb => python3-black_26.12.0.bb}      | 2 +-
+ .../python/{python3-semver_3.2.0.bb => python3-semver_3.2.1.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-black_26.10.1.bb => python3-black_26.12.0.bb} (89%)
+ rename meta-python/recipes-devtools/python/{python3-semver_3.2.0.bb => python3-semver_3.2.1.bb} (82%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-black_26.10.1.bb b/meta-python/recipes-devtools/python/python3-black_26.12.0.bb
-similarity index 89%
-rename from meta-python/recipes-devtools/python/python3-black_26.10.1.bb
-rename to meta-python/recipes-devtools/python/python3-black_26.12.0.bb
-index 631429d67d..a1c6f3d0da 100644
---- a/meta-python/recipes-devtools/python/python3-black_26.10.1.bb
-+++ b/meta-python/recipes-devtools/python/python3-black_26.12.0.bb
-@@ -4,7 +4,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=d3465a2a183908c9cb95bf490bd1e7ab \
-                     file://docs/license.md;md5=d826b3c5269f21a8a0272af3f00d15c0 \
-                     file://src/blib2to3/LICENSE;md5=bbbad7490e921f9a73c0e891305cb4b3"
+diff --git a/meta-python/recipes-devtools/python/python3-semver_3.2.0.bb b/meta-python/recipes-devtools/python/python3-semver_3.2.1.bb
+similarity index 82%
+rename from meta-python/recipes-devtools/python/python3-semver_3.2.0.bb
+rename to meta-python/recipes-devtools/python/python3-semver_3.2.1.bb
+index 31e6cd1f76..1ecdb47c96 100644
+--- a/meta-python/recipes-devtools/python/python3-semver_3.2.0.bb
++++ b/meta-python/recipes-devtools/python/python3-semver_3.2.1.bb
+@@ -4,7 +4,7 @@ BUGTRACKER = "https://github.com/python-semver/python-semver"
+ LICENSE = "BSD-3-Clause"
+ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=3ce011bad2c5218ddd4973952a6db93a"
  
--SRC_URI[sha256sum] = "5f9f83beae62437e060dafd53d7f1fc327e3d3494f74d72ee5c2b73eb90fc4e7"
-+SRC_URI[sha256sum] = "2b60cd9e63f3d3e792766392fcefc6319a5d061d087a923e4d794df908c53824"
+-SRC_URI[sha256sum] = "adf2c822d2d8908a1dce0121da7da6511851fbd33080e61da8d2ba1e0677e8f3"
++SRC_URI[sha256sum] = "0758c6e930eaa92d1fa6522cdfaed9f1d7d960e969e690a9438bbcf87fbe8cde"
  
- inherit pypi python_hatchling
+ inherit pypi python_setuptools_build_meta ptest-python-pytest
  
