@@ -1,108 +1,101 @@
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.12578.1796634895500274315
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12792.1796634904490670541
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 07 Dec 2026 01:14:55 -0800
+ Mon, 07 Dec 2026 01:15:04 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=m6OVIsld;
- spf=pass (domain: gmail.com, ip: 74.125.82.173, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386c336eab8so4939025eec.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 01:14:55 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=dJJtYEvY;
+ spf=pass (domain: gmail.com, ip: 74.125.82.50, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b59dfe466bso3694452c88.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 01:15:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796634895; x=1797239695; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796634904; x=1797239704; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MhvkABiLYSACauD8vRGbTdNRNesMmlTnNW918mnep7Y=;
-        b=m6OVIsldQ4WOeVCaHioSvDKXcWSF7HRPloHuzQwIP3lMEw7WXDQwBdS6OUM+5orrLZ
-         423aJN868tBcML3ukiy8jKXc+RL3wvUQoE39jDo8i4WoUXPRN1eyYbaTrWBI0uLwDUeW
-         RR0lNr5eUM3Rfc4+JjTPx0I16Zc35PCWFVanioQYfkNWbxyUPPd6i9b1uK2lglhFljTp
-         yjgJbxB2RW9Zr/vUTN5+s57HJX/NrKRF9iBhjAt06EiwD2/4xOVSZNp9WDClVgDDSy9W
-         lZULnLK+zdukkY0PpxVaatnxJZ+kSrv+qnLgQrY9615WLIslB6E7CWX3vClP86GBFyS0
-         GbDA==
+        bh=lmt60bIv2OLPTbWSuoAffYbj1rvxWb4gR7QgSLKgHtA=;
+        b=dJJtYEvYAm8LKDDjCfloAUuLDSILCgbJnPAXClg+dIdWf2xnl/6HTZc4s1PP0vF08w
+         kEY+WwzlQD9rQ+kJ2Dul9aqdOqgF4W6T05L2H9gJi+nYRQIifqCZOZf3R4EL58+SobH6
+         uRZEA+cScmTBHGhqxL0CkSF+LNKEMvZlj5QNYwjLmc/sjLhWtxFSPn/rWsnmjhQpuCfm
+         ZAXqTcX2WdAar64hZeCcVkrrcY9SUL/OsBeNpgsrmahK8dW9DVv/MqoyAG00YDrg4pe3
+         1gI9mOnok8xTk3HKQryDMl5Me0ljiRCGKTMmwoC6R8IzBQOXBtfu1xbBaEuXCxvdTZLr
+         127g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796634895; x=1797239695;
+        d=1e100.net; s=20260707; t=1796634904; x=1797239704;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MhvkABiLYSACauD8vRGbTdNRNesMmlTnNW918mnep7Y=;
-        b=Y19LunQfahKnPG8UkSvRNvchryN9l818XpIgvXs9rgmCbS3R1UsnopVfPy6R0sKvp8
-         3Pt81S20gu1o4q5ENJJ9k4WlyNnyM1ZnxhAjEbuyS4b3fvtOSzpmxMtxujAtomD9rkGj
-         UGU6YMX0PVtLApxd910I+MAHE6eIVER4N+/VhHZXQ0TJAJcUnoDGuzHKskpBDYPTa1gv
-         Ium60HqDlqvYnmBy69OMSG+NYshe5N9DNCfKQRK8xlg4j3Kkk0T66grdhMlnpG/5rfyp
-         5I+AdgZhqbyNyBrYG+11JvQr2VOEyZ9SoEj6rpjh4qczTXnD3uf3s40guwn74eZV3cMB
-         f4aQ==
-X-Gm-Message-State: APuU4Z8LzmmFB99Fq9QuwtsBO4KQDjBG7EoScMqCkOMg72kt2nduxGIt
-	keMsYWZRWDwTtM+kQID16BQj6O+Yxx/x56B3xKGNdPYLUsamWxP4NR9kQVThnNLRy+0=
-X-Gm-Gg: AZFdTZeQBMlD3et0l7nP/HEjGeJwhVR1eoSiOa1Bk8RVcEH+XpNv2TqYIFamFGrwBIf
-	RhDpe2dtqFbhYBqaIoyXLU2JKILtjhioanpEf9BznOi7E1vniWl3eOMzqTlfyLxB1Wu27ALPXz7
-	RYNBGUeUsVATRxaQdYpsafMhZNlztS1NPRCYjryPByoZND4J2BYYOoK1YXuM8LWfBWqsZ1olFUD
-	Y5zoXHB6SkrF5hw32aNoNvEPBKyl9evFUIn0Rp8PLPBgbcKBTk5dVmO63d5H+pcwhrULwH3ZzTG
-	yMWWoH//yGQqmGC67wjTuS5tLQ2S4GV3Nwr5jJ8YKI+84QdIyGDDgLH2ao1V1paghU+6Dhs1LXt
-	J4pFkuKPehrWaorj6oiNjYD0NdmJeLF0JQOk3Tg5/KEQ1y0TSWZNRlDYYIs514kmGGkoQ2cN1JS
-	ORhLy1N+ZF4W7mR8z70wSfDVjGdQ2vw7CrSXqgz//kuv53Lu89jH8Q0iM0VAvJz9qKJdKDBW7B6
-	hwfkbR7TvcBs5lP2RfIFjypbBrQRtyGiUQxJoT4K+3utfUPLcC8YIz8FRRxgADz3ph/zOveJpJM
-	czPGkNOHpox7OpugvVRNCBp9NZmdovuAdbwEtbtpBeBP3vJqjPxKSPITNmL4Fj3XhjHDg+W1ZXy
-	GM/sjBY67syAMr1Q4u/xKlGj4F9Dco5OTRpbzAyyuk6Q+GdpyFdRJ4aB0MKo1QqBSbG6HesthGi
-	A53m6X/EfQmHHxUBuHn+Ktu/NQfRSkbDr3M0Ow5v67iD6WTsdKQ+YADdqj9E9pf0wylkLNmYxg5
-	rXUXu/TmJ/bf0C8GBLUrpni5/GsHVDaAEM9qEto6TlErV0+k6c0xCBgOzbn4DN/zwlLHcg6CocP
-	08SI
-X-Received: by 2002:a05:7300:8812:b0:385:5ea7:73f with SMTP id 5a478bee46e88-387520dc6demr10760654eec.7.1796634894744;
-        Mon, 07 Dec 2026 01:14:54 -0800 (PST)
+        bh=lmt60bIv2OLPTbWSuoAffYbj1rvxWb4gR7QgSLKgHtA=;
+        b=BUoI3b0Yo8VBP5qmdOZYZxmsMVT4u9p/SePO77uHDu1aGNo4QYGY5Fv6JFtApNpmAX
+         fJ8tYpk73KFzShYIB+84t+DY1r/Q+ljH+3ObXO38AFOmQ7cB/VVP0sLBs7i88+TrhCXA
+         gpVhVc4wpPK08tALGsgh+YruryekXMd8HSNwZ9u3EVrNkTEeIZEx5NE5VDTBJ5Jv4u38
+         +IJVOmSgikklooL9uwPIXSWWXghyhJRQw3GqZ/8k7UUnXTgYELeAz/61iBIGNCtvMUeS
+         iC62+HsuOruXOPymZXJBYHyRGHVC12zOH21/CKC7mAndqxjcDzDvT2SK5JOfmIicdGDb
+         oTnA==
+X-Gm-Message-State: AB4q+uER9OqsqqeUgAvUbOy0Dheq1mlZGlmVWW3sArki5XUtwhlucFnN
+	qESdwBPnoJBxteb7b7aNq+FoXd7k9+GtT9Ck/yA1p7iGUU5dTQIdjVLBvoslquFfJo8=
+X-Gm-Gg: AZFdTZe6OCh9KYk319xegBuNCWNp8kJ6hDmHCyobZ8LqfOIHGVW9BFuM23IzpZJ8MeA
+	bPJlWVJbWLnsROWKgkAjO3ZFivAEsjZ5uBmUsizJV6HAs3fziTy7+aV93vcUoOGnWBvXs/SY3CX
+	UmweCvfc/D3M1v61u5PH+qMJInn34P8ePCpyNO7Esbi/oPcy+BqCBJRAiLTI+lLWx4YhgPWLBdw
+	SXqROzivwkIJbZnAbaQXq7FlWyUUa+RMAx+9mfoQA+fSZ6tr45StOx/02mkIokRADHVSAMWOxmE
+	poJ7V90aJ7EcdvaNP5pbZpcN/iqXUZ6TIU8DwIDaIja/akZXt+bofLYlek/gdmtnrR13fqE7BOa
+	gBOqY6WwLrYH6aPYyjkcsx/MwNDWcfK0SPQ1hfIyv5jdFQWUK1kaLH+i5SuXq8aFriv47FN1h+5
+	r37Ahe/ZUZZIKfj17MliIiIUpinwYI7x/OeXLlNkxeee6szjpotOy2A4/IGYgIL6QGRaldXemtu
+	QMFuzVjFl4deGTSZjWb2yglGz2rM7geV4FE8W3HCtzj5IH4GQIeo5qftNUHAEF/jysEWEPZ6h/4
+	ceJgqjPLkauwcxxBnz8+/QbekPDa4gNuC1x+gIWb/RDHKq8ShrloJf3moKaqqLd+P15nhYLV8Z7
+	b+fdk9fzzy2ZrmQK4bUa/PtZ70j26TR74yUaPiVdHARA0tY3nwuCG3OI7iDc1QkKGhwwpHlaC3G
+	cy+eBvz0a+eQBSZg81iQCO8Ea3+wwCTnYPlP1A2NmjUHqELkx4lOTAmxAG/2I6bPIhBAX0bmk1f
+	f6lbB7WeOXIiMy2iOYGn25idyQFitpHZR1E0nZ6U9pyNDwoeh2KNgMxUZOLDOykXi5FrFrhKzXC
+	qmB4
+X-Received: by 2002:a05:7300:c8c8:b0:386:ea31:7123 with SMTP id 5a478bee46e88-38752153975mr9493087eec.25.1796634903697;
+        Mon, 07 Dec 2026 01:15:03 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521bb842sm39002663eec.15.2026.12.07.01.14.54
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm40022168eec.20.2026.12.07.01.15.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:14:54 -0800 (PST)
+        Mon, 07 Dec 2026 01:15:03 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 0/8] meta-python: Recipe upgrades
-Date: Mon,  7 Dec 2026 01:14:45 -0800
-Message-ID: <20261207091453.3768259-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH] tbb: Keep the output of failing ptests
+Date: Mon,  7 Dec 2026 01:15:02 -0800
+Message-ID: <20261207091502.3768299-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 09:14:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134183
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 09:15:06 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134192
 Content-Type: text/plain; charset="utf-8"
 
-Point release upgrades. Notable:
-- python3-black 26.12.0 and python3-termcolor 3.4.0 drop Python 3.10.
-- python3-cramjam 2.15.0 regenerates its crates; only libcramjam 0.9.4
-  is left.
-- python3-inflection 0.6.1 changes some singular/plural results (see the
-  commit message).
+run-ptest reduced ctest's output to one PASS/FAIL line per test, so when a
+test failed on the CI (conformance_input_node, test_queue_node on qemuarm64)
+there was nothing to tell why. Run ctest with --output-on-failure and pass
+the remaining lines through, indented so they cannot be mistaken for ptest
+result lines.
 
-python3-inflection applies on top of my earlier 0.5.1 -> 0.6.0 upgrade,
-which is still under review.
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ meta-oe/recipes-support/tbb/files/run-ptest | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Khem Raj (8):
-  python3-black: Upgrade 26.10.1 -> 26.12.0
-  python3-cramjam: Upgrade 2.14.0 -> 2.15.0
-  python3-inflection: Upgrade 0.6.0 -> 0.6.1
-  python3-pypdf: Upgrade 7.2.0 -> 7.3.0
-  python3-semver: Upgrade 3.2.0 -> 3.2.1
-  python3-termcolor: Upgrade 3.3.0 -> 3.4.0
-  python3-tox: Upgrade 4.67.20 -> 4.67.21
-  python3-types-psutil: Upgrade 7.2.2.20261122 -> 7.2.2.20261206
-
- ...ck_26.10.1.bb => python3-black_26.12.0.bb} |   2 +-
- .../python/python3-cramjam-crates.inc         | 110 +++---------------
- ...am_2.14.0.bb => python3-cramjam_2.15.0.bb} |   2 +-
- ...n_0.6.0.bb => python3-inflection_0.6.1.bb} |   2 +-
- ...-pypdf_7.2.0.bb => python3-pypdf_7.3.0.bb} |   2 +-
- ...emver_3.2.0.bb => python3-semver_3.2.1.bb} |   2 +-
- ...or_3.3.0.bb => python3-termcolor_3.4.0.bb} |   2 +-
- ...-tox_4.67.20.bb => python3-tox_4.67.21.bb} |   2 +-
- ...=> python3-types-psutil_7.2.2.20261206.bb} |   2 +-
- 9 files changed, 24 insertions(+), 102 deletions(-)
- rename meta-python/recipes-devtools/python/{python3-black_26.10.1.bb => python3-black_26.12.0.bb} (89%)
- rename meta-python/recipes-devtools/python/{python3-cramjam_2.14.0.bb => python3-cramjam_2.15.0.bb} (89%)
- rename meta-python/recipes-devtools/python/{python3-inflection_0.6.0.bb => python3-inflection_0.6.1.bb} (83%)
- rename meta-python/recipes-devtools/python/{python3-pypdf_7.2.0.bb => python3-pypdf_7.3.0.bb} (89%)
- rename meta-python/recipes-devtools/python/{python3-semver_3.2.0.bb => python3-semver_3.2.1.bb} (82%)
- rename meta-python/recipes-devtools/python/{python3-termcolor_3.3.0.bb => python3-termcolor_3.4.0.bb} (80%)
- rename meta-python/recipes-devtools/python/{python3-tox_4.67.20.bb => python3-tox_4.67.21.bb} (93%)
- rename meta-python/recipes-devtools/python/{python3-types-psutil_7.2.2.20261122.bb => python3-types-psutil_7.2.2.20261206.bb} (76%)
-
+diff --git a/meta-oe/recipes-support/tbb/files/run-ptest b/meta-oe/recipes-support/tbb/files/run-ptest
+index 9db7dbb542..d2681a7174 100755
+--- a/meta-oe/recipes-support/tbb/files/run-ptest
++++ b/meta-oe/recipes-support/tbb/files/run-ptest
+@@ -6,9 +6,14 @@
+ # https://github.com/uxlfoundation/oneTBB/issues/1281
+ # --timeout makes any other hung test a single FAIL; without it ptest-runner
+ # kills the whole suite after 450s without output
+-ctest --timeout 300 -E '^test_scheduler_mix$' | awk '/Test +#[0-9]+:/ {
++# --output-on-failure keeps the output of failing tests in the log
++ctest --timeout 300 --output-on-failure -E '^test_scheduler_mix$' | awk '/Test +#[0-9]+:/ {
+     if ($0 ~ /Passed/) res = "PASS"
+     else if ($0 ~ /Skipped|Disabled/) res = "SKIP"
+     else res = "FAIL"
+     print res ": " $4; fflush()
+-}'
++    next
++}
++/^ *(Test project|Start +[0-9]+:|$)/ { next }
++# indent passed-through output so it cannot look like a ptest result line
++{ print "    " $0; fflush() }'
