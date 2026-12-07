@@ -1,60 +1,59 @@
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.19562.1796658991332872803
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.19558.1796658989915373927
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 07 Dec 2026 07:56:31 -0800
+ Mon, 07 Dec 2026 07:56:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=QpAU3cwi;
- spf=pass (domain: konsulko.com, ip: 209.85.221.42, mailfrom: leon.anavi@konsulko.com)
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2331713f8f.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 07:56:31 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=YJNIxxXb;
+ spf=pass (domain: konsulko.com, ip: 209.85.128.54, mailfrom: leon.anavi@konsulko.com)
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so21603345e9.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 07:56:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796658990; x=1797263790; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1796658988; x=1797263788; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8d+Ri+7Rg6MR/NVHnVHfAEdD0QLsrVyvEKYHrBBThTY=;
-        b=QpAU3cwi6x/HmnelCHSsDjfWCr0DS/AG7LVA/Zo5AHlAcGXfUqVcg2/jJ/U15u+Qgy
-         elCMRMknF7zBVinsT7lrLQdWyj/ag40vAlptVBffInriA55CE9rsFhJ0I3co2r+qno1d
-         CTT2o8hqhRZwGL03pncFm074+AEcvaFdvLWRU=
+        bh=wKXTmOJ6WBQGDpQBXnqY7zJFUL19iczl4368yroSbGs=;
+        b=YJNIxxXbfRaIyQUxGlig8BcMS+ST4ZONTiqwZhBKG7Hla0pxrDe/DTRyCK2M4z+sfH
+         +vIMHbNNk5h9pkSHf/TTouSixHplWDehd/qXdGJO4+W82cfq3Do6Zd/pN3Fuy9OBWnDt
+         sDDrvXpU+AcRh367CyAnVOLxEuIvbojFLF3Z8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796658990; x=1797263790;
+        d=1e100.net; s=20260707; t=1796658988; x=1797263788;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8d+Ri+7Rg6MR/NVHnVHfAEdD0QLsrVyvEKYHrBBThTY=;
-        b=MGbqEKTBs+9XuteMNhLCSmbXvB9A3u9k60zFQQEI+ow3BS1VlAFY33uKBM129XGBU2
-         2gNHzdkskKuYFGZ7rtmHpqyDKxX7aLXGDoBZXOh3YBZy8JoWVSiNAmGtKXOYnvBxHvOq
-         YZpoN8HLT0GxR0Hnlay1uohdiKAvItfV3UsDWdvBaPA5Z5Xi5s/CME2iG3UgREGkzVPX
-         N/tGXYyVlSo+ZSl6sBEk46iH/hqzLxvdObfI8ohw3OQhHMQlah5zx0/etGSK2KiaPbTG
-         UAELy8bsBbh9i166nd236wSqQ/xSM6X4jgLnEenqbr3+giD6fCkc8ykc6Az7MBA3NmCF
-         gBZQ==
-X-Gm-Message-State: AB4q+uELkRaAaimAiXgmyPFoG2MZFpK9tEoLiRbUjXK9tznG3mJruWs8
-	IgCpYEexoq8z2zX7EfhBL8dbMfXMGWCAhpUiqiAOP6FmebxwZlIVP0zklBsZF4qu6XNaiSHFFha
-	131hD
-X-Gm-Gg: AZFdTZer3VbAmLY2TtmeiAE8zun/WPY64ryyMKSUzxmGt0xpQ10ygvO3YVAyXKP8LTr
-	htbL4xD0YP042OSakQeRRHoaEimb05oMCsuGjKicXSnk0TqyiVa8NShwx0f9SsvWoXEySzh6g93
-	Tu0zjcozSMkOy9vGS7Q8WbhocP9MJGiSMR/sw7Db5h9phQVGhX0HbDX4SZs1FYDsrQt0hPxK7Fx
-	BD5vXzBQ60W0o4CWJCt30bpHboH6kYkXuIThosvZ1fcq1x+DkBMl7uNkANJ1Rk1TMTQtN1VPm3r
-	kmGtk1pqkJhG28w2z41NrnTLWu8IqxZ+lQlCv9Z9XkBTdlnYKSwzZrn8yykUtkO8pgxgvoqTZqN
-	jGR/tk4RyzQ6Ka4+dBfk0ekiABAyNJiwkatwnyco8Z57zcjfWOfpIFHDjRQCBlp+c6yscU5QOB1
-	Sk0PmklkxHNQLWmtrNt37p+QfAvmpum1Wz717IW7m8etJKX8mN/79hScJ2Nolu5ir34oOIcecTY
-	7bJzJP00fwxRpFzouEH3DEW7AGRoU/ruzS0Z24iQFkPpz9AIesfIdSelNl/nY3yNCIZEN1rEEK6
-	rvwb8iOQmSTTcmpQbZG7IDX6Lxvgs0xgjyLTm8U7akiTs0BckYky6snKo1D5aKJQP+eQOgs+v8X
-	IlLjUfMikario3qwp02pEronBLqA3L30UsTj6xaqyUcVltMbAbNkVv6ng0NI1bbjKWs3YS0jz5s
-	o=
-X-Received: by 2002:a05:6000:22c3:b0:4dd:66fb:a17f with SMTP id ffacd0b85a97d-4dd670ae4b0mr43255f8f.23.1796658989918;
-        Mon, 07 Dec 2026 07:56:29 -0800 (PST)
+        bh=wKXTmOJ6WBQGDpQBXnqY7zJFUL19iczl4368yroSbGs=;
+        b=c7KIb8a+coWO5SZufITUOPSH8Tle3MFJk7wFgyzCQ5nn1UmYflv2TsZ7TTra3AVpTI
+         WlS2ERY3lq5oWy6NoaYMOG/2m+Xx2bcpv7Qr3t8DCk3W4AVo/cjswNlCPVpehuL3Rd36
+         LWpCvaWcddeq7VYY9+1p502A7nY/HjRHhvE28POqgnGk7oH7pRCCDhPgbFMyi2oH4TMg
+         V7SbdcY58oECqVMahHohPB1ucuxJkaRADcvw7LdZrVH/fWGmajgzamhl2OYBpTcx1lxQ
+         nfgKjQJfUcWrnmQUyTihb3dRzZgCIf/x6s4ulL/62aEKzak/XkYbe4X/22F5ohf7E9Om
+         lyyw==
+X-Gm-Message-State: APuU4Z8GmVLNAalnwIwEqpJAHL44ctV6jUBua0M9Oc131XddBUoTJtvF
+	h9aY7YPrVQss+a006KQcfrRJ8o5VVKU3o8h/wcBW/VNdfF6UZ/6R8w3KGZcb6Xwz+w8GyhtQY6a
+	jphrW
+X-Gm-Gg: AZFdTZc8lgG2AdG/9y/O1wiZuLTXoya9xSugNN0hqGjLjpDkjYhHJpocPrHUpYSQVu6
+	K8FCDyIb+tTZuz/k2Uw+kFPz7MDuFTL4xj3TUoLYsmKhg4ddund/EzihJM6JQS+bccuc0CBDrw9
+	++DXitcJ+/VBOkj2HfYCxXVlI7Zsb20rzVONI4GO3qFGsirAuSOtyHhbEgqeTjerUeHmnl2D9Nt
+	WuT6T6JXokDJAKJpDeURqJU/unFfP3SIQb2K3ZlBLCYm+LbPHpjpiU8UkDuq/d2dijdP8hc9uaJ
+	fsNtXWDQdxWGxOIzBuzqm4FHCWNjUL1mu5fhnouaBYwa3RBq8z7yv2ggbFKZegFeQQKlrhl6nmt
+	QbQrrUSYjOJ6qUWa/dQ2O1ci3hlLKp9xr5tiiXox8V/40thVIjLb1+7ELVwjzQkdW7wrfSWehaq
+	9DEGqIog4C9tXWJapm8tsODPyaea3t0t1T50uTnpDkjwBWDXnso47FrfD90Tnl3mn8q7KrQ7Y7g
+	djdyU5iWxl9Sef3/uhN2BOw0n04Evv7lIfK0VGmqoUXIhhNtzPVaJ+md+EHZO0+ctR0miKfdyeX
+	MfuMoE3JvQ+UBDbgfMCaIcizEZ7nl79BMk4CkHHDLuS5SFkPRmAmmeWRfYJIgbGpWwP/SBp9k0l
+	sKUmvLTwbB1n8+OOHOMlF7Sac8ZJwziPg8vwl6cUB5NghG7lGk2m6IQ==
+X-Received: by 2002:a05:600c:1396:b0:4bb:6a5a:782d with SMTP id 5b1f17b1804b1-4bbeb8de4admr228103585e9.17.1796658988339;
+        Mon, 07 Dec 2026 07:56:28 -0800 (PST)
 Return-Path: <leon.anavi@konsulko.com>
 Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm25641083f8f.35.2026.12.07.07.56.29
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm25641083f8f.35.2026.12.07.07.56.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:56:29 -0800 (PST)
+        Mon, 07 Dec 2026 07:56:28 -0800 (PST)
 From: Leon Anavi <leon.anavi@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Leon Anavi <leon.anavi@konsulko.com>
-Subject: [meta-oe][PATCH 4/4] tclap: Upgrade 1.4.0 -> 1.6.0
-Date: Mon,  7 Dec 2026 17:56:25 +0200
-Message-ID: <20261207155625.3885710-4-leon.anavi@konsulko.com>
+Subject: [meta-oe][PATCH 2/4] pcsc-lite: Upgrade 2.5.4 -> 2.5.5
+Date: Mon,  7 Dec 2026 17:56:23 +0200
+Message-ID: <20261207155625.3885710-2-leon.anavi@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207155625.3885710-1-leon.anavi@konsulko.com>
 References: <20261207155625.3885710-1-leon.anavi@konsulko.com>
@@ -62,93 +61,35 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 15:56:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134200
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134198
 Content-Type: text/plain; charset="utf-8"
 
-Upgrade to release 1.6.0:
+Upgrade to release 2.5.5:
 
-C++20 modernization:
-
-- Internals use concepts, range algorithms, move semantics and
-  smart-pointer ownership. Standard output formatting uses
-  std::format. Constructors take selected string parameters by
-  value and move them into owned storage.
-- Query functions gain [[nodiscard]], and applicable accessors gain
-  noexcept or constexpr. Copy prevention uses deleted operations,
-  virtual overrides are explicit, and trivial special members use
-  their default definitions.
-- CMake's TCLAP::TCLAP target propagates cxx_std_20 to both
-  build-tree and installed consumers. Direct compiler and
-  pkg-config users must select C++20 themselves. CMake still
-  requires version 3.13 or later.
-
-Constraints and custom types:
-
-- PredicateConstraint<T> now defaults to
-  std::function<bool(const T&)> instead of a function pointer.
-  MakeConstraint and MakeRuleConstraint deduce and own callable
-  types, copying lvalues and moving rvalues, including lambdas with
-  move-only captures. Bind the result to a named local that
-  outlives arguments borrowing it; moving it does not retarget
-  those arguments.
-- Predicate invocation uses std::invoke. Null member pointers and
-  empty std::function objects are rejected with
-  std::invalid_argument, in addition to null function pointers.
-  Predicates must satisfy std::predicate when invoked through a
-  const callable with const T&; text policies must return
-  descriptions and short IDs convertible to std::string.
-- Comparison constraints copy lvalue bounds and move rvalue bounds,
-  including move-only state. RangeConstraint takes its bounds by
-  value and moves them into storage. These constraints require
-  totally ordered value types with ostream insertion; custom types
-  with only a subset of comparison operators need adapting to
-  satisfy std::totally_ordered.
-- ValueArg and MultiArg extraction is constrained to
-  stream-extractable types or types explicitly using the StringLike
-  trait. ValuesConstraint requires ostream insertion for its help
-  text and uses std::ranges::find for lookup; custom equality must
-  meet that algorithm's C++20 requirements.
-
-Compatibility and packaging:
-
-- Ordinary 1.4-style argument construction, registration,
-  getValue(), visitors and parse() calls remain available.
-- Custom overrides of functions now declared noexcept must preserve
-  that exception guarantee. Code relying on exact
-  constructor/function-pointer signatures or the
-  PredicateConstraint default callable type may need adapting;
-  ignored query results can produce new compiler warnings.
-- Generated configuration headers expose TCLAP_VERSION_PATCH
-  alongside the major and minor macros. Installed CMake version
-  checks accept compatible requests within the same major version
-  and reject other major versions.
-- Documentation, examples and CI select the 1.6 API and C++20
-  requirements. Two additional unit-test executables cover modern
-  callable and ordered constraint behavior beyond the suite shipped
-  with 1.4.0.
+- Fix use-after-free when an SCard call races the destructor
 
 Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
 ---
- .../recipes-devtools/tclap/{tclap_1.4.0.bb => tclap_1.6.0.bb}   | 2 +-
+ .../pcsc-lite/{pcsc-lite_2.5.4.bb => pcsc-lite_2.5.5.bb}        | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-devtools/tclap/{tclap_1.4.0.bb => tclap_1.6.0.bb} (92%)
+ rename meta-oe/recipes-support/pcsc-lite/{pcsc-lite_2.5.4.bb => pcsc-lite_2.5.5.bb} (97%)
 
-diff --git a/meta-oe/recipes-devtools/tclap/tclap_1.4.0.bb b/meta-oe/recipes-devtools/tclap/tclap_1.6.0.bb
-similarity index 92%
-rename from meta-oe/recipes-devtools/tclap/tclap_1.4.0.bb
-rename to meta-oe/recipes-devtools/tclap/tclap_1.6.0.bb
-index 1031220c45..44ff41357f 100644
---- a/meta-oe/recipes-devtools/tclap/tclap_1.4.0.bb
-+++ b/meta-oe/recipes-devtools/tclap/tclap_1.6.0.bb
-@@ -11,7 +11,7 @@ LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://COPYING;md5=79e4a7d0162e3a5de4c399b35829ca01"
+diff --git a/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.4.bb b/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.5.bb
+similarity index 97%
+rename from meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.4.bb
+rename to meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.5.bb
+index c9f41b5e21..80faaba98b 100644
+--- a/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.4.bb
++++ b/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.5.bb
+@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=9637dc508442c2f458df6444fca97e09"
+ DEPENDS = "autoconf-archive-native flex-native"
  
- SRC_URI = "${SOURCEFORGE_MIRROR}/tclap/v${PV}/tclap-${PV}.tar.gz"
--SRC_URI[sha256sum] = "413014a7e68740d9aa972a058532e3e9959b4af7509d6ae7b11a8c1828378567"
-+SRC_URI[sha256sum] = "2ed4bb7655cb4feb7a0432311f1194875bf2d61d6624bf3e513fa101cb0bcb10"
+ SRC_URI = "https://pcsclite.apdu.fr/files/${BP}.tar.xz"
+-SRC_URI[sha256sum] = "23b1c644ab4f13269d3a9ff26734f473f622deff6ed60492171a9a25f603f078"
++SRC_URI[sha256sum] = "388142b5908763afacbe8fff25f50f025c30a45697e1314e0a113f2e7e6eee4d"
  
- # Releases are published as tarballs only; the git repository has no tags for them
- UPSTREAM_CHECK_URI = "https://sourceforge.net/projects/tclap/files/"
+ inherit meson systemd pkgconfig perlnative useradd
+ 
 -- 
 2.47.3
 
