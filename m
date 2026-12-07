@@ -1,109 +1,102 @@
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3369.1796672767407585291
+Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4253.1796675047980548315
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 07 Dec 2026 11:46:07 -0800
+ Mon, 07 Dec 2026 12:24:08 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=VwX0lW7V;
- spf=pass (domain: gmail.com, ip: 209.85.210.171, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso135006b3a.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 11:46:07 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=LI9RpZGY;
+ spf=pass (domain: gmail.com, ip: 209.85.217.41, mailfrom: radian.dc@gmail.com)
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7d2eba2b74aso2007655137.2
+        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 12:24:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796672767; x=1797277567; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796675047; x=1797279847; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UgKv3n5JFKvcj1GS6SlKz+iEiCC2Ls1P53CAhFpmMEM=;
-        b=VwX0lW7V/c4ZYV43oUejRu7WL1hH6M9o0/ElBvZEWIYZJFK16MNLOCEYWmMZJ4VYje
-         gHJ00RVB0GkcQe48x7PPfjwZDs8FBqn8kq0odTk6tlhzARzE05Z7E1O+ky6GEXJ6LFpG
-         6yVgWLvnSftCbZ0WQkQxvtqFdPCfr4osRmwQofDKFn7SXktjJc7ZDUZ4XnJVtneoUBiT
-         8RxDI3lDL+ldTO4aB4DMXHUGAaRay3fOROqzADplpHwU/C2NCpeo9QBbpFXzWVursdLZ
-         EppuJaeO5QNiAGa8RQSL2kZMPQLOReHEUQAuWqsiugCdbg0XMYwPtKEseapVjGMGnSXv
-         mIWw==
+        bh=CUjIq6QOcZgLjwIfTXIRmA0BzdXL8aqDm0ISXzFFxf4=;
+        b=LI9RpZGYvQBUwfenPJsaIe3wu3mwT1Z93ConU2VUMpBAuBsGYzMNtRi8sFyt1pILtU
+         Sp1IEv8jkfnnxgiZ5iMZZQAiKKZWUXqIEQ+r+iZGVx8j3SJTwryttikkrlZmOr03aBz8
+         cmMsBppBhGXUS7pq0d1V2z0l/bjq2w+YLTqBsTfxyARr8GBMhCP+zIixPznbLXPrz+c7
+         GdRL+AQaJYUOeRGWHuv+48Llb1BDeAgspewZgaVon8SJE1obWsbr2Pd+v89TDTyLzVj/
+         i93kc0NApEENzjvjtdgq1/FHVi84yx6E+xKbEUs6hHf/VMTokPDn0KvFgCcEdq7kD62z
+         nngg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672767; x=1797277567;
+        d=1e100.net; s=20260707; t=1796675047; x=1797279847;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UgKv3n5JFKvcj1GS6SlKz+iEiCC2Ls1P53CAhFpmMEM=;
-        b=jfmOfwoN3zE+ofBT0+1CZaLF4fXDA276OTr76h+mktf1PNTCRjY2fKIRdLgyUm7PXU
-         Ye7polWGPZOV2k7tcX2AQInY52lflfPfHuMI7nTaDwKu29ig8pzU/qLx86j/j+xy/SS+
-         rkRXaqBcBnRYlAzuQksuHRUp2rkxLMTVlbSRCkNl+LiCCPdl+cofytvEZrA9L40gVNwP
-         RMGDbAXUXxvMow7X3G7ZC0Ff+PsMvpAewWohBF2M02jyaAElb+8wkI+J/coMGQZKU4F0
-         TDrsrsa/UN55SIwwyZiRIR6FqCrA5uTp3zW2zVknniK3GcRLfEMs5gPuqSejvis38f+M
-         qDLg==
-X-Gm-Message-State: APuU4Z9Oy5qF5jzJQDhNQ1a9AoGpFMV8JVEtZSBo8w5HtvVp/LdhnNt9
-	0MjVgrgk8NyuEiCsx7xeUgRXOZmKioDHWRqSBDMjMDRYhzmkU/eWbY3fVqD4+x7u
-X-Gm-Gg: AZFdTZfmIrSWhLwa74kOx2uxULNh6Z8Y16xwXmO1dlEJHIUYOTU/ghGmhc4YcByMjke
-	hFt3XVYtV/qri6U0T7eDK6VSzE2mKLy4x5fs3yfFI48lw1qlJJ56vGjTCOtcTCGARemnEtIE6/u
-	umdIsW0xfYzE45VRgbYovN9PECnPI7QKr9UFE1g78VH3hzzR8jI80nBUiF3Aas2tYIPQ6f0unnp
-	zhGzxLJKPQI38O32ecYqlWpwXldayl3tBkFu4R2Ty+aD8vJGZIUFTklAHsS1NTrSlu/41tl+zpA
-	J7JyipNJmzkZN3aM6ryrUs2sHhBphsW64wgF+8wdAGG0aYQyLA7bgD00iX763Zvm1VEJNehUSqk
-	fC9DuHercBrz/6037dibteVBXXuCJUD2ufQpFPN+6mhS/z26CM1khkSqYicMNWeZzbFjfhDrSoV
-	l4MxJq2NQhTKsGKLqfNislEiAvITXkwfIGqeBp7nKS/gUc+ONWn3KpbPTujSq3jA825fDGlhA0d
-	tRXxvLIHJbzFlCDpBEe2RvVOe78MlD1Y7R1OlcLZqtDDDjQLn3myiAZlnEXQZNkW4IT5srcVrdh
-	EpenNOTQQ58/Mfr2CYm8sFuFM3LGxIYDsixsl8G2cz6Z2jbWpe9oBPtLh9F5puS6bTyiAWnXtqn
-	ruvukNUIOU3LvUpIIuk2TPWA=
-X-Received: by 2002:a05:6a00:801a:b0:8b9:227b:bfc with SMTP id d2e1a72fcca58-8e39b6cffd2mr373649b3a.1.1796672766634;
-        Mon, 07 Dec 2026 11:46:06 -0800 (PST)
-Return-Path: <ankur.tyagi85@gmail.com>
-Received: from NVAPF55DW0D-IPD.. ([147.161.217.10])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1a929f8cdsm2324421b3a.14.2026.12.07.11.46.04
+        bh=CUjIq6QOcZgLjwIfTXIRmA0BzdXL8aqDm0ISXzFFxf4=;
+        b=S7JDmtudmA2mFYUxCgJ7y/Ob9aE8/ewQb5jeAwv+ttQrTU6FDsibS7Nqj912aSu5AH
+         xsbiTm2MhZnrb8L7BW4if7eYPPbQpmrWkC2vN8hUFT7eufWxPmBD2IwYAlWRT9rkfHB2
+         etmDXmfMiiIdVzRf8W/zOB86LY3IvFAGkfZTKlEJ8V44eVidiKlR2STOFnoPu1mKSVm1
+         6ClLfLUhqCH5FULJjKUs58IBXYgij9+R939UcTMpzRI5Jhsmyr5qIBaL9x48mFgpzmTf
+         JCJDEdd1QZueP9vwiwLIxbLGDUlD/nbW+W4O82iQUAmwB2nqSVNuBLB/1aQ3L81sq2FZ
+         8m+w==
+X-Gm-Message-State: AB4q+uHW4ZoYPNyY0trwNkUsbT6FSfh3qoJ/fw987REnrmQJpHdXAa0r
+	VxTMXAvMA2CaFI9gqSZXekPRO6zU0Un3tQbFtnUbEMPL2zKrKN87xlGAghbSt8Sk
+X-Gm-Gg: AZFdTZeu1PzfasySfUm1x5hIehWDZDzDIIfzzCApc+sB5VTsEgJQlKgrt4NOGAt19gr
+	5zlMpbPt6HXOuE4TCofN/HoOvS/T5Eq4WNON5roFfEW7ZC7z008tXK1IYhPIRwSAWy8KJ38HvDo
+	sWJvk7cgh/ufspuoR6dcF3O6ohf19cM6LIaLsRinhEkpkBdfB+lr0gZnKXJpOFRXnGDoQfd+wuR
+	eDEWfo0cg5Tc8qaaJjxIGik1KddhqKuodkSIsAnXJ6LA1CLAdLuwGQoC269cCThihfH1cKfQXGT
+	ZSNlsfZGgs3lXmdqb1SopHLJBeiryecFamb/s7dUHM7qcWPfP1KaRomNvhQWZnYF7EWdRaHIz3A
+	bX3+gIfoyHjAB0jnIB8RVGd0hqKSPGAMB2/8cHyY2iaKPoTFEfRYX5GvsHqKxjJ19Qzkg/R3HeM
+	G2IEe1W6TMPAK1RG3RXI31okF8LU04qGRAfjgAJ7d7ADWNHeH+B5e755dYTbDHuH1Ao0RQmSvg6
+	CVLlzEeRmiSI3nHkYGvX7cG8v4CRabxMKmiSMN2UdvONOti8n+2mbcUR1e9EPKBrozQ5e5Ws6Ln
+	UzM9Snc3ufPOkCO2H8Z+SOk9CYg1tE2oJsNpQtR7H+MxJhaWFoE=
+X-Received: by 2002:a17:903:41ca:b0:2df:a4d8:57ad with SMTP id d9443c01a7336-2f1ba1d1e34mr103575135ad.72.1796674571345;
+        Mon, 07 Dec 2026 12:16:11 -0800 (PST)
+Return-Path: <radian.dc@gmail.com>
+Received: from dell-f2yjyx3.netbird.cluster ([217.182.84.211])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1e21ba94csm44781435ad.41.2026.12.07.12.16.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:46:06 -0800 (PST)
-From: ankur.tyagi85@gmail.com
+        Mon, 07 Dec 2026 12:16:10 -0800 (PST)
+From: Adrian DC <radian.dc@gmail.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-python][blacksail][PATCH 1/1] python3-gunicorn: upgrade 26.2.0 -> 26.2.2
-Date: Tue,  8 Dec 2026 08:45:55 +1300
-Message-ID: <20261207194556.1805562-1-ankur.tyagi85@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Cc: Adrian DC <radian.dc@gmail.com>
+Subject: [meta-oe][PATCH][master+wrynose] libgpiod: move ptest runtime dependencies to the ptest package
+Date: Mon,  7 Dec 2026 21:15:46 +0100
+Message-ID: <20261207201546.3555937-1-radian.dc@gmail.com>
+X-Mailer: git-send-email 2.47.3
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 19:46:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134203
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 20:47:28 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134204
 Content-Type: text/plain; charset="utf-8"
 
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+The runtime dependencies of the 'tests' PACKAGECONFIG (bash, dbus,
+glib-2.0-utils, libgpiod-manager-cfg and shunit2) are added to
+RDEPENDS:${PN}. As 'tests' is enabled with the 'ptest' distro feature,
+every image installing the libgpiod library also pulls them in, along
+with glib-2.0 and libsystemd, even without libgpiod-ptest.
 
-Switch from PyPI to using the source code from GitHub to download the
-bug fix release.
+These packages are only needed to run the test suite, so move them to
+RDEPENDS:${PN}-ptest.
 
-Changelog:
-https://gunicorn.org/news/#2622-2026-09-06
-https://gunicorn.org/news/#2621-2026-09-05
-
-Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
+Signed-off-by: Adrian DC <radian.dc@gmail.com>
 ---
- ...-gunicorn_26.2.0.bb => python3-gunicorn_26.2.2.bb} | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
- rename meta-python/recipes-devtools/python/{python3-gunicorn_26.2.0.bb => python3-gunicorn_26.2.2.bb} (83%)
+ meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/meta-python/recipes-devtools/python/python3-gunicorn_26.2.0.bb b/meta-python/recipes-devtools/python/python3-gunicorn_26.2.2.bb
-similarity index 83%
-rename from meta-python/recipes-devtools/python/python3-gunicorn_26.2.0.bb
-rename to meta-python/recipes-devtools/python/python3-gunicorn_26.2.2.bb
-index e19be89360..497a8f11b4 100644
---- a/meta-python/recipes-devtools/python/python3-gunicorn_26.2.0.bb
-+++ b/meta-python/recipes-devtools/python/python3-gunicorn_26.2.2.bb
-@@ -3,16 +3,15 @@ SUMMARY = "WSGI HTTP Server for UNIX"
- LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=5dc9171ccd8fcbd7827c850148b3ca98"
+diff --git a/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb b/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
+index 244e6ff7dc..915221bbcc 100644
+--- a/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
++++ b/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
+@@ -39,7 +39,6 @@ PACKAGECONFIG[tests] = " \
+     -Dtests=enabled -Dtools=enabled -Dbindings-cxx=enabled -Dbindings-glib=enabled -Dgpioset-interactive=enabled -Ddbus=enabled, \
+     -Dtests=disabled, \
+     kmod util-linux glib-2.0 catch2 libedit glib-2.0-native libgudev, \
+-    bash ${VIRTUAL-RUNTIME_dbus} glib-2.0-utils libgpiod-manager-cfg shunit2 \
+ "
+ PACKAGECONFIG[cxx] = "-Dbindings-cxx=enabled,-Dbindings-cxx=disabled"
+ PACKAGECONFIG[gpioset-interactive] = "-D=gpioset-interactive=enabled,-Dgpioset-interactive=disabled,libedit"
+@@ -115,7 +114,7 @@ GROUPADD_PARAM:${PN}-manager = "--system gpio"
+ USERADD_PARAM:${PN}-manager = "--system -M -s /bin/nologin -g gpio gpio-manager"
  
--SRC_URI[sha256sum] = "62b864895d9ebff0b2f9867ba04fe811c93121596540830c9c916d0769668447"
-+SRC_URI = "git://github.com/benoitc/gunicorn.git;branch=master;protocol=https;tag=${PV} \
-+           file://run-ptest \
-+"
-+SRCREV = "8d98faa9a13d3399a7bea81b5169e5cd72225395"
- 
--inherit pypi python_setuptools_build_meta ptest
-+inherit python_setuptools_build_meta ptest
- 
- CVE_PRODUCT = "gunicorn"
- 
--SRC_URI += " \
--	file://run-ptest \
--"
--
- # python-misc for wsgiref
  RDEPENDS:${PN}-ptest += " \
-     bash \
+-    ${@bb.utils.contains('PTEST_ENABLED', '1', 'shunit2 bash', '', d)} \
++    ${@bb.utils.contains('PTEST_ENABLED', '1', 'bash ${VIRTUAL-RUNTIME_dbus} glib-2.0-utils libgpiod-manager-cfg shunit2', '', d)} \
+ "
+ RRECOMMENDS:${PN}-gpiosim += "kernel-module-gpio-sim kernel-module-configfs"
+ INSANE_SKIP:${PN}-ptest += "buildpaths"
+-- 
+2.47.3
+
