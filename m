@@ -1,95 +1,104 @@
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.19558.1796658989915373927
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.19557.1796658989136417451
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 07 Dec 2026 07:56:30 -0800
+ Mon, 07 Dec 2026 07:56:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=YJNIxxXb;
- spf=pass (domain: konsulko.com, ip: 209.85.128.54, mailfrom: leon.anavi@konsulko.com)
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so21603345e9.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 07:56:29 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=SU6TuZSL;
+ spf=pass (domain: konsulko.com, ip: 209.85.221.41, mailfrom: leon.anavi@konsulko.com)
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-498f5fa5103so2291549f8f.2
+        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 07:56:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1796658988; x=1797263788; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wKXTmOJ6WBQGDpQBXnqY7zJFUL19iczl4368yroSbGs=;
-        b=YJNIxxXbfRaIyQUxGlig8BcMS+ST4ZONTiqwZhBKG7Hla0pxrDe/DTRyCK2M4z+sfH
-         +vIMHbNNk5h9pkSHf/TTouSixHplWDehd/qXdGJO4+W82cfq3Do6Zd/pN3Fuy9OBWnDt
-         sDDrvXpU+AcRh367CyAnVOLxEuIvbojFLF3Z8=
+        d=konsulko.com; s=google; t=1796658987; x=1797263787; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sDmkZ270ajeO1rBqAFIh+9qAOlFTlTnXKUKh8Bnj6i0=;
+        b=SU6TuZSLMeqMXMeHOoJQ0425NJrun0W7yxFAixFBldUB5RmxIDs9qWShwqCycJg8Jk
+         RgBtJEHlQdejv7hrCJ0lg+lsuBLICoHZsBj5aaWkgGqOlFkeAnOUjOuthQmMR9eu0b/0
+         HUDvTFtE+7pcjqB4AVt1gb80T36XdkkpfnZpE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796658988; x=1797263788;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wKXTmOJ6WBQGDpQBXnqY7zJFUL19iczl4368yroSbGs=;
-        b=c7KIb8a+coWO5SZufITUOPSH8Tle3MFJk7wFgyzCQ5nn1UmYflv2TsZ7TTra3AVpTI
-         WlS2ERY3lq5oWy6NoaYMOG/2m+Xx2bcpv7Qr3t8DCk3W4AVo/cjswNlCPVpehuL3Rd36
-         LWpCvaWcddeq7VYY9+1p502A7nY/HjRHhvE28POqgnGk7oH7pRCCDhPgbFMyi2oH4TMg
-         V7SbdcY58oECqVMahHohPB1ucuxJkaRADcvw7LdZrVH/fWGmajgzamhl2OYBpTcx1lxQ
-         nfgKjQJfUcWrnmQUyTihb3dRzZgCIf/x6s4ulL/62aEKzak/XkYbe4X/22F5ohf7E9Om
-         lyyw==
-X-Gm-Message-State: APuU4Z8GmVLNAalnwIwEqpJAHL44ctV6jUBua0M9Oc131XddBUoTJtvF
-	h9aY7YPrVQss+a006KQcfrRJ8o5VVKU3o8h/wcBW/VNdfF6UZ/6R8w3KGZcb6Xwz+w8GyhtQY6a
-	jphrW
-X-Gm-Gg: AZFdTZc8lgG2AdG/9y/O1wiZuLTXoya9xSugNN0hqGjLjpDkjYhHJpocPrHUpYSQVu6
-	K8FCDyIb+tTZuz/k2Uw+kFPz7MDuFTL4xj3TUoLYsmKhg4ddund/EzihJM6JQS+bccuc0CBDrw9
-	++DXitcJ+/VBOkj2HfYCxXVlI7Zsb20rzVONI4GO3qFGsirAuSOtyHhbEgqeTjerUeHmnl2D9Nt
-	WuT6T6JXokDJAKJpDeURqJU/unFfP3SIQb2K3ZlBLCYm+LbPHpjpiU8UkDuq/d2dijdP8hc9uaJ
-	fsNtXWDQdxWGxOIzBuzqm4FHCWNjUL1mu5fhnouaBYwa3RBq8z7yv2ggbFKZegFeQQKlrhl6nmt
-	QbQrrUSYjOJ6qUWa/dQ2O1ci3hlLKp9xr5tiiXox8V/40thVIjLb1+7ELVwjzQkdW7wrfSWehaq
-	9DEGqIog4C9tXWJapm8tsODPyaea3t0t1T50uTnpDkjwBWDXnso47FrfD90Tnl3mn8q7KrQ7Y7g
-	djdyU5iWxl9Sef3/uhN2BOw0n04Evv7lIfK0VGmqoUXIhhNtzPVaJ+md+EHZO0+ctR0miKfdyeX
-	MfuMoE3JvQ+UBDbgfMCaIcizEZ7nl79BMk4CkHHDLuS5SFkPRmAmmeWRfYJIgbGpWwP/SBp9k0l
-	sKUmvLTwbB1n8+OOHOMlF7Sac8ZJwziPg8vwl6cUB5NghG7lGk2m6IQ==
-X-Received: by 2002:a05:600c:1396:b0:4bb:6a5a:782d with SMTP id 5b1f17b1804b1-4bbeb8de4admr228103585e9.17.1796658988339;
-        Mon, 07 Dec 2026 07:56:28 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796658987; x=1797263787;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sDmkZ270ajeO1rBqAFIh+9qAOlFTlTnXKUKh8Bnj6i0=;
+        b=xSWgmZkZx1NhN4SH3mUsg8bIMFgxcNm5hRO0kLlRGoePSL6/VGPx5zwsbSptymqtc/
+         JvLu3e41n1xUP3NX5dyKIwRejdU+ooNkW0A6kk2+baAmYhptYwuH/NURpwD4XrG9Avix
+         YpfToDEx4oOSVYgT4pMauuonFgwr+6AIGTK0t5XSubrfuazW7NVG/2kecZ5Mu0M2ABsq
+         n/uXIn6ASczN1ZMMIaAbaqOMG/4HThbjIvIYSE+QMA3rlYLP+V3l5miWR2faO6iLL4zo
+         TossG5jbGjt+ABtCFISdg5ub53EclQc99ms2uJbYceLieyuuXvjTqLzJCrP9ffDb9yew
+         /9Pg==
+X-Gm-Message-State: AB4q+uGm6HuAIy/XbiRoz78DWFgQY0/R1K6zcSDEzmFgTrEmUIfMRONT
+	ox4K37dPTxdHf5yiNBY5RwS1bZ/5bdTnFgmAO/CB+5HdFd6cSlUezGyLVfOuhyBSxwwX3zV4J3F
+	BgI+T
+X-Gm-Gg: AZFdTZc5KwhzYr4j4OQ0SOORTclaj67Aus4BMRnlTeHQ332I91QQ+DKd4HdgGmIqyxD
+	eNSyxJCvyB6t0a9N00TnqRJVsPyVfG9avo2NI7p3a80A1br2zF/pErUaF3k7PltttvgRNXnNSlU
+	EupRVDcf1SjVMPl0wjOl4W3zDLfCPyXO6cNYIewGi8I5ch8NFBfyM+5kUKIcq5idtsq2D/BAizf
+	JK6e6DP1JBcw1j/NbK3W9+NRO7KVXV/EMn7qgXzWKZMHFMNdVr/jr5ExJP58151amZ6wDxbskau
+	V/jFemNCyuVz9XX2jB41L45Vi3Tx2Asx1/RAbWZvs10b0w+ALe0nzIXHn8FmEHWm/wdp5+026Yw
+	jVz+/aA1UXWpI/d17XjEmkXFtpNeI8eKqZ50jFO7wi4H/x/Ma6llVfqAyKrbuDKkLagOOeMlNM4
+	22J7ysPWr1F/VqQnR5PGwtcaV0KR6LXz1aAF/KPgy7c1GHUpi2aFSkJxH9oX6zOTqe2MGFVPkZI
+	zLVzqz7JqW8YbHL4dJxVm/B5Srvxjq70ZH1NayoQN/f1DqTiAOpGkpH/R8Ao9hxXq9qNXBgwF6d
+	qNKeXcnhrkwupOFZM/KFrZp7+tbdf1mSM72xaIUojA4reUqtPr07lNxu7kw8ICjnwAMFszYf9Dw
+	xIhKX9InzMH6ypRW9IZsDFf+hBcxeKBNHib1Xz5YwpPuRyUd9oF9Izw==
+X-Received: by 2002:a05:6000:40c7:b0:4d3:8d53:3309 with SMTP id ffacd0b85a97d-4d38d5333eamr18696550f8f.31.1796658987514;
+        Mon, 07 Dec 2026 07:56:27 -0800 (PST)
 Return-Path: <leon.anavi@konsulko.com>
 Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm25641083f8f.35.2026.12.07.07.56.27
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm25641083f8f.35.2026.12.07.07.56.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 07:56:28 -0800 (PST)
+        Mon, 07 Dec 2026 07:56:27 -0800 (PST)
 From: Leon Anavi <leon.anavi@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Leon Anavi <leon.anavi@konsulko.com>
-Subject: [meta-oe][PATCH 2/4] pcsc-lite: Upgrade 2.5.4 -> 2.5.5
-Date: Mon,  7 Dec 2026 17:56:23 +0200
-Message-ID: <20261207155625.3885710-2-leon.anavi@konsulko.com>
+Subject: [meta-oe][PATCH 1/4] xterm: Upgrade 413 -> 414
+Date: Mon,  7 Dec 2026 17:56:22 +0200
+Message-ID: <20261207155625.3885710-1-leon.anavi@konsulko.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207155625.3885710-1-leon.anavi@konsulko.com>
-References: <20261207155625.3885710-1-leon.anavi@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 15:56:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134198
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134197
 Content-Type: text/plain; charset="utf-8"
 
-Upgrade to release 2.5.5:
+Upgrade to release 414:
 
-- Fix use-after-free when an SCard call races the destructor
+- Add resource drawnUnderlines to make the font-based underlining
+  in patch #413 optional (report by Christian Weisgerber).
 
 Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
 ---
- .../pcsc-lite/{pcsc-lite_2.5.4.bb => pcsc-lite_2.5.5.bb}        | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-support/pcsc-lite/{pcsc-lite_2.5.4.bb => pcsc-lite_2.5.5.bb} (97%)
+ .../xterm/0001-include-missing-pty.h-header-for-openpty.patch   | 2 +-
+ .../recipes-graphics/xorg-app/{xterm_413.bb => xterm_414.bb}    | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+ rename meta-oe/recipes-graphics/xorg-app/{xterm_413.bb => xterm_414.bb} (95%)
 
-diff --git a/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.4.bb b/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.5.bb
-similarity index 97%
-rename from meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.4.bb
-rename to meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.5.bb
-index c9f41b5e21..80faaba98b 100644
---- a/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.4.bb
-+++ b/meta-oe/recipes-support/pcsc-lite/pcsc-lite_2.5.5.bb
-@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=9637dc508442c2f458df6444fca97e09"
- DEPENDS = "autoconf-archive-native flex-native"
+diff --git a/meta-oe/recipes-graphics/xorg-app/xterm/0001-include-missing-pty.h-header-for-openpty.patch b/meta-oe/recipes-graphics/xorg-app/xterm/0001-include-missing-pty.h-header-for-openpty.patch
+index eb303e18bc..f5e85903cc 100644
+--- a/meta-oe/recipes-graphics/xorg-app/xterm/0001-include-missing-pty.h-header-for-openpty.patch
++++ b/meta-oe/recipes-graphics/xorg-app/xterm/0001-include-missing-pty.h-header-for-openpty.patch
+@@ -1,4 +1,4 @@
+-From 929ab7669f51dd9339c81aa02ca62048234749de Mon Sep 17 00:00:00 2001
++From 745aa32bd15e550adc49d1d81672480990555703 Mon Sep 17 00:00:00 2001
+ From: Khem Raj <raj.khem@gmail.com>
+ Date: Thu, 16 May 2024 23:10:00 -0700
+ Subject: [PATCH] include missing pty.h header for openpty()
+diff --git a/meta-oe/recipes-graphics/xorg-app/xterm_413.bb b/meta-oe/recipes-graphics/xorg-app/xterm_414.bb
+similarity index 95%
+rename from meta-oe/recipes-graphics/xorg-app/xterm_413.bb
+rename to meta-oe/recipes-graphics/xorg-app/xterm_414.bb
+index f3b0628abb..3eb25e40b3 100644
+--- a/meta-oe/recipes-graphics/xorg-app/xterm_413.bb
++++ b/meta-oe/recipes-graphics/xorg-app/xterm_414.bb
+@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://xterm.h;beginline=3;endline=31;md5=413ff95100710d7a81
+ SRC_URI = "http://invisible-mirror.net/archives/${BPN}/${BP}.tgz \
+            file://0001-include-missing-pty.h-header-for-openpty.patch \
+           "
+-SRC_URI[sha256sum] = "c7f6b6dd9aeab68e8cf23f152b10a39d36629c8e81b501703980242644de086e"
++SRC_URI[sha256sum] = "1c51b31fa05e07cc4d9f18d72b1ceb5cb7bebb6575118f99e6fe2539467ad2b4"
  
- SRC_URI = "https://pcsclite.apdu.fr/files/${BP}.tar.xz"
--SRC_URI[sha256sum] = "23b1c644ab4f13269d3a9ff26734f473f622deff6ed60492171a9a25f603f078"
-+SRC_URI[sha256sum] = "388142b5908763afacbe8fff25f50f025c30a45697e1314e0a113f2e7e6eee4d"
- 
- inherit meson systemd pkgconfig perlnative useradd
- 
+ PACKAGECONFIG ?= ""
+ PACKAGECONFIG[xft] = "--enable-freetype,--disable-freetype,libxft fontconfig freetype-native"
 -- 
 2.47.3
 
