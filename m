@@ -1,102 +1,161 @@
-Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.4253.1796675047980548315
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.7023.1796682710363510208
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 07 Dec 2026 12:24:08 -0800
+ Mon, 07 Dec 2026 14:31:51 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=LI9RpZGY;
- spf=pass (domain: gmail.com, ip: 209.85.217.41, mailfrom: radian.dc@gmail.com)
-Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7d2eba2b74aso2007655137.2
-        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 12:24:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796675047; x=1797279847; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CUjIq6QOcZgLjwIfTXIRmA0BzdXL8aqDm0ISXzFFxf4=;
-        b=LI9RpZGYvQBUwfenPJsaIe3wu3mwT1Z93ConU2VUMpBAuBsGYzMNtRi8sFyt1pILtU
-         Sp1IEv8jkfnnxgiZ5iMZZQAiKKZWUXqIEQ+r+iZGVx8j3SJTwryttikkrlZmOr03aBz8
-         cmMsBppBhGXUS7pq0d1V2z0l/bjq2w+YLTqBsTfxyARr8GBMhCP+zIixPznbLXPrz+c7
-         GdRL+AQaJYUOeRGWHuv+48Llb1BDeAgspewZgaVon8SJE1obWsbr2Pd+v89TDTyLzVj/
-         i93kc0NApEENzjvjtdgq1/FHVi84yx6E+xKbEUs6hHf/VMTokPDn0KvFgCcEdq7kD62z
-         nngg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796675047; x=1797279847;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CUjIq6QOcZgLjwIfTXIRmA0BzdXL8aqDm0ISXzFFxf4=;
-        b=S7JDmtudmA2mFYUxCgJ7y/Ob9aE8/ewQb5jeAwv+ttQrTU6FDsibS7Nqj912aSu5AH
-         xsbiTm2MhZnrb8L7BW4if7eYPPbQpmrWkC2vN8hUFT7eufWxPmBD2IwYAlWRT9rkfHB2
-         etmDXmfMiiIdVzRf8W/zOB86LY3IvFAGkfZTKlEJ8V44eVidiKlR2STOFnoPu1mKSVm1
-         6ClLfLUhqCH5FULJjKUs58IBXYgij9+R939UcTMpzRI5Jhsmyr5qIBaL9x48mFgpzmTf
-         JCJDEdd1QZueP9vwiwLIxbLGDUlD/nbW+W4O82iQUAmwB2nqSVNuBLB/1aQ3L81sq2FZ
-         8m+w==
-X-Gm-Message-State: AB4q+uHW4ZoYPNyY0trwNkUsbT6FSfh3qoJ/fw987REnrmQJpHdXAa0r
-	VxTMXAvMA2CaFI9gqSZXekPRO6zU0Un3tQbFtnUbEMPL2zKrKN87xlGAghbSt8Sk
-X-Gm-Gg: AZFdTZeu1PzfasySfUm1x5hIehWDZDzDIIfzzCApc+sB5VTsEgJQlKgrt4NOGAt19gr
-	5zlMpbPt6HXOuE4TCofN/HoOvS/T5Eq4WNON5roFfEW7ZC7z008tXK1IYhPIRwSAWy8KJ38HvDo
-	sWJvk7cgh/ufspuoR6dcF3O6ohf19cM6LIaLsRinhEkpkBdfB+lr0gZnKXJpOFRXnGDoQfd+wuR
-	eDEWfo0cg5Tc8qaaJjxIGik1KddhqKuodkSIsAnXJ6LA1CLAdLuwGQoC269cCThihfH1cKfQXGT
-	ZSNlsfZGgs3lXmdqb1SopHLJBeiryecFamb/s7dUHM7qcWPfP1KaRomNvhQWZnYF7EWdRaHIz3A
-	bX3+gIfoyHjAB0jnIB8RVGd0hqKSPGAMB2/8cHyY2iaKPoTFEfRYX5GvsHqKxjJ19Qzkg/R3HeM
-	G2IEe1W6TMPAK1RG3RXI31okF8LU04qGRAfjgAJ7d7ADWNHeH+B5e755dYTbDHuH1Ao0RQmSvg6
-	CVLlzEeRmiSI3nHkYGvX7cG8v4CRabxMKmiSMN2UdvONOti8n+2mbcUR1e9EPKBrozQ5e5Ws6Ln
-	UzM9Snc3ufPOkCO2H8Z+SOk9CYg1tE2oJsNpQtR7H+MxJhaWFoE=
-X-Received: by 2002:a17:903:41ca:b0:2df:a4d8:57ad with SMTP id d9443c01a7336-2f1ba1d1e34mr103575135ad.72.1796674571345;
-        Mon, 07 Dec 2026 12:16:11 -0800 (PST)
-Return-Path: <radian.dc@gmail.com>
-Received: from dell-f2yjyx3.netbird.cluster ([217.182.84.211])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1e21ba94csm44781435ad.41.2026.12.07.12.16.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 12:16:10 -0800 (PST)
-From: Adrian DC <radian.dc@gmail.com>
-To: openembedded-devel@lists.openembedded.org
-Cc: Adrian DC <radian.dc@gmail.com>
-Subject: [meta-oe][PATCH][master+wrynose] libgpiod: move ptest runtime dependencies to the ptest package
-Date: Mon,  7 Dec 2026 21:15:46 +0100
-Message-ID: <20261207201546.3555937-1-radian.dc@gmail.com>
-X-Mailer: git-send-email 2.47.3
+ dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=Ao3jOBdl;
+ spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: m.felsch@pengutronix.de)
+Received: from dude06.red.stw.pengutronix.de (dude06.red.stw.pengutronix.de [IPv6:2a0a:edc0:0:1101:1d::5c])
+	(Authenticated sender: relay-from-dude06.red.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 13B9D205BBA;
+	Mon, 07 Dec 2026 23:31:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796682704;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=CWie0k7Wp9Hw/7emD1F488nYy/lcgcqHwIqxFCx+3bA=;
+	b=Ao3jOBdlGoxypTd23DveM1xtgI6GKn2bdsDs42NYcTKjUwhfTSeAQ+RE2wKuLQeyR4/KeD
+	/NAitYVaWr9dKv84i6dNtQOek8EdjuZpE17kUcxZDgPEEk4iZCyUMkSJ/3/TUYyyH6uLKN
+	m4/ul2hxegtezdRnzFCV8TiQtBHmmYAaA0Zgc15V/oagWb9LOLUaVYynCdxGc6ZU6sNzqF
+	ivAICa5wciE5gpBJIVzvRP5S4weo4TvxMi0JwfQp9gs0e23++LS9eVmZoLuNc12agCEmGw
+	ps4QY8Qav90kRrn5kuq4vpleZAdsuWMyvoBx4+YwAtoUDoeAeqjesOidU7yyeA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796682704;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=CWie0k7Wp9Hw/7emD1F488nYy/lcgcqHwIqxFCx+3bA=;
+	b=LZ1qfLngHvY2a2spd8Uzw3msRV9qAqrhPMnT7q6In+mMxbSHtSUpEBtwcGkNNTfXgQZWCW
+	qzUz83IL6CMvjtHVD2apUSh7y/wYrWI77WNTvJszl/Gy8b6fr0AtFnSDUOpM1s8ljyrDP+
+	2DnV8dOF+THIPXh8UDeSd+nX4xZCtdk4X+v0pJ6jK0JZkfZJjSvfE5yK5Lw6Px+/AOKOwr
+	OSZEs5pCs3Hs659y//Yu6927rkQV0uQfq2yaT290uka7cT6oqHRKEIMiOUfAcGX2ejjhkU
+	UQyhO/Ix4QRPqdF7hIlFi61lrMDDv2T6JPYK99adT/AxDdfxeAJ29FoQwdfbXQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796682704; a=rsa-sha256;
+	cv=none;
+	b=aUMCjqWJkJCbF8qZ/9AI977KK7BD0PkIm7dKIHf8fj1z3nshBZNzZZReJ5Q/xj9xuR1blF
+	Od8tiaqFcMJK9NBEKAJLcY1vtXsvpyLb3KZlX+QjQTzkR5MwB+E8NJpOlovB+nF2humj4L
+	GoLYo600HTDXFvJcUqS4bJFAy+fKANTy9443VIR/ldGqG6ITx48uhjJZfWFuCxPzyq2riz
+	HRqdki3AdFUNxbmkMeAqXkjtF7iVyfy/p7Vlm74tRNsMNVSDFUltt/YdjdRGuP3I7GEQwR
+	kk5sk4j+dqky+o3kYhUQrcK1+xM+hyl22dMjbinJhaUv2GfLKC2t9+5TEkM9DQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-dude06.red.stw.pengutronix.de smtp.mailfrom=m.felsch@pengutronix.de
+Received: from dude06.red.stw.pengutronix.de (localhost [IPv6:::1])
+	by dude06.red.stw.pengutronix.de (Postfix) with ESMTP id 01657640232;
+	Mon, 07 Dec 2026 23:31:43 +0100 (CET)
+From: Marco Felsch <m.felsch@pengutronix.de>
+Date: Mon, 07 Dec 2026 23:31:36 +0100
+Subject: [PATCH] fitimage.bbclass: allow configuration nodes without FDT
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 20:47:28 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134204
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261207-mfe-fitimage-qemu-support-v1-1-f55be6f20372@pengutronix.de>
+X-B4-Tracking: v=1; b=H4sIAMczF2sC/x2Myw5AMBAAf0X2bBNd8YhfEYfSLXso1SIS8e8ax
+ 8lk5oHIQThClz0Q+JIo25pA5RlMi15nRjGJgQqqFRUNOsto5RCnk9vZnRhP77dwoKlUaUirhto
+ RUu8DW7n/dz+87wdIqZ3wawAAAA==
+X-Change-ID: 20261207-mfe-fitimage-qemu-support-d513d2a1728b
+To: raj.khem@gmail.com
+Cc: openembedded-devel@lists.openembedded.org, yocto@pengutronix.de, 
+ Marco Felsch <m.felsch@pengutronix.de>
+X-Mailer: b4 0.14.2
+List-Id: <openembedded-devel.lists.openembedded.org>
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 22:32:00 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134205
 
-The runtime dependencies of the 'tests' PACKAGECONFIG (bash, dbus,
-glib-2.0-utils, libgpiod-manager-cfg and shunit2) are added to
-RDEPENDS:${PN}. As 'tests' is enabled with the 'ptest' distro feature,
-every image installing the libgpiod library also pulls them in, along
-with glib-2.0 and libsystemd, even without libgpiod-ptest.
+Some targets, e.g. QEMU virt machines, get their devicetree from the
+firmware or emulator, so the FIT image must not carry one. Up to now the
+class failed with an empty 'configurations' node in that case. Instead,
+emit a single '${FITIMAGE_CONFIG_PREFIX}1' configuration node without the
+'fdt' property if neither 'fdt', 'fdto' nor 'fdtapply' images are given.
 
-These packages are only needed to run the test suite, so move them to
-RDEPENDS:${PN}-ptest.
-
-Signed-off-by: Adrian DC <radian.dc@gmail.com>
+Signed-off-by: Marco Felsch <m.felsch@pengutronix.de>
 ---
- meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Hi,
 
-diff --git a/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb b/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
-index 244e6ff7dc..915221bbcc 100644
---- a/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
-+++ b/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
-@@ -39,7 +39,6 @@ PACKAGECONFIG[tests] = " \
-     -Dtests=enabled -Dtools=enabled -Dbindings-cxx=enabled -Dbindings-glib=enabled -Dgpioset-interactive=enabled -Ddbus=enabled, \
-     -Dtests=disabled, \
-     kmod util-linux glib-2.0 catch2 libedit glib-2.0-native libgudev, \
--    bash ${VIRTUAL-RUNTIME_dbus} glib-2.0-utils libgpiod-manager-cfg shunit2 \
- "
- PACKAGECONFIG[cxx] = "-Dbindings-cxx=enabled,-Dbindings-cxx=disabled"
- PACKAGECONFIG[gpioset-interactive] = "-D=gpioset-interactive=enabled,-Dgpioset-interactive=disabled,libedit"
-@@ -115,7 +114,7 @@ GROUPADD_PARAM:${PN}-manager = "--system gpio"
- USERADD_PARAM:${PN}-manager = "--system -M -s /bin/nologin -g gpio gpio-manager"
+with this patch it's possible to construct fit images able to boot a
+Qemu virt machine via FIT. This is useful to test the bootloader FIT
+parsing and of course to keep the virt machine as close as possible to
+the real hardware.
+
+Regards,
+  Marco
+---
+ meta-oe/classes/fitimage.bbclass | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/meta-oe/classes/fitimage.bbclass b/meta-oe/classes/fitimage.bbclass
+index 99b74939aae9dd15ee1dca3d51a67737478fd887..703ae4d6d55c372b2ffcf0720fc6f65f09b6dc6f 100644
+--- a/meta-oe/classes/fitimage.bbclass
++++ b/meta-oe/classes/fitimage.bbclass
+@@ -42,6 +42,11 @@
+ #
+ # Valid options for the [type] varflag are: "kernel", "fdt", "fdto", "fdtapply", "ramdisk", "bootscript".
+ #
++# If no "fdt", "fdto" or "fdtapply" image is given, a single configuration
++# node "${FITIMAGE_CONFIG_PREFIX}1" without a "fdt" property is generated.
++# This is useful e.g. for QEMU virt machines, where the devicetree is provided
++# by QEMU itself.
++#
+ # To enable signing, set
+ #
+ #    FITIMAGE_SIGN = "1"
+@@ -299,8 +304,10 @@ def fitimage_emit_section_config(d, fd, dtb, kernelcount, ramdiskcount, setupcou
+     cmdline = d.getVar("FITIMAGE_CMDLINE")
+     conf_default = None
+     conf_prefix = d.getVar('FITIMAGE_CONFIG_PREFIX') or ""
++    # Configurations without FDT are named after their index
++    conf_node = f'{conf_prefix}{dtb or dtbcount}'
  
- RDEPENDS:${PN}-ptest += " \
--    ${@bb.utils.contains('PTEST_ENABLED', '1', 'shunit2 bash', '', d)} \
-+    ${@bb.utils.contains('PTEST_ENABLED', '1', 'bash ${VIRTUAL-RUNTIME_dbus} glib-2.0-utils libgpiod-manager-cfg shunit2', '', d)} \
- "
- RRECOMMENDS:${PN}-gpiosim += "kernel-module-gpio-sim kernel-module-configfs"
- INSANE_SKIP:${PN}-ptest += "buildpaths"
+-    bb.note(f"Adding {conf_prefix}{dtb} section to ITS file")
++    bb.note(f"Adding {conf_node} section to ITS file")
+ 
+     conf_desc="Linux kernel"
+     if dtb:
+@@ -314,15 +321,16 @@ def fitimage_emit_section_config(d, fd, dtb, kernelcount, ramdiskcount, setupcou
+     if cmdline:
+          conf_desc += ", command line"
+     if dtbcount == 1:
+-        conf_default = d.getVar('FITIMAGE_DEFAULT_CONFIG') or f'{conf_prefix}{dtb}'
++        conf_default = d.getVar('FITIMAGE_DEFAULT_CONFIG') or conf_node
+ 
+     if conf_default:
+         fd.write(f'\t\tdefault = "{conf_default}";\n')
+-    fd.write(f'\t\t{conf_prefix}{dtb} {{\n')
++    fd.write(f'\t\t{conf_node} {{\n')
+     fd.write(f'\t\t\tdescription = "{dtbcount} {conf_desc}";\n')
+     if kernelcount:
+         fd.write('\t\t\tkernel = "kernel-1";\n')
+-    fd.write(f'\t\t\tfdt = "fdt-{dtb}";\n')
++    if dtb:
++        fd.write(f'\t\t\tfdt = "fdt-{dtb}";\n')
+     if ramdiskcount:
+         fd.write(f'\t\t\tramdisk = "ramdisk-{ramdiskcount}";\n')
+     if bootscriptid:
+@@ -506,12 +514,14 @@ python write_manifest() {
+             dtb_path, dtb_file = os.path.split(dtb)
+             fitimage_emit_section_config_fdto(d, fd, dtb_file, compatible)
+             confcount += 1
++        if confcount == 0:
++            # No devicetree given, e.g. because it is provided by the
++            # firmware or emulator (QEMU virt), so emit a FDT-less config
++            bb.note("No 'fdt' or 'fdto' image given, adding configuration without FDT")
++            fitimage_emit_section_config(d, fd, None, kernelcount, ramdiskcount, setupcount, bootscriptid, None, dtbcount)
+ 
+         fitimage_emit_section_end(d, fd)
+ 
+-        if confcount == 0:
+-            bb.fatal("Empty 'configurations' node generated! At least one 'fdt' or 'fdto' type is required.")
+-
+         fitimage_emit_fit_footer(d, fd)
+ }
+ 
+
+---
+base-commit: 5b384f451619c842d8028debc4e1fad432bfa746
+change-id: 20261207-mfe-fitimage-qemu-support-d513d2a1728b
+
+Best regards,
 -- 
-2.47.3
+Marco Felsch <m.felsch@pengutronix.de>
 
