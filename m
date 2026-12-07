@@ -1,106 +1,108 @@
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.12605.1796635064449161020
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12818.1796635066973934683
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 07 Dec 2026 01:17:44 -0800
+ Mon, 07 Dec 2026 01:17:47 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=YyqmLBIn;
- spf=pass (domain: gmail.com, ip: 74.125.82.45, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so3560395c88.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 01:17:44 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=XtDNlRz/;
+ spf=pass (domain: gmail.com, ip: 74.125.82.169, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38692f62b22so6558393eec.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 01:17:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796635064; x=1797239864; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796635066; x=1797239866; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7zBCcoRVo6CQp09qlM2ArtqUFu4nvhzsU+xQGG0HyHM=;
-        b=YyqmLBInnm9bLY3oU4SKZcs+iHNgSCa2EZi+CajTIEM4JIEaWGs+K2DA5bv+FL0ljZ
-         gPjErsUJtQ7hVa0Vwm85PbW5EWRb8OR+VrShC2S/eeZSXDInXMNg5cxqH5lG4tOWTPvH
-         oAXXm43BRYkO2ZdRXg/qdi3OBw/a0/LhBIMy5YpAR310VPczXK2oQDaBWCsrYIe+SZMg
-         msdyGnLBCtNtjfeODxFXRZ88RL7rK8aeMoplU6y8twgjDdOzf9261uZgLVttf8bNqlt1
-         5153s/b4PVw4bOITQLONcIYcdIfTgYQ2/2t7Aez4BwVeQtYNU8xGa8rXENGsOlAHRRLp
-         rFqQ==
+        bh=loYHWDKX2mPOChg8vjch+OwqRHY4E9sHQ5eJmFG1gnc=;
+        b=XtDNlRz/U1hjX7caLoBRsy9bvpGYQT7W3n0JQlN/nvOjn2eu5Wl2kwaJzg//vSMl4c
+         BfJzXIyc96FGgPwWEXy1ERwp308iByRfU5Lj30bgVEUahlhMO82c3Q2TBiG+T8QlAgfY
+         RVGPie4x9kBOqcjjDgL7fA+qMrD9AD8Pw5fyNVjSZzds5kaW/Qa3FOQKvOFEXnls9rkJ
+         NylAbSuuGtgEwZ8oI8QiKGeFBMngSMstOGYzLBqp7yinqGgYb+Ls/rdBr9SplE8sfSq9
+         tukkz+rgwGm4AyqSgptA+cA69o42uixawn765/GHd98B+ssSz7veeesO7LpCsOEzXfWh
+         fkrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796635064; x=1797239864;
+        d=1e100.net; s=20260707; t=1796635066; x=1797239866;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7zBCcoRVo6CQp09qlM2ArtqUFu4nvhzsU+xQGG0HyHM=;
-        b=KIDaZGGHw3MzzZcpRTuVyW7ihKMqtMymtz/Ti3oFzAXnVgoxjYZliUrvMwQEfhFfCL
-         d/oGt9HkEwayJRaeFZBhwYM9aMR+kmbrCoBheBB7D4IGo7stY55exqCNgDiyz8gw+QGL
-         3ExcYQnOKJlKtIV60GYSfN6s5itXRVrKfeWgbEXMrdpB1xBwLjIxt8cSgpgndj7HAGwA
-         P/9IZtmHWXzvM+R2qM6LP60S5QrnSB1iPPuhv8e3PSSqW47ETvIH2OgBGyzQWDsJIfHH
-         hS9ebFinECWBoRc1/xBSXw/Ync0efVZ+ngXCVpLwpY8hNeVSxvEWyViojN61ZSafB5cf
-         4XIw==
-X-Forwarded-Encrypted: i=1; AL+hErEf3UW2xqleq8m5y+K7BWyef9Xr2VAssTcqaVQTCJTcZ2/S/52sPTr7TQLQmesQJjf4KFMdjvEHLL6dmk2uDVbaDF8=@lists.openembedded.org
-X-Gm-Message-State: APuU4Z/kGU44BwkUaTmsi0h4Hs086N8vo+UA+umJX4UBeq++pw+AvAty
-	WOrFcdOSnBq73GWY2k1JAIgnp4b4f8HWwG19u6oCkOSX0UuB0PolDozlCHtKmrlS4o4=
-X-Gm-Gg: AZFdTZer8Y2cS1sI1LPp3F+D43CDQK/kv1itCAbAtMlQfadOKZDpugs24PEY7dCRr3C
-	Lkkcl2kSvy4lpxGXmDEM0F+Oh9RL+8HfpFWzC8GRhdbLTKY53jft7gldrWTBFBOPUo4MELV+FON
-	JkFSJpALOYD8E9x44pZnjCKwLabY3wd5r/UBzdvb9K7c5phYZo7G6Rb+ncMCFtTn3DObZqZGyfy
-	/7J9OdL6379VOpefU3tJPSLdHoj2wVATMdmF8LNo8iSxFzqACUjsjtz30//lpFrVb7L9H89rDp4
-	2QhqrTemhv5SKI1fh0Ll7GMg53PE7Am6HYVqC+kmhbPhI2wAsC7iXeYnKODSYMw+d3k//9UMBVD
-	4BN4Tt6d5B3Abrf/jBv6euogeDHp4ZW7fWC7wE1tS+KpE8TU4uyo2dPlYK3jVGGRAGNVRJdvuHM
-	JA5i2UzPc0ClCeXzEf0jOkzyBgDJ+E7XdQ5LAhtCh+waCSRnAcLfPLdpvKxrAbiKpwram19NGhu
-	uA4hzJpfwiY9/bHCQe7hjHl1YJEzFpKhLD1zZIce3Zp85Z2btZZm3d2tZB0xiAZhWp8ANRsyyxF
-	T/9Xx7c5isOTPGOqfh+5uxoEZd6+OBg15ENNfKYPOqFw5cWjSBIcwA0OStiSvUO5nPwz8QBF7dK
-	RvbIn559JNJ98PgCVK51236N77wiJOZEC9XxBjlQO5/twgSQ+a7MJLDm0ZsK5vbJ8M0n1m2Gi1s
-	n2xIDb8X46mYyo57vdEShWDNhC6P6FtZjYr1gqAURENw0nKaCwF0wyEx3Zk9T722og0hA3rLj8Z
-	aFGnPbb3sy124IQ7Qd4Q9uprekV0E4KJhEwC0yrq4B7zSPk63scW606J0VgKN0sVYQw4N92xqNl
-	PhME
-X-Received: by 2002:a05:7022:b15d:20b0:1a0:b8f5:872d with SMTP id a92af1059eb24-1b5d705cc39mr8746426c88.4.1796635063746;
-        Mon, 07 Dec 2026 01:17:43 -0800 (PST)
+        bh=loYHWDKX2mPOChg8vjch+OwqRHY4E9sHQ5eJmFG1gnc=;
+        b=zcU+ME+36IQT4MV/ru/YHzPHPdoAmGoGpsTtd4S1fR5tGBoIOfoOXg5MhUfXMzZFtv
+         qRR/WqeP1Thob+OZxTjGM4O01zWhls3DvaXRbb7IPVRFkTkrD9H8nDe55hpCyM2npyd+
+         qsxMBLGHKhY7mCfzy7zrqQs1dZyk46emjjn4Z60WOGu11Xje91v3a8hZXhbi37Wxc4SQ
+         w5q6gPKxCNFFf9YXF1opMID2mbqWSyqUPGlh9g+IolbJoR2KMEx9i3EMPVeIi91PPZP2
+         TTiKwzhfqhksTmKmL/FiWGMKmmga0XcNz8whmtkF7MrwZNVgB1kKA5DXrboG2NQ1iYd8
+         6MkQ==
+X-Forwarded-Encrypted: i=1; AL+hErFFtXiXEaSpR/AePKQFAIcOKTSBCTbTcutv4QDwO3NUztp672jORZhyWreQd1plwFHhzhtd8QyqYk5Jq3XgGq2F4f8=@lists.openembedded.org
+X-Gm-Message-State: AB4q+uFc5LsxBN2SCBZIFVb1TiwewcQrfspyC1+xqNt1HINfYtqyzMbE
+	/44tU+njolKxAZyM6ahuD1f4ERrX6atex/fdJhDFRZ4/BRebLKbELdKTjM5QJM40nQI=
+X-Gm-Gg: AZFdTZfAH9NTy6rfY84U+Zz3f8q1tnV/1kPCWmpedewchXrHwunP4ZHdiG+D+A9lKi8
+	YrTN9sRkRMFu2U1HLS9BFpQNt5MY4Jf2Qgefn+Id5XHjnFM8U+tkQWrRCwwDtGznnEkj1cgBX7H
+	UT68nxRhzz/mcbBbuMpIH5CKNsWX+za0JF4DmpqiEpWhZKSO9X3C8Zs7wSmywyTeZilUOZXCgUq
+	wrfOF3yc2sKNhNRT4IlqAwfguOByhv1hx6qwWRMdZQyaUZtMRfgGHJXHiIL9MR3G2sd1iERDrUS
+	cJOsfBYKQLFwEOgB0y6Hjy6nxN8DFiUXYFERbMDWR8YAuRxDs8/oexNGSjtMTgcarC+YmVXwbrJ
+	GF9yx7Kqdx/H/nHwndiwOvjs+81XgCGk/P4tKzbvIsUFEbppXHZEXerCxINbihxlqtRt1zYkm6D
+	+VwU4VQlM+0sPMWLV/xXit8SXMtDeWA71Ilu1+14fpE3jmakED1fP4EulJYaDrMtjq54MQmz54U
+	Pi3uPK51mBvKUz+HpHmHz/isVDVCQ2X8IPQpB4Lj4oAmXfA8ZBLqfzSB3nmdhjhvD3T7EMssJAH
+	B/FnKE50bY6nMdnrgJLdJOJpVW2DZKJGFYOJ0tuWIIXLkFv3Ft2VBYoWI2Lr8viw+X+9kNGXHfx
+	bs6SeuM9NaGUATVAbx1NGZfuoGQL1cozKtpdmz9+vRojFLgRmEJzw/NuS6iTAFVadagoaSpNlUi
+	8uzZSIYo18WCXwBm+VTnQKt3xrBkTPmYoqOaavQslG6RSm7hXRIbBv45/VOFxoXnWB155wr5bMC
+	I3dFs9P3z4O4N8brnLS2ZvFfAP67VL0RbMrYcSyB8g1vba+R13Cnp0ZfnaxuU1xVXnPiEmDfWoj
+	mVcBog==
+X-Received: by 2002:a05:693c:8310:b0:384:b001:4350 with SMTP id 5a478bee46e88-387521cd479mr10494580eec.24.1796635066245;
+        Mon, 07 Dec 2026 01:17:46 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm34419967c88.4.2026.12.07.01.17.42
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm41697830eec.8.2026.12.07.01.17.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:17:43 -0800 (PST)
+        Mon, 07 Dec 2026 01:17:45 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: Alex Kiernan <alex.kiernan@gmail.com>
+To: Babanpreet Singh <bbnpreetsingh@gmail.com>
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
 	openembedded-devel@lists.openembedded.org
-Subject: Re: [meta-oe][PATCH 1/3] fatrace: add recipe
-Date: Mon,  7 Dec 2026 01:17:41 -0800
-Message-ID: <20261207091741.3768515-1-khem.raj@oss.qualcomm.com>
+Subject: Re: [meta-oe][PATCH 7/8] plpgsql-check: add recipe
+Date: Mon,  7 Dec 2026 01:17:44 -0800
+Message-ID: <20261207091744.3768543-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206132627.3617509-2-alex.kiernan@gmail.com>
-References: <20261206132627.3617509-2-alex.kiernan@gmail.com>
+In-Reply-To: <20261206184418.7-8-bbnpreetsingh@gmail.com>
+References: <20261206184418.7-1-bbnpreetsingh@gmail.com> <20261206184418.7-8-bbnpreetsingh@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 09:17:47 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134194
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 09:17:57 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134195
 Content-Type: text/plain; charset="utf-8"
 
-Hi Alex,
+Hi Babanpreet,
 
-Thanks for the series. fatrace fails to build with musl, on qemux86-64,
-qemuarm64 and qemuriscv64:
+Thanks for the series. In my CI the plpgsql-check ptest fails one test
+on musl, on both qemux86-64 and qemuarm64 (25 pass, 1 fails):
 
-  fatrace.c:863:47: error: use of undeclared identifier
-  'FAN_REPORT_DFID_NAME_TARGET'
+  FAIL: plpgsql_check_comment_options
 
-glibc's <sys/fanotify.h> includes <linux/fanotify.h>, but musl carries
-its own copy of the constants, and it stops at FAN_REPORT_DFID_NAME
-(also on musl master). It is the only fanotify constant fatrace uses
-that musl lacks.
+  @@ -1033,9 +1033,9 @@
+   end;
+   $$ language plpgsql;
+   select * from co_check('fx()');
+  -                       co_check
+  --------------------------------------------------------
+  - ERROR: internal error (Numerical result out of range)
+  +                     co_check
+  +--------------------------------------------------
+  + ERROR: internal error (Result not representable)
+   (1 row)
 
-A fallback in fatrace.c would fix it, ideally sent to fatrace upstream
-and carried as a patch with Upstream-Status: Submitted [<PR URL>]:
+The expected output has glibc's strerror(ERANGE) text; musl returns
+"Result not representable", and the column header and dashes change
+width with it.
 
-  #ifndef FAN_REPORT_TARGET_FID
-  #define FAN_REPORT_TARGET_FID 0x00001000
-  #endif
-  #ifndef FAN_REPORT_DFID_NAME_TARGET
-  #define FAN_REPORT_DFID_NAME_TARGET \
-          (FAN_REPORT_DFID_NAME | FAN_REPORT_FID | FAN_REPORT_TARGET_FID)
-  #endif
+pg_regress accepts alternative expected files, so adding
+expected/plpgsql_check_comment_options_1.out with the musl output makes
+the test pass on both. That is best sent to plpgsql_check upstream
+(https://github.com/okbob/plpgsql_check) and carried in the recipe as a
+patch with Upstream-Status: Submitted [<PR URL>] until it is merged.
 
-Adding the two defines to musl's include/sys/fanotify.h would be the
-proper fix there as well, but that will take longer to reach us.
-
-I have dropped this series from my staging branch for now. Please send
-a v2 with this fixed, and I will pick it up again.
+I have dropped the series from my staging branch for now. Please send
+a v2 of the whole series with this fixed, and I will pick it up again.
 
 Thanks,
 -Khem
