@@ -1,345 +1,375 @@
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10381.1796622360952899527
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.10510.1796623462307538819
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 06 Dec 2026 21:46:01 -0800
+ Sun, 06 Dec 2026 22:04:22 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=XL/lHNPB;
- dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=IQym4NrT;
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=DRf8u0RM;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=JRNBpAD3;
  spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.168.131, mailfrom: anuj.mittal@oss.qualcomm.com)
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B746Kq71962957
-	for <openembedded-devel@lists.openembedded.org>; Mon, 7 Dec 2026 05:46:00 GMT
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B746MD53400273
+	for <openembedded-devel@lists.openembedded.org>; Mon, 7 Dec 2026 06:04:21 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	LmS8dx91wjcSVOkQqwh6hVKL1uaTB+x+B6eStrMq+5A=; b=XL/lHNPBmj3WliWL
-	jnlsgyvXRIvKjftvNQqMKxJVNKaahDEHrTHYuxusZjGqB8n1BbjIQch+aOT3U9og
-	D9wqgVKfZtDu+eOzX21IgiyCaQCBOWMd2UlKjqAjtDS+d873VuwiU/g1m4G6Y7QY
-	IHeFtScmxE39JpWdm+WAfmRkqkMgET460+QpC09qsq60xVj/9UOaSqQe8DMcvgGb
-	mbwyd4R20L9olBww0Ym4dSdpoTP4qf5/fyqQgen+adcQYmU+EtFI/kYXAZ+Cneat
-	R1DTqkfxzSAeb8GBYAgnqVZjXZG/OMjxXZKAL9QldUhQsIFxgGUFCkWrS3YdgMcF
-	R74CSw==
-Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjs5shn-1
+	vrFeS4GGXOWtSpq6X5PUfFvNR38/v97/rcIp8ZeETRk=; b=DRf8u0RMpqM+7fYK
+	l1e0ADC8Bbx6MSFaIB7zSIeCBtLbn1OzhZvQ11PnmZBZzFEjFhUoa4RxX6XJWe5V
+	oJA6WUc5KImAFhOQcOwPka7aDnGK+UUvzfqOdwAC8LlVVp3lDTxL4+TthS0Gq5L2
+	htT5wNMhvqFTJbvL0Hh0cY1LJNZCSyJZ8rVW5LmNKc3aETkO4/zVI8Nehqh7XF7/
+	ZKxyBrxpIqo7Q4lXPCVcl0K5Lu+h91CXkjF+2QyImnYO+bqLh9yzIW2bodtyKzb5
+	zZa6Cv8rxNaW7P81x5LnE8np5/fcILQwVqTzlQcQ/H2QYPSPEeZkc8Sqdqyd+jZ/
+	FYaqzg==
+Received: from mail-yw1-f200.google.com (mail-yw1-f200.google.com [209.85.128.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjh5ukg-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 05:46:00 +0000 (GMT)
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b155f4eb8eso38399697b3.1
-        for <openembedded-devel@lists.openembedded.org>; Sun, 06 Dec 2026 21:46:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796622359; cv=none;
+	for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 06:04:21 +0000 (GMT)
+Received: by mail-yw1-f200.google.com with SMTP id 00721157ae682-8b0bf2140b7so46301357b3.3
+        for <openembedded-devel@lists.openembedded.org>; Sun, 06 Dec 2026 22:04:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796623460; cv=none;
         d=google.com; s=arc-20260327;
-        b=X5JKxtOEfLFq+1tMp34SM2hIKiFzXC7K7WGpHCt9To9m4dwQiyaAvOULYzmQ6iq8Ee
-         E9LhumM5qe0loZ0PHgd+GtburiCKklYL0/oqj1fRl4GUTMdOca7WyqKc5HeEuoJ3x3Zm
-         +Br1RFwGrEZXrjQnxZVwBAJPXVc+ADHAAbg9ugGPlnlZxayAajf696yUB1bxeXShrZ42
-         qPXEEE2IwcxSglOJ4cfJaQ06O/Gu8TdKhyQaOaWfw9MfoqBjUr0zICvC8SrpW3bDSAAx
-         KX1dW/bP6CWU9eiojcS+DqphV6TmnFssP8yBqzkDGfme8BG80FViUbUPLV/BTaIJWy7U
-         tuiQ==
+        b=gAeyEQZNXgsvVLwjLuDG7EPHX1qwi18nyZqTlDB1KVlbC1V+hXFOm30cV6jSesDkiU
+         y6FEI++AWcAn+6Kb6FjMVZOaaiKYy11Mj5G1KgWJQOHWIEDQC+oagUGESg1nYMy/79Fb
+         /Og0I40jMgI1tBBlHN6IK1x6S6roFWSaEyYsUvu9ipTK7aimm2zxnCAgQQUARxEOdIb/
+         2t5dp2hunnwbEds70MDR8fEsHak1qejGYjOVBk7M54kxW5fa2HsssUWl8VdIZDbnjnwd
+         EPS1WY+moJQujLg+xtngJg0AivVwogrobGab3fB9Ci8cfD972GZ9mR9MHQEfG50Em+Vs
+         V0Cg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=LmS8dx91wjcSVOkQqwh6hVKL1uaTB+x+B6eStrMq+5A=;
-        fh=Yt4AU2TNBidiO51igDqmq2XLzL1MNbyXmDULvyxEbyE=;
-        b=a7Btbw0Sm3Ss29oSZzpZAU2yMNSelVe5mORX6M6ZSm97/2CTR7mq4O+OFswPVQpZvk
-         ERL70C2TZcmXBP47WJmd6i3AY8CS0FHgdmyLaTGXBm4/uAXZwQEvpKwOFayGRX2pFg0E
-         AzOfrELJ6ZlEYEoeQm2lW0VfaMji+g6Scy93vG1I00DrNkxPHIOAvK/kNMPYN/dddUTQ
-         08YIDu+9Hu/0Ksx69CTuyFDqc6+ZYz16Ap30sIF828jTFKynugF1d3JbxXhUiSN15NFK
-         N8kiIbtI0fZRMf74YgyZZiIf6VBZ1q4qVihSKPs/pPvi/av8KKAnDLkStt6whw2yiz4V
-         Ki4w==;
+        bh=vrFeS4GGXOWtSpq6X5PUfFvNR38/v97/rcIp8ZeETRk=;
+        fh=3L+f5Jby9JuCj0GaFfu8Sw1mouDsennGoBY0C/szd8g=;
+        b=OnrBwVQ5nUQ8515UNJbiBgoGFFU2z/0q+R8VAQ/c3kgHNq8sW8NtJhtAdCVTEBSUVk
+         V2dDZ+s4iw/B5dgsaeCn9G6t4cPEeV/b+wB2n2umkO3EIM5WuStisYiUmHKFssPTuqBR
+         4f9X7nE0sBIcOXPnYVj2ya972bMwUp3TEln0ltyKpezZdOr7NGVz6u/aBeWGFur+I8EE
+         dooteO9DPnciQOMoeqnokgO6zZNR2ATjMhhL5V0VSyId2Pt5QK+O2BTrOW16ZpEYCJ2F
+         RD0/X7HdbwZZoe/G4gwV86GpWYcGEXo0L5GtbXZgDt0a8beSWKSD/dcNRUt+ncKdmZ4P
+         HdSw==;
         darn=lists.openembedded.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796622359; x=1797227159; darn=lists.openembedded.org;
+        d=oss.qualcomm.com; s=google; t=1796623460; x=1797228260; darn=lists.openembedded.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=LmS8dx91wjcSVOkQqwh6hVKL1uaTB+x+B6eStrMq+5A=;
-        b=IQym4NrT7shg2Asj9Kp/0BdCootzJQyfFI0YvFtHLbQ4fvaywK5DoaplClReduzBub
-         gC44dufwVrhfB3LzfmgxRSZlGLxR6YPC+vsVe3k0uB2+0KNsJTP1ALzg+WbG8MuGWNEm
-         fhaFWH0Kgb/GjxReFYN0yMnzwT+18GlaqbrhglFMxs/MrECO0JH472wAmSt6nZ4XNXhn
-         l6aoOGVazTand0+GVzq7n5JlCmCPBefzK4Z054MB/pegRvbhwLiRxtcCqh5aBl/rdV6k
-         XjddCQv/E37Qi4v6tWasJlbjPdeVW4Cq7OfXGeW24LNb2QYCv/mRI4tz0lA9X+UlqpXC
-         hqZQ==
+        bh=vrFeS4GGXOWtSpq6X5PUfFvNR38/v97/rcIp8ZeETRk=;
+        b=JRNBpAD3WwVl7LFOsHWyz08kpfpfcHBzaXGk5EbHxTaiS86MRi0M1vEroR41UQJ43Z
+         KIVQlvvYExWuU0EoOsDD56cwZNv3j0kmeWlhXDcHmUk1iSPNM6luxBDtB5aTfzg6h2HW
+         cxYlJSA3Gut45/DWpj+hA2L43BGKvlL/TsE8FyNwsXXon6DTzk+vbOeFRlCY5xuwHNZD
+         HFYPev6S3JDZXaOyYq1LfKY+Z7NK1YNYC0cy0rFISTXCSuICm27GK2b50cu7aIoMR37Z
+         OxyAiqK67+bzdLC1huBjDR+bSEgwpuKnSxA+yBV0EqH1r4IUlsHqw4DxSqBtMKGCm8eF
+         ozKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796622359; x=1797227159;
+        d=1e100.net; s=20260707; t=1796623460; x=1797228260;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LmS8dx91wjcSVOkQqwh6hVKL1uaTB+x+B6eStrMq+5A=;
-        b=FDJt6SElSDNozkyUz7unLp9hzsCKhVXxMf2zo6LiNeJ2TlpfsbNk8b6ZLhp5qHMYWZ
-         e1QundR65N8aT5c6uUVDUnbjPskuxXqZ2hR/n59kTnJS1k3M+QpoClETrDE8YLibCe6a
-         YpXECTmzRslIV157R4dej0+3S1MaWim8floJqjh9jsx2ncJ69eBjxfAMct3zaHWKH8I7
-         KZfqxrgh1DyQfdK8fsC+mP6NgWQlyRcOw2/ZQseyoPrDA9Ei3UM2X/OYWAAaY/LX6aTk
-         C3hEYruPQZ4phEKvfsQYZrV2sB67LBL/uAerocnoFXdFu/DSdT5CJPxj1BW+/RmNxrlI
-         F5IA==
-X-Gm-Message-State: AB4q+uGNcYYaslX7KeRhnG+lpbUpgjPyeBZq8OmZUsDG/V5UXa8J1Xu5
-	SoYWZf5SZQy6xaaMlaTZT8gm5zZRQhZfY4qr4FYrPz3ZqRf5bHShhdOaWbnkILEnNlSrHO6Rgy0
-	omdHu0zjkchL0sxC8X7P9k/QixLspL8m6ClkdNcaWbXqgyCDHaecUZr9lGfyq15Y87JJt6ezdH2
-	jl1P5QdBep/8qB+XrRfwzjKOXPMtSixngwuemkpxYyS2bd+S0y5CUNEPW5NZGaRiaRQ5VOWqn1K
-	5w=
-X-Gm-Gg: AZFdTZd/mUHLwcyxmkYZvjgU+pLUbuzJniDi3fdSIlGEP0t6cLJbrFPd4/I6eri1/lu
-	2uo6Qm8LSoewkXaSK/b+f6Sst9TKOL7c4yR5BAz/MOTSDlsZVWuqvh2CtG/Cj77GKBOGbYCFAqO
-	nTbrDaHRCOZxMA/pMhTmFm7HwZjNt39u1hPphFNBX1EGdgnWpulFCvo6ffIg==
-X-Received: by 2002:a05:690e:a47:b0:675:5fb9:b75a with SMTP id 956f58d0204a3-67f7d3a2bbdmr2948142d50.157.1796622359452;
-        Sun, 06 Dec 2026 21:45:59 -0800 (PST)
-X-Received: by 2002:a05:690e:a47:b0:675:5fb9:b75a with SMTP id
- 956f58d0204a3-67f7d3a2bbdmr2948134d50.157.1796622359013; Sun, 06 Dec 2026
- 21:45:59 -0800 (PST)
+        bh=vrFeS4GGXOWtSpq6X5PUfFvNR38/v97/rcIp8ZeETRk=;
+        b=NxwWEYEVPze0+bbrnKKbvFghV8bDxYRjgAva/eENNUlvy4TNnTxfsj0Jngl5qDA8Yg
+         hH7D9caUKCVcundti+PPtUUX7KehRdgY9fXtMUdVWzkxYe2w0czfU5fVzrAq4OiRj5mQ
+         asRJrXw9Uftm9nBb/8N9uhUFmOUQ1XQkzD+w+xwcOkgT8ETPVC5NHzrF/e2O3ChSCO0l
+         JgTYANyvtx1GLu3Tby3vNLwy1+icTUyTjFt9+fA4PfkPj/WU661qr6q23GvGCe8LVjfK
+         DVMWNIp+HKS5F/soeHs5Mox24C3GKKSXyQk0DCVbbGlkSs3uTavwbD/iADuR80csXski
+         VRyw==
+X-Gm-Message-State: AB4q+uEwRehIGALp/M+lQPv6Axo/KlMDmJOtsG50qivKVHEtljkOWTZc
+	BcIkNX2EI4TL9bAaeFpeTbmJnkxAnZUuGjTJgChyRiVDajn1XnmVO5Lfz6VZN5Xs5m1dhn1zrua
+	Uyg8axzQzUkq9eLmxaYgR848poG7hIRnrktVpjf0eW9TIexoYjkCdWwmHahStRO1wyxeAe6ZhPY
+	YWShG+jGkvsYKvcpLyv01SqqlZYKS5DxDmnu7GQ2i5RA6FPKRIGalcKyxlSfM=
+X-Gm-Gg: AZFdTZf6bJTLL9C/UB7MqZaCID4urGfc11f6yS++6nKyNbfkROSho8E+MYTR1yoJ2Oo
+	rH1cqxU1BJQJnMbWefjJU8aKfs0bIlDQ9I2BQUHwYJK6pNq6eX3iPXLHxa2yKSwQdxdc+QMG6nF
+	EryFhy0ljJ1fR3VQHtprUEehVe+5NM5RpiUeKRm76pBa1cknI8gy90VFnZRg==
+X-Received: by 2002:a05:690e:128d:b0:67c:ba1:b6ab with SMTP id 956f58d0204a3-67f6a3c32d4mr5507065d50.12.1796623460040;
+        Sun, 06 Dec 2026 22:04:20 -0800 (PST)
+X-Received: by 2002:a05:690e:128d:b0:67c:ba1:b6ab with SMTP id
+ 956f58d0204a3-67f6a3c32d4mr5507058d50.12.1796623459433; Sun, 06 Dec 2026
+ 22:04:19 -0800 (PST)
 MIME-Version: 1.0
-References: <20261201105601.599279-1-joaomarcos.costa@bootlin.com>
-In-Reply-To: <20261201105601.599279-1-joaomarcos.costa@bootlin.com>
+References: <20261126045850.28407-1-hprajapati@mvista.com>
+In-Reply-To: <20261126045850.28407-1-hprajapati@mvista.com>
 From: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 13:45:47 +0800
-X-Gm-Features: Aa3M54r_6JmriIpNNAT3jB7Rf9HN_SlhCIzTQYW-TOUd_mCMgwPj-o_20i1K9ho
-Message-ID: <CA+s=J=y7JWv_s9Xw6Ut5o1a+vbZ2NBQnR5wQux_fD+usSoCz5g@mail.gmail.com>
-Subject: Re: [meta-webserver][scarthgap][PATCH] nginx: fix CVE-2026-92705
-To: =?UTF-8?Q?Jo=C3=A3o_Marcos_Costa_=28Schneider_Electric=29?= <joaomarcos.costa@bootlin.com>
-Cc: openembedded-devel@lists.openembedded.org, thomas.petazzoni@bootlin.com
+Date: Mon, 7 Dec 2026 14:04:08 +0800
+X-Gm-Features: Aa3M54rG-iUmOmEIGO8Amnzuo1_H151xGJ3DKCzII5ce_3h9XIVAYR7NxeUw3aE
+Message-ID: <CA+s=J=yMG06G7rYTg2zgObeAbBEjkVSj3gZpAjyb_2=BLu7zsg@mail.gmail.com>
+Subject: Re: [oe] [meta-python][scarthgap][PATCH 1/2] python3-pillow: Fix
+ CVE-2026-54059 CVE-2026-54060 CVE-2026-55379
+To: hprajapati@mvista.com
+Cc: openembedded-devel@lists.openembedded.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMiBTYWx0ZWRfXxF+NgW7CnPON
- 2gHDeGGVAsAIdB5NQoUKyzQCWWibsEfeVqLKfoIhCPBDLu+TgXfYaiPOPjGSxHAyQ2On74Y2fdn
- sIbFPIWbj5mDYHaVZPOKGNkABcGDFTQwtwTPSU2XpooX9nlis5IibNVw8trP3CCnxJNHWaUzSpZ
- 0dDfjWliWWKzZkSFDc1EiCh/0cOJ7LDwfekZ6/Mn2iY3QChjjG3wZIyk9mQaAFdDYgHu+vlJpFg
- LIH1A5kEa4ODEm7960ZimNlL5zX81k5lEPJ57B78Ro4kBB+/iaD6LaU8nzFIMLH6yxmnD8pIOWx
- XHPtrUvpw2ShQ23/UIGJEecK881l+LobuWpIg/zfw5vVjaz/s6rxkx1WjbKCutMO7Jq3RktW3/+
- ROtAmcJObqO7+AfgWr5MdniwD/ApBxl1deEStSa16XMXfE0VxCZrzUrGmhPCWoSQvgDJpYl4lT6
- v7Ado3keLrTCvBSo8mQ==
-X-Authority-Analysis: v=2.4 cv=OqzaWC/t c=1 sm=1 tr=0 ts=6b164818 cx=c_pps
- a=0mLRTIufkjop4KoA/9S1MA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAxMyBTYWx0ZWRfXzEMTJVqWI6bz
+ jRJgnizvOLFB++JdxIv1V/KwgQFRvGpHp2e16OLRL6NI8Wxf7jr9d5E+n0/HXIDA4uHTNZ1paG7
+ uUL/ivSkqQflV8qdmDDjmmiSPAnqLpiyPusdJWxVabuf6C5r/KzGSpSKaVLuwNJT9/jcpcc2ndS
+ O+yU97wMpQhIkmlGv2cqu21WyNumupI7ZnlxIjyHPX2mrItoNwGLD6l4GeKAqlbivAu3eGVkTbW
+ p0jvlScGZaHYBe72ESkyCn+ypS8Om76qFl/AjekcE4xvFE+XLcLFNeFkM5g46MipFu+JWg4e/0R
+ 16Q7cg8eJW/Mcz3FQ5ALN3YwPrI0AQ6f7yWj71tFDOFaKUXX88dlDjeNXwm1kttT11NdY5z1FGP
+ Wnynmi8ow8Wvt+ppQpVrKDtpeeacJp+6Cz6W3w4uq0KJ9td3LQhQMmUfpeaeZFF/ztaY/m6hlh2
+ LqfvPcyubJPoRjrbXIQ==
+X-Authority-Analysis: v=2.4 cv=NYpzRGD4 c=1 sm=1 tr=0 ts=6b164c65 cx=c_pps
+ a=NMvoxGxYzVyQPkMeJjVPKg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_K5XuSEh1TEqbUxoQ0s3:22 a=NEAV23lmAAAA:8 a=xNf9USuDAAAA:8 a=P-IC7800AAAA:8
- a=n2LCcfabAAAA:8 a=4WgjJCop_ykyHriIzAMA:9 a=QEXdDO2ut3YA:10
- a=WgItmB6HBUc_1uVUp3mg:22 a=d3PnA9EDa4IxuAV0gXij:22 a=4Yw60klCxmr9x6OUr44h:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMiBTYWx0ZWRfX4s2bgBogOo4Q
- /qvsZwGAJQ9mf9/IursiTg35jpC3j/pf6Mci2GHON6wubh8UfoTASacz9k7RBe1XIUET6UTZ9l7
- dN0AwBCV67C3s4GTMDK5R41A7zbcUdo=
-X-Proofpoint-ORIG-GUID: jiPjrbDwY1KY2gxvuAZBq85QZhC6zfbJ
-X-Proofpoint-GUID: jiPjrbDwY1KY2gxvuAZBq85QZhC6zfbJ
+ a=eoimf2acIAo5FJnRuUoq:22 a=NEAV23lmAAAA:8 a=PYnjg3YJAAAA:8 a=xNf9USuDAAAA:8
+ a=Q4-j1AaZAAAA:8 a=fk1lIlRQAAAA:8 a=EUspDBNiAAAA:8 a=xPEYHSXTRpCxTlnOh1IA:9
+ a=QEXdDO2ut3YA:10 a=kLokIza1BN8a-hAJ3hfR:22 a=9H3Qd4_ONW2Ztcrla5EB:22
+ a=U75ogvRika4pmaD_UPO0:22
+X-Proofpoint-ORIG-GUID: 7Lzg4EFiWIFo77bf5W4k_USE2ga1O7Fm
+X-Proofpoint-GUID: 7Lzg4EFiWIFo77bf5W4k_USE2ga1O7Fm
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAxMyBTYWx0ZWRfXzh9iGeZzpCCw
+ cJP2Bp6CSi9k9VDMeKbfp8X00GR7oCmei3md6EVcXUL8GH5R+mNUd4fP2LWrqC/zyOF4RzEM420
+ 25umcULxOO7k3OTnfUV4J79Ok7gin5g=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_01,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 suspectscore=0 lowpriorityscore=0
- spamscore=0 clxscore=1015 bulkscore=0 phishscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070012
+ spamscore=0 bulkscore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0
+ adultscore=0 priorityscore=1501 phishscore=0 malwarescore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070013
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 05:46:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134162
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 06:04:30 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134163
 
-On Tue, Dec 1, 2026 at 7:08=E2=80=AFPM Jo=C3=A3o Marcos Costa (Schneider El=
-ectric)
-<joaomarcos.costa@bootlin.com> wrote:
+On Thu, Nov 26, 2026 at 12:59=E2=80=AFPM Hitendra Prajapati via
+openembedded-devel <hprajapati=3Dmvista.com@lists.openembedded.org>
+wrote:
 >
-> The fix comes from the stable ('stable-1.30') branch [1], and
-> CVE-2026-92705 is marked as Critical [2].
-
-Should be CVE-2026-97205 here and in subject.
-
+> This patch applies the upstream fix as referenced in [2], [3]
+> and [4], using the commit shown in [1].
 >
-> Backport it to both 1.24.0 and 1.26.3 versions.
+> [1] https://github.com/python-pillow/Pillow/commit/0a263e6264aa5399988d9a=
+cd3bbfbca2ca3ec77d
+> [2] https://nvd.nist.gov/vuln/detail/cve-2026-54059
+> [3] https://nvd.nist.gov/vuln/detail/CVE-2026-54060
+> [4] https://nvd.nist.gov/vuln/detail/cve-2026-55379
 >
-> [1] https://github.com/nginx/nginx/commit/587c47aed19ddec799eee953a388379=
-36e585b39
-> [2] https://security-tracker.debian.org/tracker/CVE-2026-97205
->
-> Signed-off-by: Jo=C3=A3o Marcos Costa (Schneider Electric) <joaomarcos.co=
-sta@bootlin.com>
+> Signed-off-by: Hitendra Prajapati <hprajapati@mvista.com>
 > ---
->  .../nginx/files/CVE-2026-97205.patch          | 156 ++++++++++++++++++
->  meta-webserver/recipes-httpd/nginx/nginx.inc  |   1 +
->  2 files changed, 157 insertions(+)
->  create mode 100644 meta-webserver/recipes-httpd/nginx/files/CVE-2026-972=
-05.patch
+>  ...-54059-CVE-2026-54060-CVE-2026-55379.patch | 169 ++++++++++++++++++
+>  .../python/python3-pillow_10.3.0.bb           |   1 +
+>  2 files changed, 170 insertions(+)
+>  create mode 100644 meta-python/recipes-devtools/python/python3-pillow/CV=
+E-2026-54059-CVE-2026-54060-CVE-2026-55379.patch
 >
-> diff --git a/meta-webserver/recipes-httpd/nginx/files/CVE-2026-97205.patc=
-h b/meta-webserver/recipes-httpd/nginx/files/CVE-2026-97205.patch
+> diff --git a/meta-python/recipes-devtools/python/python3-pillow/CVE-2026-=
+54059-CVE-2026-54060-CVE-2026-55379.patch b/meta-python/recipes-devtools/py=
+thon/python3-pillow/CVE-2026-54059-CVE-2026-54060-CVE-2026-55379.patch
 > new file mode 100644
-> index 0000000000..d29e67e074
+> index 0000000000..d1575afac4
 > --- /dev/null
-> +++ b/meta-webserver/recipes-httpd/nginx/files/CVE-2026-97205.patch
-> @@ -0,0 +1,156 @@
-> +From e0e871490fe4ec1df60659aab5f0d495da18cea7 Mon Sep 17 00:00:00 2001
-> +From: Vadim Zhestikov <v.zhestikov@f5.com>
-> +Date: Mon, 17 Aug 2026 09:19:46 -0700
-> +Subject: [PATCH] Limited the number of pending operations per request
-> +MIME-Version: 1.0
-> +Content-Type: text/plain; charset=3DUTF-8
-> +Content-Transfer-Encoding: 8bit
+> +++ b/meta-python/recipes-devtools/python/python3-pillow/CVE-2026-54059-C=
+VE-2026-54060-CVE-2026-55379.patch
+> @@ -0,0 +1,169 @@
+> +From 7d525ae2ccf9109079f6f640ad88c8cb117853d9 Mon Sep 17 00:00:00 2001
+> +From: Andrew Murray <3112309+radarhere@users.noreply.github.com>
+> +Date: Tue, 23 Jun 2026 11:41:22 +1000
+> +Subject: [PATCH] Add decompression bomb checks to FontFile classes (#971=
+1)
 > +
-> +Each pending asynchronous operation holds a reference in
-> +r->main->blocked, an 8-bit field, and the increments were not checked.
-> +With 256 operations pending on a single request the counter wrapped to
-> +zero, after which the request could be freed while those operations
-> +still referenced its pool.  This is the same overflow that 4ec67cf86
-> +addressed for r->main->count, and left unaddressed for r->main->blocked.
+> +Backport Changes:
+> +- scarthgap 10.3.0 handles standard and jumbo PCF metrics in separate lo=
+ops,
+> +  so the decompression-bomb check is added at both call sites in
+> +  src/PIL/PcfFontFile.py file, upstream=E2=80=99s shared append helper n=
+eeds only
+> +  one check.
 > +
-> +Operations beyond the limit are now performed synchronously where a
-> +synchronous path exists, and refused otherwise, so that the counter
-> +cannot overflow.
+> +Ref: https://security-tracker.debian.org/tracker/CVE-2026-54059
 > +
-> +Reported by cyberlancer.
+> +(cherry picked from commit 0a263e6264aa5399988d9acd3bbfbca2ca3ec77d)
 > +
-> +CVE: CVE-2026-97205
-> +Upstream-Status: Backport [https://github.com/nginx/nginx/commit/587c47a=
-ed19ddec799eee953a38837936e585b39]
-> +
-> +Signed-off-by: Jo=C3=A3o Marcos Costa <joaomarcos.costa@bootlin.com>
+> +CVE: CVE-2026-54059 CVE-2026-54060 CVE-2026-55379
+> +Upstream-Status: Backport [https://github.com/python-pillow/Pillow/commi=
+t/0a263e6264aa5399988d9acd3bbfbca2ca3ec77d]
+> +Signed-off-by: Hitendra Prajapati <hprajapati@mvista.com>
 > +---
-> + src/http/ngx_http_copy_filter_module.c | 36 ++++++++++++++++++++++++++
-> + src/http/ngx_http_file_cache.c         | 12 +++++++--
-> + src/http/ngx_http_request.h            |  1 +
-> + src/http/ngx_http_upstream.c           |  6 +++++
-> + 4 files changed, 53 insertions(+), 2 deletions(-)
+> + Tests/test_font_bdf.py | 10 +++++++++-
+> + Tests/test_font_pcf.py | 21 ++++++++++++++++++++-
+> + Tests/test_fontfile.py |  7 +++++++
+> + src/PIL/BdfFontFile.py |  1 +
+> + src/PIL/FontFile.py    |  3 ++-
+> + src/PIL/PcfFontFile.py |  2 ++
+> + 6 files changed, 41 insertions(+), 3 deletions(-)
 > +
-> +diff --git a/src/http/ngx_http_copy_filter_module.c b/src/http/ngx_http_=
-copy_filter_module.c
-> +index bd3028bc7..9ad953717 100644
-> +--- a/src/http/ngx_http_copy_filter_module.c
-> ++++ b/src/http/ngx_http_copy_filter_module.c
-> +@@ -87,6 +87,13 @@ ngx_http_copy_filter(ngx_http_request_t *r, ngx_chain=
-_t *in)
-> +     ngx_output_chain_ctx_t       *ctx;
-> +     ngx_http_core_loc_conf_t     *clcf;
-> +     ngx_http_copy_filter_conf_t  *conf;
-> ++#if (NGX_HAVE_FILE_AIO)
-> ++    ngx_output_chain_aio_pt       aio_handler;
-> ++#endif
-> ++#if (NGX_THREADS)
-> ++    ngx_int_t                   (*thread_handler)(ngx_thread_task_t *ta=
-sk,
-> ++                                                  ngx_file_t *file);
-> ++#endif
+> +diff --git a/Tests/test_font_bdf.py b/Tests/test_font_bdf.py
+> +index 136070f9e..14e01f301 100644
+> +--- a/Tests/test_font_bdf.py
+> ++++ b/Tests/test_font_bdf.py
+> +@@ -2,7 +2,7 @@ from __future__ import annotations
 > +
-> +     c =3D r->connection;
+> + import pytest
 > +
-> +@@ -140,10 +147,39 @@ ngx_http_copy_filter(ngx_http_request_t *r, ngx_ch=
-ain_t *in)
+> +-from PIL import BdfFontFile, FontFile
+> ++from PIL import BdfFontFile, FontFile, Image
 > +
-> + #if (NGX_HAVE_FILE_AIO || NGX_THREADS)
-> +     ctx->aio =3D r->aio;
+> + filename =3D "Tests/images/courB08.bdf"
+> +
+> +@@ -15,6 +15,14 @@ def test_sanity() -> None:
+> +     assert len([_f for _f in font.glyph if _f]) =3D=3D 190
+> +
+> +
+> ++def test_decompression_bomb() -> None:
+> ++    with open(filename, "rb") as fp:
+> ++        data =3D fp.read()
+> ++    b =3D io.BytesIO(data.replace(b"BBX 1 1", b"BBX 13378 13378"))
+
+Can you please share if/how these backports were tested? It looks like
+it is using io without importing it (done via a previous commit)
+https://github.com/python-pillow/Pillow/commit/ff4f5d4cb68f6cfe9713dd72ad34=
+3e505b57b1f5.
+
+> ++    with pytest.raises(Image.DecompressionBombError):
+> ++        BdfFontFile.BdfFontFile(b)
 > ++
-> ++#if (NGX_HAVE_FILE_AIO)
-> ++    aio_handler =3D ctx->aio_handler;
-> ++#endif
-> ++#if (NGX_THREADS)
-> ++    thread_handler =3D ctx->thread_handler;
-> ++#endif
 > ++
-> ++    /*
-> ++     * each pending operation holds a reference in r->main->blocked;
-> ++     * with the counter close to its limit the file is read
-> ++     * synchronously instead, so that it cannot overflow
-> ++     */
+> + def test_invalid_file() -> None:
+> +     with open("Tests/images/flower.jpg", "rb") as fp:
+> +         with pytest.raises(SyntaxError):
+> +diff --git a/Tests/test_font_pcf.py b/Tests/test_font_pcf.py
+> +index 997809e46..3aba19a35 100644
+> +--- a/Tests/test_font_pcf.py
+> ++++ b/Tests/test_font_pcf.py
+> +@@ -1,11 +1,12 @@
+> + from __future__ import annotations
+> +
+> + import os
+> ++from io import BytesIO
+> + from pathlib import Path
+> +
+> + import pytest
+> +
+> +-from PIL import FontFile, Image, ImageDraw, ImageFont, PcfFontFile
+> ++from PIL import FontFile, Image, ImageDraw, ImageFont, PcfFontFile, _bi=
+nary
+> +
+> + from .helper import (
+> +     assert_image_equal_tofile,
+> +@@ -107,3 +108,21 @@ def test_high_characters(request: pytest.FixtureReq=
+uest, tmp_path: Path) -> None
+> +     _test_high_characters(request, tmp_path, message)
+> +     # accept bytes instances.
+> +     _test_high_characters(request, tmp_path, message.encode("latin1"))
 > ++
-> ++    if (r->main->blocked >=3D NGX_HTTP_MAX_BLOCKED) {
-> ++#if (NGX_HAVE_FILE_AIO)
-> ++        ctx->aio_handler =3D NULL;
-> ++#endif
-> ++#if (NGX_THREADS)
-> ++        ctx->thread_handler =3D NULL;
-> ++#endif
-> ++    }
-> + #endif
-> +
-> +     rc =3D ngx_output_chain(ctx, in);
-> +
-> ++#if (NGX_HAVE_FILE_AIO)
-> ++    ctx->aio_handler =3D aio_handler;
-> ++#endif
-> ++#if (NGX_THREADS)
-> ++    ctx->thread_handler =3D thread_handler;
-> ++#endif
 > ++
-> +     if (ctx->in =3D=3D NULL) {
-> +         r->buffered &=3D ~NGX_HTTP_COPY_BUFFERED;
+> ++def test_decompression_bomb() -> None:
+> ++    with open(fontname, "rb") as fp:
+> ++        data =3D fp.read()
+> ++    b =3D BytesIO(
+> ++        data[:900]
+> ++        + _binary.o32le(0)  # jumbo format
+> ++        + _binary.o32le(1)  # number of metrics
+> ++        + _binary.o16le(0)  # left
+> ++        + _binary.o16le(65535)  # right
+> ++        + _binary.o16le(0)  # width
+> ++        + _binary.o16le(0)  # ascent
+> ++        + _binary.o16le(65535)  # descent
+> ++        + _binary.o16le(0)  # attributes
+> ++    )
+> ++    with pytest.raises(Image.DecompressionBombError):
+> ++        PcfFontFile.PcfFontFile(b)
+> +diff --git a/Tests/test_fontfile.py b/Tests/test_fontfile.py
+> +index 206499a04..0908a9953 100644
+> +--- a/Tests/test_fontfile.py
+> ++++ b/Tests/test_fontfile.py
+> +@@ -7,6 +7,13 @@ import pytest
+> + from PIL import FontFile
 > +
-> +diff --git a/src/http/ngx_http_file_cache.c b/src/http/ngx_http_file_cac=
-he.c
-> +index aa5fd1917..cc3900320 100644
-> +--- a/src/http/ngx_http_file_cache.c
-> ++++ b/src/http/ngx_http_file_cache.c
-> +@@ -440,6 +440,10 @@ ngx_http_file_cache_lock(ngx_http_request_t *r, ngx=
-_http_cache_t *c)
-> +         return NGX_HTTP_CACHE_SCARCE;
-> +     }
 > +
-> ++    if (r->main->blocked >=3D NGX_HTTP_MAX_BLOCKED) {
-> ++        return NGX_HTTP_CACHE_SCARCE;
-> ++    }
+> ++def test_decompression_bomb() -> None:
+> ++    font =3D FontFile.FontFile()
+> ++    font.glyph[0] =3D ((0, 0), (0, 0, 0, 0), (0, 0, 10000, 10000), Imag=
+e.new("L", (0, 0)))
+> ++    with pytest.raises(Image.DecompressionBombError):
+> ++        font.compile()
 > ++
-> +     c->waiting =3D 1;
-> +
-> +     if (c->wait_time =3D=3D 0) {
-> +@@ -677,7 +681,9 @@ ngx_http_file_cache_aio_read(ngx_http_request_t *r, =
-ngx_http_cache_t *c)
-> +
-> + #if (NGX_HAVE_FILE_AIO)
-> +
-> +-    if (clcf->aio =3D=3D NGX_HTTP_AIO_ON && ngx_file_aio) {
-> ++    if (clcf->aio =3D=3D NGX_HTTP_AIO_ON && ngx_file_aio
-> ++        && r->main->blocked < NGX_HTTP_MAX_BLOCKED)
-> ++    {
-> +         n =3D ngx_file_aio_read(&c->file, c->buf->pos, c->body_start, 0=
-, r->pool);
-> +
-> +         if (n !=3D NGX_AGAIN) {
-> +@@ -700,7 +706,9 @@ ngx_http_file_cache_aio_read(ngx_http_request_t *r, =
-ngx_http_cache_t *c)
-> +
-> + #if (NGX_THREADS)
-> +
-> +-    if (clcf->aio =3D=3D NGX_HTTP_AIO_THREADS) {
-> ++    if (clcf->aio =3D=3D NGX_HTTP_AIO_THREADS
-> ++        && r->main->blocked < NGX_HTTP_MAX_BLOCKED)
-> ++    {
-> +         c->file.thread_task =3D c->thread_task;
-> +         c->file.thread_handler =3D ngx_http_cache_thread_handler;
-> +         c->file.thread_ctx =3D r;
-> +diff --git a/src/http/ngx_http_request.h b/src/http/ngx_http_request.h
-> +index 8c9eed249..019166cf3 100644
-> +--- a/src/http/ngx_http_request.h
-> ++++ b/src/http/ngx_http_request.h
-> +@@ -11,6 +11,7 @@
-> +
-> + #define NGX_HTTP_MAX_URI_CHANGES           10
-> + #define NGX_HTTP_MAX_SUBREQUESTS           50
-> ++#define NGX_HTTP_MAX_BLOCKED               250
-> +
-> + /* must be 2^n */
-> + #define NGX_HTTP_LC_HEADER_LEN             32
-> +diff --git a/src/http/ngx_http_upstream.c b/src/http/ngx_http_upstream.c
-> +index 6c310d8ce..9b9906830 100644
-> +--- a/src/http/ngx_http_upstream.c
-> ++++ b/src/http/ngx_http_upstream.c
-> +@@ -3930,6 +3930,12 @@ ngx_http_upstream_thread_handler(ngx_thread_task_=
-t *task, ngx_file_t *file)
-> +     task->event.data =3D r;
-> +     task->event.handler =3D ngx_http_upstream_thread_event_handler;
-> +
-> ++    if (r->main->blocked >=3D NGX_HTTP_MAX_BLOCKED) {
-> ++        ngx_log_error(NGX_LOG_ERR, r->connection->log, 0,
-> ++                      "too many operations pending");
-> ++        return NGX_ERROR;
-> ++    }
 > ++
-> +     if (ngx_thread_task_post(tp, task) !=3D NGX_OK) {
-> +         return NGX_ERROR;
-> +     }
-> diff --git a/meta-webserver/recipes-httpd/nginx/nginx.inc b/meta-webserve=
-r/recipes-httpd/nginx/nginx.inc
-> index 401a207103..5c2ae64e2f 100644
-> --- a/meta-webserver/recipes-httpd/nginx/nginx.inc
-> +++ b/meta-webserver/recipes-httpd/nginx/nginx.inc
-> @@ -26,6 +26,7 @@ SRC_URI =3D " \
->      file://CVE-2025-53859.patch \
->      file://CVE-2026-1642.patch \
->      file://CVE-2026-27784.patch \
-> +    file://CVE-2026-97205.patch \
->  "
+> + def test_save(tmp_path: Path) -> None:
+> +     tempname =3D str(tmp_path / "temp.pil")
+> +
+> +diff --git a/src/PIL/BdfFontFile.py b/src/PIL/BdfFontFile.py
+> +index e3eda4fe9..ff71e236e 100644
+> +--- a/src/PIL/BdfFontFile.py
+> ++++ b/src/PIL/BdfFontFile.py
+> +@@ -80,6 +80,7 @@ def bdf_char(
+> +     # and x and y displacement (BBxoff0, BByoff0)
+> +     # of the lower left corner from the origin of the character.
+> +     width, height, x_disp, y_disp =3D (int(p) for p in props["BBX"].spl=
+it())
+> ++    Image._decompression_bomb_check((width, height))
+> +
+> +     # The word DWIDTH
+> +     # followed by the width in x and y of the character in device pixel=
+s.
+> +diff --git a/src/PIL/FontFile.py b/src/PIL/FontFile.py
+> +index 1e0c1c166..abd092e91 100644
+> +--- a/src/PIL/FontFile.py
+> ++++ b/src/PIL/FontFile.py
+> +@@ -74,7 +74,7 @@ class FontFile:
+> +             if glyph:
+> +                 d, dst, src, im =3D glyph
+> +                 h =3D max(h, src[3] - src[1])
+> +-                w =3D w + (src[2] - src[0])
+> ++                w +=3D src[2] - src[0]
+> +                 if w > WIDTH:
+> +                     lines +=3D 1
+> +                     w =3D src[2] - src[0]
+> +@@ -89,6 +89,7 @@ class FontFile:
+> +         self.ysize =3D h
+> +
+> +         # paste glyphs into bitmap
+> ++        Image._decompression_bomb_check((xsize, ysize))
+> +         self.bitmap =3D Image.new("1", (xsize, ysize))
+> +         self.metrics: list[
+> +             tuple[tuple[int, int], tuple[int, int, int, int], tuple[int=
+, int, int, int]]
+> +diff --git a/src/PIL/PcfFontFile.py b/src/PIL/PcfFontFile.py
+> +index 0d1968b14..48c5c3ab1 100644
+> +--- a/src/PIL/PcfFontFile.py
+> ++++ b/src/PIL/PcfFontFile.py
+> +@@ -166,6 +166,7 @@ class PcfFontFile(FontFile.FontFile):
+> +                 descent =3D i8(fp.read(1)) - 128
+> +                 xsize =3D right - left
+> +                 ysize =3D ascent + descent
+> ++                Image._decompression_bomb_check((xsize, ysize))
+> +                 append((xsize, ysize, left, right, width, ascent, desce=
+nt, 0))
+> +
+> +         else:
+> +@@ -179,6 +180,7 @@ class PcfFontFile(FontFile.FontFile):
+> +                 attributes =3D i16(fp.read(2))
+> +                 xsize =3D right - left
+> +                 ysize =3D ascent + descent
+> ++                Image._decompression_bomb_check((xsize, ysize))
+> +                 append((xsize, ysize, left, right, width, ascent, desce=
+nt, attributes))
+> +
+> +         return metrics
+> +--
+> +2.50.1
+> +
+> diff --git a/meta-python/recipes-devtools/python/python3-pillow_10.3.0.bb=
+ b/meta-python/recipes-devtools/python/python3-pillow_10.3.0.bb
+> index 240fec967f..55df58ef4b 100644
+> --- a/meta-python/recipes-devtools/python/python3-pillow_10.3.0.bb
+> +++ b/meta-python/recipes-devtools/python/python3-pillow_10.3.0.bb
+> @@ -14,6 +14,7 @@ SRC_URI =3D "git://github.com/python-pillow/Pillow.git;=
+branch=3Dmain;protocol=3Dhttps
+>             file://CVE-2026-59198.patch \
+>             file://CVE-2026-59204.patch \
+>             file://CVE-2026-112393.patch \
+> +           file://CVE-2026-54059-CVE-2026-54060-CVE-2026-55379.patch \
+>             "
+>  SRCREV =3D "5c89d88eee199ba53f64581ea39b6a1bc52feb1a"
 >
->  inherit siteinfo update-rc.d useradd systemd
 > --
-> 2.55.0
+> 2.50.1
+>
+>
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+> Links: You receive all messages sent to this group.
+> View/Reply Online (#133085): https://lists.openembedded.org/g/openembedde=
+d-devel/message/133085
+> Mute This Topic: https://lists.openembedded.org/mt/122457710/3616702
+> Group Owner: openembedded-devel+owner@lists.openembedded.org
+> Unsubscribe: https://lists.openembedded.org/g/openembedded-devel/unsub [a=
+nuj.mittal@oss.qualcomm.com]
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
 >
