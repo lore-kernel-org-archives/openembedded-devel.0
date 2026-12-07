@@ -1,69 +1,70 @@
-Received: from aer-iport-8.cisco.com (aer-iport-8.cisco.com [173.38.203.70])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.11194.1796626351758920080
+Received: from aer-iport-5.cisco.com (aer-iport-5.cisco.com [173.38.203.67])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11197.1796626353433227284
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 06 Dec 2026 22:52:32 -0800
+ Sun, 06 Dec 2026 22:52:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=V24fzNlE;
- spf=pass (domain: cisco.com, ip: 173.38.203.70, mailfrom: devanshp@cisco.com)
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=DCfsgVaP;
+ spf=pass (domain: cisco.com, ip: 173.38.203.67, mailfrom: devanshp@cisco.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=8173; q=dns/txt;
-  s=iport01; t=1796626351; x=1797835951;
+  d=cisco.com; i=@cisco.com; l=14271; q=dns/txt;
+  s=iport01; t=1796626353; x=1797835953;
   h=from:to:subject:date:message-id:in-reply-to:references:
    mime-version:content-transfer-encoding;
-  bh=IF92csGOsXXZPHzmYsLAC4kHsuRA9o2Ml0J8f7nX6rY=;
-  b=V24fzNlEonHZgu6iH3Y9po9Inc0QZRKqDeW+Bf3sJN1dUs7YL/WUNmkQ
-   yYEx125nhBYXipaWopLvrKyJciqkjT2AOwO0Kuu+GbdMcShYIzd9m9zR+
-   CDhxkvJR8zXkAc7oa0x/oWr70b36MDqD92fB/bDj2DQWywcQIbfSQoZex
-   0qls/m2wh4Qhq3kFGWZBGsHA6AaGpclz+bMDf5TpzD+PntxPlEInCWz2a
-   rv0+ydZGW67HNEEEQP1eciSSsBPkdLqJ8UwBEafhscE+CUCjQLpM1sEHX
-   XnGTXQFDlXAuaXVTMoWOWdbbFbtEtJZZcTzZ/MKjyZLPQJbTm/GZX0q5L
-   Q==;
-X-CSE-ConnectionGUID: d7V5RsRgTYGgkKnORJdHvg==
-X-CSE-MsgGUID: llGlTy/STjmhal4k5/G2sA==
-X-IPAS-Result: =?us-ascii?q?A0BIAgBFVhZr/9NK/pBaglmCV3VhQkmULIIhA54qgX4PA?=
+  bh=J1lVN47dyB8UOtHWUqZI0RoK60i6KgG5v/llO8SDJiw=;
+  b=DCfsgVaPTqTIyc3QHahpGkknOy4U9ZmUmjgDDUgl3LZgCwKykRwh18L7
+   LigI2TqIQlZ7e7vEvxfTPKy4TAmrDm3YBWaQYCnvaIeP04tH0KpTZkscC
+   nadPN0ZRvPcULItblgGVPSoBs4D1Fyd5BbjZm7sapRAaMbigAmN/+Irj8
+   zSKdAISCWwZGLmtcRM61+9R2Aj+HKbjG/SYfD3kHQ18Ki9CLgBIHFyXFE
+   eOeuNuuB55oxHg3qR1htfr0nBVYGN2K0mokRZlQb25z8yspYrowzay2tT
+   dWEwX1YdniC9GcmHUK5kqRlc+WRT3bcVXKfm36SmR25QQcKPNmEkxHv9o
+   w==;
+X-CSE-ConnectionGUID: XJWi9nAKShWds/gsM98M+Q==
+X-CSE-MsgGUID: mXl90ntBSHSS/iqznJoA/g==
+X-IPAS-Result: =?us-ascii?q?A0BHAgBFVhZr/81K/pBaglmCV3VhQkmULIIhA54qgX4PA?=
  =?us-ascii?q?QEBD0QNBAEBhQUCjiQCJjQJDgECBAMCAwEBAQEBAQEBAQEBAQoBAQUBAQECA?=
- =?us-ascii?q?QcFgQ4Thk8NkBIBAgEDJwsBGAE9HAMBAi8rIwgZgwIBgjoDNwIBEbl3gXkzg?=
- =?us-ascii?q?QGDCh8BPwJDUNhMGoJNAQsUAYE4hUKIJ10YAYR+JxsbgXKBFYNqgQWBXAICG?=
- =?us-ascii?q?IgMBIINFXoSgVSDIIlxAoFIiXJIgR4DWSwBVRMNCgsHBYFoAzUSKhVuMh2BI?=
- =?us-ascii?q?zsXgQcbBgWBHIEegRKBA1uBKyZeIYEGgXYCglGCAAIBRkEOB0VTCSVDEkckI?=
- =?us-ascii?q?ggSCQETGiwKgRo1PAkmPxUMZwsaBWEIAg0McjkQMBwkLwUXJjwbB4EMJx0bF?=
- =?us-ascii?q?w4CKAYVIQuBCxoFB2YYDUgRLDcVGQQ+bgeVGniCFQsHATxRASsFgRs0ARhOA?=
- =?us-ascii?q?iIHknQRkjaBNZ9cCiiDe4wllTsaM4VbpRgLmH2OC5VraYRrgWg8gVlwFYMiC?=
- =?us-ascii?q?QpAGQ+OLgsLg2CEB4EMyUgkNQIJMgEBBwIHDgMLgWiRIGABAQ?=
-IronPort-Data: A9a23:3HY76q33BSS0Bq6N/PbD5YRwkn2cJEfYwER7XKvMYLTBsI5bpzwPn
- WtOCG2BMv+MM2Knfdsnaojkp0wB65/SyoVjGQJo3Hw8FHgiRegpqji6wuYcGwvIc6UvmWo+t
- 512huHodZ5yEzmE4Ef3b9ANlFEkvYmQXL3wFeXYDS54QA5gWU8JhAlq8wIDqtYAbeORXUXX6
- Lsen+WFYAX7gmQsbTpNg06+gEoHUMra6WtwUmMWPZinjHeG/1EJAZQWI72GLneQauF8Au6gS
- u/f+6qy92Xf8g1FIovNfmHTKxBirhb6ZGBiu1IOM0SQqkEqSh8ajs7XAMEhhXJ/0F1lqTzeJ
- OJl7vRcQS9xVkHFdX90vxNwS0mSNoUekFPLzOTWXcG7lyX7n3XQL/pGAB4IYLcDwOlLME5B9
- t8eDwovYjCdiLfjqF67YrEEasULJcTxeYdasXZ6wHSAVbAtQIvIROPB4towMDUY35wSW6yDO
- 4xGNXw1NU2ojx5nYj/7DLoykfmhgGL/axVTqUmeouw85G27IAlZjuK2YYeFIIHiqcN9mkK3o
- l7XuF/FABQaPdjDymfC3Si3r7qa9c/8cMdIfFGizdZtmFCVy2kZBREaWFf+rfSnh0qWX9NEN
- 1dS/TIjq6U3/kGnQtTxGRqirxa5UgU0UtdKVul/4waXx++Nu0CSB3MPSXhKb9lOWNIKeAHGH
- 2Shx7vBbQGDepXMIZ5B3t94dQ+PBBU=
-IronPort-HdrOrdr: A9a23:/UDYBaOhZEqR0MBcTu2jsMiBIKoaSvp037BN7TEUdfU7SKKlfq
- yV8cjzkCWE6wr5O0tQ/OxoRpPgfZq0z/cciuMs1PWZLWvbUQCTQ72Kg7GP/9SZIU3D398Y87
- t8eK5jD9C1J117gcHmpDScKb8bsb66GGTCv5am85+rJjsaDZ1d0w==
-X-Talos-CUID: 9a23:zX6J72BOTG313n76EyU4yhMuAfoqTkzyw3TzJWiCK2pJVrLAHA==
-X-Talos-MUID: 9a23:SwKIfQmcyNi6uPu0+v0udnpmMOhs37XpM3wPlJUPv5WHaGtfYSy02WE=
+ =?us-ascii?q?QcFgQ4Thk8NkBIBAgEDMgEYAT0cAwECLysjCBmDAgGCdAIBEbl3giyBAYMKH?=
+ =?us-ascii?q?wE/AkNQ2zMBCxQBgTiFQognXRgBhH4nGxuBcoEUAYNqgQWBXAICGIFshiAEg?=
+ =?us-ascii?q?iJ6EoFUGIx5AoFIiXJIgR4DWSwBVRMNCgsHBYFoAzUSKhVuMh2BIzsXgQcbB?=
+ =?us-ascii?q?gWBHIEegRKBA1uBKyZeIYEGgXYCglGCAAIBRkEOB0VTCSVDEkckIggSCQETG?=
+ =?us-ascii?q?iwKgRo1PAkmPxUMZwsaBWEIAg0McjkQMBwkLwUXJjwbB4EMJx0bFw4CKAYVI?=
+ =?us-ascii?q?QuBCxoFB2YYDUgRLDcVGQQ+bgeVGniBNVIOEQEBMCIFIwQFCgErF2gGGy0NK?=
+ =?us-ascii?q?jkNBJJvHRGSNoE1n1wKKIN7jCWVOxozhASUGpJVC5h9glmLMpVsaIRrgWg8g?=
+ =?us-ascii?q?VlwFYMiCQpAGQ+OKw4Lg2CFE8lIJDUCCTIBAQcCBw4DC4FokAACJgQDcWABA?=
+ =?us-ascii?q?Q?=
+IronPort-Data: A9a23:tYZd+6xuDmPLTlKlSll6t+dgxyrEfRIJ4+MujC+fZmUNrF6WrkUCm
+ zEZUD+Da66KM2XyeYtzbI22pB4EvMTQztQwGgNqq1hgHilAwSbn6Xt1DatR0we6dJCroJdPt
+ p1GAjX4BJlqCCKa/lH9aOWJQUBUjcmgXqD7BPPPJhd/TAplTDZJoR94kobVuKYw6TSCK13L4
+ 4KaT/H3Ygf/hWcuaj1MsspvlTs21BjMkGJA1rABTagjUG/2zxE9EJ8ZLKetGHr0KqE8NvK6X
+ evK0Iai9Wrf+Ro3Yvv9+losWhRXKlJ6FVHmZkt+A8BOsDAbzsAB+vpT2M4nVKtio27hc+adZ
+ zl6ncfYpQ8BZsUgkQmGOvVSO3kW0aZuoNcrLZUj2CCe5xWuTpfi/xlhJHEUAoxJ/M9UOmFx+
+ edfJysoP0CmxNvjldpXSsE07igiBMDmJsYb/3pn1zycVapgSpHYSKKM7thdtNsyrpkSQbCEO
+ pZfNmYpNkydC/FMEg9/5JYWkOq2j3/kcyVwo1OOrq1x6G/WpOB0+Oa3a4WJJo3TLSlTtkOoo
+ jOe+XjTOTEhD5ue0CiD0HWFweCayEsXX6pXTtVU7MVCh0WewGEWAhAaWVa35PW0lEO6c9ZeM
+ FAPvC02oK4/8UamQtXwU1u/unHsg/IHc9NdCag+rQqK0KeRu1rfDWkfRTkHY9sj3CMreQEXO
+ payt4uBLVRSXHe9EBpxKp/8QeuOBBUo
+IronPort-HdrOrdr: A9a23:PqT+GavsqZThGFoXkrTqdYYp7skDWtV00zEX/kB9WHVpm6uj5q
+ STdZsguyMc5Ax9ZJhko6HiBEDiewK4yXcK2+gs1N6ZNWGM0ldAbrsSj7cKqAeOJ8SRzIJgPN
+ 9bE5RWOZnXEUVwi9r87U2TFtYtx8TCzYWT7N2uqEuEiWpRGthdB8ATMHf8LnFL
+X-Talos-CUID: 9a23:L4GCc226KYquJ/mL5I7lGrxfKuIacyzb5VTrI3C0EiFmU5jEGXrTwfYx
+X-Talos-MUID: 9a23:H30lyAm/lr4sc+tFRR/qdnpnBMM5u6KyInstqq5ButCWMw53EnCS2WE=
 X-IronPort-Anti-Spam-Filtered: true
 X-IronPort-AV: E=Sophos;i="6.29,83,1794873600"; 
-   d="scan'208";a="62395825"
-Received: from aer-l-core-10.cisco.com ([144.254.74.211])
-  by aer-iport-8.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 07 Dec 2026 06:52:29 +0000
+   d="scan'208";a="62374491"
+Received: from aer-l-core-04.cisco.com ([144.254.74.205])
+  by aer-iport-5.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 07 Dec 2026 06:52:29 +0000
 Received: from sjc-ads-8099.cisco.com (sjc-ads-8099.cisco.com [171.68.208.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by aer-l-core-10.cisco.com (Postfix) with ESMTPS id 60D52180001F9
+	by aer-l-core-04.cisco.com (Postfix) with ESMTPS id 61B5A180001D9
 	for <openembedded-devel@lists.openembedded.org>; Mon,  7 Dec 2026 06:52:29 +0000 (GMT)
 Received: by sjc-ads-8099.cisco.com (Postfix, from userid 1887503)
-	id 13FB9CBF203; Sun,  6 Dec 2026 22:52:28 -0800 (PST)
+	id 17F24CBF204; Sun,  6 Dec 2026 22:52:28 -0800 (PST)
 From: "Devansh Patel -X (devanshp - E INFOCHIPS PRIVATE LIMITED at Cisco)" <devanshp@cisco.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][scarthgap][PATCH 4/8] hdf5: fix CVE-2026-120689
-Date: Sun,  6 Dec 2026 22:52:23 -0800
-Message-Id: <20261207065227.886355-4-devanshp@cisco.com>
+Subject: [meta-oe][scarthgap][PATCH 5/8] hdf5: fix CVE-2026-120754 and CVE-2026-120755
+Date: Sun,  6 Dec 2026 22:52:24 -0800
+Message-Id: <20261207065227.886355-5-devanshp@cisco.com>
 X-Mailer: git-send-email 2.35.6
 In-Reply-To: <20261207065227.886355-1-devanshp@cisco.com>
 References: <20261207065227.886355-1-devanshp@cisco.com>
@@ -71,184 +72,317 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-8099.cisco.com [171.68.208.137];TLSv1.3;TLS_AES_256_GCM_SHA384;256
 X-Outbound-SMTP-Client: 171.68.208.137, sjc-ads-8099.cisco.com
-X-Outbound-Node: aer-l-core-10.cisco.com
+X-Outbound-Node: aer-l-core-04.cisco.com
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 06:52:42 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134165
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134169
 Content-Type: text/plain; charset="utf-8"
 
 From: Devansh Patel <devanshp@cisco.com>
 
-Backport the HDF Group fix in [1] for the CVE documented in [2].
+Backport the HDF Group fix in [1] for the CVEs documented in [2] and
+[3].
 
-Verify the expected child level when iterating a cached B-tree
-node. Carry the expected-level plumbing needed by 1.14.4-3.
+Keep the Scale-Offset and SZIP fixes together and bound their
+reads by the valid stored chunk length. Carry the Scale-Offset
+payload guards and error propagation required by 1.14.4-3.
+The SZIP fix also protects builds that enable this option.
 
-Initialize the expected level in the debug and verifier cache callers.
-The level field and sentinel come from CVE-2025-6857.patch.
-
-[1] https://github.com/HDFGroup/hdf5/commit/5933130b610c7bd6e66fe93c2798b97e3f3188c8
-[2] https://www.cve.org/CVERecord?id=CVE-2026-120689
-[3] https://github.com/HDFGroup/hdf5/commit/5bdd379a645c1a372ab0bd2e208a1cf960f25acc
+[1] https://github.com/HDFGroup/hdf5/commit/cdb13c4de9c7edbbae180f384e2e610a3b3cf185
+[2] https://www.cve.org/CVERecord?id=CVE-2026-120754
+[3] https://www.cve.org/CVERecord?id=CVE-2026-120755
+[4] https://github.com/HDFGroup/hdf5/commit/7e2c2967e705b27dd0688c833881e484891da39a
+[5] https://github.com/HDFGroup/hdf5/commit/400de1dc95dbf4819f52be6d8743d124420dfe91
+[6] https://github.com/HDFGroup/hdf5/commit/3e59d7d223fde5b60e5bc193384bdffa9c9eadb0
 
 Signed-off-by: Devansh Patel <devanshp@cisco.com>
 ---
- .../hdf5/files/CVE-2026-120689.patch          | 136 ++++++++++++++++++
+ .../CVE-2026-120754_CVE-2026-120755.patch     | 266 ++++++++++++++++++
  meta-oe/recipes-support/hdf5/hdf5_1.14.4-3.bb |   1 +
- 2 files changed, 137 insertions(+)
- create mode 100644 meta-oe/recipes-support/hdf5/files/CVE-2026-120689.patch
+ 2 files changed, 267 insertions(+)
+ create mode 100644 meta-oe/recipes-support/hdf5/files/CVE-2026-120754_CVE-2026-120755.patch
 
-diff --git a/meta-oe/recipes-support/hdf5/files/CVE-2026-120689.patch b/meta-oe/recipes-support/hdf5/files/CVE-2026-120689.patch
+diff --git a/meta-oe/recipes-support/hdf5/files/CVE-2026-120754_CVE-2026-120755.patch b/meta-oe/recipes-support/hdf5/files/CVE-2026-120754_CVE-2026-120755.patch
 new file mode 100644
-index 0000000..eec1d54
+index 0000000..2878056
 --- /dev/null
-+++ b/meta-oe/recipes-support/hdf5/files/CVE-2026-120689.patch
-@@ -0,0 +1,136 @@
-+From 679f4455fb429dec38b9dbe794da7e84c7d85b18 Mon Sep 17 00:00:00 2001
-+From: PGZXB <420254146@qq.com>
-+Date: Fri, 9 Oct 2026 02:52:55 +0800
-+Subject: [PATCH] Fix StackOverflow when calling `H5Gget_info` (#6685)
++++ b/meta-oe/recipes-support/hdf5/files/CVE-2026-120754_CVE-2026-120755.patch
+@@ -0,0 +1,266 @@
++From c18a6807a56dc774202746a4806dea0ee3f3ad71 Mon Sep 17 00:00:00 2001
++From: Matt L <124107509+mattjala@users.noreply.github.com>
++Date: Wed, 21 Oct 2026 13:52:39 -0500
++Subject: [PATCH] Bound filter header reads to the stored chunk length (#6585)
 +
-+Verify B-tree node level when an expected level value is provided
++* bound scaleoffset and fletcher32 reads to the chunk buffer
 +
-+CVE: CVE-2026-120689
-+Upstream-Status: Backport [https://github.com/HDFGroup/hdf5/commit/5933130b610c7bd6e66fe93c2798b97e3f3188c8]
++* Bound filter header reads to the stored chunk length
++
++This PR is an expansion of #6579.
++
++The scaleoffset bounds checks measured against *buf_size, the size of the
++chunk buffer, rather than nbytes, the number of bytes the pipeline read from
++the file. H5D__chunk_lock() sizes a filtered chunk buffer to MAX(stored size,
++unfiltered size) so filters have room to expand into, and fills only the
++stored bytes, so the buffer is routinely longer than the data in it. A
++truncated chunk therefore passed the header check and decompressed out of the
++uninitialized remainder of the allocation, returning unrelated heap contents
++as dataset data. Because the reads stay inside the allocation, the address
++sanitizer does not see them.
++
++This PR switches every read-side check in H5Z__filter_scaleoffset()
++to bound against nbytes and pass the stored length to
++H5Z__scaleoffset_decompress().
++
++Similar short-chunk checks are added to szip and fletcher32.
++
++The direct chunk test has been extended to cover a chunk whose unfiltered size is
++larger than the bytes stored for it, and to cover szip.
++
++* Correct potential invalid pointer usage
++
++* update CHANGELOG
++
++* Update CHANGELOG comment
++
++* Guard scaleoffset output size against multiplication overflow
++
++---------
++
++CVE: CVE-2026-120754 CVE-2026-120755
++Upstream-Status: Backport [https://github.com/HDFGroup/hdf5/commit/cdb13c4de9c7edbbae180f384e2e610a3b3cf185]
 +
 +Backport Changes:
-+- The primary fix fails to compile because exp_level is undeclared.
-+  Folded the iterator plumbing and cache-level checks from upstream
-+  5bdd379a645c1a372ab0bd2e208a1cf960f25acc. The expected-level field and
-+  sentinel come from CVE-2025-6857.patch.
-+- Omitted release_docs/CHANGELOG.md.
-+- Initialize the expected level in the debug and verifier cache callers.
-+  Pass the known level for queued child nodes.
++- Folded header and payload bounds and the output-size overflow guard
++  from
++  7e2c2967e705b27dd0688c833881e484891da39a. The primary fix by itself
++  leaves Scale-Offset payload decode using the allocated capacity.
++- Folded Scale-Offset passthrough from
++  400de1dc95dbf4819f52be6d8743d124420dfe91 so the next filter receives
++  the valid byte count.
++- Folded the error-return lines from
++  3e59d7d223fde5b60e5bc193384bdffa9c9eadb0 so this version propagates
++  detected short reads. The existing precision guard excludes the
++  full-precision copy path covered by the upstream change.
++- Omit the upstream direct-chunk regression test in test/direct_chunk.c
++  and the changelog update. Backport the production filter changes.
 +
++Co-authored-by: Nayyar <nayyar@bugqore.com>
++Co-authored-by: Larry Knox <lrknox@hdfgroup.org>
 +Signed-off-by: Devansh Patel <devanshp@cisco.com>
 +---
-+ src/H5B.c      | 25 ++++++++++++++++++++-----
-+ src/H5Bcache.c |  5 +++++
-+ src/H5Bdbg.c   |  3 +++
-+ 3 files changed, 28 insertions(+), 5 deletions(-)
++ src/H5Zfletcher32.c  | 13 +++++++------
++ src/H5Zscaleoffset.c | 41 +++++++++++++++++++++++++++--------------
++ src/H5Zszip.c        | 18 ++++++++++++++----
++ 3 files changed, 48 insertions(+), 24 deletions(-)
 +
-+diff --git a/src/H5B.c b/src/H5B.c
-+index 4efa679..50971be 100644
-+--- a/src/H5B.c
-++++ b/src/H5B.c
-+@@ -1104,7 +1104,8 @@ done:
-+  *-------------------------------------------------------------------------
-+  */
-+ static herr_t
-+-H5B__iterate_helper(H5F_t *f, const H5B_class_t *type, haddr_t addr, H5B_operator_t op, void *udata)
-++H5B__iterate_helper(H5F_t *f, const H5B_class_t *type, haddr_t addr, int exp_level, H5B_operator_t op,
-++                    void *udata)
-+ {
-+     H5B_t         *bt = NULL;                /* Pointer to current B-tree node */
-+     H5UC_t        *rc_shared;                /* Ref-counted shared info */
-+@@ -1134,14 +1135,28 @@ H5B__iterate_helper(H5F_t *f, const H5B_class_t *type, haddr_t addr, H5B_operato
-+     cache_udata.f         = f;
-+     cache_udata.type      = type;
-+     cache_udata.rc_shared = rc_shared;
-+-    cache_udata.exp_level = H5B_UNKNOWN_NODELEVEL;
-++    cache_udata.exp_level = exp_level;
-+     if (NULL == (bt = (H5B_t *)H5AC_protect(f, H5AC_BT, addr, &cache_udata, H5AC__READ_ONLY_FLAG)))
-+         HGOTO_ERROR(H5E_BTREE, H5E_CANTPROTECT, H5_ITER_ERROR, "unable to load B-tree node");
++diff --git a/src/H5Zfletcher32.c b/src/H5Zfletcher32.c
++index 3eaa0e0..c80fe5a 100644
++--- a/src/H5Zfletcher32.c
+++++ b/src/H5Zfletcher32.c
++@@ -62,13 +62,14 @@ H5Z__filter_fletcher32(unsigned flags, size_t H5_ATTR_UNUSED cd_nelmts,
++     assert(sizeof(uint32_t) >= 4);
 + 
-++    /* Check for a corrupted B-tree node.  If the caller has told us what
-++     * level to expect, verify that the node we just protected actually has
-++     * that level.  This check must be performed here rather than relying
-++     * solely on the equivalent check in H5B__cache_deserialize, because
-++     * that deserialize callback only runs when a node is first loaded into
-++     * the metadata cache.  A corrupted B-tree whose child pointer revisits
-++     * a node that is already cached (e.g. a node that points to itself)
-++     * bypasses the deserialize callback entirely, so without this check the
-++     * recursion below would never terminate and would overflow the stack.
-++     */
-++    if (exp_level != H5B_UNKNOWN_NODELEVEL && bt->level != (unsigned)exp_level)
-++        HGOTO_ERROR(H5E_BTREE, H5E_BADVALUE, H5_ITER_ERROR,
-++                    "B-tree node level is not as expected, possibly corrupted");
++     if (flags & H5Z_FLAG_REVERSE) { /* Read */
++-        /* A Fletcher32-filtered buffer must contain at least the trailing
++-         * checksum.  Reject anything smaller to avoid a size_t underflow
++-         * when computing the data length.
+++        /* The checksum is stored at the end of the chunk, so anything shorter
+++         * than the checksum itself makes the length arithmetic below wrap.  A
+++         * chunk of exactly FLETCHER_LEN bytes holds no data and would return a
+++         * filtered size of zero, which the pipeline reports as a filter failure,
+++         * so reject it here where the reason can be stated.
++          */
++-        if (nbytes < FLETCHER_LEN)
++-            HGOTO_ERROR(H5E_STORAGE, H5E_OVERFLOW, 0,
++-                        "fletcher32 filter input buffer too small to contain checksum");
+++        if (nbytes <= FLETCHER_LEN)
+++            HGOTO_ERROR(H5E_ARGS, H5E_BADVALUE, 0, "buffer too short");
++ 
++         /* Do checksum if it's enabled for read; otherwise skip it
++          * to save performance. */
++diff --git a/src/H5Zscaleoffset.c b/src/H5Zscaleoffset.c
++index 8355b13..fec09e9 100644
++--- a/src/H5Zscaleoffset.c
+++++ b/src/H5Zscaleoffset.c
++@@ -1185,10 +1185,8 @@ H5Z__filter_scaleoffset(unsigned flags, size_t cd_nelmts, const unsigned cd_valu
++             HGOTO_ERROR(H5E_ARGS, H5E_BADVALUE, 0, "minimum number of bits exceeds maximum");
++ 
++         /* no need to process data */
++-        if (scale_factor == (int)(cd_values[H5Z_SCALEOFFSET_PARM_SIZE] * 8)) {
++-            ret_value = *buf_size;
++-            goto done;
++-        }
+++        if (scale_factor == (int)(cd_values[H5Z_SCALEOFFSET_PARM_SIZE] * 8))
+++            HGOTO_DONE(nbytes);
++         minbits = (uint32_t)scale_factor;
++     }
++ 
++@@ -1205,10 +1203,18 @@ H5Z__filter_scaleoffset(unsigned flags, size_t cd_nelmts, const unsigned cd_valu
++         unsigned long long minval_mask  = 0;
++         unsigned           minval_size  = 0;
++ 
++-        minbits = 0;
++-        if (H5_IS_BUFFER_OVERFLOW((unsigned char *)*buf, 5, (unsigned char *)*buf + *buf_size - 1))
+++        /* Bound every read below by nbytes rather than *buf_size.  The caller may
+++         * provide a buffer larger than the data it holds, so restrict the read
+++         * to the valid nbytes.
+++         */
+++        /* The minbits and minval-size fields are the first five bytes of the
+++         * stream, so validate that length before deriving an end-of-buffer
+++         * pointer from nbytes
+++         */
+++        if (nbytes < 5)
++             HGOTO_ERROR(H5E_ARGS, H5E_BADVALUE, 0, "buffer too short");
++ 
+++        minbits = 0;
++         for (i = 0; i < 4; i++) {
++             minbits_mask = ((unsigned char *)*buf)[i];
++             minbits_mask <<= i * 8;
++@@ -1224,8 +1230,7 @@ H5Z__filter_scaleoffset(unsigned flags, size_t cd_nelmts, const unsigned cd_valu
++         minval_size = sizeof(unsigned long long) <= ((unsigned char *)*buf)[4] ? sizeof(unsigned long long)
++                                                                                : ((unsigned char *)*buf)[4];
++         minval      = 0;
++-        if (H5_IS_BUFFER_OVERFLOW((unsigned char *)*buf, 5 + minval_size,
++-                                  (unsigned char *)*buf + *buf_size - 1))
+++        if (H5_IS_BUFFER_OVERFLOW((unsigned char *)*buf, 5 + minval_size, (unsigned char *)*buf + nbytes - 1))
++             HGOTO_ERROR(H5E_ARGS, H5E_BADVALUE, 0, "buffer too short");
++         for (i = 0; i < minval_size; i++) {
++             minval_mask = ((unsigned char *)*buf)[5 + i];
++@@ -1236,6 +1241,14 @@ H5Z__filter_scaleoffset(unsigned flags, size_t cd_nelmts, const unsigned cd_valu
++         assert(minbits <= p.size * 8);
++         p.minbits = minbits;
++ 
+++        /* the valid compressed data must at least cover the parameter header */
+++        if (nbytes < buf_offset)
+++            HGOTO_ERROR(H5E_ARGS, H5E_BADVALUE, 0, "chunk does not cover the scale-offset parameter header");
 ++
-+     /* Iterate over node's children */
-+     for (u = 0; u < bt->nchildren && ret_value == H5_ITER_CONT; u++) {
-+         if (bt->level > 0)
-+-            ret_value = H5B__iterate_helper(f, type, bt->child[u], op, udata);
-++            ret_value = H5B__iterate_helper(f, type, bt->child[u], (int)(bt->level - 1), op, udata);
-+         else
-+             ret_value = (*op)(f, H5B_NKEY(bt, shared, u), bt->child[u], H5B_NKEY(bt, shared, u + 1), udata);
-+         if (ret_value < 0)
-+@@ -1182,7 +1197,7 @@ H5B_iterate(H5F_t *f, const H5B_class_t *type, haddr_t addr, H5B_operator_t op,
-+     assert(udata);
+++        /* guard against overflow when computing the output buffer size */
+++        if (p.size != 0 && d_nelmts > SIZE_MAX / p.size)
+++            HGOTO_ERROR(H5E_ARGS, H5E_BADVALUE, 0, "invalid number of data elements");
+++
++         /* calculate size of output buffer after decompression */
++         size_out = d_nelmts * (size_t)p.size;
 + 
-+     /* Iterate over the B-tree records */
-+-    if ((ret_value = H5B__iterate_helper(f, type, addr, op, udata)) < 0)
-++    if ((ret_value = H5B__iterate_helper(f, type, addr, H5B_UNKNOWN_NODELEVEL, op, udata)) < 0)
-+         HERROR(H5E_BTREE, H5E_BADITER, "B-tree iteration failed");
++@@ -1264,7 +1277,7 @@ H5Z__filter_scaleoffset(unsigned flags, size_t cd_nelmts, const unsigned cd_valu
++         /* decompress the buffer if minbits not equal to zero */
++         if (minbits != 0) {
++             if (H5Z__scaleoffset_decompress(outbuf, d_nelmts, (unsigned char *)(*buf) + buf_offset,
++-                                            *buf_size - buf_offset, p))
+++                                            nbytes - buf_offset, p))
++                 HGOTO_ERROR(H5E_PLINE, H5E_BADVALUE, 0, "Scaleoffset decompression failed");
++         }
++         else {
++@@ -1625,7 +1638,7 @@ H5Z__scaleoffset_decompress_one_byte(unsigned char *data, size_t data_offset, un
++     FUNC_ENTER_PACKAGE
 + 
-+     FUNC_LEAVE_NOAPI(ret_value)
-+@@ -1938,7 +1953,7 @@ H5B_get_info(H5F_t *f, const H5B_class_t *type, haddr_t addr, H5B_info_t *bt_inf
-+     /* Iterate over the B-tree records, making any "leaf" callbacks */
-+     /* (Only if operator defined) */
-+     if (op)
-+-        if ((ret_value = H5B__iterate_helper(f, type, addr, op, udata)) < 0)
-++        if ((ret_value = H5B__iterate_helper(f, type, addr, H5B_UNKNOWN_NODELEVEL, op, udata)) < 0)
-+             HERROR(H5E_BTREE, H5E_BADITER, "B-tree iteration failed");
++     if (*j >= buf_size)
++-        HGOTO_ERROR(H5E_PLINE, H5E_BADVALUE, 0, "Buffer too short");
+++        HGOTO_ERROR(H5E_PLINE, H5E_BADVALUE, FAIL, "Buffer too short");
++ 
++     /* initialize value and bits of unsigned char to be copied */
++     val = buffer[*j];
++@@ -1647,7 +1660,7 @@ H5Z__scaleoffset_decompress_one_byte(unsigned char *data, size_t data_offset, un
++         if (bits_to_copy == 0)
++             goto done;
++         else if (*j >= buf_size)
++-            HGOTO_ERROR(H5E_PLINE, H5E_BADVALUE, 0, "Buffer too short");
+++            HGOTO_ERROR(H5E_PLINE, H5E_BADVALUE, FAIL, "Buffer too short");
++ 
++         val = buffer[*j];
++         data[data_offset + k] |= (unsigned char)((unsigned)(val >> (*bits_to_fill - bits_to_copy)) &
++@@ -1681,7 +1694,7 @@ H5Z__scaleoffset_decompress_one_atomic(unsigned char *data, size_t data_offset,
++         for (k = (int)begin_i; k >= 0; k--)
++             if (H5Z__scaleoffset_decompress_one_byte(data, data_offset, (unsigned)k, begin_i, buffer,
++                                                      buf_size, j, bits_to_fill, p, dtype_len))
++-                HGOTO_ERROR(H5E_PLINE, H5E_BADVALUE, 0, "Atomic decompression failed");
+++                HGOTO_ERROR(H5E_PLINE, H5E_BADVALUE, FAIL, "Atomic decompression failed");
++     }
++     else { /* big endian */
++         assert(p.mem_order == H5Z_SCALEOFFSET_ORDER_BE);
++@@ -1691,7 +1704,7 @@ H5Z__scaleoffset_decompress_one_atomic(unsigned char *data, size_t data_offset,
++         for (k = (int)begin_i; k <= (int)(p.size - 1); k++)
++             if (H5Z__scaleoffset_decompress_one_byte(data, data_offset, (unsigned)k, begin_i, buffer,
++                                                      buf_size, j, bits_to_fill, p, dtype_len))
++-                HGOTO_ERROR(H5E_PLINE, H5E_BADVALUE, 0, "Atomic decompression failed");
+++                HGOTO_ERROR(H5E_PLINE, H5E_BADVALUE, FAIL, "Atomic decompression failed");
++     }
 + 
 + done:
-+diff --git a/src/H5Bcache.c b/src/H5Bcache.c
-+index 0079120..af1e194 100644
-+--- a/src/H5Bcache.c
-++++ b/src/H5Bcache.c
-+@@ -170,6 +170,11 @@ H5B__cache_deserialize(const void *_image, size_t len, void *_udata, bool H5_ATT
-+         HGOTO_ERROR(H5E_BTREE, H5E_CANTLOAD, NULL, "incorrect B-tree node type");
-+     bt->level = *image++;
++@@ -1721,7 +1734,7 @@ H5Z__scaleoffset_decompress(unsigned char *data, unsigned d_nelmts, unsigned cha
++     /* decompress */
++     for (i = 0; i < d_nelmts; i++)
++         if (H5Z__scaleoffset_decompress_one_atomic(data, i * p.size, buffer, buf_size, &j, &bits_to_fill, p))
++-            HGOTO_ERROR(H5E_PLINE, H5E_BADVALUE, 0, "Scaleoffset decompression failed");
+++            HGOTO_ERROR(H5E_PLINE, H5E_BADVALUE, FAIL, "Scaleoffset decompression failed");
 + 
-++    /* Check in case of level is corrupted, if expected level is known */
-++    if (udata->exp_level != H5B_UNKNOWN_NODELEVEL)
-++        if (bt->level != (unsigned)udata->exp_level)
-++            HGOTO_ERROR(H5E_BTREE, H5E_BADVALUE, NULL, "level is not as expected, possibly corrupted");
++ done:
++     FUNC_LEAVE_NOAPI(ret_value)
++diff --git a/src/H5Zszip.c b/src/H5Zszip.c
++index f75060e..d893261 100644
++--- a/src/H5Zszip.c
+++++ b/src/H5Zszip.c
++@@ -28,6 +28,9 @@
++ #include "szlib.h"
++ #endif
++ 
+++/* Size of the uncompressed-length header stored in front of the szip stream */
+++#define SZIP_HEADER_LEN 4
 ++
-+     /* Entries used */
-+     if (H5_IS_BUFFER_OVERFLOW(image, 2, p_end))
-+         HGOTO_ERROR(H5E_BTREE, H5E_OVERFLOW, NULL, "ran off end of input buffer while decoding");
-+diff --git a/src/H5Bdbg.c b/src/H5Bdbg.c
-+index 6bbda05..c71098a 100644
-+--- a/src/H5Bdbg.c
-++++ b/src/H5Bdbg.c
-+@@ -76,6 +76,7 @@ H5B_debug(H5F_t *f, haddr_t addr, FILE *stream, int indent, int fwidth, const H5
-+     cache_udata.f         = f;
-+     cache_udata.type      = type;
-+     cache_udata.rc_shared = rc_shared;
-++    cache_udata.exp_level = H5B_UNKNOWN_NODELEVEL;
-+     if (NULL == (bt = (H5B_t *)H5AC_protect(f, H5AC_BT, addr, &cache_udata, H5AC__READ_ONLY_FLAG)))
-+         HGOTO_ERROR(H5E_BTREE, H5E_CANTPROTECT, FAIL, "unable to load B-tree node");
++ /* Local function prototypes */
++ static htri_t H5Z__can_apply_szip(hid_t dcpl_id, hid_t type_id, hid_t space_id);
++ static herr_t H5Z__set_local_szip(hid_t dcpl_id, hid_t type_id, hid_t space_id);
++@@ -284,6 +287,13 @@ H5Z__filter_szip(unsigned flags, size_t cd_nelmts, const unsigned cd_values[], s
++         uint32_t stored_nalloc; /* Number of bytes the compressed block will expand into */
++         size_t   nalloc;        /* Number of bytes the compressed block will expand into */
 + 
-+@@ -163,6 +164,7 @@ H5B__verify_structure(H5F_t *f, haddr_t addr, const H5B_class_t *type, void *uda
-+     cache_udata.f         = f;
-+     cache_udata.type      = type;
-+     cache_udata.rc_shared = rc_shared;
-++    cache_udata.exp_level = H5B_UNKNOWN_NODELEVEL;
+++        /* The uncompressed length is stored in front of the compressed stream, so
+++         * a chunk shorter than that header makes the length arithmetic below wrap.
+++         * A chunk of exactly SZIP_HEADER_LEN bytes holds no compressed data.
+++         */
+++        if (nbytes <= SZIP_HEADER_LEN)
+++            HGOTO_ERROR(H5E_ARGS, H5E_BADVALUE, 0, "buffer too short");
+++
++         /* Get the size of the uncompressed buffer */
++         newbuf = (unsigned char *)(*buf);
++         UINT32DECODE(newbuf, stored_nalloc);
++@@ -295,7 +305,7 @@ H5Z__filter_szip(unsigned flags, size_t cd_nelmts, const unsigned cd_values[], s
 + 
-+     if (NULL == (bt = (H5B_t *)H5AC_protect(f, H5AC_BT, addr, &cache_udata, H5AC__READ_ONLY_FLAG)))
-+         HGOTO_ERROR(H5E_BTREE, H5E_CANTPROTECT, FAIL, "can't protect B-tree node");
-+@@ -188,6 +190,7 @@ H5B__verify_structure(H5F_t *f, haddr_t addr, const H5B_class_t *type, void *uda
-+      * test.
-+      */
-+     while (cur) {
-++        cache_udata.exp_level = (int)cur->level;
-+         if (NULL == (bt = (H5B_t *)H5AC_protect(f, H5AC_BT, cur->addr, &cache_udata, H5AC__READ_ONLY_FLAG)))
-+             HGOTO_ERROR(H5E_BTREE, H5E_CANTPROTECT, FAIL, "can't protect B-tree node");
++         /* Decompress the buffer */
++         size_out = nalloc;
++-        if (SZ_BufftoBuffDecompress(outbuf, &size_out, newbuf, nbytes - 4, &sz_param) != SZ_OK)
+++        if (SZ_BufftoBuffDecompress(outbuf, &size_out, newbuf, nbytes - SZIP_HEADER_LEN, &sz_param) != SZ_OK)
++             HGOTO_ERROR(H5E_RESOURCE, H5E_NOSPACE, 0, "szip_filter: decompression failed");
++         assert(size_out == nalloc);
 + 
-+-- 
-+2.35.6
-+
++@@ -313,7 +323,7 @@ H5Z__filter_szip(unsigned flags, size_t cd_nelmts, const unsigned cd_values[], s
++         unsigned char *dst = NULL; /* Temporary pointer to new output buffer */
++ 
++         /* Allocate space for the compressed buffer & header (assume data won't get bigger) */
++-        if (NULL == (dst = outbuf = (unsigned char *)H5MM_malloc(nbytes + 4)))
+++        if (NULL == (dst = outbuf = (unsigned char *)H5MM_malloc(nbytes + SZIP_HEADER_LEN)))
++             HGOTO_ERROR(H5E_RESOURCE, H5E_NOSPACE, 0, "unable to allocate szip destination buffer");
++ 
++         /* Encode the uncompressed length */
++@@ -332,8 +342,8 @@ H5Z__filter_szip(unsigned flags, size_t cd_nelmts, const unsigned cd_values[], s
++         /* Set return values */
++         *buf      = outbuf;
++         outbuf    = NULL;
++-        *buf_size = nbytes + 4;
++-        ret_value = size_out + 4;
+++        *buf_size = nbytes + SZIP_HEADER_LEN;
+++        ret_value = size_out + SZIP_HEADER_LEN;
++     }
++ 
++ done:
 diff --git a/meta-oe/recipes-support/hdf5/hdf5_1.14.4-3.bb b/meta-oe/recipes-support/hdf5/hdf5_1.14.4-3.bb
-index 90d1aac..e622ec0 100644
+index e622ec0..2aa742a 100644
 --- a/meta-oe/recipes-support/hdf5/hdf5_1.14.4-3.bb
 +++ b/meta-oe/recipes-support/hdf5/hdf5_1.14.4-3.bb
-@@ -38,6 +38,7 @@ SRC_URI = " \
-     file://CVE-2026-19025.patch \
+@@ -39,6 +39,7 @@ SRC_URI = " \
      file://CVE-2026-19026_CVE-2026-19027_CVE-2026-19028.patch \
      file://CVE-2026-19023_CVE-2026-19024.patch \
-+    file://CVE-2026-120689.patch \
+     file://CVE-2026-120689.patch \
++    file://CVE-2026-120754_CVE-2026-120755.patch \
  "
  SRC_URI[sha256sum] = "019ac451d9e1cf89c0482ba2a06f07a46166caf23f60fea5ef3c37724a318e03"
  
