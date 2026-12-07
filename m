@@ -1,108 +1,209 @@
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12818.1796635066973934683
+Received: from aer-iport-4.cisco.com (aer-iport-4.cisco.com [173.38.203.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.13871.1796641957959878239
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 07 Dec 2026 01:17:47 -0800
+ Mon, 07 Dec 2026 03:12:38 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=XtDNlRz/;
- spf=pass (domain: gmail.com, ip: 74.125.82.169, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38692f62b22so6558393eec.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 01:17:46 -0800 (PST)
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=DHX2jzpK;
+ spf=pass (domain: cisco.com, ip: 173.38.203.54, mailfrom: cvirendr@cisco.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796635066; x=1797239866; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=loYHWDKX2mPOChg8vjch+OwqRHY4E9sHQ5eJmFG1gnc=;
-        b=XtDNlRz/U1hjX7caLoBRsy9bvpGYQT7W3n0JQlN/nvOjn2eu5Wl2kwaJzg//vSMl4c
-         BfJzXIyc96FGgPwWEXy1ERwp308iByRfU5Lj30bgVEUahlhMO82c3Q2TBiG+T8QlAgfY
-         RVGPie4x9kBOqcjjDgL7fA+qMrD9AD8Pw5fyNVjSZzds5kaW/Qa3FOQKvOFEXnls9rkJ
-         NylAbSuuGtgEwZ8oI8QiKGeFBMngSMstOGYzLBqp7yinqGgYb+Ls/rdBr9SplE8sfSq9
-         tukkz+rgwGm4AyqSgptA+cA69o42uixawn765/GHd98B+ssSz7veeesO7LpCsOEzXfWh
-         fkrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796635066; x=1797239866;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=loYHWDKX2mPOChg8vjch+OwqRHY4E9sHQ5eJmFG1gnc=;
-        b=zcU+ME+36IQT4MV/ru/YHzPHPdoAmGoGpsTtd4S1fR5tGBoIOfoOXg5MhUfXMzZFtv
-         qRR/WqeP1Thob+OZxTjGM4O01zWhls3DvaXRbb7IPVRFkTkrD9H8nDe55hpCyM2npyd+
-         qsxMBLGHKhY7mCfzy7zrqQs1dZyk46emjjn4Z60WOGu11Xje91v3a8hZXhbi37Wxc4SQ
-         w5q6gPKxCNFFf9YXF1opMID2mbqWSyqUPGlh9g+IolbJoR2KMEx9i3EMPVeIi91PPZP2
-         TTiKwzhfqhksTmKmL/FiWGMKmmga0XcNz8whmtkF7MrwZNVgB1kKA5DXrboG2NQ1iYd8
-         6MkQ==
-X-Forwarded-Encrypted: i=1; AL+hErFFtXiXEaSpR/AePKQFAIcOKTSBCTbTcutv4QDwO3NUztp672jORZhyWreQd1plwFHhzhtd8QyqYk5Jq3XgGq2F4f8=@lists.openembedded.org
-X-Gm-Message-State: AB4q+uFc5LsxBN2SCBZIFVb1TiwewcQrfspyC1+xqNt1HINfYtqyzMbE
-	/44tU+njolKxAZyM6ahuD1f4ERrX6atex/fdJhDFRZ4/BRebLKbELdKTjM5QJM40nQI=
-X-Gm-Gg: AZFdTZfAH9NTy6rfY84U+Zz3f8q1tnV/1kPCWmpedewchXrHwunP4ZHdiG+D+A9lKi8
-	YrTN9sRkRMFu2U1HLS9BFpQNt5MY4Jf2Qgefn+Id5XHjnFM8U+tkQWrRCwwDtGznnEkj1cgBX7H
-	UT68nxRhzz/mcbBbuMpIH5CKNsWX+za0JF4DmpqiEpWhZKSO9X3C8Zs7wSmywyTeZilUOZXCgUq
-	wrfOF3yc2sKNhNRT4IlqAwfguOByhv1hx6qwWRMdZQyaUZtMRfgGHJXHiIL9MR3G2sd1iERDrUS
-	cJOsfBYKQLFwEOgB0y6Hjy6nxN8DFiUXYFERbMDWR8YAuRxDs8/oexNGSjtMTgcarC+YmVXwbrJ
-	GF9yx7Kqdx/H/nHwndiwOvjs+81XgCGk/P4tKzbvIsUFEbppXHZEXerCxINbihxlqtRt1zYkm6D
-	+VwU4VQlM+0sPMWLV/xXit8SXMtDeWA71Ilu1+14fpE3jmakED1fP4EulJYaDrMtjq54MQmz54U
-	Pi3uPK51mBvKUz+HpHmHz/isVDVCQ2X8IPQpB4Lj4oAmXfA8ZBLqfzSB3nmdhjhvD3T7EMssJAH
-	B/FnKE50bY6nMdnrgJLdJOJpVW2DZKJGFYOJ0tuWIIXLkFv3Ft2VBYoWI2Lr8viw+X+9kNGXHfx
-	bs6SeuM9NaGUATVAbx1NGZfuoGQL1cozKtpdmz9+vRojFLgRmEJzw/NuS6iTAFVadagoaSpNlUi
-	8uzZSIYo18WCXwBm+VTnQKt3xrBkTPmYoqOaavQslG6RSm7hXRIbBv45/VOFxoXnWB155wr5bMC
-	I3dFs9P3z4O4N8brnLS2ZvFfAP67VL0RbMrYcSyB8g1vba+R13Cnp0ZfnaxuU1xVXnPiEmDfWoj
-	mVcBog==
-X-Received: by 2002:a05:693c:8310:b0:384:b001:4350 with SMTP id 5a478bee46e88-387521cd479mr10494580eec.24.1796635066245;
-        Mon, 07 Dec 2026 01:17:46 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm41697830eec.8.2026.12.07.01.17.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:17:45 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: Babanpreet Singh <bbnpreetsingh@gmail.com>
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
-	openembedded-devel@lists.openembedded.org
-Subject: Re: [meta-oe][PATCH 7/8] plpgsql-check: add recipe
-Date: Mon,  7 Dec 2026 01:17:44 -0800
-Message-ID: <20261207091744.3768543-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261206184418.7-8-bbnpreetsingh@gmail.com>
-References: <20261206184418.7-1-bbnpreetsingh@gmail.com> <20261206184418.7-8-bbnpreetsingh@gmail.com>
+  d=cisco.com; i=@cisco.com; l=5272; q=dns/txt;
+  s=iport01; t=1796641958; x=1797851558;
+  h=from:to:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=7G1kTxbWgfDXvNHn2f3KezKe7N0EElVErw4SQRFz7lc=;
+  b=DHX2jzpKfsdHK27ww0r22cpz5lRkU8MIxrD/gpPOBX1wQYN1kXIN3e6m
+   ixyjdTE9ENwIXN2xBlAOdF9XhUPLMOeoXtRhANW0SYaafvfgg5STjE0E0
+   qXhHeSUUL/i6JF4gkSnoID00JTiW+XovpwSYYB77FrFNBhOe3J6cSgzpi
+   5PCpqN+AEwQtG9nZJccwWW2Nktpa2lxVWQhZYiqxaF/wz3DLk5OuNeHF2
+   q1q5/Oc+SgojfA7nluyPCZjjnidD2ca7/QhEIibSwbmoAtGS345mrmoA7
+   5+vwtemwxOhLRVoQ29Ndeubxpl14FCdPjWSEWhJTSGVPzmvzN/RuZ4fOA
+   w==;
+X-CSE-ConnectionGUID: g0cNh7gGSAWbpG+JqfmFZQ==
+X-CSE-MsgGUID: KyuwO3/2S/uSiN2EAlWtEQ==
+X-IPAS-Result: =?us-ascii?q?A0BcAgBekxZr/9VK/pBaglmCV3VhQkkDlCmCIYEWimOSN?=
+ =?us-ascii?q?IF+DwEBAQ9EDQQBAYQ/jmwCJjQJDgECBAMCAwEBAQEBAQEBAQEBAQoBAQUBA?=
+ =?us-ascii?q?QECAQcFgQ4Thk8NkBIBLQsBcgMBAlojIYMCAYJ0AgERuU8bN4F5M4EBg2kCA?=
+ =?us-ascii?q?z8BUNszAQsUAYE4hUKIJ10YAYR+Jxt9gRCBFYJ0doEFgVwBAQKIJASDLoFUG?=
+ =?us-ascii?q?AZkjA8CgUiJckiBHgNZLAFVEw0KCwcFgWgDNRIqFW4yHYEjOxeBBxsGBYEcg?=
+ =?us-ascii?q?R6BEoEDW4ErJl4hgQaBdgKCUYIAAgFGQQ4HRVMJJUMSRyQiCBIJARMaLAqBG?=
+ =?us-ascii?q?jU8CSY/FQxnCxoFYQgCDQxyORAwHCQvBRcmPBsHgQwnHRsXDgIoBhUhC4ELG?=
+ =?us-ascii?q?gUHZhgNSBEsNxUZBD5uB5UBGYIjdQYBPRw1ASuCLCKTAwmQJoIhgTWfXIQth?=
+ =?us-ascii?q?HaHL5U7GjOEBIFXpRgLmH2CWYZDhG+BF5U9hGuBaDyBRwsHTSMVO4JnCUoZD?=
+ =?us-ascii?q?445ggOBaIF/ggiCScgLJDUCCQMvAQEHAgcOAwuBaJIAAQE?=
+IronPort-Data: A9a23:XkW8GKOxBiWR8+PvrR3ylsFynXyQoLVcMsEvi/4bfWQNrUorgT1Vn
+ TdKDz2EO6yLZTOgf9x1a9yy8x8Pup/RzdFqTnM5pCpnJ55oRWUpJjg4wmPYZX76whjrFRo/h
+ ykmQoCeap1yFjmM/ErF3oHJ9RFUzbuPSqf3FNnKMyVwQR4MYCo6gHqPocZh6mJTqYb/WVLlV
+ e/a+ZWFZgb/g2Esawr41orawP9RlKWq0N8nlgRWicBj5Df2i3QTBZQDEqC9R1OQapVUBOOzW
+ 9HYx7i/+G7Dlz91Yj9yuu+mGqGiaue60Tmm0hK6aYD76vRxjnBaPpIACRYpQRw/ZwNlMDxG4
+ I4lWZSYEW/FN0BX8QgXe0Ew/ypWZcWq9FJbSJSymZT78qHIT5fj6/o2B2c2YoI3wc9IC3lht
+ t4BJjUjXCnW0opawJrjIgVtrs0uNozveYgYoHwllGufBvc9SpeFSKLPjTNa9G5s2oYUQKqYO
+ JZfM2M0BPjDS0Un1lM/A4w/huquimPXeDxDo1XTrq0yi4TW5FItgeS3aIONEjCMbeZEg1m//
+ SWcxCPkORA8bvG2zQWZ30v504cjmgu+Aur+DoaQ8eZnhlCWzGEfBBAaEFe2v/S9okq/QM5Eb
+ UsM9ywjqKI/+ECmQp/6RRLQnZKflhcRQZ9UVuY98gzIk/CS6AeCDW9CRTlEADA7iPILqfUR/
+ gfht7vU6fZH6dV5lVr1Gm+okA6P
+IronPort-HdrOrdr: A9a23:Ytb1YKtsQ87ZlE52ibp3DJDq7skDRtV00zEX/kB9WHVpm6uj5q
+ KTdZsguyMc5Ax9ZJhCo6HiBEDjexLhHPdOiOF7V4tKNzOIhILHFu1fBPPZowHIKmnZ6vNX07
+ tmfuxVDd39CkU/sOPBiTPIdurJBLK8gceVbSC09QYIcT1X
+X-Talos-CUID: 9a23:/Z1dGmCoZXhHPzz6EyY//2gURc8KSVTixm//YG2hB2NHeoTAHA==
+X-Talos-MUID: =?us-ascii?q?9a23=3Atfk27g75njeTbjCh5jd7h0eyxoxL8rmxLxtKy65?=
+ =?us-ascii?q?BpvKFE3ZdEjOikBmOF9o=3D?=
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-AV: E=Sophos;i="6.29,83,1794873600"; 
+   d="scan'208";a="64942010"
+Received: from aer-l-core-12.cisco.com ([144.254.74.213])
+  by aer-iport-4.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 07 Dec 2026 11:12:35 +0000
+Received: from sjc-ads-22317.cisco.com (sjc-ads-22317.cisco.com [171.70.24.49])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aer-l-core-12.cisco.com (Postfix) with ESMTPS id 8654F18000206
+	for <openembedded-devel@lists.openembedded.org>; Mon,  7 Dec 2026 11:12:35 +0000 (GMT)
+Received: by sjc-ads-22317.cisco.com (Postfix, from userid 1893823)
+	id 24BBECC1288; Mon,  7 Dec 2026 03:12:34 -0800 (PST)
+From: Virendrasinh Chauhan <cvirendr@cisco.com>
+To: openembedded-devel@lists.openembedded.org
+Subject: [meta-oe][wrynose][PATCH] rsyslog: fix CVE-2026-129837
+Date: Mon,  7 Dec 2026 03:12:32 -0800
+Message-ID: <20261207111232.2498049-1-cvirendr@cisco.com>
+X-Mailer: git-send-email 2.53.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-22317.cisco.com [171.70.24.49];TLSv1.3;TLS_AES_256_GCM_SHA384;256
+X-Outbound-SMTP-Client: 171.70.24.49, sjc-ads-22317.cisco.com
+X-Outbound-Node: aer-l-core-12.cisco.com
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 09:17:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134195
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 11:12:45 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134196
 Content-Type: text/plain; charset="utf-8"
 
-Hi Babanpreet,
+This patch applies the upstream fix as referenced in [2], using the
+commit shown in [1]. NVD details for this CVE are in [3].
 
-Thanks for the series. In my CI the plpgsql-check ptest fails one test
-on musl, on both qemux86-64 and qemuarm64 (25 pass, 1 fails):
+[1] https://github.com/rsyslog/rsyslog/commit/59c3657b02ae81426220ec6dd504dff2b395ce6e
+[2] https://github.com/rsyslog/rsyslog/security/advisories/GHSA-5pc2-f2v7-5w5p
+[3] https://nvd.nist.gov/vuln/detail/CVE-2026-129837
 
-  FAIL: plpgsql_check_comment_options
+Signed-off-by: Virendrasinh Chauhan <cvirendr@cisco.com>
+---
+ .../rsyslog/rsyslog/CVE-2026-129837.patch     | 96 +++++++++++++++++++
+ .../rsyslog/rsyslog_8.2512.0.bb               |  1 +
+ 2 files changed, 97 insertions(+)
+ create mode 100644 meta-oe/recipes-extended/rsyslog/rsyslog/CVE-2026-129837.patch
 
-  @@ -1033,9 +1033,9 @@
-   end;
-   $$ language plpgsql;
-   select * from co_check('fx()');
-  -                       co_check
-  --------------------------------------------------------
-  - ERROR: internal error (Numerical result out of range)
-  +                     co_check
-  +--------------------------------------------------
-  + ERROR: internal error (Result not representable)
-   (1 row)
+diff --git a/meta-oe/recipes-extended/rsyslog/rsyslog/CVE-2026-129837.patch b/meta-oe/recipes-extended/rsyslog/rsyslog/CVE-2026-129837.patch
+new file mode 100644
+index 0000000000..657fee432a
+--- /dev/null
++++ b/meta-oe/recipes-extended/rsyslog/rsyslog/CVE-2026-129837.patch
+@@ -0,0 +1,96 @@
++From 59c3657b02ae81426220ec6dd504dff2b395ce6e Mon Sep 17 00:00:00 2001
++From: Rainer Gerhards <rgerhards@adiscon.com>
++Date: Sat, 14 Nov 2026 08:12:38 +0000
++Subject: [PATCH] Fix weekday formatting for low-year timestamps
++
++CVE: CVE-2026-129837
++Upstream-Status: Backport [https://github.com/rsyslog/rsyslog/commit/59c3657b02ae81426220ec6dd504dff2b395ce6e]
++
++Backport Changes:
++- Adapt test registration in tests/Makefile.am to the 8.2512.0
++  ENABLE_DEFAULT_TESTS list after upstream hunks #1 and #2 failed at lines
++  1 and 15; also add the script to EXTRA_DIST so generated source archives
++  include it.
++- Omit the upstream documentation-only runtime/AGENTS.md update.
++- Preserve the target source file's existing final newline; the upstream
++  newline-only change is not needed for this backport.
++
++Signed-off-by: Virendrasinh Chauhan <cvirendr@cisco.com>
++---
++ runtime/datetime.c                  |  1 +
++ tests/Makefile.am                   |  2 +
++ tests/timereported-weekday-range.sh | 36 ++++++++++++++++++++++++++++++++++++
++ 3 files changed, 39 insertions(+)
++
++diff --git a/runtime/datetime.c b/runtime/datetime.c
++index 977e07b..4e985b7 100644
++--- a/runtime/datetime.c
+++++ b/runtime/datetime.c
++@@ -1122,6 +1122,7 @@ int getWeekdayNbr(struct syslogTime *ts) {
++     }
++     wday = ((36525 * g) / 100) + ((306 * f) / 10) + ts->day - 621049;
++     wday %= 7;
+++    if (wday < 0) wday += 7;
++     return wday;
++ }
++ 
++diff --git a/tests/Makefile.am b/tests/Makefile.am
++index 7468586..7a24e9479f687f25b8d5d1bf59c91fb5f34b2a36 100644
++--- a/tests/Makefile.am
+++++ b/tests/Makefile.am
++@@ -178,6 +178,7 @@ TESTS +=  \
++ 	prop-programname.sh \
++ 	prop-programname-with-slashes.sh \
++ 	hostname-with-slash-pmrfc5424.sh \
+++	timereported-weekday-range.sh \
++ 	hostname-with-slash-pmrfc3164.sh \
++ 	hostname-with-slash-dflt-invld.sh \
++ 	func-substring-invld-startpos.sh \
++@@ -3431,2 +3432,3 @@
++ #rscript_LDADD = $(RSRT_LIBS) $(ZLIB_LIBS) $(PTHREADS_LIBS) $(SOL_LIBS)
++ #rscript_LDFLAGS = -export-dynamic
+++EXTRA_DIST += timereported-weekday-range.sh
++diff --git a/tests/timereported-weekday-range.sh b/tests/timereported-weekday-range.sh
++new file mode 100755
++index 0000000..c8a45ef
++--- /dev/null
+++++ b/tests/timereported-weekday-range.sh
++@@ -0,0 +1,36 @@
+++#!/bin/bash
+++# SPDX-License-Identifier: Apache-2.0
+++# Regression for low-year RFC5424 timestamps reaching weekday formatters.
+++# A negative C remainder previously indexed before wdayNames/one_digit and
+++# could crash rsyslogd. Exact formatted output and processing of later valid
+++# messages are the oracle.
+++# shellcheck disable=SC1091,SC2086
+++. ${srcdir:=.}/diag.sh init
+++export NUMMESSAGES=6
+++export QUEUE_EMPTY_CHECK_FUNC=wait_file_lines
+++generate_conf
+++add_conf '
+++template(name="weekday" type="string"
+++         string="%msg%:%timereported:::date-wdayname%/%timereported:::date-wday%\n")
+++:msg, contains, "case:" action(type="omfile" template="weekday"
+++                              file="'$RSYSLOG_OUT_LOG'")
+++'
+++startup
+++injectmsg_literal "<165>1 0001-01-02T00:00:00Z h a - - - case:low2"
+++injectmsg_literal "<165>1 0001-01-06T00:00:00Z h a - - - case:low6"
+++injectmsg_literal "<165>1 0001-01-07T00:00:00Z h a - - - case:low7"
+++injectmsg_literal "<165>1 1970-01-01T00:00:00Z h a - - - case:epoch"
+++injectmsg_literal "<165>1 2026-11-13T00:00:00Z h a - - - case:current"
+++injectmsg_literal "<165>1 2024-02-29T00:00:00Z h a - - - case:leap"
+++shutdown_when_empty
+++wait_shutdown
+++LC_ALL=C sort "$RSYSLOG_OUT_LOG" > "$RSYSLOG_DYNNAME.sorted"
+++mv "$RSYSLOG_DYNNAME.sorted" "$RSYSLOG_OUT_LOG"
+++export EXPECTED="case:current:Fri/5
+++case:epoch:Thu/4
+++case:leap:Thu/4
+++case:low2:Mon/1
+++case:low6:Fri/5
+++case:low7:Sat/6"
+++cmp_exact
+++exit_test
++-- 
++2.39.5
+diff --git a/meta-oe/recipes-extended/rsyslog/rsyslog_8.2512.0.bb b/meta-oe/recipes-extended/rsyslog/rsyslog_8.2512.0.bb
+index 23fa7b7146..75a8657b9c 100644
+--- a/meta-oe/recipes-extended/rsyslog/rsyslog_8.2512.0.bb
++++ b/meta-oe/recipes-extended/rsyslog/rsyslog_8.2512.0.bb
+@@ -29,6 +29,7 @@ SRC_URI = "https://www.rsyslog.com/files/download/rsyslog/${BPN}-${PV}.tar.gz \
+            file://CVE-2026-19654-regression.patch \
+            file://CVE-2026-55556.patch \
+            file://CVE-2026-61548.patch \
++           file://CVE-2026-129837.patch \
+ "
+ 
+ SRC_URI:append:libc-musl = " \
+-- 
+2.53.0
 
-The expected output has glibc's strerror(ERANGE) text; musl returns
-"Result not representable", and the column header and dashes change
-width with it.
-
-pg_regress accepts alternative expected files, so adding
-expected/plpgsql_check_comment_options_1.out with the musl output makes
-the test pass on both. That is best sent to plpgsql_check upstream
-(https://github.com/okbob/plpgsql_check) and carried in the recipe as a
-patch with Upstream-Status: Submitted [<PR URL>] until it is merged.
-
-I have dropped the series from my staging branch for now. Please send
-a v2 of the whole series with this fixed, and I will pick it up again.
-
-Thanks,
--Khem
