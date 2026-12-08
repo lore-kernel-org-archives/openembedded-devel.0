@@ -1,213 +1,144 @@
-Received: from MA0PR01CU012.outbound.protection.outlook.com (MA0PR01CU012.outbound.protection.outlook.com [40.107.57.48])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6220.1796709303980704708
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.7210.1796713167123274447
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 07 Dec 2026 21:55:04 -0800
+ Mon, 07 Dec 2026 22:59:27 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: body hash did not verify" header.i=@bmwtechworks.in header.s=selector1 header.b=FAduNJbQ;
- spf=pass (domain: bmwtechworks.in, ip: 40.107.57.48, mailfrom: upstream_ip-jj@bmwtechworks.in)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=BN4TCvtwnLltcmXABp9OsdxDQpBpwztRCRYN8qTc8USvncANGRsi+91pTp26eghFwz9GkN9KX5A52N7xMy5bnZj26YnwkeuueQtyvnMsP6G11oYsgXwPN2SghmhZqau6u0VElz2PyVgOGkava57M3SKqA2d2C0sU9gkilQtB4NRYTrE5i/Tf59iRgUpWHYeK09GVXTCS2mMqZQtCRNtG07ih4SwSFgyY++3HSl3rHC6qp3l3ORMSrj8BBGqCa8ZNWFuTUSq7YfKa8IkVhASmadUOyKRuCkg0Dox1tD6HbKZeMEUtXp4dv/LXYY3AkYOW67vNy2tt6fVLyiymqHBErw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ODBWnwMM/Jsu7vdPjrhpqFLlwDrwvJVUWPDvx69JhSI=;
- b=GgyIeZ9T7sPJXNvekN230BXq+CqK2Q6ZzmmIcMzz+7pwtbk2HAKwf8X96hmdos8tDALy0MIUE/aUx2pMvrNrkEQcq+TQPsMLDY8ZdqcyariEZN/Q5HhqjTuL8RzrTTXBGFacqNn8rt69K5353ObmM6OcxYUUy8vO5WoEc0L4F3vkJU+XDIS6pMhrlZUTZv349sgwcTwHk1RwSvbiNroqTfRNVS0BNaa9EexphLv6oetCHidZJiAcFtl5bLm3ZsLM8CfQjlP1dg393So+hdtdXQ2gm8MxPp0LU8qLuziGkypp+cLTdK3uPgaPDhSF+Kb9Jb2vlVS0UaD/yEOAR52X9g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bmwtechworks.in; dmarc=pass action=none
- header.from=bmwtechworks.in; dkim=pass header.d=bmwtechworks.in; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bmwtechworks.in;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ODBWnwMM/Jsu7vdPjrhpqFLlwDrwvJVUWPDvx69JhSI=;
- b=FAduNJbQTTb2rE6+Gcwykc3/OtCpdCZkTNSqfDPRKn8t3TS4HgmFohKL5AHz5HwNQz6Q74raYQ7B7NKreXYdg4diMFsQarMS1hWXv+tOB1ZE/IQxb/HPeeoOHsMTJx74ZMNrruhqifO/fKci4a8JTtGMqJGxNZRj0J8dHl+Tn2bIMi28xpqzhMvFWeaB/QXhn1eszV4hnQZkeIDA0D+J6RrdY25FK/L740uEilCW83nmjhLxyil8UrsPqEs/x35zwbofGlkzdC03B2SBSELtobwgMT5vuZvpZJ2swHxkpsdqr2eHRF1LCurZu8PYtuNw0bMypFpOwSO9Z2kbl2L1JQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bmwtechworks.in;
-Received: from PN4P287MB5052.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:308::12)
- by PN5P287MB134029.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:351::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 05:54:57 +0000
-Received: from PN4P287MB5052.INDP287.PROD.OUTLOOK.COM
- ([fe80::fe2f:5529:1a86:4f36]) by PN4P287MB5052.INDP287.PROD.OUTLOOK.COM
- ([fe80::fe2f:5529:1a86:4f36%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 05:54:57 +0000
-From: Jackson James <UpStream_IP-JJ@bmwtechworks.in>
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=JESWfUVY;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=SaAHVHJw;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.168.131, mailfrom: anuj.mittal@oss.qualcomm.com)
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B867rFF344763
+	for <openembedded-devel@lists.openembedded.org>; Tue, 8 Dec 2026 06:59:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=xaEiBMIrZFb
+	HE2TpRcNgKJ3EdPvd1RCod4YOm2rt2Jk=; b=JESWfUVY38eSGKBWDv+LwjqVjwR
+	LND50ofLYNJQVt+Yd+AFoNF+LcKtUNEQ+1N9a+rR/rnYHmGXLvE+4rRgY6AKkSH+
+	C1LTIxkyDRcKcdbeLwcuLDp34YrHeLojP7wyuqb4abojkjbKBNbbvWmNrZnZwsi0
+	np0sM9s2EAUegEvLxpKn4QVF78YBgUzWEH6sy3MJBkt6kKDTGC2UiJMLbLm8WGvC
+	ffDqb/AvqwtbD2OuTc+fAiXTnjypLUiVSE1ezzW1ZUlpSIcCL/CLkHzbDEu7OvlD
+	jDJJ9FIFYxuujq/yc5EJL7PNQ7sIDN45U2snsAGFhpBhOj6Y0Ev1ijNcMCQ==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jduf44ggm-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <openembedded-devel@lists.openembedded.org>; Tue, 08 Dec 2026 06:59:26 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5e0a8cdso3984411c88.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 07 Dec 2026 22:59:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796713166; x=1797317966; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xaEiBMIrZFbHE2TpRcNgKJ3EdPvd1RCod4YOm2rt2Jk=;
+        b=SaAHVHJwq9K9RMopPesisLPMfWbWfzAjQKfdDNc4EnY7qU4nMLbEMvGNQlyBj+5V2p
+         ap0z3slFtHJ1QRynTP6rWi78fjyNJmGGa/mzfaWldFiFZPVzjkWVxFXIuuBkZfVfFC6T
+         3QOu3r1luQOxFERpnOURqywM6iVXW/UNqmWYIa1/OXlLDVa3GVy3om7FSR+WRH/qHykc
+         OPptaYSYPkd8uqnPdDaekDLtG18g+NkosifYWkc1EyzTDk/SfmyR2YXgsQVUk0WnmJ+0
+         wns7ywXBWyZk2jqFQz1PgB8X1R+58z8oRreeoIGbhyFtsCWcXlbPv/Owlz5h2wmu8U6Y
+         GPBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796713166; x=1797317966;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=xaEiBMIrZFbHE2TpRcNgKJ3EdPvd1RCod4YOm2rt2Jk=;
+        b=sAAs0AyY/D4XgA0NgG2UHjTnx1YhEHCInpMtgKIhXMAO7To2rxMRYDaJqpxoHGqxzl
+         cFTJudZ9FOsmMP7GdDiyzN4lxuU8/Ouxc6o9jtPPWg3S8uIXZ+FkQHFeYYulcdHVkxSg
+         FuOOz3n1uuUzo6nBGbCs0/8BDwRpQ+Bs1AxrUEvSLs+O+FDXH5RIHZuNJH8yjpbEi6ef
+         /68PDehIUnF4YQyhwhV09r1/VvJpBQzKC+STNSnlxH/Q6Z9JFzvVvJBhfxOxD2z0g4UN
+         2aNcg1ozC46eo+WfbCg3B5aivgcXXu7WTENNdQItEg2QNdz/xM+idLDFGWttzNEoAUtA
+         HaUA==
+X-Gm-Message-State: APuU4Z8lZSSpfFgwIhUe6uAfqJKWwgnMRVeBhJiWXC5fuM1qwpDLuAem
+	zpyQ7u5pUgWcVj0xvfWhi7wpMnZsXuS+1MMpwVHwykW48peSlRg8aO4Z08Bxw66+vn3T9yrAbK5
+	M4TkK+m/q9+GoAcm8ZiG8Cur17Cv3s2uyJvB0efatTb3L2c+8CYj+NYwwR+aMzGh3bYuqxBnBY7
+	wfEUqQeO+d+BCCPMqGDfIdJA==
+X-Gm-Gg: AZFdTZcy7NBW2UJrymgfxeBmwfjKxmpft6g+beaH942Lk8/2txO3R2JCqLGer4P7f+r
+	UKJ1GQykT0kzP3Tx0bOwEEoCmzjFNTkqncVJAxEC8WyNYOdc6D03BpT9BFg1DXibW2osSpy8Kxy
+	UlxFcld7m3Eg3tYs1z8GVYLsgxPy57NKXu2KfpQ92a34WLGf13+D3NkdQaaygTDuqrbkUWYqqAR
+	XYYj9lHhseEbWIQqDVxiBp+JVY6nyQEl2eDwrjzpriRmOSiih9CqzbVybEXafjlbmipjDJ2Ziil
+	2URvwHPUHxzF+JFYhW1zIQqIioOKTEaKhIZ1gRKe1sGciRN9bGqlC7mwK7xBGJNSy+nbikHdBQ4
+	sloVeoMWQhPaYwsUFPksf1GojHVfBBMfypkxfHb+5HPuSX56ocmaL09R43ochUgU6+Q9GBxlWwr
+	79bUSj
+X-Received: by 2002:a05:7022:b19c:20b0:191:444:425 with SMTP id a92af1059eb24-1b5d705ed06mr12466357c88.2.1796713165829;
+        Mon, 07 Dec 2026 22:59:25 -0800 (PST)
+X-Received: by 2002:a05:7022:b19c:20b0:191:444:425 with SMTP id a92af1059eb24-1b5d705ed06mr12466337c88.2.1796713165306;
+        Mon, 07 Dec 2026 22:59:25 -0800 (PST)
+Received: from hu-anujmitt-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d643dbd2sm42483998c88.6.2026.12.07.22.59.24
+        for <openembedded-devel@lists.openembedded.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 22:59:25 -0800 (PST)
+From: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-CC: Jackson James <Jackson.James@bmwtechworks.in>
-Subject: [meta-webserver][scarthgap][PATCH 2/2] nginx: fix CVE-2026-118899
-Date: Tue,  8 Dec 2026 11:26:42 +0530
-Message-ID: <20261208055642.2032639-2-UpStream_IP-JJ@bmwtechworks.in>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261208055642.2032639-1-UpStream_IP-JJ@bmwtechworks.in>
-References: <20261208055642.2032639-1-UpStream_IP-JJ@bmwtechworks.in>
-X-ClientProxiedBy: MA5P287CA0165.INDP287.PROD.OUTLOOK.COM
- (2603:1096:a01:1ba::7) To PN4P287MB5052.INDP287.PROD.OUTLOOK.COM
- (2603:1096:c01:308::12)
-Return-Path: UpStream_IP-JJ@bmwtechworks.in
+Subject: [oe][scarthgap][meta-gnome][PATCH 5/9] libgtop: upgrade 2.41.3 -> 2.41.4
+Date: Tue,  8 Dec 2026 12:29:08 +0530
+Message-ID: <20261208065913.3464820-5-anuj.mittal@oss.qualcomm.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261208065913.3464820-1-anuj.mittal@oss.qualcomm.com>
+References: <20261208065913.3464820-1-anuj.mittal@oss.qualcomm.com>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PN4P287MB5052:EE_|PN5P287MB134029:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7199faaa-14bb-4bb7-c9a3-08df54efc9c3
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|52116014|376014|55112099003|38350700014|10067099003|56012099006|260925021311599003|261102123227099003|260925021911599003|260925022911599003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003|261021123027099003|261009223027099003|22082099003|18002099003|11063799006|13003099007;
-X-Microsoft-Antispam-Message-Info: duCrsP+1PEjikqMd/9p835CiNoHc65jbFewrZgx39OE6cpYd5bzKy0ooZyY7WByM6Z7jSsIG/+eXJtkQ/nefbsMlD3tDtFJXiA2eTUK1uQKyEZige4b/YWrPrC+AjKtqYSKIUfc1Ift5VyvxgRAl9OsrWARMoifA2O0nGDkjfJCO3rv3QOKfpEfJmUqOKraoIak0a+BEgDbhTClABnNSetWzmaZzs6k0KsWKCdJFKg3ev1ZA7k6eMcNl+u/CxAo1lD8S8xO4+oLVUx4K0oQu4KWlrzk6+WMXExVDob/3EZYs9+ivxtmVqw3D9OFUf8G2LzynwFZS0LOSL/X2Gyp4lRuWCE/byOaJHNyAN7cpC+Q2nnpBbKuag+jBowRDJF4T4/S2ktteWcnLzogxRnyslb3ucibduXv5rhOzxsI/cYPcNW+lnzZN0VPlywmi4Y0TG8DffoEmgTPLVF0HYfTW00Fb3v+dp0Zdlv3ikDkhQmx/GNMU8LJ1BHDLdfu2oVhMTs7wdDyYDPGSC7g6gtZt6efCdHbJg6Rbuq/tnTzrHBDCiigQ5oaHsnzHOgCCmQVcmmDXZhpdHJaVGVn/ngoTc2qoZjbqqV6UVH0Ei1BLWjQpIMM88MHk4A60cNZ4vmXmnGsIicum4lNJYY6bTwHn32zgVrM18YPeSp0/XTcDxLg=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PN4P287MB5052.INDP287.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(52116014)(376014)(55112099003)(38350700014)(10067099003)(56012099006)(260925021311599003)(261102123227099003)(260925021911599003)(260925022911599003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003)(261021123027099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(13003099007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?GWyMJBq08Xz2Z4HbkdorEf1/acpb/R7U7vOPr/Ntv+r0slA0ZU4RtTQP1GiF?=
- =?us-ascii?Q?pZDTbDNLmka6mrvBtaALT+h7CiSjMZ/ePyDO9JwEMvKEC+sXyp2Kw7eU5eMa?=
- =?us-ascii?Q?oPfoWX114uBReZbedUzkbdiuLJFR/Znu54FNcGktVq5DmavApYqmypv7wazd?=
- =?us-ascii?Q?BoFY/EuDIvqsKL07NPTRCrl1Zxnr5Y8m1X2RiTvqDgFzr1lwic5qDeih9tr+?=
- =?us-ascii?Q?5tRkr3W9uALqB6hE5iQkO8vhwLNfClWioNTj6edZWuh2qms+4wTsG6yOZF99?=
- =?us-ascii?Q?DWf7H2Oap4gcZF1QdV9btJJPRtNFXOyue3hCKGMs3s2Z27HWYAQmhxonwA53?=
- =?us-ascii?Q?tBlWLAwQYCiJfSM7tEiKhx2kzTz8p88dfJ/lZjNsHgU5jbS8Lb/4TLOgnkXv?=
- =?us-ascii?Q?NCDAEXQeFcGcsLhue8RkpDNBmL4nVNDv8voR8iQy7VKaMk/0PeXYbkM3tXTJ?=
- =?us-ascii?Q?y7K0cm4SfzpbUL6ze/bMMsHOpB5Lyp5tIFU35BCyqL2XzL6aI6d4gBKjnJ8R?=
- =?us-ascii?Q?3IJ2NSfhccjsQgnwASjwTKyLndVvBgt+hqeD6pfk2VKx3QjMefZ1Nmpis0vT?=
- =?us-ascii?Q?320Zw7A9CJkQqZUGhg85xQNJ37Sz2ev1/LYfdemKFTvYsYChPrgRBugmOe7C?=
- =?us-ascii?Q?cP23D6Q4fH0IA2hrgCG+DPFlFTmV1vHxq6zjMk8dHQ2FYpsR0OiMRQaCFmuv?=
- =?us-ascii?Q?/Mcv0MdmMjokEIJROzdrepbcIjCVZLOBeTEhvOGdKETsP0dJT1CuPg+k34cp?=
- =?us-ascii?Q?k0naX5ZQ+gMF5ez7tTjEUXivB6Vf5kzLmsnWD/W+c+rQA0ACQsMxWk2ubhLg?=
- =?us-ascii?Q?7pyfD/ZK7mhszgEyk6UvwHfqSsXWmpyK3bkoaWVT6eUkf5IK/aN1pDYk/vAM?=
- =?us-ascii?Q?qDXtHfR1c2NWz0CmDUC7xPAGMmWbUMFvjjlQyjjzoxE/Df9dEUnvyHn5U8D7?=
- =?us-ascii?Q?Ti19s436ZWaCpIuAzRvGAbHJLZsL/eA+GIQpulnj6hybKA7va1s9s85ELZvU?=
- =?us-ascii?Q?vARA4PtUGuFHF1rjl/NOh5PbSprAlNl6STo0RvyQaNye2nx/FhDzlVq9GL33?=
- =?us-ascii?Q?V3TYcB6I7VCf9F+nnqBWZBbw9n89Ts5igqOyZ/ATZzATcwpY1MlbFRRGeaZz?=
- =?us-ascii?Q?I6dTADd1OpAWAlR0Yvdv7Bn4SBkMa8Mo5x0xmQN5Y5eeuAdE3FJm0UzSUrs1?=
- =?us-ascii?Q?mpWWO3cIAOLgWZ31D7mQB0PDH0605naCITRTX/62UgYZ1jQ4htA8uKFypGLF?=
- =?us-ascii?Q?2BVRw9QIEHGWQip+rcA0iQTzibbbSf22iJadDANZqdK8qdkVvuQuXJwEFW0V?=
- =?us-ascii?Q?V7NCJXgpwVWwk9VIoxTgkVF7MRJ88CXRVR2/wTd6dJGaC9KqZXUJRqinEbG6?=
- =?us-ascii?Q?PSnyrQfB+6eWczD60YPrv61+8xXo+DpmEZ9V1xVDVlcHglcq2SKoYRGd2Jbf?=
- =?us-ascii?Q?rP5Tv0Gl5wCAret0KQzvPpgzu9ju4L2TwlvusLaeN28TFEixBt4wMWGkGSh+?=
- =?us-ascii?Q?N7/E70p6g/9BbIY5BJyCZE5LqQ+ld0hx9E/fLvzVgqD+ZoLCfnYGQ/azDgGH?=
- =?us-ascii?Q?uMKl1IkZrPdgS8Tgqrw4SA/OuEf8LNCg8OwHFu8Uo6SXwhWA2hbnYhuRQwW7?=
- =?us-ascii?Q?jyNt3N8twKdEL7qqj3dciqxKQhopgUDjyS7rknnVMo+NJQPu/FN2yI/Z4M5t?=
- =?us-ascii?Q?3SPgSSQQmqPLJUMfWGdaAFRds2eQwY8h+8iOmODl6bF2giG2SS0pwRLjuDJS?=
- =?us-ascii?Q?C0ZB2yL8X5o6Z0A/3FGOndZbAn8SDgM=3D?=
-X-OriginatorOrg: bmwtechworks.in
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7199faaa-14bb-4bb7-c9a3-08df54efc9c3
-X-MS-Exchange-CrossTenant-AuthSource: PN4P287MB5052.INDP287.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 05:54:56.9639
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 970fa6fd-1031-4cc6-8c56-488f3c61cd05
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 4z1RkOlgv4meeO2aPHh6FKzJUzg0+/4cGZ5uPP+KU9ML6K/IijoBXe9CdADPYLNgL1DY+F8H7/xWmsYelpYlok0xWDd518KHbh0Qg2BWgfI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN5P287MB134029
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: uwuoELy0KlUBD5givCuThPJrAdxMtg0V
+X-Proofpoint-GUID: uwuoELy0KlUBD5givCuThPJrAdxMtg0V
+X-Authority-Analysis: v=2.4 cv=dJszC+Zb c=1 sm=1 tr=0 ts=6b17aace cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
+ a=vaM9gTuQhgYQtFo05CcA:9 a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfXy8w8ApttUpa5
+ DCCcbalBhGe/Q4VoPVohWuahjMaf0uvB9drCc3iMekjIEIuduYLlqOIfw6IbI/ns+/KEOqbmgP6
+ JAUKgLs8Y4BrhHFTT/MwyyhT6oGgtKM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyNSBTYWx0ZWRfXwujVDitCinDy
+ HtxLq1FbSbRLUZhISuLmRdWRQhvRUHwyQWk140xn95YGriR+QpVrjdcH5EpoEeLyIQq0l6qd2eO
+ xeZacPV3OpI2Ou+89QSNpBKq/uENmSvL8fCr0z6eVDnsvZSpOvU2jv22pUM1DxLgB+cjL3icN1W
+ +hHYlaHaOt1bZ8UWau4U8j+xb2HzPNkOlTSyLEn+yc2ZqqKif8+0AiPcK9y9Kb2De0ID1nH7c1r
+ rr9wYQV4rf2ZgN2vQjs/1I0bkzv3SYQGmpbFwEjWll7+8tUqVkQD0IquVdstZhdw7SEUnTZvGtd
+ jzGo8GfVsfQbIZMZE6N10T6r1b6b4mcfaz+yWvzgo2N35U61kJdo4a3NpfUwRsJzC8cuPvPMKjL
+ p5yq/5B0ZXgf0w3asr1FxgY/gmDxcwMVSEYB/Z5tVr98EVa1k6xt6JSxOqGX+F5t5fVkiX/MHKw
+ 2zQ7aXUITimxa5XNcjw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 impostorscore=0 adultscore=0 suspectscore=0 spamscore=0
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 priorityscore=1501
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080025
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 08 Dec 2026 06:06:16 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134211
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 08 Dec 2026 06:59:30 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134216
 Content-Type: text/plain; charset="utf-8"
 
-From: Jackson James <Jackson.James@bmwtechworks.in>
+From: Khem Raj <khem.raj@oss.qualcomm.com>
 
-This patch applies the upstream nginx stable backport for
-CVE-2026-118899. The upstream fix commit is referenced in [1],
-and the public CVE advisory is referenced in [2].
-The individual backported commit links are recorded in the
-embedded patch headers.
+Bug fix release: ensure null termination of a buffer and skip the
+colon when parsing smaps values.
 
-[1] https://github.com/nginx/nginx/commit/1b723277aa556ba4c6e40cc8f0f0b465e=
-29c0a13
-[2] https://ubuntu.com/security/CVE-2026-118899
-
-Signed-off-by: Jackson James <Jackson.James@bmwtechworks.in>
+AI-Generated: Uses Claude Code
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+(cherry picked from commit 5c5d0f8c3a26d7dc95b355e84a07e4af3abb98cf)
+Signed-off-by: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
 ---
- .../nginx/files/CVE-2026-118899.patch         | 43 +++++++++++++++++++
- .../recipes-httpd/nginx/nginx_1.24.0.bb       |  1 +
- .../recipes-httpd/nginx/nginx_1.26.3.bb       |  1 +
- 3 files changed, 45 insertions(+)
- create mode 100644 meta-webserver/recipes-httpd/nginx/files/CVE-2026-11889=
-9.patch
+ .../libgtop/{libgtop_2.41.3.bb => libgtop_2.41.4.bb}            | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-gnome/recipes-gnome/libgtop/{libgtop_2.41.3.bb => libgtop_2.41.4.bb} (80%)
 
-diff --git a/meta-webserver/recipes-httpd/nginx/files/CVE-2026-118899.patch=
- b/meta-webserver/recipes-httpd/nginx/files/CVE-2026-118899.patch
-new file mode 100644
-index 0000000000..1a32e40cad
---- /dev/null
-+++ b/meta-webserver/recipes-httpd/nginx/files/CVE-2026-118899.patch
-@@ -0,0 +1,43 @@
-+From 1b723277aa556ba4c6e40cc8f0f0b465e29c0a13 Mon Sep 17 00:00:00 2001
-+From: Maxim Dounin <mdounin@mdounin.ru>
-+Date: Sat, 30 Mar 2024 05:06:59 +0300
-+Subject: [PATCH] Request body: explicit handling of NGX_AGAIN.
-+
-+Request body reading indirectly uses the "do { c->recv() } while
-+(c->read->ready)" form, which is not really correct, as for example with
-+SSL c->read->ready may be still set when c->recv() returns NGX_AGAIN due
-+to SSL_ERROR_WANT_WRITE (see 7351:2b5528023f6b), and therefore this form
-+might be an infinite loop.
-+
-+Added explicit NGX_AGAIN handling for the sake of correctness.
-+
-+CVE: CVE-2026-118899
-+Upstream-Status: Backport [https://github.com/nginx/nginx/commit/1b723277a=
-a556ba4c6e40cc8f0f0b465e29c0a13]
-+
-+Signed-off-by: Elijah Zupancic <e.zupancic@...>
-+Origin: <https://freenginx.org/hg/nginx/rev/392e8e2fd22a8461e75a67d5d33d85=
-c07974e1e3>
-+Signed-off-by: Jackson James <Jackson.James@bmwtechworks.in>
-+---
-+ src/http/ngx_http_request_body.c | 3 ++-
-+ 1 file changed, 2 insertions(+), 1 deletion(-)
-+diff --git a/src/http/ngx_http_request_body.c b/src/http/ngx_http_request_=
-body.c
-+index 93c69220c5..6e24131518 100644
-+--- a/src/http/ngx_http_request_body.c
-++++ b/src/http/ngx_http_request_body.c
-+@@ -307,6 +307,7 @@ ngx_http_do_read_client_request_body(ngx_http_request_=
-t *r)
-+     c =3D r->connection;
-+     rb =3D r->request_body;
-+     flush =3D 1;
-++    n =3D NGX_AGAIN;
-+
-+     ngx_log_debug0(NGX_LOG_DEBUG_HTTP, c->log, 0,
-+                    "http read client request body");
-+@@ -432,7 +433,7 @@ ngx_http_do_read_client_request_body(ngx_http_request_=
-t *r)
-+             break;
-+         }
-+
-+-        if (!c->read->ready || rb->rest =3D=3D 0) {
-++        if (n =3D=3D NGX_AGAIN || !c->read->ready || rb->rest =3D=3D 0) {
-+
-+             clcf =3D ngx_http_get_module_loc_conf(r, ngx_http_core_module=
-);
-+             ngx_add_timer(c->read, clcf->client_body_timeout);
-diff --git a/meta-webserver/recipes-httpd/nginx/nginx_1.24.0.bb b/meta-webs=
-erver/recipes-httpd/nginx/nginx_1.24.0.bb
-index 4a268b0ba3..b1131786d7 100644
---- a/meta-webserver/recipes-httpd/nginx/nginx_1.24.0.bb
-+++ b/meta-webserver/recipes-httpd/nginx/nginx_1.24.0.bb
-@@ -27,6 +27,7 @@ SRC_URI:append =3D " \
-                   file://CVE-2026-42533-5.patch \
-                   file://CVE-2026-15176.patch \
-                   file://CVE-2026-56434.patch \
-+                  file://CVE-2026-118899.patch \
- "
-=20
- SRC_URI[sha256sum] =3D "77a2541637b92a621e3ee76776c8b7b40cf6d707e69ba53a94=
-0283e30ff2f55d"
-diff --git a/meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb b/meta-webs=
-erver/recipes-httpd/nginx/nginx_1.26.3.bb
-index 2e13f308a1..5e45304c4b 100644
---- a/meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb
-+++ b/meta-webserver/recipes-httpd/nginx/nginx_1.26.3.bb
-@@ -9,6 +9,7 @@ LIC_FILES_CHKSUM =3D "file://LICENSE;md5=3Da6547d7e5628787e=
-e2a9c5a3480eb628"
- SRC_URI:append =3D " \
-     file://CVE-2026-28755.patch \
-     file://CVE-2026-56434.patch \
-+    file://CVE-2026-118899.patch \
- "
-=20
- SRC_URI[sha256sum] =3D "69ee2b237744036e61d24b836668aad3040dda461fe6f570f1=
-787eab570c75aa"
---=20
-2.43.0
+diff --git a/meta-gnome/recipes-gnome/libgtop/libgtop_2.41.3.bb b/meta-gnome/recipes-gnome/libgtop/libgtop_2.41.4.bb
+similarity index 80%
+rename from meta-gnome/recipes-gnome/libgtop/libgtop_2.41.3.bb
+rename to meta-gnome/recipes-gnome/libgtop/libgtop_2.41.4.bb
+index 5587baa0f7..1b5630552c 100644
+--- a/meta-gnome/recipes-gnome/libgtop/libgtop_2.41.3.bb
++++ b/meta-gnome/recipes-gnome/libgtop/libgtop_2.41.4.bb
+@@ -7,6 +7,6 @@ inherit gnomebase lib_package gtk-doc gobject-introspection gettext upstream-ver
+ 
+ ANY_OF_DISTRO_FEATURES = "${GTK3DISTROFEATURES}"
+ 
+-SRC_URI[archive.sha256sum] = "775676df958e2ea2452f7568f28b2ea581063d312773dd5c0b7624c1b9b2da8c"
++SRC_URI[archive.sha256sum] = "d3c18158549218835a00517d9c454a2de825ac7808efe84101a8b7e2a8ab6663"
+ 
+ DEPENDS = "glib-2.0 libxau"
+-- 
+2.55.0
 
