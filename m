@@ -1,486 +1,268 @@
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.8196.1796718288628600640
+Received: from mx0b-0064b401.pphosted.com (mx0b-0064b401.pphosted.com [205.220.178.238])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.9712.1796726106093236779
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 08 Dec 2026 00:24:48 -0800
+ Tue, 08 Dec 2026 02:35:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=k9GpzL6c;
- spf=pass (domain: gmail.com, ip: 209.85.214.175, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f020d0169eso20794915ad.0
-        for <openembedded-devel@lists.openembedded.org>; Tue, 08 Dec 2026 00:24:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796718288; x=1797323088; darn=lists.openembedded.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rvy4ROJ65fP95/3TCq5/NmQhUJOKGhW3dhtK9B4USc4=;
-        b=k9GpzL6cldIKG1J2f2N5lYA36E5h6HFFUR5KpJYUiehStkeDj8aFtM00JKDKcOncN0
-         2Jbt3sCLYeMadAGz/pDu5OqLfM2h9PE2MifTwYnOx72/UPHOlEzzacwIzcwLU/ZRLiWT
-         wm9t+9ENDoH5/cF+NgO5r/1GwlTcNxQ2Q8VvLxmlQ+GV1cmDz9BX1PHgFiZ66U4AJd4b
-         1cl0a6wJ2vGvGX7ywchUZjejIGi1sL/jBp9P7Dr07wqqoyVUPWJDE6Tcsy5D7TuF/HUB
-         VMMrZ91OpWwOBaA98X0Nboo9oIUlnm2eZSZkEK9whBTRK8iaF8wO92TvaDFA3bHeUlgm
-         6G1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796718288; x=1797323088;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rvy4ROJ65fP95/3TCq5/NmQhUJOKGhW3dhtK9B4USc4=;
-        b=Ps7qWK6WJQwc4346swyOHBnbHUwP++33e+c+BbgloF1ZSboFUdVDdIZOJzPpqQ6Fbj
-         Z1T2pK8NqAJZdrR1Z0XbVUc0G8D9z00wcrZF74BXANXm14fG5DEFk9FBShNoUFXMjfnb
-         hEWvLa3uHhi/T0PN73gmrl6ca9//hMZYRcz3gjfWRi3U05PNCnjpMPzWR7Ji2Xe6b3OJ
-         A9xkOaufBfklDPgVqLKipg/bdnP1mz8wYzuSjECCKoV+Gl8WK6+BnA8Z2yi2bpXpIOKA
-         dGQCIlVNZPWyahOwvw0dstuNyHWojffPTwBYg+7RBs8drZqnbd2C26J+w1/sswhRn8C1
-         Fs6A==
-X-Gm-Message-State: AB4q+uH/X22Ke4aYxxQHZTdlGTyVuKt8xXsorg8MbtXU7So9/1FJVnef
-	l7mw+TzivExnvqJmNUWk2iR73H+oU9SpkZg7SaawA3ATlqTnMdXdeyFiUlAGaCm5
-X-Gm-Gg: AZFdTZemfB/JM9OrDnw5K2G0xBxzIO5hL+CjMlf7+wRqtafszWbRf0szOppnx94j8cD
-	I4Q1SOgMU0dj86EniQY4XXFU/PWNLRGJE6ggrDfhMhZZmMmkRnxv1zz+raQPLOPbSvKjaf/8A1Z
-	LpuycIoUyAJwY/J9hJl1mmHISjk+yaRSpKgMUJwJeK5LlYhmoiUTt70W1JCdX8kFQ7i5bi9RQYb
-	fxl1b6IOO3kOoUlVvHUtxcC2p8K3rI+X3lZmZice3FNZHaYcAGIrzbvPULNHp94IfaYFWCwvhgY
-	Juu+tSxXSpF/QnuSFtdDwwDgiLNi8ZWvRO9DSFoUALiGPPwCcBWnWdXh+tX74q7MNPEHpSm7nbj
-	21c1XGCj+V0vnjOu5CjPi5qKzv7IXIT5w3WUuIu57pFUF3WSj2nej+9hlPgp0fSQplotWsgwpB4
-	L0T2ZamX0Rc3Ey4OBLeicdgKx+T6/CgQKyLeXN0osoVr5cJNpAfglgxjCSQScYyPQbz5PPH2C67
-	q5Z77GpTtbD9CXp0GMex9vQ+kEX6dYsFlxU67IGf4CMdjLbIasbLklnPLgx/3H+lVOP2Q59xvgb
-	Be7yMUCBAKhOGw0wmJk8VN2ZN9dpowbU6WVGxjPwDVvs0JuxksvVPMvzzfKq3HtTyfLQUhLuQD/
-	6ldNru5kZ2s0iQ2mMIBi06T0=
-X-Received: by 2002:a17:903:3886:b0:2ed:146c:cbad with SMTP id d9443c01a7336-2f1ba148ca5mr128061855ad.19.1796718287711;
-        Tue, 08 Dec 2026 00:24:47 -0800 (PST)
-Return-Path: <ankur.tyagi85@gmail.com>
-Received: from NVAPF55DW0D-IPD.. ([147.161.217.10])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791a21asm63884215ad.32.2026.12.08.00.24.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 00:24:47 -0800 (PST)
-From: ankur.tyagi85@gmail.com
+ dkim=pass header.i=@windriver.com header.s=PPS06212021 header.b=fnsmnMcB;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: windriver.com, ip: 205.220.178.238, mailfrom: prvs=68021ce63b=harish.sadineni@windriver.com)
+Received: from pps.filterd (m0250811.ppops.net [127.0.0.1])
+	by mx0a-0064b401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B84vT142668883
+	for <openembedded-devel@lists.openembedded.org>; Tue, 8 Dec 2026 10:35:05 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=windriver.com;
+	 h=cc:content-transfer-encoding:content-type:date:from
+	:in-reply-to:message-id:mime-version:references:subject:to; s=
+	PPS06212021; bh=0Pt9eQLcLyRkLmBUoq2R9YsMFj8azRmRzjMwzAdqy9w=; b=
+	fnsmnMcBbOt70St9V7G8L72bDU0UAhGLwuZrZ1BA0VhQmawelgIYL65+51rgcMhR
+	KWl5mUprmFcVC9KRjsVilU5ADeAbLSsrcv6nxJ3fqBhPbBkAG+AA/pf+d9SOpVU6
+	VY1eZVZTaN3K3NsHC17rT9ITL3YZ5j69CJzKRsjdrKLwBSgsdlBzO/paU7HKr2+s
+	fDJOMhR5bv+ZoTplJqQL/bCnCWdfUAxtq2mmc5gvOr/hWruoU2qcQaRe06AyBXTA
+	kOSRGAfYrpx885mFWmnLSQ89IUn5LwYh7WVZvuK55gdIPvHsk2z3xOGfw0FnswN8
+	vFhXa5pNgBoIq3FJLXV3qQ==
+Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11020074.outbound.protection.outlook.com [52.101.193.74])
+	by mx0a-0064b401.pphosted.com (PPS) with ESMTPS id 4jc7tvv8gv-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT)
+	for <openembedded-devel@lists.openembedded.org>; Tue, 08 Dec 2026 10:35:04 +0000 (GMT)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Gwh6S9Ku7eKAJvTA0NFjEmWjK4vJPo1gIC4gsf1GWSeVoMA/xt9jLKrcoDchOdAOZ2Cbj+4G0/PS+aqswit+oM5wOF4UW9pi23okJXfr/VBZA6DB9RcaPnRzsOQjooPiayZWSW5BIw/aVuwhQSbMxZrPltrjV5KuSpOiBIroqXNfc4U1BjD0PsyveH+GsojKtFhsRvkry2JlHMEsaoDEE1dMCQALxTMk30lZtHlp4OHYYsWbpWOwnxNfiNk7m4CmVu6BER66JBYx5IGHxGariUwUt10ncrovoYEyCyrnbTjysQLvJDXr95mv511+WAbdMvxO6N7ij71Nibx1+iAUJQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0Pt9eQLcLyRkLmBUoq2R9YsMFj8azRmRzjMwzAdqy9w=;
+ b=dXz8VCk/jJDQLyspFCLdnkTNF3hFc9G8R29FcAl/npIh4ZBc4Q2A219GFNRhtsTQC7mv1JsyYGV5y2q2qXdBQ5rIRoIoYa9y1/dZExdAVUEM9NCmtD7JYRTuasJ64PdIUW80d9iZ1/XzZE5o+yW4k5YvHW/IAzr2p4BVw1PnKFa1OhvCDLukPGsQNrmL106HHp4cw0nGNHyPl7rYVN7tvNGmJFSvQDEOQQKfhgJZZVoC2YmyHsPFNMWkEZnTQK7oV98VCPwsMYkNcuFCi8ITMzSpcnpMueSIQBXRrxbZrrfRTNZzzZPjGucAC7W8brynEI6zjH67sYK96AGUGXqOxQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=windriver.com; dmarc=pass action=none
+ header.from=windriver.com; dkim=pass header.d=windriver.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=windriver.com;
+Received: from SA3PR11MB346485.namprd11.prod.outlook.com
+ (2603:10b6:806:5a4::14) by MN7PR11MB215295.namprd11.prod.outlook.com
+ (2603:10b6:208:5ee::24) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 10:35:03 +0000
+Received: from SA3PR11MB346485.namprd11.prod.outlook.com
+ ([fe80::7e79:2dbb:6903:6080]) by SA3PR11MB346485.namprd11.prod.outlook.com
+ ([fe80::7e79:2dbb:6903:6080%5]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 10:35:03 +0000
+From: Harish.Sadineni@windriver.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [blacksail][PATCH 000/129] Blacksail pull request
-Date: Tue,  8 Dec 2026 21:24:37 +1300
-Message-ID: <cover.1796718053.git.ankur.tyagi85@gmail.com>
-X-Mailer: git-send-email 2.43.0
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Cc: SunilKumar.Dora@windriver.com, Sundeep.Kokkonda@windriver.com
+Subject: [meta-oe][PATCH 5/8] bcc: Fix map key/leaf printing and parsing with clang 20 and newer
+Date: Tue,  8 Dec 2026 02:34:15 -0800
+Message-ID: <20261208103418.1551126-5-Harish.Sadineni@windriver.com>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <20261208103418.1551126-1-Harish.Sadineni@windriver.com>
+References: <20261208103418.1551126-1-Harish.Sadineni@windriver.com>
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MW4P220CA0017.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:303:115::22) To SA3PR11MB346485.namprd11.prod.outlook.com
+ (2603:10b6:806:5a4::14)
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA3PR11MB346485:EE_|MN7PR11MB215295:EE_
+X-MS-Office365-Filtering-Correlation-Id: 579efc76-47cd-4263-e53e-08df5516eb53
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|52116014|23010399003|376014|1800799024|11063799006|5023799004|6133799003|261009223027099003|261021121427099003|3023799007|13003099007|22082099003|18002099003|260925021311599003|260925021911599003|260925022911599003|261102123227099003|56012099006|261026140227099003|261022105027099003|261022075727099003|261028144727099003|38350700014|10067099003;
+X-Microsoft-Antispam-Message-Info: 61I8JfFkm/rUEc7ovxxGLWE0twm5KpL9alVuA924MsqsNav/OYMdufS3PDPdepLoVV+l51/Pk/a9O7Fnzm+muQenJVFMM313PkChwMln9kPWOc+VV6xRUzXD7tcUnfKUNTygrf5lTVQai7CW4zgWpotzuc9TBc28u09TRwqxIlM74ilEefCc4C1k9kVxZJl94XrFWH+B6BoouIy52y3U2HbLo3FQYhIUtKj6aQ3Z+qxpMu8JcGn3LkSNgQRHeQOeHQ4QTsH1XzcKHBVf1A5dMTofUbdggy8bYmb+coX7js2O/J8ctMUW60sAkwzbRMlzb5e0QW0QqsW2/s049REevYamyH8sEjj0ZMtC/2cmUkeVj73lSzDrENOC3H1P36m6Sh3CpEp2Mn2qUu1UCanQejhEuppr2p5NPMEJIlmgu396XOGtdtj9lNkDPeB6D2ayeb+RAlyyjC5fP82oP8WYwABzUs1u77tJh3kI/y5P6/BI0qGvmCWynGmhj6IKddERTYn6NP7TSix5QLYlhToLZ0/uO1yte/gwr72b6q0S+ZxbciYEoReXmw96be1QphUOtuRAEoz5Zz2Vso8xXarOqKQ8P3MFe/tFijGUfPm4AwEHoIJEs6h6ukEBHHzAa/hu3RKQ1ZeI6Nv10PmR6p8GBHJRGpYO3k0hVJ5F1aQl7vddSstuxrQn0bcTJdftgqofTR80Xay5P/bzU/8DdE56hKif/Tv3kvXxenqzHmlnSGg=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR11MB346485.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(52116014)(23010399003)(376014)(1800799024)(11063799006)(5023799004)(6133799003)(261009223027099003)(261021121427099003)(3023799007)(13003099007)(22082099003)(18002099003)(260925021311599003)(260925021911599003)(260925022911599003)(261102123227099003)(56012099006)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(38350700014)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?48qLxIxok02QNuwqBYptfncdvSovZxy1lERIvagl1gRQHmTXuwpkoC3fdPN9?=
+ =?us-ascii?Q?qz3UZv9or4HXyT3VjDd8s0dKR5YKLHKH0l1lr+PUvetG+axJGCeRJfFmA2FG?=
+ =?us-ascii?Q?bF+vMpjOKU+geDrrL+AUq+HfKMLhAgynmcuwvz6iwy9Ru68lqs2Eky5f7tKM?=
+ =?us-ascii?Q?BkIb2VR+/UxSMwSUtEDxMcAa3EO607Tj63EMNTLZRcQyHF4E4SHNAWQDT0oV?=
+ =?us-ascii?Q?4PRdWzW/Lu+B2vMQhCwS7Op0K2Syym/burpbY1SE/Rx5ZSQPiiua/791odbM?=
+ =?us-ascii?Q?sGX/IFGAK3FcfqREgFnG3+dMePYOHDiY3tlOutuaRTZStFC+sjhJnzA5BcJ3?=
+ =?us-ascii?Q?yUAhDs+jG2O5EaZydQUg2rENFmsxvrpK2und8udiHi2PjqGEO3PLiGaeF3A4?=
+ =?us-ascii?Q?AKPH+pMvuh4VkovuVMbMzmJtt33RrmrjzFgIhQv/UATF+uD0Ztz7WuV9X+rp?=
+ =?us-ascii?Q?SdSShu84EL2/3TCrvm3uRRqyX+Pw/reas6bAsbL1W3pA/XLy7+4SXIa37OV1?=
+ =?us-ascii?Q?Br8gDZJG2/OSvsP2W+M41C7OMmU67DVPIgiQzacANaxul6gcl7Qg7TbI5wF5?=
+ =?us-ascii?Q?v68pUJ3rD31GOOZYzeFTeKdMas+nz6R/DV+pj2+Q2ypkplgomR3TvgsUjlDI?=
+ =?us-ascii?Q?00cZnXvmKcIwMTtLvEnbFx5DKYBjR90hWvFdVrvaIsdzSm5csO/J6Hf+B+Vd?=
+ =?us-ascii?Q?khjn/AFAPSnu/wY1Lo4sp9apqUE7h6CHiRVLfxREABsIGCVALbxof7XUcXZE?=
+ =?us-ascii?Q?8VC9kZRC4eBVXmPzj/ifn7cdXxVe/LjfzQj2AneH30ydKkkAXGkm9wvqpsAW?=
+ =?us-ascii?Q?AAjQy+Ep6vkJMBGNIl7uVN8UqTxT+u9+PvLytRILPjbSCOa4oQJ24vRKIoEW?=
+ =?us-ascii?Q?FD+zoyRfwR7f9NhuOD/XzK/1YF3rPkk8cpGddu5uGkPj3MjpLIqWGvyCyClh?=
+ =?us-ascii?Q?Og945touPnmmccZ0Yea9TQE1Fk0MtW3DO2SfIe6vB/23CPFaWf+3e1N6sLNE?=
+ =?us-ascii?Q?3vygJs55xPWaGdqJgb7g6+eeDOnO0m7y0utyXX8RHuO8XtgyO/E0DAf7+eZz?=
+ =?us-ascii?Q?3Te1TQm2mOwc9uZkZDIDxbc4AXxOIaIlBjS1Hs+Kr8u5d/Z0S0mQptcCdUV9?=
+ =?us-ascii?Q?P3uYhWc7bY21T/KsSYQxs3xRAzVWxrcQkSDAAta93KcYnJzPj3Ao+fQTyja8?=
+ =?us-ascii?Q?UshBAGkU4vsLtV/29Z6d7JUw9MM4e04z7ZZYCQbXwOVSttDAC/6WK/1shoQK?=
+ =?us-ascii?Q?6B/5SGk1IQTLfH7xZPNlahOWlLzxSAbjUqt82uWgQaVQ6nldYzdyuvhGvAlF?=
+ =?us-ascii?Q?rQZsUPpVjsHU0ML3fFuzuenlueyuipZsQ3c2aJgpWZfZJ2c1j/CJHxNOZAa4?=
+ =?us-ascii?Q?SsZk48uOCds/LF4RMDr0UpFjV3+9dDc9cOyucCCBG2v/0//X7WM5aLg5m0BH?=
+ =?us-ascii?Q?mNcSx36cIxzBq8ESmqTj46Cb2HRBI2r4kUBc9eI8FUXqTswBOdCNi35FhN8v?=
+ =?us-ascii?Q?Vm7hI3cDdAwCNRT0Ysza1nnRCrVTw//xDQCK+GGmFegTgVAtuka1cdU80Rbi?=
+ =?us-ascii?Q?OW0GRO214eSIh17v2Gqcd6fSb1J/WSGsvFiUHli3dQPPVMCpiky1wRiHQDrq?=
+ =?us-ascii?Q?PjOtNWGCTu7wkpM2KPVfolWf7f5a30gmDfMvKElPxGHV7IcpTcADawG5yDix?=
+ =?us-ascii?Q?PZhwiJ9pqhuV0A4Un+MIZ/shnp/aoefUMBZjoHY4etHoit960FapijtdXRaS?=
+ =?us-ascii?Q?bi/4QLsdiA/iy0EQ4fOY4pv6WdzvfPY=3D?=
+X-Exchange-RoutingPolicyChecked: AneYV/DUurZMi30sY4oahzdB4iOaXfAakLzJ271ReFT6iycJPFo8fdWICdQa006oweG5LZ7DiotuGTkCbWGjjqF4LJIaUqyKVYD7QufDiJjBBC1Y/RsaTU+MquMEPJ5ze8tRVJ2y8DtWEzWbmky1TXFH5t4IKpdZURj9/bqvAh6j9WsWbALF8wr0qWIkzNJDBJqaMFKhN/VAGP+vV2YPknpiCdja+fTtJ2jYVuSWqn6GFd+B1X5b0UIRARjFnE9YA50uHcy1tozvyjKHX9bAWhQ+Zu8J/7On78lFSBrE/0i8AmVTp2IbP6DiYuD/8454unLTpPhGJ8ckfvaBG4aKwg==
+X-OriginatorOrg: windriver.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 579efc76-47cd-4263-e53e-08df5516eb53
+X-MS-Exchange-CrossTenant-AuthSource: SA3PR11MB346485.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 10:35:03.6462
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 8ddb2873-a1ad-4a18-ae4e-4644631433be
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Ov0ry1ZLSoMW5QSVoOvAR9KnjHde98nAqffVtMweeSxce848RGHTI/jRGhOi+otGDl+LS0V7vmsxQCsD1f8LLkhef/Is2+StrAk2OpAePNc=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN7PR11MB215295
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAzNCBTYWx0ZWRfX75p7DlQXI10W
+ 3TTgXCMZp6Lxip5tSyKIjK6cz70sMsbO1YtwuvIRh8Wur+w20vLc/okg173gvx0uobQxArz84XC
+ vkWxdJXqRDQHuAn77mx/AQn+iarqC1MiZH6fRfBXWCpaKMGKMId3xmKvZjH1TvtLzpQ5FMSzJ3/
+ W14VfXctqrFFyaMV9SZUBOUGbgnCTKWHIvhEYNby0wjvlnrEG+126p9SCCc+aprIy2TI9A719br
+ 2c4jSuSO0uJ3KQpslosAFyofLth8p8mqydtB553yToPAwfkvZ6oBQD8BXuqmRfAkqehCT+6xD4Q
+ naOxodvT58upDXTPSn7kasD+weRqMXrJ+z/61195biFHy7K2+3JjOsf/0nG/gCX2S/UpnNVGoo1
+ 4PgflzC8+zxLXiQnbX6QJJvDH9ZTl5VSAHWPrcsWBfxpX+GkohAtG27vB//lQwR29U9q/Sxnuwm
+ KnVcsMg8FtnAKQwRnNA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAzNCBTYWx0ZWRfX48EBCGbJs7vh
+ 3hGfVQ93oVav3QP5TDGRBW7R8gr8Jmb0w7Mcb5jxPb05q6yOFU0VptkWG4CcThojLsiXRrvIYaK
+ 2ZAjSxAnuaxL4HGLKNTnCrZ36O7il3LaZWA8bN6diYmKTdjQJl2W
+X-Proofpoint-ORIG-GUID: nSGBw_9O4uuui_UU5DWuxqi8PxsYO0GT
+X-Authority-Analysis: v=2.4 cv=L5aI0OT8 c=1 sm=1 tr=0 ts=6b17dd59 cx=c_pps
+ a=1AroyRkDHmFDIQmzFtfJ8w==:117 a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19
+ a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
+ a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=bi6dqmuHe4P4UrxVR6um:22 a=klDOsUkWDRETUCZYPvoE:22 a=NEAV23lmAAAA:8
+ a=t7CeM3EgAAAA:8 a=1pYnTtfP7sLNziEyB6oA:9 a=FdTzh2GWekK77mhwV6Dw:22
+X-Proofpoint-GUID: nSGBw_9O4uuui_UU5DWuxqi8PxsYO0GT
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 adultscore=0 clxscore=1011 bulkscore=0
+ spamscore=0 lowpriorityscore=0 priorityscore=1501 suspectscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080034
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 08 Dec 2026 08:24:53 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134223
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 08 Dec 2026 10:35:07 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134228
+Content-Type: text/plain; charset="utf-8"
 
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+From: Harish Sadineni <Harish.Sadineni@windriver.com>
 
-Please merge these changes in blacksail. Tested locally and on autobuilder.
+bcc's rw engine generates the code that converts map keys and leaves to
+and from text, using the LLVM IR type of the map's global variable. It
+assumes the leaf is element 1 of that struct.
 
-https://autobuilder.yoctoproject.org/valkyrie/#/builders/81/builds/2041
+Since clang 20, clang emits zero-initialized padding as explicit fields,
+so with an int key and an 8-byte aligned leaf, element 1 is a [4 x i8]
+padding field. The leaf is then printed as a char string and only its
+first field is parsed back. This makes "cc test bpf percpu tables" fail
+in the cc ptests, and test_sscanf fail in py_test_clang:
 
-The following changes since commit a0413b03fe80a66a454e5364768d36cd1fdbeb7e:
+  AssertionError: 0 != 3
 
-  libplacebo: update SRC_URI branch (2026-11-19 07:43:14 +1300)
+Add a patch that finds the leaf type by its size instead
 
-are available in the Git repository at:
+Upstream-Status: Submitted [https://github.com/iovisor/bcc/pull/5613]
 
-  https://git.openembedded.org/meta-openembedded-contrib ankurt/blacksail
-  https://git.openembedded.org/meta-openembedded-contrib/log/?h=ankurt/blacksail
+Assisted-by: kiro-cli
+Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
+---
+ ...rw_engine-find-the-leaf-type-by-size.patch | 78 +++++++++++++++++++
+ .../recipes-devtools/bcc/bcc_0.37.0.bb        |  1 +
+ 2 files changed, 79 insertions(+)
+ create mode 100644 meta-oe/dynamic-recipes/meta-oe-python/recipes-devtools/bcc/bcc/0003-cc-bpf_module_rw_engine-find-the-leaf-type-by-size.patch
 
-for you to fetch changes up to ead6eacf6420ac9ba8695776dcd5208721ea6a88:
-
-  pcp: apply htop header race fix to native build too (2026-12-08 20:08:51 +1300)
-
-----------------------------------------------------------------
-
-Alex Kiernan (2):
-  neatvnc: backport the nettle 4 port and its fixes
-  neatvnc: drop hogweed from the nettle PACKAGECONFIG
-
-Ankur Tyagi (44):
-  openh264: upgrade 2.6.0 -> 2.7.0
-  cifs-utils: upgrade 7.8 -> 7.9
-  boot-time-analysis-tools: upgrade 0.7.1 -> 0.7.2
-  rabbitmq-c: upgrade 0.18.0 -> 0.18.1
-  thin-provisioning-tools: upgrade 1.3.3 -> 1.3.4
-  python3-astroid: upgrade 4.3.3 -> 4.3.4
-  python3-simpleeval: upgrade 1.0.7 -> 1.0.8
-  python3-tzlocal: upgrade 5.4.4 -> 5.4.5
-  bmap-writer: upgrade 1.0.5 -> 1.0.6
-  grpc: upgrade 1.84.1 -> 1.84.2
-  grpc: upgrade 1.84.2 -> 1.84.3
-  psqlodbc: upgrade 18.00.0002 -> 18.00.0005
-  psqlodbc: upgrade 18.00.0005 -> 18.00.0006
-  valkey: upgrade 9.1.3 -> 9.1.4
-  python3-virtualenv: upgrade 21.7.8 -> 21.7.16
-  python3-pylint: upgrade 4.0.8 -> 4.0.10
-  neatvnc: upgrade 1.0.1 -> 1.0.3
-  neatvnc: upgrade 1.0.3 -> 1.0.4
-  multipath-tools: upgrade 0.12.2 -> 0.12.4
-  libcbor: upgrade 0.14.0 -> 0.14.1
-  nng: upgrade 1.12.3 -> 1.12.5
-  python3-django: upgrade 6.0.10 -> 6.0.11
-  python3-django: upgrade 5.2.19 -> 5.2.20
-  python3-zeroconf: upgrade 0.151.5 -> 0.151.6
-  imapfilter: upgrade 2.8.5 -> 2.8.6
-  safec: upgrade 3.9.1 -> 3.9.2
-  python3-paramiko: upgrade 5.0.0 -> 5.0.1
-  python3-tox: upgrade 4.61.2 -> 4.61.5
-  python3-wrapt: upgrade 2.4.0 -> 2.4.1
-  python3-matplotlib: upgrade 3.10.8 -> 3.10.9
-  python3-psycopg: upgrade 3.3.6 -> 3.3.9
-  python3-coverage: upgrade 7.16.1 -> 7.16.2
-  apache2: upgrade 2.4.69 -> 2.4.70
-  freediameter: patch CVE-2026-139986
-  gammu: patch CVE-2026-138160
-  gammu: patch CVE-2026-138161
-  gammu: patch CVE-2026-138163
-  gammu: patch CVE-2026-138164
-  libgphoto2: patch CVE-2026-138158
-  libheif: upgrade 1.23.5 -> 1.23.6
-  libheif: upgrade 1.23.6 -> 1.23.7
-  net-snmp: patch CVE-2026-138295
-  python3-gunicorn: upgrade 26.2.0 -> 26.2.2
-  pcp: apply htop header race fix to native build too
-
-Anuj Mittal (1):
-  php: fix build of the bundled xxHash with -Og
-
-Bansi Raychura (3):
-  samba: Conditionally report CVE-2026-125634
-  samba: Conditionally report CVE-2026-125633
-  samba: Conditionally report CVE-2026-125627
-
-Bartosz Golaszewski (1):
-  libgpiod: update to v2.3.2
-
-Chen Qi (1):
-  iperf3: fix do_configure failure for native variant
-
-Devansh Patel (3):
-  jq: backport CVE-2026-40164 entropy follow-up
-  open-vm-tools: Ignore CVE-2026-123894
-  tnftp: mark CVE-2004-1294 as fixed
-
-Jason Schonberg (4):
-  libmozilla-ca-perl: upgrade 20250602 -> 20260813
-  libmozilla-ca-perl: upgrade 20260813 -> 20261020
-  php: upgrade 8.5.12 -> 8.5.13
-  apache2: upgrade 2.4.70 -> 2.4.71
-
-Johannes Schneider (1):
-  neatvnc: add nettle PACKAGECONFIG, disabled by default
-
-Khem Raj (43):
-  evince: upgrade 48.4 -> 48.5
-  file-roller: upgrade 44.7 -> 44.8
-  gexiv2-0.14: upgrade 0.14.6 -> 0.14.7
-  gjs: upgrade 1.90.1 -> 1.90.2
-  gnome-online-accounts-gtk: upgrade 3.50.11 -> 3.50.12
-  gnome-online-accounts-gtk: upgrade 3.50.12 -> 3.50.13
-  libgtop: upgrade 2.41.3 -> 2.41.4
-  libsrtp: upgrade 2.8.1 -> 2.8.2
-  bearssl: Upgrade to tip of trunk
-  ndisc6: upgrade 1.0.8 -> 1.0.9
-  weechat: upgrade 4.10.2 -> 4.10.4
-  weechat: upgrade 4.10.4 -> 4.10.5
-  fd-find: upgrade 10.5.0 -> 10.5.2
-  flatpak: Fix upstream version check
-  flatpak: upgrade 1.18.4 -> 1.18.6
-  iperf3: upgrade 3.22 -> 3.22.1
-  libgpiod: Show the output of failing tests in ptest log
-  libgpiod: Drop FILES for nonexistent gpiosim-dev package
-  libgpiod: Fix intermittent gpiocli monitor ptest failures
-  libmikmod: upgrade 3.3.16 -> 3.3.17
-  libstatgrab: upgrade 0.92.1 -> 0.92.2
-  pcsc-lite: upgrade 2.5.1 -> 2.5.3
-  pcsc-lite: upgrade 2.5.3 -> 2.5.4
-  plocate: upgrade 1.1.24 -> 1.1.25
-  pngcheck: upgrade 3.0.2 -> 3.0.3
-  usbids: Upgrade to 2026.11.25
-  libauthen-sasl-perl: upgrade 2.2000 -> 2.2100
-  libmozilla-ca-perl: upgrade 20261020 -> 20261105
-  python3-jdatetime: upgrade 6.1.0 -> 6.1.1
-  python3-py7zr: upgrade 1.1.3 -> 1.1.4
-  python3-send2trash: upgrade 2.1.0 -> 2.2.0
-  python3-sqlparse: upgrade 0.6.0 -> 0.6.1
-  python3-typeguard: upgrade 4.6.0 -> 4.6.1
-  python3-texttable: upgrade 1.7.3 -> 1.7.4
-  cryptsetup: upgrade 2.8.8 -> 2.8.9
-  mbedtls: upgrade 3.6.7 -> 3.6.8
-  imapfilter: upgrade 2.8.6 -> 2.8.7
-  liboauth2: Upgrade 2.4.0 -> 2.4.1
-  mercurial: Upgrade 7.2.4 -> 7.2.5
-  zfs: Upgrade 2.4.4 -> 2.4.5
-  mercurial: Upgrade 7.2.5 -> 7.2.6
-  gmime: Upgrade 3.2.15 -> 3.2.16
-  libmozilla-ca-perl: Upgrade 20261105 -> 20261204
-
-Leon Anavi (15):
-  uftp: Upgrade 5.0.3 -> 5.0.4
-  ipmiutil: Upgrade 3.2.2 -> 3.2.3
-  usb-modeswitch: Upgrade 2.6.2 -> 2.6.3
-  usb-modeswitch-data: Upgrade 20251207 -> 20261111
-  python3-parse: Upgrade 1.22.2 -> 1.22.3
-  python3-parse: Upgrade 1.22.3 -> 1.22.4
-  python3-pybase64: Upgrade 1.5.0 -> 1.5.1
-  python3-pybase64: Upgrade 1.5.1 -> 1.5.2
-  python3-telnetlib3: Upgrade 5.0.1 -> 5.0.2
-  python3-telnetlib3: Upgrade 5.0.2 -> 5.0.3
-  python3-texttable: Upgrade 1.7.0 -> 1.7.1
-  python3-texttable: Upgrade 1.7.1 -> 1.7.2
-  python3-texttable: Upgrade 1.7.2 -> 1.7.3
-  python3-msgpack: Upgrade 1.2.2 -> 1.2.3
-  hostapd: Upgrade 2.12 -> 2.12.1
-
-Markus Volk (5):
-  eog: upgrade 50.3 -> 50.4
-  gjs: upgrade 1.90.0 -> 1.90.1
-  gnome-keyring: upgrade 51.0 -> 51.1
-  gnome-system-monitor: upgrade 51.0 -> 51.1
-  papers: upgrade 51.0 -> 51.1
-
-Martin Jansa (1):
-  pcsc-lite: use nonarch_libdir for sysusers.d
-
-Peter Marko (4):
-  nginx: upgrade 1.30.6 -> 1.30.7
-  nginx: set status for CVEs fixed in 1.30.7
-  nginx: upgrade 1.30.7 -> 1.30.8
-  grpc: upgrade 1.84.0 -> 1.84.1
-
-Virendrasinh Chauhan (1):
-  rsyslog: fix CVE-2026-129837
-
- .../zfs/{zfs_2.4.4.bb => zfs_2.4.5.bb}        |    2 +-
- ...b => gnome-online-accounts-gtk_3.50.13.bb} |    3 +-
- .../eog/{eog_50.3.bb => eog_50.4.bb}          |    2 +-
- .../evince/{evince_48.4.bb => evince_48.5.bb} |    2 +-
- ...ile-roller_44.7.bb => file-roller_44.8.bb} |    2 +-
- ...2-0.14_0.14.6.bb => gexiv2-0.14_0.14.7.bb} |    2 +-
- .../gjs/{gjs_1.90.0.bb => gjs_1.90.2.bb}      |    2 +-
- ...ion-drop-the-duplicate-session-unref.patch |   58 -
- ...-keyring_51.0.bb => gnome-keyring_51.1.bb} |    3 +-
- ...r_51.0.bb => gnome-system-monitor_51.1.bb} |    2 +-
- .../{libgtop_2.41.3.bb => libgtop_2.41.4.bb}  |    2 +-
- .../papers/{papers_51.0.bb => papers_51.1.bb} |    4 +-
- .../{libheif_1.23.5.bb => libheif_1.23.7.bb}  |    2 +-
- .../{openh264_2.6.0.bb => openh264_2.7.0.bb}  |    5 +-
- .../{libsrtp_2.8.1.bb => libsrtp_2.8.2.bb}    |    2 +-
- .../bearssl/bearssl_0.6.bb                    |    2 +-
- .../{mbedtls_3.6.7.bb => mbedtls_3.6.8.bb}    |    2 +-
- .../nanomsg/{nng_1.12.3.bb => nng_1.12.5.bb}  |    4 +-
- .../samba/samba_4.23.11.bb                    |    3 +
- .../{weechat_4.10.2.bb => weechat_4.10.5.bb}  |    2 +-
- .../freediameter/files/CVE-2026-139986.patch  |   41 +
- .../freediameter/freediameter_1.6.0.bb        |    1 +
- .../net-snmp/net-snmp/CVE-2026-138295_1.patch |  110 +
- .../net-snmp/net-snmp/CVE-2026-138295_2.patch |  241 ++
- .../net-snmp/net-snmp_5.9.5.2.bb              |    2 +
- .../{cifs-utils_7.8.bb => cifs-utils_7.9.bb}  |    2 +-
- ...riables-indicating-buildtime-informa.patch |   38 +-
- .../{ndisc6_1.0.8.bb => ndisc6_1.0.9.bb}      |    2 +-
- .../open-vm-tools/open-vm-tools_13.0.10.bb    |    4 +
- .../recipes-support/tnftp/tnftp_20260211.bb   |    3 +
- .../uftp/{uftp_5.0.3.bb => uftp_5.0.4.bb}     |    2 +-
- ...1.bb => boot-time-analysis-tools_0.7.2.bb} |    2 +-
- .../{iperf3_3.22.bb => iperf3_3.22.1.bb}      |    9 +-
- .../gammu/gammu/CVE-2026-138160_1.patch       |   52 +
- .../gammu/gammu/CVE-2026-138160_2.patch       |  107 +
- .../gammu/gammu/CVE-2026-138161.patch         |  109 +
- .../gammu/gammu/CVE-2026-138163.patch         |   66 +
- .../gammu/gammu/CVE-2026-138164.patch         |  145 +
- .../gammu/gammu_1.42.0.bb                     |    5 +
- .../{hostapd_2.12.bb => hostapd_2.12.1.bb}    |    2 +-
- ...bitmq-c_0.18.0.bb => rabbitmq-c_0.18.1.bb} |    2 +-
- ...snprintf_s-Increase-Buffer-Size-by-1.patch |   41 -
- .../safec/{safec_3.9.1.bb => safec_3.9.2.bb}  |    3 +-
- ...ryptsetup_2.8.8.bb => cryptsetup_2.8.9.bb} |    5 +-
- .../psqlodbc/files/CVE-2026-109448.patch      |  243 --
- ...c_18.00.0002.bb => psqlodbc_18.00.0006.bb} |    3 +-
- ...ake-Link-with-libatomic-on-rv32-rv64.patch |    2 +-
- ...curity-Update-gRPC-repo-roots.-43699.patch | 2617 -----------------
- ...L-4.0-const-and-opaque-compatibility.patch |    6 +-
- ...ing-const-qualifiers-for-OpenSSL-4.0.patch |    4 +-
- .../grpc/{grpc_1.84.0.bb => grpc_1.84.3.bb}   |    3 +-
- .../jq/jq/CVE-2026-40164-follow-up.patch      |   61 +
- meta-oe/recipes-devtools/jq/jq_1.8.2.bb       |    3 +-
- ...-ssl.HAS_TLSv1_2-as-authoritative-wi.patch |   26 +-
- ...{mercurial_7.2.4.bb => mercurial_7.2.6.bb} |    2 +-
- ...re.ac-don-t-include-build-libtool.m4.patch |    9 +-
- ...har-Makefile.frag-Fix-phar-packaging.patch |    9 +-
- .../php/php/0003-iconv-fix-detection.patch    |    6 +-
- ...004-pear-fix-Makefile.frag-for-Yocto.patch |   13 +-
- ...enerate-phar.php-during-cross-compil.patch |    5 +-
- .../php/{php_8.5.12.bb => php_8.5.13.bb}      |    5 +-
- ...copg_3.3.6.bb => python3-psycopg_3.3.9.bb} |    2 +-
- .../fd-find/fd-find-crates.inc                |  286 +-
- .../{fd-find_10.5.0.bb => fd-find_10.5.2.bb}  |    2 +-
- .../{flatpak_1.18.4.bb => flatpak_1.18.6.bb}  |    5 +-
- .../{libcbor_0.14.0.bb => libcbor_0.14.1.bb}  |    4 +-
- ...atgrab_0.92.1.bb => libstatgrab_0.92.2.bb} |    8 +-
- .../{plocate_1.1.24.bb => plocate_1.1.25.bb}  |    4 +-
- .../rsyslog/rsyslog/CVE-2026-129837.patch     |  109 +
- .../rsyslog/rsyslog_8.2606.0.bb               |    1 +
- .../{valkey_9.1.3.bb => valkey_9.1.4.bb}      |    2 +-
- .../{gmime_3.2.15.bb => gmime_3.2.16.bb}      |    2 +-
- .../gphoto2/libgphoto2/CVE-2026-138158.patch  |  208 ++
- .../gphoto2/libgphoto2_2.5.34.bb              |    1 +
- .../0001-Use-nettle-hogweed-version-4.patch   |   83 +
- ...pto-Remove-hash-digest-size-argument.patch |  160 +
- ...ake-Fix-crypto_hash_many-argument-mi.patch |   27 +
- ...ypto-fix-base16-decode-buffer-length.patch |   29 +
- .../{neatvnc_1.0.1.bb => neatvnc_1.0.4.bb}    |   10 +-
- ...lib.h-for-malloc-free-atoi-functions.patch |    5 +-
- ...configure-enable-SSL11-for-OpenSSL-4.patch |   25 -
- .../ipmiutil/ipmiutil/fix_systemd_path.patch  |   23 +-
- .../{ipmiutil_3.2.2.bb => ipmiutil_3.2.3.bb}  |    5 +-
- ...ibmikmod_3.3.16.bb => libmikmod_3.3.17.bb} |    2 +-
- ...p-writer_1.0.5.bb => bmap-writer_1.0.6.bb} |    4 +-
- ...-Honour-ImageSize-for-the-last-block.patch |   85 -
- ...-library-s-ioctl-request-type-for-BL.patch |   50 -
- ...NG-accessors-for-opaque-ASN1_INTEGER.patch |   45 -
- ...mapfilter_2.8.5.bb => imapfilter_2.8.7.bb} |    4 +-
- ...s-wait-for-each-event-in-the-gpiocli.patch |   82 +
- .../libgpiod-2.x/fix_gpiodbus_license.patch   |   26 -
- .../libgpiod/libgpiod-2.x/run-ptest           |    2 +
- .../{libgpiod_2.3.1.bb => libgpiod_2.3.2.bb}  |    5 +-
- ...{liboauth2_2.4.0.bb => liboauth2_2.4.1.bb} |    4 +-
- ...ls_0.12.2.bb => multipath-tools_0.12.4.bb} |    2 +-
- meta-oe/recipes-support/pcp/pcp.inc           |    1 +
- meta-oe/recipes-support/pcp/pcp_6.3.8.bb      |    1 -
- ...{pcsc-lite_2.5.1.bb => pcsc-lite_2.5.4.bb} |    4 +-
- .../{pngcheck_3.0.2.bb => pngcheck_3.0.3.bb}  |    8 +-
- .../thin-provisioning-tools-crates.inc        |  446 +--
- ....3.bb => thin-provisioning-tools_1.3.4.bb} |    2 +-
- ...207.bb => usb-modeswitch-data_20261111.bb} |    2 +-
- ...witch_2.6.2.bb => usb-modeswitch_2.6.3.bb} |    2 +-
- ...ids_2025.12.13.bb => usbids_2026.11.25.bb} |    2 +-
- ....2000.bb => libauthen-sasl-perl_2.2100.bb} |    2 +-
- ...0602.bb => libmozilla-ca-perl_20261204.bb} |    2 +-
- ...roid_4.3.3.bb => python3-astroid_4.3.4.bb} |    2 +-
- ...e_7.16.1.bb => python3-coverage_7.16.2.bb} |    2 +-
- ...ngo_5.2.19.bb => python3-django_5.2.20.bb} |    2 +-
- ...ngo_6.0.10.bb => python3-django_6.0.11.bb} |    2 +-
- ...n_26.2.0.bb => python3-gunicorn_26.2.2.bb} |   11 +-
- ...me_6.1.0.bb => python3-jdatetime_6.1.1.bb} |    3 +-
- ...external-dependency-tarballs-via-mes.patch |    2 +-
- ...3.10.8.bb => python3-matplotlib_3.10.9.bb} |    2 +-
- ...pack_1.2.2.bb => python3-msgpack_1.2.3.bb} |    2 +-
- ...iko_5.0.0.bb => python3-paramiko_5.0.1.bb} |    2 +-
- ...arse_1.22.2.bb => python3-parse_1.22.4.bb} |    2 +-
- ...-py7zr_1.1.3.bb => python3-py7zr_1.1.4.bb} |    2 +-
- ...e64_1.5.0.bb => python3-pybase64_1.5.2.bb} |    2 +-
- ...lint_4.0.8.bb => python3-pylint_4.0.10.bb} |    4 +-
- ...l_1.0.7.bb => python3-simpleeval_1.0.8.bb} |    5 +-
- ...rse_0.6.0.bb => python3-sqlparse_0.6.1.bb} |    2 +-
- ...3_5.0.1.bb => python3-telnetlib3_5.0.3.bb} |    2 +-
- ...le_1.7.0.bb => python3-texttable_1.7.4.bb} |    2 +-
- ...n3-tox_4.61.2.bb => python3-tox_4.61.5.bb} |    2 +-
- ...rd_4.6.0.bb => python3-typeguard_4.6.1.bb} |    2 +-
- ...ocal_5.4.4.bb => python3-tzlocal_5.4.5.bb} |    2 +-
- ...1.7.8.bb => python3-virtualenv_21.7.16.bb} |    2 +-
- ...-wrapt_2.4.0.bb => python3-wrapt_2.4.1.bb} |    2 +-
- ...0.151.5.bb => python3-zeroconf_0.151.6.bb} |    2 +-
- ...h_2.1.0.bb => python3-send2trash_2.2.0.bb} |    9 +-
- .../{apache2_2.4.69.bb => apache2_2.4.71.bb}  |    3 +-
- .../{nginx_1.30.6.bb => nginx_1.30.8.bb}      |   10 +-
- 133 files changed, 2189 insertions(+), 3797 deletions(-)
- rename meta-filesystems/recipes-filesystems/zfs/{zfs_2.4.4.bb => zfs_2.4.5.bb} (98%)
- rename meta-gnome/recipes-extended/gnome-online-accounts-gtk/{gnome-online-accounts-gtk_3.50.11.bb => gnome-online-accounts-gtk_3.50.13.bb} (89%)
- rename meta-gnome/recipes-gnome/eog/{eog_50.3.bb => eog_50.4.bb} (90%)
- rename meta-gnome/recipes-gnome/evince/{evince_48.4.bb => evince_48.5.bb} (95%)
- rename meta-gnome/recipes-gnome/file-roller/{file-roller_44.7.bb => file-roller_44.8.bb} (92%)
- rename meta-gnome/recipes-gnome/gexiv2/{gexiv2-0.14_0.14.6.bb => gexiv2-0.14_0.14.7.bb} (93%)
- rename meta-gnome/recipes-gnome/gjs/{gjs_1.90.0.bb => gjs_1.90.2.bb} (95%)
- delete mode 100644 meta-gnome/recipes-gnome/gnome-keyring/gnome-keyring/0004-gkd-secret-session-drop-the-duplicate-session-unref.patch
- rename meta-gnome/recipes-gnome/gnome-keyring/{gnome-keyring_51.0.bb => gnome-keyring_51.1.bb} (91%)
- rename meta-gnome/recipes-gnome/gnome-system-monitor/{gnome-system-monitor_51.0.bb => gnome-system-monitor_51.1.bb} (88%)
- rename meta-gnome/recipes-gnome/libgtop/{libgtop_2.41.3.bb => libgtop_2.41.4.bb} (85%)
- rename meta-gnome/recipes-gnome/papers/{papers_51.0.bb => papers_51.1.bb} (96%)
- rename meta-multimedia/recipes-multimedia/libheif/{libheif_1.23.5.bb => libheif_1.23.7.bb} (96%)
- rename meta-multimedia/recipes-multimedia/openh264/{openh264_2.6.0.bb => openh264_2.7.0.bb} (86%)
- rename meta-multimedia/recipes-support/libsrtp/{libsrtp_2.8.1.bb => libsrtp_2.8.2.bb} (94%)
- rename meta-networking/recipes-connectivity/mbedtls/{mbedtls_3.6.7.bb => mbedtls_3.6.8.bb} (98%)
- rename meta-networking/recipes-connectivity/nanomsg/{nng_1.12.3.bb => nng_1.12.5.bb} (93%)
- rename meta-networking/recipes-irc/weechat/{weechat_4.10.2.bb => weechat_4.10.5.bb} (95%)
- create mode 100644 meta-networking/recipes-protocols/freediameter/files/CVE-2026-139986.patch
- create mode 100644 meta-networking/recipes-protocols/net-snmp/net-snmp/CVE-2026-138295_1.patch
- create mode 100644 meta-networking/recipes-protocols/net-snmp/net-snmp/CVE-2026-138295_2.patch
- rename meta-networking/recipes-support/cifs/{cifs-utils_7.8.bb => cifs-utils_7.9.bb} (97%)
- rename meta-networking/recipes-support/ndisc6/{ndisc6_1.0.8.bb => ndisc6_1.0.9.bb} (98%)
- rename meta-networking/recipes-support/uftp/{uftp_5.0.3.bb => uftp_5.0.4.bb} (84%)
- rename meta-oe/dynamic-layers/meta-python/recipes-devtools/boot-time-analysis-tools/{boot-time-analysis-tools_0.7.1.bb => boot-time-analysis-tools_0.7.2.bb} (93%)
- rename meta-oe/recipes-benchmark/iperf3/{iperf3_3.22.bb => iperf3_3.22.1.bb} (74%)
- create mode 100644 meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138160_1.patch
- create mode 100644 meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138160_2.patch
- create mode 100644 meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138161.patch
- create mode 100644 meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138163.patch
- create mode 100644 meta-oe/recipes-connectivity/gammu/gammu/CVE-2026-138164.patch
- rename meta-oe/recipes-connectivity/hostapd/{hostapd_2.12.bb => hostapd_2.12.1.bb} (94%)
- rename meta-oe/recipes-connectivity/rabbitmq-c/{rabbitmq-c_0.18.0.bb => rabbitmq-c_0.18.1.bb} (91%)
- delete mode 100644 meta-oe/recipes-core/safec/safec/0001-vsnprintf_s-Increase-Buffer-Size-by-1.patch
- rename meta-oe/recipes-core/safec/{safec_3.9.1.bb => safec_3.9.2.bb} (86%)
- rename meta-oe/recipes-crypto/cryptsetup/{cryptsetup_2.8.8.bb => cryptsetup_2.8.9.bb} (96%)
- delete mode 100644 meta-oe/recipes-dbs/psqlodbc/files/CVE-2026-109448.patch
- rename meta-oe/recipes-dbs/psqlodbc/{psqlodbc_18.00.0002.bb => psqlodbc_18.00.0006.bb} (96%)
- delete mode 100644 meta-oe/recipes-devtools/grpc/grpc/0001-security-Update-gRPC-repo-roots.-43699.patch
- rename meta-oe/recipes-devtools/grpc/{grpc_1.84.0.bb => grpc_1.84.3.bb} (96%)
- create mode 100644 meta-oe/recipes-devtools/jq/jq/CVE-2026-40164-follow-up.patch
- rename meta-oe/recipes-devtools/mercurial/{mercurial_7.2.4.bb => mercurial_7.2.6.bb} (96%)
- rename meta-oe/recipes-devtools/php/{php_8.5.12.bb => php_8.5.13.bb} (98%)
- rename meta-oe/recipes-devtools/python/{python3-psycopg_3.3.6.bb => python3-psycopg_3.3.9.bb} (86%)
- rename meta-oe/recipes-extended/fd-find/{fd-find_10.5.0.bb => fd-find_10.5.2.bb} (91%)
- rename meta-oe/recipes-extended/flatpak/{flatpak_1.18.4.bb => flatpak_1.18.6.bb} (94%)
- rename meta-oe/recipes-extended/libcbor/{libcbor_0.14.0.bb => libcbor_0.14.1.bb} (84%)
- rename meta-oe/recipes-extended/libstatgrab/{libstatgrab_0.92.1.bb => libstatgrab_0.92.2.bb} (77%)
- rename meta-oe/recipes-extended/plocate/{plocate_1.1.24.bb => plocate_1.1.25.bb} (76%)
- create mode 100644 meta-oe/recipes-extended/rsyslog/rsyslog/CVE-2026-129837.patch
- rename meta-oe/recipes-extended/valkey/{valkey_9.1.3.bb => valkey_9.1.4.bb} (98%)
- rename meta-oe/recipes-gnome/gmime/{gmime_3.2.15.bb => gmime_3.2.16.bb} (89%)
- create mode 100644 meta-oe/recipes-graphics/gphoto2/libgphoto2/CVE-2026-138158.patch
- create mode 100644 meta-oe/recipes-graphics/neatvnc/neatvnc/0001-Use-nettle-hogweed-version-4.patch
- create mode 100644 meta-oe/recipes-graphics/neatvnc/neatvnc/0002-crypto-Remove-hash-digest-size-argument.patch
- create mode 100644 meta-oe/recipes-graphics/neatvnc/neatvnc/0003-stream-ws-handshake-Fix-crypto_hash_many-argument-mi.patch
- create mode 100644 meta-oe/recipes-graphics/neatvnc/neatvnc/0004-crypto-fix-base16-decode-buffer-length.patch
- rename meta-oe/recipes-graphics/neatvnc/{neatvnc_1.0.1.bb => neatvnc_1.0.4.bb} (71%)
- delete mode 100644 meta-oe/recipes-kernel/ipmiutil/ipmiutil/0002-configure-enable-SSL11-for-OpenSSL-4.patch
- rename meta-oe/recipes-kernel/ipmiutil/{ipmiutil_3.2.2.bb => ipmiutil_3.2.3.bb} (92%)
- rename meta-oe/recipes-multimedia/mikmod/{libmikmod_3.3.16.bb => libmikmod_3.3.17.bb} (90%)
- rename meta-oe/recipes-support/bmap-writer/{bmap-writer_1.0.5.bb => bmap-writer_1.0.6.bb} (80%)
- delete mode 100644 meta-oe/recipes-support/bmap-writer/files/0001-Honour-ImageSize-for-the-last-block.patch
- delete mode 100644 meta-oe/recipes-support/bmap-writer/files/0001-device-Use-the-C-library-s-ioctl-request-type-for-BL.patch
- delete mode 100644 meta-oe/recipes-support/imapfilter/imapfilter/0001-Use-ASN1_STRING-accessors-for-opaque-ASN1_INTEGER.patch
- rename meta-oe/recipes-support/imapfilter/{imapfilter_2.8.5.bb => imapfilter_2.8.7.bb} (80%)
- create mode 100644 meta-oe/recipes-support/libgpiod/libgpiod-2.x/0001-dbus-client-tests-wait-for-each-event-in-the-gpiocli.patch
- delete mode 100644 meta-oe/recipes-support/libgpiod/libgpiod-2.x/fix_gpiodbus_license.patch
- rename meta-oe/recipes-support/libgpiod/{libgpiod_2.3.1.bb => libgpiod_2.3.2.bb} (96%)
- rename meta-oe/recipes-support/liboauth2/{liboauth2_2.4.0.bb => liboauth2_2.4.1.bb} (87%)
- rename meta-oe/recipes-support/multipath-tools/{multipath-tools_0.12.2.bb => multipath-tools_0.12.4.bb} (98%)
- rename meta-oe/recipes-support/pcsc-lite/{pcsc-lite_2.5.1.bb => pcsc-lite_2.5.4.bb} (95%)
- rename meta-oe/recipes-support/pngcheck/{pngcheck_3.0.2.bb => pngcheck_3.0.3.bb} (70%)
- rename meta-oe/recipes-support/thin-provisioning-tools/{thin-provisioning-tools_1.3.3.bb => thin-provisioning-tools_1.3.4.bb} (97%)
- rename meta-oe/recipes-support/usb-modeswitch/{usb-modeswitch-data_20251207.bb => usb-modeswitch-data_20261111.bb} (84%)
- rename meta-oe/recipes-support/usb-modeswitch/{usb-modeswitch_2.6.2.bb => usb-modeswitch_2.6.3.bb} (91%)
- rename meta-oe/recipes-support/usbids/{usbids_2025.12.13.bb => usbids_2026.11.25.bb} (91%)
- rename meta-perl/recipes-perl/libauthen/{libauthen-sasl-perl_2.2000.bb => libauthen-sasl-perl_2.2100.bb} (92%)
- rename meta-perl/recipes-perl/libmozilla/{libmozilla-ca-perl_20250602.bb => libmozilla-ca-perl_20261204.bb} (88%)
- rename meta-python/recipes-devtools/python/{python3-astroid_4.3.3.bb => python3-astroid_4.3.4.bb} (89%)
- rename meta-python/recipes-devtools/python/{python3-coverage_7.16.1.bb => python3-coverage_7.16.2.bb} (84%)
- rename meta-python/recipes-devtools/python/{python3-django_5.2.19.bb => python3-django_5.2.20.bb} (61%)
- rename meta-python/recipes-devtools/python/{python3-django_6.0.10.bb => python3-django_6.0.11.bb} (75%)
- rename meta-python/recipes-devtools/python/{python3-gunicorn_26.2.0.bb => python3-gunicorn_26.2.2.bb} (83%)
- rename meta-python/recipes-devtools/python/{python3-jdatetime_6.1.0.bb => python3-jdatetime_6.1.1.bb} (92%)
- rename meta-python/recipes-devtools/python/{python3-matplotlib_3.10.8.bb => python3-matplotlib_3.10.9.bb} (94%)
- rename meta-python/recipes-devtools/python/{python3-msgpack_1.2.2.bb => python3-msgpack_1.2.3.bb} (83%)
- rename meta-python/recipes-devtools/python/{python3-paramiko_5.0.0.bb => python3-paramiko_5.0.1.bb} (84%)
- rename meta-python/recipes-devtools/python/{python3-parse_1.22.2.bb => python3-parse_1.22.4.bb} (86%)
- rename meta-python/recipes-devtools/python/{python3-py7zr_1.1.3.bb => python3-py7zr_1.1.4.bb} (95%)
- rename meta-python/recipes-devtools/python/{python3-pybase64_1.5.0.bb => python3-pybase64_1.5.2.bb} (75%)
- rename meta-python/recipes-devtools/python/{python3-pylint_4.0.8.bb => python3-pylint_4.0.10.bb} (93%)
- rename meta-python/recipes-devtools/python/{python3-simpleeval_1.0.7.bb => python3-simpleeval_1.0.8.bb} (69%)
- rename meta-python/recipes-devtools/python/{python3-sqlparse_0.6.0.bb => python3-sqlparse_0.6.1.bb} (83%)
- rename meta-python/recipes-devtools/python/{python3-telnetlib3_5.0.1.bb => python3-telnetlib3_5.0.3.bb} (79%)
- rename meta-python/recipes-devtools/python/{python3-texttable_1.7.0.bb => python3-texttable_1.7.4.bb} (74%)
- rename meta-python/recipes-devtools/python/{python3-tox_4.61.2.bb => python3-tox_4.61.5.bb} (92%)
- rename meta-python/recipes-devtools/python/{python3-typeguard_4.6.0.bb => python3-typeguard_4.6.1.bb} (88%)
- rename meta-python/recipes-devtools/python/{python3-tzlocal_5.4.4.bb => python3-tzlocal_5.4.5.bb} (79%)
- rename meta-python/recipes-devtools/python/{python3-virtualenv_21.7.8.bb => python3-virtualenv_21.7.16.bb} (87%)
- rename meta-python/recipes-devtools/python/{python3-wrapt_2.4.0.bb => python3-wrapt_2.4.1.bb} (87%)
- rename meta-python/recipes-devtools/python/{python3-zeroconf_0.151.5.bb => python3-zeroconf_0.151.6.bb} (88%)
- rename meta-python/recipes-extended/send2trash/{python3-send2trash_2.1.0.bb => python3-send2trash_2.2.0.bb} (42%)
- rename meta-webserver/recipes-httpd/apache2/{apache2_2.4.69.bb => apache2_2.4.71.bb} (99%)
- rename meta-webserver/recipes-httpd/nginx/{nginx_1.30.6.bb => nginx_1.30.8.bb} (45%)
+diff --git a/meta-oe/dynamic-recipes/meta-oe-python/recipes-devtools/bcc/bcc/0003-cc-bpf_module_rw_engine-find-the-leaf-type-by-size.patch b/meta-oe/dynamic-recipes/meta-oe-python/recipes-devtools/bcc/bcc/0003-cc-bpf_module_rw_engine-find-the-leaf-type-by-size.patch
+new file mode 100644
+index 0000000000..01aeaa65a7
+--- /dev/null
++++ b/meta-oe/dynamic-recipes/meta-oe-python/recipes-devtools/bcc/bcc/0003-cc-bpf_module_rw_engine-find-the-leaf-type-by-size.patch
+@@ -0,0 +1,78 @@
++From 2c89d7756ec8c8b9683ff1b5f0e19b44b4fc35aa Mon Sep 17 00:00:00 2001
++From: Harish Sadineni <Harish.Sadineni@windriver.com>
++Date: Mon, 7 Dec 2026 22:19:31 -0800
++Subject: [PATCH 1/4] src/cc: find the leaf type by size
++
++BPFModule::annotate() takes the key and leaf types from the LLVM IR type
++of the map's global variable and assumes they are elements 0 and 1.
++
++Since clang 20, clang zero-initializes padding in C initializers and
++emits it as explicit [N x i8] fields (llvm-project commit 7a086e1b2dc0,
++"[clang][CodeGen] Zero init unspecified fields in initializers in C").
++The map globals are defined with an initializer, so with an int key and
++an 8-byte aligned leaf the global becomes:
++
++  @st = global { i32, [4 x i8], %struct.anon, ptr, ... }
++
++so elements()[1] is the padding. The generated reader and writer then
++treat the leaf as a 4-byte char string: a { u64 a; u64 b; } leaf is
++printed as "\x02" and only the first field is read back.
++
++This breaks "test bpf percpu tables" in test_libbcc and test_sscanf in
++test_clang.py.
++
++Pick the first element after the key whose allocation size equals
++table.leaf_size instead. Padding before the leaf is always smaller than
++the leaf's alignment, and therefore smaller than the leaf, so it can
++never match. Without padding the leaf is still elements()[1], and if
++nothing matches fall back to elements()[1] as before.
++
++Upstream-Status: Submitted [https://github.com/iovisor/bcc/pull/5613]
++
++AI-Generated: kiro-cli
++
++Signed-off-by: Harish Sadineni <Harish.Sadineni@windriver.com>
++---
++ src/cc/bpf_module_rw_engine.cc | 18 ++++++++++++++++++
++ 1 file changed, 18 insertions(+)
++
++diff --git a/src/cc/bpf_module_rw_engine.cc b/src/cc/bpf_module_rw_engine.cc
++index 9db67160..4ff55f94 100644
++--- a/src/cc/bpf_module_rw_engine.cc
+++++ b/src/cc/bpf_module_rw_engine.cc
++@@ -18,6 +18,7 @@
++ #include <vector>
++ 
++ #include <llvm/ExecutionEngine/MCJIT.h>
+++#include <llvm/IR/DataLayout.h>
++ #include <llvm/IR/IRBuilder.h>
++ #include <llvm/Support/TargetSelect.h>
++ 
++@@ -454,7 +455,24 @@ int BPFModule::annotate() {
++       if (st) {
++         if (st->getNumElements() < 2) continue;
++         Type *key_type = st->elements()[0];
+++        // Since clang 20 there can be explicit [N x i8] padding between
+++        // the key and the leaf, so the leaf is not always elements()[1].
+++        // Find it by size instead. Padding before the leaf is always smaller
+++        // than the leaf's alignment, so it can never match leaf_size.
++         Type *leaf_type = st->elements()[1];
+++        const DataLayout &DL = mod_->getDataLayout();
+++        for (unsigned i = 1; i < st->getNumElements(); ++i) {
+++          Type *t = st->elements()[i];
+++#if LLVM_VERSION_MAJOR >= 16
+++          uint64_t sz = DL.getTypeAllocSize(t).getFixedValue();
+++#else
+++          uint64_t sz = DL.getTypeAllocSize(t);
+++#endif
+++          if (sz == table.leaf_size) {
+++            leaf_type = t;
+++            break;
+++          }
+++        }
++ 
++         using std::placeholders::_1;
++         using std::placeholders::_2;
++-- 
++2.49.0
++
+diff --git a/meta-oe/dynamic-recipes/meta-oe-python/recipes-devtools/bcc/bcc_0.37.0.bb b/meta-oe/dynamic-recipes/meta-oe-python/recipes-devtools/bcc/bcc_0.37.0.bb
+index 68516aa247..c247dbf676 100644
+--- a/meta-oe/dynamic-recipes/meta-oe-python/recipes-devtools/bcc/bcc_0.37.0.bb
++++ b/meta-oe/dynamic-recipes/meta-oe-python/recipes-devtools/bcc/bcc_0.37.0.bb
+@@ -27,6 +27,7 @@ SRC_URI = "gitsm://github.com/iovisor/bcc;branch=master;protocol=https;lfs=0;tag
+            file://run-ptest \
+            file://ptest_wrapper.sh \
+            file://0002-tests-cc-bind-UDP-socket-before-sockmap-sockhash-upd.patch \
++           file://0003-cc-bpf_module_rw_engine-find-the-leaf-type-by-size.patch \
+            "
+ 
+ SRCREV = "306a2819f73d9525430693e6399d58caf6e12b3b"
+-- 
+2.49.0
 
