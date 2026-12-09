@@ -1,171 +1,167 @@
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5290.1796802926931815788
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8793.1796819510832221997
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 08 Dec 2026 23:55:27 -0800
+ Wed, 09 Dec 2026 04:31:50 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=aecSNAmj;
- dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=AxiXyeT9;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.180.131, mailfrom: pengfei.zhang@oss.qualcomm.com)
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B95pEFO2460205
-	for <openembedded-devel@lists.openembedded.org>; Wed, 9 Dec 2026 07:31:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=av2YRdR2n91+gvX9DuG2C6ywMa95azstd3a
-	lGyoOskM=; b=aecSNAmjX38XItCaFLxivhM0Bx8DYe2tY4m6vLo+lZoYLB0PoEd
-	usgAvxTzv3dlkD6kBnDM4i2mSTymRlGz/bo6rj3SXh9CCkqxQWbbkidG8bAN7XtY
-	DUnuin1MBHZnqozZay7GYXLn6Dto8av+sAiz39JrU4Huodgdq+iG4Y/gdTIbykiS
-	qDgab3FXyipuH0ezZ9xQlBdsgDBgPme24K1st9qI8dphWcTIf7Ki1HGj1A2fIShP
-	m1SBpMqhsxMlTD41MOhDhMC6M5Itqu87kSF0+mK/AArbEsY9YAKMkngNows4lKxm
-	YO4a8kXE7Yxk0h2RponGCWTY7GpmkOmspvw==
-Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf173raqc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 07:31:39 +0000 (GMT)
-Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-4aaa152fbecso680347fac.2
-        for <openembedded-devel@lists.openembedded.org>; Tue, 08 Dec 2026 23:31:39 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=s1KRONa9;
+ spf=pass (domain: gmail.com, ip: 74.125.82.178, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-386ab9ab619so1451331eec.1
+        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 04:31:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796801499; x=1797406299; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796819510; x=1797424310; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=av2YRdR2n91+gvX9DuG2C6ywMa95azstd3alGyoOskM=;
-        b=AxiXyeT9lg4DshdpWCk/EenvEWbGp06lfsSCiX+diU+yj6Z9XnxlRyOM5XztF1qeFl
-         Fh4ogHIfdeCzvsKiyXu4oZ6XRjBxDo+K0RcKK/lTB1/KCI3w0PH2AGP9oIqs/8S0lBU5
-         vRRJQwMOlRjCSU1R+6Ry6vi4q157i/fK1E30SxPgtA1sM8sWYrXwxUfC5IO/0kbRZ3Yo
-         ClXPdwPp05RYOVNvzzjglHrvRemdyLTbel3Due0eF82bPMHpSNkruuSFfx5HE8/pdW1n
-         rFZXtEz0BmKAsU1Ji7GyQ34JIRNQB6PG72e9d7xo3mcjRqLVbAGRUDK4cN9encuRcEN4
-         zqgA==
+        bh=UDqO774AEV1jX6Cmt8IbjWxSFE2gaYjcVJJIEXdNFRo=;
+        b=s1KRONa9LhdHRQ0goqlrVUkqfcfANbMBy83A6xyrAISldDvNKoQPMEyX+uWzAQipvV
+         8yGBLFFSUH/HRgEurnGKkZOC0NBZS6bdfNMRBXFij/NkOP4Jc/id7aIox7/2YYVL0Ymw
+         69VuyHj1w7S56oiNW418hcSXxICrpwtEtN08FUe2U7NanU3PzZ6A1LjOgogliON565Eq
+         Ul4O1UT3I3h3bEKhZxyUEk4UZ6WblgwoS/Z3lUVbRZAbcjv6EI6TdHf1DNIAdOOQf6UJ
+         ZfItwz5WVIb7tORzod98wqPL9IE8RqgjPI3ESGgkH34vl2at0VhjnwHo9FEgg8NqqWBa
+         CVug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796801499; x=1797406299;
+        d=1e100.net; s=20260707; t=1796819510; x=1797424310;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=av2YRdR2n91+gvX9DuG2C6ywMa95azstd3alGyoOskM=;
-        b=O2zXYvzDTjpqUt7HRoq2sjaqcAedt8Lnbp3RPDdSPr+Rf92lax4A+efEO5c91PPu+E
-         eN6xM4RUD1xlU34FoLDuhgbaBW3lArtc3gHWDxCi3YKX+Orxs7OZXq0K52WDqM5DVote
-         fUeS7l/jXSwn8PCkAm/xQzVDA5l59HiEEcDjKp26ZS+XpU/Pw02KpkjBvGXHqkP6aAXn
-         OXo3pdqggPjmWlREWLEujW3tNdFAm/2iD5hyol5HjAVarM8/MZ1A89snGFbYCAizKh3c
-         DZ3rH/kLhvHtw8ynJytfi49yIY0t/DHteYJPpm+MKRVfEDDDax4oYaUJBkARxZDZ6Vx9
-         4btA==
-X-Gm-Message-State: AB4q+uGGYA9FqgTelFdWV/EfRbr8YjLeMt1Ny5NtXyBcPbx2yuUKR7z0
-	blzmcTDajRwNKWt9i8WWxG/5wlh+ZrTffEnmoahZMuClGS/L1drMo/XHfPTD4jbUcCjeTWY0ibz
-	pWqKneHWZfSsNrtWWGmI1TUpdZRLqI0jMQy/CYx0hq52IPb5eu2gxNoSz5+VzrWvtin33Y3bJ8Q
-	Sf2VGbEAiCc/ajbSnT
-X-Gm-Gg: AZFdTZeQJPXILcBYbpOEMbkUkGIZLnD1tvrBghPE3CLtIoCmLRkNV5wITLs+Ee1e7Vr
-	YQVzdp3G6sAjMcNhtyP8CQxHcXRrhnn2t4dysjph24Ra9q/Sraq0Ya4ZCZwvVI0AKxPysdrjusq
-	eURAccILegtVjJcrX97ydTA6ii4f7M/VtjwDxqgX6ALJAiaJCTk7K+GluhrT/vIJe/e+VS8Eile
-	Ui7mh6iTgQbn5cv5Fi2Wp25vznBJ7ypj+vo+2K+0HU0ExnRLtdXbeaAF9pEeQR1+Zn2ZHHo1LLJ
-	cSrUf4YDlRywcYuHqSx5uiaF0WWF9SzRUtKEU5ccR5XD2rMUZbWxnBWAHPRAN89s/V0wnv8a9M1
-	z55G45RfqIPtICShigntt/yHp82jsFjjCKrYrmuCv/mcuftTSmeFsoimTAO8nEzLkI1iJtzSdKB
-	3QA8MqAx9d/zl7jcvOO219dkfgBawE
-X-Received: by 2002:a05:6870:16e1:b0:4ad:9042:bbbd with SMTP id 586e51a60fabf-4f512bdfa35mr1143009fac.21.1796801499288;
-        Tue, 08 Dec 2026 23:31:39 -0800 (PST)
-X-Received: by 2002:a05:6870:16e1:b0:4ad:9042:bbbd with SMTP id 586e51a60fabf-4f512bdfa35mr1142994fac.21.1796801498881;
-        Tue, 08 Dec 2026 23:31:38 -0800 (PST)
-Received: from hu-penzhan-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4f4c0f3398fsm1521732fac.10.2026.12.08.23.31.37
+        bh=UDqO774AEV1jX6Cmt8IbjWxSFE2gaYjcVJJIEXdNFRo=;
+        b=ihydx+uFrux5oi5N1TM5LCf6hf2ue5k7H+NlB0senIg35RqfCVPwvOk2EPTOz1KY15
+         eS+lw2Na+35SpK9rRWejVMIYPbwAWXWXI500J+Eo0Vv41W7NzVcN4FHim2kjar2ojH4Z
+         e4HL/D0SOObrVEsQZ0F390aWzF0DYR84G/MLYc1NR2HaQb5VLIZqvaAY45pVqFP6wnRA
+         0wEwhH9eu1kJ+Yz2uTIMeWUVnU1Sw1Pu03MK9kLpmmEVqXh9TUvkbYqKMEQeWDbwm1d9
+         QWnwLdggAFdUjPDu1ScJhbyN39CuHnCf+qgquHIwasa2DwhIEX9QMbdzzS3G1/FzIZXk
+         2Csw==
+X-Gm-Message-State: AB4q+uFTJknj9DPEXyXyEgbFJEZKHwQH6gXbdx759R3dupqpZn2scC0E
+	oVK5dA/dQgOC6xrFrfvU5KttLUaf68aoPOTIBl5hjMWe1sjnphysDRSgCdU8ID9wrGWzVw==
+X-Gm-Gg: AZFdTZcEAwnBxikWd4oi1NKAIuAaxJiD/ptSlYgbllbLZP5FPsFReO2Zch5jyioJjTE
+	WYeXdnpgAHm942wX5Kks3oey7bs193LIVXp8IQzkEZUMTdxOYpF38SVxVi3TW5bDUFSUAaRcbRz
+	d9A6a79b7GE/AYgE9DO2j9If3kUsYsPN9I1BBSwCJfFRkDi9D3bVL8raThFkfMwHjCA/nRggRoc
+	qRIJOqhH+Mzd+BIFp3beAp7hzCJISUvQ9kt0ZNGJ7rTfX+0a0oe8enSIbdh8r9Ia2Vsn3jRFudP
+	u9J14+geAR0Ao0NOmHhXtv72AdUXZXNtBDpDYk8VYmWnDLk4uARSv9rwfdntXUsw4Z5h/EaLdYN
+	s9ClepbCvhphBUxbQgquJRwi5sOOwFzFrNGbqeuDdKdmyB+hdYZGFrEr8KFr0rP4TgbHRxLcY0z
+	BfXataylFRcE7n1n1ixnmeyFPQbrHJ4C4kP6lxZi3bQ3nG0W0+egFoRCciK3hqCioWL0dUi6l/+
+	SjTGXJf7PwCSrnnkIaCgVXGM5Sxhflh32oG3gGjZCdAazFYoKEiy+HwQtiUjTg7n/kx2foDWiP6
+	FiNHb4vI1zDVXHE6utwGqky5yJ1D5suZ6DUPgZ3Sl0RevnrauBzTMGzsoPcAcLxdZLtjq4izjQ5
+	CC3IYakwK1R8hWCTCi8utjrMuX17QXSMZjDrnFkD9raTDNmt8gEE03V0moaXOWWL1fdSMQTokK1
+	aEFTA1PC+1z91yi1GSULPQZFf+Mv0g2IB5akxzqlKKsotD7dqVTTX9j+++y7IaS6ssIsF8dyvYF
+	0IIFdITtJrR6cyL7Mp554TK8BVhLqSds8Pnz7EIZNeL8/uaEXeqfhDu+lDw3nOiOcM0GX2vfieE
+	ptPK
+X-Received: by 2002:a05:693c:61cc:b0:387:4916:5f47 with SMTP id 5a478bee46e88-389bc39de3dmr2825351eec.30.1796819509969;
+        Wed, 09 Dec 2026 04:31:49 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becab538sm8471963eec.1.2026.12.09.04.31.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 23:31:38 -0800 (PST)
-From: Pengfei Zhang <pengfei.zhang@oss.qualcomm.com>
+        Wed, 09 Dec 2026 04:31:49 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: qli_sdc_iot_wlan_host_oss.external@qti.qualcomm.com,
-        pengfei.zhang@oss.qualcomm.com
-Subject: [meta-oe] hostapd: enable OCV, 802.11r, 802.11ax, and 802.11u support
-Date: Tue,  8 Dec 2026 23:31:36 -0800
-Message-Id: <20261209073136.3957223-1-pengfei.zhang@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH] minio: Upgrade 2026-12-06 -> 2026-12-07
+Date: Wed,  9 Dec 2026 04:31:48 -0800
+Message-ID: <20261209123148.1038804-1-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
-X-Proofpoint-GUID: -swCzDLloDfBwUWmhLXpymwg4zGCFsqm
-X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b1903db cx=c_pps
- a=zPxD6eHSjdtQ/OcAcrOFGw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=vSRrnI5QkP4ZcP5AEmcA:9 a=y8BKWJGFn5sdPF1Y92-H:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyNiBTYWx0ZWRfX2TNs895p+aBb
- p2Lu0qaC1M61idezVkWJRNf+t2eMa3qOj0DVwH0SsQNYy4jJJYvQMY4+nyeKzVJCKoEnGgY3YSx
- IvjUQK0yDkIl2V++MsiM6F01rCRGWVg=
-X-Proofpoint-ORIG-GUID: -swCzDLloDfBwUWmhLXpymwg4zGCFsqm
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyNiBTYWx0ZWRfX1A5WJ7frJ8XY
- vN8dwCL0okCmOiNp/ZR8V+pyH08Z3wVgwhn+GrZp04Zx0vGr/eWM45eefpkkjYKIpkhuR95kWje
- oP/TJ7J0kE5JQwSZ5KYgzBqrxcA6+QEwWt8VnZdEQkCL9e8dIF6Tj8R1MtSAYqiJEM2nRRqoIeW
- sBj/v//CKccKf6QlUcZGNDU9vrGqyXd6Oi/Dv0vfEapwXFg9FvQSxeIQO4TmeP64q7HjJOuueFO
- U2mB17aIRX8dT6RpCF3cgXBKdYhlM5Vvs/OugW5sGT2L1dvNd0bKDUBH1xgJ4n1mZC6P0CvPGON
- DeP+CtpaY06xaTtp4Z2T5/7rQ2b3MBisadDxyof0lqT5kCDQdbBkGAnY6nx+rEiv2q7HM1O850j
- JpV2pB+Ym2B0ApetxQNGlLbLPrviFqqABi/u9sJjIkYUy7FHwAoscUmfFmx86+LrWAWwUB+z/u8
- tzRPkrOu1DgJH68KoDA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 impostorscore=0 phishscore=0 bulkscore=0 spamscore=0
- malwarescore=0 adultscore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090026
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 08:50:01 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134256
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 12:32:00 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134257
 Content-Type: text/plain; charset="utf-8"
 
-This patch enables the following build-time options in defconfig, all
-of which have no runtime impact unless configured:
-Operating Channel Validation (OCV)
-Fast BSS Transition (IEEE 802.11r)
-High Efficiency support (IEEE 802.11ax)
-Interworking support (IEEE 802.11u)
+Upstream deleted the RELEASE.2026-12-06T00-00-00Z tag and published
+RELEASE.2026-12-07T07-00-00Z instead, so fetching the old recipe from
+scratch fails:
 
-AI-Generated: Uses Codex
-Signed-off-by: Pengfei Zhang <pengfei.zhang@oss.qualcomm.com>
+  do_fetch: Fetcher failure: ... 'fetch', 'origin', '--depth', '1', '--',
+  'RELEASE.2026-12-06T00-00-00Z'] failed with exit code 128
+
+and builders with an existing clone fail in do_unpack with
+"No up to date source found: clone directory not available or not up
+to date".
+
+The new tag is not at midnight, so add RELEASE_TIME and derive the tag
+and the embedded version from it.
+
+Changes since the 2026-12-06 commit:
+- Security hardening: bind POST SSE-C conditions, authorize copy and
+  archive entries with client-supplied SSE headers, validate upload SSE
+  headers and bind KMS key conditions, bind derived credentials to
+  verified parents
+- Enforce metadata walk quorum, keep quorum errors across joined S3 and
+  admin failures, bound namespace lock retries
+- Fix webhook worker timestamp races
+- Require silo-pkg v3.17.3; bump silo-console and mc modules
+
+Regenerate the go-mods and licenses includes with
+bitbake -c update_modules.
+
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../recipes-connectivity/hostapd/hostapd/defconfig  | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ meta-oe/recipes-extended/minio/minio-go-mods.inc           | 6 +++---
+ meta-oe/recipes-extended/minio/minio-licenses.inc          | 6 +++---
+ .../minio/{minio_2026-12-06.bb => minio_2026-12-07.bb}     | 7 ++++---
+ 3 files changed, 10 insertions(+), 9 deletions(-)
+ rename meta-oe/recipes-extended/minio/{minio_2026-12-06.bb => minio_2026-12-07.bb} (92%)
 
-diff --git a/meta-oe/recipes-connectivity/hostapd/hostapd/defconfig b/meta-oe/recipes-connectivity/hostapd/hostapd/defconfig
-index b8745024d9..c9dfc38488 100644
---- a/meta-oe/recipes-connectivity/hostapd/hostapd/defconfig
-+++ b/meta-oe/recipes-connectivity/hostapd/hostapd/defconfig
-@@ -46,6 +46,9 @@ CONFIG_IAPP=y
- # WPA2/IEEE 802.11i RSN pre-authentication
- CONFIG_RSN_PREAUTH=y
+diff --git a/meta-oe/recipes-extended/minio/minio-go-mods.inc b/meta-oe/recipes-extended/minio/minio-go-mods.inc
+index ee87d90883..b7f7b502f7 100644
+--- a/meta-oe/recipes-extended/minio/minio-go-mods.inc
++++ b/meta-oe/recipes-extended/minio/minio-go-mods.inc
+@@ -193,9 +193,9 @@ SRC_URI += "\
+     gomod://github.com/oklog/ulid/v2;version=v2.1.2;sha256sum=0af1a4847c9dcf0084230afbe6d9265f433d9f45e2507ce155e3dbbd312aa7c3 \
+     gomod://github.com/olekukonko/tablewriter;version=v0.0.5;sha256sum=ba678c0fddd0645293afc2ac50a5943730d755e31059f588f4b4a8c581b65dad \
+     gomod://github.com/pandatix/go-abnf;version=v0.5.5;sha256sum=66f3e5a08438d897f3ffe1caec5b57888dc51736370473ddd896dfe809ccf192 \
+-    gomod://github.com/pgsty/mc;version=v0.0.0-20261205115855-81296ef3fe79;sha256sum=87dd2c86c4636f6f90e1d73f43ae8b35a58006fcebebcf09cbebff4cc3d3d4b7 \
+-    gomod://github.com/pgsty/silo-console;version=v0.0.0-20261205125258-4d0ca60d3c24;sha256sum=2093907272059d165ea6083c55ef22fd6f513c68ac564459d1769ca0c8ed9462 \
+-    gomod://github.com/pgsty/silo-pkg/v3;version=v3.17.0;sha256sum=a5682de4197b2d3c69cd3a973d9ed03f44a2539895d4853a749178590df29d88 \
++    gomod://github.com/pgsty/mc;version=v0.0.0-20261206235548-3713ca1e713e;sha256sum=fcaf5f2da765b7ab0b5b11681f650635b50450a482361813611f9ec3f55f0553 \
++    gomod://github.com/pgsty/silo-console;version=v0.0.0-20261207000234-2e9e7c17f5ef;sha256sum=9e3472e2ea7315613147e70885b7e6d24954e522ebd574a13a56cff4bc824d35 \
++    gomod://github.com/pgsty/silo-pkg/v3;version=v3.17.3;sha256sum=fae74dc80c906eaa147f46da23c7bc02cb1b465b81034b40a2f564b04fbcee28 \
+     gomod://github.com/philhofer/fwd;version=v1.2.1;sha256sum=9ec2258d5158e79d534c60e4460bb3201eaeaf64ad7f5cce9dc4bea17b877bb4 \
+     gomod://github.com/pierrec/lz4/v4;version=v4.1.34;sha256sum=8a7eec842cba4a2d54e56b8158ad9bdf37de7b1cb38f9de8437fad4c20419fb6 \
+     gomod://github.com/pkg/browser;version=v0.0.0-20240102092130-5ac0b6a4141c;sha256sum=8524ae36d809564d1f218978593b5c565cf3ee8dccd035d66b336ad0c56e60d1 \
+diff --git a/meta-oe/recipes-extended/minio/minio-licenses.inc b/meta-oe/recipes-extended/minio/minio-licenses.inc
+index 583da6978c..2151e7a3ab 100644
+--- a/meta-oe/recipes-extended/minio/minio-licenses.inc
++++ b/meta-oe/recipes-extended/minio/minio-licenses.inc
+@@ -201,9 +201,9 @@ LIC_FILES_CHKSUM += "\
+     file://pkg/mod/github.com/oklog/ulid/v2@v2.1.2/LICENSE;md5=86d3f3a95c324c9479bd8986968f4327;spdx=Apache-2.0 \
+     file://pkg/mod/github.com/olekukonko/tablewriter@v0.0.5/LICENSE.md;md5=0b3be5790ce7a5a6c959f60a5ce4c138;spdx=MIT \
+     file://pkg/mod/github.com/pandatix/go-abnf@v0.5.5/LICENSE;md5=d3af9189e0a449a8402ddf72567f0748;spdx=MIT \
+-    file://pkg/mod/github.com/pgsty/mc@v0.0.0-20261205115855-81296ef3fe79/LICENSE;md5=eb1e647870add0502f8f010b19de32af;spdx=AGPL-3.0-or-later \
+-    file://pkg/mod/github.com/pgsty/silo-console@v0.0.0-20261205125258-4d0ca60d3c24/.license.tmpl;md5=827e9e66e41a17097098394f08613ed0;spdx=AGPL-3.0-or-later \
+-    file://pkg/mod/github.com/pgsty/silo-pkg/v3@v3.17.0/LICENSE;md5=eb1e647870add0502f8f010b19de32af;spdx=AGPL-3.0-or-later \
++    file://pkg/mod/github.com/pgsty/mc@v0.0.0-20261206235548-3713ca1e713e/LICENSE;md5=eb1e647870add0502f8f010b19de32af;spdx=AGPL-3.0-or-later \
++    file://pkg/mod/github.com/pgsty/silo-console@v0.0.0-20261207000234-2e9e7c17f5ef/.license.tmpl;md5=827e9e66e41a17097098394f08613ed0;spdx=AGPL-3.0-or-later \
++    file://pkg/mod/github.com/pgsty/silo-pkg/v3@v3.17.3/LICENSE;md5=eb1e647870add0502f8f010b19de32af;spdx=AGPL-3.0-or-later \
+     file://pkg/mod/github.com/philhofer/fwd@v1.2.1/LICENSE.md;md5=cfd452e4c91aa5191e3af8f3e4b67a9a;spdx=MIT \
+     file://pkg/mod/github.com/pierrec/lz4/v4@v4.1.34/LICENSE;md5=09ece85f3c312a63b522bfc6ebd44943;spdx=BSD-3-Clause \
+     file://pkg/mod/github.com/pkg/browser@v0.0.0-20240102092130-5ac0b6a4141c/LICENSE;md5=2c6b03e6a9b13bd75b50a8dbeed074da;spdx=BSD-2-Clause \
+diff --git a/meta-oe/recipes-extended/minio/minio_2026-12-06.bb b/meta-oe/recipes-extended/minio/minio_2026-12-07.bb
+similarity index 92%
+rename from meta-oe/recipes-extended/minio/minio_2026-12-06.bb
+rename to meta-oe/recipes-extended/minio/minio_2026-12-07.bb
+index 2530761076..9368fdb22d 100644
+--- a/meta-oe/recipes-extended/minio/minio_2026-12-06.bb
++++ b/meta-oe/recipes-extended/minio/minio_2026-12-07.bb
+@@ -9,9 +9,10 @@ LICENSE = "AGPL-3.0-or-later"
+ LIC_FILES_CHKSUM = "file://src/${GO_IMPORT}/LICENSE;md5=eb1e647870add0502f8f010b19de32af"
+ require ${BPN}-licenses.inc
  
-+# Support Operating Channel Validation
-+CONFIG_OCV=y
-+
- # PeerKey handshake for Station to Station Link (IEEE 802.11e DLS)
- CONFIG_PEERKEY=y
+-RELEASE_TAG = "RELEASE.${PV}T00-00-00Z"
++RELEASE_TIME = "07-00-00"
++RELEASE_TAG = "RELEASE.${PV}T${RELEASE_TIME}Z"
+ SRC_URI = "git://github.com/pgsty/silo.git;protocol=https;branch=main;destsuffix=${GO_SRCURI_DESTSUFFIX};tag=${RELEASE_TAG}"
+-SRCREV = "a8b3e68743afe89e216d5013ad3a5ede4612b540"
++SRCREV = "ce33110a0f5b7a16a162846ade0e1b07117266c8"
+ require ${BPN}-go-mods.inc
  
-@@ -130,7 +133,7 @@ CONFIG_RADIUS_SERVER=y
- CONFIG_IPV6=y
- 
- # IEEE Std 802.11r-2008 (Fast BSS Transition)
--#CONFIG_IEEE80211R=y
-+CONFIG_IEEE80211R=y
- 
- # Use the hostapd's IEEE 802.11 authentication (ACL), but without
- # the IEEE 802.11 Management capability (e.g., madwifi or FreeBSD/net80211)
-@@ -142,6 +145,9 @@ CONFIG_IEEE80211N=y
- # IEEE 802.11ac (Very High Throughput) support
- CONFIG_IEEE80211AC=y
- 
-+# IEEE 802.11ax HE support
-+CONFIG_IEEE80211AX=y
-+
- # IEEE 802.11be EHT support
- # CONFIG_IEEE80211AX is mandatory for setting CONFIG_IEEE80211BE.
- CONFIG_IEEE80211BE=y
-@@ -157,6 +163,11 @@ CONFIG_SAE_PK=y
- # code is not needed.
- #CONFIG_NO_STDOUT_DEBUG=y
- 
-+# Interworking (IEEE 802.11u)
-+# This can be used to enable functionality to improve interworking with
-+# external networks.
-+CONFIG_INTERWORKING=y
-+
- # Automatic Channel Selection
- # This will allow hostapd to pick the channel automatically when channel is set
- # to "acs_survey" or "0". Eventually, other ACS algorithms can be added in
--- 
-2.34.1
-
+ UPSTREAM_CHECK_GITTAGREGEX = "^RELEASE\.(?P<pver>\d{4}-\d{2}-\d{2})T"
+@@ -39,7 +40,7 @@ python go_extract_lic_modules() {
+ }
+ do_compile[prefuncs] += "go_extract_lic_modules"
+ GOBUILDFLAGS:append = " -tags=kqueue"
+-GO_EXTRA_LDFLAGS = "-X ${GO_IMPORT}/cmd.Version=${PV}T00:00:00Z \
++GO_EXTRA_LDFLAGS = "-X ${GO_IMPORT}/cmd.Version=${PV}T${@d.getVar('RELEASE_TIME').replace('-', ':')}Z \
+                     -X ${GO_IMPORT}/cmd.ReleaseTag=${RELEASE_TAG} \
+                     -X ${GO_IMPORT}/cmd.CommitID=${SRCREV} \
+                     -X ${GO_IMPORT}/cmd.ShortCommitID=${@d.getVar('SRCREV')[:12]}"
