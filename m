@@ -1,79 +1,101 @@
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3803.1796794436664759186
+Received: from aer-iport-5.cisco.com (aer-iport-5.cisco.com [173.38.203.67])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.4358.1796797232884543281
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 08 Dec 2026 21:33:56 -0800
+ Tue, 08 Dec 2026 22:20:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=vl5VEC64;
- spf=pass (domain: gmail.com, ip: 74.125.82.182, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-387486ad5abso1062646eec.0
-        for <openembedded-devel@lists.openembedded.org>; Tue, 08 Dec 2026 21:33:56 -0800 (PST)
+ dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=k3ARMZgU;
+ spf=pass (domain: cisco.com, ip: 173.38.203.67, mailfrom: braychur@cisco.com)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796794436; x=1797399236; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TKt5AJFwt0Xa1w2G4QnwPH7sIx8+RpP43bFZDPH6wRg=;
-        b=vl5VEC64bWoxnfJD7F8t7VMYcpk8XExas7tkNR1K80M82Yupiu/rqNHBt8GnFBfr2i
-         aZf64kXOSk4y5Sf/bVncBc42mhbL1kLwYCwKoweTxF/GTGOcwIUOw/Io2p7w6z3oU70B
-         JLTtpjWeYsNQoysxfVuepnW9RSEX8fADTf63CsfxUjKx66o9fMpRDKgZ0PMq0SkRa/7B
-         ag50L5nrHN+msSmbC5pLZxbU9k4gXdd6ceeEQkZQXB9FTNvcz9ZUI3jZqhhrmHLGTya+
-         e3l6UYTpdBzi2VkXHW5B1SCrhgd5R+vIv1cUlD02Se/EvMsX9eAnYgQD+2ttmbEmwtBz
-         KpTw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796794436; x=1797399236;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TKt5AJFwt0Xa1w2G4QnwPH7sIx8+RpP43bFZDPH6wRg=;
-        b=hvMY8xLWUTOrJN9me/crMbXKq9PSvJeXYlk5OlANtWa3TRySOrje6qKRu46pP4MXC0
-         W65oo0MjDv36KubpqoFKy8bOMsMrQEKCKQLs/7ZGR4pFg701rwJ4EOYPWVSb5GTyZR9g
-         bSUVS5QWUB0gKjqgOBnPyE8wxRa9Ypu4ko78KlIOo9Vuk3TPNusunE1Sgp+BIKQS5Lld
-         dE+zEAsBZHgSdkos3AcK/MZn2/PQ08LfP+3Q4NBIQvjmMQsxGI9yRyFUJ+RQH3mnOrIi
-         gkRriHIw3I0V78/p0oF6AUtYcFTImP2fyZxAYc9Y7KbPTw7hjqqCbXkwK17Rc+zd1DBN
-         PDIg==
-X-Forwarded-Encrypted: i=1; AL+hErEZtU8BF/CL8MrSTK0PJyf8WNslk+yeDZMPK88VVRTj7l0LnvykHdZyhQqsuBnpLwa+g3VMnNUEh/uLmBMDClhOlHw=@lists.openembedded.org
-X-Gm-Message-State: AB4q+uFKaCuLjxwiqVn555i0VIKLW2k93PPtW2TrKguLB+O3RDfRuKTQ
-	MgkV9xtVIziZDjoQmeZ9w5tnK6zh+U9c0krjeNfPuhsyKajKUAwOJJH7
-X-Gm-Gg: AZFdTZeQPPbcpssKuPpQX2Q8ntwCtqGUj+iJHdPWUKKSVqiSOnFuHmhiiG1AKWugDdQ
-	JXKwXUBrJumAIAenlm/o7OraHdpS1uQjfjw6pq7e35/hLgRV7SEEgb49s99PQYwZ1AY8RoUJyfO
-	jEzkNGHW3JGyPD7Z2CPLTABENg1abyKdrNBDuFL2zhDnCY+uPNLhARKVf2zT5ayfXSR6lQymk1W
-	LB4kGoofrVzuElBreg+LVGlYvvQwQrM1htpQ6qcAQV4qB4hWBI7CdiNcTDmlcGOE9jIKQcEqcib
-	hNYrZUXegcfI3qfo70q8Q1PcF36lyizGOPIH9KF3lSrAabwMxFSUNMsN9uKTpMwMj+zFOMwgyB4
-	+H2+6xY9EWK1hhsMLmmIhb0MRMf3GGJ/XF0Kdt5U7OzfTwDAQJakWn4prwd+rFF4en2X8mRsGL6
-	uXJaojalEEa/YCPxqmRDEqeWRuWRexd3hsYtBh9wLqVpCRxkdhZQU6YLRAz5KSQUfVIEgi24wer
-	qVrbWr5rT/dG1Dc8RjDEoF/Km/NHjNtc/R38jXCKxjibpMbNu5Zxu8TD61NGx0rMfsNTN5Bc+eW
-	B0TwHhRoxWfGxGn2dt0kt2ADSZXvXN0aEqxlI3/LXQ6mEfAeQHh9bnXLTB9bHEJbqkHQ15kAPJy
-	RZ2TMv5KplJlSkP07es+/iZThpUaA1Ei2tvi0dIEnpC9QeT4LGc8t4BQ8mDopAFcpnsESH0Qxoy
-	K4b9AH6o/Cl6UjBN1Nys7SITOTByG/vLLRsOPsWhqqt3rGEOGpu8sHBNa6vnPCm0GnBYnkxNsDV
-	Rlzncr9TEPU5Ei+uO6Z3JYK3FTgHnUAYCnkbvhBArdQxy1My9uVvjfo/Q/DzJjy74nJcRwkb2Lu
-	l2M8
-X-Received: by 2002:a05:7300:fc05:b0:386:b950:6ed with SMTP id 5a478bee46e88-389bc60439emr1434929eec.38.1796794435682;
-        Tue, 08 Dec 2026 21:33:55 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6af15sm4093483eec.11.2026.12.08.21.33.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 21:33:55 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
-	openembedded-devel@lists.openembedded.org
-Subject: Re: [blacksail][PATCH 000/129] Blacksail pull request
-Date: Tue,  8 Dec 2026 21:33:53 -0800
-Message-ID: <20261209053353.622234-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <cover.1796718053.git.ankur.tyagi85@gmail.com>
-References: <cover.1796718053.git.ankur.tyagi85@gmail.com>
+  d=cisco.com; i=@cisco.com; l=1342; q=dns/txt;
+  s=iport01; t=1796797233; x=1798006833;
+  h=from:to:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Y3muLNH0qQpo/6CEa66n6yYjGMMPc0Ese8nijhR3k9s=;
+  b=k3ARMZgUbwuqfm18RQcFCcY3d3IInBgg0Xl3TyMoGK01IXf9Y94W12vV
+   Z3RIUfgzJ6G0EiDkRO9TCBOAEV07dI0EMSXroxi4jvmYeEtOESHlpacbv
+   fRidq9z1BEFZCSUTszGNsy5FvHFnNtKz9JegQSkNsx8C2XXvjt6EVCFpP
+   iPfUxvWsuJX2mknhUAIHqNgNKTbN+luF9f6icQTKRCxIAEl3vAOL3NlTm
+   e/bC3AEKdP2NfRXFYk5IBM0OOhNvIIjuI6C9a958bpCL3fCNzIFMSXypf
+   nSURgghj3tEbGXUr2U9ciPGtztWeNNFhUW676od2+ALGIBYh7APKRCHcQ
+   w==;
+X-CSE-ConnectionGUID: Ops/a6L7QjutOyWLfu76XA==
+X-CSE-MsgGUID: 5xohIvcyQEyT3JxSCnuPuA==
+X-IPAS-Result: =?us-ascii?q?A0BYAgDU8hhr/9JK/pBaHgEBCxIMggULgld1YUJJA5Qpg?=
+ =?us-ascii?q?iGLeZIzgX4PAQEBD0oHBAEBhD+ObAImNAkOAQIEAwIDAQEBAQEBAQEBAQEBC?=
+ =?us-ascii?q?gEBBQEBAQIBBwWBDhOGTw2QSwEYAYE5RIMCAYJ0AgERu0CCLIEBgykBPwJDU?=
+ =?us-ascii?q?NlLgWgBCxQBgTiNaXUBhH4nG4FJRIEVg2qBBYFQDAGCLoV5BF+BQ4EMmi9Ig?=
+ =?us-ascii?q?R4DWSwBVRMNCgsHBYFoAzUSKhVuMh2BIzsXgQcbBgWBHIEegRKBA1uBKyZeI?=
+ =?us-ascii?q?YEGgXYCglCCAAIBRkEOB0VTCSVDEkckIggSCQETGiwKgRo1PAkmPxUMZwsaB?=
+ =?us-ascii?q?WEIAg0McjkQMBwkLwUXJjwbB4EMJx0bFw4CKAYVIQuBCxoFB20HExgNSBEsN?=
+ =?us-ascii?q?xUZBD5uB5UsgiSBORwBYASBDQppOZM4kiyhEYQtjCWVOxozqnMLmH2OC5V7W?=
+ =?us-ascii?q?YRrgWg8gSgcAwsHTSMVgyIJShkPjjmDa4F/zFwkNQIMLwEBBwIHDgMLgWiSA?=
+ =?us-ascii?q?AEB?=
+IronPort-Data: A9a23:ajuPLa/PKdGu4hW7MPDEDrUD13+TJUtcMsCJ2f8bNWPcYEJGY0x3y
+ DQXCjqFMq2ONjfwfYwnbom18UsPucSHzdU1TQs6pS1EQiMRo6IpJzg2wmQcns+2BpeeJK6yx
+ 5xGMrEsFOhtEDmB4E/rYuK8xZVF/fngbqLmD+LZMTxGSwZhSSMw4TpugOdRbrRA2bBVOCvT/
+ 4mjyyHjEAX9gWAtaDpFs/vrRC5H5ZwehhtJ5jTSWtgT1LPuvyF9JI4SI6i3M0z5TuF8dsamR
+ /zOxa2O5WjQ+REgELuNyt4XpWVTH9Y+lSDX4pZnc/DKbipq/0Te4Y5nXBYoUnq7vh3S9zxHJ
+ HqhgrTrIeshFvWkdO3wyHC0GQkmVUFN0OevzXRSLaV/wmWeG0YAzcmCA2kRJZZf87hTXlhM6
+ OA/OQ8pYA3c2dKflefTpulE3qzPLeHiMZlavjRryivUSK53B5vCWK7No9Rf2V/chOgXQaqYP
+ ZdFL2UzKk6ZO3WjOX9PYH46tO2yj2j0cyBCgFmUvqEwpWPUyWSd1ZCzaoqIJ43TGq25mG7Ft
+ mXG3nryEyg3JeDE6yq+2XSxvvLmyHaTtIU6UefQGuRRqFqLy2oeDRcbWVe2rby1h1CzX/pbK
+ lcI4WwptaU0+UmhQ9XxUhH+p2SL1iPwQPJZHvd/7ESGzbDZpl7IQGMFVTVGLtchsafaWAAX6
+ 7NApPuxbRQHjVFfYSv1Gmu8xd9qBRUoEA==
+IronPort-HdrOrdr: A9a23:yLwgzaMPQ8ybAsBcTvGjsMiBIKoaSvp037BN7TESdfU7SKKlfq
+ yV8cjztiWE6wr5JktApTnoAsDpKhnhHPVOjrX5U43PYOCfgguVBbAny5f+yDv9HCC73Otc2a
+ B8N5VaMrTLfD1HZQKQ2njeLz7mq+P3lJyVuQ==
+X-Talos-CUID: =?us-ascii?q?9a23=3A0tXFXWgpowQ3Q8Dtza+s5Mrh0DJuVWXGi36OBxC?=
+ =?us-ascii?q?BC3t1b6yqbVGNp/1Uup87?=
+X-Talos-MUID: 9a23:VbcQrQWsEsXznjXq/GL8gzFDKsx52om/NBsvga4tvdS8KAUlbg==
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-AV: E=Sophos;i="6.29,87,1794873600"; 
+   d="scan'208";a="62855917"
+Received: from aer-l-core-09.cisco.com ([144.254.74.210])
+  by aer-iport-5.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 09 Dec 2026 06:20:29 +0000
+Received: from sjc-ads-22316.cisco.com (sjc-ads-22316.cisco.com [171.70.24.48])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by aer-l-core-09.cisco.com (Postfix) with ESMTPS id C800A1800012B
+	for <openembedded-devel@lists.openembedded.org>; Wed,  9 Dec 2026 06:20:28 +0000 (GMT)
+Received: by sjc-ads-22316.cisco.com (Postfix, from userid 1893719)
+	id 69346CC1288; Tue,  8 Dec 2026 22:20:27 -0800 (PST)
+From: Bansi Raychura <braychur@cisco.com>
+To: openembedded-devel@lists.openembedded.org
+Subject: [meta-networking][scarthgap][PATCH] open-vm-tools: Ignore CVE-2026-123918
+Date: Tue,  8 Dec 2026 22:20:26 -0800
+Message-Id: <20261209062026.1269097-1-braychur@cisco.com>
+X-Mailer: git-send-email 2.35.6
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-22316.cisco.com [171.70.24.48];TLSv1.3;TLS_AES_256_GCM_SHA384;256
+X-Outbound-SMTP-Client: 171.70.24.48, sjc-ads-22316.cisco.com
+X-Outbound-Node: aer-l-core-09.cisco.com
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 05:33:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134246
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 06:20:41 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134247
 Content-Type: text/plain; charset="utf-8"
 
-Hi Ankur,
+Analysis:
+- CVE-2026-123918 affects the VGAuth service. [1]
+- The default recipe disables VGAuth using --disable-vgauth and
+  --without-pam.
+- Report not-applicable-config for the default package configuration.
 
-Thanks, this series has been merged into blacksail.
+Reference:
+[1] https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39626 (VMSA-2026-0011)
+[2] https://nvd.nist.gov/vuln/detail/CVE-2026-123918
 
--Khem
+Signed-off-by: Bansi Raychura <braychur@cisco.com>
+
+diff --git a/meta-networking/recipes-support/open-vm-tools/open-vm-tools_12.3.5.bb b/meta-networking/recipes-support/open-vm-tools/open-vm-tools_12.3.5.bb
+index 1bad8ea45b..8881581bca 100644
+--- a/meta-networking/recipes-support/open-vm-tools/open-vm-tools_12.3.5.bb
++++ b/meta-networking/recipes-support/open-vm-tools/open-vm-tools_12.3.5.bb
+@@ -122,5 +122,6 @@ python() {
+ }
+ 
+ CVE_PRODUCT = "open-vm-tools vmware:tools vmware:open_vm_tools"
++CVE_STATUS[CVE-2026-123918] = "not-applicable-config: VGAuth is disabled by --disable-vgauth and --without-pam"
+ CVE_STATUS[CVE-2014-4199] = "fixed-version: No action required. The current version (12.3.5) is not affected by the CVE which affects version 10.0.3"
+ CVE_STATUS[CVE-2014-4200] = "fixed-version: No action required. The current version (12.3.5) is not affected by the CVE which affects version 10.0.3"
