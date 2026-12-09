@@ -1,135 +1,95 @@
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.11273.1796827255828440321
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2636.1796841263890079116
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 09 Dec 2026 06:40:55 -0800
+ Wed, 09 Dec 2026 10:34:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=mvkUx3WN;
- spf=pass (domain: gmail.com, ip: 209.85.128.174, mailfrom: schonm@gmail.com)
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4cd576f2aso6319797b3.0
-        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 06:40:55 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=PPL0he9t;
+ spf=pass (domain: gmail.com, ip: 209.85.210.181, mailfrom: bbnpreetsingh@gmail.com)
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso83278b3a.1
+        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 10:34:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796827255; x=1797432055; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796841263; x=1797446063; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8JBGsxQ8d934jsA9sHdbdweVwfdyUmDzzg2tf87voMw=;
-        b=mvkUx3WNmjUNyENTdwLtJHIXlOTivl4+X0MC+H0AZkFeXyD+cHY0MhWfyiDEo2XNO7
-         zfg8vQUXJZlbUtjNdZowYxHbSFDpzOn1HNtf3qQh/MRkcdVfoGKOHjHij5OHSxutgpr4
-         8VejRZRyYpWzQKiKxrvyF/wWBBq8Lo9tYGW94Va/nJrJwlVSJtCR6k5UFZxAx7KnW25w
-         OHR2r7e08zWSWMcGE19rLQ7QxvsWm5G/eVP74ycO1uhDqidlJ0lgGXNgWF5ku9R9076V
-         47Aov1LM+c9ncm7D+ADy0ZBJNMaVB3BAc7XRdxZjGvl7lpz9xEzN/MvkAmwDC6GrGmEN
-         gL9w==
+        bh=o0OVs3WOWXVXRSCEdmeFHseFiZCMsVutpq6MWCXC8tw=;
+        b=PPL0he9t7nJlq9QeJEgBvR5Fbj7UPWTx3O9Ki2DTTpc69fxZA4CylbW5gFo9GMHNv8
+         ryVZxUx3vWCOQpfanxdJ7oAKlbwZNnBhwtanTRJ02TBQGtYqitB9YihpipkeNNnDDwNb
+         DwjX7PIaLVeCDbKPL7vrJLO4aNRUjeRnAbhwjV7UuWNjmdN8j2J43RtbvDcz/+MKVIrS
+         cEVmD8B36rA3QPm7hraWOuSpdTSGIynPLrmPLfzqnlECsVx3TJL50gBFZm8+y/0TvX4O
+         X03D3ni+NeEwBDZKNYvmbjGIrI4e6RhSo/PA6P1Bp3H2PMkkYXi7pCeTf4vrXNp5N3d7
+         wMOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796827255; x=1797432055;
+        d=1e100.net; s=20260707; t=1796841263; x=1797446063;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8JBGsxQ8d934jsA9sHdbdweVwfdyUmDzzg2tf87voMw=;
-        b=cnPYMv0j1zPgeROIQWRVSlOnJ6hQJcfSShmr3AcDQUyh7UHKpe2lNw8k0MF8S1mx5r
-         Gld2NwRFTMoCVW/QKmf/gWgtE5iMXTEl2djXZwao58PzvJWBh+AYSEamHes5z7S9oont
-         vCEtG3qADozUWEJ1eotiql2Vg1MCKPcEBtjmyPxeX8YY3FpJZZvYroX8W3wvCEevsWGg
-         GVhpRA6V0qV2W5DbTSrC49WsJlR+BMB03gAkE/H9r57pX0uzrrXLkAracAoOrezKh0am
-         HiRLbbVH1MBG1gRFIc17yw/h7QHMXBAnFOwm19aSuz5DWA8W3SgQZKGUI9BjK2ev0VO1
-         W9Yg==
-X-Gm-Message-State: APuU4Z+PvhlVNmCJD/bMqRXGS3HFvhtyFOTiuwXic6TczhxxBZflgQR4
-	n9wcl8LpBbbR+kpM0jIsVYVTcia46nQpqcjXr2eLNvpa3rflyzhBWmqvk2i31Tnz
-X-Gm-Gg: AZFdTZeO23rIlLTOjeDwTAY+KIm8I95omw09VfN5om/3R38BYMFlyuoXBDBKQOyZaS+
-	1UurZlfocssAQxmzReSD0iDZeuWJvIkSfqFkd0Qmz1rm2BbpUT6/tPQhyo4PDOYBa3CD/2+8SWj
-	qOwZxtqtOntZ+6WEcNGFt2r2Au+WjwGQhE42gt4yLSWZo1Q08BCYeGahFjVBbq1xMeKnwGPUDsK
-	uM+zxYqD6Hz2j//sHairGIv4iSHi91YvA1VoysC/MDnzplyiwwU3thrfZP50v2V8A05F/70T1Mf
-	uQxTsqbVvxPfrEF5aAjLD9WDn5hHMM6v3XpQvmPB8JIfd/yK/Oc8x2jnWZGCaxaRrK+T8i+tBx3
-	lvmc5AB+vqrSAnC1EGFtmrZlOFmF/BFG+MArpT7oPf6RMIwah7AVSTneo3pP+cU91gO+wDOqk3b
-	8zy8yEIWXmynP3nUPd4NU5JkRAqDzvREC0eNJHcbQwBNo38x6EPvETvnxpzIA10B7mm5gO1No2O
-	uyMcxybz2SpCTcqEhwhq2m6jiSvoPyr9iRUb0444bETVx8gLibuQXiKAteI/4QTVfBpzHoO57bu
-	ctAfdOkGGYzRilQ/rPWHWapU1IksLnC0ClWJa+6cvvcXfi0sioVMgsOS8/0VnBGIxx9NAfAyj03
-	UAeIgSUioGLAPjXm1aFGcviizjcM0dARwR3mjYRoZ03iiJKtYXw==
-X-Received: by 2002:a05:690c:c6d3:b0:8b5:6ff3:3413 with SMTP id 00721157ae682-8b735ade5a9mr11615917b3.48.1796827254826;
-        Wed, 09 Dec 2026 06:40:54 -0800 (PST)
-Return-Path: <schonm@gmail.com>
-Received: from localhost.localdomain ([67.7.74.75])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7364e957csm10618577b3.1.2026.12.09.06.40.53
+        bh=o0OVs3WOWXVXRSCEdmeFHseFiZCMsVutpq6MWCXC8tw=;
+        b=AmHDfqN4i4O76vyfG75P1Ptp/4Xgn0yVCIxJbldz0LuY5QZeYejvsRMFApL2viaVxn
+         QdJRT09lO8xb029Tkk/6oIRgL0MI2pmLtZUPAKGmvzs7d4lKPSkTTKfLJbQe5/w/D0OR
+         vmYHa26Hb8cQux0GJCTXP+sFrq6b8eE4ORmwL+bb6SzKI+h+iwG8tIH3ynlJ/VPOo/tB
+         W76wRhzpi02bUnHHFithHVsT3JzaK25hhW02dojollcgvdKoa8/htZfyJFXgVKueT5eu
+         XYnrtMpgAlcH/MOCNKG2D1c8X1/wGs/Ai+6hJL4nktdd6FCty7iwTl/8BftDxBPJPcz8
+         0ECA==
+X-Gm-Message-State: AB4q+uGToO+77+m/9BJdd6IXvbFqxgLJFK2ZKk3HEdmZyvXKIvTSrVfZ
+	G5hRC8/pzbPZjG/ki1CfU7gk5QiYsSIcNlBHd1XQk1Tf0oIC/V/pTDv8FQBLtA==
+X-Gm-Gg: AZFdTZfPJ169KR+/sk7CItE5USNBJRgqh8WYTLTnlYWVxcOR/13qNeRSq9g93BgEyNL
+	FI77ZMXylpM7X26mK88E5bUuiBy/LG+gJ4C1BuD3WsdrcabNQ0ZRdSt1fH+1DHzd5K0M0rete6Y
+	LbtRzl4uWkaWZbziN1tjY/GBYaKPvsgOugu0aeSAb4PEo0q0e1Ywxzjnf6DTWG7imXCh7ei8rWU
+	VbXFeZeXR5TLPtL0/pyUpAtnnzrf57ec1q4a8YPKoF5GbtkIT9Wh6ByyZzYA1inFPkQ997YjQ7f
+	UupocvvPCxmSWq4BX294jFlK10DdniXSByV/qZzca1WiNxtbFitx6ivPJCcItfoyLzrWH3v22WQ
+	jidDpQ1HpCtuXBp5P5pi7LbZ+V67zBQlXMMGAog0A1CXT4Lx2QGkGPPF9MnlVqpwZz282soNnNX
+	tpDS2Gt4M5Vh3q6JRGzTkZ356OrlE/0EegFqF/M4nlI4wEebwk3pZ1thc97aMHLvrILKXcYhqZa
+	wcdq7YSaO7yAZlrSTE1XSkOzhmp3E+REsUJIwWOL1VCWGu7M70Nqgw+/hHM4QtJz7xC142IgcID
+	GU8ltK5tN9FqKHGerB35LyaLBsX3Zmzt+w6q9ztIPMvaSZTRuCs8Y0JVow==
+X-Received: by 2002:a05:6a00:92a7:b0:8c8:f3d0:f85e with SMTP id d2e1a72fcca58-8e66672344emr239247b3a.4.1796841263206;
+        Wed, 09 Dec 2026 10:34:23 -0800 (PST)
+Return-Path: <bbnpreetsingh@gmail.com>
+Received: from localhost.localdomain ([65.7.19.138])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4f5ee83cbsm2230911b3a.0.2026.12.09.10.34.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:40:54 -0800 (PST)
-From: Jason Schonberg <schonm@gmail.com>
+        Wed, 09 Dec 2026 10:34:22 -0800 (PST)
+From: Babanpreet Singh <bbnpreetsingh@gmail.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Jason Schonberg <schonm@gmail.com>
-Subject: [meta-oe][PATCH] nodejs: upgrade 26.14.0 -> 26.15.0
-Date: Wed,  9 Dec 2026 09:40:11 -0500
-Message-ID: <20261209144011.1219330-1-schonm@gmail.com>
+Cc: Khem Raj <raj.khem@gmail.com>,
+	Babanpreet Singh <bbnpreetsingh@gmail.com>
+Subject: [meta-oe][PATCH 0/3] whisper.cpp speech recognition
+Date: Wed,  9 Dec 2026 18:34:18 +0000
+Message-ID: <20261209183421.7-1-bbnpreetsingh@gmail.com>
 X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 14:41:01 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134259
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 18:34:25 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134260
 Content-Type: text/plain; charset="utf-8"
 
-This is the December 2026 security release.
+whisper.cpp runs OpenAI's Whisper speech recognition on the CPU, with no
+Python at runtime. This series adds it in three recipes. ggml is the
+tensor library it runs on, and whisper-cpp links against that recipe
+instead of the copy bundled in its source. whisper-models installs the
+tiny-q5_1 model, or whichever models WHISPER_MODELS names; if model
+files don't belong in meta-oe, patch 3 can be dropped on its own.
 
-   4 high severity issues.
-  12 medium severity issues.
-   1 low severity issues.
+Tested in core-image-minimal on qemux86-64, qemuarm64 and qemuarm:
+whisper-cli, whisper-server and a small program built against the
+library with CMake all transcribe the JFK sample from the whisper.cpp
+repo. The recipes also build with musl, and for qemux86, qemuriscv64,
+qemuriscv32, qemumips64, qemuppc64 and qemuloongarch64. Not tried on
+real hardware.
 
-High severity issues.
-  CVE-2026-143941
-  CVE-2026-143942
-  CVE-2026-143943
-  CVE-2026-143948
+Babanpreet Singh (3):
+  ggml: add recipe
+  whisper-cpp: add recipe
+  whisper-models: add recipe
 
-Medium severity issues.
-  CVE-2026-143884
-  CVE-2026-143936
-  CVE-2026-144275
-  CVE-2026-143937
-  CVE-2026-143938
-  CVE-2026-143940
-  CVE-2026-143946
-  CVE-2026-144276
-  CVE-2026-144277
-  CVE-2026-143947
-  CVE-2026-143949
-  CVE-2026-144283
+ .../whisper-cpp/whisper-cpp_1.9.6.bb          | 35 ++++++++
+ .../whisper-cpp/whisper-models_20241029.bb    | 83 +++++++++++++++++++
+ meta-oe/recipes-support/ggml/ggml_1.2.0.bb    | 19 +++++
+ 3 files changed, 137 insertions(+)
+ create mode 100644 meta-oe/recipes-multimedia/whisper-cpp/whisper-cpp_1.9.6.bb
+ create mode 100644 meta-oe/recipes-multimedia/whisper-cpp/whisper-models_20241029.bb
+ create mode 100644 meta-oe/recipes-support/ggml/ggml_1.2.0.bb
 
-Low severity issues.
-  CVE-2026-123873
-
-https://nodejs.org/en/blog/vulnerability/december-2026-security-releases
-
-Changelog: https://github.com/nodejs/node/releases/tag/v26.15.0
-
-Signed-off-by: Jason Schonberg <schonm@gmail.com>
----
- .../oe-npm-cache                                                | 0
- ...oe-cache-native_26.14.bb => nodejs-oe-cache-native_26.15.bb} | 0
- .../nodejs/{nodejs_26.14.0.bb => nodejs_26.15.0.bb}             | 2 +-
- 3 files changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-devtools/nodejs/{nodejs-oe-cache-26.14 => nodejs-oe-cache-26.15}/oe-npm-cache (100%)
- rename meta-oe/recipes-devtools/nodejs/{nodejs-oe-cache-native_26.14.bb => nodejs-oe-cache-native_26.15.bb} (100%)
- rename meta-oe/recipes-devtools/nodejs/{nodejs_26.14.0.bb => nodejs_26.15.0.bb} (99%)
-
-diff --git a/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-26.14/oe-npm-cache b/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-26.15/oe-npm-cache
-similarity index 100%
-rename from meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-26.14/oe-npm-cache
-rename to meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-26.15/oe-npm-cache
-diff --git a/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_26.14.bb b/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_26.15.bb
-similarity index 100%
-rename from meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_26.14.bb
-rename to meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_26.15.bb
-diff --git a/meta-oe/recipes-devtools/nodejs/nodejs_26.14.0.bb b/meta-oe/recipes-devtools/nodejs/nodejs_26.15.0.bb
-similarity index 99%
-rename from meta-oe/recipes-devtools/nodejs/nodejs_26.14.0.bb
-rename to meta-oe/recipes-devtools/nodejs/nodejs_26.15.0.bb
-index 183fa59f35..b070557722 100644
---- a/meta-oe/recipes-devtools/nodejs/nodejs_26.14.0.bb
-+++ b/meta-oe/recipes-devtools/nodejs/nodejs_26.15.0.bb
-@@ -35,7 +35,7 @@ SRC_URI = "https://nodejs.org/dist/v${PV}/node-v${PV}.tar.xz \
- SRC_URI:append:class-target = " \
-            file://0009-Using-native-binaries.patch \
-            "
--SRC_URI[sha256sum] = "41986f2c0cca26730f1861865b4f2ef51b15abc16865f564ca20f87010aad622"
-+SRC_URI[sha256sum] = "b41e7fba2d7ecb25d3a6155bb6a4308023ac1df783e05ae078d3e24340235f4b"
- 
- # Even-numbered majors are the LTS lines
- UPSTREAM_CHECK_URI = "https://nodejs.org/dist/"
 -- 
 2.43.0
 
