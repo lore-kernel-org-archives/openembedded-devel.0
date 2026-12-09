@@ -1,100 +1,135 @@
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.9207.1796820970962101917
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.11273.1796827255828440321
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 09 Dec 2026 04:56:11 -0800
+ Wed, 09 Dec 2026 06:40:55 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=HOx8VDNs;
- spf=pass (domain: gmail.com, ip: 74.125.82.176, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3282db206d3so1972876eec.0
-        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 04:56:10 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=mvkUx3WN;
+ spf=pass (domain: gmail.com, ip: 209.85.128.174, mailfrom: schonm@gmail.com)
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4cd576f2aso6319797b3.0
+        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 06:40:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796820970; x=1797425770; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gP9tpzLhMhDBoJWNsWGVbHXg4VsQPpl+axD4Q9n5VRQ=;
-        b=HOx8VDNs+G3toTF4UFg5L1o/DrHoLM5GRyZkRmdQyIvMuhVlOegLcDfMCkTouK5CCp
-         ZbfKjqL9meqsXcsPswI2dUfvE6KjO4Al7DbaUoxfzVX914N4Qcixux/9icaCWxIoD+sN
-         0zC8mvYPNBxH4Nzn+1XG7uYxoqw36Q6eTdMIckmKBXu59Aj6JXvTGznVl6ZC1KaE3O1Z
-         oYRub8H1mobqVaI/KqZJsYun3i7iLhBnKuqlMBW8mzJssMX20YPH3yl2WuaN0Sb4gXSk
-         x0fhRkgv+Yq7xS2rXtIYpSha66ittWxBBO5DAk/pNu77WtyMDyPKsIaYKHuwkfaMguRA
-         z+ug==
+        d=gmail.com; s=20260707; t=1796827255; x=1797432055; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8JBGsxQ8d934jsA9sHdbdweVwfdyUmDzzg2tf87voMw=;
+        b=mvkUx3WNmjUNyENTdwLtJHIXlOTivl4+X0MC+H0AZkFeXyD+cHY0MhWfyiDEo2XNO7
+         zfg8vQUXJZlbUtjNdZowYxHbSFDpzOn1HNtf3qQh/MRkcdVfoGKOHjHij5OHSxutgpr4
+         8VejRZRyYpWzQKiKxrvyF/wWBBq8Lo9tYGW94Va/nJrJwlVSJtCR6k5UFZxAx7KnW25w
+         OHR2r7e08zWSWMcGE19rLQ7QxvsWm5G/eVP74ycO1uhDqidlJ0lgGXNgWF5ku9R9076V
+         47Aov1LM+c9ncm7D+ADy0ZBJNMaVB3BAc7XRdxZjGvl7lpz9xEzN/MvkAmwDC6GrGmEN
+         gL9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820970; x=1797425770;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gP9tpzLhMhDBoJWNsWGVbHXg4VsQPpl+axD4Q9n5VRQ=;
-        b=NxsUM6Hibu6raPjblKGf1kkop3XH468776Or1EdjjmLHVmo9vVCemuWzYKlCLNdtbX
-         an51FBwCET9KIgo36Q8Jc64kVZjQTsJcufXLboq1aet3PKf441amWNgNqLNoN3jHzDnT
-         jNL3oPK5XsraCIDW780v7PfJ5rIx8kJdSgDIQPck/YpfzeJYYHau0S7jeVbEP8J8tmeA
-         uevU4gndZMETNG2KOPF+MVWFO0V+eC5eWHZSEhL14r9BURc/GVdgrAoeBwYSrzu8AZ2t
-         GxXMI6KS/wLDxAU5vUOIhewvXlHhfY19gyYhRtGeRe6jSgaukW4+vijmktI8o0vOBAh5
-         63lA==
-X-Gm-Message-State: AB4q+uFhyG4dPjE0FXwr/0RFfopQjp2t2SPVxbo+wLJ1/tKo2qqtTfCC
-	Cv01RlqHQXOvySKxt2QOYTCTFlcVBBLra/ywf8z7NdT6OO2w5MBksCVYbZjKzEqQGSXo9Q==
-X-Gm-Gg: AZFdTZcE5QjWD7SA3DwEQQ1NgwKSs+g2lx0mcenfTBhlNi6B8pQUzBDfGBVXYj+fYp7
-	JnMJPZFBg3kat6wDr0il70q/+piDRWOPxMDF4CEr3IMYw7V2h6QIRom2N/UIgUA3kkmD/HurHPP
-	qWmhg2UVrqH2FSpgHPftgDQUd0DNlYF8g1a1uwTPc541jGONVOkJoVgMI+tzkdGuWfXr0C2KUqQ
-	FUl9eCdNeuVGbVaMJRRfkCBJDZssNUM0N8tlVbAcOYhSxxO/YzTJq/+uTMIdzY0rv5y0IV3f2Wr
-	1moPGR5RVlwegtjELDPnsEI0JQY4CbfL0cYOEJ2JfYudPDLsxXKViqJOjkqyQhlfIsowVNW367n
-	fEBzGTKgtUKOn6LXK6Af6IJ2lUcK1Rr7Vu24jD7OliRSQuLIgEpusv2QW/P013+0+u/QRHsjrxf
-	5D5K+abuLjmwByPtzWlYq2ohvICrVEP/PaB2y82geL80sXfwahXm+S3pT88sdWeFMIyocpcUXZR
-	0WYFM7ye/f2eQnLG2AMUEeKXVgMmjAcmaSWimkOwVTC5ClWY9nGbyD/cQZSi6g0l20kSZQ1ARxu
-	itjFK5g8MPUAmIYGyZn4eOs3B+z/y0wHckY6F3Z0rS0cLROHOZcQCmj1OgP+YO5zSmz2YASHNYV
-	lTjNp9XlL5cT74ArTKx13J1DPYziodInsTvDQsxY+unKtDpcUYhOEAZu5AkWIZV9Yz8Wit+kHUO
-	hvfcc0uZ1eFl285x2K73dbBm01k7vObbjnFCRqDYEQhtCdCesgDe+c94z2k0Q99FgfKfbgbPWGs
-	zv3GXXQiGZLmu5+EDdVB04OMn0H0EU0qq4Nson1DhEI1H4nM8Cso3YDVrla6mkRTtlBgmkmf7hX
-	8mHR
-X-Received: by 2002:a05:693c:8951:10b0:386:cf0c:8482 with SMTP id 5a478bee46e88-389bc36b2cdmr2533756eec.24.1796820969372;
-        Wed, 09 Dec 2026 04:56:09 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becad15fsm9059669eec.2.2026.12.09.04.56.08
+        d=1e100.net; s=20260707; t=1796827255; x=1797432055;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8JBGsxQ8d934jsA9sHdbdweVwfdyUmDzzg2tf87voMw=;
+        b=cnPYMv0j1zPgeROIQWRVSlOnJ6hQJcfSShmr3AcDQUyh7UHKpe2lNw8k0MF8S1mx5r
+         Gld2NwRFTMoCVW/QKmf/gWgtE5iMXTEl2djXZwao58PzvJWBh+AYSEamHes5z7S9oont
+         vCEtG3qADozUWEJ1eotiql2Vg1MCKPcEBtjmyPxeX8YY3FpJZZvYroX8W3wvCEevsWGg
+         GVhpRA6V0qV2W5DbTSrC49WsJlR+BMB03gAkE/H9r57pX0uzrrXLkAracAoOrezKh0am
+         HiRLbbVH1MBG1gRFIc17yw/h7QHMXBAnFOwm19aSuz5DWA8W3SgQZKGUI9BjK2ev0VO1
+         W9Yg==
+X-Gm-Message-State: APuU4Z+PvhlVNmCJD/bMqRXGS3HFvhtyFOTiuwXic6TczhxxBZflgQR4
+	n9wcl8LpBbbR+kpM0jIsVYVTcia46nQpqcjXr2eLNvpa3rflyzhBWmqvk2i31Tnz
+X-Gm-Gg: AZFdTZeO23rIlLTOjeDwTAY+KIm8I95omw09VfN5om/3R38BYMFlyuoXBDBKQOyZaS+
+	1UurZlfocssAQxmzReSD0iDZeuWJvIkSfqFkd0Qmz1rm2BbpUT6/tPQhyo4PDOYBa3CD/2+8SWj
+	qOwZxtqtOntZ+6WEcNGFt2r2Au+WjwGQhE42gt4yLSWZo1Q08BCYeGahFjVBbq1xMeKnwGPUDsK
+	uM+zxYqD6Hz2j//sHairGIv4iSHi91YvA1VoysC/MDnzplyiwwU3thrfZP50v2V8A05F/70T1Mf
+	uQxTsqbVvxPfrEF5aAjLD9WDn5hHMM6v3XpQvmPB8JIfd/yK/Oc8x2jnWZGCaxaRrK+T8i+tBx3
+	lvmc5AB+vqrSAnC1EGFtmrZlOFmF/BFG+MArpT7oPf6RMIwah7AVSTneo3pP+cU91gO+wDOqk3b
+	8zy8yEIWXmynP3nUPd4NU5JkRAqDzvREC0eNJHcbQwBNo38x6EPvETvnxpzIA10B7mm5gO1No2O
+	uyMcxybz2SpCTcqEhwhq2m6jiSvoPyr9iRUb0444bETVx8gLibuQXiKAteI/4QTVfBpzHoO57bu
+	ctAfdOkGGYzRilQ/rPWHWapU1IksLnC0ClWJa+6cvvcXfi0sioVMgsOS8/0VnBGIxx9NAfAyj03
+	UAeIgSUioGLAPjXm1aFGcviizjcM0dARwR3mjYRoZ03iiJKtYXw==
+X-Received: by 2002:a05:690c:c6d3:b0:8b5:6ff3:3413 with SMTP id 00721157ae682-8b735ade5a9mr11615917b3.48.1796827254826;
+        Wed, 09 Dec 2026 06:40:54 -0800 (PST)
+Return-Path: <schonm@gmail.com>
+Received: from localhost.localdomain ([67.7.74.75])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7364e957csm10618577b3.1.2026.12.09.06.40.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 04:56:08 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: openembedded-devel@lists.openembedded.org,
-	Kowshika <kowshika365@gmail.com>
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: Re: [meta-oe][PATCH] lirc: include lircd.conf.d configs in default config
-Date: Wed,  9 Dec 2026 04:56:07 -0800
-Message-ID: <20261209125607.1053013-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CABLpS_4ZfQMHogM2MfE_qY-8na+ByA9+P5pFTg6bsASHB43oDg@mail.gmail.com>
-References: <CABLpS_4ZfQMHogM2MfE_qY-8na+ByA9+P5pFTg6bsASHB43oDg@mail.gmail.com>
+        Wed, 09 Dec 2026 06:40:54 -0800 (PST)
+From: Jason Schonberg <schonm@gmail.com>
+To: openembedded-devel@lists.openembedded.org
+Cc: Jason Schonberg <schonm@gmail.com>
+Subject: [meta-oe][PATCH] nodejs: upgrade 26.14.0 -> 26.15.0
+Date: Wed,  9 Dec 2026 09:40:11 -0500
+Message-ID: <20261209144011.1219330-1-schonm@gmail.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 12:56:20 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134258
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 14:41:01 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134259
 Content-Type: text/plain; charset="utf-8"
 
-On Sat, Nov 14, 2026 at 13:24 Kowshika <kowshika365@gmail.com> wrote:
-> Allow users to add remote configurations under lircd.conf.d without
-> replacing the packaged lircd.conf.
-[...]
-> @@ -1,3 +1,4 @@
-> +include "lircd.conf.d/*.conf"
->  # contributed by angelo castello
+This is the December 2026 security release.
 
-The change itself looks fine. lircd expands a relative include glob from the
-directory of the including file, so this picks up
-/etc/lirc/lircd.conf.d/*.conf, the same as upstream's own lircd.conf. The
-recipe already packages /etc/lirc/lircd.conf.d/, and no *.conf is installed
-there by default, so nothing changes until someone drops a config in.
+   4 high severity issues.
+  12 medium severity issues.
+   1 low severity issues.
 
-However, the patch does not apply to master:
+High severity issues.
+  CVE-2026-143941
+  CVE-2026-143942
+  CVE-2026-143943
+  CVE-2026-143948
 
-- lirc moved to meta-oe/dynamic-recipes/meta-oe-python/ with the layer format
-  migration, so the dynamic-layers/meta-python/ path is stale.
-- The "diff --git" header line is wrapped, so the mail client mangled the
-  patch. Please send it with git send-email.
+Medium severity issues.
+  CVE-2026-143884
+  CVE-2026-143936
+  CVE-2026-144275
+  CVE-2026-143937
+  CVE-2026-143938
+  CVE-2026-143940
+  CVE-2026-143946
+  CVE-2026-144276
+  CVE-2026-144277
+  CVE-2026-143947
+  CVE-2026-143949
+  CVE-2026-144283
 
-Nit: put the include after the header comment block, the way upstream's
-lircd.conf does, so the attribution comment stays at the top.
+Low severity issues.
+  CVE-2026-123873
 
-Please send a v2 rebased on master.
+https://nodejs.org/en/blog/vulnerability/december-2026-security-releases
 
--Khem
+Changelog: https://github.com/nodejs/node/releases/tag/v26.15.0
+
+Signed-off-by: Jason Schonberg <schonm@gmail.com>
+---
+ .../oe-npm-cache                                                | 0
+ ...oe-cache-native_26.14.bb => nodejs-oe-cache-native_26.15.bb} | 0
+ .../nodejs/{nodejs_26.14.0.bb => nodejs_26.15.0.bb}             | 2 +-
+ 3 files changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-devtools/nodejs/{nodejs-oe-cache-26.14 => nodejs-oe-cache-26.15}/oe-npm-cache (100%)
+ rename meta-oe/recipes-devtools/nodejs/{nodejs-oe-cache-native_26.14.bb => nodejs-oe-cache-native_26.15.bb} (100%)
+ rename meta-oe/recipes-devtools/nodejs/{nodejs_26.14.0.bb => nodejs_26.15.0.bb} (99%)
+
+diff --git a/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-26.14/oe-npm-cache b/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-26.15/oe-npm-cache
+similarity index 100%
+rename from meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-26.14/oe-npm-cache
+rename to meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-26.15/oe-npm-cache
+diff --git a/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_26.14.bb b/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_26.15.bb
+similarity index 100%
+rename from meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_26.14.bb
+rename to meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_26.15.bb
+diff --git a/meta-oe/recipes-devtools/nodejs/nodejs_26.14.0.bb b/meta-oe/recipes-devtools/nodejs/nodejs_26.15.0.bb
+similarity index 99%
+rename from meta-oe/recipes-devtools/nodejs/nodejs_26.14.0.bb
+rename to meta-oe/recipes-devtools/nodejs/nodejs_26.15.0.bb
+index 183fa59f35..b070557722 100644
+--- a/meta-oe/recipes-devtools/nodejs/nodejs_26.14.0.bb
++++ b/meta-oe/recipes-devtools/nodejs/nodejs_26.15.0.bb
+@@ -35,7 +35,7 @@ SRC_URI = "https://nodejs.org/dist/v${PV}/node-v${PV}.tar.xz \
+ SRC_URI:append:class-target = " \
+            file://0009-Using-native-binaries.patch \
+            "
+-SRC_URI[sha256sum] = "41986f2c0cca26730f1861865b4f2ef51b15abc16865f564ca20f87010aad622"
++SRC_URI[sha256sum] = "b41e7fba2d7ecb25d3a6155bb6a4308023ac1df783e05ae078d3e24340235f4b"
+ 
+ # Even-numbered majors are the LTS lines
+ UPSTREAM_CHECK_URI = "https://nodejs.org/dist/"
+-- 
+2.43.0
+
