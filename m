@@ -1,826 +1,182 @@
-Received: from mail-oa1-f42.google.com (mail-oa1-f42.google.com [209.85.160.42])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.5919.1796806141023225572
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.5150.1796802194686202630
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 09 Dec 2026 00:49:01 -0800
+ Tue, 08 Dec 2026 23:43:14 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=aABQGnWv;
- spf=pass (domain: gmail.com, ip: 209.85.160.42, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-oa1-f42.google.com with SMTP id 586e51a60fabf-4f5baa543baso183831fac.0
-        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 00:49:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796806140; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hnp61QEqaFRa5PGmC2/+9mt0Tp0Wu2zxoGlKz0M7XBeZNaXC5s88IM22yd7bvbzOKx
-         7vQfdt7r2T5nKlg5tFXygxl5F4YWCkijzK1L5mIBGT36XDRA0ZXdmcoPEi/ZjGqeXH7s
-         UBN9jsavrGp/ZvOf6i22HfPwW7cTys6TyiF9aI9tUctW1fOWt3Wy31w1kpPB3dOLgRew
-         LkNIzO7azVQulD8eH5ZOR0sqwEGcsLv9uvUE5D8fycvgjYh18l1FgrSFeivgjRhkFcJn
-         jc6YSgWgqBXrg3h/8kUYG9nM3D+RjcjT4E+D7Pu0hrC2iBLFxSxr+1RO/c0GhXHLoBAq
-         SZ3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=SU4XJA1Y7o6U/3H1P07XyS/hKvlNci56BmG9+U2KdtY=;
-        fh=vkr7YPPLq0YbppSQp0TtrKen0dEAY1LdhSOblqUwwJc=;
-        b=ThVV++lR5xtyffB0/xIEOol61Zkxr186mbVb8YZTtadGjOuQDIcVygZ403yApMmcpb
-         XctD1hCzPShS6+Tkq2kvGkNpOoxZ2NIVSUJt17xLH81e3cj3pMGVrgqu+RZK1l851+1B
-         vJqk5U8/XJwvnSikfPLKENkUByEyEVEHGOh1gsfb+WK/Vox7gqnRsi8W/gqFSVG15Hwg
-         +X/7plRmQ8bMZKTO3c9ufkM47k8h6RAy4ZMJl00Nw6h6W44IdeTW+yYhq/UzhSqySx2x
-         QDrqWd8IM0lvIV1RFde55f7xdSqQWwjukcPbmwn8qQudc3kP+qvK4F9ULZyNX1JNHbRW
-         IokA==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=Oxsqc8YA;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=ZifaiQ3E;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.168.131, mailfrom: miaoqing.pan@oss.qualcomm.com)
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B97aI7a1467472
+	for <openembedded-devel@lists.openembedded.org>; Wed, 9 Dec 2026 07:43:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	JRig+OwQcmVsTqDESzSzNRrNnzv2NZmwo9n6n5s2KsY=; b=Oxsqc8YA2DoMoSpR
+	MKFLNSV/BGJHAz59Kxq8OdGvhLy/BdUFcRzVLPL9Z8clRA8t8umOuwQW3HpkJPVw
+	4ZqqFXkOvT+O9QBALm5JYaTXBQw6Ds18zzl1VM5sXnXg8zIQyXrekdRyhT4UH5fv
+	r1PzeIZwaBksvZt8e1SgUYTAHCYpV+OF1zvrmR0919c5ff2us4SEcIMLe50ilNuw
+	LQQaca3oa6LRnlIGE+74hxzfV9EztUUMLuHZdBh7/74t+DGQHwdgRHpJkD/xzYhY
+	rQWE70GCRunNpMJ3/Wz3Zzu7cKr5JGECKrC5gpQGf1Vc9sh4TNsHQL1xlKNZY9GL
+	qrxYrw==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerera9f8-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 07:43:13 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f14314e32eso5399215ad.1
+        for <openembedded-devel@lists.openembedded.org>; Tue, 08 Dec 2026 23:43:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796806140; x=1797410940; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1796802193; x=1797406993; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SU4XJA1Y7o6U/3H1P07XyS/hKvlNci56BmG9+U2KdtY=;
-        b=aABQGnWvl/e5B5K0Qh7HY/iTTcKORfLcRodpGQgGaYjGRvCiCMyfpezL0ii8Kz+R23
-         jr6UypufIyeIVqsLw9iidn1K7pVySqgoazAi+ZR2VsyiALCqId1Sufo+u13sMc9ic26P
-         56WD4y98vcH9aL4XVUGWIOJBTf4Exl912Giv7CiGfgwaqveMV22SosjgTXp+MI/+7VrP
-         ejprhYEucKoOv89dg/c9V8jgOWIJdhlmthJfU5SH+vdSrCKAsXEFesjIMqhFU1zaG/Tj
-         rBqxn3A+DXb3NwfQ9rirB7Am2SPT53BnAu0R19Qx2L3WKTZOkwsePKbJ9uzmQIbOsT5w
-         7xrQ==
+        bh=JRig+OwQcmVsTqDESzSzNRrNnzv2NZmwo9n6n5s2KsY=;
+        b=ZifaiQ3E7RbvINFLfnHLpIypf6JsePf2I02pZyk/YzLNiQHv4z+m1rbalpO3yMyV6z
+         HGQeeTgYKhWJfgqB3qu4eaCST63NijST0Ecqy26DJ4iS0UM/ZrVuQk2wX0W9XGGJcqfn
+         ku3d9hGUkqdC4njidju/L/39ur4K7zkVdZ/PRbCCvD+jE8vHoJCjBm7+Pk6wdBHuu1Wm
+         muT6qQiwzCLkWGkmZGdQgntcuJ/pe6u2bEv48AR4LMiSO20hqOcVO7OMWvNsidc/tSSF
+         pR4clhzKJiVUCzrHbfUBwwyFIdKo3AfglICU5Qbw3L3D7RrXCPI2hwKZ22do8I/cDlao
+         yyaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796806140; x=1797410940;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SU4XJA1Y7o6U/3H1P07XyS/hKvlNci56BmG9+U2KdtY=;
-        b=XpoWm/lqPXALExZvEmK9hRoonNst8fEtUqMjpUC7CK8+UNh2H/mgI6xWbqMG34fjb8
-         wW+J+O9/yluymAcDyy12oBlu4Qg2Io6TFzTlqaFEPekJmra/CIb0Fh5W3gqgc+EJyZAh
-         0YSwvWsqYuD/FNNb3m/JSZDr/pkZLPxdkEPu6Du57Eg9gf49xQctQJ7LuuXTqqnKXAGT
-         YJsjAUfu9yr9SpT0OE11XD56dbMM33smvWHK6p33dDEGjgxFE/YpZixv873kwSP1M1+T
-         +TPv6cbBqSmqZO3dn1QibzB0tuKrTwXrPdlnLh1+3XroEHJQRjFd3R70S48UnApS9aSa
-         +6LQ==
-X-Gm-Message-State: AB4q+uF94y7idE+LEf1nKVJQX/dbE23CZKH24+nCTD1ATBlNn92jMZim
-	U63L/1ZHFgTrPEWy+vOjDiZH3qakTQ3iZjg7d3MUhYVnSoi9hKLpE5hB/2aRd6WePMBvynqDehH
-	uWbvDFxea47uEsHvGGTd64Dn/M0x7DMI=
-X-Gm-Gg: AZFdTZda4XRHSXjR2kjXPIKmAmx+Lfw3yVMm/aJ3Bh5J7w5Rws4ZbWYpDTWvImZkuOB
-	9QxgqrRDGCpilPm5ZhJY//rmvudD9COxm/M28IE+xak3eDqinDdyOsvEVTI0uJtIBo9PB2CrqA3
-	4g5HendZH5Koe/fTeUBIkjl3Dv1QrS3MMH8usasVoN24i3YADtMQyS/7xgYX0ynK2KrYhNdlspW
-	pxRGrvJjp6Gm+bfHqo2lVbma8Djy/Hlh6nR62LB/4ZK+gMotZXrCI3RqlzBitjSYUlBwtyRX3PS
-	xpR5wM4Uo9faxkxFzwjC5RvHFYWXCKsdtsyFcsr/KbJ7PnuGWisiLDDQlZYu3uPkNNZjuO5GhDy
-	2KMA8PjycNkWN926jBVY/ACfxfXd4+LTqvpwzJC+l4iWl3hfuZB6sBMgmx5XWT6Cf8d9DCoXPVD
-	5P2LVEj3Oqb9y2M8M1i3xz
-X-Received: by 2002:a05:6870:f614:b0:4a7:4cd1:6f37 with SMTP id
- 586e51a60fabf-4f510c6d034mr1234093fac.19.1796806140134; Wed, 09 Dec 2026
- 00:49:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796802193; x=1797406993;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JRig+OwQcmVsTqDESzSzNRrNnzv2NZmwo9n6n5s2KsY=;
+        b=C+qbQuHY936WirYqsYjrB2ukV5MA2YVKvJDLU74MQngfTscXO6oxc1V0jnyRysgiAO
+         HzSxthB99WKzLswkTTg+P6b5HgBtTG+nMinkOr+cOdYRRJcVZorZT9OonaIqF1lU/Tb9
+         Vb2PZKoZJDegmhxNb8FgebNoG6CmnNGO6fN0XxktVvj/1L21F9ndu/YtjegrsUkkrmAq
+         0JMPhkD715qSopyjWVw3aimNmtXraJBukTgGZ4RTvBSitd0WBm2Kk6yaJ0RkQ+Cldt8N
+         8PyMR7Rmevvj+fIC4vdMGOgURlBBB80k7Y4a8NIYOtygVs24IrMI4hIHGQzGvLnuXuan
+         /BSw==
+X-Forwarded-Encrypted: i=1; AL+hErEJle3fLj2Lb+MSHm+PMTv9noO8Dnl0qASf/2xdmOMbFrp+2oNqmGmYhQlSBlolzwe/yVa+r/216Mz5OytKOflayWc=@lists.openembedded.org
+X-Gm-Message-State: AB4q+uHJBY0Nsd9NSSyCL2iRyzJwDApQobzIKml1qyLPYlfs1SXWPo7x
+	wlt1LPR5QNawd19IjPxjx7sSglejmVRCnlnHehblubZ/y/IGeZFF5SwghBer2BzqYUZIlC1eTcJ
+	/F3UTB1+mg07NyB0PouH029zjrp3XaGU/luHaSYhiCU/omIBC+RUl68koKIIj7I1SOOxzpGl5+u
+	vI9POC3Msu
+X-Gm-Gg: AZFdTZcYm7u4NKUNu5jxeQdEfvw1Gjk9b/A2Kjwsbc0euBclHcFB/jqyVWk7laD5qdj
+	8G1ZTONKivS8rSuwajqxneokX0U+C87WvKdTpmzoEBInvuMiXIdbnvKigjrh401UDttD+tDHUH0
+	ch8l16ujSPZ/nw9hs7m03nO+vHt7sD1ra5/zN47BMXdB14f1GI1AelcdX0/UhhsRlY7vYgm6vfY
+	SWqlvxliwWKwZ8u+Mp0kUGF3QNUkmHCejgNzbZrjB1WHGX1nSD+KpRhsqqjrKSF4fa/FdHuVXjM
+	AXZrnfpVZPZ8zK3HnEx5PIg6JAXw1Y/f7/iwLj5kLD8i8ncshp0Jn23ynedzhAXijdHLOiW68uv
+	xn/ORYkSq5OQiW3g2H9nLQX70yVEVcy6Tmu+Iy1on+Z1O9cgMw2C+DStz5waZZzU2xhsfh9nHeC
+	HI0dNX3bUI24GIjY3716Bh71bVYhoUBGNCZzwK3Hzpxg==
+X-Received: by 2002:a17:90b:4f91:b0:3b4:d00b:d0b3 with SMTP id 98e67ed59e1d1-3b86f367018mr2401081a91.51.1796802192794;
+        Tue, 08 Dec 2026 23:43:12 -0800 (PST)
+X-Received: by 2002:a17:90b:4f91:b0:3b4:d00b:d0b3 with SMTP id 98e67ed59e1d1-3b86f367018mr2401048a91.51.1796802192064;
+        Tue, 08 Dec 2026 23:43:12 -0800 (PST)
+Received: from [10.133.33.45] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fc76ef70sm1139275b3a.46.2026.12.08.23.43.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Dec 2026 23:43:11 -0800 (PST)
+Message-ID: <5863747c-ce27-444f-8d49-c7938c006e6e@oss.qualcomm.com>
+Date: Wed, 9 Dec 2026 15:43:09 +0800
 MIME-Version: 1.0
-References: <20261204072340.1645263-1-braychur@cisco.com> <20261204072340.1645263-2-braychur@cisco.com>
-In-Reply-To: <20261204072340.1645263-2-braychur@cisco.com>
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Date: Wed, 9 Dec 2026 21:48:48 +1300
-X-Gm-Features: Aa3M54pKRHJ86URiGzg4xQPaPc_ex4ty4RDVcG7sWhK7uAB7GdRGWy6yeSz33L0
-Message-ID: <CADySD0GpUm2FeC7nEOokuKusJRRqoXVjwYN+Cuj41dnid-bkgg@mail.gmail.com>
-Subject: Re: [oe] [meta-python][blacksail][PATCH 2/2] python3-gunicorn: fix CVE-2026-134821
-To: braychur@cisco.com
-Cc: openembedded-devel@lists.openembedded.org
-Content-Type: multipart/alternative; boundary="000000000000b68aac06622f8793"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [meta-oe] hostapd: enable OCV, 802.11r, 802.11ax, and 802.11u support
+To: Pengfei Zhang <pengfei.zhang@oss.qualcomm.com>,
+        openembedded-devel@lists.openembedded.org
+Cc: qli_sdc_iot_wlan_host_oss.external@qti.qualcomm.com
+References: <20261209073136.3957223-1-pengfei.zhang@oss.qualcomm.com>
+From: "Miaoqing Pan" <miaoqing.pan@oss.qualcomm.com>
+In-Reply-To: <20261209073136.3957223-1-pengfei.zhang@oss.qualcomm.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDAyNyBTYWx0ZWRfX0Ng+kQw9jmKj
+ 1KwyCtMxQ/n7Ifqtb2P5BTpiXs9k338rWiLHpbSuUBPOC22pNmzP4HmL3NF9Uwx2WeuSJtRY1Nd
+ WDuoJQPT8JVdR/6dgQdbD23DnYeM0WyKJjqVepH1ZPNMH71WC7atK1jA8lQN+lPmwdy7nQBDTCs
+ SoiUgUeO8TwI5Ckhr39dYEVtM9om8MPzy9f50+PnMalobWl3itRLLDWrZ12h3M9Y0AL+tj3ZDyI
+ NL6oAB/vpJ9nnAJ6LPnZ5m17eJGa4o9QDz+995OARIpDH1iShvBUWHMB0b0FdAt2CnUA/V/Q/7i
+ ypltVgYT28072B3Uacn2NCSQ1waj1l9s7qDba99CLWXO3+LGHAvxoeuIFJSZZiSMDqHwxSF0DGM
+ BfidunOHyumnLuefCcnrdZln6e5OTCcwglzR44lrRFjv892i1zMAUcw4fgJoDT8JLNv1JfuQH6o
+ VJSGA9nrE4kcsKidoHA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDAyNyBTYWx0ZWRfXyPVHFCmz+Cd9
+ 2gLxe4M2hJP8sUFy0dYk0C+be4dySrcFePGBznLWiZ8sI8Y0OmesAbJNqVtDJwByiWvhTPPxSiE
+ Hx5FI9+2hmNcb97+JwdHdjjhG90dFE0=
+X-Proofpoint-ORIG-GUID: u_pqaw2IZuSPc5DerZpZPooZoSmJY-7e
+X-Authority-Analysis: v=2.4 cv=Nt1E4MdJ c=1 sm=1 tr=0 ts=6b190691 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=mtLeTWuCrD1OCrOLklEA:9 a=QEXdDO2ut3YA:10
+ a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-GUID: u_pqaw2IZuSPc5DerZpZPooZoSmJY-7e
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0 adultscore=0
+ spamscore=0 clxscore=1011 bulkscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090027
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 08:49:01 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134252
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 08:49:21 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134253
 
---000000000000b68aac06622f8793
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Bansi,
 
-Thanks for the patch. Can you please resend after rebasing on the new
-version?
-
-cheers
-Ankur
-
-On Fri, Dec 4, 2026 at 8:23=E2=80=AFPM Bansi Raychura via openembedded-deve=
-l
-<braychur=3Dcisco.com@lists.openembedded.org> wrote:
-
-> Backport the Gunicorn 27.0.0 fixes for CVE-2026-134821 to 26.2.0.
-> The upstream fixes are in [1] and the public CVE record is in
-> [2]. The embedded patches preserve individual commit provenance.
->
-> The python3-gunicorn package built successfully with this patch, and
-> its ptest suite passed.
->
-> [1]
-> https://github.com/benoitc/gunicorn/commit/3007d5240e55190f85fff7180168d5=
-aaa8377f30
-> [2] https://nvd.nist.gov/vuln/detail/CVE-2026-134821
->
-> Signed-off-by: Bansi Raychura <braychur@cisco.com>
+On 12/9/2026 3:31 PM, Pengfei Zhang wrote:
+> This patch enables the following build-time options in defconfig, all
+> of which have no runtime impact unless configured:
+> Operating Channel Validation (OCV)
+> Fast BSS Transition (IEEE 802.11r)
+> High Efficiency support (IEEE 802.11ax)
+> Interworking support (IEEE 802.11u)
+> 
+> AI-Generated: Uses Codex
+> Signed-off-by: Pengfei Zhang <pengfei.zhang@oss.qualcomm.com>
 > ---
->  .../python3-gunicorn/CVE-2026-134821.patch    | 222 ++++++++++++++++++
->  .../python/python3-gunicorn_26.2.0.bb         |   1 +
->  2 files changed, 223 insertions(+)
->  create mode 100644
-> meta-python/recipes-devtools/python/python3-gunicorn/CVE-2026-134821.patc=
-h
->
-> diff --git
-> a/meta-python/recipes-devtools/python/python3-gunicorn/CVE-2026-134821.pa=
-tch
-> b/meta-python/recipes-devtools/python/python3-gunicorn/CVE-2026-134821.pa=
-tch
-> new file mode 100644
-> index 0000000000..784dfedbc0
-> --- /dev/null
-> +++
-> b/meta-python/recipes-devtools/python/python3-gunicorn/CVE-2026-134821.pa=
-tch
-> @@ -0,0 +1,222 @@
-> +From b3a3520f173b6f5f80b7e5c532e10f4dc20126c7 Mon Sep 17 00:00:00 2001
-> +From: Benoit Chesneau <bchesneau@gmail.com>
-> +Date: Sat, 7 Nov 2026 19:17:21 +0100
-> +Subject: [PATCH] asgi: bound lines that never get their CRLF
+>   .../recipes-connectivity/hostapd/hostapd/defconfig  | 13 ++++++++++++-
+>   1 file changed, 12 insertions(+), 1 deletion(-)
+> 
+> diff --git a/meta-oe/recipes-connectivity/hostapd/hostapd/defconfig b/meta-oe/recipes-connectivity/hostapd/hostapd/defconfig
+> index b8745024d9..c9dfc38488 100644
+> --- a/meta-oe/recipes-connectivity/hostapd/hostapd/defconfig
+> +++ b/meta-oe/recipes-connectivity/hostapd/hostapd/defconfig
+> @@ -46,6 +46,9 @@ CONFIG_IAPP=y
+>   # WPA2/IEEE 802.11i RSN pre-authentication
+>   CONFIG_RSN_PREAUTH=y
+>   
+> +# Support Operating Channel Validation
+> +CONFIG_OCV=y
 > +
-> +PythonProtocol buffered a request line, header, chunk-size line or trail=
-er
-> +until a CRLF arrived, with no limit, and rescanned the whole buffer on
-> every
-> +read. Apply the request limits before the terminator, scan only new byte=
-s,
-> +and count trailer lines against limit_request_fields.
+>   # PeerKey handshake for Station to Station Link (IEEE 802.11e DLS)
+>   CONFIG_PEERKEY=y
+>   
+> @@ -130,7 +133,7 @@ CONFIG_RADIUS_SERVER=y
+>   CONFIG_IPV6=y
+>   
+>   # IEEE Std 802.11r-2008 (Fast BSS Transition)
+> -#CONFIG_IEEE80211R=y
+> +CONFIG_IEEE80211R=y
+>   
+>   # Use the hostapd's IEEE 802.11 authentication (ACL), but without
+>   # the IEEE 802.11 Management capability (e.g., madwifi or FreeBSD/net80211)
+> @@ -142,6 +145,9 @@ CONFIG_IEEE80211N=y
+>   # IEEE 802.11ac (Very High Throughput) support
+>   CONFIG_IEEE80211AC=y
+>   
+> +# IEEE 802.11ax HE support
+> +CONFIG_IEEE80211AX=y
 > +
-> +CVE: CVE-2026-134821
-> +Upstream-Status: Backport [
-> https://github.com/benoitc/gunicorn/commit/3007d5240e55190f85fff7180168d5=
-aaa8377f30
-> ]
+Since CONFIG_IEEE80211AX is automatically enabled by 
+CONFIG_IEEE80211BE=y, there is no need to set it explicitly.
+>   # IEEE 802.11be EHT support
+>   # CONFIG_IEEE80211AX is mandatory for setting CONFIG_IEEE80211BE.
+>   CONFIG_IEEE80211BE=y
+> @@ -157,6 +163,11 @@ CONFIG_SAE_PK=y
+>   # code is not needed.
+>   #CONFIG_NO_STDOUT_DEBUG=y
+>   
+> +# Interworking (IEEE 802.11u)
+> +# This can be used to enable functionality to improve interworking with
+> +# external networks.
+> +CONFIG_INTERWORKING=y
 > +
-> +Backport Changes:
-> +- Backported upstream commit 3007d5240e55190f85fff7180168d5aaa8377f30.
-> +  The From hash identifies this adapted 26.2.0 backport commit.
-> +- Adapt the line-limit tests to 26.2.0 using independent configured
-> +  and fallback bounds plus raw unterminated requests.
-> +
-> +Signed-off-by: Bansi Raychura <braychur@cisco.com>
-> +---
-> + gunicorn/asgi/parser.py              | 51 +++++++++++++++++++++---
-> + tests/test_asgi_parser_validation.py | 59 ++++++++++++++++++++++++++++
-> + 2 files changed, 105 insertions(+), 5 deletions(-)
-> +
-> +diff --git a/gunicorn/asgi/parser.py b/gunicorn/asgi/parser.py
-> +index e02a590..fb6af2d 100644
-> +--- a/gunicorn/asgi/parser.py
-> ++++ b/gunicorn/asgi/parser.py
-> +@@ -116,6 +116,12 @@ RFC9110_5_3_SINGLETON_FIELDS =3D frozenset((
-> +     b'content-type',
-> + ))
-> +
-> ++# Bounds used while waiting for a line terminator when the matching
-> limit is
-> ++# 0 (unlimited): the same values the WSGI parser and the C parser fall
-> back to.
-> ++MAX_UNLIMITED_REQUEST_LINE =3D 1024 * 1024
-> ++DEFAULT_MAX_FIELD_LINE =3D 8190
-> ++DEFAULT_MAX_FIELDS =3D 32768
-> ++
-> +
-> + class PythonProtocol:
-> +     """Callback-based HTTP/1.1 parser (pure Python fallback).
-> +@@ -142,7 +148,7 @@ class PythonProtocol:
-> +         '_chunk_state', '_chunk_size', '_chunk_remaining',
-> +         '_limit_request_line', '_limit_request_fields',
-> '_limit_request_field_size',
-> +         '_permit_unconventional_http_method',
-> '_permit_unconventional_http_version',
-> +-        '_header_count',
-> ++        '_header_count', '_scan_from',
-> +         '_proxy_protocol', '_proxy_protocol_info',
-> '_proxy_protocol_done',
-> +     )
-> +
-> +@@ -175,6 +181,7 @@ class PythonProtocol:
-> +         self._permit_unconventional_http_method =3D
-> permit_unconventional_http_method
-> +         self._permit_unconventional_http_version =3D
-> permit_unconventional_http_version
-> +         self._header_count =3D 0
-> ++        self._scan_from =3D 0
-> +
-> +         # Proxy protocol
-> +         self._proxy_protocol =3D proxy_protocol
-> +@@ -276,6 +283,7 @@ class PythonProtocol:
-> +         self._chunk_size =3D 0
-> +         self._chunk_remaining =3D 0
-> +         self._header_count =3D 0
-> ++        self._scan_from =3D 0
-> +
-> +     def finish(self):
-> +         """Mark parsing complete for EOF handling.
-> +@@ -491,9 +499,31 @@ class PythonProtocol:
-> +         self._state =3D 'request_line'
-> +         return True
-> +
-> ++    def _find_line(self, limit, error):
-> ++        """Return the index of the next CRLF in the buffer, or -1.
-> ++
-> ++        Only bytes not scanned on a previous call are scanned again, an=
-d
-> a
-> ++        buffer that can no longer hold a line of at most ``limit`` byte=
-s
-> ++        raises ``error`` instead of growing until a terminator arrives.
-> ++        """
-> ++        idx =3D self._buffer.find(b'\r\n', self._scan_from)
-> ++        if idx =3D=3D -1:
-> ++            if len(self._buffer) > limit + 1:
-> ++                raise error
-> ++            # keep a trailing CR: it may be the start of the terminator
-> ++            self._scan_from =3D max(len(self._buffer) - 1, 0)
-> ++            return -1
-> ++        self._scan_from =3D 0
-> ++        return idx
-> ++
-> ++    def _line_limit(self):
-> ++        return self._limit_request_field_size or DEFAULT_MAX_FIELD_LINE
-> ++
-> +     def _parse_request_line(self):
-> +         """Parse request line, return True if complete."""
-> +-        idx =3D self._buffer.find(b'\r\n')
-> ++        idx =3D self._find_line(
-> ++            self._limit_request_line or MAX_UNLIMITED_REQUEST_LINE,
-> ++            LimitRequestLine("Request line is too large"))
-> +         if idx =3D=3D -1:
-> +             return False
-> +
-> +@@ -558,7 +588,9 @@ class PythonProtocol:
-> +     def _parse_headers(self):
-> +         """Parse headers, return True if headers are complete."""
-> +         while True:
-> +-            idx =3D self._buffer.find(b'\r\n')
-> ++            idx =3D self._find_line(
-> ++                self._line_limit(),
-> ++                LimitRequestHeaders("Request header field is too large"=
-))
-> +             if idx =3D=3D -1:
-> +                 return False
-> +
-> +@@ -757,7 +789,9 @@ class PythonProtocol:
-> +         while self._buffer:
-> +             if self._chunk_state =3D=3D 'size':
-> +                 # Looking for chunk size line
-> +-                idx =3D self._buffer.find(b'\r\n')
-> ++                idx =3D self._find_line(
-> ++                    self._line_limit(),
-> ++                    InvalidChunkSize("chunk size line has no
-> terminator"))
-> +                 if idx =3D=3D -1:
-> +                     return False
-> +
-> +@@ -829,7 +863,9 @@ class PythonProtocol:
-> +
-> +             elif self._chunk_state =3D=3D 'trailer':
-> +                 # Skip trailer headers
-> +-                idx =3D self._buffer.find(b'\r\n')
-> ++                idx =3D self._find_line(
-> ++                    self._line_limit(),
-> ++                    LimitRequestHeaders("Request trailer field is too
-> large"))
-> +                 if idx =3D=3D -1:
-> +                     return False
-> +
-> +@@ -844,6 +880,11 @@ class PythonProtocol:
-> +                         self._on_message_complete()
-> +                     return True
-> +
-> ++                # Trailer lines count against the same field limit as
-> headers.
-> ++                self._header_count +=3D 1
-> ++                if self._header_count > (self._limit_request_fields or
-> DEFAULT_MAX_FIELDS):
-> ++                    raise LimitRequestHeaders("Too many trailer fields"=
-)
-> ++
-> +                 # RFC 9110 section 6.5.1: reject fields that must not
-> appear
-> +                 # in trailers.
-> +                 colon =3D line.find(b':')
-> +diff --git a/tests/test_asgi_parser_validation.py
-> b/tests/test_asgi_parser_validation.py
-> +index e80ceda..6b7fa1d 100644
-> +--- a/tests/test_asgi_parser_validation.py
-> ++++ b/tests/test_asgi_parser_validation.py
-> +@@ -14,6 +14,7 @@ from gunicorn.asgi.parser import (
-> +     PythonProtocol,
-> +     InvalidHeader,
-> +     InvalidHeaderName,
-> ++    LimitRequestHeaders,
-> +     InvalidChunkSize,
-> +     ChunkMissingTerminator,
-> +     UnsupportedTransferCoding,
-> +@@ -529,3 +530,61 @@ class TestChunkTerminator:
-> +
-> +         assert parser.is_complete
-> +         assert b"".join(body_chunks) =3D=3D b"helloABC"
-> ++
-> ++
-> ++@pytest.mark.parametrize("limit", [0, 32])
-> ++@pytest.mark.parametrize("step, chunk_state, fallback, error_name", [
-> ++    ("_parse_request_line", None, 1_048_576, "LimitRequestLine"),
-> ++    ("_parse_headers", None, 8190, "LimitRequestHeaders"),
-> ++    ("_parse_chunked_body", "size", 8190, "InvalidChunkSize"),
-> ++    ("_parse_chunked_body", "trailer", 8190, "LimitRequestHeaders"),
-> ++])
-> ++def test_line_readers_enforce_bounds(limit, step, chunk_state, fallback=
-,
-> error_name):
-> ++    from gunicorn.asgi import parser as parser_module
-> ++
-> ++    protocol =3D PythonProtocol(limit_request_line=3Dlimit,
-> limit_request_field_size=3Dlimit)
-> ++    if chunk_state is not None:
-> ++        protocol._chunk_state =3D chunk_state
-> ++    # One extra byte may be the first byte of a split separator.
-> ++    protocol._buffer =3D bytearray(b"X" * ((limit or fallback) + 1))
-> ++    read_line =3D getattr(protocol, step)
-> ++    assert read_line() is False
-> ++
-> ++    protocol._buffer.extend(b"X")
-> ++    with pytest.raises(getattr(parser_module, error_name)):
-> ++        read_line()
-> ++
-> ++
-> ++@pytest.mark.parametrize("raw_request,error_name", [
-> ++    (b"X" * 34, "LimitRequestLine"),
-> ++    (b"GET / HTTP/1.1\r\nHost: a\r\nX-Long: " + b"X" * 34,
-> ++     "LimitRequestHeaders"),
-> ++    (b"POST / HTTP/1.1\r\nHost: a\r\nTransfer-Encoding: chunked\r\n\r\n=
-"
-> ++     + b"F" * 34, "InvalidChunkSize"),
-> ++    (b"POST / HTTP/1.1\r\nHost: a\r\nTransfer-Encoding: chunked\r\n\r\n=
-"
-> ++     b"0\r\nX-Long: " + b"X" * 34, "LimitRequestHeaders"),
-> ++])
-> ++def test_unterminated_lines_rejected_from_requests(raw_request,
-> error_name):
-> ++    from gunicorn.asgi import parser as parser_module
-> ++
-> ++    parser =3D PythonProtocol(limit_request_line=3D32,
-> limit_request_field_size=3D32)
-> ++    with pytest.raises(getattr(parser_module, error_name)):
-> ++        parser.feed(raw_request)
-> ++
-> ++
-> ++class TestUnterminatedLineBounds:
-> ++    def test_trailer_count(self):
-> ++        parser =3D PythonProtocol(limit_request_fields=3D10)
-> ++        parser.feed(b"POST / HTTP/1.1\r\nHost: a\r\n"
-> ++                    b"Transfer-Encoding: chunked\r\n\r\n0\r\n")
-> ++        with pytest.raises(LimitRequestHeaders):
-> ++            for _ in range(20):
-> ++                parser.feed(b"X: 1\r\n")
-> ++
-> ++    def test_line_split_across_feeds(self):
-> ++        """A terminator split between two reads is still found."""
-> ++        done =3D []
-> ++        parser =3D PythonProtocol(on_message_complete=3Dlambda:
-> done.append(1))
-> ++        for byte in b"GET / HTTP/1.1\r\nHost: a\r\n\r\n":
-> ++            parser.feed(bytes([byte]))
-> ++        assert done =3D=3D [1]
-> +--
-> +2.35.6
-> +
-> diff --git a/meta-python/recipes-devtools/python/
-> python3-gunicorn_26.2.0.bb b/meta-python/recipes-devtools/python/
-> python3-gunicorn_26.2.0.bb
-> index 1ec1c92809..b9c3d52667 100644
-> --- a/meta-python/recipes-devtools/python/python3-gunicorn_26.2.0.bb
-> +++ b/meta-python/recipes-devtools/python/python3-gunicorn_26.2.0.bb
-> @@ -15,6 +15,7 @@ SRC_URI +=3D " \
->         file://CVE-2026-134820_p2.patch \
->         file://CVE-2026-134820_p3.patch \
->         file://CVE-2026-134820_p4.patch \
-> +       file://CVE-2026-134821.patch \
->  "
->
->  # python-misc for wsgiref
-> --
-> 2.35.6
->
->
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#134014):
-> https://lists.openembedded.org/g/openembedded-devel/message/134014
-> Mute This Topic: https://lists.openembedded.org/mt/122587557/3619737
-> Group Owner: openembedded-devel+owner@lists.openembedded.org
-> Unsubscribe: https://lists.openembedded.org/g/openembedded-devel/unsub [
-> ankur.tyagi85@gmail.com]
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->
->
+>   # Automatic Channel Selection
+>   # This will allow hostapd to pick the channel automatically when channel is set
+>   # to "acs_survey" or "0". Eventually, other ACS algorithms can be added in
 
---000000000000b68aac06622f8793
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div dir=3D"ltr"><div class=3D"gmail_default" style=3D"fon=
-t-family:verdana,sans-serif">Hi Bansi,</div><div class=3D"gmail_default" st=
-yle=3D"font-family:verdana,sans-serif"><br></div><div class=3D"gmail_defaul=
-t" style=3D"font-family:verdana,sans-serif">Thanks for the patch. Can you p=
-lease resend after rebasing on the new version?</div><div class=3D"gmail_de=
-fault" style=3D"font-family:verdana,sans-serif"><br></div><div class=3D"gma=
-il_default" style=3D"font-family:verdana,sans-serif">cheers</div><div class=
-=3D"gmail_default" style=3D"font-family:verdana,sans-serif">Ankur</div></di=
-v><br><div class=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" cla=
-ss=3D"gmail_attr">On Fri, Dec 4, 2026 at 8:23=E2=80=AFPM Bansi Raychura via=
- openembedded-devel &lt;braychur=3D<a href=3D"mailto:cisco.com@lists.openem=
-bedded.org">cisco.com@lists.openembedded.org</a>&gt; wrote:<br></div><block=
-quote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1=
-px solid rgb(204,204,204);padding-left:1ex">Backport the Gunicorn 27.0.0 fi=
-xes for CVE-2026-134821 to 26.2.0.<br>
-The upstream fixes are in [1] and the public CVE record is in<br>
-[2]. The embedded patches preserve individual commit provenance.<br>
-<br>
-The python3-gunicorn package built successfully with this patch, and<br>
-its ptest suite passed.<br>
-<br>
-[1] <a href=3D"https://github.com/benoitc/gunicorn/commit/3007d5240e55190f8=
-5fff7180168d5aaa8377f30" rel=3D"noreferrer" target=3D"_blank">https://githu=
-b.com/benoitc/gunicorn/commit/3007d5240e55190f85fff7180168d5aaa8377f30</a><=
-br>
-[2] <a href=3D"https://nvd.nist.gov/vuln/detail/CVE-2026-134821" rel=3D"nor=
-eferrer" target=3D"_blank">https://nvd.nist.gov/vuln/detail/CVE-2026-134821=
-</a><br>
-<br>
-Signed-off-by: Bansi Raychura &lt;<a href=3D"mailto:braychur@cisco.com" tar=
-get=3D"_blank">braychur@cisco.com</a>&gt;<br>
----<br>
-=C2=A0.../python3-gunicorn/CVE-2026-134821.patch=C2=A0 =C2=A0 | 222 +++++++=
-+++++++++++<br>
-=C2=A0.../python/<a href=3D"http://python3-gunicorn_26.2.0.bb" rel=3D"noref=
-errer" target=3D"_blank">python3-gunicorn_26.2.0.bb</a>=C2=A0 =C2=A0 =C2=A0=
- =C2=A0 =C2=A0|=C2=A0 =C2=A01 +<br>
-=C2=A02 files changed, 223 insertions(+)<br>
-=C2=A0create mode 100644 meta-python/recipes-devtools/python/python3-gunico=
-rn/CVE-2026-134821.patch<br>
-<br>
-diff --git a/meta-python/recipes-devtools/python/python3-gunicorn/CVE-2026-=
-134821.patch b/meta-python/recipes-devtools/python/python3-gunicorn/CVE-202=
-6-134821.patch<br>
-new file mode 100644<br>
-index 0000000000..784dfedbc0<br>
---- /dev/null<br>
-+++ b/meta-python/recipes-devtools/python/python3-gunicorn/CVE-2026-134821.=
-patch<br>
-@@ -0,0 +1,222 @@<br>
-+From b3a3520f173b6f5f80b7e5c532e10f4dc20126c7 Mon Sep 17 00:00:00 2001<br>
-+From: Benoit Chesneau &lt;<a href=3D"mailto:bchesneau@gmail.com" target=3D=
-"_blank">bchesneau@gmail.com</a>&gt;<br>
-+Date: Sat, 7 Nov 2026 19:17:21 +0100<br>
-+Subject: [PATCH] asgi: bound lines that never get their CRLF<br>
-+<br>
-+PythonProtocol buffered a request line, header, chunk-size line or trailer=
-<br>
-+until a CRLF arrived, with no limit, and rescanned the whole buffer on eve=
-ry<br>
-+read. Apply the request limits before the terminator, scan only new bytes,=
-<br>
-+and count trailer lines against limit_request_fields.<br>
-+<br>
-+CVE: CVE-2026-134821<br>
-+Upstream-Status: Backport [<a href=3D"https://github.com/benoitc/gunicorn/=
-commit/3007d5240e55190f85fff7180168d5aaa8377f30" rel=3D"noreferrer" target=
-=3D"_blank">https://github.com/benoitc/gunicorn/commit/3007d5240e55190f85ff=
-f7180168d5aaa8377f30</a>]<br>
-+<br>
-+Backport Changes:<br>
-+- Backported upstream commit 3007d5240e55190f85fff7180168d5aaa8377f30.<br>
-+=C2=A0 The From hash identifies this adapted 26.2.0 backport commit.<br>
-+- Adapt the line-limit tests to 26.2.0 using independent configured<br>
-+=C2=A0 and fallback bounds plus raw unterminated requests.<br>
-+<br>
-+Signed-off-by: Bansi Raychura &lt;<a href=3D"mailto:braychur@cisco.com" ta=
-rget=3D"_blank">braychur@cisco.com</a>&gt;<br>
-+---<br>
-+ gunicorn/asgi/parser.py=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 |=
- 51 +++++++++++++++++++++---<br>
-+ tests/test_asgi_parser_validation.py | 59 ++++++++++++++++++++++++++++<br=
->
-+ 2 files changed, 105 insertions(+), 5 deletions(-)<br>
-+<br>
-+diff --git a/gunicorn/asgi/parser.py b/gunicorn/asgi/parser.py<br>
-+index e02a590..fb6af2d 100644<br>
-+--- a/gunicorn/asgi/parser.py<br>
-++++ b/gunicorn/asgi/parser.py<br>
-+@@ -116,6 +116,12 @@ RFC9110_5_3_SINGLETON_FIELDS =3D frozenset((<br>
-+=C2=A0 =C2=A0 =C2=A0b&#39;content-type&#39;,<br>
-+ ))<br>
-+ <br>
-++# Bounds used while waiting for a line terminator when the matching limit=
- is<br>
-++# 0 (unlimited): the same values the WSGI parser and the C parser fall ba=
-ck to.<br>
-++MAX_UNLIMITED_REQUEST_LINE =3D 1024 * 1024<br>
-++DEFAULT_MAX_FIELD_LINE =3D 8190<br>
-++DEFAULT_MAX_FIELDS =3D 32768<br>
-++<br>
-+ <br>
-+ class PythonProtocol:<br>
-+=C2=A0 =C2=A0 =C2=A0&quot;&quot;&quot;Callback-based HTTP/1.1 parser (pure=
- Python fallback).<br>
-+@@ -142,7 +148,7 @@ class PythonProtocol:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&#39;_chunk_state&#39;, &#39;_chunk_size=
-&#39;, &#39;_chunk_remaining&#39;,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&#39;_limit_request_line&#39;, &#39;_lim=
-it_request_fields&#39;, &#39;_limit_request_field_size&#39;,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&#39;_permit_unconventional_http_method&=
-#39;, &#39;_permit_unconventional_http_version&#39;,<br>
-+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 &#39;_header_count&#39;,<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 &#39;_header_count&#39;, &#39;_scan_from&#39;=
-,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&#39;_proxy_protocol&#39;, &#39;_proxy_p=
-rotocol_info&#39;, &#39;_proxy_protocol_done&#39;,<br>
-+=C2=A0 =C2=A0 =C2=A0)<br>
-+ <br>
-+@@ -175,6 +181,7 @@ class PythonProtocol:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0self._permit_unconventional_http_method =
-=3D permit_unconventional_http_method<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0self._permit_unconventional_http_version=
- =3D permit_unconventional_http_version<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0self._header_count =3D 0<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self._scan_from =3D 0<br>
-+ <br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0# Proxy protocol<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0self._proxy_protocol =3D proxy_protocol<=
-br>
-+@@ -276,6 +283,7 @@ class PythonProtocol:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0self._chunk_size =3D 0<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0self._chunk_remaining =3D 0<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0self._header_count =3D 0<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self._scan_from =3D 0<br>
-+ <br>
-+=C2=A0 =C2=A0 =C2=A0def finish(self):<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;&quot;&quot;Mark parsing complete =
-for EOF handling.<br>
-+@@ -491,9 +499,31 @@ class PythonProtocol:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0self._state =3D &#39;request_line&#39;<b=
-r>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return True<br>
-+ <br>
-++=C2=A0 =C2=A0 def _find_line(self, limit, error):<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;&quot;&quot;Return the index of the nex=
-t CRLF in the buffer, or -1.<br>
-++<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 Only bytes not scanned on a previous call are=
- scanned again, and a<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 buffer that can no longer hold a line of at m=
-ost ``limit`` bytes<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 raises ``error`` instead of growing until a t=
-erminator arrives.<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;&quot;&quot;<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 idx =3D self._buffer.find(b&#39;\r\n&#39;, se=
-lf._scan_from)<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 if idx =3D=3D -1:<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if len(self._buffer) &gt; limit=
- + 1:<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 raise error<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 # keep a trailing CR: it may be=
- the start of the terminator<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 self._scan_from =3D max(len(sel=
-f._buffer) - 1, 0)<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -1<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 self._scan_from =3D 0<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 return idx<br>
-++<br>
-++=C2=A0 =C2=A0 def _line_limit(self):<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 return self._limit_request_field_size or DEFA=
-ULT_MAX_FIELD_LINE<br>
-++<br>
-+=C2=A0 =C2=A0 =C2=A0def _parse_request_line(self):<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;&quot;&quot;Parse request line, re=
-turn True if complete.&quot;&quot;&quot;<br>
-+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 idx =3D self._buffer.find(b&#39;\r\n&#39;)<br=
->
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 idx =3D self._find_line(<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 self._limit_request_line or MAX=
-_UNLIMITED_REQUEST_LINE,<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 LimitRequestLine(&quot;Request =
-line is too large&quot;))<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if idx =3D=3D -1:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return False<br>
-+ <br>
-+@@ -558,7 +588,9 @@ class PythonProtocol:<br>
-+=C2=A0 =C2=A0 =C2=A0def _parse_headers(self):<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;&quot;&quot;Parse headers, return =
-True if headers are complete.&quot;&quot;&quot;<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0while True:<br>
-+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 idx =3D self._buffer.find(b&#39=
-;\r\n&#39;)<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 idx =3D self._find_line(<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 self._line_limit(=
-),<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 LimitRequestHeade=
-rs(&quot;Request header field is too large&quot;))<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if idx =3D=3D -1:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return False=
-<br>
-+ <br>
-+@@ -757,7 +789,9 @@ class PythonProtocol:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0while self._buffer:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if self._chunk_state =3D=
-=3D &#39;size&#39;:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0# Looking fo=
-r chunk size line<br>
-+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 idx =3D self._buf=
-fer.find(b&#39;\r\n&#39;)<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 idx =3D self._fin=
-d_line(<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 sel=
-f._line_limit(),<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Inv=
-alidChunkSize(&quot;chunk size line has no terminator&quot;))<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if idx =3D=
-=3D -1:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0return False<br>
-+ <br>
-+@@ -829,7 +863,9 @@ class PythonProtocol:<br>
-+ <br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0elif self._chunk_state =3D=
-=3D &#39;trailer&#39;:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0# Skip trail=
-er headers<br>
-+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 idx =3D self._buf=
-fer.find(b&#39;\r\n&#39;)<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 idx =3D self._fin=
-d_line(<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 sel=
-f._line_limit(),<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 Lim=
-itRequestHeaders(&quot;Request trailer field is too large&quot;))<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if idx =3D=
-=3D -1:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0return False<br>
-+ <br>
-+@@ -844,6 +880,11 @@ class PythonProtocol:<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0self._on_message_complete()<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0return True<br>
-+ <br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 # Trailer lines c=
-ount against the same field limit as headers.<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 self._header_coun=
-t +=3D 1<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if self._header_c=
-ount &gt; (self._limit_request_fields or DEFAULT_MAX_FIELDS):<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 rai=
-se LimitRequestHeaders(&quot;Too many trailer fields&quot;)<br>
-++<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0# RFC 9110 s=
-ection 6.5.1: reject fields that must not appear<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0# in trailer=
-s.<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0colon =3D li=
-ne.find(b&#39;:&#39;)<br>
-+diff --git a/tests/test_asgi_parser_validation.py b/tests/test_asgi_parser=
-_validation.py<br>
-+index e80ceda..6b7fa1d 100644<br>
-+--- a/tests/test_asgi_parser_validation.py<br>
-++++ b/tests/test_asgi_parser_validation.py<br>
-+@@ -14,6 +14,7 @@ from gunicorn.asgi.parser import (<br>
-+=C2=A0 =C2=A0 =C2=A0PythonProtocol,<br>
-+=C2=A0 =C2=A0 =C2=A0InvalidHeader,<br>
-+=C2=A0 =C2=A0 =C2=A0InvalidHeaderName,<br>
-++=C2=A0 =C2=A0 LimitRequestHeaders,<br>
-+=C2=A0 =C2=A0 =C2=A0InvalidChunkSize,<br>
-+=C2=A0 =C2=A0 =C2=A0ChunkMissingTerminator,<br>
-+=C2=A0 =C2=A0 =C2=A0UnsupportedTransferCoding,<br>
-+@@ -529,3 +530,61 @@ class TestChunkTerminator:<br>
-+ <br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0assert parser.is_complete<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0assert b&quot;&quot;.join(body_chunks) =
-=3D=3D b&quot;helloABC&quot;<br>
-++<br>
-++<br>
-++@pytest.mark.parametrize(&quot;limit&quot;, [0, 32])<br>
-++@pytest.mark.parametrize(&quot;step, chunk_state, fallback, error_name&qu=
-ot;, [<br>
-++=C2=A0 =C2=A0 (&quot;_parse_request_line&quot;, None, 1_048_576, &quot;Li=
-mitRequestLine&quot;),<br>
-++=C2=A0 =C2=A0 (&quot;_parse_headers&quot;, None, 8190, &quot;LimitRequest=
-Headers&quot;),<br>
-++=C2=A0 =C2=A0 (&quot;_parse_chunked_body&quot;, &quot;size&quot;, 8190, &=
-quot;InvalidChunkSize&quot;),<br>
-++=C2=A0 =C2=A0 (&quot;_parse_chunked_body&quot;, &quot;trailer&quot;, 8190=
-, &quot;LimitRequestHeaders&quot;),<br>
-++])<br>
-++def test_line_readers_enforce_bounds(limit, step, chunk_state, fallback, =
-error_name):<br>
-++=C2=A0 =C2=A0 from gunicorn.asgi import parser as parser_module<br>
-++<br>
-++=C2=A0 =C2=A0 protocol =3D PythonProtocol(limit_request_line=3Dlimit, lim=
-it_request_field_size=3Dlimit)<br>
-++=C2=A0 =C2=A0 if chunk_state is not None:<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 protocol._chunk_state =3D chunk_state<br>
-++=C2=A0 =C2=A0 # One extra byte may be the first byte of a split separator=
-.<br>
-++=C2=A0 =C2=A0 protocol._buffer =3D bytearray(b&quot;X&quot; * ((limit or =
-fallback) + 1))<br>
-++=C2=A0 =C2=A0 read_line =3D getattr(protocol, step)<br>
-++=C2=A0 =C2=A0 assert read_line() is False<br>
-++<br>
-++=C2=A0 =C2=A0 protocol._buffer.extend(b&quot;X&quot;)<br>
-++=C2=A0 =C2=A0 with pytest.raises(getattr(parser_module, error_name)):<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 read_line()<br>
-++<br>
-++<br>
-++@pytest.mark.parametrize(&quot;raw_request,error_name&quot;, [<br>
-++=C2=A0 =C2=A0 (b&quot;X&quot; * 34, &quot;LimitRequestLine&quot;),<br>
-++=C2=A0 =C2=A0 (b&quot;GET / HTTP/1.1\r\nHost: a\r\nX-Long: &quot; + b&quo=
-t;X&quot; * 34,<br>
-++=C2=A0 =C2=A0 =C2=A0&quot;LimitRequestHeaders&quot;),<br>
-++=C2=A0 =C2=A0 (b&quot;POST / HTTP/1.1\r\nHost: a\r\nTransfer-Encoding: ch=
-unked\r\n\r\n&quot;<br>
-++=C2=A0 =C2=A0 =C2=A0+ b&quot;F&quot; * 34, &quot;InvalidChunkSize&quot;),=
-<br>
-++=C2=A0 =C2=A0 (b&quot;POST / HTTP/1.1\r\nHost: a\r\nTransfer-Encoding: ch=
-unked\r\n\r\n&quot;<br>
-++=C2=A0 =C2=A0 =C2=A0b&quot;0\r\nX-Long: &quot; + b&quot;X&quot; * 34, &qu=
-ot;LimitRequestHeaders&quot;),<br>
-++])<br>
-++def test_unterminated_lines_rejected_from_requests(raw_request, error_nam=
-e):<br>
-++=C2=A0 =C2=A0 from gunicorn.asgi import parser as parser_module<br>
-++<br>
-++=C2=A0 =C2=A0 parser =3D PythonProtocol(limit_request_line=3D32, limit_re=
-quest_field_size=3D32)<br>
-++=C2=A0 =C2=A0 with pytest.raises(getattr(parser_module, error_name)):<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 parser.feed(raw_request)<br>
-++<br>
-++<br>
-++class TestUnterminatedLineBounds:<br>
-++=C2=A0 =C2=A0 def test_trailer_count(self):<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 parser =3D PythonProtocol(limit_request_field=
-s=3D10)<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 parser.feed(b&quot;POST / HTTP/1.1\r\nHost: a=
-\r\n&quot;<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 b&q=
-uot;Transfer-Encoding: chunked\r\n\r\n0\r\n&quot;)<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 with pytest.raises(LimitRequestHeaders):<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 for _ in range(20):<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 parser.feed(b&quo=
-t;X: 1\r\n&quot;)<br>
-++<br>
-++=C2=A0 =C2=A0 def test_line_split_across_feeds(self):<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;&quot;&quot;A terminator split between =
-two reads is still found.&quot;&quot;&quot;<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 done =3D []<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 parser =3D PythonProtocol(on_message_complete=
-=3Dlambda: done.append(1))<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 for byte in b&quot;GET / HTTP/1.1\r\nHost: a\=
-r\n\r\n&quot;:<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 parser.feed(bytes([byte]))<br>
-++=C2=A0 =C2=A0 =C2=A0 =C2=A0 assert done =3D=3D [1]<br>
-+-- <br>
-+2.35.6<br>
-+<br>
-diff --git a/meta-python/recipes-devtools/python/<a href=3D"http://python3-=
-gunicorn_26.2.0.bb" rel=3D"noreferrer" target=3D"_blank">python3-gunicorn_2=
-6.2.0.bb</a> b/meta-python/recipes-devtools/python/<a href=3D"http://python=
-3-gunicorn_26.2.0.bb" rel=3D"noreferrer" target=3D"_blank">python3-gunicorn=
-_26.2.0.bb</a><br>
-index 1ec1c92809..b9c3d52667 100644<br>
---- a/meta-python/recipes-devtools/python/<a href=3D"http://python3-gunicor=
-n_26.2.0.bb" rel=3D"noreferrer" target=3D"_blank">python3-gunicorn_26.2.0.b=
-b</a><br>
-+++ b/meta-python/recipes-devtools/python/<a href=3D"http://python3-gunicor=
-n_26.2.0.bb" rel=3D"noreferrer" target=3D"_blank">python3-gunicorn_26.2.0.b=
-b</a><br>
-@@ -15,6 +15,7 @@ SRC_URI +=3D &quot; \<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 file://CVE-2026-134820_p2.patch \<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 file://CVE-2026-134820_p3.patch \<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 file://CVE-2026-134820_p4.patch \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0file://CVE-2026-134821.patch \<br>
-=C2=A0&quot;<br>
-<br>
-=C2=A0# python-misc for wsgiref<br>
--- <br>
-2.35.6<br>
-<br>
-<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-Links: You receive all messages sent to this group.<br>
-View/Reply Online (#134014): <a href=3D"https://lists.openembedded.org/g/op=
-enembedded-devel/message/134014" rel=3D"noreferrer" target=3D"_blank">https=
-://lists.openembedded.org/g/openembedded-devel/message/134014</a><br>
-Mute This Topic: <a href=3D"https://lists.openembedded.org/mt/122587557/361=
-9737" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org/m=
-t/122587557/3619737</a><br>
-Group Owner: <a href=3D"mailto:openembedded-devel%2Bowner@lists.openembedde=
-d.org" target=3D"_blank">openembedded-devel+owner@lists.openembedded.org</a=
-><br>
-Unsubscribe: <a href=3D"https://lists.openembedded.org/g/openembedded-devel=
-/unsub" rel=3D"noreferrer" target=3D"_blank">https://lists.openembedded.org=
-/g/openembedded-devel/unsub</a> [<a href=3D"mailto:ankur.tyagi85@gmail.com"=
- target=3D"_blank">ankur.tyagi85@gmail.com</a>]<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-<br>
-</blockquote></div></div>
-
---000000000000b68aac06622f8793--
