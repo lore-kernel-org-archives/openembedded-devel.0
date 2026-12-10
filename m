@@ -1,111 +1,138 @@
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.17347.1796895318309691448
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.17284.1796895316722666731
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 10 Dec 2026 01:35:18 -0800
+ Thu, 10 Dec 2026 01:35:16 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=i/oaZaCL;
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=T5V4iFxr;
  spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9A222624A4;
-	Thu, 10 Dec 2026 09:35:17 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id AE791624A4;
+	Thu, 10 Dec 2026 09:35:15 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796895317;
-	b=b1GsbJkH3A6sjXMptKgODEUWY4fgR87und2eCifpsT+EuW/AtvCGtzm7p6ABxTyh0qTk
-	 K2+p5Ratd8umX04RimGkVf+aYuIMBq2wm2qneNB4+QqyO4dFpuslREWMRkzkiZ3z52shF
-	 LlgR/fcBsAdxi0s3CHVP8aDHlXEBYcMyRsIsJHSDrKujXc+mGKbMa7zHu1ZPaPhM3zSO4
-	 /+MMdc/PwRyeUWp4Guya8rZey36WSJN8/2ykp5JpuKt0AfP5HRHMc/uTscs/LwRmWAFGD
-	 xKk5+QE7f5EuIcUUrLU3Hiai3XLXSJ7MOeUxmM1GRt/JhjCyctAidCd8DJ//LVSq1LA==
+	t=1796895315;
+	b=GLvQRrj7svSWy62+S52Uzxpt5XY64ozMe+87wpG2rEyIjvO6AwxjErFEtpbNesgr1uJr
+	 qmYQxnmAOwbFRo+jJIISp57gHhbrFaGzku927JPt2BLZHKcLL7Y0wOoeqspsqRXFYnkMb
+	 R/iLVLb9/XZBynDtUvRpsId5S6bkUIrUZ8u8LbHacxtFtb0q8HmK0gU6I9O4BUsfQnhOL
+	 i+mlftmaAQ1HT/U8/ANvn3Wk+h/TP4ZXOHF222Mf2qdqoJQB6q3qV49ssz70bEqX5+FaX
+	 djCSv7BH9ttYEDEfRbFTAjNC7WU+LaxTlLtiQcWd+TGoqpWbTDcIu3f1EBAlNJqMumQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796895317;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=q7ii2LwZ6+/msSgHydJw8AkZc4X2f3Z0+FXzydFjTSc=;
-	b=RDtfW7M6zmjfduVfvbIlxn4/ULyGVzJbNgBr85sT7fAz6rhrRkzJhclKBtHEfhf1fNHM
-	 2YDv7r3o4ueyVlTwI2ycZKOj1+B2IN26wkPCSj3OBcsPJAZF2ih1ToQHW8T/YlZvfC3vM
-	 SL2VQAIEjGo5lOVi8y8TJ9bCkUuhxQQjDK7nbRQ8/kjGtVj2MbodZXwEp+DUGLCBAFLvy
-	 FNBRy1zySnq9Jo17mLlyh+0QlR6ll+svwnHbSFuZBzl7qbvxTGuV+eh6zJ7JSaJUUkn8g
-	 3uB8RYGQEB9mw//bMLUENgQSI33juY4LgvWesghieF8hUDZl4ae7Rr32dTdVTZFIISw==
+	c=relaxed/relaxed; t=1796895315;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=fepjJDRvsyldVJPNPMS/f6lT/0PCB3m3RZJ84csdjwM=;
+	b=ZRi72IzHXSf9olfN5QRRi7g8Ugc0Y1EINFPTp608Z8zS+moeE68nHm7yh+wg1Ph61y8s
+	 PZzwXzokHaQWjPqj+6p5fqbJxDGokxmS3HUZurAgmY9jxhO9ITEYap5bhqBBLGiGMtIDG
+	 MKXT9Zf2rt/OfvearytR3bCXwdPza9DwdLB3C+ibTGcKLbzLplqa3c4c36ZZqknPbIpx+
+	 lHNhxqhu4HXWvOLL1HlgH3Mq6lLT0Zx7wXXtuZylCo7k44nrNstAdoSLQ22Shxw8Vosf9
+	 ssiZOy0OwClH76TyLIOa+gxLFuir7q9T7HQzWyZ6Tb7j3SfiOXbfYwbymXzVlQm1lyA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C9E9C1F00A07;
-	Thu, 10 Dec 2026 09:35:16 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id BB8C01F0092B;
+	Thu, 10 Dec 2026 09:35:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895317;
-	bh=q7ii2LwZ6+/msSgHydJw8AkZc4X2f3Z0+FXzydFjTSc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=i/oaZaCLN8G/MVPipZkkgdK3MgT8d8mxtm6szDitUBtNEAFaSx7a9iNPvsXAaFMWS
-	 tEsQl/xVsx8RHTAlwDVEdABMaxqVG+vQfcoDx5q7JrbEh39gqCefaZCfrn44BCBaNA
-	 j3EJ/OMNgoxqIyQAMzs7XdCLQdg19e2Mzk5DS974F1qdaJOufCqrH2V+GPRqQ/zLLh
-	 ECS6p+rYLHFaAkz6y+sB5fGVMjJY5qYVgzxv78uvVWHkLOl3XEODXFhGf2sHc7R175
-	 yAByav7lnxTAJg7d1VJ58qbjJIRXTpa8yXs35MNqjhc3ED0CgbxnHHAfkEWc7dFXac
-	 fu+2wd2V1FnLA==
+	s=k20260515; t=1796895315;
+	bh=fepjJDRvsyldVJPNPMS/f6lT/0PCB3m3RZJ84csdjwM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=T5V4iFxrnQtMZqqHpepYTMNUkgA6F/dDvJVurapeA3bUjm8xVzLJE2qiHKqHoZK9p
+	 Nv7Ew5CAVVAZkTqS84A3KfvRaN9YEEaNVsM1PXqaWC4uSZOYETa7yatg4DkHfLz5Ne
+	 xiVOe8/G7IAil+tWuJTtffxRljh/Z92vN97HYA9+Ql+O6v4De6VdWn37zHPflKAtTF
+	 /PREYNisDp1rKpJkS19PpYp1JZf4B7chU1SMN7HFQnQzFwdfl6dLltAYgv1o1Gdw7P
+	 hDiLdZDPlM2VwY5UK5SHTd3ysNWrmnh2h5IcTtRmGaF95y9tZMs/2vydvVxkIiPRRK
+	 Ef8RDUq9bcxUw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 56B7A51EEA;
-	Thu, 10 Dec 2026 09:35:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 15EF351EE7;
+	Thu, 10 Dec 2026 09:35:14 +0000 (UTC)
 From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
-Date: Thu, 10 Dec 2026 09:35:05 +0000
-Subject: [meta-networking][PATCH 2/2] openconnect: use https for SRC_URI
+Subject: [meta-networking][PATCH 0/2] recipes: use https instead of git://
+ and http:// in SRC_URI
+Date: Thu, 10 Dec 2026 09:35:03 +0000
+Message-Id: <20261210-https_meta-networking-v1-0-6c4dfb7129b9@ericsson.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-https_meta-networking-v1-2-6c4dfb7129b9@ericsson.com>
-References: <20261210-https_meta-networking-v1-0-6c4dfb7129b9@ericsson.com>
-In-Reply-To: <20261210-https_meta-networking-v1-0-6c4dfb7129b9@ericsson.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEdyGmsC/13MywrCMBBG4VcpszaQBKmNr1KK9PLbjmJaMuMFS
+ t/dqDuX3+KclQSJIXQsVkp4sPAcM9yuoH5q4wjDQzZ560vnbTCT6iKnG7Q1Efqc05XjaMo9qiq
+ Eg3XdQLldEs78+n7r5me5dxf0+pnVf3lD2/YGty88cYoAAAA=
+X-Change-ID: 20261209-https_meta-networking-64e8899701bd
 To: openembedded-devel@lists.openembedded.org
 Cc: Daniel Turull <daniel.turull@ericsson.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796895313; l=1171;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796895313; l=3467;
  i=daniel.turull@ericsson.com; s=20261019; h=from:subject:message-id;
- bh=IwvaUXvPOdLnBCZ3vBmRxdjgSOjUlj9hGHl/bVVnKJ0=;
- b=ghZtZqxXYFYn7K0TBKnqkjlcbPyiU72bCyQ7Tqx/xQf+ABvvk3kFD2vfHtqX/AeR4P2XC/x5A
- eNwOQAaO96iAnP92t/ps2tI4itqhp/QJjY0Onkp8aviKX0jKXFNtO1F
+ bh=FNLFJJDxL2sWdWfMMwzWDzpGrY0Nmuh2yRoku0CknBY=;
+ b=hvGyMz7bb1bn9j0FeQHFXJ0JlzxdIlEYmhGDVBQnNUWqxHGThn+Gn/mEMaSY4pUnSQkQ5DyuR
+ yT8R+s7cY4GDOW/6g2TmaSAuCVe+PDV+bhrW7x6y20z6920k6imFCAM
 X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
  pk=1QF/qsfvjFl7t7iTI/kFZLai0GKLGnc1IqJ5WJopBbY=
 X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261019
  with auth_id=1240
 X-Original-From: Daniel Turull <daniel.turull@ericsson.com>
 Reply-To: daniel.turull@ericsson.com
-Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 10 Dec 2026 09:35:20 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134305
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134304
 
-From: Daniel Turull <daniel.turull@ericsson.com>
+Neither the git:// protocol nor plain http protects the integrity or
+confidentiality of a download. Fetch from https instead where the
+upstream host serves it. Each recipe was verified with 'bitbake -c
+fetch' from an empty DL_DIR. Recipes whose hosts do not serve https
+are left unchanged.
 
-Fetch over https instead of the unauthenticated git:// protocol.
-
-git.infradead.org does not serve smart https; use the upstream gitlab
-repository, same SRCREV.
-
-Verified with 'bitbake -c fetch openconnect' from an empty DL_DIR.
-
-AI-Generated: Uses Kiro
 Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 ---
- meta-networking/recipes-connectivity/openconnect/openconnect_9.21.bb | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Daniel Turull (2):
+      recipes: use https for SRC_URI
+      openconnect: use https for SRC_URI
 
-diff --git a/meta-networking/recipes-connectivity/openconnect/openconnect_9.21.bb b/meta-networking/recipes-connectivity/openconnect/openconnect_9.21.bb
-index 2f7668c6e4..3128c05139 100644
---- a/meta-networking/recipes-connectivity/openconnect/openconnect_9.21.bb
-+++ b/meta-networking/recipes-connectivity/openconnect/openconnect_9.21.bb
-@@ -3,7 +3,7 @@ LICENSE = "LGPL-2.1-only"
- LIC_FILES_CHKSUM = "file://COPYING.LGPL;md5=4fbd65380cdd255951079008b364516c"
- 
- SRC_URI = " \
--    git://git.infradead.org/users/dwmw2/openconnect.git;branch=master \
-+    git://gitlab.com/openconnect/openconnect.git;protocol=https;branch=master \
- "
- SRCREV = "8b702bf2dbaf11302ed98629214b1df5d50a12aa"
- 
+ meta-networking/recipes-connectivity/lftp/lftp_4.9.3.bb               | 2 +-
+ meta-networking/recipes-connectivity/mosquitto/mosquitto_2.1.4.bb     | 2 +-
+ meta-networking/recipes-connectivity/openconnect/openconnect_9.21.bb  | 2 +-
+ meta-networking/recipes-connectivity/samba/samba_4.25.2.bb            | 2 +-
+ meta-networking/recipes-daemons/keepalived/keepalived_2.4.3.bb        | 2 +-
+ meta-networking/recipes-daemons/ptpd/ptpd_2.3.1.bb                    | 2 +-
+ meta-networking/recipes-daemons/pure-ftpd/pure-ftpd_1.0.54.bb         | 2 +-
+ .../recipes-filter/conntrack-tools/conntrack-tools_1.4.9.bb           | 2 +-
+ meta-networking/recipes-filter/ebtables/ebtables_2.0.11.bb            | 2 +-
+ .../recipes-filter/libnetfilter/libnetfilter-acct_1.0.3.bb            | 2 +-
+ meta-networking/recipes-filter/nftables/nftables_1.1.7.bb             | 2 +-
+ meta-networking/recipes-protocols/nopoll/nopoll_0.4.9.b462.bb         | 2 +-
+ .../recipes-protocols/radiusclient-ng/radiusclient-ng_0.5.6.bb        | 2 +-
+ meta-networking/recipes-protocols/tsocks/tsocks_1.8beta5.bb           | 2 +-
+ meta-networking/recipes-protocols/zeroconf/zeroconf_0.9.bb            | 2 +-
+ meta-networking/recipes-support/aoetools/aoetools_36.bb               | 2 +-
+ meta-networking/recipes-support/arptables/arptables_git.bb            | 2 +-
+ meta-networking/recipes-support/bridge-utils/bridge-utils_1.7.1.bb    | 2 +-
+ meta-networking/recipes-support/cifs/cifs-utils_7.9.bb                | 2 +-
+ meta-networking/recipes-support/cim-schema/cim-schema-docs_2.56.0.bb  | 2 +-
+ meta-networking/recipes-support/cim-schema/cim-schema-exper_2.56.0.bb | 2 +-
+ meta-networking/recipes-support/cim-schema/cim-schema-final_2.56.0.bb | 2 +-
+ meta-networking/recipes-support/dnsmasq/dnsmasq_2.93.bb               | 2 +-
+ meta-networking/recipes-support/fwknop/fwknop_2.6.11.bb               | 2 +-
+ meta-networking/recipes-support/ifmetric/ifmetric_0.3.bb              | 2 +-
+ meta-networking/recipes-support/iftop/iftop_1.0pre4.bb                | 2 +-
+ meta-networking/recipes-support/memcached/memcached_1.6.46.bb         | 2 +-
+ meta-networking/recipes-support/ndisc6/ndisc6_1.0.9.bb                | 2 +-
+ meta-networking/recipes-support/netcat/netcat-openbsd_1.238.bb        | 4 ++--
+ meta-networking/recipes-support/nis/yp-tools_2.14.bb                  | 2 +-
+ meta-networking/recipes-support/ntp/ntp_4.2.8p18.bb                   | 2 +-
+ meta-networking/recipes-support/ruli/ruli_0.36.bb                     | 2 +-
+ meta-networking/recipes-support/tcpdump/tcpdump_4.99.7.bb             | 2 +-
+ meta-networking/recipes-support/tcpdump/tcpslice_1.9.bb               | 2 +-
+ meta-networking/recipes-support/udpcast/udpcast_20250223.bb           | 2 +-
+ 35 files changed, 36 insertions(+), 36 deletions(-)
+---
+base-commit: ff09a5f0e1d490fdaee69370dff55f6c0e706175
+change-id: 20261209-https_meta-networking-64e8899701bd
 
--- 
-2.51.0
+Best regards,
+--  
+Daniel Turull <daniel.turull@ericsson.com>
 
 
