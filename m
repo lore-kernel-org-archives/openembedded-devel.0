@@ -1,135 +1,102 @@
-Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.10949.1796863806687344810
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.13703.1796875479306685041
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 09 Dec 2026 16:50:06 -0800
+ Wed, 09 Dec 2026 20:04:39 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=gydts5HQ;
- spf=pass (domain: gmail.com, ip: 209.85.128.176, mailfrom: schonm@gmail.com)
-Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4dd5cb4f6so11786167b3.2
-        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 16:50:06 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=tlO328Ka;
+ spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3874cf36e63so338779eec.0
+        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 20:04:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796863806; x=1797468606; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FTDsAeBVYPG6NzA6AVnh+2ExT5KuzSARw4FpfQ4KXAg=;
-        b=gydts5HQCtEjRksNAwcT7DlD4zdlPXAgyzJK+LnFbYaTBgyu0O/Kco6OxGxY6BQCD1
-         ImLxU2LtgGTmGr0zdgnT0B1XMuCoVSvBjCD3JKmT6qgsAOBbucbwmiOVOX88dhGtoLay
-         /5aha69jmJGKA6Xb9aXzNbXVf48psTBPSrA86IfpnoJsPuTn/9xgw/HlI/Bvh4CDAG0M
-         P2E+MEMe7z081Znp3olOyj5KnpvJTSzGtCyAl2i4lhGGJDv8OTHMwNPgBsNfNU+O9kDn
-         oBrMHr4YXkNn3F18fVZ1W7uK1mdyWj5v58g5vucPk0eKdQhaXBLo0ssnQZv+TTgCSEDc
-         aMGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796863806; x=1797468606;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796875479; x=1797480279; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FTDsAeBVYPG6NzA6AVnh+2ExT5KuzSARw4FpfQ4KXAg=;
-        b=W87evcZhA3XJJv0HM3Sja/0FoOJmrDzbpPmphgd8XyLxbyzjlZjszJii6wO34tqWvT
-         c7EcgG6wVUKQU6JVaa/QygN0gYur7M/HYyo1NNBHphA6/7fh+rahL1/3fci0RZJNM0ll
-         jPk6aXtxV7nhLgh3idRZeyhdNdPT8xBKMHliVTHtRU0PDIVA8M35Xq6Dz7G8B7LtuFxw
-         WV7vByNXJUwmYiJ3DxmAJbRkMbS6ZbSQaS6NkVb48EVPWxqpUPtNGwDJKdLIN777LoMn
-         vyZRgrcCLO8pjtNKq1H4WgddgRjpjz0UCQk6Zlvd+D9Bui9TJxLj+iAzV3OeSwy7YAUU
-         W1dQ==
-X-Gm-Message-State: APuU4Z/+7pH5RAweZIUEsmzfBIO3Kgg1QwOD49NilcLCPCaCXXxbRFgv
-	2rMZWYI06nHhxLKs2i8HuMpoOGwoy4CsW708M4YfWeCWTKZ9hzAbjUN3mlrBjADq
-X-Gm-Gg: AZFdTZeAEChvjBkieXzbDpeoG13P7xCuae1/Gmz/Fylney3+xE+m+Bk6ui1bh5gAY5g
-	t1IEzfNC/UrMvasiDFC4r9iAyJDY2R3iE1I6KruFMVqfRSIoPK8hak4K9DZXUxic4ZWu0d10Hym
-	P4pglniflHCnj5UZJ02aymqVbnzwTcZD/VKJMXsF+TODuSdmQgXtvrwrz1liM4npdsiWQnesKJX
-	1aOhpYEXAkV0AihbTDsAxNSWic3d4Wd7qmwF9gz0CHgt0/FM/lB+LWwuZwSoqV0VhbG+USzGRKQ
-	+eNLopNl1s2ZIreiWtnAF8aUQ2M9kIf4U8niObcTGWGCJYkhqnAcL7rQusBnAOZObo94KxYNd2K
-	PQCN/ZT7k8NXvUenwefJnr61ecbhr73Xoz5+i3EIzrd+sf0IsuA+WEC8aeFfb/4K0ryGPaNYJ8t
-	+7jNIeqMPQmYqIxGDnH4eZdWlyhTmZj8kFZoXpSII8tIePM2wk0i9Qj95Bqr96lJwZXTDp52AaP
-	DYTvuDFe5On7S6/Z1INXWhEiwNSazt6gPtpYU51Fj/02S6T58cmWODPRE1PVVsIPqcIPQheCksE
-	0jwdc6GXkcPOHit80UmycWS+NGXanyqy2BtKhEinK2A+jtoSVGKSMaHaN5yVzZH6ykxCi2cMGP3
-	xjSSNnQ+zTbBQkzs0G//U8k66L7ME11un2LD0OZRYm3KquAI7Ag==
-X-Received: by 2002:a05:690c:4002:b0:8b0:cc24:f7b8 with SMTP id 00721157ae682-8b735bd0fa7mr17351717b3.69.1796863805641;
-        Wed, 09 Dec 2026 16:50:05 -0800 (PST)
-Return-Path: <schonm@gmail.com>
-Received: from localhost.localdomain ([67.7.74.75])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b736674a9dsm17231207b3.17.2026.12.09.16.50.04
+        bh=HbA4PXAZhrSJXVPhsHe2j/rKtAo78RnxctMKbWuuF5k=;
+        b=tlO328KayimqnKzVWn+FK1Q/xUYGTGUBm2BlY10fvJPrLgG1VC0JpaCeLzGtxWq/UZ
+         QOIm6rJBQie+8y80UTJzLLXitesSXscA4VyKWdGcQPq0izAnGqCkqLeptQJESt9vylS4
+         i4TIUHafectYv362QPUYGWdtgBQLb5YOAa2qF2u9YG1EFdYFNzteWgda38U8gM1yK0QG
+         6AE3mk0mUox07PFLSlE5fIIrZ7bfXAq6/TNtF0Pg6bkgjK21cQy06aTvwiNcvr1u012/
+         yKv7OyTqObFmrJ18x2okulQVTkyJn4lxtHvpmVFpS5B6NYxVuEqreKXpinybHzFma9Ea
+         w9rg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796875479; x=1797480279;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HbA4PXAZhrSJXVPhsHe2j/rKtAo78RnxctMKbWuuF5k=;
+        b=sdb7PRmNuc0t8VdW5gWI28oxf/bgVSVWwfQl4UW2xkgqa0yTFATfTEFo4tHkah/bW0
+         3WHdMh8IDeQpku2STswPubCkiXP+0bMsA7CF8aOphKrAfZdvMN9Ly4hHMrhCQir2Edqr
+         mmwBJqgWYAGjHsTIAk5cuErFyRf4N40+WOO2xBN5pclx7LDfgZgXAnGXf2WCeFWtoqW9
+         +6hxRyD5xLlcOXOCUySNOVO+JUUS6PSLdEVrsya/AM/8P8SBtiQHJX0jaZikDwxEM2Xl
+         6dqpZAeOETWwxI9kQuNnpYwaF/dV2ocwl/G6APgy/WRdawJ0jungdvm5kDdUm6pXF8Kj
+         ofZg==
+X-Gm-Message-State: AB4q+uEJ3VYpfwp8QKZnJFl8KO1khFw+rwWDnhI6qR0khoccNrWa+zYK
+	FigoV1WtC4WjBdV5q8X5/TeMVQ4tNPuLsOmMsylQwd2C+eEZ/LY/U+2SwcineaEqXgwGAA==
+X-Gm-Gg: AZFdTZeIaCoiw8GAjBdMkmV5VBkvMelyncjLqdU85fExhZWVdzf8oH1HHI0CUgfz87v
+	vDHoVPMFFz16v9kO30byyPuAqOfYDB4SP7bgyNMad8PVNPXM7FuWMUdUImk3gUz5upm4txmV3qN
+	B26beOwRJKWZREmRKHB8ajuCthvN/u5vZZBta1pXgSxBdLC3QEzaXipPvX7jSsqXLvN5bZKQRlv
+	2Idu75jwUNN7aJ+k5THVBCfflq6txOqqDEOd0Iitf54JS2AtGnPT+xa4C5nyQNZEbrBSnGtQi7q
+	kM/U4Gnpa0LBMbF8K6dbVclspcGLC/oiVpFjztaRCzfqcaxcjfmhjGMeNUc1nBUK9gxdZ1NUfBF
+	kTwDfasofSFbEmk6JahQGZutFHQRvXdHa17EOK6mNgJ1F+TYARwKWxU6wqjXRO0Fusr3gwaTORp
+	AW8FA8pbDlMPlUcymZ9E8+HAxdfhMh7EZRbFo57P1bh9KjZrCuA0qxS91wtJvXARcGv5XZaWtRL
+	AjybSHzaH/0Nj78YLViS0IyF9+D7/vJJYNsbTw7Pfwwkbnxj2bHTvjtv7vuHUtPkZ2g4Fwh4lBB
+	M14A8get9Kr3pn+9r7Fw/FJElk/90sKZdgX3NgTVlhSphRyhHK5ThsyjIBlxi4rnkDc3qXagM3A
+	eIfVeBqi7W5h8PihshAcWLkOkedgnp9amjI6+9+gw+L0Ldgwg6CXM1roNgX29dpDlRh2VuDfPMa
+	HSGMgtbNLcSd1tgJQpS7en6uWscEOD0UIgdyZwYQ9iua/iklCMRJqQZy1aS7R33fYc6LsJsCscZ
+	B1l9fGowHLc+z0/8b6Ubb+Nb51xWlNyAhQcKMOjUgmTTPfZYbjVyVRRnsFyS0KXw9/EwQP+1lsf
+	Y8TZ56SijK9qdcdETdtR0N9kaQ==
+X-Received: by 2002:a05:7300:8806:b0:386:a193:7eeb with SMTP id 5a478bee46e88-389bc3dc372mr4382972eec.30.1796875478619;
+        Wed, 09 Dec 2026 20:04:38 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befdf9b1sm18470247eec.27.2026.12.09.20.04.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:50:05 -0800 (PST)
-From: Jason Schonberg <schonm@gmail.com>
+        Wed, 09 Dec 2026 20:04:38 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Jason Schonberg <schonm@gmail.com>
-Subject: [meta-oe][wrynose][PATCH] nodejs: upgrade 22.23.5 -> 22.24.0
-Date: Wed,  9 Dec 2026 19:49:55 -0500
-Message-ID: <20261210004955.7304-1-schonm@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 2/9] exiftool: Upgrade 13.66 -> 13.67
+Date: Wed,  9 Dec 2026 20:04:27 -0800
+Message-ID: <20261210040434.1701628-3-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210040434.1701628-1-khem.raj@oss.qualcomm.com>
+References: <20261210040434.1701628-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 10 Dec 2026 00:50:08 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134264
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 10 Dec 2026 04:04:41 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134273
 Content-Type: text/plain; charset="utf-8"
 
-This is the December 2026 security release.
+- decode more DJI Action 6 protobuf tags
+- avoid editing XMP in non-standard locations by default (new StrictXMP API
+  option)
+- fix deleting C2PA information from TIFF images when writing
+- fix finding video information in some M2TS videos and extracting
+  PreviewImage from DuDuBell videos
+- stop extracting full-sized EmbeddedJXL from HEIC files
 
-   4 high severity issues.
-  12 medium severity issues.
-   1 low severity issues.
-
-High severity issues.
-  CVE-2026-143941
-  CVE-2026-143942
-  CVE-2026-143943
-  CVE-2026-143948
-
-Medium severity issues.
-  CVE-2026-143884
-  CVE-2026-143936
-  CVE-2026-144275
-  CVE-2026-143937
-  CVE-2026-143938
-  CVE-2026-143940
-  CVE-2026-143946 (only nodejs 26.x)
-  CVE-2026-144276
-  CVE-2026-144277
-  CVE-2026-143947
-  CVE-2026-143949 (only nodejs 26.x & 24.x)
-  CVE-2026-144283
-
-Low severity issues.
-  CVE-2026-123873
-
-https://nodejs.org/en/blog/vulnerability/december-2026-security-releases
-
-Changelog: https://github.com/nodejs/node/releases/tag/v22.24.0
-
-Signed-off-by: Jason Schonberg <schonm@gmail.com>
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../oe-npm-cache                                                | 0
- ...oe-cache-native_22.23.bb => nodejs-oe-cache-native_22.24.bb} | 0
- .../nodejs/{nodejs_22.23.5.bb => nodejs_22.24.0.bb}             | 2 +-
- 3 files changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-devtools/nodejs/{nodejs-oe-cache-22.23 => nodejs-oe-cache-22.24}/oe-npm-cache (100%)
- rename meta-oe/recipes-devtools/nodejs/{nodejs-oe-cache-native_22.23.bb => nodejs-oe-cache-native_22.24.bb} (100%)
- rename meta-oe/recipes-devtools/nodejs/{nodejs_22.23.5.bb => nodejs_22.24.0.bb} (99%)
+ .../perl/{exiftool_13.66.bb => exiftool_13.67.bb}               | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-devtools/perl/{exiftool_13.66.bb => exiftool_13.67.bb} (94%)
 
-diff --git a/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-22.23/oe-npm-cache b/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-22.24/oe-npm-cache
-similarity index 100%
-rename from meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-22.23/oe-npm-cache
-rename to meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-22.24/oe-npm-cache
-diff --git a/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_22.23.bb b/meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_22.24.bb
-similarity index 100%
-rename from meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_22.23.bb
-rename to meta-oe/recipes-devtools/nodejs/nodejs-oe-cache-native_22.24.bb
-diff --git a/meta-oe/recipes-devtools/nodejs/nodejs_22.23.5.bb b/meta-oe/recipes-devtools/nodejs/nodejs_22.24.0.bb
-similarity index 99%
-rename from meta-oe/recipes-devtools/nodejs/nodejs_22.23.5.bb
-rename to meta-oe/recipes-devtools/nodejs/nodejs_22.24.0.bb
-index 79a2d91020..9d40bf5f4d 100644
---- a/meta-oe/recipes-devtools/nodejs/nodejs_22.23.5.bb
-+++ b/meta-oe/recipes-devtools/nodejs/nodejs_22.24.0.bb
-@@ -39,7 +39,7 @@ SRC_URI:append:class-target = " \
- SRC_URI:append:toolchain-clang:powerpc64le = " \
-            file://0001-ppc64-Do-not-use-mminimal-toc-with-clang.patch \
-            "
--SRC_URI[sha256sum] = "6cce7c58bf058700c643944903d60a325e8c9ceede1f5c2c088b435f2ada091a"
-+SRC_URI[sha256sum] = "96126a642227a60dc2c2b30d8ded771141da9e126903618e6ce2a6ac6d452102"
+diff --git a/meta-oe/recipes-devtools/perl/exiftool_13.66.bb b/meta-oe/recipes-devtools/perl/exiftool_13.67.bb
+similarity index 94%
+rename from meta-oe/recipes-devtools/perl/exiftool_13.66.bb
+rename to meta-oe/recipes-devtools/perl/exiftool_13.67.bb
+index 3f5a27d1a9..07d3604256 100644
+--- a/meta-oe/recipes-devtools/perl/exiftool_13.66.bb
++++ b/meta-oe/recipes-devtools/perl/exiftool_13.67.bb
+@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://perl-Image-ExifTool.spec;beginline=5;endline=5;md5=ff
  
- S = "${UNPACKDIR}/node-v${PV}"
+ inherit cpan
  
--- 
-2.43.0
-
+-SRCREV = "6585aa948d4b757314e915ab942a3735130536da"
++SRCREV = "7bc31d0e8fd8054cc1879d037b0a6703d29c4711"
+ SRC_URI = "git://github.com/exiftool/exiftool;protocol=https;branch=master;tag=${PV}"
+ 
+ RDEPENDS:${PN} = " \
