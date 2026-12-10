@@ -1,97 +1,96 @@
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.13828.1796875491074449750
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.13822.1796875484523554628
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 09 Dec 2026 20:04:51 -0800
+ Wed, 09 Dec 2026 20:04:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=GMVMVr8q;
- spf=pass (domain: gmail.com, ip: 74.125.82.171, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38747f42472so2710751eec.0
-        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 20:04:51 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=POxgr1jH;
+ spf=pass (domain: gmail.com, ip: 74.125.82.175, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38190551625so2642149eec.1
+        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 20:04:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796875490; x=1797480290; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1796875484; x=1797480284; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lqpWer/XEij9bFqhY9WD8rAHo3mG9BmNZceOR0HLBKI=;
-        b=GMVMVr8qkLD3CtNORiqPZALhnqZ20PWBAVRUQpTdLztu+vNSV+1ucRCCRigJEu0dHW
-         B2A9oEWKTdsZqpP0Wlo1KSsvwEYFVZcxRJjXHi7zUEgYxsytDm98NMYN2cNNWoYK5YUr
-         T1UJKT+tm43Djfrvn3ImLHDY4+zrSPTxQE07R6OG89Bqb72RvkRvjGf/V3QLsU06Kof3
-         PpMKEqNzmSJWiH4FWCXNYCk7ihCqrRfs1Qbp1Jbr4K2lN78aTvBNihgXjjr22uzzBFFg
-         z+zTVz+GYWxkCm5nZ0Q6INYBdudOQpSm8YgEj1BLMnold+YqXxkYmAhWzphfvR/dH2oi
-         4KmA==
+        bh=To+9gDRxBsxsQw184qhCirLubySrNfRxWK8bZ6JZEVo=;
+        b=POxgr1jHAl3+ORZJvQoc2RBveTVhSMHDQ5cZov+DPyNzKzCfaY3FqE2EhzLrBDUbWh
+         KJRV7+rf4ZXBY8kD+/ilfvHZQBjzszzY3Mo5Oi9ppaa0mnbldHMcds0TlSMhxPIy9DBH
+         pRTyaivHcBCZ1JfrbG7mgLP4efUOCB9RZtYd68yun/pcLwYpVxw3hSSM2nBOBF+6U0zg
+         nLpNJ5AlWUH2WnaE0VvmbE5JHjL90Us+0ggYcWcaew2cwZFMpawokythwmPBWqEUj3eE
+         vhCk6NRFsSF6De4ivIWSax0LXDGBzqnVAMMgbnkjJRLuRVXPhChuTXiznIgUK0DDg0ht
+         BlDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796875490; x=1797480290;
+        d=1e100.net; s=20260707; t=1796875484; x=1797480284;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lqpWer/XEij9bFqhY9WD8rAHo3mG9BmNZceOR0HLBKI=;
-        b=ciOmCpe0eWTrQ8F6RGieUwV06wlqsK9bwpzXuxNFTPTGfDDD0elJG3yNz0/dycXTNM
-         eNmxt1N/E1K0rx4qBWqt7jBacdcQzA3AxFLGyZg0Ygof0+PbxVNscoYYqRF6KKf4C4Xl
-         y03D24/iV6TmniUHxWwhwj5/v51i008X/Y0Wiadlj2TR6B6d7KI4Lpw/27emJ9AZ3Qrp
-         8eM61YjFmPoFBhRnOwC++msaBbAd4VDk9dejIwY5gfVDFxhv0mG1aP1wENP4srU0AQle
-         1pDPamj3au25iUFzQs+M7V81Y+XeqqpnA1RHTUFvN7JS+tE+rro6Xz0+v2FXHwfL5ZBN
-         GO6Q==
-X-Gm-Message-State: AB4q+uHsy6zou3HOKd0J6exk6/kGzpHeTlQkBRs7bShc/vG4qVVrH0hg
-	k4g2/eGWLegRyW51Ty9ulEqfl6+AfsHc2b9N47LrESXE0C2AOLVMUtYsS/kKcXhlWb63Ng==
-X-Gm-Gg: AZFdTZfkV/FBcMx7/6nXSYLgLmZuOrcUa79fXGnN1jIAI3qbdQEuIYpMu+E9ADsCnpd
-	RgjDhT85D8t3z+QHHFVw5hXtjR3ore530qkfBI9Z4ahs91TIMEqR4CKH7qaccTb64ORdB6VqTGy
-	7Al2RJ/KRoV59SW6cEi4367aevmxP5C/FekwRkgLRpC0scTOrFuT+gcy10n2FcmU27W8SFtFvg+
-	ZyNato0fxkXHAyJEZBHfnKC4Bh6AGPCtgZdxHznXX/3kaBqzciKZ7bno+T70Yu25bAJ51ZsFEDJ
-	GTTycti2S3y23ZmpfqqfpoIdmfIBEv+tEsJUaOleQOL15316w2pSLY50hdBU8sw9zvlZjigKloH
-	UfR8hEWHRHsAWBNLGellM9codv7NqOpo6M/DrTcGXKkY65z0TqsJGIFNw0un6LRLXDZUV/1yiYL
-	Maw/PyDcqJ1SKURW/L00WmkRs7D7/LjD7eQ4atSWZv+SXqO68HXUUKJGuEPUROpCWX8Hr6DKWdg
-	R+17y1zCYDO8l7BX65227w0hAsFRovmbIvqVrMsqao/W2WRdMwJ06KuBeaSARfSR2aa4ZeFECVu
-	nklNGOIMbrtmS64lzqpWv3yHJTQev6dQjFdv7g2Kxj6uVPqWZfIIyx+tr669d5JC+pa5ShOtRLS
-	33WeuvF9CBj0MpBpFJAwf84q0gC4bNWR4dMgP7GLI2EDOYMdXj36N8G7MUDqnVO4A4ImbE1dUDJ
-	x532ttgCU0BvDkPZAJ1/N7lE0iGwSL/9fEP55yUHCzf7fUM8YifTla4Ujaucxuq9RaYrst3DRkA
-	mHdL6qoQxId4HCMxaS/3mN1lIqrIX0Eb3neVoaYogy/pAM9SOcpUh6dfv67bx8afrIZVrMuRldc
-	+dXd
-X-Received: by 2002:a05:7300:ea90:b0:386:ad86:21a9 with SMTP id 5a478bee46e88-389bc32a593mr4319128eec.13.1796875490409;
-        Wed, 09 Dec 2026 20:04:50 -0800 (PST)
+        bh=To+9gDRxBsxsQw184qhCirLubySrNfRxWK8bZ6JZEVo=;
+        b=rALO2rVWCBSuWRYA8dYl+QeWJEnPN4+f5+qReJhNKBhAgJeBrw5abpyGb2jwxsgDhQ
+         0ASiYzQ/qzccCE3rfmia2tZTnfuXj7acTmtqCF2zMyISvap7F9uJVDJ2LxrzgnZJ9VZd
+         rHXy5bfYVymFzEtJo7f0J8veqXWMT7iauAb1X963FjEZcBVLGI+pUeUAZduCrC/5m3rq
+         PaqLu5WUXoE03rpwXxNfclj0BlMUSvtOdkf/pQvfqesGQo9ilqUqK44wjX4PJJ9T3rqe
+         /6RFQS6iYsYK1aZSPV1ja9m6Q0oHpUGvdFZZ4qCkfNTOk3PnTb7DGQMzf+KsZVTtAqpo
+         cohA==
+X-Gm-Message-State: AB4q+uH4uXx3Ad4L+RWfKtCmil4xyqJADbfCd6tFP8X5fH28DeswNcPJ
+	HcbeKeDmLOvV2oJKnAiHOlnPuF4PRZQ9rcR1skLbxytG86pXavB6ALgmLgcsc7DGHlJsEA==
+X-Gm-Gg: AZFdTZeYNaXIngE7MmhknDix4n3MHg4P0Ptnf49ntQRWjh34vuhExMlRWC93i3zejCk
+	pYHvLK1y5j6SMmAnxZK91h54XHaNX1+0wvIDiZB3qoIYpxFRbX2Ktu+c6Fp5zrHaqbMSIQ3VhuP
+	M63JStjpgUHnwtxjGeha1Q9NvjVo5o3BASlve012/Xskh+rGU+dbQNxQLBracp0/vNU8PWGg25F
+	dPnRjLFnp4bCjxb/iorE1zP6/tJcF+SXmUj7p3a4GJd3R6os+5VshcuV6ynyPIWZiQUOG72GMR3
+	ElEGmA7jMp/0jzgGZXtYbOxA6ccgpK6ctpUDDszpyfABmgKVj84eH0W/p0MroTmu7lLTxisjSt9
+	wSBLNKmAJ3mpVcZUqAlpU1QNlkP189UN/R0lBBjjEsquz3UF8FCWh2zRiF2yNk0Avvn+ftTII3x
+	JDf/Vqpm4k081HZsXUkQ05Ku1ew7+lf8wwohVM5mpqsjvhFeXPsvEidMzGJZurTPOv/Rx5e6xwO
+	E7k1ZLbvWEE37mYHt2VnGfek+Bs1k5wKR3OpRWxiGO2yhcHstba28o4eoUsgcZEo/AioNePd7p7
+	ryXraN46zFNdb1FQ9GzuDcRBBqYzNYnVaMy1SXlSMAjRCihWpOo9gOJIpVD7rcR5TxkNy9J0jCs
+	rCxLzIlJT+7gvt8ezIPC64qxRcfAy/CRlo89gmpzp52cfns2vJ1jqAPYxk1TOBcz8KSZw+LmJa0
+	Cz5G3FFyP2XGW0NDF2Kmi6r80WIDZXZKSjJMN+pVAQnlE+zso505ezDy3nFGkgioxpt9gdr4KzP
+	ibpZU5nXSO2faBwCpc/hpfmHHnHd+2UbLj4Gc/sokU1aqiZFIMqG3ET1GEywQnt5gCSx9WI3cVV
+	VTkt
+X-Received: by 2002:a05:7301:5808:b0:389:cc60:a569 with SMTP id 5a478bee46e88-389cc60a835mr2250051eec.3.1796875483938;
+        Wed, 09 Dec 2026 20:04:43 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befa229dsm15441673eec.17.2026.12.09.20.04.49
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befdf9b1sm18470247eec.27.2026.12.09.20.04.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 20:04:49 -0800 (PST)
+        Wed, 09 Dec 2026 20:04:43 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 03/12] python3-google-api-python-client: Upgrade 2.203.0 -> 2.204.0
-Date: Wed,  9 Dec 2026 20:04:37 -0800
-Message-ID: <20261210040446.1701695-4-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 7/9] python3-gammu: Upgrade 3.5.1 -> 3.5.2
+Date: Wed,  9 Dec 2026 20:04:32 -0800
+Message-ID: <20261210040434.1701628-8-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210040446.1701695-1-khem.raj@oss.qualcomm.com>
-References: <20261210040446.1701695-1-khem.raj@oss.qualcomm.com>
+In-Reply-To: <20261210040434.1701628-1-khem.raj@oss.qualcomm.com>
+References: <20261210040434.1701628-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 10 Dec 2026 04:04:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134284
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134278
 Content-Type: text/plain; charset="utf-8"
 
-Regenerated API discovery documents (admob, aiplatform, backupdr, batch,
-chat, cloudbilling and others).
+Only packaging and CI changes (wider binary wheel coverage).
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...t_2.203.0.bb => python3-google-api-python-client_2.204.0.bb} | 2 +-
+ .../gammu/{python3-gammu_3.5.1.bb => python3-gammu_3.5.2.bb}    | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-google-api-python-client_2.203.0.bb => python3-google-api-python-client_2.204.0.bb} (85%)
+ rename meta-oe/recipes-connectivity/gammu/{python3-gammu_3.5.1.bb => python3-gammu_3.5.2.bb} (86%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-google-api-python-client_2.203.0.bb b/meta-python/recipes-devtools/python/python3-google-api-python-client_2.204.0.bb
-similarity index 85%
-rename from meta-python/recipes-devtools/python/python3-google-api-python-client_2.203.0.bb
-rename to meta-python/recipes-devtools/python/python3-google-api-python-client_2.204.0.bb
-index eb0bd05310..aad93bda4b 100644
---- a/meta-python/recipes-devtools/python/python3-google-api-python-client_2.203.0.bb
-+++ b/meta-python/recipes-devtools/python/python3-google-api-python-client_2.204.0.bb
-@@ -4,7 +4,7 @@ HOMEPAGE = "https://github.com/googleapis/google-api-python-client"
- LICENSE = "Apache-2.0"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
+diff --git a/meta-oe/recipes-connectivity/gammu/python3-gammu_3.5.1.bb b/meta-oe/recipes-connectivity/gammu/python3-gammu_3.5.2.bb
+similarity index 86%
+rename from meta-oe/recipes-connectivity/gammu/python3-gammu_3.5.1.bb
+rename to meta-oe/recipes-connectivity/gammu/python3-gammu_3.5.2.bb
+index b312b7eb05..c25a75ba56 100644
+--- a/meta-oe/recipes-connectivity/gammu/python3-gammu_3.5.1.bb
++++ b/meta-oe/recipes-connectivity/gammu/python3-gammu_3.5.2.bb
+@@ -11,7 +11,7 @@ PYPI_PACKAGE_SDIST = "python_gammu"
+ inherit pypi python_setuptools_build_meta pkgconfig
  
--SRC_URI[sha256sum] = "1ab7d533e189950ba7d1650949cf024363c259ff471d48f4d6c9420140977092"
-+SRC_URI[sha256sum] = "383e30162a18d39854ef119163b624cf31ae40473842ccc5baed2375c67abafd"
+ SRC_URI += ""
+-SRC_URI[sha256sum] = "d6082d685983d898f9ab6b401b96a620857bf337bf07e38b80f6b8ab08fe459a"
++SRC_URI[sha256sum] = "43a3af154e9d06b5617e9ecdfa14cf5e1d399043822f8b385244b45c11851b13"
  
- inherit pypi setuptools3
+ DEPENDS += "gammu python3-packaging-native"
  
