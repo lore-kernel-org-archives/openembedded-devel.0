@@ -1,134 +1,120 @@
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.17419.1796895706705716364
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.24266.1796918689953058842
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 10 Dec 2026 01:41:46 -0800
+ Thu, 10 Dec 2026 08:04:50 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=Bapo2MNV;
- spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A10F56127B;
-	Thu, 10 Dec 2026 09:41:45 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796895705;
-	b=nz2KzX4WCCzP0l+8SdBbAzvDbfqUBvJF32CW90D/3bvD75Legzbr6NfdwMXPbPlzxc5S
-	 CW7/W4GNs0d5Mev8hXtuMynj8xX2C0nl9fpc9QVmBFHSp+EegJFZGWpdxLqRsA9vDIQjW
-	 zBgr7mrQZN32mwIPeHPvNYnwRnrlztH1m66QaRPY90Rgre4EvnRGiDcNEXyO1VwSnOk4n
-	 lbs2ztvchCJL4YiuINI/MuLyjWYmSlHS4mYhmMk+UHH0JzPaXz45+z5y4yrPx5snd7bv2
-	 r/PwFrV9ep7XWvzdSJwVS3lDL4SRfUFzbbMNz+ZCYMg9oTs+8j4ZamiiIT15RvPCRPw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796895705;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7tvADd2zP1NM0uKFNTnILtHDfjTIwBxLeYt7ZvL0LNg=;
-	b=TB4RNe27X7Uc3CI9UUS2jccoRoKIVv2u8hm7vHB+gpPe2+mauVdlCyuJ16AIP1KSfAAU
-	 cojgT6sv/r3orxRqoRfIYWlwlQzw61po44UijK/qS9HMpxcux6OWX3uVOU23/CIFKTwgG
-	 joq8NW61xDygd3FxrWlzwC9zrV/Z6+egZB9VRf6dXhZT20RkOqbiQ1wP2y88Ckwrj1WOr
-	 dcAwBrSmdNQmVR6i8aTfO6RW3BtCfsZGoDar/3euNBc1KRguHugtDcl+7PiOTeR/bSTTC
-	 Ct/LG2qgIOrHzYtfWyLIe9Ni3D/cJiM85PftBL6oJLVlaVQle2oJwjhQ/rgbYghFVtA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D8A491F0092B;
-	Thu, 10 Dec 2026 09:41:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796895705;
-	bh=7tvADd2zP1NM0uKFNTnILtHDfjTIwBxLeYt7ZvL0LNg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Bapo2MNV6oHWja3uXWjQyu96nQXbs0qUcbVRWSERcr3b5oWryQS0hYru+X9Tvor5y
-	 x0N3ozAj9uwSQXAy5/IezxgrZXFF+WXHj/1VL+ZyZ3v81E1lZ2vIpAEIWWWPxk9rxn
-	 BGdyirZ9Yyu/JrzkVshz4ytStz86m9rD6JiqWrgajoCz7e5i2Zvi45/mCDyV8mNP1c
-	 A+vz+vfV1sCNgvVtwRWRkiQkW6/6SPLZyFx1lZZEFpuhzoCNy8hq/7goh2kk4UMXBi
-	 kFn1hbEs47/pNBmNNYQVBfykYmcvaNaG8lXQ3x/lrmlF5CNb3TlxL3aIoSHaRNIOh0
-	 AaXqSZkX95hDQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5742451ED6;
-	Thu, 10 Dec 2026 09:41:44 +0000 (UTC)
-From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
-Date: Thu, 10 Dec 2026 09:41:40 +0000
-Subject: [meta-xfce][PATCH] rodent-icon-theme,xfce4-panel-profiles: use
- https for SRC_URI
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-https_meta-xfce-v1-1-7dea572406aa@ericsson.com>
-X-B4-Tracking: v=1; b=H4sIANNzGmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIwNL3YySkoLi+NzUkkTdirTkVN0kMwtzAyOLlBQTA1MloK6CotS0zAq
- widGxEH5xaVJWanIJyJhouMZYpdpaAHwtd0F+AAAA
-X-Change-ID: 20261209-https_meta-xfce-b687028dd405
+ dkim=pass header.i=@konsulko.com header.s=google header.b=WApvSkAp;
+ spf=pass (domain: konsulko.com, ip: 209.85.128.47, mailfrom: leon.anavi@konsulko.com)
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso17977905e9.2
+        for <openembedded-devel@lists.openembedded.org>; Thu, 10 Dec 2026 08:04:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=konsulko.com; s=google; t=1796918688; x=1797523488; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JjePLssmRckCZgoIT/U8TNIea6/cds2D1UQ9mfai0sQ=;
+        b=WApvSkAprsXyUg4R4c3O1OSvTf3ntq65PBFULAsz1GWr8uR06BrgvdUPZOMzIyC0zE
+         lv3yskVsbbZZ1WwDUEHZ/KVppkMHfgB1K2ZhPF2s+CIQ+mYvNPp24fk/F5I+lntreJOU
+         fNoKdBT5E8K9LzD1fBnMhuytH6ut/sYvl3//E=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796918688; x=1797523488;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JjePLssmRckCZgoIT/U8TNIea6/cds2D1UQ9mfai0sQ=;
+        b=ax1N2lX8ESFQTnqFL20m8+gL+NZPqjsIwgBKd3A+Zloe8JJeMO5uXujPjh/7Bx0Z/k
+         FPfqr9xZjlld0b70Dg11Y1drjs3ZLfmDRyjTIIBvnV+DsVZn+HUNLg31CAt2CtDyxR2i
+         4SNnOHSsnWckARYE5cUmpi77is4SKnPZ9S/yElykQNLCghwfTEeNe71xgax+0MddWVgH
+         lqLupnp0aRBkG2x8cDjKuTW2ZV5tV4cU/MRg/WEEYgRwCJ0Sy/QCc4VqSk4Ls+GUA+FO
+         QZjSLu2t+5b7pbkD3LjzaRu29n0yC7Qwa7AdHQfzCBuJ5jpSvksRwm8pDClILKZluNKa
+         8Q/A==
+X-Gm-Message-State: APuU4Z8uKxqOvTJ8gS3biOtt+FNRqbYrYaYHJxJpCdl5CdVO1AUrtpiD
+	DH3yUiURKGjMOiDbxyUbcShoQRUihzFlNSd6D8NRC9g/42IiHLRB9VyMCQOk9Orpa/526AQBOp4
+	6vZlm
+X-Gm-Gg: AZFdTZdxBFskLvkr7+iFgHIKgCd239wi8qWrrz6X0OmhhP7dOBihrjnJNg8zUMTvH57
+	Y3NoufFM4FoO5SC8JvTEldOr3XaMIoderTfYBLKlMQ1iWJjS17XITuBwXfXV0kIrklcTdHnwleC
+	/9547ZCLfc4D30O3IO3MXCS+CJsb3hWjTQYiIFeamCawWIEFmxChTY+9KW28RXltDjfAexFGrtQ
+	EcWAhD/UMoJyXmgIMO+LW4Pgu/pCWyqCpOs1Q54iiGTl8W8wNzsMYJ+UOhop7l2Bh7KS05lPfYm
+	RZ5Cc0/98IZhU39kgrP+4b6FgTY+M+/I3GLUcKVgH0p6U8HcZu6fJbpj9+Asv5aEQpuGNtdP2aM
+	9ktxUOA/pN7qvanaGmK2MDKOzH/M0u/G6DGrzPtWiQvJsvo4TJef3+j6lrzI8OE0QmfZf7RiAuB
+	M5t7snmCyUOuN/BWxQGNFSaNY6Nw5fc8/9ERxM/3PHDjp8vBB0uIio2BX0O69O34AaCA/NkhfoE
+	713jrz5gT0jHpbcDvO6dOwG8be7WSLV8zTt/FlmN6IgN9jC+5PMjydGPxdbtPnO/6t84nSvQGAJ
+	8lAQKod0y8fQod+Wmdxv35suOFkETvIVx9HjjP/1YJihDgI15ihae5plVDYu0wvR5fVAyuJw21z
+	qbCJ2JEzoOSfLXDjHRVotAWYo8TsYGUNEHsDL2i7JqZNETesu+U3cSg==
+X-Received: by 2002:a05:600c:a309:b0:4bb:a9f7:681 with SMTP id 5b1f17b1804b1-4bc0ecc7b29mr97480665e9.3.1796918688555;
+        Thu, 10 Dec 2026 08:04:48 -0800 (PST)
+Return-Path: <leon.anavi@konsulko.com>
+Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4b6dcbsm70465385e9.6.2026.12.10.08.04.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 08:04:48 -0800 (PST)
+From: Leon Anavi <leon.anavi@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Daniel Turull <daniel.turull@ericsson.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796895704; l=2261;
- i=daniel.turull@ericsson.com; s=20261019; h=from:subject:message-id;
- bh=qpypTIIypMTIeDamPFGGGHhAw+JREOz1Xq8jwnRA0eY=;
- b=vWvolQK6T08c81wJf3xeC8R65CtIePOCm7eAbFo5W1ykjbrm5DhH4fJEzQN+3cXzXuvmdEGR8
- SZvgwj1RBH7D+YE8mQLHrEA2zTKz7qVuDiNx9ozfwl8CbYd995z2ZbB
-X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
- pk=1QF/qsfvjFl7t7iTI/kFZLai0GKLGnc1IqJ5WJopBbY=
-X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261019
- with auth_id=1240
-X-Original-From: Daniel Turull <daniel.turull@ericsson.com>
-Reply-To: daniel.turull@ericsson.com
-Content-Transfer-Encoding: 7bit
+Cc: Leon Anavi <leon.anavi@konsulko.com>
+Subject: [meta-oe][PATCH 6/6] tmux: Upgrade 3.8 -> 3.8a
+Date: Thu, 10 Dec 2026 18:04:41 +0200
+Message-ID: <20261210160441.1619112-6-leon.anavi@konsulko.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210160441.1619112-1-leon.anavi@konsulko.com>
+References: <20261210160441.1619112-1-leon.anavi@konsulko.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 10 Dec 2026 09:41:50 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134309
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 10 Dec 2026 16:04:50 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134315
+Content-Type: text/plain; charset="utf-8"
 
-From: Daniel Turull <daniel.turull@ericsson.com>
+Upgrade to release 3.8a:
 
-Neither the git:// protocol nor plain http protects the integrity or
-confidentiality of a download. Use https instead, with protocol=https
-for git sources.
+- Fix redraw of wide characters around popups
+- Fix a crash when killing the session containing a tree mode pane
+- Fix a crash when redrawing a menu after its target pane or
+  session has been destroyed
+- Fix inconsistent zoom state when creating floating panes,
+  including with new-pane -Z
+- Restore command prompt completion for option and layout names
+- Swap the default black and white colours in the light theme
+- Respect the ncv terminal capability when combining attributes and
+  colours
+- Prevent live pane output from overwriting open menus
+- Stop delaying Escape when a terminal does not answer a window
+  size query
+- Preserve copy mode position and selection when displaying pane
+  numbers
+- Show status line menus for inactive windows in the visible window,
+  while keeping menu actions targeted at the clicked window
+- Fix select-layout -E pushing panes outside the window in layouts
+  with nested splits
+- Fix a crash when using a tree mode menu after the client that
+  opened it disconnects
+- Restore bright palette colours for bold text with pane-colours
+- Keep a pane alive when respawn-pane -k -E replaces its process
+  with an empty pane
+- Deliver keys that arrive in the same input batch as the key that
+  opens a prompt
 
-Recipes: rodent-icon-theme, xfce4-panel-profiles
-
-Each was verified with 'bitbake -c fetch' from an empty DL_DIR.
-
-AI-Generated: Uses Kiro
-Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
+Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
 ---
- .../recipes-apps/xfce4-panel-profiles/xfce4-panel-profiles_1.1.1.bb     | 2 +-
- meta-xfce/recipes-art/rodent-icon-theme/rodent-icon-theme_5.0.bb        | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ meta-oe/recipes-extended/tmux/{tmux_3.8.bb => tmux_3.8a.bb} | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-extended/tmux/{tmux_3.8.bb => tmux_3.8a.bb} (90%)
 
-diff --git a/meta-xfce/recipes-apps/xfce4-panel-profiles/xfce4-panel-profiles_1.1.1.bb b/meta-xfce/recipes-apps/xfce4-panel-profiles/xfce4-panel-profiles_1.1.1.bb
-index 24c96ea788..0841789b35 100644
---- a/meta-xfce/recipes-apps/xfce4-panel-profiles/xfce4-panel-profiles_1.1.1.bb
-+++ b/meta-xfce/recipes-apps/xfce4-panel-profiles/xfce4-panel-profiles_1.1.1.bb
-@@ -10,7 +10,7 @@ REQUIRED_DISTRO_FEATURES = "x11 gobject-introspection-data"
+diff --git a/meta-oe/recipes-extended/tmux/tmux_3.8.bb b/meta-oe/recipes-extended/tmux/tmux_3.8a.bb
+similarity index 90%
+rename from meta-oe/recipes-extended/tmux/tmux_3.8.bb
+rename to meta-oe/recipes-extended/tmux/tmux_3.8a.bb
+index 963a452e3e..ea4b21bf0b 100644
+--- a/meta-oe/recipes-extended/tmux/tmux_3.8.bb
++++ b/meta-oe/recipes-extended/tmux/tmux_3.8a.bb
+@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://tmux.c;beginline=3;endline=17;md5=f256b76d52e7b4d02bf
+ DEPENDS = "ncurses libevent bison-native"
  
- DEPENDS += "intltool-native"
+ SRC_URI = "https://github.com/tmux/tmux/releases/download/${PV}/tmux-${PV}.tar.gz"
+-SRC_URI[sha256sum] = "e79c699c7e949dccd0a4a125e17b8d1261e311b16979dbc8eb34542f3966d82e"
++SRC_URI[sha256sum] = "fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9"
  
--SRC_URI = "http://archive.xfce.org/src/apps/${BPN}/1.1/${BP}.tar.xz"
-+SRC_URI = "https://archive.xfce.org/src/apps/${BPN}/1.1/${BP}.tar.xz"
- SRC_URI[sha256sum] = "0126373a03778bb4894afa151de28d36bfc563ddab96d3bd7c63962350d34ba2"
- 
- do_configure() {
-diff --git a/meta-xfce/recipes-art/rodent-icon-theme/rodent-icon-theme_5.0.bb b/meta-xfce/recipes-art/rodent-icon-theme/rodent-icon-theme_5.0.bb
-index 9d8cf7a457..f69c57e740 100644
---- a/meta-xfce/recipes-art/rodent-icon-theme/rodent-icon-theme_5.0.bb
-+++ b/meta-xfce/recipes-art/rodent-icon-theme/rodent-icon-theme_5.0.bb
-@@ -4,7 +4,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=8ca43cbc842c2336e835926c2166c28b"
- 
- inherit allarch autotools gtk-icon-cache
- 
--SRC_URI = "http://sourceforge.net/projects/xffm/files/${BPN}/${BPN}-${PV}.tar.gz"
-+SRC_URI = "https://sourceforge.net/projects/xffm/files/${BPN}/${BPN}-${PV}.tar.gz"
- SRC_URI[sha256sum] = "6ed00d16faa1f55b3bb7b13862de1d7f5cfd978b93e42487ded21595d0dbe208"
- 
- FILES:${PN} += "${datadir}/icons"
-
----
-base-commit: ff09a5f0e1d490fdaee69370dff55f6c0e706175
-change-id: 20261209-https_meta-xfce-b687028dd405
-
-Best regards,
---  
-Daniel Turull <daniel.turull@ericsson.com>
-
+ UPSTREAM_CHECK_URI = "https://github.com/tmux/tmux/releases"
+ UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+[a-z]?)$"
+-- 
+2.47.3
 
