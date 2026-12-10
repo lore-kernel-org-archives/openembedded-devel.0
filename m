@@ -1,98 +1,138 @@
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.13707.1796875493796567506
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.14110.1796876922164355247
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 09 Dec 2026 20:04:53 -0800
+ Wed, 09 Dec 2026 20:28:42 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Euxpfv5U;
- spf=pass (domain: gmail.com, ip: 74.125.82.175, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso3579190eec.0
-        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 20:04:53 -0800 (PST)
+ dkim=pass header.i=@mvista.com header.s=google header.b=hxn60LVX;
+ spf=pass (domain: mvista.com, ip: 74.125.82.181, mailfrom: hprajapati@mvista.com)
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386ab9ab619so2913620eec.1
+        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 20:28:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796875493; x=1797480293; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wzF26x5y1VpwBgdkpt7EfzDNQzxqrAemWhn9jT+bL4A=;
-        b=Euxpfv5UCDXu8rJp/kJlEX4yb6gPD+9PucCEbzOo0bdtafFrNLYEGMj9tuIpIAc/G0
-         uaLoNWTQ6EolHFtXGAGUcLkVGZetwn4H5poHM1LhGcitHc3MPwe02Gdj/G7z4LzU6w0k
-         3jMreKALLAmjfVwO9buU7qfalbyLqSW9Ke/03kn0fdSaVDHYrwYx7rq5fKSyxnWfYFih
-         aIATejnHgKQbtlzECv/eCXMQAPl2ewSBJf//316WJJapIAZQPVOp9MatmfxzeOoHJbPK
-         CaxOVA5mLZ47ual83LBr+xGFcd6pYI03ClEKP3JULoqupvfUHRAF8axbIrlUDxThrRNw
-         CZHw==
+        d=mvista.com; s=google; t=1796876921; x=1797481721; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SyBrrnjlp+Vm4zwhcV8ZsTFCuCOcX9XrhSiq7tF0MWo=;
+        b=hxn60LVXCV8fBN1A6CMV2U5YNdrT+dYg3IXtQM42NlAcogcs9XEiTTBKhHc4zxZQUD
+         QN+nMuYWEMyJ6l/1zymtNwdpy05aH0UshqfegaIh2QDhQu3yA4IOYZgX2Vl0ARm901sw
+         pvGWDIWTsr80Xxr1+CRuDgRdar6pCCq3eHBQQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796875493; x=1797480293;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wzF26x5y1VpwBgdkpt7EfzDNQzxqrAemWhn9jT+bL4A=;
-        b=qoSr2zRJA2a/yMg1WVRVtTa3P5Qo2/dMS8dTuS/oB0BczKNfLBdRKFghCVrFYaU3jW
-         tlTV1TZhC/SomDTApB2z7KLnIk/fWQolE9gihbPpgBAiu+T6LOrQOrB9Ue6NbhE7Clpn
-         qOG8F34C2wAEF2SdeAj1YPO4ESXnz0oIPpG9pQIy6zI6ZweV6j3DLYOewESgeD5FhStz
-         CYqTZiLAUu2pQwMM6Vx5aaYdsBOe9ayCC54oMiSPbIS4/GVdzvgT7LgCVgKsNRcheX1q
-         rJO+T3eV2/p+hfoApaiJGSXTWPjeD62EkdSOq0SztkF0logdd/n7YDI/N3U8z5+hJhbu
-         XVjg==
-X-Gm-Message-State: AB4q+uHN+QGsCq3aPvvvPWZ8YuBMdADuJDhf8WAwarHNrE065yKx4aBs
-	kbE+4UVMV8ZAYmex4vyhwFQBsHMKYjKtHxLVTCKe65xEBr7Ms67JPy7CqMHSuTWBtYzirg==
-X-Gm-Gg: AZFdTZfmCUiOmc2ZIGRXvityyOjuBVjmzzwjBoI+LxD+5G4lhDr3XskX9AHmj8kO2wc
-	nEA9cMpRJjH1OdYdUhrSlQvjUH4bTiu3dg69rVFDH3oAyCcroZqlCsV7cqPAdFLxXou+ETBB9Td
-	zz/WNMjPSOKgxH7OyKjKdz/0gckgtzsMNNm0Y7+mYBNOXf6lL9tDq0619QX+Q0ZpE8eJ1MNapCn
-	nUg0mxTeJP8KDkcZxNYVi5g2jQzUzgu5iaVgucH4t5vxrBYReyckw3pNAvLcSQo4cpwbvFzP2T0
-	L2yiHs9AvkT4vJjvxHQuYiC+I0XAS9CxuxS3yAknVB3QZ0OaWL6lQrjzC9r8CYrk6kl436UeKKy
-	H3wDhrzbvSW9uPOvg3YsDWHFr7v4/3n76IHmveCQ4zUVO89HbyncHJ+c4iExpffIW6kdHn2eKEa
-	KpG+ZWUAP8hI2//HfWuwYG7OmvnOuY1X2nXbXhDzDEsy7b4Vs58Drzt+RYCzB7d0fU1yxNk+qfG
-	R8AEeMb+/pPdPItkDryMmdqfQ6/aq/00dUKgD24oUyPgUu/X+tnBOyOGHu637h84ZDBdz1HJu4x
-	Q0PsCJJwhUYBocQnAxUZDmEyzwngI0w9my77pPclA0ZH4xlq7tyATl2NqDtY1o0H9ty7iPgJF+G
-	FgDWiFDaEKwEMEEDV8oHk2Jqv3qSvNQehsj2gsqgC9gAiCLFzgFH43VLLG7/n+Kf7EMXvqvsEWb
-	O8bcZQvpYHjVerRt7VQR5mvlr0Cf5odVjw7w0VqLDg7mJVxCJ/Fuaeu6KnQuNs+rTz1V/Ym7ouU
-	nHrdg/wnfc4L+PGHl4tW4tSXhmiMMrOI2ABMY/+d7ki0Vl4i7PzOBp/5Eiy4MszLXRWDZLysOUa
-	6z1S
-X-Received: by 2002:a05:693c:87c1:10b0:386:c4f1:bbdb with SMTP id 5a478bee46e88-389bc5925e2mr4525326eec.21.1796875493097;
-        Wed, 09 Dec 2026 20:04:53 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befa229dsm15441673eec.17.2026.12.09.20.04.52
+        d=1e100.net; s=20260707; t=1796876921; x=1797481721;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SyBrrnjlp+Vm4zwhcV8ZsTFCuCOcX9XrhSiq7tF0MWo=;
+        b=QnEovYtYovIKTL8cYXpxRT/ioCSRxe67Nw2Ndnjc7gDJ/psaeJtR7HIcTlVVDrr5wV
+         l433H/Uqia97eFEW9pQRX4z4rdvK3L0YRQfiBj4zCAsSW0kBsdLZAOyM7A3HDWw3ft+4
+         2mw64Qwo6oBTnzoj9W0jLGgDrf3RlEfgallKdT+SCHSAQNxumVfhj58yV9rga/f0BxYc
+         y5KEll0SSvYo7Y+soctxeMLQ2R4rpOD7/j+u4+9RT6fQ6bejMdlBm5lI+u2276lr5t5W
+         Xy+qpRybEo9ZV1rEULwiuX0fmCeWjcYVJnOM+MhPlOoES7OZgw9z5Eq5Xh75LD0lHUAK
+         k1bA==
+X-Gm-Message-State: AB4q+uEABrqAuqj8BCYnNkZLtB0obJEzYbfJCMHwruxKGPrC8wl4Dlms
+	t1cuBJUJ0b5MNdJclqpcrhZ2nnIdlNkLIlNSHmPcxdVAN0WAAebNAPXCqQK5tAJ3Y5ieMX1T3IM
+	toBvF
+X-Gm-Gg: AZFdTZfW17yJagWeRDgweix3k0k95ncDC5uK3Q3Y8ewgizV7B3oiFzZ69sbjtx25mPk
+	whfRImQ+x7Xk/TClZnsKwGJQ3Od9RRCj2AT8X8NqvQYICTBW1yc7OkB0fxUBRwrLsj4824UMCC+
+	NZl29EGWOZZGavAl5OTQUGiQvWGhy9Rg1R2tf5DlwvydJ+Tkf7id6r+8yK6oWGin0lG5RNL1djK
+	HI0/Nh1rZSmaH+yXXXcrJxztucbZTA8aAqYdDKXcF5BpBaUEQfS0g3Eud1oNHtf2GrZDxpD69jz
+	UJh6FoqbiUeZb1/hK+s0bXjGhAtmb4B6bI9uUTlC35Y85EDzP7IylMafXc9QkZko5gxZ/Pjzpa6
+	PNdmgmtdyxvI7Yyk3H4N9qgPici0uJMzXmxhfC2J0Y0PabeE+XQ38+80BZUPWWLjgwUfYEx4t9m
+	4lLA7IUI0rxY6A2gNRBmd91YrQtd6I/VWjlcnY/aSu6dFrTJAyYKK8X3QKK8S6nFbUn/yORLZgK
+	UjpTiEykYaRkPK2V9DBPI49IQGnytEq7yXyuEw84XlWuUwj2RlEdWNCQEwKPeev8Qb74dB6sak6
+	NwF4TKRMXCLTPcP74rhSIDyackM18jLgvrdL3/CckHNtCdV9X68dsrTNdpD5b6Y=
+X-Received: by 2002:a05:7301:1609:b0:386:c5b8:960b with SMTP id 5a478bee46e88-389bc355cefmr4049411eec.17.1796876921301;
+        Wed, 09 Dec 2026 20:28:41 -0800 (PST)
+Return-Path: <hprajapati@mvista.com>
+Received: from MVIN00013.mvista.com ([103.250.136.204])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becad15fsm14982693eec.2.2026.12.09.20.28.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 20:04:52 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+        Wed, 09 Dec 2026 20:28:40 -0800 (PST)
+From: Hitendra Prajapati <hprajapati@mvista.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 06/12] python3-jedi: Upgrade 0.20.1 -> 0.20.2
-Date: Wed,  9 Dec 2026 20:04:40 -0800
-Message-ID: <20261210040446.1701695-7-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210040446.1701695-1-khem.raj@oss.qualcomm.com>
-References: <20261210040446.1701695-1-khem.raj@oss.qualcomm.com>
+Cc: Hitendra Prajapati <hprajapati@mvista.com>
+Subject: [meta-networking][scarthgap][PATCH] open-isns: fix for CVE-2026-55995
+Date: Thu, 10 Dec 2026 09:58:30 +0530
+Message-ID: <20261210042830.24872-1-hprajapati@mvista.com>
+X-Mailer: git-send-email 2.50.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 10 Dec 2026 04:05:04 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134287
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 10 Dec 2026 04:28:45 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134294
 Content-Type: text/plain; charset="utf-8"
 
-- Python 3.15 now passes the test suite
+Pick patch from [1] also mentioned at Debian report in [2].
 
-Goes with parso 0.8.8.
+[1] https://github.com/open-iscsi/open-isns/commit/56718d4e9d1a4f51c30697b5c0534144bb41c9bb
+[2] https://security-tracker.debian.org/tracker/CVE-2026-55995
 
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+Signed-off-by: Hitendra Prajapati <hprajapati@mvista.com>
 ---
- .../python/{python3-jedi_0.20.1.bb => python3-jedi_0.20.2.bb}   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-jedi_0.20.1.bb => python3-jedi_0.20.2.bb} (81%)
+ .../open-isns/files/CVE-2026-55995.patch      | 43 +++++++++++++++++++
+ .../open-isns/open-isns_0.102.bb              |  1 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 meta-networking/recipes-support/open-isns/files/CVE-2026-55995.patch
 
-diff --git a/meta-python/recipes-devtools/python/python3-jedi_0.20.1.bb b/meta-python/recipes-devtools/python/python3-jedi_0.20.2.bb
-similarity index 81%
-rename from meta-python/recipes-devtools/python/python3-jedi_0.20.1.bb
-rename to meta-python/recipes-devtools/python/python3-jedi_0.20.2.bb
-index ecf2b6aafd..8645ae708d 100644
---- a/meta-python/recipes-devtools/python/python3-jedi_0.20.1.bb
-+++ b/meta-python/recipes-devtools/python/python3-jedi_0.20.2.bb
-@@ -4,7 +4,7 @@ LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=5ed06eebfcb244cd66ebf6cef9c23ab4"
+diff --git a/meta-networking/recipes-support/open-isns/files/CVE-2026-55995.patch b/meta-networking/recipes-support/open-isns/files/CVE-2026-55995.patch
+new file mode 100644
+index 0000000000..c2e150eb4f
+--- /dev/null
++++ b/meta-networking/recipes-support/open-isns/files/CVE-2026-55995.patch
+@@ -0,0 +1,43 @@
++From 56718d4e9d1a4f51c30697b5c0534144bb41c9bb Mon Sep 17 00:00:00 2001
++From: Lee Duncan <lduncan@suse.com>
++Date: Tue, 28 Jul 2026 11:07:24 -0700
++Subject: [PATCH] Fix issue in error path causing double-free.
++
++In attrs.c, when buf_get() fails and allocated memory is
++freed, we also need to set the pointer to that memory to
++NULL, to prevent a double free from occuring, would could
++lead to a DoS attack.
++
++References: CVE-2026-55995
++Found-by: <keith@linnemanlabs.com>
++
++CVE: CVE-2026-55995
++Upstream-Status: Backport [https://github.com/open-iscsi/open-isns/commit/56718d4e9d1a4f51c30697b5c0534144bb41c9bb]
++Signed-off-by: Hitendra Prajapati <hprajapati@mvista.com>
++---
++ attrs.c | 2 ++
++ 1 file changed, 2 insertions(+)
++
++diff --git a/attrs.c b/attrs.c
++index 44d9675..8e48170 100644
++--- a/attrs.c
+++++ b/attrs.c
++@@ -1371,6 +1371,7 @@ isns_attr_type_string_decode(buf_t *bp, size_t len, isns_value_t *value)
++ 	value->iv_string = isns_malloc(len + 1);
++ 	if (!buf_get(bp, value->iv_string, len)) {
++ 		isns_free(value->iv_string);
+++		value->iv_string = NULL;
++ 		return 0;
++ 	}
++ 	value->iv_string[len] = '\0';
++@@ -1546,6 +1547,7 @@ isns_attr_type_opaque_decode(buf_t *bp, size_t len, isns_value_t *value)
++ 	value->iv_opaque.ptr = isns_malloc(len);
++ 	if (!buf_get(bp, value->iv_opaque.ptr, len)) {
++ 		isns_free(value->iv_opaque.ptr);
+++		value->iv_opaque.ptr = NULL;
++ 		return 0;
++ 	}
++ 
++-- 
++2.50.1
++
+diff --git a/meta-networking/recipes-support/open-isns/open-isns_0.102.bb b/meta-networking/recipes-support/open-isns/open-isns_0.102.bb
+index 24c520901d..c08cca5494 100644
+--- a/meta-networking/recipes-support/open-isns/open-isns_0.102.bb
++++ b/meta-networking/recipes-support/open-isns/open-isns_0.102.bb
+@@ -15,6 +15,7 @@ DEPENDS = "openssl"
  
+ SRC_URI = "git://github.com/open-iscsi/open-isns;branch=master;protocol=https \
+            file://0001-isnsd.socket-use-run-instead-of-var-run.patch \
++           file://CVE-2026-55995.patch \
+            "
  
--SRC_URI[sha256sum] = "2f71208c3f9c1bca057c0e90d3f272aba44ace88fc4067d7587e9e069331b7e5"
-+SRC_URI[sha256sum] = "51e9459f2384f89b4e5cf3da17f542bfaf83ff33291ff06ef675afdcbf2a8301"
- 
- RDEPENDS:${PN} = " \
- 	python3-parso \
+ SRCREV = "c0e6d9fedc5a7041260de477fe1a8455fa074113"
+-- 
+2.50.1
+
