@@ -1,238 +1,182 @@
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.16033.1796888954580220935
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.16211.1796889304990591055
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 09 Dec 2026 23:49:14 -0800
+ Wed, 09 Dec 2026 23:55:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=h4BdvAZW;
- spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=Mn3Jb0Y+;
+ spf=pass (domain: kernel.org, ip: 172.234.252.31, mailfrom: devnull+daniel.turull.ericsson.com@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8A2DE60CC4;
-	Thu, 10 Dec 2026 07:49:13 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id BBAEE41ABF;
+	Thu, 10 Dec 2026 07:55:04 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796888953;
-	b=wy+nHSfrfwAMs4e40xpul7u8ZsKp6I82jIwai9pSjoySUfeFZqT0qlJMkLpzkRel0w77
-	 8XVBudNZZDIwm1nLrmS360hewigOkQrSEJj2cwN+df4zyWIaL/eIa5g58aATy9cLuWynR
-	 ebF3X8jlIFE2bDQmlFlkUujAH1K6EbKXbIlG7uqLLkLSPPONxgOQ0L4vrwkxcey8Zs6RQ
-	 Tab3JKNV+jQizKyK4j/ybwkIUQGlctK/PeXsVEgzcR7wMf9PrednJj1nAqAZa6QMES64v
-	 ULRtQ825vBaJGWYLOwfUU5TP/BhnGSUCQFC1RIeJ1yJuz5y21/w7wHrZbd61LqbJqpw==
+	t=1796889304;
+	b=zwS3W1DcC0ZlhH7zBDoI47x4QM3s3FJ8rLolmmX0JDN1m7oGPndv9U3qGad7in5lNa29
+	 7LiDabcKU3AoRHBQ7U3K8vaq/LeGtZW3lGDM0drj98VbA8OLYUofgUOMRwFPEJDhnBjmz
+	 nLRiz4aP2VrjQeFOgSKGMepKWu6FQXK693vvKPLWvDPGYszEgZIqU6KgWqM+HE340rHd7
+	 jLLfJFvNihLVSxf+tq4leYlEjp5bsFfWwCeBXQmWavCGa+JLUxF+K21rFIv7je7ifcnHT
+	 Zci35SIv2mxk7zOqd3VHMK685mGl7vVpV1XspS2OrOcGC11pta90g7Edr6UEATXFTeA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796888953;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=5oV8svvQsMhMB3lH1shSAvK5gyMZCZsd5YlHoQHK3yA=;
-	b=noegqhFKFJIiXEHy9Fk8bu5E+K+8g3kkC04vh9PFGzeTRBc1sjmiIWXedJeRUIJiqM4+
-	 W/j3fAQtnyd4WcwideHHd8RXtLTRyH+2kkBXa/EcHYFIZHg42OBcpWFixED+9ytEd0yEC
-	 HOGg94tzYxP2tCfJfZ75rJu6LDsYf7mAzN/kKz0JvRvTzoqCenRbI1Vuxg2dDykXpFgJk
-	 lXsTyXVF/QO7k28nilLSsFCWRO48e3aByS4Nvl4XOv2X0IKkdHtwrvwxga2LeseAwGA5b
-	 iEmy97Bgzh8SxBsrmB/UbMSEAJZWb9rdQ+bMVDkLHK/tqG+dFhsj7qC/wZQMwCHysyQ==
+	c=relaxed/relaxed; t=1796889304;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=duulXBBcwnh54x7jEX8ZGIHvSB2AD+u/6BK8RCtzvGs=;
+	b=bi6686bxvDf7wvaz/1tw5JOcfG7UAtR2bFAhNtOfEOU2hIXjuXwR5saLB4II9Ym0FKcB
+	 5tnUbx7pZFL30cY3kU1A9lbe96QNU9K7DrVrdUtc1ULaYHc2kbJUoEskgPfcLe+vzLn/j
+	 Qrk1NmNy+hNH9FdMa+SFxJTrtYrA8C6IAcVGEhFrIcCuvq9NWZZrRQQCcFD1jgDNiwsVu
+	 iSNnLZ7dQ8IIR8wTHQ4U/pYD7nCzM1rLovOhaDLG9DO96VwoJalznRZappJF9L3gywmqK
+	 zT7cgfauHX+PjlteZUWDIWS2Uaj1at2vikDFcpPjF/L4kHZ03pHKiX2MASu2Rbv4Uag==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 53DD01F0092B;
-	Thu, 10 Dec 2026 07:49:12 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DAA211F0092B;
+	Thu, 10 Dec 2026 07:55:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796888953;
-	bh=5oV8svvQsMhMB3lH1shSAvK5gyMZCZsd5YlHoQHK3yA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=h4BdvAZW+MYC5YkY5oGOhnMgyYmVOeDaKuNJp7yEcPckf17taOzY5YDPbeT0WtH+6
-	 CDf/cJeKpyBT/0YJygV6KjPlwXDFXNq61tSSTNduqadlSCA+/74hS49oxe8gpnWZdL
-	 yBeD2tXewz9mmeHuDYXam2N9bihX8eR/MAdVKbmAW4BX8h9J0FH6ycz1EPwRnH/Ial
-	 3GZBpfXF5fcZ2sQXXi5esNwLhbub1qQ71G4g42r7DpLd6JnvLTjr32tzoTYDZJpBu7
-	 fEmBKRHimK1q4SD275LMXfSWMsr4uAR1K0sejxKkAqcKQqEN1x1rJI5sEIAir3kVEs
-	 LIGKCOrVJcU3Q==
+	s=k20260515; t=1796889304;
+	bh=duulXBBcwnh54x7jEX8ZGIHvSB2AD+u/6BK8RCtzvGs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Mn3Jb0Y+i2Zlv5AJy8S0jiL62Y55RzdgTla9yKQ51J9INpFGIXWv9cqPkGrcYf0TS
+	 6sWhgPaA684/u3kZvxH84JlhUe3nONiaDw3I2GSnw9TjOJdsyN8y/9hBfEFvAK1YCH
+	 J4Pmjhq1ze8PaKLk4/kkGSETGvxb6jwWBfSyh78qERytqryZNq/atQUslZHcUz+Icu
+	 MDirpYGFqwBh2AwjBwuclNxrMPZKfSduMLZU9iKSoTvjvAT7LpfkOpwY73ZxWpJLcT
+	 ZIljWjWHK1pSUxvB0SGQIlKhLgWdgfUnhKRyVJ3fHGWct9B9rSLHl0wnBGjfE2leSt
+	 fvyMfR/w717fg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A590551E74;
-	Thu, 10 Dec 2026 07:49:11 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6885851E95;
+	Thu, 10 Dec 2026 07:55:03 +0000 (UTC)
 From: Daniel Turull via B4 Relay <devnull+daniel.turull.ericsson.com@kernel.org>
-Subject: [meta-oe][PATCH 0/3] recipes: use https instead of git:// and
- http:// in SRC_URI
-Date: Thu, 10 Dec 2026 07:49:01 +0000
-Message-Id: <20261210-srcuri_changes-v1-0-3cb1fb2c740d@ericsson.com>
+Date: Thu, 10 Dec 2026 07:54:59 +0000
+Subject: [meta-filesystems][PATCH 1/2] recipes: use https for SRC_URI
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAG5ZGmsC/yXMWwqEMAyF4a1Ini3YOgjOVkQktlEjeCFREcS92
- xkfPw7nv0BJmBS+yQVCBysvc4RNE/ADzj0ZDtHgMldYl5VGxe/CzTuqCTla/OTY2uAgnlahjs9
- /sKpf696O5LdfpZpoQ7NQDff9AE1hTqJ7AAAA
-X-Change-ID: 20261209-srcuri_changes-d3a1a43ab1d2
+Message-Id: <20261210-https_meta-filesystems-v1-1-8ae63e0e278d@ericsson.com>
+References: <20261210-https_meta-filesystems-v1-0-8ae63e0e278d@ericsson.com>
+In-Reply-To: <20261210-https_meta-filesystems-v1-0-8ae63e0e278d@ericsson.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Daniel Turull <daniel.turull@ericsson.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796888950; l=10970;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796889302; l=6175;
  i=daniel.turull@ericsson.com; s=20261019; h=from:subject:message-id;
- bh=GF2BcUza3B6bIRIRbgKCMLl1/m8LZN6iZfM9MRbv96s=;
- b=2FPVojVcHOvFBrrrhq9Gz4e38omjcPqOPIjFFNc8wRABmBWrcO5Ej3tFF7cSHbkTisPl17U+k
- xHHMswExAq/DQggJsK4CUEOFmst5Od/YjHkJhWA3JN0C+eH02n6P5HX
+ bh=NkVBeDNMG06lkUPDIel4y++66V+XQ/I966o5wU9wJ9I=;
+ b=aHd7I1YK3p7lf+NLq1Fy2roWTjR4U8Z9g+dozCvvtgb1gXavkSnEFxHMJoohHblZlrR26O2wS
+ kojkSEKyHYSDhvCGs4pegTsATl0/1JFHU712sVmyU3KB8+ASjJPfbH2
 X-Developer-Key: i=daniel.turull@ericsson.com; a=ed25519;
  pk=1QF/qsfvjFl7t7iTI/kFZLai0GKLGnc1IqJ5WJopBbY=
 X-Endpoint-Received: by B4 Relay for daniel.turull@ericsson.com/20261019
  with auth_id=1240
 X-Original-From: Daniel Turull <daniel.turull@ericsson.com>
 Reply-To: daniel.turull@ericsson.com
+Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 10 Dec 2026 07:49:18 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134295
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 10 Dec 2026 07:55:09 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134300
+
+From: Daniel Turull <daniel.turull@ericsson.com>
 
 Neither the git:// protocol nor plain http protects the integrity or
-confidentiality of a download. Fetch from https instead where the
-upstream host serves it. Each recipe was verified with 'bitbake -c
-fetch' from an empty DL_DIR. Recipes whose hosts do not serve https
-are left unchanged.
+confidentiality of a download. Use https instead, with protocol=https
+for git sources.
 
-The git:// protocol is unauthenticated and often times out or is
-blocked. Fetch from https instead, using protocol=https. Each recipe
-was verified with 'bitbake -c fetch' from an empty DL_DIR.
+Recipes: aufs-util, f2fs-tools, libburn, libisoburn, libisofs, xfstests
 
+Each was verified with 'bitbake -c fetch' from an empty DL_DIR.
+
+AI-Generated: Uses Kiro
 Signed-off-by: Daniel Turull <daniel.turull@ericsson.com>
 ---
-Daniel Turull (3):
-      recipes: use https for SRC_URI
-      fio,libc-bench: use https for SRC_URI
-      asyncmqtt: drop duplicate protocol from SRC_URI
+ meta-filesystems/recipes-filesystems/burnia/libburn_1.5.8.bb         | 2 +-
+ meta-filesystems/recipes-filesystems/burnia/libisoburn_1.5.8.pl02.bb | 2 +-
+ meta-filesystems/recipes-filesystems/burnia/libisofs_1.5.8.pl02.bb   | 2 +-
+ meta-filesystems/recipes-utils/aufs-util/aufs-util_git.bb            | 2 +-
+ meta-filesystems/recipes-utils/f2fs-tools/f2fs-tools_1.16.0.bb       | 2 +-
+ meta-filesystems/recipes-utils/xfstests/xfstests_2026.12.07.bb       | 2 +-
+ 6 files changed, 6 insertions(+), 6 deletions(-)
 
- .../meta-oe-python/recipes-connectivity/lirc/lirc_0.10.2.bb         | 2 +-
- meta-oe/recipes-benchmark/bonnie/bonnie++_1.04.bb                   | 2 +-
- meta-oe/recipes-benchmark/bonnie/bonnie++_2.00a.bb                  | 2 +-
- meta-oe/recipes-benchmark/dbench/dbench_4.0.bb                      | 2 +-
- meta-oe/recipes-benchmark/dhrystone/dhrystone_2.1.bb                | 2 +-
- meta-oe/recipes-benchmark/fio/fio_3.43.bb                           | 2 +-
- meta-oe/recipes-benchmark/iozone3/iozone3_510.bb                    | 2 +-
- meta-oe/recipes-benchmark/libc-bench/libc-bench_git.bb              | 2 +-
- meta-oe/recipes-benchmark/linpack/linpack_1.0.bb                    | 2 +-
- meta-oe/recipes-benchmark/memtester/memtester_4.7.1.bb              | 2 +-
- meta-oe/recipes-benchmark/whetstone/whetstone_1.2.bb                | 2 +-
- meta-oe/recipes-connectivity/asyncmqtt/asyncmqtt_10.3.1.bb          | 2 +-
- meta-oe/recipes-connectivity/hostapd/hostapd_2.12.2.bb              | 2 +-
- meta-oe/recipes-connectivity/ifplugd/ifplugd_0.28.bb                | 2 +-
- meta-oe/recipes-connectivity/krb5/krb5_1.22.3.bb                    | 2 +-
- meta-oe/recipes-connectivity/libev/libev_4.33.bb                    | 2 +-
- meta-oe/recipes-connectivity/obexftp/obexftp_0.24.2.bb              | 2 +-
- meta-oe/recipes-connectivity/rfkill/rfkill_1.0.bb                   | 2 +-
- meta-oe/recipes-connectivity/smstools3/smstools3_3.1.21.bb          | 2 +-
- meta-oe/recipes-connectivity/telepathy/telepathy-glib_0.24.2.bb     | 2 +-
- meta-oe/recipes-connectivity/zeromq/zeromq_4.3.5.bb                 | 2 +-
- meta-oe/recipes-core/plymouth/plymouth_26.134.222.bb                | 2 +-
- meta-oe/recipes-crypto/fsverity-utils/fsverity-utils_1.7.bb         | 2 +-
- meta-oe/recipes-devtools/cgdb/cgdb_0.8.0.bb                         | 2 +-
- meta-oe/recipes-devtools/cpuid/cpuid_20260503.bb                    | 2 +-
- meta-oe/recipes-devtools/cscope/cscope_15.9.bb                      | 2 +-
- meta-oe/recipes-devtools/dmalloc/dmalloc_5.6.5.bb                   | 2 +-
- .../gst-editing-services/gst-editing-services_1.28.9.bb             | 2 +-
- meta-oe/recipes-devtools/icon-slicer/icon-slicer_0.3.bb             | 2 +-
- meta-oe/recipes-devtools/lapack/lapack_3.12.1.bb                    | 2 +-
- meta-oe/recipes-devtools/libabigail/libabigail_3.0.bb               | 2 +-
- meta-oe/recipes-devtools/luajit/luajit_git.bb                       | 2 +-
- meta-oe/recipes-devtools/memstat/memstat_1.0.bb                     | 2 +-
- meta-oe/recipes-devtools/memtool/memtool_2018.03.0.bb               | 2 +-
- meta-oe/recipes-devtools/mpich/mpich_5.0.2.bb                       | 2 +-
- meta-oe/recipes-devtools/openocd/openocd_git.bb                     | 6 +++---
- meta-oe/recipes-devtools/pahole/pahole_1.32.bb                      | 2 +-
- meta-oe/recipes-devtools/perl/libconfig-general-perl_2.69.bb        | 2 +-
- meta-oe/recipes-devtools/xerces-c/xerces-c_3.3.0.bb                 | 2 +-
- meta-oe/recipes-extended/liblogging/liblogging_1.0.8.bb             | 2 +-
- meta-oe/recipes-extended/libserialport/libserialport_0.1.2.bb       | 2 +-
- meta-oe/recipes-extended/pam/pam-ssh-agent-auth_0.10.3.bb           | 2 +-
- meta-oe/recipes-extended/rarpd/rarpd_ss981107.bb                    | 2 +-
- meta-oe/recipes-extended/redis/redis_8.12.2.bb                      | 2 +-
- meta-oe/recipes-extended/sblim-sfc-common/sblim-sfc-common_1.0.1.bb | 2 +-
- meta-oe/recipes-extended/sblim-sfcb/sblim-sfcb_1.4.9.bb             | 2 +-
- meta-oe/recipes-extended/scsirastools/scsirastools_1.6.6.bb         | 2 +-
- meta-oe/recipes-extended/sgpio/sgpio_1.2.1.bb                       | 2 +-
- meta-oe/recipes-extended/sigrok/libsigrok_0.5.2.bb                  | 2 +-
- meta-oe/recipes-extended/sigrok/libsigrokdecode_0.5.3.bb            | 2 +-
- meta-oe/recipes-extended/sigrok/sigrok-cli_0.7.2.bb                 | 2 +-
- meta-oe/recipes-extended/tipcutils/tipcutils_3.0.7.bb               | 2 +-
- meta-oe/recipes-extended/tiptop/tiptop_2.3.2.bb                     | 2 +-
- meta-oe/recipes-graphics/directfb/directfb-examples_1.7.0.bb        | 2 +-
- meta-oe/recipes-graphics/directfb/directfb.inc                      | 2 +-
- meta-oe/recipes-graphics/gtkperf/gtkperf_0.40.bb                    | 2 +-
- meta-oe/recipes-graphics/gtkwave/gtkwave_3.3.128.bb                 | 2 +-
- meta-oe/recipes-graphics/libforms/libforms_1.2.5pre1.bb             | 2 +-
- meta-oe/recipes-graphics/libsdl/libsdl-gfx_2.0.27.bb                | 2 +-
- meta-oe/recipes-graphics/libsdl/libsdl-image_1.2.12.bb              | 2 +-
- meta-oe/recipes-graphics/libsdl/libsdl-mixer_1.2.12.bb              | 2 +-
- meta-oe/recipes-graphics/libsdl/libsdl-ttf_2.0.11.bb                | 2 +-
- meta-oe/recipes-graphics/libsdl/libsdl2-image_2.8.12.bb             | 2 +-
- meta-oe/recipes-graphics/libsdl/libsdl2-mixer_2.8.2.bb              | 2 +-
- meta-oe/recipes-graphics/libsdl/libsdl2-ttf_2.24.0.bb               | 2 +-
- meta-oe/recipes-graphics/libsdl/libsdl_1.2.15.bb                    | 2 +-
- meta-oe/recipes-graphics/libsdl3/libsdl2-compat_2.32.70.bb          | 2 +-
- meta-oe/recipes-graphics/libsdl3/libsdl3-ttf_3.2.2.bb               | 2 +-
- meta-oe/recipes-graphics/libsdl3/libsdl3_3.4.22.bb                  | 2 +-
- meta-oe/recipes-graphics/numlockx/numlockx_1.2.bb                   | 2 +-
- meta-oe/recipes-graphics/openbox/obconf_git.bb                      | 2 +-
- meta-oe/recipes-graphics/openbox/openbox_3.6.1.bb                   | 2 +-
- meta-oe/recipes-graphics/suckless/st_0.9.3.bb                       | 2 +-
- meta-oe/recipes-graphics/surf/surf_2.1.bb                           | 2 +-
- meta-oe/recipes-graphics/ttf-fonts/ttf-abyssinica_2.300.bb          | 2 +-
- meta-oe/recipes-graphics/ttf-fonts/ttf-inconsolata_20100526.bb      | 2 +-
- meta-oe/recipes-graphics/ttf-fonts/ttf-pt-sans_1.1.bb               | 2 +-
- meta-oe/recipes-graphics/ttf-fonts/ttf-tlwg_0.7.4.bb                | 4 ++--
- meta-oe/recipes-graphics/xbindkeys/xbindkeys_1.8.7.bb               | 2 +-
- meta-oe/recipes-graphics/xcursorgen/xcursorgen_1.0.9.bb             | 2 +-
- meta-oe/recipes-graphics/xorg-app/xterm_414.bb                      | 2 +-
- meta-oe/recipes-graphics/xorg-lib/libxpresent_1.0.2.bb              | 2 +-
- meta-oe/recipes-kernel/agent-proxy/agent-proxy_1.97.bb              | 2 +-
- meta-oe/recipes-multimedia/libopus/libopus_1.6.1.bb                 | 2 +-
- meta-oe/recipes-navigation/libspatialite/libspatialite_5.1.0.bb     | 2 +-
- meta-oe/recipes-security/nmap/nmap_7.993.bb                         | 2 +-
- meta-oe/recipes-support/atop/atop_2.13.0.bb                         | 2 +-
- meta-oe/recipes-support/augeas/augeas_1.12.0.bb                     | 2 +-
- meta-oe/recipes-support/ckermit/ckermit_302.bb                      | 2 +-
- meta-oe/recipes-support/daemontools/daemontools_0.76.bb             | 2 +-
- meta-oe/recipes-support/dfu-util/dfu-util_0.11.bb                   | 2 +-
- meta-oe/recipes-support/dhex/dhex_0.69.bb                           | 2 +-
- meta-oe/recipes-support/espeak/espeak_1.48.04.bb                    | 2 +-
- meta-oe/recipes-support/fftw/fftw_3.3.11.bb                         | 2 +-
- meta-oe/recipes-support/gradm/gradm_3.1-202111052217.bb             | 2 +-
- meta-oe/recipes-support/libestr/libestr_0.1.11.bb                   | 2 +-
- meta-oe/recipes-support/libftdi/libftdi_1.5.bb                      | 2 +-
- meta-oe/recipes-support/libjs/libjs-jquery_3.3.1.bb                 | 2 +-
- meta-oe/recipes-support/libjs/libjs-sizzle_1.10.18.bb               | 2 +-
- meta-oe/recipes-support/libnice/libnice_0.1.24.bb                   | 2 +-
- meta-oe/recipes-support/liboop/liboop_1.0.1.bb                      | 2 +-
- meta-oe/recipes-support/libutempter/libutempter_1.2.3-alt1.bb       | 2 +-
- meta-oe/recipes-support/links/links.inc                             | 2 +-
- meta-oe/recipes-support/lockdev/lockdev_1.0.3.bb                    | 2 +-
- meta-oe/recipes-support/log4cpp/log4cpp_1.1.6.bb                    | 2 +-
- meta-oe/recipes-support/lvm2/lvm2.inc                               | 2 +-
- meta-oe/recipes-support/mbuffer/mbuffer_20261024.bb                 | 2 +-
- meta-oe/recipes-support/mcelog/mce-inject_git.bb                    | 2 +-
- meta-oe/recipes-support/mcelog/mce-test_git.bb                      | 2 +-
- meta-oe/recipes-support/mcelog/mcelog_213.bb                        | 2 +-
- meta-oe/recipes-support/mscgen/mscgen_0.20.bb                       | 2 +-
- meta-oe/recipes-support/nspr/nspr_4.41.bb                           | 2 +-
- meta-oe/recipes-support/openldap/openldap_2.7.2.bb                  | 2 +-
- meta-oe/recipes-support/pidgin/libotr_4.1.1.bb                      | 2 +-
- meta-oe/recipes-support/pngcheck/pngcheck_3.0.3.bb                  | 2 +-
- meta-oe/recipes-support/poppler/poppler-data_0.4.12.bb              | 2 +-
- meta-oe/recipes-support/poppler/poppler_26.12.0.bb                  | 2 +-
- meta-oe/recipes-support/raptor2/raptor2_2.0.16.bb                   | 2 +-
- meta-oe/recipes-support/reboot-mode/reboot-mode_git.bb              | 2 +-
- meta-oe/recipes-support/ssiapi/ssiapi_1.3.0.bb                      | 2 +-
- .../recipes-support/usb-modeswitch/usb-modeswitch-data_20261111.bb  | 2 +-
- meta-oe/recipes-support/usb-modeswitch/usb-modeswitch_2.6.3.bb      | 2 +-
- meta-oe/recipes-support/utouch/utouch-evemu_git.bb                  | 2 +-
- meta-oe/recipes-support/utouch/utouch-frame_git.bb                  | 2 +-
- meta-oe/recipes-support/utouch/utouch-mtview_git.bb                 | 2 +-
- meta-oe/recipes-support/vboxguestdrivers/vboxguestdrivers_7.2.22.bb | 2 +-
- meta-oe/recipes-support/xdg-user-dirs/xdg-user-dirs_0.20.bb         | 2 +-
- meta-oe/recipes-test/cppunit/cppunit_1.15.1.bb                      | 2 +-
- meta-oe/recipes-test/cxxtest/cxxtest_4.4.bb                         | 2 +-
- meta-oe/recipes-test/testfloat/testfloat_3e.bb                      | 4 ++--
- 130 files changed, 134 insertions(+), 134 deletions(-)
----
-base-commit: ff09a5f0e1d490fdaee69370dff55f6c0e706175
-change-id: 20261209-srcuri_changes-d3a1a43ab1d2
+diff --git a/meta-filesystems/recipes-filesystems/burnia/libburn_1.5.8.bb b/meta-filesystems/recipes-filesystems/burnia/libburn_1.5.8.bb
+index 1e84d12a03..0fcdca6f3e 100644
+--- a/meta-filesystems/recipes-filesystems/burnia/libburn_1.5.8.bb
++++ b/meta-filesystems/recipes-filesystems/burnia/libburn_1.5.8.bb
+@@ -5,7 +5,7 @@ LICENSE = "GPL-2.0-or-later"
+ LIC_FILES_CHKSUM = "file://COPYING;md5=9ac2e7cff1ddaf48b6eab6028f23ef88 \
+                     file://COPYRIGHT;md5=a91b9b862895b64e68e5b321873c9111"
+ 
+-SRC_URI = "http://files.libburnia-project.org/releases/${BP}.tar.gz"
++SRC_URI = "https://files.libburnia-project.org/releases/${BP}.tar.gz"
+ 
+ SRC_URI[sha256sum] = "8e24dd99f5b7cafbecf0116d61b619ee89098e20263e6f47c793aaf4a98d6473"
+ 
+diff --git a/meta-filesystems/recipes-filesystems/burnia/libisoburn_1.5.8.pl02.bb b/meta-filesystems/recipes-filesystems/burnia/libisoburn_1.5.8.pl02.bb
+index 83c36b73b8..85ac77c476 100644
+--- a/meta-filesystems/recipes-filesystems/burnia/libisoburn_1.5.8.pl02.bb
++++ b/meta-filesystems/recipes-filesystems/burnia/libisoburn_1.5.8.pl02.bb
+@@ -5,7 +5,7 @@ LICENSE = "GPL-2.0-or-later"
+ LIC_FILES_CHKSUM = "file://COPYING;md5=9ac2e7cff1ddaf48b6eab6028f23ef88 \
+                     file://COPYRIGHT;md5=43cfe25a7e4a65f722d6253fa0649bb1"
+ 
+-SRC_URI = "http://files.libburnia-project.org/releases/libisoburn-${PV}.tar.gz"
++SRC_URI = "https://files.libburnia-project.org/releases/libisoburn-${PV}.tar.gz"
+ SRC_URI[sha256sum] = "a977b03dc3686d9fdca600458b1578f9cac2b875609bd5ec21f5ada55f20ec50"
+ 
+ UPSTREAM_CHECK_REGEX = "libisoburn-(?P<pver>\d+(\.\d+)+(\.pl\d+)?)\.tar\.gz"
+diff --git a/meta-filesystems/recipes-filesystems/burnia/libisofs_1.5.8.pl02.bb b/meta-filesystems/recipes-filesystems/burnia/libisofs_1.5.8.pl02.bb
+index b0cd91fe52..264e0c1343 100644
+--- a/meta-filesystems/recipes-filesystems/burnia/libisofs_1.5.8.pl02.bb
++++ b/meta-filesystems/recipes-filesystems/burnia/libisofs_1.5.8.pl02.bb
+@@ -5,7 +5,7 @@ LICENSE = "GPL-2.0-or-later"
+ LIC_FILES_CHKSUM = "file://COPYING;md5=9ac2e7cff1ddaf48b6eab6028f23ef88 \
+                     file://COPYRIGHT;md5=1c1e5a960562d65f6449bb1d21e1dffc"
+ 
+-SRC_URI = "http://files.libburnia-project.org/releases/${BP}.tar.gz"
++SRC_URI = "https://files.libburnia-project.org/releases/${BP}.tar.gz"
+ SRC_URI[sha256sum] = "10bd584d8f00d8091e814902b9f0a3e209f16e938f510fc23ba05f3fa469db5a"
+ 
+ UPSTREAM_CHECK_REGEX = "libisofs-(?P<pver>\d+(\.\d+)+(\.pl\d+)?)\.tar\.gz"
+diff --git a/meta-filesystems/recipes-utils/aufs-util/aufs-util_git.bb b/meta-filesystems/recipes-utils/aufs-util/aufs-util_git.bb
+index 0abbc9ef50..181105fbdc 100644
+--- a/meta-filesystems/recipes-utils/aufs-util/aufs-util_git.bb
++++ b/meta-filesystems/recipes-utils/aufs-util/aufs-util_git.bb
+@@ -8,7 +8,7 @@ DEPENDS = "coreutils-native aufs-util-native"
+ DEPENDS:class-native = ""
+ 
+ SRCREV = "8f35db59ef83078f87879ec2828e0bb45719e0ef"
+-SRC_URI = "git://git.code.sf.net/p/aufs/aufs-util;protocol=git;branch=aufs4.9 \
++SRC_URI = "git://git.code.sf.net/p/aufs/aufs-util;protocol=https;branch=aufs4.9 \
+            https://raw.githubusercontent.com/sfjro/aufs4-linux/aufs4.9/include/uapi/linux/aufs_type.h;name=aufs_type \
+            file://aufs-util-don-t-strip-executables.patch \
+            file://aufs-util-add-tool-concept-to-Makefile-for-cross-com.patch \
+diff --git a/meta-filesystems/recipes-utils/f2fs-tools/f2fs-tools_1.16.0.bb b/meta-filesystems/recipes-utils/f2fs-tools/f2fs-tools_1.16.0.bb
+index 78a71359cf..d15b968c8c 100644
+--- a/meta-filesystems/recipes-utils/f2fs-tools/f2fs-tools_1.16.0.bb
++++ b/meta-filesystems/recipes-utils/f2fs-tools/f2fs-tools_1.16.0.bb
+@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=362b4b2594cd362b874a97718faa51d3"
+ DEPENDS = "util-linux"
+ 
+ SRCREV = "06c027abc6153c4a97cba5317844e8dcaaee3cf7"
+-SRC_URI = "git://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git;branch=master;tag=v${PV} \
++SRC_URI = "git://git.kernel.org/pub/scm/linux/kernel/git/jaegeuk/f2fs-tools.git;protocol=https;branch=master;tag=v${PV} \
+            file://0001-f2fs-tools-use-stdbool.h-instead-of-bool.patch \
+            file://0002-f2fs_io-Define-_FILE_OFFSET_BITS-64.patch \
+            "
+diff --git a/meta-filesystems/recipes-utils/xfstests/xfstests_2026.12.07.bb b/meta-filesystems/recipes-utils/xfstests/xfstests_2026.12.07.bb
+index 2e88fc7bce..2ab397056f 100644
+--- a/meta-filesystems/recipes-utils/xfstests/xfstests_2026.12.07.bb
++++ b/meta-filesystems/recipes-utils/xfstests/xfstests_2026.12.07.bb
+@@ -6,7 +6,7 @@ SRCREV = "51346b3cce8c5a8b60b1ad890fa8773b558d0369"
+ SRCREV_unionmount = "f48a57d2a7db5f86ff3dbc4444c3c3041e182d7d"
+ SRCREV_FORMAT = "default_unionmount"
+ 
+-SRC_URI = "git://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git;branch=for-next;tag=v${PV} \
++SRC_URI = "git://git.kernel.org/pub/scm/fs/xfs/xfstests-dev.git;protocol=https;branch=for-next;tag=v${PV} \
+            git://github.com/amir73il/unionmount-testsuite.git;branch=master;protocol=https;name=unionmount;destsuffix=unionmount-testsuite \
+            file://0001-add-missing-FTW_-macros-when-not-available-in-libc.patch \
+            file://0001-include-libgen.h-for-basename-API-prototype.patch \
 
-Best regards,
---  
-Daniel Turull <daniel.turull@ericsson.com>
+-- 
+2.43.0
 
 
