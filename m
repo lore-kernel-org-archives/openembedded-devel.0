@@ -1,83 +1,107 @@
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.13811.1796875469343395845
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.13813.1796875470338265155
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 09 Dec 2026 20:04:29 -0800
+ Wed, 09 Dec 2026 20:04:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=gM0idVXU;
- spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387486ad5abso3354679eec.0
-        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 20:04:29 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=VwU9dW4l;
+ spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso3578645eec.0
+        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 20:04:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796875469; x=1797480269; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DBKU0MlWrif2DmU0GpLcpOtADgxb8LBuYxqwHPohDIQ=;
-        b=gM0idVXUwzT013A8fuNZUmAYDmjwcmyCpfUYPeGcPEHNHpP6uXwiZe8AgjkzFhmOh6
-         v4sFzhl2iUh6vq8oz1beBPXJFEJV/F7FtvEbRHwlmNrRhaTSGwVE4+uTtTrwGmAGxWBX
-         ZQ6hcHUkRoRD2f/tvWup6xAaCtm/8HaTWu1Sat83mCmR5ZC3gG9XVIw0HIbVMz6fltOm
-         OdupnvUUWwgt4U7YYqEJMcJiREn36DVue02swFi6mkiJHvmoUaqpO/q52zaAIM4fRqdP
-         mkejAkTWkXVLFbupKUCbS8ixgjBTDac/4fqbIZcuJGGAbsBZSDq9QT9mN060qbUv3DE9
-         ruNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796875469; x=1797480269;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796875470; x=1797480270; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DBKU0MlWrif2DmU0GpLcpOtADgxb8LBuYxqwHPohDIQ=;
-        b=GTsoqTvVfV5d4Ku8Ydes7/ScTtFdftkhtf7gJdey243oW4Qq89JY31CaB7U8ll7Lsg
-         xT0C8tOLTzBDdynOWrmNKrDAKRZTDt663ctTthg2rXaNfwg/j0zcrcsRQ3iB/Mvf0ndJ
-         BVJDcwlZnpYf/hbWo29d/iqjt80EYXSWhfKlby0WZN6DWMOt8mUY6BsqMdtR1GUg0E2f
-         6yhDfG9tcne+90o+CC3U+zllMHG6HoSzS0ooeukfNOxYMuQkVhORUmUcStVYT36paJRb
-         XnaQheY4zNQzIXnWLC8hB7DMfrwI+zNu6BmTRkJt6M/DSw1Vk+JGF/Ql9NAGrjpMHrRE
-         reNg==
-X-Gm-Message-State: AB4q+uHevqmECqkmn9KlLn0NW6GG+sQndvxn3kr7yaFaV5MhV5deOLQT
-	9Giw47NOfqse8zBauQ8tpxsRQ88esYrInF5a+PzS3gGmlngf5553KydOXzZv2tKwjXuI5A==
-X-Gm-Gg: AZFdTZdPE+aWc27yXSedhycbHw9zBOsUv5BVAhxadvrAsflrn4NcCjCfdBpq5GxOJca
-	vEkFm8NADOBB7T6qmXgcb8R545dms0CtuCWY71A+8sSiZ6mP65PGcCSGomh3av+CHqDrG3ZfBRt
-	+G2aVfT7SHLAy+uGJaniitpscNyf9Yp6UPaGp1NVheHffi0CiC1Orv8N7OEfQga8tSWMz5WHhko
-	k7AS8cyI+TL15s/6ohGqz5k5xRumcLoGLpjgCuW5g9lGdg1R314/IFwAiQffhpQLIsE3Q4GyrID
-	l6VdbFneumr9Chd+k7FJMuGLoqB8UJwvX6CJlVfrQkT5aJem/yAMRKe+hhnmz0A5Vsg7hadTprS
-	kqXMBnwLWkSu+Q0OYsiAP0U3i06AWL5m45xt0ZM0zhGN+CNfU8tcQxaoJWj60K7aS5uERjhn6ne
-	DUpPRLSMto/KVwpUmwvNlEu0Q4K3/EMto6mi6sRZzeb0QxaSrW4atSEZZXcGWYFv2T8yQJv9gt0
-	HpihL11ilpaA6B58ncYYs9l8Ui21ltPhS7VQUyttMTXFHMU+3cFQ/zCH1nh9L6b2VA0JVhywvIM
-	3iU6ZKF7cUTRjU5ov7/AznRSM/PYbtbMDUT07L3g/HtCg1KRNDX8akK5PVVWBRlrK2jrqPqQxV3
-	GCobXFj3zo2/mwR/KPnz48PHnQPtntABTd2bU/B1cGkFBjYNYWzhE8fhKsvXCL7tqwtV9DVt1Dv
-	zHmoQdjY7+VpaZ3Z7iRtL+noOxAldrXBtSb68sx2HRkTOGZZOuyKboaCNOlS7gM02p/vh3VKInr
-	tDM1KNLjP1KMOivtF+FM8KqmavueYjAz/FJGJNu9Aresws/WwFO8sn9yOJYmrC2aoLQGcTuomrH
-	wPCX
-X-Received: by 2002:a05:7300:e9c6:10b0:386:a7f2:88e2 with SMTP id 5a478bee46e88-389bc5b59dcmr4720072eec.23.1796875468577;
-        Wed, 09 Dec 2026 20:04:28 -0800 (PST)
+        bh=qQQHjLjMDq4X2yOgRMqi6+B9dZ4zmvhKfzMKDzr0nDo=;
+        b=VwU9dW4l2Z8thv3NziKcIpI7RrHo3cR+pVH7pB+oUm9kI908lhow9JJ+5fvMm3vO+v
+         lIQSUEB7sNCeQiB8IhdOcsGBloXdkxXbX6O20+OkyEYCX5sJ+Jg/KGwI8JMzZYPWm5bg
+         VMNH8Mpv41KDVL8SW5dPVDpI+enGT3TuC7i/cCnLC3cb+Jz1lOUZxzka5ZEXcVjOBTsz
+         KZhwKuQITBqHcIzTETkIGKjMwAlgG2ARO7vbdFkWMV0dcwxEVH/mjkLOnTm4zMP+87K4
+         NSdkEyGJ935puD3zccmRU88abwXaHXTqO92oevHdf7+MWc9OG5doB81E0m4bW6bMdNM3
+         HpiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796875470; x=1797480270;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qQQHjLjMDq4X2yOgRMqi6+B9dZ4zmvhKfzMKDzr0nDo=;
+        b=qeUHdxo8gXPVh8CHJp39aFzPN8SVpHEek1GMAEMxZN4EE0KpO3gJ2yDBkfG/VQrz6f
+         w/EvIcWjgd9U11Lx+2k1sZVWF3zCcv1U5lhvuz7Fxo1lUWiZJQ3j44/cVZHwjSIFIYjP
+         qPSiB1hDXw6i+1kDOe2R9FspPYVcNYpLVDhj6Erc3vRXYH5IGQlh1J6VLXrz9d0LasdK
+         a08Wt+GOGVTG6lYr0fg5tlqouj6oPCJIK5jrIondZsHQvy+FNzgWclX+r+nnJTcnTexY
+         bPhTiGY8zZyRHnyDYCwxoYnghpTQ4H/oeANx803h/c3pjc2oYemmmLEJq1c270eEY0YD
+         Sakg==
+X-Gm-Message-State: AB4q+uHWn9IPsdp/Gi68bRCU3ceS/wJsWF9pa04SP3jEEmSk/77B5X+h
+	nYqB9Mf39ZNLNOc6hGDgusxvUhOhrZZlzhdke2xgEPvo5Z6HolYFvLtnDGJ9AeKD41lg4A==
+X-Gm-Gg: AZFdTZeWOwCY3YouFqt2Is1uGvjnZPWJeDNx0LnsU1wP8YUaLEEJ3bVykBX/4fQoGw5
+	vqfRmHJvrz9M7sffg2LsjVbADIdc9DUPUF4Af9k80PwPleutz0Xy3xHmH49tKcoQB7PWhoKN11C
+	B99d3JtPEe8Bx5K/vMKixfoyNJ9gZVCgp6Sa3Nx4KsvHeaHP5mApNVsS8iX2BhBCbFVFpQLO4gO
+	qdF/KZ9F09j+lQyk7gHRTCqxFZ/zO06/KpuboBPUjvczXYHMo8/hlHJTz+3n+Pt7oezHbnR/fF0
+	dw+hCSWokuDNNm1/04B1+1zkaj6X9ZWjDwubtcjN47skHzo+aZIvZN0HwdTYNjB26QZVZOud2jM
+	gC4QxFNe6kcPjwvonB1rPywZ92lx/5Ez8ZdeO4IRpYylDY1YLoO3o+ebka6h9lZo4BOwKqq4jXK
+	NR4neNdUuSWe0eY58ECJN1BvxHxwmPnrK643WtcLrexUokx2fZ9mEoIr727pnfMz9jS91Ucs2i3
+	d0i9mqSCpEeNq5cqfi9gGMCfOSD3CDdwP/7aU4En4PeazSJunwiu3wBJv9oCPgc3k/p1EXPO3p9
+	a9VyJkKaRWrEkCYvQNjl0AjVeb+PSU7FCo0ISUNz3zJ3wmeChFl5zZgrxsJrxIBwgByJdjQh0Bb
+	ayXhl+CsHE7+BEdP+nqlDejDJO7IuJfZp7vBCNOKaO2hkowxUNHNuZxREARPLAcNOANYoiFVIvN
+	cY3n6EJPxZcDLaPkCCjC3eFECNEDGbweKmb6RzUsyj2bLdhbKH06ChGx9Ri+/bIKjYyOnoe8kE1
+	MEl2tRu2pu6E+jPrclScWcPXV2d6dkreFOSVQUyxeYG3xVDYJsfwRMyhsitCMDPsoG4BAS/3tFu
+	menH
+X-Received: by 2002:a05:7300:dc0d:b0:387:4409:ad1 with SMTP id 5a478bee46e88-389bc5c343fmr5923307eec.32.1796875469487;
+        Wed, 09 Dec 2026 20:04:29 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef24ca3sm12780318eec.8.2026.12.09.20.04.27
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef24ca3sm12780318eec.8.2026.12.09.20.04.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 20:04:28 -0800 (PST)
+        Wed, 09 Dec 2026 20:04:29 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-multimedia][PATCH 0/2] meta-multimedia: Upgrade libre and baresip to 4.14.0
-Date: Wed,  9 Dec 2026 20:04:24 -0800
-Message-ID: <20261210040426.1701565-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-multimedia][PATCH 1/2] libre: Upgrade 4.13.0 -> 4.14.0
+Date: Wed,  9 Dec 2026 20:04:25 -0800
+Message-ID: <20261210040426.1701565-2-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210040426.1701565-1-khem.raj@oss.qualcomm.com>
+References: <20261210040426.1701565-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 10 Dec 2026 04:04:41 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134265
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134266
 Content-Type: text/plain; charset="utf-8"
 
-libre 4.14.0 is a security release (six GitHub security advisories in
-the SIP, SRTP and connection queue code); baresip 4.14.0 is the matching
-release.
+Security release, fixes GHSA-mx42-5mhg-xqhv, GHSA-mwj2-vwrx-5qvm,
+GHSA-rhf8-6q7v-jwgc, GHSA-84rg-qrg9-xc4c, GHSA-8453-rw9w-vjqc and
+GHSA-5c2h-vmpx-gjjc.
 
-Khem Raj (2):
-  libre: Upgrade 4.13.0 -> 4.14.0
-  baresip: Upgrade 4.13.0 -> 4.14.0
+- sip/transp: fix use-after-free in connection queue loops
+- sip: bound start-line parsing to avoid quadratic CPU cost
+- srtp: harden the receive path against forged and replayed packets
+- sip: fail a request when its TCP connection closes, do not send a request
+  canceled during DNS resolution
+- sip/auth: fix servers with broken stale nonces
+- ice: send a connectivity check every Ta
+- sipreg: Contact rewrite from Via received/rport
 
- .../baresip/{baresip_4.13.0.bb => baresip_4.14.0.bb}            | 2 +-
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
  .../recipes-support/libre/{libre_4.13.0.bb => libre_4.14.0.bb}  | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
- rename meta-multimedia/recipes-connectivity/baresip/{baresip_4.13.0.bb => baresip_4.14.0.bb} (98%)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
  rename meta-multimedia/recipes-support/libre/{libre_4.13.0.bb => libre_4.14.0.bb} (96%)
 
+diff --git a/meta-multimedia/recipes-support/libre/libre_4.13.0.bb b/meta-multimedia/recipes-support/libre/libre_4.14.0.bb
+similarity index 96%
+rename from meta-multimedia/recipes-support/libre/libre_4.13.0.bb
+rename to meta-multimedia/recipes-support/libre/libre_4.14.0.bb
+index 45d2341263..e03d00ebbe 100644
+--- a/meta-multimedia/recipes-support/libre/libre_4.13.0.bb
++++ b/meta-multimedia/recipes-support/libre/libre_4.14.0.bb
+@@ -9,7 +9,7 @@ LICENSE = "BSD-3-Clause"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=577f3759f01bb22ff222a93e90a20c6d"
+ 
+ SRC_URI = "git://github.com/baresip/re.git;protocol=https;branch=main;tag=v${PV}"
+-SRCREV = "b827bcaf55a18be141ca7bcee1e22872a3a29656"
++SRCREV = "7e18b65d09696a1b0418888d82be2e44e2917af6"
+ 
+ inherit cmake pkgconfig
+ 
