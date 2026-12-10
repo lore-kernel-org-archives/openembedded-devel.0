@@ -1,116 +1,112 @@
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.13701.1796875477867986929
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.13702.1796875478367844245
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 09 Dec 2026 20:04:37 -0800
+ Wed, 09 Dec 2026 20:04:38 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=h4TLVV9q;
- spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-389b2887035so253706eec.1
-        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 20:04:37 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=MI+vwmrH;
+ spf=pass (domain: gmail.com, ip: 74.125.82.170, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386ab9ab619so2889505eec.1
+        for <openembedded-devel@lists.openembedded.org>; Wed, 09 Dec 2026 20:04:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796875477; x=1797480277; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UvCwIcD5JhcFTDbBs/G2yIxpdHM2K01xKUmS7rG7d0w=;
-        b=h4TLVV9qvPVlfuP1zZplgwmkLeC4A5jBiQYBAlTpM8qyMK77Uj/u1yB0Ip1WTzShkb
-         gabcgVd2LdlAvUfYSGokPH0dMrJxX6SRw9U0WugqC8cy1jk7xFBqXD1e3XGc1A3LFyEa
-         OyjhM5q85RT5bpleFf2CIVvRhy2m7dhbHFYld9iYm/Q8sBJ5EllkluxXgtQc5v+nxKus
-         1UzTGHG8ILZmd415Sbayq9UNFooVSoeqVsEbfgvML1vQx63fo+O3lwQ4L/bEgzz4m/32
-         2mHYUiVoVBgHLR/jPLoBqbKOleKQAgIELiYk5Rqi2jJLs5bn2UC00lbDb+kHZ7khm7XR
-         61qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796875477; x=1797480277;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796875478; x=1797480278; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UvCwIcD5JhcFTDbBs/G2yIxpdHM2K01xKUmS7rG7d0w=;
-        b=ZyH4/oXa7gFNPNViAWADuAn9N5mZbFrc9qOVjqowTxhr0lelZiF0w5mgRYf4F+mc4l
-         MpI9KxeKKS3veUd0+sojM4xyjVj7vyNkK1LdZ4DLga7ibnvA6zfEeR9Ip1BH6kuOP+AT
-         09U0chCE+trTD34vgvowSo0leNSLY36R8BJpFiEiiuLkZYVXfz8ABQBktkVfnB0hocgp
-         cae0WVLLANRpCIoEkburRjJY+EpgK8KBMguQPgAoMRA70Gg2EJw6ytNeBAiVvI0AvUta
-         iSV6rh9HR+5ebA4zFlVxGLku9TqRkg378uoCQ8Ys9jXTREJGhbCQcpKSXQRyRB2w2VXf
-         d4Xw==
-X-Gm-Message-State: AB4q+uFvCekLEc7Cmt/aVWLmTgwUo+sTfUltVDXw23wLnb12HDPmRmvs
-	I7r5TTdTnbjbwwhPBHW4jfdr5dNo3INX5MJw1mV2ShY901piSzpqOm6+ZF1fqkzPPxmJ3w==
-X-Gm-Gg: AZFdTZebF4CJ1cpFDJSDbkarRlPUIkbiLGVrfMccJXogOqGufm50oO91jFmqIy/Q5fQ
-	UWP29xyfMHWsjHitEUHrXZDMfJynMtrC0EVSt/JzST4gxPR6kLUiasOjeeJMWfe0ZnM6JsyXPYE
-	uUOfxPZ9w9YEVDxaCyrnf3EPZyyQlbMmu77DNh2RS9alJxt22BO7sQs1xdMwQqcBOLmVX/myNtk
-	iWoGGwbmrA1HKMbxvDJHqB5BoG2ZYkff2eQ8oqTc5+gCoUNAyS/73f6TNQFhuq6jB2pZFp4ZfKp
-	F5Y5UElPzrekO5TEb41wJ0jwfELEY9r6+c1AqosKHRBGu+DdG6PemoW3zZjQ2DjgMW5aOgFAKJU
-	Jxy9k/cgPZBrZpX1IuPAnfrs7XeRx3voQJ7Ee8OqxRWl94R95G4O5zcmdAI1/FUV5KKnKVad2Bo
-	KBYlUcOACTG2WHe7brQXP8HeONCvCTL6/pywIX9QMjm6u9Ioc7ZQM3DHqg9TukwQaMnhRzjEZak
-	ZLVbv8IyuUABkGqEh0Ev67xvBCXyjxBRiv9kpj4Mtys2eE2pQQuwpKic6YDc8cWijFc66GjYNHX
-	F4Y5L8ZDHZAE9pj5fnVcJOuGOP6RR70VKNts9XRNcmocPK15iJG+S52IXtooq51CeTITZAmmESS
-	eEai/Ukmvtm76g1km9WIy5blSJLjlIQ8Mwac94T1/TpKtdMOeJ2GYz4YNtlhHsiV+3/9njzr0eV
-	w4SORLa53oCwZ3Urm9DbVKl17elMwQoD8wEKik2pOhLG50H37wsX/eh3wbHiKXHiuTturMlRTAY
-	SviDGc7jVir/Zm1LdbFLYV0zPNxWaQn58tJtt8rW4tg0bg43W0iRzXa0hQ4iFpXxenM3VCG3Xoo
-	nope
-X-Received: by 2002:a05:693c:20ce:10b0:36e:b05e:9a74 with SMTP id 5a478bee46e88-389bc5c857amr3993728eec.30.1796875476813;
-        Wed, 09 Dec 2026 20:04:36 -0800 (PST)
+        bh=Cz+h7gfEmMchvQlX/BOYWtJARs3uAvx23w7Sw9NUglY=;
+        b=MI+vwmrH7MTFIq3zeep/Pco8hHjyFviBmLYc8/ZwnYLUbZKPTDdqrUeI6zJhljaML4
+         LDHkOmXCCpO9ilP77roCIPU4/OoYnPFOw8wqPZ+pwiwxU624HiAH60WQuCAxHutGSsBc
+         sqLzBt1W9FyNfOOAV8WHHam60/1vpyOSYmel58HOUu0Ng6nOZXuwAuhzIIhtfRmfPxKk
+         J3ZBKVPPqc9rloVDoD8APXMRZLFlDQwqfLIXejp57nziT4evlp7r2ochKngbVgbEB5/z
+         HVDJ+S29HGeoSpUVl3k/q2XPgINTIUpKIffrwYmBkpNAVp5GT18QgEpGvxcYWJtzgZ4b
+         6uZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796875478; x=1797480278;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Cz+h7gfEmMchvQlX/BOYWtJARs3uAvx23w7Sw9NUglY=;
+        b=e6j1lHcxns/bmN6YDzSmhQR1Eqq02Lt3muZ4K1Ik3iNLxK1gyAKfoiuCfJnRqIqnL/
+         fQT5xDN7IDuv2cCgNKNLIqvwpQMo97SY7V1BVPynGGm4JACKaNTwaw4woz9jnrHUMyK9
+         UhVuZ81vOboS2ozaYHbpwncrBfjV/lWFAh5EYB4S6JngvSHgqV60AaAV3psA7xDytfwi
+         0Fl8Xco5e5zVpY2tnQrRqClhmoeyP+CiPNVSRtDYTNOu6TsYw6odIiXnS4+Z8iqQFYGZ
+         tYuhv0Dt6/S8aKosUcQOjj+gOiTJIGw+ItcH/RMsmSJnEFJmQy3/URB34VE4XLTRgZ4d
+         JtUw==
+X-Gm-Message-State: AB4q+uGEshLPtgpL+wwJeaDRT3YpnYQ0Cg81mofiH1Ze1/jTlHTPdio5
+	NHvV7Aeu6uvlFapIw234+BQShJvT011ChYLCyKUpipYxSQ3BRUzLpZAN2+6AxLMLip2PdA==
+X-Gm-Gg: AZFdTZdOXaegWoA/g2Tw7cxQSzvnMPIWSo8/ke2tIt/+p+1YxomLKft7qBbnHsvviAk
+	2r+CuBcKPejtqGpmikHpAcYDJVZCCAQeZc1vHWmk+Hqmf0PkQSEwI3GeY05P2FQRvUMElZEsmjE
+	R+cD2Z3NilTArzPB4jlCL6PELvm3dxe4eNSEJN8i0SnJnXldniX5He6fRoYfpV7FR2seeVvUQvL
+	8/ID1oKuO0NzwXWgJxIFfvZO+HzGcTnccHHQxTMoJQVwjyHqL7hu7zTzOIwz8XUnXtm0+o4yyyt
+	eLaTDs4Y1YEplsFNzxoYqolZddNm9BgFJaJZWreDCUM5GeszzTk1yhU+Cni9YxJGP1nJZr9uHLR
+	dBFC6IKHfPSpCSysnrafdNs03wHGudpze3zpyg/Ai6kLf2/y7THc/IGllHzXX7GtB5/mu7CNklU
+	t9QtxuTuSMwhq88YLpHlniU7kVBC0HZ+u/k9NSX92vgGJ1B3ZFmbyzqcAw0ahz1jvWYC4FgQSez
+	P/ZTafp79SmrLAmN+7arrb4n8xdQdd27AUY9QOMbR5ISAj+8mcD85BPM3rlcGOdvJwR1ed8pFdA
+	gp2m24zQta52VRPj4TZ5+adBdevB/JigyKiCRplQBcMrTf0kpquiMbjw5rrY3WlVI1soHQfCPlp
+	RRv4FtV0GizvYQjK2YnOf+Q6Z1RuOp4PtC0YBoyvf9FqgXqczNeNwrZoz41YvuMpAK2IKI+vT4f
+	BurX29+wWDBGqpBzZUQfQZOq55hV2u8h2m9Q4x+a+bNvPGxNWD5PJSqayHXC7fdkXMQadKCu5Nf
+	Bgi3MahShvD4ERcW6D/I6GHsuXBmgE7rgfo5dQp2zZ7RS0Ytigv8lEt97trcg+3aFDyPDa0dSKw
+	T9xZGg==
+X-Received: by 2002:a05:693c:860a:20b0:385:cbc5:7eeb with SMTP id 5a478bee46e88-389bc354803mr4798705eec.15.1796875477684;
+        Wed, 09 Dec 2026 20:04:37 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befdf9b1sm18470247eec.27.2026.12.09.20.04.35
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befdf9b1sm18470247eec.27.2026.12.09.20.04.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 20:04:36 -0800 (PST)
+        Wed, 09 Dec 2026 20:04:37 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 0/9] meta-oe: Recipe upgrades
-Date: Wed,  9 Dec 2026 20:04:25 -0800
-Message-ID: <20261210040434.1701628-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 1/9] capnproto: Upgrade 1.5.0 -> 1.6.0
+Date: Wed,  9 Dec 2026 20:04:26 -0800
+Message-ID: <20261210040434.1701628-2-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210040434.1701628-1-khem.raj@oss.qualcomm.com>
+References: <20261210040434.1701628-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 10 Dec 2026 04:04:42 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134271
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134272
 Content-Type: text/plain; charset="utf-8"
 
-Point release upgrades. Notable:
-- valkey 9.2.2 is a security release (eight CVEs).
-- capnproto 1.6.0 carries security fixes; upstream tagged v1.6.0 off
-  master without a release branch, so it is fetched with nobranch=1.
-- libabigail 3.1 bumps the library SONAME; the argp patch is dropped
-  (merged upstream).
-- mongodb 7.0.50 drops two patches now upstream and trims a third.
+Security and bug fix release:
 
-Khem Raj (9):
-  capnproto: Upgrade 1.5.0 -> 1.6.0
-  exiftool: Upgrade 13.66 -> 13.67
-  libabigail: Upgrade 3.0 -> 3.1
-  libspiro: Upgrade 20240903 -> 20261208
-  mcelog: Upgrade 213 -> 214
-  mongodb: Upgrade 7.0.48 -> 7.0.50
-  python3-gammu: Upgrade 3.5.1 -> 3.5.2
-  tmux: Upgrade 3.8 -> 3.8a
-  valkey: Upgrade 9.2.1 -> 9.2.2
+- KJ HTTP: validate the request URL and status text, reject whitespace
+  between header name and colon and obsolete line folding
+- schema loader: fix struct validation offset overflow, off-by-one write in
+  the validator, validate group scope identity
+- limit nesting depth when lexing textual schemas, fix segment size overflow
+  in message readers, clamp the RPC Exception type enum
+- WebSocket: reject RSV1 on control and continuation frames
+- kj: fix non-atomic reads in atomicAddRef and futex state
+- pkg-config: install kj-tls.pc only with OpenSSL
 
- ...goDB-fails-to-compile-with-Clang-15-.patch | 133 --------------
- ...9426-fix-build-issues-under-clang-15.patch | 173 +-----------------
- ...econfig.py-python-3.12-compatibility.patch |  54 ------
- .../{mongodb_7.0.48.bb => mongodb_7.0.50.bb}  |   4 +-
- ...-gammu_3.5.1.bb => python3-gammu_3.5.2.bb} |   2 +-
- ...{capnproto_1.5.0.bb => capnproto_1.6.0.bb} |   4 +-
- ...argp-standalone-when-the-C-library-l.patch |  48 -----
- ...g-config-cflags-for-elfutils-header-.patch |  13 +-
- .../{libabigail_3.0.bb => libabigail_3.1.bb}  |   3 +-
- .../{exiftool_13.66.bb => exiftool_13.67.bb}  |   2 +-
- .../tmux/{tmux_3.8.bb => tmux_3.8a.bb}        |   2 +-
- .../{valkey_9.2.1.bb => valkey_9.2.2.bb}      |   2 +-
- ...spiro_20240903.bb => libspiro_20261208.bb} |   2 +-
- .../mcelog/{mcelog_213.bb => mcelog_214.bb}   |   2 +-
- 14 files changed, 18 insertions(+), 426 deletions(-)
- delete mode 100644 meta-oe/dynamic-recipes/meta-oe-python/recipes-dbs/mongodb/mongodb/0001-SERVER-77007-MongoDB-fails-to-compile-with-Clang-15-.patch
- delete mode 100644 meta-oe/dynamic-recipes/meta-oe-python/recipes-dbs/mongodb/mongodb/0001-moduleconfig.py-python-3.12-compatibility.patch
- rename meta-oe/dynamic-recipes/meta-oe-python/recipes-dbs/mongodb/{mongodb_7.0.48.bb => mongodb_7.0.50.bb} (96%)
- rename meta-oe/recipes-connectivity/gammu/{python3-gammu_3.5.1.bb => python3-gammu_3.5.2.bb} (86%)
+Upstream released v1.6.0 from a commit on top of master without a
+release-1.6.0 branch, so fetch with nobranch=1.
+
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ .../capnproto/{capnproto_1.5.0.bb => capnproto_1.6.0.bb}      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
  rename meta-oe/recipes-devtools/capnproto/{capnproto_1.5.0.bb => capnproto_1.6.0.bb} (90%)
- delete mode 100644 meta-oe/recipes-devtools/libabigail/libabigail/0001-Link-tools-with-argp-standalone-when-the-C-library-l.patch
- rename meta-oe/recipes-devtools/libabigail/{libabigail_3.0.bb => libabigail_3.1.bb} (76%)
- rename meta-oe/recipes-devtools/perl/{exiftool_13.66.bb => exiftool_13.67.bb} (94%)
- rename meta-oe/recipes-extended/tmux/{tmux_3.8.bb => tmux_3.8a.bb} (90%)
- rename meta-oe/recipes-extended/valkey/{valkey_9.2.1.bb => valkey_9.2.2.bb} (98%)
- rename meta-oe/recipes-graphics/fontforge/{libspiro_20240903.bb => libspiro_20261208.bb} (87%)
- rename meta-oe/recipes-support/mcelog/{mcelog_213.bb => mcelog_214.bb} (96%)
 
+diff --git a/meta-oe/recipes-devtools/capnproto/capnproto_1.5.0.bb b/meta-oe/recipes-devtools/capnproto/capnproto_1.6.0.bb
+similarity index 90%
+rename from meta-oe/recipes-devtools/capnproto/capnproto_1.5.0.bb
+rename to meta-oe/recipes-devtools/capnproto/capnproto_1.6.0.bb
+index 1149913c2b..bbfaf5b9af 100644
+--- a/meta-oe/recipes-devtools/capnproto/capnproto_1.5.0.bb
++++ b/meta-oe/recipes-devtools/capnproto/capnproto_1.6.0.bb
+@@ -5,9 +5,9 @@ SECTION = "console/tools"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://../LICENSE;md5=a05663ae6cca874123bf667a60dca8c9"
+ 
+-SRC_URI = "git://github.com/sandstorm-io/capnproto.git;branch=release-${PV};protocol=https;tag=v${PV} \
++SRC_URI = "git://github.com/sandstorm-io/capnproto.git;nobranch=1;protocol=https;tag=v${PV} \
+            file://0001-Export-binaries-only-for-native-build.patch"
+-SRCREV = "373e61ec89e2359f1c362e9b2eadc552f4779306"
++SRCREV = "32e1cbc716342d1cf8b196e8cb0f3dcb00b9aeb3"
+ 
+ S = "${UNPACKDIR}/${BP}/c++"
+ 
