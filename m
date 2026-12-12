@@ -1,92 +1,106 @@
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.34462.1797079354734348575
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.34608.1797079357332559214
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 12 Dec 2026 04:42:34 -0800
+ Sat, 12 Dec 2026 04:42:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=rC3KP7iu;
- spf=pass (domain: gmail.com, ip: 209.85.215.169, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce150734d53so972037a12.0
-        for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 04:42:34 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=n7rSjkWQ;
+ spf=pass (domain: gmail.com, ip: 209.85.210.176, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8dfbecb6b2eso965386b3a.3
+        for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 04:42:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797079354; x=1797684154; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kiG+S2axnyHAoaZuS2PpLaJdIWdEe79ygL1SrlCMtK0=;
-        b=rC3KP7iuQ4e0JIqeCIdPywHW4SErhnpGMl3ZRPClmg/oxOdpldsS4g7h81cLUn0YTw
-         NH3MOjASmVVe3OTf8/zV/pa1oa14542Z3WpSkjYCQxKk/DmzOn6pnl27wP/PEkv8+DBc
-         Etn9ubgoIE4GilzHcK8yUXglIGq21C6ILgmRdKZ6VIAiTN5NnZ1UzACIGBoSlRML3sLi
-         oCQVhnF8L0OoRBv5S3rJZMMDV9J62MtjbBjQ6ULcPh3PQG4epIV25bV/wFx9ZBiPbUzW
-         4SzAh9RDp7nvnjseXsvpDu0Bkt3XU5DBzYrMyQVUrvP6EjutwN5FNkONnzrxwKx/5t6W
-         lxNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797079354; x=1797684154;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797079356; x=1797684156; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kiG+S2axnyHAoaZuS2PpLaJdIWdEe79ygL1SrlCMtK0=;
-        b=wjU8vutTrwsWaTYl/UfGwc1f/BjHy87hxwG9MgLByvuRfu8BF16MvcWVdVHAtVOIO2
-         1YWcNnC6tYYB6JE8ILhkYmp7wvkpOBcSsmlg7fY6wF1xuwPDp8BPAZbX0XfqdbdMiOtl
-         li5QatHlzUuRR2HZ/O3TWCOt42rBkez7LLCJEQrDj1L4D/p7V86mx2pMrN/3zCj6UrWV
-         2QiQH+ySRgE48QVoYpOvojThX0n8Bq0kXElCSFIrfMFFJQ1RT6xLwR7ZDl7uRKVi80FY
-         mhu/axQVepaGyPuJy44Ej07ZSo+rwiJkfdQilBP4nIR0aA+RZs21hm3NYNagjlq+rI4k
-         3owQ==
-X-Gm-Message-State: AB4q+uHBWcJsGkv99rljSTbKVpllfae14GXxgVqEI9VWiAN5e2R9jADA
-	8+5I4ouVw/RsYMZYoQbmOFFLbS8JiXa2vKYfB1V0BZLxpA0RgXvlr8kimhVKtA==
-X-Gm-Gg: AZFdTZdfm5m+THdYZD6xBZYm4pSS2txECXmjOftwWLntGDks7mpd+13uRNu9hyISVkU
-	BHuVkZmdPXp26G70kbrzUXWtSBovEPU2cuUrchtxYT9WJvivtEtKal6WUL9VjxeexhyBio5uZxW
-	O6KPGPoYQF9cMCY2OK/TdisOkX3izpinM50P+yLweaY7SFVOyyQPuqKPGDZJG0HDMMdLEZM5g9E
-	e2wo+wvr2YwTmIuEOyYgRqIrusuCTjYtcWMrhuXeXLsJf7pSZRpkmqJJoLVW4CKjzJLiFOVWkxm
-	uMV5nQFsjlK79HifduZUTvsU4K7vQ4A0/o9qkmauwgtTwYRxNrR+NKJkN8cmiPQ/47x6O/0dPy7
-	/YJKQBqufz8/j8J7gRAg8S3iA5+g7f630qEo9+ONiQbljTztOQTO0UOTJkQDme8+qydMNziDC6j
-	MDelY6h0WY7+ur7Dn/sK99uVk96Nfbx3K2CI5BTg2xavCyR2RRH1RfKcvVOXYRFmd0trNmBOwtb
-	cGda8t6kwhlE/QtHOYa2IrCvnYigFqTOe5049Z0fsRlUSnw9uFY3zEln2sT92EjI6qAczNUDITW
-	AhgfuHQDjFFYi1SJip7fIFVP5uogahWFgbQ2HyO+VTG8vXO2fESwLwg7ANhAX88n1yuvpHhdrrN
-	1BcU3TS4lHny9OGDmfaFy8Qfc
-X-Received: by 2002:a17:90a:dfcd:b0:3b8:ba8a:f10b with SMTP id 98e67ed59e1d1-3b8e9d2f593mr521611a91.1.1797079354165;
-        Sat, 12 Dec 2026 04:42:34 -0800 (PST)
+        bh=OIRUW3BgAFthq1Lx4yyKS5LLsi0Uic7mZr3Cnc6UTZE=;
+        b=n7rSjkWQl31IFZZ4wvD0MJhAXKhmf0/2Qb9uJ5jlmuQE/PAV6jy4tMkiVzBUFRJ6Zo
+         g4JrRO1J65M8sPbWhkFAUoGBS3WjdK+0V4mq7/TA9dHyB30NmUPaHvjzK4yyUi8utwbJ
+         inWYdC3KQS7/zX5mqjnfTwaYnCJc65M5XWfrfyV9v+CfaH5kjPUzUciAxhJvnadQETnR
+         mF9oDr2l5JkILVjJE/erQNsBy6lqqQpW+lGomMptBLf2TLIf78QMD0c4NR5PEXnkffdo
+         2impHOgUhv3qdSe1UbUxq7UIi7q6YqpM9xzokJe3O/rcTDrFxxm8b9O9f0UKdQ4Ou0x5
+         n6iw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797079356; x=1797684156;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OIRUW3BgAFthq1Lx4yyKS5LLsi0Uic7mZr3Cnc6UTZE=;
+        b=0VLUfRUZ/HjadFWIDD5pXJtQNAIhyBezTQgdI6dLYmb4e3aSPmZq96K/vxts/dEqNt
+         BrJ7g9PTkFoK7dqogU9FV5xJHWxiy6ezxZS+g4hsuoQPlZwgxwYqVF1DBrzNbtNoxskL
+         FzCnovcwShoYuNzuMD8IMFTu4x1KHTjCZUhTXYv4+Nx5VhtJH+xViMDaGOPSERA+wVpE
+         7RKoim3RawUV+4qe2QsYc9qeOnqOXeSrxX9/yIfFQA26SBkRO6IvMZFF4miUaLw3Rxot
+         9kPIpeDDQKlTMbic2OQarvf/ElGvkzIVhDVGJs1xFFOJjWvVZJzEE+fctVix/Vq/+t+n
+         whHw==
+X-Gm-Message-State: AB4q+uGxE1Ql5q+r2QQJf63kYflIV/0RjZl62CBTat2jsaoZUYbBlm9p
+	DLZ2dWyaNYlbTb9QgS2tcbTUEW+rzSR/RTI1pWOQX339Wbq6MB9MBXdFSWGpbw==
+X-Gm-Gg: AZFdTZf6VH7mUOHmAFCT1yUdOjKUieEEW2ajSDhYQKSnEWgQqaAhXIVrD2wa4cqJ0m4
+	wqLESga7RBd8Bi3oTariaqJeRCPVlwhUQa7XzULEwCss7ik/zBb54PSx4wLiWz1C8ZMWDqqnLnw
+	eBvopDEYt87eYgjsHWtF2cN2r/ia1OEyH0OWddqviaKhufH6f3fJCZWwQh9C80NlLjCn72Da8Bb
+	xH4Dn/cOeuNqfxBnlGoOMbj4bFVxGeAfnrzo32/poVvDxASjSOeOjxAyAQn4nk75wM6gKFvU8J3
+	hK8OVQySkp8USTbZ+B4cJ7NNrQaEe1m017K5tIY3QkFneJQkg7e/ogUF3szXNnDUESDd54QJji1
+	pU17ItsggOh33DngN889WhkoBs07tD8134oYV+zNA2bupMW66QRfE6j2xYcFraO84z5pInFeVrd
+	RGzmFrYDr+1jaOdSu1IsgP2ENbDiBJWDiSn+gFtyQ45bayqKy9RmIyLEMMMnVUCxGbjbm/gBM9F
+	ibEeApYoTYJ/YawxGWHcziVHoYPOOJYG4SQ+HaoBLQE8mg+UL0eWOVcJ5yQgLW2Sv7BEqKVdIVN
+	ULE4D6xxorr2+vJNu11iQ4n6w2JxhfP4aQ+TSjYJY96ndETn5qi+Q2DxHm3fFMWm32bN8jNNAsK
+	C5PJbVfn+L9MireaK7heimmTh6exA/L//n6MaOsQUv8qiHQ==
+X-Received: by 2002:a17:90b:2f86:b0:3b4:d00b:d0b3 with SMTP id 98e67ed59e1d1-3b8e06f6f70mr1289940a91.51.1797079356573;
+        Sat, 12 Dec 2026 04:42:36 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.216.252])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea45a3cadesm173051b3a.57.2026.12.12.04.42.31
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea45a3cadesm173051b3a.57.2026.12.12.04.42.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:42:33 -0800 (PST)
+        Sat, 12 Dec 2026 04:42:36 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
 Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-networking][PATCH 1/3] open62541: upgrade 1.5.10 -> 1.5.11
-Date: Sun, 13 Dec 2026 01:42:24 +1300
-Message-ID: <20261212124226.542234-1-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-networking][PATCH 2/3] uftp: upgrade 5.0.4 -> 5.0.5
+Date: Sun, 13 Dec 2026 01:42:25 +1300
+Message-ID: <20261212124226.542234-2-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261212124226.542234-1-ankur.tyagi85@gmail.com>
+References: <20261212124226.542234-1-ankur.tyagi85@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 12:42:44 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134386
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134387
 Content-Type: text/plain; charset="utf-8"
 
 From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
 Changelog:
-https://github.com/open62541/open62541/releases/tag/v1.5.11
+* Identified bug where clients would send an extra byte in a STATUS (reading
+  past allocated memory) when the number of blocks in a section is a multiple
+  of 8 and servers would always expect that extra byte.  For backward
+  compatibility, updated client and proxy to allocate the extra byte and
+  updated server to allow the extra byte to be optional
+* Fixed boundary issues in client disk cache
+* Fixed NAK reading in proxy when a STATUS has an extension
+* Improved filename validation checking
+* Numerous field validation checks on incoming packets added
+  - Includes a missing check on the section field of a FILEINFO which
+    had resulted in a heap out-of-bounds write
+* Fixed several memory leaks
 
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../opcua/{open62541_1.5.10.bb => open62541_1.5.11.bb}          | 2 +-
+ .../recipes-support/uftp/{uftp_5.0.4.bb => uftp_5.0.5.bb}       | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-networking/recipes-protocols/opcua/{open62541_1.5.10.bb => open62541_1.5.11.bb} (98%)
+ rename meta-networking/recipes-support/uftp/{uftp_5.0.4.bb => uftp_5.0.5.bb} (84%)
 
-diff --git a/meta-networking/recipes-protocols/opcua/open62541_1.5.10.bb b/meta-networking/recipes-protocols/opcua/open62541_1.5.11.bb
-similarity index 98%
-rename from meta-networking/recipes-protocols/opcua/open62541_1.5.10.bb
-rename to meta-networking/recipes-protocols/opcua/open62541_1.5.11.bb
-index 8a15454f04..4e78e5b178 100644
---- a/meta-networking/recipes-protocols/opcua/open62541_1.5.10.bb
-+++ b/meta-networking/recipes-protocols/opcua/open62541_1.5.11.bb
-@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "\
- "
+diff --git a/meta-networking/recipes-support/uftp/uftp_5.0.4.bb b/meta-networking/recipes-support/uftp/uftp_5.0.5.bb
+similarity index 84%
+rename from meta-networking/recipes-support/uftp/uftp_5.0.4.bb
+rename to meta-networking/recipes-support/uftp/uftp_5.0.5.bb
+index ef792ce616..5d730daf4c 100644
+--- a/meta-networking/recipes-support/uftp/uftp_5.0.4.bb
++++ b/meta-networking/recipes-support/uftp/uftp_5.0.5.bb
+@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=d32239bcb673463ab874e80d47fae504"
+ UPSTREAM_CHECK_URI = "https://sourceforge.net/projects/uftp-multicast/files/source-tar/"
  
- SRCREV_FORMAT = "opcua_mdnsd_ua-nodeset_mqtt-c"
--SRCREV_opcua = "93c3bdfc9ea4718b503c6cbf57876237addd0f2c"
-+SRCREV_opcua = "0efcedd79fde32de822acac48d1fc38007cea9ea"
- SRCREV_mdnsd = "c1be962b37e4b952625d9b0a873e5ca619b1a35a"
- SRCREV_ua-nodeset = "257db9ad98ee7ba4b67d3500b54bfc9d744a36af"
- SRCREV_mqtt-c = "0f4c34c8cc00b16cfee094745d68b8cdbaecd8e0"
+ SRC_URI = "${SOURCEFORGE_MIRROR}/uftp-multicast/source-tar/uftp-${PV}.tar.gz"
+-SRC_URI[sha256sum] = "50df3f0e59ebd59ed1b9bc8af991a0187df14d928188ff5f62c3d65adcd113ab"
++SRC_URI[sha256sum] = "0f3cd3d7f10ad230ba3335c8a10406bd25bf187abfc519720aecd6c8d5666144"
+ 
+ DEPENDS = "openssl"
+ 
