@@ -1,101 +1,83 @@
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.32493.1797073468617453333
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.32566.1797073462760049965
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 12 Dec 2026 03:04:28 -0800
+ Sat, 12 Dec 2026 03:04:22 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=TNVLHzlM;
- spf=pass (domain: gmail.com, ip: 74.125.82.175, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-389abda70cbso2229446eec.0
-        for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 03:04:28 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=MogPaiNH;
+ spf=pass (domain: gmail.com, ip: 74.125.82.44, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-15ea896ddc8so2444926c88.0
+        for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 03:04:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797073468; x=1797678268; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=duLInk8zn2kaCANjUNDiZA4IuvKjvMz23SG3++bGsSs=;
-        b=TNVLHzlMx12l2PboW7NUbGq8LFFUiwcDVGsRvkj+aivvvtWGY5mnvxIZsQxcu504yL
-         HZLRwRd2zpcRYGDzK0KC1FbKALrVrqmFuskMC9zBnz+e3k9D2YOakIdpSvxLWkDEdgBG
-         zyTDSz3Pa4iBmoB4YwKSPgRioRh3UZUmWD5Q2HLQp9V9AqTMoVpdCiDW+OyaWNH8h37T
-         O1wnV/8p8NfMW1o84uBxhfOtTCn6Jkh1LxRp3fXDXieocCXofUI8q4xDxca28DxxzffG
-         JlUS8ma2iTd5steJGwB+2QimtpqP6dVjiKA7HJzZz1TjDwZYWnWFfV78GsPQbHQ6MI4u
-         yY2w==
+        d=gmail.com; s=20260707; t=1797073462; x=1797678262; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yk8Z09CmF7i/hAPr4Tgfz/pAakTYvr4TNWa0+TxzXMc=;
+        b=MogPaiNHacYer/dyKJk1CDBS3ldAkIaMgnJYqEp9Vm0Jp4W2pYCHmmqAvtoBqXb5I5
+         irZE3QSb+ZVJ9cjrJsn3X6RxBeVQEemuQZUjxmvNk8j8yeTuK6Dl6G5F6JEJ6mcLi5ag
+         VOAKaJY0G+Zy0P7dKx0B2veGCiSxFH+0irrX49SrOOgnm6bTAXWc5zlvcsIltYxLEc3g
+         qos/5hVg+kZMxZ1CIq/aspetI28yrN0py7ZKsImpYweNaOHb6PkMis4C1BRJ4N8UMF85
+         VCHGLo/fjlPfZcNK0pIi0itiKBVmmUKQBl5r4CSRngC2pLH7n4O79RqQachcau67+6AV
+         AXfQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797073468; x=1797678268;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=duLInk8zn2kaCANjUNDiZA4IuvKjvMz23SG3++bGsSs=;
-        b=AHo4t1rklgC8GmuCcDU5AZjO0cHWtlPSAU3q5aht+AHE0BVpsq1XJ5QB8+odn9D02R
-         RN9TeR/XMByoX5UUYQfw6S632KJtzeVaqEBLtCDYzp1BAUOmtWlw6R7h1SdHy+jCKziz
-         5/a4JuNZT2L392qpGIvfgQNSfsnwyUL8EIbqotB0Aik+irTsA5mhUfIQUTDtPdSaKJzD
-         NEvRQk3A/B1ab+58v+C5oRscYqdSdm0chGGWurfdCFVQ52FiU3UcOXiujwt05w4TayWI
-         zhW+0WOeODZZXtny+82vCUbALcbPiOdSwquuQHDM+zF1ZjSPKCz2jHNn03lvcY9lj8sL
-         j9jg==
-X-Gm-Message-State: AB4q+uGfIeHYzf1iZl8ekMo1ThGyWbQPiIsOdTtHxy1ySsID0L5EtZ+H
-	0ZhlACzKnsJdFeBik0aIu5NoAyqIabu+NeutZE9gS38PqI033M8HFjIoiAvy1j72Vgg=
-X-Gm-Gg: AZFdTZfTAiFeqggTkVD9WVFCRPcLl8PkgFqgYN+GgrEXfWWVb09+YfxT3uHXOZb+PE1
-	l6aopxAkOlQ+zKD7RDwshtKgEyikVLZjyVp/m07SxGDO366H46OUxNktFygwqORxyED6OPAt5jg
-	lGgxEfdcdYx8DTOLeYp58BbEBS13sDQq8DI83+urtz7w7CUKED+X0KejsLnkNihQFtnxtu1EbcV
-	WSXiNUaWSrj/WZKNvVB18Afyva+JeVYgT2fIw6AH6rmMeo26oezCc/YmDSLvrzzWV9p03bRfuJx
-	f56qzrBfgQxJ/XgPP1ZVWC5TMXpJek19pW+XNYxgaMRe5+6P0YgWfkKpxXZCWe+fcbztJ/PqYHk
-	U+NWtXE5QNe6iKRlb7yDnQ+6Ziqbd8nVvGNI39ExMGY5/cQ8zrWaAeGgc076dALGa2U9uZxwEkZ
-	F+v+SBQbjdirx5UJj6aS8oYO8E6UZBa9i79rN9Xo7rOVwO9GvmMp6jWX/hueeQN6u3/VGBBdPPt
-	LQ6x8yze8Ymsq4mWxJ8sAXs3+4qlSGxrZHy9UNNuPgyEP2XS+NozR4BEZz3YFJq1dUiA/YQX2mc
-	2PYimWSMZLrxohvwddPtHXcdBciD6iJqib4ytxS/a/nFOSelkUUPS6ZF7GNMVq+FSCKXO2XxvhI
-	VCFIoA9/5Z2+XqsxLKdZh3ZIbXG/4wjph+BmizfsjFpx8iSOTU1lLGJ5V6EgZXlZH6wRdqcrmrB
-	4w/rnIeolggjJlOU9f7uIk7HBAGAvEmko9tONSJvgeqWC2S2jlhgPvJIfDxL9CTlSoFPg7IYhxJ
-	gfbxg5Asg5UuE8UBYO0GBdGlo9nGO73jZO86FffIn1aFLllklpi9CyICAt31pVTlmiw0yLAdx8T
-	jtaf6C2CJqlNDwOo9bwAlf5XNQ==
-X-Received: by 2002:a05:7301:9c95:b0:36a:1f4f:3e9 with SMTP id 5a478bee46e88-389f63d0b0dmr1669065eec.20.1797073467995;
-        Sat, 12 Dec 2026 03:04:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797073462; x=1797678262;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yk8Z09CmF7i/hAPr4Tgfz/pAakTYvr4TNWa0+TxzXMc=;
+        b=YzQCOAwFd9FEkJoRdtnHu68q7/cGxOJPQd9a1E3ewW4FTQBvCIWpM2RvtMIdgJj/kc
+         2RcSG2X87C69vBI/u8r1uEwT3Oj1QYl2K0k7+exyJQahOtHFiqLRVskS8gOnZcvNxucI
+         jeo9HwOaJm8e+lBR6XjlSCVNDzrfEXuRxVu0qEtf0arpWbHXzEx/rmLNixa4Vgv6Qzof
+         2dArEQ+qDc+ggaW//errYC0OrpHZVd/iISG3MIwBhOJkBTWz1OFFap8Lbk9+Df/HpPNm
+         XPb7obhzjfC1/vhC8EAeFJXlHEGCi4+k4tt/Kets6HsxGlDEKtcFwiWM9Om38usDsuc6
+         mpcQ==
+X-Gm-Message-State: AB4q+uF1uNcTmTat5RN3TRZh/KmhGDDhBX2S71+O1TU9oTZAqc0wWCe1
+	uakto1w8OCzj7vQQvHBEnWlg4LrAZjMd9tDkaRzqvVbg+Sf2olD0BOIDQeqmr8QsKNI=
+X-Gm-Gg: AZFdTZcfUI1xKqL71ohLf4eMtQvIZdXOByuaWCEinj0BOwmJmSADOMtZXFuyupr29ew
+	n0qZoWQgI6Blm0QunDTs0HFgGPWVOOlj8/jKQeYKwEvUDvXVu0fLz5JMFXThS0veAVBJAOrhfK4
+	FK6xcKe4LZHQmCZJH2IT8PT6W1gnucljj//4Kqmc1Uuf3iBgKANqJV22ZFY+Hrw5hQRFNJvOMKc
+	xK2SErc92eenshjoRei3ySaR6ngzjbidH9+SDKG56g72a7hLSrXbzTMnXnfjs+Ory0yqSoa9FFO
+	3JJYPBdKPw0nqxGWXVWXO+FuL+qgXaWVY1RzDteJnCAFxQKUGp0iwbOX4fUf94mbskGaTVmzn1L
+	PR1nG3D8IL23rnjfiGZYU2AGQm4LJpKbW7BAZMiBFuIApTk62AFORYJ0fJlrwtdirfhDfkueDB1
+	y1HIhek8GA/WCAxE7wfYcMwKsekR7Ag63cj2fP+VHEDH5v1gxYRtRw3f4Zwy6d9yPIVGLXjhU3d
+	D7h1IkK13bDsR4QnNZmU9FLAQUGu4Vax/BBu5KKCVg7PqFI4f8g0b3ooFvUggrvqRiJxhshuh0q
+	R3YeRnasHIe2blMbVoyLdQsrXMZuVq3nebOFQIT6WB07q4Rck/3TafW9cvk0+urp20P7YOUBFeh
+	aWRXhD3Zoo4ulU6BrmXxzdhEb4/Ae9ZJ+8wCkQL1O2AaE8OMHZRMjZk5AZ81oE5f35FIuDo3WT+
+	GLMbsso1jSes3m9ocepu14o3+j8qcPe9iq1B86NY+wu+zcsvs+uzscyCPnyXEwTlTT5rFwjnPv7
+	Xj8W7PmlU6y1nacS+rkeRsERQJieOfuXNBkoKVxDhNkQp/iKnLvJR8ipKfTCoaTswu/I64Oq15O
+	TW2/MrE3Q9XmHys2DNA+CJeXWw==
+X-Received: by 2002:a05:7300:2326:b0:386:c4bd:7ff0 with SMTP id 5a478bee46e88-389fc921440mr596259eec.13.1797073461964;
+        Sat, 12 Dec 2026 03:04:21 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770bd70sm5814397eec.24.2026.12.12.03.04.27
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76daffdsm7474970eec.19.2026.12.12.03.04.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 03:04:27 -0800 (PST)
+        Sat, 12 Dec 2026 03:04:21 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 2/5] exiftool: Upgrade 13.67 -> 13.68
-Date: Sat, 12 Dec 2026 03:04:21 -0800
-Message-ID: <20261212110424.3650877-3-khem.raj@oss.qualcomm.com>
+Subject: [meta-multimedia][PATCH 0/2] meta-multimedia: Upgrade libmpdclient and mpd
+Date: Sat, 12 Dec 2026 03:04:17 -0800
+Message-ID: <20261212110419.3650853-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212110424.3650877-1-khem.raj@oss.qualcomm.com>
-References: <20261212110424.3650877-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 11:04:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134361
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 11:04:30 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134356
 Content-Type: text/plain; charset="utf-8"
 
-Production release with a security update:
+Bug fix releases: libmpdclient 2.28 (song/status parsing fixes) and
+mpd 0.25.2 (queue, fingerprint and sticker fixes, stricter argument
+validation).
 
-- add the ability to write Hasselblad 3FR files and XMP-dcterms:Provenance
-- decode Photoshop Annotations
-- fix breaking the HDR image shown by Safari when adding EXIF/XMP to an HDR
-  AVIF image
+Khem Raj (2):
+  libmpdclient: Upgrade 2.27 -> 2.28
+  mpd: Upgrade 0.25.1 -> 0.25.2
 
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- .../perl/{exiftool_13.67.bb => exiftool_13.68.bb}               | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-devtools/perl/{exiftool_13.67.bb => exiftool_13.68.bb} (94%)
+ .../musicpd/{libmpdclient_2.27.bb => libmpdclient_2.28.bb}      | 2 +-
+ .../recipes-multimedia/musicpd/{mpd_0.25.1.bb => mpd_0.25.2.bb} | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+ rename meta-multimedia/recipes-multimedia/musicpd/{libmpdclient_2.27.bb => libmpdclient_2.28.bb} (91%)
+ rename meta-multimedia/recipes-multimedia/musicpd/{mpd_0.25.1.bb => mpd_0.25.2.bb} (98%)
 
-diff --git a/meta-oe/recipes-devtools/perl/exiftool_13.67.bb b/meta-oe/recipes-devtools/perl/exiftool_13.68.bb
-similarity index 94%
-rename from meta-oe/recipes-devtools/perl/exiftool_13.67.bb
-rename to meta-oe/recipes-devtools/perl/exiftool_13.68.bb
-index 07d3604256..d590f948af 100644
---- a/meta-oe/recipes-devtools/perl/exiftool_13.67.bb
-+++ b/meta-oe/recipes-devtools/perl/exiftool_13.68.bb
-@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://perl-Image-ExifTool.spec;beginline=5;endline=5;md5=ff
- 
- inherit cpan
- 
--SRCREV = "7bc31d0e8fd8054cc1879d037b0a6703d29c4711"
-+SRCREV = "a0eb57a5eb9f043bd67530fec6efece88931bb64"
- SRC_URI = "git://github.com/exiftool/exiftool;protocol=https;branch=master;tag=${PV}"
- 
- RDEPENDS:${PN} = " \
