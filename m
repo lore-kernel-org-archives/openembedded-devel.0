@@ -1,95 +1,101 @@
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.29868.1797057944733178990
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.32493.1797073468617453333
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 11 Dec 2026 22:45:44 -0800
+ Sat, 12 Dec 2026 03:04:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=knTfW/2W;
- spf=pass (domain: gmail.com, ip: 209.85.216.48, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso808020a91.1
-        for <openembedded-devel@lists.openembedded.org>; Fri, 11 Dec 2026 22:45:44 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=TNVLHzlM;
+ spf=pass (domain: gmail.com, ip: 74.125.82.175, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-389abda70cbso2229446eec.0
+        for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 03:04:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797057944; x=1797662744; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797073468; x=1797678268; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TMQpBFHr7M6zMxFy60JBfSvj7m/UyQL2aJ9ERNqONJQ=;
-        b=knTfW/2Wa0MKpii7DriL37YZ8b45ocbttwvGEL8mZSIuMmHdRUTcW7OBWTTkh6hL5R
-         AON7FldaDT+fmKr0uofLI4CBvOplw8Eld7zL/X4MQZuKg2Gj7ZNcPum4KciNPaedjKgB
-         0RL/sCCnXzizwv1khhixRhuzjiC0BWRjBSbPiZpVoe68VO1Rud6NjGNLZMuOyx5/nR6M
-         49nPhI20FU1kU+C9sI5minLOSx74NwkPHWJxW3J5Y1pQlaEVuySpYPymUyurO6PNZpTR
-         tCvQU5m50ZcF4wKqI+F2rQqdNcGY2+/BeKxCps8JDQGopKflN+q79E9XqPwKys41FGub
-         x5IA==
+        bh=duLInk8zn2kaCANjUNDiZA4IuvKjvMz23SG3++bGsSs=;
+        b=TNVLHzlMx12l2PboW7NUbGq8LFFUiwcDVGsRvkj+aivvvtWGY5mnvxIZsQxcu504yL
+         HZLRwRd2zpcRYGDzK0KC1FbKALrVrqmFuskMC9zBnz+e3k9D2YOakIdpSvxLWkDEdgBG
+         zyTDSz3Pa4iBmoB4YwKSPgRioRh3UZUmWD5Q2HLQp9V9AqTMoVpdCiDW+OyaWNH8h37T
+         O1wnV/8p8NfMW1o84uBxhfOtTCn6Jkh1LxRp3fXDXieocCXofUI8q4xDxca28DxxzffG
+         JlUS8ma2iTd5steJGwB+2QimtpqP6dVjiKA7HJzZz1TjDwZYWnWFfV78GsPQbHQ6MI4u
+         yY2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797057944; x=1797662744;
+        d=1e100.net; s=20260707; t=1797073468; x=1797678268;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TMQpBFHr7M6zMxFy60JBfSvj7m/UyQL2aJ9ERNqONJQ=;
-        b=KHDFOUKPxxpw8ENRye2iE8fP45R44JyL5FZcXTVaj0704JOyJ1kY/lyCPPogjESm/3
-         WwP47cWDILv1ynFLTuQbpybQrf4cpa8UYoTvYD83c0jwJaLGeaYmexn48J8dbQLdbS98
-         m/SUYQNnvGln9Sggaj3VZZl4dUpMQimkeyCNb/bfXotihQTbV9wjW8eLzkqk8OOW3FBE
-         aO4mFOmtO09meIWBzQI3kqrxY+irXbQPFo6by9UGkC+t6Q9hwMRN1/0rX96vGoH3dyPm
-         Ba/NmIHwbh4QRzLSgK6GROrvoipSoa0ZelEtNN5zKCPLtIH+McSOwfZ1bYZ9olVZpvuc
-         9Zlw==
-X-Gm-Message-State: AB4q+uE4UqNsUQM3+rHkgalnvzKzi0bvdOstYS0RIFRybdCrU/1Yss0w
-	AgLWn8utrLnkPthZahuZR3O8cLOoFmBShc+byikBz7eMK0d1eLK8D/Z0t+SnbQ==
-X-Gm-Gg: AZFdTZeRNRVEEIxQHRoFnDD5LedFhrDAXMACO1lcmRfBoUwk8cCsaVF9K9T/L77FqXL
-	9pz3ajgg04ubZTmVu+THHriPT0mJRLqmB0x0DBQczm4ClZKAfRu3YE7v5lXBGU2i5+/9mIaT5eF
-	S25TLKaQCUKo2EzGZhAcyYYb4FJ2S+eeG93SZ2ym15Zp+2hDxaHs169cPvZr59vrC+IZWJEBOI/
-	ffmRM7nRAKMrYaXsjk4WvSxIHXU7uhQQ2kAnhBVbrNdQAP8GTPzRdqotS+TsEjLkiW5CWMg/Fl5
-	ubVq6qN1Cby8Q5Ukio6R24ggJlzkQzVWMHTg7wwGJlX4kApUrt/54ASFIeoxJlJzWj+UZ9C1Z+9
-	CTpV2F+72/7IZOZ5uhLhD2+2fTtn2tQyb92mNqwP4+PZXEWu2PvSpooUWE0B16y0u/Wm2jljwNs
-	pAFkCFGkuIuVe9DKG0M10QnFJt2jecLDovxBpgNoOJuJspwcwypyRXdsBebtekf3RoUULHfYzkg
-	/oCI//sbUe8jf6dXcsU0g2zgL5eeVTX2gCy0l2DF/aurHk68/PfRrts0JWhDkgSuTcR3B8/Xswy
-	ML4J4HRARWdXjnGm8jc+2MZn32u2mZUWqJHIeZPXAIWsDgT5SFMxj7by+xwpc6p4BSPkoNTP/aQ
-	o3zGx1EGfctHiS6O0CHEKYrWu
-X-Received: by 2002:a17:90b:51c1:b0:3b0:e388:d9c9 with SMTP id 98e67ed59e1d1-3b8dd739fdemr680808a91.12.1797057944093;
-        Fri, 11 Dec 2026 22:45:44 -0800 (PST)
-Return-Path: <ankur.tyagi85@gmail.com>
-Received: from NVAPF55DW0D-IPD.. ([147.161.216.252])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8d710a0f4sm3413936a91.11.2026.12.11.22.45.42
+        bh=duLInk8zn2kaCANjUNDiZA4IuvKjvMz23SG3++bGsSs=;
+        b=AHo4t1rklgC8GmuCcDU5AZjO0cHWtlPSAU3q5aht+AHE0BVpsq1XJ5QB8+odn9D02R
+         RN9TeR/XMByoX5UUYQfw6S632KJtzeVaqEBLtCDYzp1BAUOmtWlw6R7h1SdHy+jCKziz
+         5/a4JuNZT2L392qpGIvfgQNSfsnwyUL8EIbqotB0Aik+irTsA5mhUfIQUTDtPdSaKJzD
+         NEvRQk3A/B1ab+58v+C5oRscYqdSdm0chGGWurfdCFVQ52FiU3UcOXiujwt05w4TayWI
+         zhW+0WOeODZZXtny+82vCUbALcbPiOdSwquuQHDM+zF1ZjSPKCz2jHNn03lvcY9lj8sL
+         j9jg==
+X-Gm-Message-State: AB4q+uGfIeHYzf1iZl8ekMo1ThGyWbQPiIsOdTtHxy1ySsID0L5EtZ+H
+	0ZhlACzKnsJdFeBik0aIu5NoAyqIabu+NeutZE9gS38PqI033M8HFjIoiAvy1j72Vgg=
+X-Gm-Gg: AZFdTZfTAiFeqggTkVD9WVFCRPcLl8PkgFqgYN+GgrEXfWWVb09+YfxT3uHXOZb+PE1
+	l6aopxAkOlQ+zKD7RDwshtKgEyikVLZjyVp/m07SxGDO366H46OUxNktFygwqORxyED6OPAt5jg
+	lGgxEfdcdYx8DTOLeYp58BbEBS13sDQq8DI83+urtz7w7CUKED+X0KejsLnkNihQFtnxtu1EbcV
+	WSXiNUaWSrj/WZKNvVB18Afyva+JeVYgT2fIw6AH6rmMeo26oezCc/YmDSLvrzzWV9p03bRfuJx
+	f56qzrBfgQxJ/XgPP1ZVWC5TMXpJek19pW+XNYxgaMRe5+6P0YgWfkKpxXZCWe+fcbztJ/PqYHk
+	U+NWtXE5QNe6iKRlb7yDnQ+6Ziqbd8nVvGNI39ExMGY5/cQ8zrWaAeGgc076dALGa2U9uZxwEkZ
+	F+v+SBQbjdirx5UJj6aS8oYO8E6UZBa9i79rN9Xo7rOVwO9GvmMp6jWX/hueeQN6u3/VGBBdPPt
+	LQ6x8yze8Ymsq4mWxJ8sAXs3+4qlSGxrZHy9UNNuPgyEP2XS+NozR4BEZz3YFJq1dUiA/YQX2mc
+	2PYimWSMZLrxohvwddPtHXcdBciD6iJqib4ytxS/a/nFOSelkUUPS6ZF7GNMVq+FSCKXO2XxvhI
+	VCFIoA9/5Z2+XqsxLKdZh3ZIbXG/4wjph+BmizfsjFpx8iSOTU1lLGJ5V6EgZXlZH6wRdqcrmrB
+	4w/rnIeolggjJlOU9f7uIk7HBAGAvEmko9tONSJvgeqWC2S2jlhgPvJIfDxL9CTlSoFPg7IYhxJ
+	gfbxg5Asg5UuE8UBYO0GBdGlo9nGO73jZO86FffIn1aFLllklpi9CyICAt31pVTlmiw0yLAdx8T
+	jtaf6C2CJqlNDwOo9bwAlf5XNQ==
+X-Received: by 2002:a05:7301:9c95:b0:36a:1f4f:3e9 with SMTP id 5a478bee46e88-389f63d0b0dmr1669065eec.20.1797073467995;
+        Sat, 12 Dec 2026 03:04:27 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770bd70sm5814397eec.24.2026.12.12.03.04.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 22:45:43 -0800 (PST)
-From: ankur.tyagi85@gmail.com
+        Sat, 12 Dec 2026 03:04:27 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-python][PATCH 6/6] python3-pandas: upgrade 3.1.1 -> 3.1.2
-Date: Sat, 12 Dec 2026 19:45:19 +1300
-Message-ID: <20261212064519.2037385-6-ankur.tyagi85@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212064519.2037385-1-ankur.tyagi85@gmail.com>
-References: <20261212064519.2037385-1-ankur.tyagi85@gmail.com>
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 2/5] exiftool: Upgrade 13.67 -> 13.68
+Date: Sat, 12 Dec 2026 03:04:21 -0800
+Message-ID: <20261212110424.3650877-3-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261212110424.3650877-1-khem.raj@oss.qualcomm.com>
+References: <20261212110424.3650877-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 06:45:53 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134355
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 11:04:29 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134361
 Content-Type: text/plain; charset="utf-8"
 
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+Production release with a security update:
 
-Changelog:
-https://github.com/pandas-dev/pandas/blob/v3.1.2/doc/source/whatsnew/v3.1.2.rst
+- add the ability to write Hasselblad 3FR files and XMP-dcterms:Provenance
+- decode Photoshop Annotations
+- fix breaking the HDR image shown by Safari when adding EXIF/XMP to an HDR
+  AVIF image
 
-Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../python/{python3-pandas_3.1.1.bb => python3-pandas_3.1.2.bb} | 2 +-
+ .../perl/{exiftool_13.67.bb => exiftool_13.68.bb}               | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-pandas_3.1.1.bb => python3-pandas_3.1.2.bb} (94%)
+ rename meta-oe/recipes-devtools/perl/{exiftool_13.67.bb => exiftool_13.68.bb} (94%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-pandas_3.1.1.bb b/meta-python/recipes-devtools/python/python3-pandas_3.1.2.bb
+diff --git a/meta-oe/recipes-devtools/perl/exiftool_13.67.bb b/meta-oe/recipes-devtools/perl/exiftool_13.68.bb
 similarity index 94%
-rename from meta-python/recipes-devtools/python/python3-pandas_3.1.1.bb
-rename to meta-python/recipes-devtools/python/python3-pandas_3.1.2.bb
-index b4d1b2e8d2..b4f3a2e289 100644
---- a/meta-python/recipes-devtools/python/python3-pandas_3.1.1.bb
-+++ b/meta-python/recipes-devtools/python/python3-pandas_3.1.2.bb
-@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=e98642e1210ade884e5254ab18d55b7d"
+rename from meta-oe/recipes-devtools/perl/exiftool_13.67.bb
+rename to meta-oe/recipes-devtools/perl/exiftool_13.68.bb
+index 07d3604256..d590f948af 100644
+--- a/meta-oe/recipes-devtools/perl/exiftool_13.67.bb
++++ b/meta-oe/recipes-devtools/perl/exiftool_13.68.bb
+@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://perl-Image-ExifTool.spec;beginline=5;endline=5;md5=ff
  
- SRC_URI:append:class-target = " file://0001-BLD-add-option-to-specify-numpy-header-location.patch "
+ inherit cpan
  
--SRC_URI[sha256sum] = "05fed3e3b7c99b226f160e29d7d6cb7ef39638c758cbfe42b3f24ba34f04b859"
-+SRC_URI[sha256sum] = "66c6613dbc2b5e47c1e716d8b74e78849e19ec8ef61b60d4752e725bf61e758b"
+-SRCREV = "7bc31d0e8fd8054cc1879d037b0a6703d29c4711"
++SRCREV = "a0eb57a5eb9f043bd67530fec6efece88931bb64"
+ SRC_URI = "git://github.com/exiftool/exiftool;protocol=https;branch=master;tag=${PV}"
  
- CVE_PRODUCT = "pandas"
- 
+ RDEPENDS:${PN} = " \
