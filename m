@@ -1,93 +1,126 @@
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.39842.1797098364086778272
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.39844.1797098372402393075
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 12 Dec 2026 09:59:24 -0800
+ Sat, 12 Dec 2026 09:59:32 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=rd1iRBoe;
- spf=pass (domain: gmail.com, ip: 209.85.215.172, mailfrom: bbnpreetsingh@gmail.com)
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce14f644f55so824927a12.3
-        for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 09:59:24 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=bMb7oyLW;
+ spf=pass (domain: gmail.com, ip: 209.85.215.176, mailfrom: bbnpreetsingh@gmail.com)
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so969868a12.1
+        for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 09:59:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797098363; x=1797703163; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797098372; x=1797703172; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vg+r5+t9y4EL5Bl6C4AK+tZjp72lAp30+bwT4V33x/8=;
-        b=rd1iRBoeouGCDe+veBBZTd0L0E4mHb61+5P9ddqLEIMqiYn8SFwavgUzZFLNkADHlr
-         xxwEzgIjEG+uzQOUrb0NVvu0qrx9Qksr8EpkSF8kXzhc2o2wDiAf+FMMJV/kknFVUZkP
-         MuXvzLoDsx+3lWPEOERjq++ZaVq+ejHm+7fIocyR/yYC/EKaX5RwllTXCUO2RJfQf7kP
-         JJlwt9KZzNSysRFOm/8HObVjEnKoqMT3MN6j0EU7A5TNIzkfnU7rl9LnAkUzpfe4daf/
-         G1xDFKWbuS9Xf0vSmIyhGm1de0cSemgg2hjOoIyN/GWS3pgQD+fs3nifob3rcOuqtfWw
-         0kUQ==
+        bh=L4+9ur/Ik40NSUzBaeijkc98ZehNNkCByqMPQ+yufC4=;
+        b=bMb7oyLWFOJ6cP830p9UWMUma5z00AmQ3WNvc1FM+R9nB/cFXImw7risr2igiR/Su8
+         9XvSAoR4NlX++Bc7T4jdw2EkuyMUfccZk1JBk4TMg6sqIFfMUlhVVSw+TQ3xoGh+L5wl
+         KdUzMu6Mg5nT+f6ezFtrSYifaOQOE7VSO99M7eH69D3PYY0dQQZhNN1H94Dts4lLD5pQ
+         l7PedNAwu38E0uAugdn3UYLiHP+2ovf/DIabKNtbvx9eY7X+3XIp8kfshMIyGK8kQJjR
+         Ca3E1NpjKKmae128jhAaKUkuMBoq95JMPozgTj+K4KG6H9qzqYrSoi138bMrBCA+fD43
+         8f2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797098363; x=1797703163;
+        d=1e100.net; s=20260707; t=1797098372; x=1797703172;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vg+r5+t9y4EL5Bl6C4AK+tZjp72lAp30+bwT4V33x/8=;
-        b=Hetfm7pHW5hmAuBaaoVbPrj+i7lbdAShCuhb7MtReT0hiydcoFHKrvZzow6szczCkp
-         8EUgUho1AFTgQXjNfS3Cf3XKbeE6IGVpmBcu42ztZCJUlhVkdKLrLY7Ztm6kxHnwtsEF
-         vP1bSeOU70S47ihUDFueZ2oz4zA2zQQcqswXAhXbIhuMTfIx8vzne/W4e8mfPeQczBHk
-         fvYoYijtGwuMYFz+r7sKbNhUcrxubjqrBeAmIPGUVCxwdXM0H3OpfIFYJZROQbUCirfc
-         JUk2Z3/y8XeXmbqjQh1DnniBf3mDWTRTrN4k32EDDcMb9XljCU5zisHoypGHYRrE0wQn
-         8uXA==
-X-Gm-Message-State: APuU4Z+FbWrM2Dwr7vcbOwLgvUPmb48Ql6UyyuCsSymfG7HNaLHzrKKM
-	lNXvfgkm0/c+joAOKlpD2W8ZRLK0EqQgfWuMlDU9L+o/Ii2l2wd6ei9ulQBI2OrI
-X-Gm-Gg: AZFdTZcMxmXtJJYYyWAJvy1N6lww01gIWUGCfH07jYpr8i3Ub91Me/M/beAgcrWer+b
-	HbWMlYGlFO2ozu2qj43cl+e2SElZCvzSfy4chGqpCaQ9AKDS3TKjdwK0AnabJ7Na9tSOwsjDNqQ
-	hBtVaZNtjnOAWk+L0Zuy3u+RUUzqPWK+hsF2lRU/rkv5mYq1EkoJkv+X2B0lKVP4ASQzHUmAVzj
-	Frpoxm2kDXUMdtRsZ14Lo1t7p28/ouz5VIJFalRXtW85CUu4GU0MVARWIpmJNF+XxtDDWs9CAvF
-	OAlMV2h7n/GHnQDDTQWlJ5Vfc4QuGqt9tOS5jtI6EqNrm75GOaHC3Z8+JZSgib1HOwukqJrRSkT
-	EJxG9LueXdfNupwtpfaJog0rd1tThI+Xa52upguLVvolqJ/+DYCV//3QHP6Bwv9ntlCQjjF9Kek
-	i3TnuboTCf/QieKRA0NIJlRbMMZMarYvcegjf8A8T3rimJpe9s1E1qA/ArYJbI1zMVEP169XQdW
-	mskGs9Jatbi452/UijDDBJdN/zCFyRy76tfR1N3Yiv4IysombW2uLvqvqxKG0zV1lYe5SXIKT+O
-	2cazDVQai9/vVou1S18Q/sxz9WAufKQCOCEOiDKjdsOilKIYEZWO1fhZeml2APRB
-X-Received: by 2002:a05:6300:218b:b0:414:a693:414f with SMTP id adf61e73a8af0-423428f7dffmr1286054637.72.1797098363300;
-        Sat, 12 Dec 2026 09:59:23 -0800 (PST)
+        bh=L4+9ur/Ik40NSUzBaeijkc98ZehNNkCByqMPQ+yufC4=;
+        b=RghBSzb9TJJ29TaPB0+QHI7aSCpiU/v6rCbzsNqIjhucR5AUsALh0gQpMBCkDbrExJ
+         WyESeRnADx+danpKHWxqzIKGL5wtOzk0CyX5CvZzpQg6TAehFC1xr++eJKYYdwLAWUcX
+         lLLXhiLt+uORno5LxlcuaFUhi8Xd4/okP0kOHVRixypH4eah+Ei1qzk/KuxHRryUz3pu
+         GsejGAm544wBfi4flbhvN53l9Oe4hyY0L2C+pwniFGrpMIdOEXNxYSgPnSbhyOth2O5O
+         v4v+ucwUd9YsSipN2aVCl0MjJ6coOCDJq4BosG/JWdMqqthIVZFOFs0fdQfoVtUfM7xF
+         7DCw==
+X-Gm-Message-State: APuU4Z/hABszFlB/J4aO8uQwLs/D7gAeusEh9DpRR842xTN5+fqOGG/a
+	Zb3JwnxrX42xdCYFkYcjxkVCB6tiBraBy/rV2a36WUNLw7GKprpTBnDZwNCAgwnf
+X-Gm-Gg: AZFdTZelZatN0zqFJW/g8ceFRV0iHbD8UKRYKcwBv9dk5KpLzJ4nMVomKxCaWp/ofGy
+	p0/AfbLWPiXdLmppjz6DiNWnpOZTY4Dj8JIwfkvw4WahUKiviGRh9nSTWnzYHxHqBW1L+cLg9hI
+	qAgz/50IHUYk+aTX5B/CwFlY5CiR/PhTHiocV2P6hvtcDPua6I0zumPjnPLxH8/OOnLHnJQCvt8
+	tDnyCnYrAaR+w8U31of+6eSwv3db15WSeZCcVSYLOBOsSGZ/cu8y0MI+A7kNXLK6RoT4fwyxlfV
+	IdgAwA1omlbJQwiWHndq4rLGdqYIGsvJu1iOoPFyVTnN+QqJ1wJUQ7eyLOdqbgRW9IXLSZaI8Lo
+	GXz61G6eTn6/CeUwJTAaLv3q3/lViAQij+y2wW5VYlbHvF0OfN+PDDAZSnW8wEzn6Sw0u/ODbUs
+	FLokVXOEeMMNKgBzy+McCli0lS9XSPAwStBGn0qS2PDq7baXwOOlKlPGw0gMpt3X5/AkHWUWkA2
+	btuUlNyCwjYXMGObvhtGj2MgssPqjsBHGQgW7/R3PHTUYiBtoQKTKG3np9n5c0WoPoScsqxWkwc
+	9C5zKx5P9D1Wivzmq6KxsZkZNb9Lj1/MZBmfiRmaVIkpIxwLYNtagxtwUouEoXF1
+X-Received: by 2002:a05:6a20:a113:b0:41c:1f8a:f228 with SMTP id adf61e73a8af0-42342217114mr1357333637.62.1797098371692;
+        Sat, 12 Dec 2026 09:59:31 -0800 (PST)
 Return-Path: <bbnpreetsingh@gmail.com>
 Received: from localhost.localdomain ([108.180.159.198])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195b141e4sm3775072a12.0.2026.12.12.09.59.22
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c5b8casm3739521a12.8.2026.12.12.09.59.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 09:59:23 -0800 (PST)
+        Sat, 12 Dec 2026 09:59:31 -0800 (PST)
 From: Babanpreet Singh <bbnpreetsingh@gmail.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <raj.khem@gmail.com>,
 	Babanpreet Singh <bbnpreetsingh@gmail.com>
-Subject: [meta-oe][PATCH] whisper-cpp: add ffmpeg PACKAGECONFIG
-Date: Sat, 12 Dec 2026 17:59:22 +0000
-Message-ID: <20261212175922.7-1-bbnpreetsingh@gmail.com>
+Subject: [meta-oe][PATCH] llama-cpp: add recipe
+Date: Sat, 12 Dec 2026 17:59:30 +0000
+Message-ID: <20261212175930.7-1-bbnpreetsingh@gmail.com>
 X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 17:59:28 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134389
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 17:59:38 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134390
 Content-Type: text/plain; charset="utf-8"
 
-whisper-cli can read audio formats its built-in decoder does not
-handle such as AAC, through ffmpeg. Add a PACKAGECONFIG for it,
-disabled by default.
+llama.cpp runs large language models in C/C++ on the ggml tensor library.
 
 Signed-off-by: Babanpreet Singh <bbnpreetsingh@gmail.com>
 ---
-This applies on top of "whisper-cpp: add sdl2 PACKAGECONFIG". ffmpeg has
-LICENSE_FLAGS = "commercial", so turning this on needs commercial_ffmpeg
-in LICENSE_FLAGS_ACCEPTED.
+ .../llama-cpp/llama-cpp_1.1.1.bb              | 44 +++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 meta-oe/recipes-support/llama-cpp/llama-cpp_1.1.1.bb
 
- meta-oe/recipes-multimedia/whisper-cpp/whisper-cpp_1.9.6.bb | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/meta-oe/recipes-multimedia/whisper-cpp/whisper-cpp_1.9.6.bb b/meta-oe/recipes-multimedia/whisper-cpp/whisper-cpp_1.9.6.bb
-index 40a1be99e2..f1945fa6c8 100644
---- a/meta-oe/recipes-multimedia/whisper-cpp/whisper-cpp_1.9.6.bb
-+++ b/meta-oe/recipes-multimedia/whisper-cpp/whisper-cpp_1.9.6.bb
-@@ -22,6 +22,7 @@ EXTRA_OECMAKE = " \
-     -DWHISPER_BUILD_TESTS=OFF \
- "
- 
-+PACKAGECONFIG[ffmpeg] = "-DWHISPER_COMMON_FFMPEG=ON,-DWHISPER_COMMON_FFMPEG=OFF,ffmpeg"
- PACKAGECONFIG[sdl2] = "-DWHISPER_SDL2=ON -DWHISPER_BUILD_TALK_LLAMA=OFF,-DWHISPER_SDL2=OFF,virtual/libsdl2"
- 
- PACKAGES =+ "${PN}-cli ${PN}-server ${PN}-tools ${PN}-parakeet ${PN}-stream"
+diff --git a/meta-oe/recipes-support/llama-cpp/llama-cpp_1.1.1.bb b/meta-oe/recipes-support/llama-cpp/llama-cpp_1.1.1.bb
+new file mode 100644
+index 0000000000..5de2698d42
+--- /dev/null
++++ b/meta-oe/recipes-support/llama-cpp/llama-cpp_1.1.1.bb
+@@ -0,0 +1,44 @@
++SUMMARY = "LLM inference in C/C++"
++DESCRIPTION = "llama.cpp runs large language models in GGUF format on the \
++ggml tensor library, with command line tools and an HTTP server."
++HOMEPAGE = "https://github.com/ggml-org/llama.cpp"
++SECTION = "libs"
++LICENSE = "MIT AND BSD-2-Clause AND Unlicense AND LicenseRef-PD"
++LIC_FILES_CHKSUM = " \
++    file://LICENSE;md5=223b26b3c1143120c87e2b13111d3e99 \
++    file://vendor/hash/xxhash/LICENSE;md5=13be6b481ff5616f77dda971191bb29b \
++    file://vendor/hash/sha256/LICENSE;md5=9023e9d96f2f04557d35e682b39ffd60 \
++    file://vendor/sheredom/subprocess.h;beginline=6;endline=31;md5=2f28eeefd99ea31587161405acf5ecef \
++"
++
++DEPENDS = "ggml"
++
++SRCREV = "1579b02545274244eb159d204218d8dfab37baf0"
++SRC_URI = "git://github.com/ggml-org/llama.cpp.git;protocol=https;branch=master;tag=v${PV}"
++
++inherit cmake
++
++EXTRA_OECMAKE = " \
++    -DBUILD_SHARED_LIBS=ON \
++    -DLLAMA_USE_SYSTEM_GGML=ON \
++    -DLLAMA_BUILD_IS_DEV=OFF \
++    -DLLAMA_BUILD_TESTS=OFF \
++    -DLLAMA_BUILD_EXAMPLES=OFF \
++    -DLLAMA_USE_PREBUILT_UI=OFF \
++    -DCMAKE_UNITY_BUILD_RELOCATABLE=ON \
++"
++
++PACKAGECONFIG ??= "openssl"
++PACKAGECONFIG[openssl] = "-DLLAMA_OPENSSL=ON,-DLLAMA_OPENSSL=OFF,openssl"
++
++PACKAGES =+ "${PN}-cli ${PN}-server ${PN}-tools ${PN}-impl"
++
++FILES:${PN}-cli = "${bindir}/llama ${bindir}/llama-cli ${bindir}/llama-completion ${bindir}/llama-mtmd-cli"
++FILES:${PN}-server = "${bindir}/llama-server"
++FILES:${PN}-tools = "${bindir}/llama-*"
++FILES:${PN}-impl = "${libdir}/libllama-*-impl.so"
++
++DEBIAN_NOAUTONAME:${PN}-cli = "1"
++DEBIAN_NOAUTONAME:${PN}-server = "1"
++DEBIAN_NOAUTONAME:${PN}-tools = "1"
++DEBIAN_NOAUTONAME:${PN}-impl = "1"
 -- 
 2.43.0
 
