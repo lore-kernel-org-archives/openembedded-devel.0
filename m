@@ -1,97 +1,100 @@
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.32580.1797073481698955945
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.32585.1797073488380618929
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 12 Dec 2026 03:04:41 -0800
+ Sat, 12 Dec 2026 03:04:48 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=DpnWmCPU;
- spf=pass (domain: gmail.com, ip: 74.125.82.43, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-15ea896ddc8so2445235c88.0
-        for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 03:04:41 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=ZVNPTn+3;
+ spf=pass (domain: gmail.com, ip: 74.125.82.53, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1534679c88.0
+        for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 03:04:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797073481; x=1797678281; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797073488; x=1797678288; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MVqYw9aievxeSB2wCR1FensuAcHw932vHH6g4ztBUJE=;
-        b=DpnWmCPU/+yecvPfP36/6LNKfx9TuM5NJ6Bq7oUy7HoDxqyWVakb5NgAh266UWhJXI
-         f89nm89zXf6cvP8Q3qp542bjYvdk67l3z9ctpie+i8iboZo0NgTG53f7J7bixEjVK4Np
-         /jH6i8E1bCT4o08hwOn27jt53TsjUVE2A9sQnnyR93FZayCEWSxJJixTg0PNKPXlgjxV
-         sMe/ilfS9Oq3AkMcxwLS+f6KZxJ+A4IwgSW6AU8EdfN9t5WpaP47TYZfuVPeTvOgMfOx
-         T8RZCwZ/CkH5rRDwQYXCufUbofhAjNE4neti6O+BAN3UEsFBY3VHyRSDriJCFY+ecnLR
-         fhRg==
+        bh=YVNmMf26DVipNCNh7lJcmbqovZI4pDKWvYqJALzkRQ0=;
+        b=ZVNPTn+3H+0CmXxY0F53yzVNomEYcFGhxsiJbHmqpwKxAAyVvMHLSD9QGPSZeXCZ9j
+         bAglFWLOfTKBapuzDxS/JRyCV5X8Rny2bun12Hbj1ds/+/Lo5lZSBwekjYqgFDOYesGT
+         CnvJyePner0l7aBkfJ6g6tRAizp8AYi2/PxKDgljR8FJhpeojXTyaqvSzdmrQlCW2bUV
+         VFpsCixAn26nKrmHgT60zd5+vFqpTu3lAcpMC2aFjuT2sCrjIdpb3NoPn0q7XKj1suxB
+         4L0jgsea6jtVjq6HAL6kG5KikUTsbrMKtPcKElYu2XWQbJrnqHj1Bg5a2aGeAi/z5119
+         W01w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797073481; x=1797678281;
+        d=1e100.net; s=20260707; t=1797073488; x=1797678288;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MVqYw9aievxeSB2wCR1FensuAcHw932vHH6g4ztBUJE=;
-        b=OvDfeNSPYU5yx3kK6Cp0SIe8ior0cKNTa26ZrJ7rAsJcRJpC1BOeo6t7FI+YA1aCPC
-         hDIomQw1olWAcMNI+y0tBeNQVn5LDHRaYvEvnxUezTmdtGf5PcpB10Z9Wqt7wqy2mmh4
-         rjPjejXlzg92qNwgxIpVemyjTEfxdmDxoD/GH7EPEFREYhrwnmO8rM5wpxBw1ZCj4cXn
-         LRxmXGrR8mhWOYH/VWWW5JKbu2Ikyz2S6v1a6qTNDgal+C12nz6gBr5Dwg6Omu9H6wl2
-         youkcrnnG6BJ006RJeTM292NB60AUh7KjHxI8RidbGn4sn1+p6u3+Qa8ZVlYi0kO+sfN
-         UXFA==
-X-Gm-Message-State: AB4q+uFyWcVR4F4o8pE2T9N2vK827Uu3rK5NlV48vMjQOlcOrw0n1/j7
-	umN368dElA/i535hDWVgg2VS6shHGU0APwrERWzpswrUUDs7P4K9RGupTYHHWvZ/vs0=
-X-Gm-Gg: AZFdTZdKdWgYgktEszSUwcfaBIz6z334ITB00/97MoyFzDRp+rRElOjq13k1Fgp4oXL
-	Tsd693AT5jmkcNSeF+X/DytYX7yv8ktHSatyAsOFZGVSDOV85GffcqYeBLqZuB9p5bml3anX6A8
-	4wEKeDLyXmNbm0U0xbYlAxigvXGReJaXCA9jrlaKbhQ5CGCz1LGNHJXxqKRD80kU4IWLmYNfzd2
-	GGn4KntIikFDrhGkoj65uEhMh2hWCgG2NQTlldgCX8+Hx4Cotrm26tnL+EmzldG5ZSRi1WPTZeV
-	EauIn6anhzrfBK2Mr1Vwqc4pHXwKEzmWtytJShx8THNqzOyvEEYjiBp4miUWTQLPjRYVgy8bWnF
-	1T+nn+v7IXByo+97Y4/msPzfokFVrEP7ZiIAUR4VKJZMY1Xw14mr6dMaFGyxtyuDLMetud9F9Uw
-	gKLioVgH5TCJx0YoHPR77AvEBz/513wJ8Pn2L25Yp74JoJVCQbHe+QCriMWnFitMKgaCuPukoVI
-	jCJdKTCYL51sgjuA5I8zIrk3z+UKGA69CK3JK9XowLobrcNZ9t8NOFpdq5oANXOIxqxaOAs/JT3
-	I9etzsLbNS6HgAeD0R7TTzLPfPzQouKJbCWFG3BaKAAv9zcZNEzC8tfUjHpVcJGashfwTanIork
-	2Wb/jUU+nKS+u+jTVQKjKOGdCaHLufv0dQMnK+xez4aBn28bQHhXH/3grvsdgGdhBm0NAd00sp8
-	UEWHFHuWurFsT8uKndrzc5vEd3adpGdzKi98i9DXrX0cNkJKJVmQIXeYrnXZbZmF/w6eUXqo6N4
-	h/wUw7TNbUXFquNQTNcMKnlOq0hxOGUw0P3pxFX+HIdbycEZp3LgNb/AePAtTie4Q1BJNRJY7k3
-	Vpdwfy+mNuM+aDjsAuztZGN9LA==
-X-Received: by 2002:a05:7300:7f9f:b0:386:ac97:f661 with SMTP id 5a478bee46e88-389fc9245dfmr599255eec.9.1797073481018;
-        Sat, 12 Dec 2026 03:04:41 -0800 (PST)
+        bh=YVNmMf26DVipNCNh7lJcmbqovZI4pDKWvYqJALzkRQ0=;
+        b=VKvWx6BH+U4sGhHSTD3z3lsxMrGKyR17smV8Gsa3F434llKi/ZG9JutBJ/6wFV/Ckp
+         YosxL+lJO11p4FZgoxQRmF/2OJhIMHgSnLutWprZmz0maAnUd9QvOewQXIorYziYSCii
+         XZisC5JwCd8/iTKU5ua2dRnQ/AyFxN0z9jpWMDDQaPt5Mb5rpghBpi/1rRTeQMha4O72
+         7dx7+tajkuhHxbAotyb1TrXamyDFqh7Y1YwPE2/UDh0bHTuzvWKGvinZUmTAi/d/4IaZ
+         qxb6KgX29++OOZPrzUdLYyOMsmcoov0ZMDnAmpu7slqFvYTrB/cNbR03FgjB0e84wdEl
+         InGQ==
+X-Gm-Message-State: AB4q+uEDkacZoxT/CY2R5mnH1ccN+/KpXD9fzTgdYCl733v2uNglaTyN
+	FzLThL4yqCTsFOBh7TLBudbwz8vn/xGET56v0DG+LfYTC/cJuYWUto2qYHQl932Z3dg=
+X-Gm-Gg: AZFdTZcsXYFN0cxG+6l0GeiJLDD3uxrB6MBr/OQlU6TDZboRTHU9m8Qc2ygs30MkovH
+	UFjjrngnrdtityTWUREWXWOVrXUF3BceVPbCM0SrgrfCBgF/nRy/9lazV6+cdM8GBvrNyKDJ+Rt
+	UycP6XiYNtWhYeMDmvj/h6FKEwcB4iWdvyPLH1KkCwmncLY97iFkTZVgkyGpGzujm5t+d5xEivy
+	7i05eyAtFLl1h8oslCyZfidKYdHe/WbEQpwjqTJKfKEKwt0ydTFBXUMwWfwx8+4ciw4TgkjPLi6
+	oR4TCnKf8zRkVRuk+dtzOaVM+KOJXT2DeIRl5HhURP0Lwd4fLAXZZIvap4Y0IOWki1gtzIg3ciO
+	c7qlX7KoonsyKVb7aO6unicnTIVduoVqg2B0KTn/oHtxg9Da87uBsIJAZ3qsJxf+uztBX0WIiCe
+	dGPTY5eWWwSUzsgAnHqmw5wsf86O8u/7LpMNlrt5hkxCRhDbKQ965gVVEySUNlrU4Rby/qBcyYt
+	A9NqX54Tn8Xj2v0mAf6Qq2t3Fynd9bDaHacpB3J6v9Q+FmCSEv+V2jOBVo2lHeU78PxL3ybC2zi
+	tXydr/sOi2P2kCJ06ni3IPdd1EU/GzmL01eXd7HQMoMc/iUqaz9oikp4qmPdOJuTIGKVc6WY+G1
+	HLePLujZ8jr1JZ2qmiyF8yxTGm9OpvGZ8aAYimgITw1UOAIFd8tPEq7hrAVAmoxtwQZ5we+tskL
+	74spdFUAeSrkLkzpJGzIleCN37TQib5cx69IuYzyQzKdsqnwBGsG6HVL+rPaCPcfrJuU2n93wzN
+	iUuyhZluu0mbQdgfpaIE5elF7Wpatx9ZlB9mJ/qPjgAze7gOS6BL76DXrAT/5Azk47ZhTV9jrPc
+	7vZJ5vgVoxqyao2oUuYjJCNKLw==
+X-Received: by 2002:a05:7300:8188:b0:389:f269:35dd with SMTP id 5a478bee46e88-389f63ee605mr1909534eec.36.1797073487800;
+        Sat, 12 Dec 2026 03:04:47 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm6881000eec.25.2026.12.12.03.04.40
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm6881000eec.25.2026.12.12.03.04.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 03:04:40 -0800 (PST)
+        Sat, 12 Dec 2026 03:04:47 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 09/16] python3-langtable: Upgrade 0.0.71 -> 0.0.72
-Date: Sat, 12 Dec 2026 03:04:24 -0800
-Message-ID: <20261212110431.3650968-10-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 15/16] python3-scikit-build-core: Upgrade 1.1.2 -> 1.2.0
+Date: Sat, 12 Dec 2026 03:04:30 -0800
+Message-ID: <20261212110431.3650968-16-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212110431.3650968-1-khem.raj@oss.qualcomm.com>
 References: <20261212110431.3650968-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 11:04:42 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134374
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 11:04:52 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134380
 Content-Type: text/plain; charset="utf-8"
 
-- add hrx_BR and bua_RU.UTF-8, remove ber_{DZ,MA}.UTF-8
-- more translations from CLDR
+- settings: format-keys for extra keys in formatted fields, STATIC fields
+  can be set from entry-point config
+- dynamic-metadata plugin settings can be filled from declared
+  config-settings
+- experimental variant support synced with variantlib 0.2.3
+- minimum supported Python is now 3.10
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...{python3-langtable_0.0.71.bb => python3-langtable_0.0.72.bb} | 2 +-
+ ...t-build-core_1.1.2.bb => python3-scikit-build-core_1.2.0.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-langtable_0.0.71.bb => python3-langtable_0.0.72.bb} (85%)
+ rename meta-python/recipes-devtools/python/{python3-scikit-build-core_1.1.2.bb => python3-scikit-build-core_1.2.0.bb} (83%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-langtable_0.0.71.bb b/meta-python/recipes-devtools/python/python3-langtable_0.0.72.bb
-similarity index 85%
-rename from meta-python/recipes-devtools/python/python3-langtable_0.0.71.bb
-rename to meta-python/recipes-devtools/python/python3-langtable_0.0.72.bb
-index 0335366445..4c10e8177d 100644
---- a/meta-python/recipes-devtools/python/python3-langtable_0.0.71.bb
-+++ b/meta-python/recipes-devtools/python/python3-langtable_0.0.72.bb
-@@ -6,7 +6,7 @@ SECTION = "devel/python"
+diff --git a/meta-python/recipes-devtools/python/python3-scikit-build-core_1.1.2.bb b/meta-python/recipes-devtools/python/python3-scikit-build-core_1.2.0.bb
+similarity index 83%
+rename from meta-python/recipes-devtools/python/python3-scikit-build-core_1.1.2.bb
+rename to meta-python/recipes-devtools/python/python3-scikit-build-core_1.2.0.bb
+index 5e4e80d816..04bb40fbc7 100644
+--- a/meta-python/recipes-devtools/python/python3-scikit-build-core_1.1.2.bb
++++ b/meta-python/recipes-devtools/python/python3-scikit-build-core_1.2.0.bb
+@@ -11,6 +11,6 @@ SRC_URI += " \
+ 	file://0001-Find-cmake-from-PATH-instead-of-CMAKE_BIN_DIR.patch \
+ 	file://0001-src-scikit_build_core-Don-t-use-module.patch \
+ "
+-SRC_URI[sha256sum] = "7893709119c5ab1be75cd10442383132c9433b9f104dacef5185949efbea7974"
++SRC_URI[sha256sum] = "03ee1bc2e82c238fa175a805444f9d1587e0e36fd55243b14486c970d8601826"
  
- LIC_FILES_CHKSUM = "file://COPYING;md5=d32239bcb673463ab874e80d47fae504"
- 
--SRC_URI[sha256sum] = "f9d39c06d5182ea14eb4576bf1da8875af1d44efb166e55d6865b3b59b8ac617"
-+SRC_URI[sha256sum] = "c6ab718ed8d0d04cc49c0c87e56d07ce95ff08080c38f502a9fe278701287761"
- 
- inherit pypi setuptools3 python3native
- 
+ BBCLASSEXTEND = "native nativesdk"
