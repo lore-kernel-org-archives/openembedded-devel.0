@@ -1,61 +1,61 @@
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.29921.1797057935815593496
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.29866.1797057937834771885
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 11 Dec 2026 22:45:35 -0800
+ Fri, 11 Dec 2026 22:45:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=g6MxbqFe;
- spf=pass (domain: gmail.com, ip: 209.85.214.171, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f0918f9e6cso8248535ad.1
-        for <openembedded-devel@lists.openembedded.org>; Fri, 11 Dec 2026 22:45:35 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Zx3yaJjq;
+ spf=pass (domain: gmail.com, ip: 209.85.215.182, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-cded697ba49so726037a12.1
+        for <openembedded-devel@lists.openembedded.org>; Fri, 11 Dec 2026 22:45:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797057935; x=1797662735; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797057937; x=1797662737; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lRkWIkMEMfHUvUWzkcklcodnSBrLvPmAWs0RzK2B7bw=;
-        b=g6MxbqFeIEMBXUseakeiST7p2/WD1wh0ZJyDA68UxJiwzjN0u28Yhrw4TRqiGgZvpt
-         VDnhfCTkSVXKqo9c5DYczs9ox1zgEf1fT31SHLmjCVMqQKSckFNhfHoJfj6ZgOJ5cCRw
-         6XNz1Af4Q8PWr34jJB9CPsNEMuv17lkLpgE0tN2NpTQF2pWGG09BKQxNyraFpa/TPl1C
-         2EMdXGaAGBOTi7vhVHdMD2hfAONdt8U+1xqT44bRrPTxZdpv4ErdI9IR6bwMy1VCPkas
-         2JVLVC0EdOsEM5Hv5Tk7I3ayN3EjhEAFiP4iy0pu9TuhVOJn7Q+ZSdzfneub+L9j5aW2
-         mnkA==
+        bh=QEKWuewhSSwI9PS9CjOoX6162vQERxBtLpscljo+wgM=;
+        b=Zx3yaJjqRlzVK7p4See9i6zUMfZp8bdt8v4nMyicNG3zA0AjPffuH1Y4631oNmVdz2
+         HLRouVyKJeq++mYwENHmzk69O4Bba7cyplGBXp9IeN0fy+74cEofENyEDaLJZRPlQuG4
+         W7rAUDwYQm6MFC0ho4SHXP860vpnYo8DB2V5wW8ff4Bwkmal8SLRTUiFrrrHX+H9EsIF
+         zJWkm1M4nUjK0g391mFLTXREnUyrSc7Pff3qtbzd0nA1Wd2jmO71+l6+RBjR2TvMv4pr
+         JJSqX0YDwmYNXlgoyxPT8rjlfxNNBh9ZBGvRF0tu7HO6Dv+wUiKNOoH2BbAOgicYdn6k
+         hfsw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797057935; x=1797662735;
+        d=1e100.net; s=20260707; t=1797057937; x=1797662737;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lRkWIkMEMfHUvUWzkcklcodnSBrLvPmAWs0RzK2B7bw=;
-        b=UXc2vVv8FlBUKsEc3f/DGtRuZBYhOPslsTKYxHUOvIsEq1fFL6QuG8YlYuoNWDjg8d
-         F1Mjby24vYn54kfEGDkYTFG48PXJqN3SHcBjuTYVPA1oiVt1ra5haIWf9ibboIiurINJ
-         YRwJojLkXwF6fompMRTYLuQsicZC2dXm28QyiQ0qAk7yv6BmVBEe70jfS0DjcbAcD74+
-         PaFack/SegEjGPUANmW8Ck1A/5TesA4PaFdUvs7NwBElW+bskBoxnT2JLiM4vQtWFFrL
-         w1B7x5HpKG9F2lEtSk4aX9Y+GldDLmZEcUFv/I+ZKb2IAniHKCXuwlkOEFzZZWHw9rUO
-         tfCw==
-X-Gm-Message-State: AB4q+uEi0dKtseXlJJoaqvDkUi/kP1g7h5DkXewHBSp4Oq4Q6Nek4nEq
-	9jlQHEH2NbYzSjAJ64GFHWzlEAfPyWCFVdnOeSjDlddZ+JCEX+GciaJcs5Z57Q==
-X-Gm-Gg: AZFdTZcA8eYGGeMEiOhAwpnHLFo2hSOd2U7woLaG7CurA0Puk1G5g+622mAZcBMsRFX
-	Qg//kDONpNL0O5JMSubTutDpMRh1PDBzi64dG+ib4XRYa4Ds0fJdSwYz3BkLq0PXOgACE8zgKPL
-	NZ6UDHPW8AwvswTrKVXEimwpz167ZFHILFMZj2vxHTvKb++swolESjqHXgE6+KGPfBZZ517e66r
-	jofBzwc8wnySG5rnfM9Rw+6Dkms5KsPAFTYqcmerw/c/QVFXAAVndegZmQdKxc/rihnRj2waC72
-	XT1Hl+VnqJIMj2CjfLOpPxGjebehjreODd0aFrtc6KLDccGOydxSPcXUkomvsnJ+vvcN5LXsXQi
-	aZ5doTB7T7l5L7ZxJW6IVtey92Qoccy1s3plgZBuIPc/zdDcKPQlixaYSHVM53fd5T1yFAkUukW
-	GjiN0t5S9MhvXInXRrI/QfMXbGOVn+ThRltgsDeOpe33ioZK1y+wFxcJFLVj95ItTXUjPDZJZDB
-	y1O4gFi9/ttqUlaC7VKfo58eJsRLoL7igc6RdkItcdrA6acW8IG3a3GW2Et/KfqIpZoiGY5yWHp
-	LbyE4c58qmiXkI1xI1no+0Cix8DLvRS0G2fh7Q6A+02jLKvhva2azp1vmIBAhuyPBjpwIDGiNKx
-	TSloR/AIKCKcAc5M18xvUtApd
-X-Received: by 2002:a17:90b:2ec4:b0:3b8:dd8c:1e4c with SMTP id 98e67ed59e1d1-3b8e06b2c13mr565704a91.33.1797057934823;
-        Fri, 11 Dec 2026 22:45:34 -0800 (PST)
+        bh=QEKWuewhSSwI9PS9CjOoX6162vQERxBtLpscljo+wgM=;
+        b=cn8lMGa2jDJUhctbqTX6NL9/VKAr9sf2mtZU4BRjBtIaWXPenXcwdUQS4W51ncFQEQ
+         ia23BxOZjhHYMz8gB6Vh+lYzWXF/nmRmszJhJJTG2J9Hq0K1BHREQcnNo28eJvZRTOi+
+         ufo0qo8XFet2TJIYWu5gGZGy5SKA8tCP1Rfn1TuPaiTMmjvp4kkAG/SNknNF+CyqGto2
+         ytmY12/gRTUU6rdOhxkUL1CSBoaMc3ahITd+OcvXfGjChbE02SIQvYw+XxEi7UW9B6X4
+         OoG6EU3+TC8SS2VbAt9a4t9CZsjUpD4P6j9+3/6gVhaTiJx7KRr9haPD2XIG9deGL87f
+         +4EQ==
+X-Gm-Message-State: AB4q+uH9ttW5IVB7Vmn/oWdlKEcVG340TeS8TMmauN4XhPESBk9sZG1q
+	SqZzFe4GxMTWnXNAXkfOiphzVTuttmhxSBdMjybFVPVt95JqM8TARpBJM7ndzA==
+X-Gm-Gg: AZFdTZe5qeeDtZIhgzS14FOX/mRmmhfh0QqfUcMevPl9tdabqqAOtaIfvvdzdp0zvzZ
+	ELxeVcUTtCi8sZ5c6VMxBeF6i8hdUbEclIVJ94VmWDpbPXWcRqlt4tjABFf/7CK5wJof6pD6QBU
+	BzO57DBPh1+F2WiWdwgFa7I1ZYmyYBNC3xBbe6cbZxj2kQKhpwQSMf3t3j6aPZaCGtibCA2hyfI
+	GXfaBVCfs7NXXsyhmZvDf7FGVy0s1k9pi9uL1MVtA8+p0Da4V1AyKuufKDLn6pq145MGZvIwjMQ
+	i56HQI3EkXiZgyYL5JmeG4wZ0QCteXEpL/ZasTM3hG3yYo4hktq4QqTeh3/Ma89eqC7sHMnyKFS
+	BcLMmSyCfQb1B+MKDiOxHHHVH7Cos8UJ99ZdcE5Asee1Lm4cGJ284X5f6ocXDeUePJE0NxFcHE8
+	ODAubJHzeSAu+fQl3C9s9inWrfSMvaY57PUovLHDRberjZ9kSHLZxrS4k4PaVfzBdMZkQX/NPtf
+	yGjmZVfj+AneRdYKU9sVw8r3ND13pPpK/bGWClGnAUTuFht6iQKGd8N7ULs7rXTPKRgPp/v+vJs
+	dI7z4NGPcpue1XOj7z7c+qCRFmkn8fzLTCzEmhbahsS7h2/ENooPjdeqWtL0oPB4y0JaIcTg473
+	Eo3tLeUxRD6CyNkZuz8MDH8ko
+X-Received: by 2002:a17:90b:4483:b0:3ab:2737:3392 with SMTP id 98e67ed59e1d1-3b8e071d6fdmr832632a91.53.1797057937167;
+        Fri, 11 Dec 2026 22:45:37 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.216.252])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8d710a0f4sm3413936a91.11.2026.12.11.22.45.32
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8d710a0f4sm3413936a91.11.2026.12.11.22.45.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 22:45:34 -0800 (PST)
+        Fri, 11 Dec 2026 22:45:36 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
 Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-python][PATCH 2/6] python3-grpcio: upgrade 1.85.4 -> 1.86.0
-Date: Sat, 12 Dec 2026 19:45:15 +1300
-Message-ID: <20261212064519.2037385-2-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-python][PATCH 3/6] python3-grpcio-channelz: upgrade 1.85.4 -> 1.86.0
+Date: Sat, 12 Dec 2026 19:45:16 +1300
+Message-ID: <20261212064519.2037385-3-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261212064519.2037385-1-ankur.tyagi85@gmail.com>
 References: <20261212064519.2037385-1-ankur.tyagi85@gmail.com>
@@ -63,78 +63,30 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 06:45:43 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134351
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134352
 Content-Type: text/plain; charset="utf-8"
 
 From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- ...-for-X509_get_subject_name-to-handle.patch | 38 +++++++++++++++++++
- ...cio_1.85.4.bb => python3-grpcio_1.86.0.bb} |  3 +-
- 2 files changed, 40 insertions(+), 1 deletion(-)
- create mode 100644 meta-python/recipes-devtools/python/python3-grpcio/0001-OpenSSL-use-auto-for-X509_get_subject_name-to-handle.patch
- rename meta-python/recipes-devtools/python/{python3-grpcio_1.85.4.bb => python3-grpcio_1.86.0.bb} (92%)
+ ...cio-channelz_1.85.4.bb => python3-grpcio-channelz_1.86.0.bb} | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-python/recipes-devtools/python/{python3-grpcio-channelz_1.85.4.bb => python3-grpcio-channelz_1.86.0.bb} (80%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-grpcio/0001-OpenSSL-use-auto-for-X509_get_subject_name-to-handle.patch b/meta-python/recipes-devtools/python/python3-grpcio/0001-OpenSSL-use-auto-for-X509_get_subject_name-to-handle.patch
-new file mode 100644
-index 0000000000..ad1205f1f2
---- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-grpcio/0001-OpenSSL-use-auto-for-X509_get_subject_name-to-handle.patch
-@@ -0,0 +1,38 @@
-+From 8611a0d70a17d4f1e501fcbdd9bd168bc7eda766 Mon Sep 17 00:00:00 2001
-+From: Aadi Kapur <aadik@google.com>
-+Date: Thu, 10 Dec 2026 03:15:50 -0800
-+Subject: [PATCH] [OpenSSL] use auto* for X509_get_subject_name to handle const
-+ return type (#44201)
-+
-+Problem: In OpenSSL 4.0, X509_get_subject_name() returns const X509_NAME*, while older versions returned non-const X509_NAME. This causes a compilation failure when it is assigned to non-const X509_NAME*.
-+
-+Fix: Reuse the auto* pattern used elsewhere in ssl_transport_security.cc (#41932).
-+
-+Fixes #44051.
-+Tested build on master with openssl 4.0.4, reproduced the failure, and tested that the build succeeds after the change.
-+
-+Closes #44201
-+
-+COPYBARA_INTEGRATE_REVIEW=https://github.com/grpc/grpc/pull/44201 from aadikapur:fix-openssl4 763c81c9d668179d7ff40df3d71c7ec0e66d94cc
-+PiperOrigin-RevId: 1040921974
-+
-+(cherry picked from commit 0c12becd38643e18b5ff8a7032bea9ff0ec267d0)
-+Upstream-Status: Backport [https://github.com/grpc/grpc/commit/0c12becd38643e18b5ff8a7032bea9ff0ec267d0]
-+Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
-+---
-+ src/core/tsi/ssl_transport_security_utils.cc | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/src/core/tsi/ssl_transport_security_utils.cc b/src/core/tsi/ssl_transport_security_utils.cc
-+index 2303d08278..64e7a55356 100644
-+--- a/src/core/tsi/ssl_transport_security_utils.cc
-++++ b/src/core/tsi/ssl_transport_security_utils.cc
-+@@ -486,7 +486,7 @@ absl::StatusOr<std::string> X509SubjectRfc2253(X509* cert) {
-+   if (cert == nullptr) {
-+     return absl::InvalidArgumentError("cert is null");
-+   }
-+-  X509_NAME* subject_name = X509_get_subject_name(cert);
-++  auto* subject_name = X509_get_subject_name(cert);
-+   if (subject_name == nullptr) {
-+     return absl::NotFoundError("Could not get subject name from certificate.");
-+   }
-diff --git a/meta-python/recipes-devtools/python/python3-grpcio_1.85.4.bb b/meta-python/recipes-devtools/python/python3-grpcio_1.86.0.bb
-similarity index 92%
-rename from meta-python/recipes-devtools/python/python3-grpcio_1.85.4.bb
-rename to meta-python/recipes-devtools/python/python3-grpcio_1.86.0.bb
-index 5e9f637fd4..0314b72d69 100644
---- a/meta-python/recipes-devtools/python/python3-grpcio_1.85.4.bb
-+++ b/meta-python/recipes-devtools/python/python3-grpcio_1.86.0.bb
-@@ -13,8 +13,9 @@ DEPENDS += "c-ares openssl python3-protobuf re2 zlib"
- SRC_URI += "file://0001-python-enable-unbundled-cross-compilation.patch \
-            file://abseil-ppc-fixes.patch \
-            file://0001-abseil-raw_hash_set-include-immintrin.h-instead-of-b.patch \
-+           file://0001-OpenSSL-use-auto-for-X509_get_subject_name-to-handle.patch \
-            "
--SRC_URI[sha256sum] = "45c4efd77dbfbb92cfebe493518c7e2a97ef3f4da2673508f81214b7493d7cca"
-+SRC_URI[sha256sum] = "2abff0d9fc4ddf18b9cc5ad9c6464065eadd8166dbf752ca8321f69932173975"
+diff --git a/meta-python/recipes-devtools/python/python3-grpcio-channelz_1.85.4.bb b/meta-python/recipes-devtools/python/python3-grpcio-channelz_1.86.0.bb
+similarity index 80%
+rename from meta-python/recipes-devtools/python/python3-grpcio-channelz_1.85.4.bb
+rename to meta-python/recipes-devtools/python/python3-grpcio-channelz_1.86.0.bb
+index 47178c4015..47ad9a2ae8 100644
+--- a/meta-python/recipes-devtools/python/python3-grpcio-channelz_1.85.4.bb
++++ b/meta-python/recipes-devtools/python/python3-grpcio-channelz_1.86.0.bb
+@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=fe8c552b7748e45c00ac55ac0257f6c9"
  
- RDEPENDS:${PN} = "python3-protobuf python3-typing-extensions"
+ inherit pypi python_setuptools_build_meta
+ 
+-SRC_URI[sha256sum] = "c3214e0ca13e56b05157b7954dd1811937dfab9d0bd4b0ca2dc6452397d89e5f"
++SRC_URI[sha256sum] = "c7342a2ca5ab821051b04ec23e82d4e384a36b2fc2c6f5f0f8fca662268645fa"
+ 
+ DEPENDS += "python3-grpcio python3-wheel-native"
  
