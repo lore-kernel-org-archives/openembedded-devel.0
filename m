@@ -1,96 +1,112 @@
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.32579.1797073480825338650
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.32573.1797073471440299473
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 12 Dec 2026 03:04:40 -0800
+ Sat, 12 Dec 2026 03:04:31 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=rl+URXSn;
- spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3866a784546so2323454eec.0
-        for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 03:04:40 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=GnmBzaqD;
+ spf=pass (domain: gmail.com, ip: 74.125.82.175, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso4311709eec.0
+        for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 03:04:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797073480; x=1797678280; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797073471; x=1797678271; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JpUVVqm/apT4ZQQhi/rHVSGmIEpE1fcTAbHIewAKKOo=;
-        b=rl+URXSn1UFnuhZBy4R6F/MArRVQ0LYl84n57KJjjlFZcbOuETSkwjR0iQtEmuVL9n
-         fTVBFhK9Otwe4Gihd4YFpKcZ4GgO6Lol2AhLJzthSMonIOp5JnN+vJ+F9RrO9Zw2FoDP
-         1QEjVVToc6aZuyTFgQqf44b9haKb0zYPjfoH38B3fQWfxeQJ4MX5nTTjFjwilcjOYJ5F
-         FqLK2XkoN1vL7A8jA5jq/ScVkY8YuXnojH7TN64IbXB5qWIVCtmu6NTfB7wg7DE6RzR5
-         5RW7YktjS+nb2md0P9/Yy2/5IfBDJcZfkYvMct8BKMq5mAk9ybdwVIePlCbjLNbYk3og
-         s36Q==
+        bh=zKz/fB0jEeVBIS3N9KwSw++nBbDDVt++g5debxwXVuY=;
+        b=GnmBzaqDIq+L1EoWkDcnX97ZLa8lzX15m/ZD7b7QF//v08GQR7JRFkz764XwMElSky
+         OkI/wXxoYa78a4qYY55OV4AYGSrHCzJg00HHq0/ehsGpXRDLOiIRpzuFVD0UvodTuqgy
+         pIiMf16LBBiK41wf5639xnKCXorVA7zWt2UYtmvZwvwo/6BPpMqDz0KWUvkyQbtz3Ly7
+         oCwMmYl8dIGid7CG/7hdiKQfsl1Wn4zYKOLrOpnC9+4QeTnAOw2v6Y+pFDsUR73w8o92
+         k1WtIl29X9hIXAwYFnFv2F8qjOUryRQyLCBrBEoZ5hfwde3LhOhkcc0ZwmSx+ms4MTrD
+         wGnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797073480; x=1797678280;
+        d=1e100.net; s=20260707; t=1797073471; x=1797678271;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JpUVVqm/apT4ZQQhi/rHVSGmIEpE1fcTAbHIewAKKOo=;
-        b=k2a9BfTnu4vU66X8TEV2Q1i9DXA4wtFvAFBKOnDConhisAtCwHkn89RLipMStNjBLZ
-         soU0zIo9QSS1TmV5mJdDBH29WQqMTG/T6xG3Ir29Xf6FBp4czoktUblNwJPXkGmfrxRg
-         GQ3g2k5WxOpMdBaDmmA6BJ5uy5fTAuv3w13awIr7/ibCnu0webaXe04GZBHzZivOJD2Q
-         +6SsH/QlaiXJNrFqumjYs8o05Zl7oatyMFBQ4JK7efQzNmc3/SX1VmdiIAMZBJdAp5K6
-         eTxrRIPmpC+i+2pRTjFa1/QFlI3uudtqLsTaBxQ5a76G5qvoELnu5r/iqAJMFjNrZS0J
-         q2WQ==
-X-Gm-Message-State: AB4q+uEtqL8xKW44P8QSA2tZV1+PgbyGYBGDDeLdytIo6nhJaDkYlEgq
-	tFz1rCQnmhJ/7mHyHRsFNWKx3/3D80tz4ixmROcEKhxv3f3NacvDQjoYsilxEdI8Ea8=
-X-Gm-Gg: AZFdTZery9Yp67gRV7tfKg3K/xWjAm6h2tswH0RXSVFo0qzzu6Vp+LUVoFLXkVZg5T6
-	cfTfYfanvkrwCiNsX/1TAnkKFPH7KeX69CKADvXJcD8UsgbLWWwmA+bx5qSZKztB7mKMbVUvMt/
-	QlZn/6YxRJ1vQWQ8Jw2M9JoTv8dn3eqYz4rArky0jo6f0jlS5aV18es5U9iPCXG9nVUKUVOmg59
-	4RrKYm0I6/CI7c8Bt5aOLKE89OMrmxB4+kMVOm3shxj7Ri40wX+bVBRP7zm8C6GD/L2/6gYF2xO
-	NEp/oGqF4tTp8EOP5rMEkhwp2ruFff5qEJuOfhmL3gppsGR1NOPe6mcRNOn0ff7Ut53KmWJ00r7
-	VUl3BRM0F1xHe4MjAdCHOVP++Hx5UNnmJ81bGmL0On1PqS01ick63uOV7gKh12MQwwru99DbNJt
-	7UJcWBVlNRwmiaW+aJ2E08ZOR5iEJp6snKWTol03htrUohXZ6YsUHWzr+lr+ioRD8I6jQ5zmngN
-	WdKLP8PPBOt5R6dMd1WvV31DTghIIkh1wLaN3GBQ5mUpl9P9bfyYEHnpxvV4N8tJGWGHDdARfBy
-	z2i5ZB2y/usbRFPrMUNoK2gvb0XvF3mPce7WlrPvWxDqzMprPQmrXBVSMlIUG3R8Q24Vnij8weh
-	HT3zyNkPNcURLUnGVMnEOLSJxzJhfCLz2H7tOvWkia+fSmL3VvC6JL6hmm+/Rda+JdkfjtfL8qN
-	cKwK9AgznbfEOcSSZLpTNdeZlAc/NmP7PVrV5pu5DWkGUkkpdjuFGzgxvcmWMvdt8WClmeMF+Us
-	zaU+sIc9Ab2qUmPW5OviMTGobwKH2qcBRvxEAvGcaEIncl9lTKeReVDHbT1e6D0364UQ91mPSsC
-	t9lELxCJc4W7G6HRE8a5aMZLbg==
-X-Received: by 2002:a05:7300:188b:b0:386:959c:11ac with SMTP id 5a478bee46e88-389f63158d3mr1574335eec.6.1797073480141;
-        Sat, 12 Dec 2026 03:04:40 -0800 (PST)
+        bh=zKz/fB0jEeVBIS3N9KwSw++nBbDDVt++g5debxwXVuY=;
+        b=hpQRvBIYlMQppTYa2lCup+Pggk8bKE6DSrXxWQ19j75mHuhqMyIZAjYwL5uLApQKJ2
+         FOsPta/0qdtFAlrX6yUhj5TzD11dOi9+LofY69QTQs10PbG/cl8WBj2r4IZWRzNWZj9U
+         VeMOk6qFpUiRg3pywMKTM/j9lXNLmSaAc5K0vZrFsqGX8KmI0ihiJSAqAvsAV04p4sw2
+         EGBSxVwJH1f8TC5QrqFVbP16aK0QcMF14K/TRkZiA/jkNPUMKCZUVq4i9HV5eIAw+Sk2
+         rxV1jxCJpOOZLPybmAwqZlesR6kzpdJH7Vj8yjuvbi4qBUUGy3Sz51OmDATw47Jicc9U
+         MM2Q==
+X-Gm-Message-State: AB4q+uETwozMVuS71z1FLQjQ9XopTawaAYy2uZGiph7vmwlhRNA0whXS
+	7dVQ6aCu+9XOfxWVQr1+84AQgqfL0+ze8jJlMX9IqlKV8uJ20qAnYnqSHDntvcOlP3U=
+X-Gm-Gg: AZFdTZd7e2caPJnQVtyHjOQPATOFPyrOCKWt9vnl3fRT/0wC8rDmGtDXWKYAeF85QKn
+	wTj0cT1EBUQdYvxwasf6Yjyq8n5BKaoPrFJCFjQshVJZaZfDy4WFzwkQdh+dtSWVYvJ4L7Uy2JK
+	CV/t1mdTCKx55zWGbL3rw1M9LCxv3c2Vrv/0SWWChCquo1Q6iZXmccJ7oxBtSJLVfAHW9byd6k0
+	wQQdpAaK9RTVAz6SlPXdC0AdBjIJC/7I5ffhJKyobElfv/Ng8gd2N7kQz9oHqK9kt/dKeMr6N0V
+	7QBnOsh9QUSzdM+Xq0q7r8iurD8BUmPL73T/JTRLrfKr3oRCYFP/pyx5V4FXSjosnTZRA9A1Yb3
+	Yi9bg/lDdMIKcWPxcECcSlh8qO9OF9lWR6qo1RD2+areh4TC1BYbK+RHV1h/4UtlahghFpSQ4wO
+	sSOcDmSSH4wTXuoNm+aPyF2gmvSm5TC/r56QD7T6oZgPzH1HLFnNTaC44p/PZ1drazzo6KyJyLF
+	mqufy2lYxA2JVLMGl3zqbRgW35Eiy9EelnFKtI7ht858cqknmDYRjawNJWKq6tZgIj5/sU1sULu
+	UXqAVJMXUrLSLN4kkpGZyleACexkG6MQutcbyYamlvyBiY5eeKAvNY21u+QcLTOlG5+92IFeEKj
+	RXMjiS/m5BXzO3f0y6yRJaXrFOGF4qhzJIe2xcGzpEZbqANoKFyFB0Zf46p4Ah2XRLdNxZEm0aQ
+	4oRPzK9GsPLFHVG11AnZZCf6uOY2r05c3Xz5rS0iG8Uqzc/4ir85pebOd6NP0FByuBvQxxgeITw
+	T/CutUuGHDsCvvAuIa1kU4w8BnyZ/mu/3XpWIcZEGdJzsnVidZM7SSoznMTDsCsPsZQNOFtYAP0
+	BoM3wWARXlLjyPQlFF5SIRawCg==
+X-Received: by 2002:a05:7300:3b07:b0:386:bb1a:bd09 with SMTP id 5a478bee46e88-389fc909177mr698436eec.12.1797073470820;
+        Sat, 12 Dec 2026 03:04:30 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm6881000eec.25.2026.12.12.03.04.39
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f770bd70sm5814397eec.24.2026.12.12.03.04.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 03:04:39 -0800 (PST)
+        Sat, 12 Dec 2026 03:04:30 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 08/16] python3-huey: Upgrade 3.5.4 -> 3.5.5
-Date: Sat, 12 Dec 2026 03:04:23 -0800
-Message-ID: <20261212110431.3650968-9-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 5/5] vulkan-cts: Upgrade 1.4.7.1 -> 1.4.7.2
+Date: Sat, 12 Dec 2026 03:04:24 -0800
+Message-ID: <20261212110424.3650877-6-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261212110431.3650968-1-khem.raj@oss.qualcomm.com>
-References: <20261212110431.3650968-1-khem.raj@oss.qualcomm.com>
+In-Reply-To: <20261212110424.3650877-1-khem.raj@oss.qualcomm.com>
+References: <20261212110424.3650877-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 11:04:42 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134373
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134364
 Content-Type: text/plain; charset="utf-8"
 
-- add support for hueystore as a storage engine
+Maintenance release of the Vulkan CTS 1.4.7 series with test fixes.
+
+vulkan-cts-sources.inc regenerated with the refresh_srcuri task.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../python/{python3-huey_3.5.4.bb => python3-huey_3.5.5.bb}     | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-huey_3.5.4.bb => python3-huey_3.5.5.bb} (79%)
+ meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts-sources.inc       | 2 +-
+ .../vk-gl-cts/{vulkan-cts_1.4.7.1.bb => vulkan-cts_1.4.7.2.bb}  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+ rename meta-oe/recipes-graphics/vk-gl-cts/{vulkan-cts_1.4.7.1.bb => vulkan-cts_1.4.7.2.bb} (95%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-huey_3.5.4.bb b/meta-python/recipes-devtools/python/python3-huey_3.5.5.bb
-similarity index 79%
-rename from meta-python/recipes-devtools/python/python3-huey_3.5.4.bb
-rename to meta-python/recipes-devtools/python/python3-huey_3.5.5.bb
-index 9a5bd19d0b..566f8223c7 100644
---- a/meta-python/recipes-devtools/python/python3-huey_3.5.4.bb
-+++ b/meta-python/recipes-devtools/python/python3-huey_3.5.5.bb
-@@ -4,7 +4,7 @@ LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=5cac039fcc82f01141cc170b48f315d4"
+diff --git a/meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts-sources.inc b/meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts-sources.inc
+index 9be5f4a3ed..541df5512a 100644
+--- a/meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts-sources.inc
++++ b/meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts-sources.inc
+@@ -6,7 +6,7 @@
+ RECIPE_UPGRADE_EXTRA_TASKS += "do_refresh_srcuri"
  
+ python __anonymous() {
+-    if d.getVar("PV") != "1.4.7.1":
++    if d.getVar("PV") != "1.4.7.2":
+         bb.warn("-sources.inc out of date, run refresh_srcuri task")
+ }
  
--SRC_URI[sha256sum] = "328f5a2dd1406621e5edb17d45655ae232ad9f32c0795ca8dc0bfc121dd7b30c"
-+SRC_URI[sha256sum] = "27ad6ea17379603f3f6e97e71771f94ffbf74484dd5b73b9472c9f2bab8d884e"
+diff --git a/meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts_1.4.7.1.bb b/meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts_1.4.7.2.bb
+similarity index 95%
+rename from meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts_1.4.7.1.bb
+rename to meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts_1.4.7.2.bb
+index 63827ac6a1..6ece3596ca 100644
+--- a/meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts_1.4.7.1.bb
++++ b/meta-oe/recipes-graphics/vk-gl-cts/vulkan-cts_1.4.7.2.bb
+@@ -2,7 +2,7 @@ DESCRIPTION = "Vulkan CTS"
  
- RDEPENDS:${PN} += " \
- 	python3-datetime \
+ require khronos-cts.inc
+ 
+-SRCREV_vk-gl-cts = "0d18b347943e5e843529a05c95220e27fe30c538"
++SRCREV_vk-gl-cts = "bd3cef040530c66b56a7ad0dbb4d853e44588d5b"
+ 
+ require vulkan-cts-sources.inc
+ 
