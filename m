@@ -1,191 +1,92 @@
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.33833.1797076854519561910
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.34462.1797079354734348575
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 12 Dec 2026 04:00:54 -0800
+ Sat, 12 Dec 2026 04:42:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=WS695fgy;
- spf=pass (domain: gmail.com, ip: 209.85.128.48, mailfrom: alex.kiernan@gmail.com)
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc28257948so15995085e9.3
-        for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 04:00:54 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=rC3KP7iu;
+ spf=pass (domain: gmail.com, ip: 209.85.215.169, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce150734d53so972037a12.0
+        for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 04:42:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797076853; x=1797681653; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jaW4O7gFA1mm+J/UYgBolZMyF63ifuuridjdKiXWn7M=;
-        b=WS695fgyP877efGH3iQsNpuvHb9dkxUMgUkYh6f9EYVc8+Bg/SjRUPJ+kyIqttw3/j
-         sAueZGjg2HZdzBXhV5mPXyDcCTvxP1KZoXfGbk55ezB8b5Yz0/zLl7F5kv2JjW6qxb3c
-         UZxciXRlfj0u1Eo/SE+oAAEuI24rwIKUvlDN/MdP9rzZzcHZg6PJWUgXuHHLOZZIonON
-         OYdKxtZ9Xt3+tW84xkSnPrDQtnYnike0hFqfODKq7sLSJJ4tT9lm1BO6Ym+lbVVZefhD
-         gV/y/NIbMle8si6iYHwzzLYLlw9IvMyfWzTOIU2FkZltIDu+xTy33t+ifO69hp9jXPdQ
-         xSIA==
+        d=gmail.com; s=20260707; t=1797079354; x=1797684154; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kiG+S2axnyHAoaZuS2PpLaJdIWdEe79ygL1SrlCMtK0=;
+        b=rC3KP7iuQ4e0JIqeCIdPywHW4SErhnpGMl3ZRPClmg/oxOdpldsS4g7h81cLUn0YTw
+         NH3MOjASmVVe3OTf8/zV/pa1oa14542Z3WpSkjYCQxKk/DmzOn6pnl27wP/PEkv8+DBc
+         Etn9ubgoIE4GilzHcK8yUXglIGq21C6ILgmRdKZ6VIAiTN5NnZ1UzACIGBoSlRML3sLi
+         oCQVhnF8L0OoRBv5S3rJZMMDV9J62MtjbBjQ6ULcPh3PQG4epIV25bV/wFx9ZBiPbUzW
+         4SzAh9RDp7nvnjseXsvpDu0Bkt3XU5DBzYrMyQVUrvP6EjutwN5FNkONnzrxwKx/5t6W
+         lxNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797076853; x=1797681653;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jaW4O7gFA1mm+J/UYgBolZMyF63ifuuridjdKiXWn7M=;
-        b=umQXYuuaCLH22uA1LDL72xiUOvCplI/xWS9D0dhNG9rcqzbGNUI0OKzONYqC6x0Duf
-         ce1Ib/Zo9SCm8v5q/iq5DCVxNUMF+OAGkK39d/Vhj2U1WfjinFpy7tJt7BSTE1+BmuqT
-         iPDuX9gYF6J37IGYgljnQXEnJImeUphhS+xhPgfUcQx3EQoVK4NfAPHeiaQeprq1TFzw
-         RKdO7zCjRGGf8+bLppz0sLyimuAxU+CwMJQdpIoWYOt6+Lo3EvGwKNy4cOXHgdXexqOW
-         O7m3fGsPwXvGfU/f4jzqprgs48LVDRmWDl/Mo+DC9ZqHtssMzwvxTu7dvXGS54XNok5F
-         hLiw==
-X-Gm-Message-State: APuU4Z+ZqFAlv1Cb0Hb3Q9yUGgIWKOqpzXnFA3zj0y2tLPflgHqpMoP7
-	2BcbMRoIOTPwMTTIaaR3MaY8Wky+kQ3cOWdsm7cumCnc/xPLxJ5fXPJ6F8ZOSQ==
-X-Gm-Gg: AZFdTZft2+ra354AkpT4XohZBI3+1gkqBNwN9AWvwdpCAjyyTWc2ZZU7JQlUvKSHG7p
-	1tSGjIuGR+SmNsGn5KE5Oqq1Sfz2EA5eZaCTHhGuFaGEAiNmPc76tMMyDbWBSo2MABv29Ov5/T8
-	bWhwQNTgeI3rx1Ao0YZHqd3SO7CGv/Fxdb62K+mMmKDhsaZ2c3QKmcCS0DiK4zeenMkPBokg3NH
-	jYVXBa0+2PJnNTNdAIBVYP5hoEC6AlTCzo9riTX7E2++17bOBJRsB9Em2kWg3k/pIHOLOtny2KH
-	CBG+v5f3dWEUBGsQ8YTDdSS9gJISR1Vpx1ajvFD/5z0UlJ0oGzUtsqYCchTqRNCBDL4satWbb2U
-	5YbJMh1b5JCznSyoHga3rEgXcVBBKDuXN6zCvl0JSIjTLEqW1FJKMK6PZwTv+MH1zbRbioilcVr
-	O227+tpqhymIEr+7fv7TXg7o1cEvtHlo9ArGURlvM2AkI4ru4g5Q81VWWBuYm3kLbpBFV8hsQ+C
-	jnE2KkPBvyS4Z9j5umbC3CeBUc+xGEXAWy1Ov63BwV7KbPwDQfFEOS31hFrXRyx0pWEIu/tXII2
-	PAOZmnuKKRZhGDkYPgTIUwHhFbivH46GoHExpGMM0+4bU1p/RAWHjb0s9Ru7OMx7tXcXtZiYmwQ
-	RIhEYT/uzNnHF9ZO8DpTatBOeNkqhCRMQnA==
-X-Received: by 2002:a05:600c:638f:b0:4bc:3399:c9a6 with SMTP id 5b1f17b1804b1-4bc34d5c851mr26683325e9.16.1797076852944;
-        Sat, 12 Dec 2026 04:00:52 -0800 (PST)
-Return-Path: <alex.kiernan@gmail.com>
-Received: from localhost.localdomain (cust18-dsl93-89-130.idnet.net. [93.89.130.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc33bf8e65sm35957435e9.9.2026.12.12.04.00.52
+        d=1e100.net; s=20260707; t=1797079354; x=1797684154;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kiG+S2axnyHAoaZuS2PpLaJdIWdEe79ygL1SrlCMtK0=;
+        b=wjU8vutTrwsWaTYl/UfGwc1f/BjHy87hxwG9MgLByvuRfu8BF16MvcWVdVHAtVOIO2
+         1YWcNnC6tYYB6JE8ILhkYmp7wvkpOBcSsmlg7fY6wF1xuwPDp8BPAZbX0XfqdbdMiOtl
+         li5QatHlzUuRR2HZ/O3TWCOt42rBkez7LLCJEQrDj1L4D/p7V86mx2pMrN/3zCj6UrWV
+         2QiQH+ySRgE48QVoYpOvojThX0n8Bq0kXElCSFIrfMFFJQ1RT6xLwR7ZDl7uRKVi80FY
+         mhu/axQVepaGyPuJy44Ej07ZSo+rwiJkfdQilBP4nIR0aA+RZs21hm3NYNagjlq+rI4k
+         3owQ==
+X-Gm-Message-State: AB4q+uHBWcJsGkv99rljSTbKVpllfae14GXxgVqEI9VWiAN5e2R9jADA
+	8+5I4ouVw/RsYMZYoQbmOFFLbS8JiXa2vKYfB1V0BZLxpA0RgXvlr8kimhVKtA==
+X-Gm-Gg: AZFdTZdfm5m+THdYZD6xBZYm4pSS2txECXmjOftwWLntGDks7mpd+13uRNu9hyISVkU
+	BHuVkZmdPXp26G70kbrzUXWtSBovEPU2cuUrchtxYT9WJvivtEtKal6WUL9VjxeexhyBio5uZxW
+	O6KPGPoYQF9cMCY2OK/TdisOkX3izpinM50P+yLweaY7SFVOyyQPuqKPGDZJG0HDMMdLEZM5g9E
+	e2wo+wvr2YwTmIuEOyYgRqIrusuCTjYtcWMrhuXeXLsJf7pSZRpkmqJJoLVW4CKjzJLiFOVWkxm
+	uMV5nQFsjlK79HifduZUTvsU4K7vQ4A0/o9qkmauwgtTwYRxNrR+NKJkN8cmiPQ/47x6O/0dPy7
+	/YJKQBqufz8/j8J7gRAg8S3iA5+g7f630qEo9+ONiQbljTztOQTO0UOTJkQDme8+qydMNziDC6j
+	MDelY6h0WY7+ur7Dn/sK99uVk96Nfbx3K2CI5BTg2xavCyR2RRH1RfKcvVOXYRFmd0trNmBOwtb
+	cGda8t6kwhlE/QtHOYa2IrCvnYigFqTOe5049Z0fsRlUSnw9uFY3zEln2sT92EjI6qAczNUDITW
+	AhgfuHQDjFFYi1SJip7fIFVP5uogahWFgbQ2HyO+VTG8vXO2fESwLwg7ANhAX88n1yuvpHhdrrN
+	1BcU3TS4lHny9OGDmfaFy8Qfc
+X-Received: by 2002:a17:90a:dfcd:b0:3b8:ba8a:f10b with SMTP id 98e67ed59e1d1-3b8e9d2f593mr521611a91.1.1797079354165;
+        Sat, 12 Dec 2026 04:42:34 -0800 (PST)
+Return-Path: <ankur.tyagi85@gmail.com>
+Received: from NVAPF55DW0D-IPD.. ([147.161.216.252])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea45a3cadesm173051b3a.57.2026.12.12.04.42.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:00:52 -0800 (PST)
-From: Alex Kiernan <alex.kiernan@gmail.com>
+        Sat, 12 Dec 2026 04:42:33 -0800 (PST)
+From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Alex Kiernan <alex.kiernan@gmail.com>
-Subject: [meta-oe][PATCH v2 3/3] stdbuf: add BSD-licensed stdbuf from FreeBSD
-Date: Sat, 12 Dec 2026 12:00:31 +0000
-Message-ID: <20261212120032.2250946-3-alex.kiernan@gmail.com>
+Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
+Subject: [oe][meta-networking][PATCH 1/3] open62541: upgrade 1.5.10 -> 1.5.11
+Date: Sun, 13 Dec 2026 01:42:24 +1300
+Message-ID: <20261212124226.542234-1-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261212120032.2250946-1-alex.kiernan@gmail.com>
-References: <20261212120032.2250946-1-alex.kiernan@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 12:01:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134385
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 12 Dec 2026 12:42:44 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134386
 Content-Type: text/plain; charset="utf-8"
 
-A standalone stdbuf for images which exclude GPL-3.0, so cannot use
-coreutils', and which do not want to replace coreutils wholesale with
-uutils-coreutils.
+From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
-The two source files are fetched from the GitHub mirror rather than
-cloning the whole FreeBSD tree. Installed via update-alternatives at a
-lower priority than coreutils and uutils-coreutils.
+Changelog:
+https://github.com/open62541/open62541/releases/tag/v1.5.11
 
-AI-Generated: Claude Opus 5 (Claude Code)
-Signed-off-by: Alex Kiernan <alex.kiernan@gmail.com>
+Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../packagegroups/packagegroup-meta-oe.bb     |  1 +
- ...f-stop-option-parsing-at-the-command.patch | 29 +++++++++++
- .../recipes-extended/stdbuf/stdbuf_14.0.bb    | 52 +++++++++++++++++++
- 3 files changed, 82 insertions(+)
- create mode 100644 meta-oe/recipes-extended/stdbuf/stdbuf/0001-stdbuf-stop-option-parsing-at-the-command.patch
- create mode 100644 meta-oe/recipes-extended/stdbuf/stdbuf_14.0.bb
+ .../opcua/{open62541_1.5.10.bb => open62541_1.5.11.bb}          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-networking/recipes-protocols/opcua/{open62541_1.5.10.bb => open62541_1.5.11.bb} (98%)
 
-diff --git a/meta-oe/recipes-core/packagegroups/packagegroup-meta-oe.bb b/meta-oe/recipes-core/packagegroups/packagegroup-meta-oe.bb
-index 85db676a6831..d5b68fe994b6 100644
---- a/meta-oe/recipes-core/packagegroups/packagegroup-meta-oe.bb
-+++ b/meta-oe/recipes-core/packagegroups/packagegroup-meta-oe.bb
-@@ -415,6 +415,7 @@ RDEPENDS:packagegroup-meta-oe-extended = "\
-     smartmontools \
-     s-nail \
-     snappy \
-+    stdbuf \
-     tipcutils \
-     tiptop \
-     tmate \
-diff --git a/meta-oe/recipes-extended/stdbuf/stdbuf/0001-stdbuf-stop-option-parsing-at-the-command.patch b/meta-oe/recipes-extended/stdbuf/stdbuf/0001-stdbuf-stop-option-parsing-at-the-command.patch
-new file mode 100644
-index 000000000000..b8b33d09bfc7
---- /dev/null
-+++ b/meta-oe/recipes-extended/stdbuf/stdbuf/0001-stdbuf-stop-option-parsing-at-the-command.patch
-@@ -0,0 +1,29 @@
-+From a49fd0b8e092d84f262c3d343fe24a7c7cbbffb2 Mon Sep 17 00:00:00 2001
-+From: Alex Kiernan <alex.kiernan@gmail.com>
-+Date: Tue, 6 Oct 2026 17:38:29 +0100
-+Subject: [PATCH] stdbuf: stop option parsing at the command
-+
-+glibc's getopt permutes argv, so the wrapped command's own options are
-+taken as stdbuf's: "stdbuf -oL grep -e foo" sets stderr's buffering to
-+"foo". A leading '+' stops at the first operand, as FreeBSD's getopt
-+always does.
-+
-+Upstream-Status: Inappropriate [glibc-specific]
-+Signed-off-by: Alex Kiernan <alex.kiernan@gmail.com>
-+---
-+ usr-stdbuf.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/usr-stdbuf.c b/usr-stdbuf.c
-+index 6b09bb6149f5..22cf67672280 100644
-+--- a/usr-stdbuf.c
-++++ b/usr-stdbuf.c
-+@@ -69,7 +69,7 @@ main(int argc, char *argv[])
-+ 	int i;
-+ 
-+ 	ibuf = obuf = ebuf = NULL;
-+-	while ((i = getopt(argc, argv, "e:i:o:")) != -1) {
-++	while ((i = getopt(argc, argv, "+e:i:o:")) != -1) {
-+ 		switch (i) {
-+ 		case 'e':
-+ 			ebuf = optarg;
-diff --git a/meta-oe/recipes-extended/stdbuf/stdbuf_14.0.bb b/meta-oe/recipes-extended/stdbuf/stdbuf_14.0.bb
-new file mode 100644
-index 000000000000..17d8f48519c1
---- /dev/null
-+++ b/meta-oe/recipes-extended/stdbuf/stdbuf_14.0.bb
-@@ -0,0 +1,52 @@
-+SUMMARY = "Run a command with altered stdio buffering"
-+DESCRIPTION = "BSD-licensed stdbuf from FreeBSD, for images which exclude \
-+GPL-3.0 and so cannot use the coreutils version."
-+HOMEPAGE = "https://git.freebsd.org/src.git"
-+SECTION = "console/utils"
-+
-+LICENSE = "BSD-2-Clause"
-+LIC_FILES_CHKSUM = "file://usr-stdbuf.c;beginline=1;endline=26;md5=4afefc1eaad5cbfec47a4a2f0a8cfda1"
-+
-+# Fetch just the two files from the GitHub mirror rather than cloning the
-+# whole FreeBSD tree. FBSD_SRCREV is the last commit to touch either file.
-+FBSD_SRCREV = "b3e7694832e81d7a904a10f525f8797b753bf0d3"
-+FBSD_RAW = "https://raw.githubusercontent.com/freebsd/freebsd-src/${FBSD_SRCREV}"
-+
-+SRC_URI = "${FBSD_RAW}/usr.bin/stdbuf/stdbuf.c;name=stdbuf;downloadfilename=usr-stdbuf.c \
-+           ${FBSD_RAW}/lib/libstdbuf/stdbuf.c;name=libstdbuf;downloadfilename=lib-stdbuf.c \
-+           file://0001-stdbuf-stop-option-parsing-at-the-command.patch"
-+SRC_URI[stdbuf.sha256sum] = "d217bb2c3ea074ea49b844b5f7a9494da5834bd49d91f02dc0c648bb15f8decc"
-+SRC_URI[libstdbuf.sha256sum] = "e8245611a10e8db646c7d0f73fdcbbf63e6cb1f9b9cb48376f24ef7f0cc9ec83"
-+
-+S = "${UNPACKDIR}"
-+
-+inherit update-alternatives
-+
-+# stdbuf hardcodes /usr/lib/libstdbuf.so as its preload path
-+do_configure() {
-+	sed -i 's|"/usr/lib/libstdbuf.so"|"${libdir}/libstdbuf.so"|' ${S}/usr-stdbuf.c
-+	grep -q '"${libdir}/libstdbuf.so"' ${S}/usr-stdbuf.c
-+}
-+
-+# _GNU_SOURCE for asprintf(3)
-+do_compile() {
-+	${CC} ${CFLAGS} ${CPPFLAGS} ${LDFLAGS} -D_GNU_SOURCE \
-+		-fPIC -shared -o libstdbuf.so lib-stdbuf.c
-+	${CC} ${CFLAGS} ${CPPFLAGS} ${LDFLAGS} -D_GNU_SOURCE \
-+		-o stdbuf usr-stdbuf.c
-+}
-+
-+do_install() {
-+	install -d ${D}${bindir} ${D}${libdir}
-+	install -m 0755 ${B}/stdbuf ${D}${bindir}/stdbuf
-+	install -m 0755 ${B}/libstdbuf.so ${D}${libdir}/libstdbuf.so
-+}
-+
-+# libstdbuf.so is a preload object and belongs in ${PN}, not ${PN}-dev
-+FILES_SOLIBSDEV = ""
-+FILES:${PN} += "${libdir}/libstdbuf.so"
-+
-+# Lower than coreutils and uutils-coreutils, which also provide stdbuf
-+ALTERNATIVE:${PN} = "stdbuf"
-+ALTERNATIVE_LINK_NAME[stdbuf] = "${bindir}/stdbuf"
-+ALTERNATIVE_PRIORITY = "90"
+diff --git a/meta-networking/recipes-protocols/opcua/open62541_1.5.10.bb b/meta-networking/recipes-protocols/opcua/open62541_1.5.11.bb
+similarity index 98%
+rename from meta-networking/recipes-protocols/opcua/open62541_1.5.10.bb
+rename to meta-networking/recipes-protocols/opcua/open62541_1.5.11.bb
+index 8a15454f04..4e78e5b178 100644
+--- a/meta-networking/recipes-protocols/opcua/open62541_1.5.10.bb
++++ b/meta-networking/recipes-protocols/opcua/open62541_1.5.11.bb
+@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "\
+ "
+ 
+ SRCREV_FORMAT = "opcua_mdnsd_ua-nodeset_mqtt-c"
+-SRCREV_opcua = "93c3bdfc9ea4718b503c6cbf57876237addd0f2c"
++SRCREV_opcua = "0efcedd79fde32de822acac48d1fc38007cea9ea"
+ SRCREV_mdnsd = "c1be962b37e4b952625d9b0a873e5ca619b1a35a"
+ SRCREV_ua-nodeset = "257db9ad98ee7ba4b67d3500b54bfc9d744a36af"
+ SRCREV_mqtt-c = "0f4c34c8cc00b16cfee094745d68b8cdbaecd8e0"
