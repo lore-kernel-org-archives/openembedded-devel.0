@@ -1,97 +1,99 @@
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.70274.1797233329204412486
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.70379.1797233323859728928
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 13 Dec 2026 23:28:49 -0800
+ Sun, 13 Dec 2026 23:28:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=onmK6vBF;
- spf=pass (domain: gmail.com, ip: 74.125.82.173, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3874cf36e63so4695006eec.0
-        for <openembedded-devel@lists.openembedded.org>; Sun, 13 Dec 2026 23:28:49 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=D6h1nUFp;
+ spf=pass (domain: gmail.com, ip: 74.125.82.52, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b62e916f9dso2547117c88.1
+        for <openembedded-devel@lists.openembedded.org>; Sun, 13 Dec 2026 23:28:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797233329; x=1797838129; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797233323; x=1797838123; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DBg3mKh+fsPsGQDZhV0sBJC8ju9a/GNYfstET3P5qXc=;
-        b=onmK6vBFXNVgj7Y4UJ71Q7S7aqArUnXLkStdHjf9SRZre8EqOMiXsCIBwF6FhArkxo
-         JAptDrPz4B1FIDEpuSKLy8IQA1TiVT5iwbFqhh10ANPKWE080Fv9FPYNyEdktHHnySGS
-         ax2YKvQbnP14LmjZ+I8FvdoLKhDo7f5wCt51GAnWlkgmI5oOerYwOPvkYl+KDA4iAzvY
-         1PXmZkkWyFQfMUI3CwAO4qY/pjwVScXRGB3Qat8/tqqDknj3j6RxLMpcpZaG7sZLVEnq
-         vwy7jT8GzGj/8JILRvfj7C79I2H07tg19vhNBUM5cPCOHldlg+3rPfs5fwnOGNcUUh74
-         mxJw==
+        bh=TgRN/vo+WwIwC1Uxjj0X2XnA/W7gU1LQoML8fBuSrKs=;
+        b=D6h1nUFpVQAgRZCY5eOznysSObg96jhLpKvNm7VRmopl68PoIkrfx0jhrnDp+qwcaz
+         rCSdg0dcjtYUl02xbNwfc2oqLp1KbjtIYgY3Cv9GnySQXJfzZB+UyPdv42U9w/LoX5xq
+         XrOvcYNOqQc7FSBHLz2IZsSl+1nfIL68mwVq83m+JbKHPpwv78Lw6min2XtPjW9+2GqV
+         caYs9IggfnZ6mDcsQLnrxV5z5aNxLXVfJbeERnA1lA+bHfabCP/124K3FWDHg7nHQVdv
+         6d1UBjx8nqG4cVNtQVV8e3ZZU7j+Bp4c0psMnko+cUr1Zl/8Y1Bw+ZF/OVHboezoaRsX
+         UdtQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797233329; x=1797838129;
+        d=1e100.net; s=20260707; t=1797233323; x=1797838123;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DBg3mKh+fsPsGQDZhV0sBJC8ju9a/GNYfstET3P5qXc=;
-        b=eWqZ7j+DNz/uOuyRicc56ag70v7lhUFW3J8L5srXbiVsjUvSishV6QFbzBKcScVYs0
-         PAeLyS6XEjxY+sEs/EAqqbA7Q29NQSj618xTj9t7PfiOJQ4FJslTXcjzLJiN0wbE22hQ
-         xt4j2fnIbIMvr29RO+R9taalMrVfEoAbhlhOR833FnH9eBy4GzgTRWdYxCNAUsbr+PvE
-         Bv3PsAvg6bDzK90wIc6I/Ee2N4eS1T5mzCZIZF/Q4gazmvf/aAtj/sFz2qZTKZ7eNIIr
-         gIUwdxc3buoHyewK7HUMoW64phml1IDxG94CScwoQGV3pdU5CvrF3em1Q9XurUqzIuxY
-         KtfA==
-X-Gm-Message-State: AB4q+uEz+bVTi4GYxcwuJyamYmrWTnPX1iORT29wMf+LaghShFSsrNbE
-	CNMCw2W/qDob3+gbxWuUR6zni29Ov94k12zqJ1++n48lSAkqMhC1ZAWg725H013L2e2KCuCv
-X-Gm-Gg: AZFdTZeI3GBmk+E1G5fQ+t3Ysx+cWt1WU1NLyWTXw4jsqhswu5DP4ClkefkuNpy6g7p
-	0PY80dN1uN7WfR+DmLJnSKwsk3xPM5IvHPj5XHFXBbxheoiq5K+sRMpoeWcM3mN6Eny+4ePirvy
-	sn8cHiAzPviOu9XaQSRn7FeOcSE8nhrssfu6/oCTLeIronD87RSMS3Zswx/xBRbQwejUGsBsa3g
-	Falf8UxxeyYP0umJMZb2Qw7a7DDedEAniKjG09dBhmNNX2VvKA+ixkOkT1cXc43OmuadpCV6lPz
-	/e074A4Rm/M53Bk5w098g+YpTpo0YYM8KVARPvLoMlGypcRXYkZPpdJo3OME1r8gcTf0kS2zq8n
-	PKjrFGW9S/k5YtD4zQYaEAqhZQK/rMwbuyu80WIRJazeGmkKDQXO5yFHhsOb2e/GzSthY+lvDxf
-	8HdBAFDkp4mY+cGVeL1M8/Y7zO8rBV39qdaHtfdk5pf0Y8YxxrlVBZVbPVy+iG4ORJw4zoswFTx
-	12ZuzqMQXoDGND/Gq49rOgp6e3CnwYuq7hA0u4zpMGR9tjT4M/VNjgd1aF7z+L1JSykbLePnih0
-	60oF78RMsJ95o/J1g0ztHuHP4t0RJYd98yBT0TegITF5DLcqHWtMBrBq/fTpkaNnEVmP5Iyrmji
-	ekL7ufUWsBRVe/ZpHpAAIELKHC+rbzXNKbG9e8XIClVqezuhmDADEnFp7pbJ2DZ0FNwiDRdSUF2
-	OLAnO20p1ZODwOYYDaQ1k3+dzyAcFs1zhdLMbu5I4zN8m+dsUMcCNCYCQ5M5k5Z8rPUv+5lywhR
-	yx9ABuHV+Cf5S7RCBrzv2Se/YuISbZFFaAvv3Uy81jxD7jr1AWJH85XoiT2O32db5KN/HGpbDso
-	WaIK65tHCcd+JRqSQmcvywzQQg==
-X-Received: by 2002:a05:7300:80d6:b0:386:a816:ca16 with SMTP id 5a478bee46e88-389fc93a7d3mr7348702eec.15.1797233328619;
-        Sun, 13 Dec 2026 23:28:48 -0800 (PST)
+        bh=TgRN/vo+WwIwC1Uxjj0X2XnA/W7gU1LQoML8fBuSrKs=;
+        b=1Ar9uEpDqrhVlIFrKWWrN2FdjbAK+eOg/Ha1YLeTRER9RNbO5xIH6vyVNIMNgJq9CS
+         yH6m1uqIClsOS02huko9q8JNN876Ggeso9bYkMlpicBRDzd5xuTISQE7lFhVOjCPKDAx
+         pB/g6hOvl8YR4fkfUPHqF/fazTLMObfizJsYqTCUgPRokjqopmRWf8COWqxAB9gHTZrE
+         4dciARrpNPhXTGwODSbwsDCJ4YczcWevLCLPRXT4orW52ResxLWRLPygDYWlLO+3OR16
+         aCkb+5Ovr60yljScA4MQOFeuTib9AEpgqj+cNxUkXzkf5jptLLuQc7iM4m2XNPEv+vEw
+         VLgg==
+X-Gm-Message-State: APuU4Z+PBGdt4wg5cd4bT/A1LKP7/KJmkL2T5nsJGzyo2tpzMchq6lZx
+	HuSQ7y5dsFRv21L7exvUsVlimsE/hxmD29vv4pGe85eEG+qUrptxgIBK2EmppwG624Rn02bU
+X-Gm-Gg: AZFdTZcBX4jg6rPkTYxUwAO9/QScK9KJfOamBHxfwntUNqwWzI2/rlx+ICDBFrq5a4L
+	JgTe62z9MlYXoSfZmbFrwWwvzpBtfMzA1qRe6exMzaEHERbwTb3OE7CSh0qO+yDoaqGP2lEfXiT
+	cvFLPtN7JOsf8ieulgQguxHKXGXYp3PsJ2FAMfy+QD3t8q9s8LlgflOJr/G3wXLAjqUqTaEgY6Y
+	ylFfVQg4OpKSh3Vm85Ui7sHj+yexUgEXKsm1525ntSEhCkQbCV9ilwSSHENnmhb1B4zPVBH3nlc
+	XTxUFUOFZ7R7lXTGg0wSVTPgDM5atMqRMluc8Nd2cN6zG8+m1YXS4kQqu74ECE8qU5i9ZiZkd1f
+	0pLihFXu8C9mb6S5yhUPnQXtpMAmbn1zTnrJQW/KJatx9pma2kKEbP9CL/J+isijN7T4JSPXRg4
+	xc20ZfydAGCNAzasAZvLl7csHp3NAk1eOgEXl0fUmzUzIO89mDNVrLocCfDg+dnixIytjz2wgXw
+	tzRNoBvwukq+IAwhQA/fGVQ0Ei35NbAI3K+An3P7cDGsWf/thhjRM3bgL2Oum6G/ZsvWefOyT4e
+	2J78nx8uui20I83v+8uusnPO3x+92Y+49ad+FplKaQx0ANgXJgKo3gbZFu7MT7lD4Bt8PMX9sQZ
+	odndKYCm8ojT2mR9BGLg+JTujHSrXh4C4sDB+EFp+5KKyLehXtaBjPuOeKtGQrsQYukl3BE2fLi
+	wZlUSPmj0XEqu9TkK8/MaWJDVcxUkJ+qDlxLMV6JrbpsF43XFnFQvRlbRjtQzWlAwgaH1OS1/kd
+	7o/6SLV4N9EyGj1F5gVf7lYPUQuPDflAfCDVswmKrdmZNgR7k88BniocP6hnQ9saTWhJ3N5v82/
+	PMVBL2FFX0Y3W+EUqFcIQTCOwQ==
+X-Received: by 2002:a05:7301:d86:b0:386:b4a1:d92a with SMTP id 5a478bee46e88-389fc7ffa47mr7025435eec.1.1797233323091;
+        Sun, 13 Dec 2026 23:28:43 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7d6sm23687889eec.5.2026.12.13.23.28.47
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7d6sm23687889eec.5.2026.12.13.23.28.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:28:48 -0800 (PST)
+        Sun, 13 Dec 2026 23:28:42 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 10/10] python3-xlsxwriter: Upgrade 3.3.5 -> 3.3.6
-Date: Sun, 13 Dec 2026 23:28:37 -0800
-Message-ID: <20261214072837.1844204-11-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 04/10] python3-pyproject-api: Upgrade 1.13.0 -> 1.14.0
+Date: Sun, 13 Dec 2026 23:28:31 -0800
+Message-ID: <20261214072837.1844204-5-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214072837.1844204-1-khem.raj@oss.qualcomm.com>
 References: <20261214072837.1844204-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 14 Dec 2026 07:28:51 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134426
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 14 Dec 2026 07:28:52 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134420
 Content-Type: text/plain; charset="utf-8"
 
-autofit() works in constant_memory mode, support for newer Excel
-functions such as REGEXTEST(), REGEXEXTRACT(), GROUPBY() and
-TRIMRANGE(), and trim range references like A1:.A10.
+Pass backend configuration with -C/--config-setting on the CLI, reject
+malformed build-backend values, and SubprocessFrontend raises the
+original exception instead of waiting forever when talking to the
+backend fails.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...{python3-xlsxwriter_3.3.5.bb => python3-xlsxwriter_3.3.6.bb} | 2 +-
+ ...-pyproject-api_1.13.0.bb => python3-pyproject-api_1.14.0.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-xlsxwriter_3.3.5.bb => python3-xlsxwriter_3.3.6.bb} (82%)
+ rename meta-python/recipes-devtools/python/{python3-pyproject-api_1.13.0.bb => python3-pyproject-api_1.14.0.bb} (87%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-xlsxwriter_3.3.5.bb b/meta-python/recipes-devtools/python/python3-xlsxwriter_3.3.6.bb
-similarity index 82%
-rename from meta-python/recipes-devtools/python/python3-xlsxwriter_3.3.5.bb
-rename to meta-python/recipes-devtools/python/python3-xlsxwriter_3.3.6.bb
-index bb51be2780..f1b8d615f1 100644
---- a/meta-python/recipes-devtools/python/python3-xlsxwriter_3.3.5.bb
-+++ b/meta-python/recipes-devtools/python/python3-xlsxwriter_3.3.6.bb
-@@ -15,6 +15,6 @@ RDEPENDS:${PN} += " \
- 	python3-io \
- "
+diff --git a/meta-python/recipes-devtools/python/python3-pyproject-api_1.13.0.bb b/meta-python/recipes-devtools/python/python3-pyproject-api_1.14.0.bb
+similarity index 87%
+rename from meta-python/recipes-devtools/python/python3-pyproject-api_1.13.0.bb
+rename to meta-python/recipes-devtools/python/python3-pyproject-api_1.14.0.bb
+index 64221415d3..68503d7017 100644
+--- a/meta-python/recipes-devtools/python/python3-pyproject-api_1.13.0.bb
++++ b/meta-python/recipes-devtools/python/python3-pyproject-api_1.14.0.bb
+@@ -6,7 +6,7 @@ HOMEPAGE = "https://pyproject-api.readthedocs.io"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=11610a9d8fd95649cf8159be12b98cb7"
  
--SRC_URI[sha256sum] = "428f41ab403564b0c4572112aa1f6ff92bbe2a4a75eb2f18e4e631b8d3645808"
-+SRC_URI[sha256sum] = "eca2c42e07de1b00a7c32154661c7b52b198cb0efa37774e3d2c4b5d79125593"
+-SRC_URI[sha256sum] = "8e6b10ef8cd3282528e72a43174b28058e5a2e518021590e8efd37c14880c5e4"
++SRC_URI[sha256sum] = "0e7e323dcb69cb06550bc67345deb4ff4fab7f044919cf57d116bd56e5bc2102"
  
  BBCLASSEXTEND = "native nativesdk"
+ inherit pypi python_hatchling
