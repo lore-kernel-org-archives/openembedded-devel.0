@@ -1,58 +1,58 @@
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.88511.1797289554438224520
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.88519.1797289561056900354
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 14 Dec 2026 15:05:54 -0800
+ Mon, 14 Dec 2026 15:06:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=gJ2ijWuP;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.41, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a357b1c649so72205f8f.3
-        for <openembedded-devel@lists.openembedded.org>; Mon, 14 Dec 2026 15:05:54 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=JwrRzT1C;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.221.51, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492690dd5daso83702f8f.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 14 Dec 2026 15:06:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797289553; x=1797894353; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1797289559; x=1797894359; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=As8Fe9N6ORpR44wdVDT/kmYZuZJGjle+Ljm8TiO/qX4=;
-        b=gJ2ijWuPB+vJP2bc+bmpAWXnwFpIw8PFna2YlhGN64dUwWJ8ndG3w+pmhYYaBqzzwD
-         dDstFcIF1t9koUaSQid6GUamEc6ybEgaVO0YjkVIXW1qcpRzmd4Er6o5Srk9uYQSnm0h
-         JmJF877yeZo7bKNTKyd2xMGH57Pr9LvDrvXpY=
+        bh=j7V58GxzhWvisRU9Oa2DfYPv8XxuBElkmtDJ1u/V9QA=;
+        b=JwrRzT1CKur0mamuo1kI/F2OGUqnImRj8EfKZMbyb5iQB6X3xh13TLzbVJTWIniKpG
+         FB9UOBeqpvw9CCcBEZpUcYTN4Wene9fIQyzRvD0vLNQMGoUWduY7xCeb3hWsicoSTMEJ
+         ltNwxmbyQ+uFCX+MfBbPikPfBzp+gm3dmETZs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797289553; x=1797894353;
+        d=1e100.net; s=20260707; t=1797289559; x=1797894359;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=As8Fe9N6ORpR44wdVDT/kmYZuZJGjle+Ljm8TiO/qX4=;
-        b=mJUGB8he80Gqp9fT3g0V6pDKCxEAlLdB7/tdkjeBqvJH/ak9a/+EVCOMkSY8rMl36z
-         c0G8At5KcB7tc26rBd5BELRPvJUyOXuabHcHn6/t5x+EWbfntqyMsDseBuSS/3FiIAND
-         4T3Dzj+BBvysevY6PlOP+edcYdNunSM378Ffmv7jJizjqITR5dN7iJvpbIulxJ08pukg
-         dvuSM1d8BRS1zJ83aqKlOiiuGmoJp08DLT/Eqfbi/lezuoIGqvkDw9icuoyiSIpDrAKd
-         Wvkyixs7Mar51WdrnqHG+57VK7W/gE9oYSUMp3kAZCT2hI/sx2qLYoG76pWzROIE7ORQ
-         bouQ==
-X-Gm-Message-State: AB4q+uHP04FU4uzDW4fBnVoU9wWQDg0TwxSQg7Q1LJQFGTk7eV8xORi5
-	Ns57AZBbeyhq9rNRZFpIVBZmkU6SHyKMNRuXV4Ba1msTK9lVMUIfqN8Zv7iYqaMAVxh2Fuw2zE9
-	R+GNQ9/w=
-X-Gm-Gg: AZFdTZcrcXh1NL4EONC1Z9kpU3qDDZqlcaY/p9OZBALt+v9WQ0pfCS2tgBYeMlOBQd9
-	7kQUKWmuOXujbIQAC3Vg0zjWX2DwvomN1eFHSgyzPmEcekYGp4srmcbJZTAZVjaecZM68epSsH/
-	QMkRxHDjWhn7luwjwa1xwl+UkBrs1ah1AxLMiIzwDHNeF4CCuDp455odwzVl0e8bsY0a7LqqTvT
-	Oyxhz/NEhklD8T3jHUZdcYiZglLsuDkt5JCVkvaYhT+DuBi3OqSq+OStznYGzMY1h9RXAlJP5iC
-	Sym69prXMzhyZwjZAkrFeXAseVnWveVL4+lQylzTvzvbWSlsVbKDHZNU3JA2W6pQ+gUXpMZOORu
-	l0wsWdoY64LArH9WE2EMPGs/Iygm9ZB2rcYAcze4lN/+mDr+nXaMSq+bMvE3W9TCbb3ZTSP9elG
-	RMs7Zo6/1POV7XXQ8GZrBU9wsS3aesb/sAq0pm3gLe97Y8VVSj4tAJG2pFTNO9qT1VYGbLvMIbr
-	3FjliBtwqt/tt2km0OXl8IjCbimdeqGiby76Jp9ZXF4iUpuz/BoGo4la6iU499CjZxjZ93exk8f
-	u8nrIqY8cDi+CL2a4+tSRu3hdOVP9SRpM5WDFKo6IqyYKL6IqqDxTCv52A==
-X-Received: by 2002:a05:6000:41d3:b0:4e5:1d33:66b9 with SMTP id ffacd0b85a97d-4e92617ec82mr220899f8f.57.1797289553014;
-        Mon, 14 Dec 2026 15:05:53 -0800 (PST)
+        bh=j7V58GxzhWvisRU9Oa2DfYPv8XxuBElkmtDJ1u/V9QA=;
+        b=HLj/ajqYkqWFx96ZtCJNd5LcaYwxoGN/8lzGSh3odiaaC5mqRZF4K2nBQXLB6AHKO1
+         Jtfe8aiWH6VB5cYbTdoY52EmhUtgtrPN0P/z9x1E6oC8s9a4tZPRL5jxlFO6vWTWn9K/
+         ZWKVgy2pGxMNG+oDz/t5K+7HkIQ0U8kgr1OrdA4YxYLBTpnAY5cWb9SAszjrsq4sO0T2
+         CWjHwN5mOpNRrmgD5RLckyJCQZWsH0z9cWwXFQ4m95EFjv4PqoFuHWqQP3qQmM8a80GT
+         8BBs8AVkqhphe2LU8+aojaEknEb0c8OpjXsvX08R6BYskC/sy0MQ8gaWtyQfzw2VAfZU
+         ccCA==
+X-Gm-Message-State: AB4q+uHBrtAOVxAUi1AMj0jeZRxWqo85sF/QGRnn7o6DirUQJhDVqT9d
+	uC2GJj9AuKUFg4iU3Z4fTQWLwjyQ/TD1nfpviU5YPk46CjfY9LyqdDLIxr3ZKicVeNNWhGK+kLg
+	UK/oOK2g=
+X-Gm-Gg: AZFdTZdFE+n89wF5PFy3J0j6KxnkPOd+Ld/XTjAKt7TeikruZBTPKuSwXRjhWBj2Pba
+	IzLBwURmeAb2WDFtIThhWfh+EHUi+uFydRNODDnJvlas/Pe0YKxX1xeJ60AlfJMIAf0JKWz+ict
+	86tlFodDthJ51PZSfS9jh25baDJ8sdQNNv6xh0QqWjSsUqSAKO+MAKciZytoMXDvo6hOzV97las
+	rhvzGVCB3jHXrxrLmGwJ84GDrRAbi+rNmwGko9XQka9sPvBJejfhm+D2p4aXG3AdWNFdanWtJgY
+	TyrPuK8K/UMW7aoDWWn5SUDXU5pVBMCe+Fk4u5PpfuI/ohwGbKZ7jeABIT6Ug8E+XQt0Ooz6cfi
+	PabqJEWbI4B9xxwv1UJcGEhb8kck6+BhmQcpXJ0Urdz9vKwEFu4xMscO3rFCN9bEMjgZDaRFEsg
+	419OVuSIQ2g8977L3j/a+gOSeeCSyE3qKojHgSxMyWKENnDgTWMkX5L4nh8tBMYGZ33wFpItjvl
+	iWUK44Cy/S33bqWHg/KOLtMCb535oS/ZMwZLkbg+cT9aHB77tV4Ry+YfZPJIdRGfzntE9CkD0GK
+	le9GtBVbejmElyythujaPXMRCsBL4FrbpolXzvSO8xjiRX+JWhg59d3vUQ==
+X-Received: by 2002:a05:6000:1869:b0:4d7:a608:3795 with SMTP id ffacd0b85a97d-4e5587fe2femr12788156f8f.23.1797289559611;
+        Mon, 14 Dec 2026 15:05:59 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:4c66:753b:a5ff:9b11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e903dea31asm1187277f8f.27.2026.12.14.15.05.50
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e903dea31asm1187277f8f.27.2026.12.14.15.05.56
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 15:05:51 -0800 (PST)
+        Mon, 14 Dec 2026 15:05:57 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-openembedded] [PATCH 07/21] meta-multimedia: Use booleans for task and variable flags
-Date: Mon, 14 Dec 2026 23:05:26 +0000
-Message-ID: <20261214230540.44986-7-richard.purdie@linuxfoundation.org>
+Subject: [meta-openembedded] [PATCH 10/21] meta-networking: Use getBool() for GI_DATA_ENABLED and GIDOCGEN_ENABLED
+Date: Mon, 14 Dec 2026 23:05:29 +0000
+Message-ID: <20261214230540.44986-10-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261214230540.44986-1-richard.purdie@linuxfoundation.org>
 References: <20261214230540.44986-1-richard.purdie@linuxfoundation.org>
@@ -60,34 +60,31 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 14 Dec 2026 23:06:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134441
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134444
 Content-Type: text/plain; charset="utf-8"
 
-BitBake now reads the noexec, nostamp, network, fakeroot, export and
-unexport flags with getBoolFlag() and fails to parse when they hold
-anything other than True or False, so "1" is now an error:
+GI_DATA_ENABLED and GIDOCGEN_ENABLED now hold the booleans True and
+False rather than strings. bb.utils.contains() fails on a boolean when
+introspection is enabled, and comparing against 'True' is always false.
 
-  BoolValueError: Variable do_configure[noexec] should hold a boolean
-  value and must be set to True or False, it is set to '1'
-
-Set them to True instead.
+Use d.getBool() for these checks.
 
 AI-Generated: Uses Claude Opus 5.5
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- .../images/meta-multimedia-image-ptest-all.bb                   | 2 +-
+ meta-networking/recipes-support/spice/spice-gtk_0.43.bb | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/meta-multimedia/recipes-multimedia/images/meta-multimedia-image-ptest-all.bb b/meta-multimedia/recipes-multimedia/images/meta-multimedia-image-ptest-all.bb
-index 8ceb617fce..a79df33c57 100644
---- a/meta-multimedia/recipes-multimedia/images/meta-multimedia-image-ptest-all.bb
-+++ b/meta-multimedia/recipes-multimedia/images/meta-multimedia-image-ptest-all.bb
-@@ -11,7 +11,7 @@ require conf/include/ptest-packagelists-meta-multimedia.inc
- # Include the full set of ptests
- PTESTS_META_MULTIMEDIA = "${PTESTS_FAST_META_MULTIMEDIA} ${PTESTS_SLOW_META_MULTIMEDIA}"
+diff --git a/meta-networking/recipes-support/spice/spice-gtk_0.43.bb b/meta-networking/recipes-support/spice/spice-gtk_0.43.bb
+index 5dc30e58e2..17ec8c4fe7 100644
+--- a/meta-networking/recipes-support/spice/spice-gtk_0.43.bb
++++ b/meta-networking/recipes-support/spice/spice-gtk_0.43.bb
+@@ -33,7 +33,7 @@ do_configure:prepend() {
+ GTK_DEPS = "gtk+3 libepoxy libva ${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'wayland-native wayland-protocols wayland', '', d)}"
  
--do_testimage[noexec] = "1"
-+do_testimage[noexec] = True
- do_testimage[depends] = "${@' '.join(['meta-multimedia-image-ptest-'+x+':do_testimage' for x in d.getVar('PTESTS_META_MULTIMEDIA').split()])}"
- 
- do_build[depends] = "${@' '.join(['meta-multimedia-image-ptest-'+x+':do_build' for x in d.getVar('PTESTS_META_MULTIMEDIA').split()])}"
+ PACKAGECONFIG ??= "${@bb.utils.filter('DISTRO_FEATURES', 'polkit', d)} \
+-                   ${@bb.utils.contains('GI_DATA_ENABLED', 'True', 'vapi', '', d)} \
++                   ${@'vapi' if d.getBool('GI_DATA_ENABLED') else ''} \
+ 				   gtk lz4 opus sasl smartcard usbredir"
+ PACKAGECONFIG[gtk] = "-Dgtk=enabled,-Dgtk=disabled,${GTK_DEPS}"
+ PACKAGECONFIG[lz4] = "-Dlz4=enabled,-Dlz4=disabled,lz4"
