@@ -1,82 +1,98 @@
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.70266.1797233312368544214
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.70373.1797233313305947308
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 13 Dec 2026 23:28:32 -0800
+ Sun, 13 Dec 2026 23:28:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=aGQFFxN4;
- spf=pass (domain: gmail.com, ip: 74.125.82.51, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5ffcf1681so3713931c88.1
-        for <openembedded-devel@lists.openembedded.org>; Sun, 13 Dec 2026 23:28:32 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=FfVkhkTu;
+ spf=pass (domain: gmail.com, ip: 74.125.82.44, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so5158526c88.1
+        for <openembedded-devel@lists.openembedded.org>; Sun, 13 Dec 2026 23:28:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797233312; x=1797838112; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q1WONxNhqFjex5F08ZwSnImnwyQ8ibJGvJCKwfV9ojI=;
-        b=aGQFFxN4vwGpZnKutlzpAXPLVZ7ig8E3CgEY3faG84eMHTJJQm1Jiw155nm8403VHK
-         rxBsZS98pnI+w2BxLA+qQVF0MVZgyRvfFSb6vTiasXbL54xau1vtMYoWUpmqHg9Q92Mz
-         xpHps2/J/0OpzkQO6RyaVnYpqWFkGMM3J/bTXeS7Tx7IMH9QLjy/ItoV4LDHMD7ZsRbA
-         RXDOVCl/uhiPWDqq58QRIi4A09hQKC2jXcLEdTmCG4p61IPadHsRz6f8/Kd4XjwJHzBF
-         D3ig/E2JcwgYExQV+m4oisGC53HmA/hSKbC9nIPA58CHSL7EZPXXp9J5aXRE0SVJZl2N
-         QnXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797233312; x=1797838112;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797233313; x=1797838113; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Q1WONxNhqFjex5F08ZwSnImnwyQ8ibJGvJCKwfV9ojI=;
-        b=0dPa/DHBNnpaUadQnyAxtg0I+BQ1LuwBm8wTnTvbn15dn2WFUxP2UhsZbnAB/OJnpY
-         0mbxNgmQfTyT1CmsH4+bKuuR3xgEsT8GWYzyK5wEvlFH4ymVYCkvFggvewt341bQbEwD
-         9IHASXMFxDrSzZqoUXlNYlQacSfpK22dG0M7kkhSOOBlcZDglWqjk5zgokFjMbmG8Ig8
-         zlUm0CwekJSNbKpK+/cMu01X10peLlXnbeev4lv+7nPY6xUH94vhrjWJ4/q4qsVW1hFi
-         g5Q6fvJcYTu2Kw5sbb/ove+ShcwbqNboeTfp0nyc1BOgPzJ8nMAmhDUa+HbuP/qhVD2A
-         veSQ==
-X-Gm-Message-State: APuU4Z9eWeCqCj8jo+X8UF2gdEPbSoBQwxxcMi7QfIz5p7MzBIpEvjHn
-	lcH09qrrusyPLZEul7K57EKF5ErBt1mtwwOLB0ai+t7AVOw7Pc1F/7nJkwBUrD+At+af78q7
-X-Gm-Gg: AZFdTZfjX0LV3l4lTKbVCXRytZ5comCVrtX7+E69644o0pIpDjbmgxZExbiD+UCL3PM
-	YNL2tz1PLE2K6Z+F0skkcqYoAw50WA1/WfvWfdhEZXkMZaIMsXxupYaOfeSpeyNGG8tfPvV9WoG
-	4fe6qQqLQEmhK4/DblaxxGG7/P/bVjoJFpbX8GZ2/Z9Yzc6qz5h2H4CMuUb61d1IM3wXLopBjWR
-	V9MmurVccm3/VH15r1FYx4zTh6r0dQrVWVr9AeJ9TQ2iEDy8YFF0yt6hOr9lk0g8JEn+FQ0VKIU
-	n2QNVSUbvs7LHvchFbhKuruxiHRwzYhKyzeF/e4ZS7+u31Kd6B5KJ/viGgtmIZsBKeRex/wxJoZ
-	dFlfDhy0NXNxjLHa+f5IQi1VgQJrPDYOJGhngrD9bc0adzMM8YzWQDQvrqe0wnt0q4FACC4vDhf
-	yg+2Mia+wERlsDPQBQFfPLcHv8nSB7RiigQXPSH/An2hIjvOi6IZQVCo9wmN90hP08YeZ1bcWOe
-	vbwW5EDAEQk4kEG7ZiL5QDwlIlc5kJwJUa/4RNJvYg/4iE8Z6tIrRb7JM+KHIMKxUGTakiST2R+
-	jqScL+3hacU/aYtD1884rdn+6MVufHeXJeCFozBaIfUaCkJo3J4XXzDmjdTcLBAKEowf04DVbwc
-	q8+2qilPDtOd+Iio1HBU8nvxKbrARd7mdsUA5X7gmp9py4MmefZeHPngemwcYBpUqDsxcVg/D22
-	d3rlmqL2pnF5mbSw73PVz58AsJggvvvmdRg8LGD/SUk76vuuUuREeWxynaF8Uq8RaB+YqzRkIMJ
-	c6wpNbXv2S0NYmG1+l+fTtpjXXEHeINu7O/N2T2t+/DIrkziwLi5cyeprL40fbfE7I+8C9Kjo+p
-	cZ+gA6QXcARlwze+poawvOQ2MQ==
-X-Received: by 2002:a05:701b:42c5:10b0:15b:7f7a:730d with SMTP id a92af1059eb24-1b621bb59b4mr4718868c88.28.1797233311626;
-        Sun, 13 Dec 2026 23:28:31 -0800 (PST)
+        bh=P/cPfI7O3LOslGWuJ1kJoNOF50bsRUDjBk3RVGvXqkc=;
+        b=FfVkhkTuybhmQ/DCH1X7efFTDVJ3blEbHOy1bhVRIg5exG/jaVIyxYNy/VduMaiapA
+         N2SIloA8VV8RcH+XKJKX1cPw7zvlCOeOfT7VWdB7vIG0UYSkjd3cB469WldjOI/xVQ67
+         PSU9QX4ylt5X7ADUwMMxaPWPBeQH2rm7wW/MyZUyqqVly/sPYjOML+FNSUstbim5ci+c
+         ZVFI2ZgdMLXSflE/oecpZ3g8t36E8y6K0Zn+kGsuUD+P7oDZaEhR48sAHe0i/lnHuP3B
+         DeDSOH23bp2IWTczlPDZIRQkyZl3LqndcrpYz//NmFQeAGjJrI+86rWYYWqoypnHjTnk
+         ha6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797233313; x=1797838113;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=P/cPfI7O3LOslGWuJ1kJoNOF50bsRUDjBk3RVGvXqkc=;
+        b=LuTYR6Hq673T1BSkOpeZvhJ1D9Uz3n4tNNN+QYQJjkRU8kCDWNHT4k+A1xZMrUFBuB
+         pTKf/e6fq0xeBm8POzujlVjNDxUhpJ9HF/29/B851XkI5kXVIdsBfaJ8gk4VVopRkvdW
+         FPSEg03Mque/25GLvCPKH5mMQ3tXPOJXf6TsuefObl461dzXy4o3YChACr+LeGSWY8E2
+         t+hjleLPWeySp15jKrD/9zwXGGnp5wlQ7AhGROEAO1yq6C9PQ1AF4DvhkAA+h0GHfewJ
+         mhC0JhlpZA6/5tMo46YNywOPP6LfOUzh3Kd9xrYO9LmrSxrcMmp2iSvPTX3DhKd6umrj
+         enAw==
+X-Gm-Message-State: APuU4Z83bIEgIsibWtkOn82bB31HiO0t2/7l46kRry3ik5fzGS/xZlch
+	1OiX4qpS2yjwVPzHjob9bwaR9+E2u0G67YJo/wjBjSS3fhOJ9haJ9JHx1dYIwFgZknMpXjmd
+X-Gm-Gg: AZFdTZc7Q4+kAhF0FLPWeIcfcDESNYpEzScuuW2ZS362cv0f2Nxq3uLCbFJmk6Gun31
+	OCY1dT0Lds/DETvkGE93PKZB/Oip8irS4d6BeJYV9w8mMM+V8yc3E3znxRjCpc3zttKESpVi/hK
+	3YCHgUttXRX67Q1Mb3Esg/Jh+qIRBdAv5lnW4fcHp6a/rC/nw3b8zCFG06QdS/qHLlmpPlFbzbK
+	PySHGGpoS0aWUhSQn3X7z1pGiUf/7tJT4VQbnsftnLmWCbWuJP0jjswQkCSjivNMn0GorZCuawr
+	Dk05WSfKGTS670890L+wIdTIc/OwkRGGJABF1AjFElkHvdadXbtxiMg9lzbSAdoc54QtnD0yh6Z
+	idlUtq5pW24I1HEBlOouHTvGf2ZGjoirNhIk03NFoDteOJ2IfAHa2jcebdyI+kfJyHOradEQbSp
+	CQF/S0txiBA5V4fC5NgGkHo2NTtGf521WQEKaso/lOjezQtd2bVWcyruy7Mt+q0I5bQMu1WNcnI
+	LSCj4NsMHTLLjhj2PoFG1Ygm4s5iK/LWP9vwwf1QgdK5iA500Vd4HqI9ejVZd5wWulynCTMiRfE
+	6MO0S7CLCNLu1kmIxwoxri2s8HSXdLb7+pJ8kiklwxkAMamPm47ULxbQSJlUDhc7H3NzKIxSUtR
+	ymfUL8uIYzqqEJ1kSo797fQ4eJVyZTPaXvmTWZ9Jtty3NE3duxIgYoagCBpYfcEKur+FdOv4ZmV
+	aFYpu5gqPuC6rxiM1v0xTeuviYjtSqlw7fIl+WOkooDde+PjqiOxnqbCZvShrFTmIvpYuN1IwCQ
+	atQsp89nbu162AuTiM6goAFHr+AUwGNmNtnEcBVO4i66HYxgrKbpXW3I/7qry35rOWTLhC+V/vS
+	BnsmtNT/pUVBAFTiilRxLeEQug==
+X-Received: by 2002:a05:7023:c9d9:20b0:1b7:78dc:ad96 with SMTP id a92af1059eb24-1b778dcb059mr552850c88.30.1797233312481;
+        Sun, 13 Dec 2026 23:28:32 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b770a2858bsm8215983c88.6.2026.12.13.23.28.30
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b770a2858bsm8215983c88.6.2026.12.13.23.28.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 23:28:31 -0800 (PST)
+        Sun, 13 Dec 2026 23:28:32 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-networking][PATCH 0/2] meta-networking: Upgrade memcached and weechat
-Date: Sun, 13 Dec 2026 23:28:27 -0800
-Message-ID: <20261214072829.1844144-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-networking][PATCH 1/2] memcached: Upgrade 1.6.46 -> 1.6.47
+Date: Sun, 13 Dec 2026 23:28:28 -0800
+Message-ID: <20261214072829.1844144-2-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261214072829.1844144-1-khem.raj@oss.qualcomm.com>
+References: <20261214072829.1844144-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 14 Dec 2026 07:28:40 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134410
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134411
 Content-Type: text/plain; charset="utf-8"
 
-Bug fix releases: memcached 1.6.47 (proxy and SASL auth fixes) and
-weechat 4.10.6 (memory leaks and /window scroll fixes).
+Proxy fixes (crash on an empty mutator run, source IP binding for
+backends, nagle disabled on backend connections) and SASL auth now
+closes the connection on failure and rejects empty user or password.
 
-Khem Raj (2):
-  memcached: Upgrade 1.6.46 -> 1.6.47
-  weechat: Upgrade 4.10.5 -> 4.10.6
-
- .../weechat/{weechat_4.10.5.bb => weechat_4.10.6.bb}            | 2 +-
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
  .../memcached/{memcached_1.6.46.bb => memcached_1.6.47.bb}      | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
- rename meta-networking/recipes-irc/weechat/{weechat_4.10.5.bb => weechat_4.10.6.bb} (95%)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
  rename meta-networking/recipes-support/memcached/{memcached_1.6.46.bb => memcached_1.6.47.bb} (95%)
 
+diff --git a/meta-networking/recipes-support/memcached/memcached_1.6.46.bb b/meta-networking/recipes-support/memcached/memcached_1.6.47.bb
+similarity index 95%
+rename from meta-networking/recipes-support/memcached/memcached_1.6.46.bb
+rename to meta-networking/recipes-support/memcached/memcached_1.6.47.bb
+index 292865e0b9..5b31a5a775 100644
+--- a/meta-networking/recipes-support/memcached/memcached_1.6.46.bb
++++ b/meta-networking/recipes-support/memcached/memcached_1.6.47.bb
+@@ -20,7 +20,7 @@ RDEPENDS:${PN} += "perl perl-module-posix perl-module-autoloader \
+     "
+ 
+ SRC_URI = "https://www.memcached.org/files/${BP}.tar.gz"
+-SRC_URI[sha256sum] = "a2a91689bfef6b773d7c7d4ddeaf9ceaf6b765e496fe62126db04c5251d0c33e"
++SRC_URI[sha256sum] = "1a8ecf423b528147f8fb7a1ef36228e09e705ca58f8f8aa2efc09e7d43b5b13e"
+ 
+ CVE_STATUS[CVE-2022-26635] = "disputed: this is a problem of applications using php-memcached inproperly"
+ 
