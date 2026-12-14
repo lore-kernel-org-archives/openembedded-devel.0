@@ -1,58 +1,58 @@
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.88525.1797289577564229470
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.88528.1797289579635904137
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 14 Dec 2026 15:06:17 -0800
+ Mon, 14 Dec 2026 15:06:19 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=cOxVKusj;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.221.49, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a32576da88so71216f8f.3
-        for <openembedded-devel@lists.openembedded.org>; Mon, 14 Dec 2026 15:06:17 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=FdZ1VRF2;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.221.51, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492f0a1b685so107190f8f.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 14 Dec 2026 15:06:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797289576; x=1797894376; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1797289578; x=1797894378; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Bw3pjX8BKrN9Yl2fuwwfYITd/34YbUWccrekjWa1GjY=;
-        b=cOxVKusjG2N8/+guIV2f0AWO/kLInFEWDnNmtLbp5BH10x9hWluVBw55K43vA+tUEN
-         QVO5x3wCdT1yhjpXhZiG1ed/cSbl0ZILCVcGPtE3XY3F2QOWT2BZA74QRyggmODUeFnc
-         G/8Yt7az/rrT8q7FtORUaU7oEshP0tH0/4g3E=
+        bh=0obXfB29+ocAN8aBbOwK/OKdbZlp7XtXCTq6BZQnFkU=;
+        b=FdZ1VRF20UCQKB7SZqO2c6PGIYfMfqFd0B/PI3khBisaAFXZoTu2zXSB/Vfp7mk8A0
+         6+WsD/pNJ9PkkfkjJRxZZCzSG7fRrZ47FSK1tj+sR5fXVT0iD8AvmeUqwJv98nD89wDK
+         +i3hnseJCltfLf2OX11EDgXWV99jubRatPtH8=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797289576; x=1797894376;
+        d=1e100.net; s=20260707; t=1797289578; x=1797894378;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=Bw3pjX8BKrN9Yl2fuwwfYITd/34YbUWccrekjWa1GjY=;
-        b=aQYWaRfKQHGtDnaCn3aXOsNZUykKDE2JYzNA9jn2O+o1y4g38WbEnOVDtNA0NIjtS5
-         XH7eHFcILD27vwuZ9OPnP4UeFHMxCy53SpiBF/LQ9StfckqstWhVoZ0ni4lC0B0HFRGt
-         ZJZJxr1GT+kJuyduWLwdjKbJC1KHHK6L/Ngco8YXEtEi+xQgjWYcsgf9GwUUV+ms95FO
-         o25p7yOIwi8/eoJNsKpeqN1KjEwCNAwaJnwtEaAW1ClFJ8RoGl6aulwbYHEQOr5i2qP3
-         Sczc5cT+Gf57QtyTqQ8n/5R2+wGfD//ajxICJOUrNKTHAkBqZmcKtuzw9h/Ru3xy5/kL
-         Z3HA==
-X-Gm-Message-State: AB4q+uEP8atOVoxn28aQitO1qbz03BdYLADysU01KiuJ8/N5T2PomFzw
-	FRtYTrdhswBujuiaLYKlGYNsN6eYJoeUh+hRxPOxMzKHvgIF0Bp610Fj3pUKSBGbgbJY/BNB/Pt
-	WPFKZKUw=
-X-Gm-Gg: AZFdTZeL5lozGu6RHUqBcFM5tO2EYN0IwyOGVFM+VVwDi/1tJZ9UYJ86h4Hnji1Swq2
-	HX/zv1mN75YaBEdQ/m6dsf0hQLnufky2yp0BmthLodSKuVFIaRj7elV5RQwrOJQ4007qTkVBy5R
-	OvIYbmYYaJgDBm39anWAXuN/+g7U3GLbJlG8/66xKSOQSI0R0dtUrh+xj4aM/OWZ6Ox9XK3YvaI
-	DBKq/f36AqJu1/7viQmjKuWoYef+gQBZBqMk0K7hlYQrQmLgDjkPRXtWBv6xUiZk/qeMU6ILDx5
-	BJMnQSVDSxH/Z3kpe4M5zxvkhnG8S2FOXRHw29oQAg84xucaGK/8n5ayYdJtchjK8p3+m+PKIOu
-	svK4Tsk2lXa02P7VNqHFMrrqRPE9rgzxyoufFL994r/cL+rVfzHq9jhP+v9xcYn0gD6soTS+Urw
-	taekRbrdUlVx7gu6InjKiW/UnU0S7MkwwZc0flXIXlYUwc2ZZv6RuNq0IFMX3rUVtO2JGXjJjDX
-	QG9i/qtimH08BDLbqyw2AU3iQHuIcMI3Rn1qeA3N3rmdmkLXYSXpyu9AiR8l9dTOAHsezSB5uW7
-	R5I4i40FAuzvzAud6VUmk2l11ZTQndtBal/vaBxkv8GfGiSTleV8/NdgEQ==
-X-Received: by 2002:a5d:5886:0:b0:4a7:790c:4a56 with SMTP id ffacd0b85a97d-4e55b35907amr13454065f8f.33.1797289576029;
-        Mon, 14 Dec 2026 15:06:16 -0800 (PST)
+        bh=0obXfB29+ocAN8aBbOwK/OKdbZlp7XtXCTq6BZQnFkU=;
+        b=i6yPO9CwhFYlzBGLMa8/N4+xo7vk2r+/duDstP1a1JBBVxh6zIkjQuN0Nt8eMZDO0t
+         rPI/LwsXl8mhMLaTmL0lqgbJ8lnnvIK8CmB1oGQ5h2Mjs7NIyCgOumPFF82i//2B2Dwc
+         Nzkq7jF+Tod2pA0D1ixIBcogH2Ztn1mgQNyFEc3TMMLNtiYXrxLwgpvvoeBkOZSp4A/i
+         AkdDT+u3cuT5KS0LFqqh63e4HAsjF8sYzXC6wJAxF3RgN44M/V0i3xDD+hgjr/TWxacg
+         CGRugmDIlGqPsbnOx80G3z8nQxnsFmrGinWh4Wpg16ZVSiVVpmmYKw7+vI4o807EkzUH
+         iMhw==
+X-Gm-Message-State: APuU4Z/IWUxFFzVHILxhiTosur9xfaqNhd+7z2Qi/lDKirFiKnD4uBB4
+	RHUcnwlEJDRAcgSOhOYfxTHTJTnRtQdhKy6AaRlW0nzO2TW+mMZIU6UNuazfs10XVSEgNY1OwWN
+	+NqZOe9M=
+X-Gm-Gg: AZFdTZcrWqZuCF0cKBYgpnlNf6+VlgVQnBW+MV6kclPAAM1jAsuk8ZhOxUGvrcPFvUG
+	6zjkHbN0KREC2AevCtBJiJBGbGFoUTrJSMWm6pC50uVRhF63M+MKX1i/NAxb8XCm1PJcp1K19ee
+	5Mfhyz6oPmoOoTrRpOKywg3Qd2woywri5uygPk0KAUx+PpaQcAYrCYJ3JbFvNlgUZBA/564LIFu
+	Gre4S+cVLmKhkXqJ+dkZAYakO6nYWyu4qngyuXzUQBrkxgQP6ZkkJUs1sb5j6CMEZWttKVsXf8s
+	hGEgzPleJ+JKuc+5cFnUVxGBCqCE7f1BLazQs0ECmcEzK2ZMSDBEM/U29GB1vH6SN9aeXOTWdZ1
+	zuEdtB6kyUzGZMEZ6J/J37QMLYyEvJ0ckWmJjiAjWlX19hoTgbs9tlwq3dO9B5iJz5BdOokkDch
+	mpZpHBKhnMZqypPJfV2LIDRLZgEe0JdLqtlomP+3TY3DstZ0ypVQQcSJywIBbq74ycjis1ZpkMN
+	XBeKJr4sRG6Tlm94YdBmuKKBGlCi0/FalLhtw/Wufg7usDnUhd34pV8ZuPRYs+bFw73nwFj+d+R
+	trUjfS/egYd4+fI29utQ92BqCsRVjC8xvRqPBnhYRMLKStzHlzbI0jPTlg==
+X-Received: by 2002:a05:600c:a00d:b0:4bb:db77:2a5f with SMTP id 5b1f17b1804b1-4bd8c4ec4ccmr2428545e9.28.1797289578152;
+        Mon, 14 Dec 2026 15:06:18 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:4c66:753b:a5ff:9b11])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e903dea31asm1187277f8f.27.2026.12.14.15.06.13
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e903dea31asm1187277f8f.27.2026.12.14.15.06.17
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 15:06:14 -0800 (PST)
+        Mon, 14 Dec 2026 15:06:17 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-openembedded] [PATCH 19/21] meta-python: Use booleans for boolean variables
-Date: Mon, 14 Dec 2026 23:05:38 +0000
-Message-ID: <20261214230540.44986-19-richard.purdie@linuxfoundation.org>
+Subject: [meta-openembedded] [PATCH 21/21] meta-xfce: Use booleans for task and variable flags
+Date: Mon, 14 Dec 2026 23:05:40 +0000
+Message-ID: <20261214230540.44986-21-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261214230540.44986-1-richard.purdie@linuxfoundation.org>
 References: <20261214230540.44986-1-richard.purdie@linuxfoundation.org>
@@ -60,45 +60,34 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 14 Dec 2026 23:06:24 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134453
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134455
 Content-Type: text/plain; charset="utf-8"
 
-OE-Core now reads CCACHE_DISABLE with d.getBool(), which fails for "1",
-so set it to True.
+BitBake now reads the noexec, nostamp, network, fakeroot, export and
+unexport flags with getBoolFlag() and fails to parse when they hold
+anything other than True or False, so "1" is now an error:
 
-Also set PTEST_EXPECT_FAILURE with an unquoted boolean to match how
-OE-Core now handles it. The old forms still work.
+  BoolValueError: Variable do_configure[noexec] should hold a boolean
+  value and must be set to True or False, it is set to '1'
+
+Set them to True instead.
 
 AI-Generated: Uses Claude Opus 5.5
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- meta-python/recipes-core/images/meta-python-image-ptest.bb   | 2 +-
- meta-python/recipes-devtools/python/python3-grpcio_1.85.4.bb | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ meta-xfce/recipes-apps/menulibre/menulibre_2.4.0.bb | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/meta-python/recipes-core/images/meta-python-image-ptest.bb b/meta-python/recipes-core/images/meta-python-image-ptest.bb
-index 08e5009540..37d06bdc42 100644
---- a/meta-python/recipes-core/images/meta-python-image-ptest.bb
-+++ b/meta-python/recipes-core/images/meta-python-image-ptest.bb
-@@ -39,7 +39,7 @@ QB_MEM:virtclass-mcextend-python3-pydantic-core = "-m 2048"
- TEST_SUITES = "ping ssh parselogs ptest"
+diff --git a/meta-xfce/recipes-apps/menulibre/menulibre_2.4.0.bb b/meta-xfce/recipes-apps/menulibre/menulibre_2.4.0.bb
+index 1a5fcbc767..988d42fbc1 100644
+--- a/meta-xfce/recipes-apps/menulibre/menulibre_2.4.0.bb
++++ b/meta-xfce/recipes-apps/menulibre/menulibre_2.4.0.bb
+@@ -20,7 +20,7 @@ SRC_URI[sha256sum] = "d906acf9cc13b0e15b8e342ae9aab8b0680db336a382d0c42f5d5f465f
+ UPSTREAM_CHECK_URI = "https://github.com/bluesabre/menulibre/releases"
+ UPSTREAM_CHECK_REGEX = "releases/tag/menulibre-(?P<pver>\d+(\.\d+)+)"
  
- # Sadly at the moment the full set of ptests is not robust enough and sporadically fails in random places
--PTEST_EXPECT_FAILURE = "1"
-+PTEST_EXPECT_FAILURE = True
+-do_compile[noexec] = "1"
++do_compile[noexec] = True
  
- python () {
-     if not d.getVar("MCNAME"):
-diff --git a/meta-python/recipes-devtools/python/python3-grpcio_1.85.4.bb b/meta-python/recipes-devtools/python/python3-grpcio_1.85.4.bb
-index 5e9f637fd4..a9978e4bc6 100644
---- a/meta-python/recipes-devtools/python/python3-grpcio_1.85.4.bb
-+++ b/meta-python/recipes-devtools/python/python3-grpcio_1.85.4.bb
-@@ -50,7 +50,7 @@ CLEANBROKEN = "1"
- 
- BBCLASSEXTEND = "native nativesdk"
- 
--CCACHE_DISABLE = "1"
-+CCACHE_DISABLE = True
- 
- CVE_PRODUCT += "grpc:grpc"
- CVE_STATUS[CVE-2026-33186] = "cpe-incorrect: the vulnerabilty affects only the go implementation"
+ do_install:append() {
+     sed -i 's:${D}::g' ${D}${datadir}/applications/menulibre.desktop
