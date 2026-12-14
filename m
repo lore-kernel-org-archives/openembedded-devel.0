@@ -1,97 +1,106 @@
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.77461.1797261571799291400
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.88505.1797289544205897354
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 14 Dec 2026 07:19:32 -0800
+ Mon, 14 Dec 2026 15:05:44 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=Iebsszfo;
- spf=pass (domain: konsulko.com, ip: 209.85.128.44, mailfrom: leon.anavi@konsulko.com)
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so15840245e9.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 14 Dec 2026 07:19:31 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=FH3Qqhg2;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.221.44, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso75865f8f.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 14 Dec 2026 15:05:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1797261570; x=1797866370; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=b/ruP7A+D36KXw2TNyhRO3YToeJu+g7YXMCrdH4/J/Q=;
-        b=IebsszfoivbLLK1y5u8ulnRMIhdZBafvhQ5WF/TX5Vrx6R0qz6i/DJVK9Ktmb8Uhgu
-         oJJP6x/fkfuFa+Q1FTAMRRF0XVC88t/h5rBHeA/sxBl1BxfLCEQyjju1JKIDs6SLfFVS
-         NZL4COuon5Xl0WmaXZvhN6Uhjgz6IqHaJvcqs=
+        d=linuxfoundation.org; s=google; t=1797289542; x=1797894342; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UjQUcawgybpTqz07JjF+niytY5phW0DWdQqvp58aejc=;
+        b=FH3Qqhg2g7xNS3/S0v3krpBFcc5QjTq+K5VQ/ZKSbtsR7N/k0WfetxYPfwgQb1tl8j
+         3w1k8RiHtFo7Hw4ASMvHTSoFjm2yo7her/V4EKkL0ewk49Fhy56Lr/sXDVsMtBn5hqIE
+         ylnWqQYiD4gaaBqMxsZ/WnA4725JyZalxn5rs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797261570; x=1797866370;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=b/ruP7A+D36KXw2TNyhRO3YToeJu+g7YXMCrdH4/J/Q=;
-        b=IU08qMFfnfuitiv5cTLiATUONT++dM6nEIL1T1HsTQbAuvGdU5hCRnLzieIcFwn1IA
-         egW7D1cnsqMZgM+rtdQXirJFJbccqoBMtLEyaQ2QGaYB23ViTqpjljVZ1hzxWoJI2VfQ
-         q9wJDmkDFCKCeR7eLkXtPWtrdfrzI3WWcAVNm4awzkkIdbhHNi1tRHe2FfToAhT97XsB
-         Ql9dxZYIz/FQmaesyqlsQHMAq8r+boEp0AnVSRRxr5PhkwIl9X6LewoIr/FseFEnGLOG
-         pDAXyAeGRUechsGXZpBhq79UJvx938xlJNh1K6x2xrEmSmtDGjuCza5J/Hk4c6M5wXpO
-         apvQ==
-X-Gm-Message-State: APuU4Z/U1HgWSoGdtGDsAwirRko35u9AcbC7wRgLCWEHGlH5wHMXoTb/
-	maYOxXeCiLwMY/3FDVoQ/eg3Obc7Zyavp9Te3sRtfCtp1u0A61E3iaquPrRMPxGg4DYMSD8nk7M
-	lBXLK
-X-Gm-Gg: AZFdTZfz9nLO8YJCoCanRSoHKyEPTVBsvJ8ittp064KjBLLoXJlEDACkCPw9B4d2k7P
-	X9n+sY3JSuBxq833Bmx0SYmVEOh1BtWuiGw0aI/9Oq0lQXbtsE0282h8b33FEavanuqE4UpgJKg
-	v1qHKIjiYYUYDUMV2doIVbOdm5AdWDfeZ+lsOsTr2WoVwohGYu2N+kLGCC1otjLTbELzreMxjQu
-	OYk9CTI2lPPXg3yPpjqKEl8iXQbvuHRoESCpumqaLhWkoBXHpDjmByITQ7604cEcrcrwIvsywiJ
-	fCa6T/5+eg3T7p2pW/Gf4TcJGq4sbOV1JQudTCpHa94zxXsgivgKZRZRLhUys3IbnavB/xP+cgk
-	DFiee60gaE+aJSHd9P0jILeKMeEvQ0qxN4EDKQDEH4X3bfV0I7SMoNzPoBf9S6TXeFIqWNHo0D9
-	HdmgcpqLFfcDoSzH3IXSNNi1x3tojc6OgQrTKtsY8qph8nLchuvnI6vWmedYz8WkFOKflmgHVo8
-	60ZIppqliXHgUAh1iLeMTOfoMzFG7ohl2PY81R3MPtzu3GGMjnsN1X2/H7LUh2dSf07fHmQ54Z4
-	J2Qzv2XKgYf4VUyp4xCfXldndnJVXvd9XLj2KvaMQpnrDbkdDU3htFsdi3ON+RvFhjt23Xoa8b3
-	THEfVUnjvak0HmNPMCV+SqwTcIyb/ks2lP5mIoBtzb5X0u5fpKWtO+Ct0yeOkoPVBlqiDKU6kQV
-	A=
-X-Received: by 2002:a05:600c:3e8d:b0:4bc:3ac7:ad24 with SMTP id 5b1f17b1804b1-4bc3ac7aed1mr95736865e9.19.1797261570456;
-        Mon, 14 Dec 2026 07:19:30 -0800 (PST)
-Return-Path: <leon.anavi@konsulko.com>
-Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c55dsm5788065e9.3.2026.12.14.07.19.29
+        d=1e100.net; s=20260707; t=1797289542; x=1797894342;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=UjQUcawgybpTqz07JjF+niytY5phW0DWdQqvp58aejc=;
+        b=b04HP9C3C93QbQ+hI7Bgzx+RCFPjZyq4w+OPTbfnvBygUbckl71txiux1qOcwM2caw
+         pGZX+dhlzdY+rT1C2LpZn4giuBQseFFvwUGKP1nDTIKVAIjM8xHVl7KJ5Kz7qcDnVcz4
+         ex/yaOO+zuPF+pMuoNlTYoj1j/jqo5ZGsluPClyRp3S5wkL4+3O8Ya4jfl6S2lDBfyJD
+         6BszpW82UgjlVhGGT2tSWaLckD/jpLlGCXTgnhgnrJ4DbM2Khnjbv9Yi2apMZQHzekkR
+         PKMVU/mocVhl2NiW3b7ynMWMTWESqiKhUzjXDujLCWFH/GyfzDCaBJ7EjZ1i8x+RJoaG
+         kIkA==
+X-Gm-Message-State: AB4q+uHKQOasbtlj3Mc/TgW6vuBxjHuQJo21w4Z2RvnbHrQ44rSeczbD
+	3V3EuSF/69xvUz5k5Hb9s7nojSvjFRd6vFNwFJCZkDxEqq+4yV4gFEneY78AuxqLen9Z0yoOSVY
+	kBS83JeI=
+X-Gm-Gg: AZFdTZcuTHjOrkkuLQEcSMKm/8HBgmKexJqDk8/0yYNYpuHe2UlBRCUidYrWf04HGCe
+	ecZeyRsM1+aUUlHq+jt9mAaEMl1dc6SwU7ry/yOHFgooD8MbTXcbdWfgs46hEjsUFGClPwkFbf/
+	g5ybPdkMqQd+72pXYKABwYme/ZsybSGbQUZaDvwGtfACMtLMdM2kTTRaFUQFgmoOE/CpYdcH1G6
+	WJFXJvys3r40E2E4oAs5YdFVfoOYQpqXXD/EGC1eBxCBswVsN896+a/h9jG0bUVqqBxDYBmUIL+
+	ZfceNlqxtUOpdzrP30zWdYYMrlzfAZHN0Jkw+ws0A7NInTBi1SgAOQCKHnP1qydcnhV8XV/itoi
+	k5Z7zQuAsoM2gQJ3MsBQoufA9QSYpGmuurCGRAv9+jumFgMn15OO1hROVJfrrauIjrdF9xN/FT2
+	q1J/WKWciZ0SSp0MKDeZsRa2X3RYYTyjyBy63jQWfC1DwRdIOITBFw0XPV6adNW/gN/g0SjoJsT
+	eReKDcWZDgydhkG+mbUse7h+OMqq+RIOcCHoB2K9ZwpNYpZkh/veLrmb07PQC012wgOzpMX3KC8
+	22RcCYI1xHZ2JBqeQFYvxDxqbFfjysHfrfbqw2JV83frv6+4ERSJYX9ukg==
+X-Received: by 2002:a05:6000:2482:b0:4b4:510c:519e with SMTP id ffacd0b85a97d-4e55823f432mr12525374f8f.27.1797289542436;
+        Mon, 14 Dec 2026 15:05:42 -0800 (PST)
+Return-Path: <richard.purdie@linuxfoundation.org>
+Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:4c66:753b:a5ff:9b11])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e903dea31asm1187277f8f.27.2026.12.14.15.05.41
+        for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 07:19:29 -0800 (PST)
-From: Leon Anavi <leon.anavi@konsulko.com>
+        Mon, 14 Dec 2026 15:05:41 -0800 (PST)
+From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: openembedded-devel@lists.openembedded.org
-Cc: Leon Anavi <leon.anavi@konsulko.com>
-Subject: [meta-oe][PATCH 4/5] psutils: Upgrade 3.3.17 -> 3.3.18
-Date: Mon, 14 Dec 2026 17:19:23 +0200
-Message-ID: <20261214151924.3509364-4-leon.anavi@konsulko.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214151924.3509364-1-leon.anavi@konsulko.com>
-References: <20261214151924.3509364-1-leon.anavi@konsulko.com>
+Subject: [meta-openembedded] [PATCH 01/21] meta-filesystems: Use booleans for task and variable flags
+Date: Mon, 14 Dec 2026 23:05:20 +0000
+Message-ID: <20261214230540.44986-1-richard.purdie@linuxfoundation.org>
+X-Mailer: git-send-email 2.55.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 14 Dec 2026 15:19:41 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134433
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 14 Dec 2026 23:05:52 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134435
 Content-Type: text/plain; charset="utf-8"
 
-Upgrade to release 3.3.18:
+BitBake now reads the noexec, nostamp, network, fakeroot, export and
+unexport flags with getBoolFlag() and fails to parse when they hold
+anything other than True or False, so "1" is now an error:
 
-Improves parsing of PostScript BoundingBox comments, coping with
-negative coordinates, and giving better error messages.
+  BoolValueError: Variable do_configure[noexec] should hold a boolean
+  value and must be set to True or False, it is set to '1'
 
-Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
+Set them to True instead.
+
+AI-Generated: Uses Claude Opus 5.5
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- .../psutils/{psutils_3.3.17.bb => psutils_3.3.18.bb}            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/dynamic-recipes/meta-oe-python/recipes-support/psutils/{psutils_3.3.17.bb => psutils_3.3.18.bb} (93%)
+ .../images/meta-filesystems-image-ptest-all.bb                | 2 +-
+ .../recipes-utils/btrfsmaintenance/btrfsmaintenance_0.5.2.bb  | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/meta-oe/dynamic-recipes/meta-oe-python/recipes-support/psutils/psutils_3.3.17.bb b/meta-oe/dynamic-recipes/meta-oe-python/recipes-support/psutils/psutils_3.3.18.bb
-similarity index 93%
-rename from meta-oe/dynamic-recipes/meta-oe-python/recipes-support/psutils/psutils_3.3.17.bb
-rename to meta-oe/dynamic-recipes/meta-oe-python/recipes-support/psutils/psutils_3.3.18.bb
-index 93b7d2d729..c2911c5228 100644
---- a/meta-oe/dynamic-recipes/meta-oe-python/recipes-support/psutils/psutils_3.3.17.bb
-+++ b/meta-oe/dynamic-recipes/meta-oe-python/recipes-support/psutils/psutils_3.3.18.bb
-@@ -7,7 +7,7 @@ LICENSE = "GPL-3.0-or-later"
- LIC_FILES_CHKSUM = "file://COPYING;md5=87212b5f1ae096371049a12f80034f32"
+diff --git a/meta-filesystems/recipes-filesystems/images/meta-filesystems-image-ptest-all.bb b/meta-filesystems/recipes-filesystems/images/meta-filesystems-image-ptest-all.bb
+index ffbfa1a3f6..63ea4a4fca 100644
+--- a/meta-filesystems/recipes-filesystems/images/meta-filesystems-image-ptest-all.bb
++++ b/meta-filesystems/recipes-filesystems/images/meta-filesystems-image-ptest-all.bb
+@@ -11,7 +11,7 @@ require conf/include/ptest-packagelists-meta-filesystems.inc
+ # Include the full set of ptests
+ PTESTS_META_FILESYSTEMS = "${PTESTS_FAST_META_FILESYSTEMS} ${PTESTS_SLOW_META_FILESYSTEMS} ${PTESTS_PROBLEMS_META_FILESYSTEMS}"
  
- SRC_URI = "https://github.com/rrthomas/psutils/releases/download/v${PV}/psutils-${PV}.tar.gz"
--SRC_URI[sha256sum] = "3ff76cc9f9fb535ec553d1591de56d6dbaa0d9f4df86778f6a49731ebd764cdf"
-+SRC_URI[sha256sum] = "919009e207d0620897a564af64f1f4b598764afd2900f3a3facfdd219f06739b"
+-do_testimage[noexec] = "1"
++do_testimage[noexec] = True
+ do_testimage[depends] = "${@' '.join(['meta-filesystems-image-ptest-'+x+':do_testimage' for x in d.getVar('PTESTS_META_FILESYSTEMS').split()])}"
  
- UPSTREAM_CHECK_URI = "https://github.com/rrthomas/psutils/releases"
- UPSTREAM_CHECK_REGEX = "releases/tag/v(?P<pver>\d+(\.\d+)+)"
--- 
-2.47.3
-
+ do_build[depends] = "${@' '.join(['meta-filesystems-image-ptest-'+x+':do_build' for x in d.getVar('PTESTS_META_FILESYSTEMS').split()])}"
+diff --git a/meta-filesystems/recipes-utils/btrfsmaintenance/btrfsmaintenance_0.5.2.bb b/meta-filesystems/recipes-utils/btrfsmaintenance/btrfsmaintenance_0.5.2.bb
+index 6722b63c10..69dbdabe57 100644
+--- a/meta-filesystems/recipes-utils/btrfsmaintenance/btrfsmaintenance_0.5.2.bb
++++ b/meta-filesystems/recipes-utils/btrfsmaintenance/btrfsmaintenance_0.5.2.bb
+@@ -21,8 +21,8 @@ UPSTREAM_CHECK_REGEX = "${BPN}/releases/tag/v(?P<pver>\d+(?:\.\d+)*)"
+ RDEPENDS:${PN} = "bash btrfs-tools"
+ 
+ 
+-do_configure[noexec] = "1"
+-do_compile[noexec] = "1"
++do_configure[noexec] = True
++do_compile[noexec] = True
+ 
+ do_install() {
+     install -Dm0644 ${S}/btrfsmaintenance-refresh.path \
