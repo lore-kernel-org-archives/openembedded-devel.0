@@ -1,96 +1,98 @@
-Received: from mx07-0040c702.pphosted.com (mx07-0040c702.pphosted.com [205.220.184.135])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.102322.1797348108849508673
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.102462.1797348438805140514
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 15 Dec 2026 07:21:49 -0800
+ Tue, 15 Dec 2026 07:27:18 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@karlstorz.com header.s=S-DKIM-20210427 header.b=AQpNhn+J;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: karlstorz.com, ip: 205.220.184.135, mailfrom: prvs=2809c0bddf=pascal.weisser.ext@karlstorz.com)
-Received: from pps.filterd (m0267679.ppops.net [127.0.0.1])
-	by mx07-0040c702.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0hK04051484
-	for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 15:21:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=karlstorz.com;
-	 h=cc:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	S-DKIM-20210427; bh=/F/r1yBg/6JQmLAHNuNUcV+t6URbYTc93F+iBCRX8fM=; b=
-	AQpNhn+Jp2pRCInouzIiCtWDYOI1oAP8N7r7g8rgRzzcIsVNZMQF0AixkuvHLhT+
-	iuTKVrH7UWahbzlyqr3HibqwuuC5GHWIZ/XTS2gEPlkPI919x1wH1XT0nvvsO2W/
-	0R1/SZXa6ac2Cnp1S353e/KcwCgiPdPNlIemMf8IWM+UJkoznCdmexTaFbhHR7pV
-	R98iN6JBN7aCdCOEXf9bBkIjkhtJ9nzkVzkkyj1IX1BF5jbYeZDJ2r5J4yICfM3Q
-	k9Y6jCbb2rsj32D5BxVdsE6pFBbAdHHsNhxCcaFZnAZz6KGZatlOm9ajKq46fo5I
-	LwGvIfv+QmFV7b1+54bHEA==
-Received: from tut-ex01-pv.kstg.corp ([62.134.76.232])
-	by mx07-0040c702.pphosted.com (PPS) with ESMTPS id 4jk1fn9p1d-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 15:21:46 +0000 (GMT)
-Received: from TUT-EX01-PV.KSTG.corp (10.0.10.190) by TUT-EX01-PV.KSTG.corp
- (10.0.10.190) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
- 2026 16:21:46 +0100
-Received: from TUTN-GJJX4N4.fritz.box (10.0.10.41) by
- InternalSMTPRelay.KSTG.corp (10.0.10.190) with Microsoft SMTP Server id
- 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 16:21:46 +0100
-From: "Weisser, Pascal" <pascal.weisser.ext@karlstorz.com>
-To: <openembedded-devel@lists.openembedded.org>
-CC: "Weisser, Pascal" <pascal.weisser.ext@karlstorz.com>
-Subject: [meta-oe][PATCH] xmlsec1: provide actual license file via LIC_FILES_CHECKSUM
-Date: Tue, 15 Dec 2026 16:20:37 +0100
-Message-ID: <20261215152037.185866-2-pascal.weisser.ext@karlstorz.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=RDDITwDo;
+ spf=pass (domain: gmail.com, ip: 74.125.82.174, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38699cf08dfso1283834eec.1
+        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 07:27:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797348438; x=1797953238; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wXkHb4dnJvqgJXl1qZ3B+cwMd4vmYr65rL+hi2iD/ds=;
+        b=RDDITwDowj33u8KoH09nKTr1kIIufRNe2c1HgxhNzwn4/I1k6xfs8LAVXSBbtow+eR
+         V+PK6zS9Gl/NDQTO3oG7xyOOVst3MOnlO3HivopMlKROcnD8pErSJ4K1FLiIeE/Q/czV
+         VTs2Th3teuu9NUd8VlozLFq+HOFM1VY52oRalKwXqduUqcnT5T+9LzdRhWDmYRs5dkEP
+         GT0hWVVYXsjBFtbbJsxgOf/MmZY2hYAaIRZFwXSGQAM3f4ldYChkGRtpd/yqAMFQbO6o
+         bofwE6skJN4obdCPBieI2WVDphpUOcIfm89lLrzXtDaav6CfT8DA4l6ugRtrnKFitGDt
+         9xqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797348438; x=1797953238;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wXkHb4dnJvqgJXl1qZ3B+cwMd4vmYr65rL+hi2iD/ds=;
+        b=w4deEtEVc41sGC5QROp+GYILfhZzJnwBq8yLtmWWRX4bPqLGtd3139EQDrZcB+Lc0l
+         S3H65+aKdbwoO6lKGw7fToHSkyMVraH4jx1I/8KMhSiSaoT7M7CLPYmqwQe+erdMFLxD
+         +iBkiqoTGz7ioWQuuXhsdxeUwk60QWaaIkcJ05VGu0/67t0Ffz6YbdS4fCohFo/2mVdd
+         6x1ZsQ3yM3nKmf9qyCFpQwRXV3m2OEr/BlH8mGodeR9LxAD6ZT+VkkwpM8hSdaipmXF3
+         axQ9QLK5Sn+OqpRUTeLL2WqEexXXzT7mVk0I9LLsiG6xDb3zoNlXPzG3aR6xZphFj96Q
+         ucBw==
+X-Gm-Message-State: AB4q+uEZ6d+DODxbNLi2FeThcuZd0JBs4wTvlBJbbM9X4HC2bTupaiEm
+	7Cmz+t6V3rAVwL9Hah9PEf952wOmXRTp2Loj6V77082oB3LhLodfvbn1aj0rtnw8Fv8=
+X-Gm-Gg: AZFdTZc+llZqOq0D2Ja+L80OmYfRrpAVOLypxxmcBe7FnASCW5Y1yQhWC5egB6z8ubm
+	BtvI726z+RxO0d/CMzUM0dS2vLm1GJ8HdT9kmTCtpitXFF46xQlUkOaK/Qp6i4mL3+GNUQnUqyy
+	jthlJkgvc4Tr3dTQduSd1r3ovUi0gHeEKrgnIYt9FVK2mHLuEmebVWifYN6m6CrZar2AqRwl3M2
+	twsFwqloX06BkifzuwvrujxCHucL6liDf/5eu9ZA1PU/uEGo/KH4Oo1SAqiGL4Mgr9G8JoXKosJ
+	fxcwFzX0443W7BSZNkqC3HIfYhqo46VTGsKMHSMRO3jXXpzDiiZaN0wQzAp6c+CwcrEvoo3M6h/
+	eATT325cfVU2gzNGHze0jmQyc0EPNtaZsjPTr++bK8uUH6+qcpVGukMOihk7tGrlJ21wUPjqCJo
+	txrtfcogvNvYtf5lVO7hAIIcFLaY+LUWdEyb1GihXWPwRKdP0BRHh5XxP6GfMxC+n6+Cvk1iepu
+	BItYmHueu7p0V3hyY09gb9J7pVQ71vSWiI/m/IztZD8Eogslk+s3Ohc4YvabLffLMiPIFuQ4h2f
+	jzUQ1Q2hyS6bKOyRkY7hHi/tufnyWQU76MskCO7aoSaIAxVBkAFwAil3QtHSOad9m3pwnnFJKtY
+	MoL/ouC/OrjRMaeKYBbDVV+hzCGGWZSs2zFGMvIP1ujy2IZ6I+QoF55V0KOMfkG5SV4ppZnHd9T
+	zZym+JtNDx8bTjtJ/sFv0GCyXp6YIwLBdP5BR2fo1IXTOrSJdvULm9Hns6//Pm4MM0wFnODoAJb
+	hW1hsr2Xj1hB1n5pVqzCeUhqXRZyeNeIncc1mI///mjePqWN3UQDa9DBugD6j75qKxEr8rB0LKd
+	2gau7vsqWnzlTROoY1Xu4ctlNQ==
+X-Received: by 2002:a05:7300:a986:b0:376:13e5:e8fe with SMTP id 5a478bee46e88-389fc804f60mr10816198eec.3.1797348437901;
+        Tue, 15 Dec 2026 07:27:17 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4bf343b5sm1829093eec.15.2026.12.15.07.27.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 07:27:17 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+To: openembedded-devel@lists.openembedded.org
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 2/6] liboauth2: Upgrade 2.4.1 -> 2.4.2
+Date: Tue, 15 Dec 2026 07:27:09 -0800
+Message-ID: <20261215152713.3934603-3-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215152037.185866-1-pascal.weisser.ext@karlstorz.com>
-References: <20261215152037.185866-1-pascal.weisser.ext@karlstorz.com>
+In-Reply-To: <20261215152713.3934603-1-khem.raj@oss.qualcomm.com>
+References: <20261215152713.3934603-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=bKCDs/+Z c=1 sm=1 tr=0 ts=6b215b0a cx=c_pps
- a=OToaj9FDvIz41JSycRbD4A==:117 a=OToaj9FDvIz41JSycRbD4A==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=DBWTBMGyQNCzyBkTEoZL:22
- a=Mf5tFF2oQ1p1YQ6vkpes:22 a=PjL9yVGjAAAA:8 a=n9SCklZpAAAA:8
- a=93ym1boKq1AtgF9E_-AA:9 a=EO-MHUxLLT6bydkwyJ4X:22 a=MDYma9B3dblYkEs0OMj2:22
-X-Proofpoint-GUID: evGWhvAjNO8WVzD_nURLeI_cjqQt0Iz8
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MSBTYWx0ZWRfX3MyLoDmoCWyy
- wJ4VfhI2TWCQV8gdCZLTcnth4ADT3mBQcnVQQ81L05/lJHzfxbE3sml/1x1L9wF6Opx0T2hcVLu
- EJvIVhqr1vFViFTbOMFM7g2qsG7Uadm7rTSNV9EIXBuKo5ERKA5XY3Kx4SwMiTmKtnJ53MD8FAZ
- RaBik8YDHbOGFZ6kbZ/kNNCOSQ30cOF96zJOljvEDYIGqy98JryWF4wBLF4o4xmPFPhljLprHvY
- OHrgi3NBbjm6/VK8Kn3TuONexrpIZZ7z4kVx00jR/64gx42X4dl9R9gH4kpY4RUOL9ZDCcgEVvq
- fftN/fVQxCBhFP6l6X8ahOdw7PHj94qtCHjHwUBBFB7MMpS6XZrmCKRD35f3m8tQ+hNHWY31ppa
- iTLMBdX6gJAhNTOjX51ZHs0tDZqv3aZyPDc7WOv1Awk3ICtDyGD44i4Upm7K9BAjGrKimplI7Cw
- MoF5hX6pnOIBgOo2NfA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MSBTYWx0ZWRfX9nF5A26XYwrv
- F3RxxBf9Rg2aUkIIdgMS3qSIc5yhd+vQoxWdevQYZO9vftxolw4oHEkH1ugB0Om/LYlnYEmeLtP
- qZvFu88RtT+5AGsXMNpSZFAaLTUaIHHEiY3P5PQdv1Hu90twPOUm
-X-Proofpoint-ORIG-GUID: evGWhvAjNO8WVzD_nURLeI_cjqQt0Iz8
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 15:21:50 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134469
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 15:27:20 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134475
 Content-Type: text/plain; charset="utf-8"
 
-The COPYING file tracked by LIC_FILES_CHECKSUM until now just refers to the
-Copyright file which contains the actual license. Adapt LIC_FILES_CHECKSUM
-to refer to the Copyright file directly.
+Apache: initialize the module when a graceful restart loads or upgrades
+it. The libtool version-info is bumped to 2:2:1; the soname stays
+liboauth2.so.1.
 
-This ensures that license file changes are tracked and that the actual
-license text accompanies the package if desired.
-
-Signed-off-by: Weisser, Pascal <pascal.weisser.ext@karlstorz.com>
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb | 2 +-
+ .../liboauth2/{liboauth2_2.4.1.bb => liboauth2_2.4.2.bb}        | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-support/liboauth2/{liboauth2_2.4.1.bb => liboauth2_2.4.2.bb} (93%)
 
-diff --git a/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb b/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb
-index ed0cea811d..bf5d0a09c1 100644
---- a/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb
-+++ b/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb
-@@ -8,7 +8,7 @@ HOMEPAGE = "http://www.aleksey.com/xmlsec/"
- DEPENDS = "libtool libxml2 libxslt zlib"
+diff --git a/meta-oe/recipes-support/liboauth2/liboauth2_2.4.1.bb b/meta-oe/recipes-support/liboauth2/liboauth2_2.4.2.bb
+similarity index 93%
+rename from meta-oe/recipes-support/liboauth2/liboauth2_2.4.1.bb
+rename to meta-oe/recipes-support/liboauth2/liboauth2_2.4.2.bb
+index 1a27f65a32..6beeec09f5 100644
+--- a/meta-oe/recipes-support/liboauth2/liboauth2_2.4.1.bb
++++ b/meta-oe/recipes-support/liboauth2/liboauth2_2.4.2.bb
+@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=2ee41112a44fe7014dce33e26468ba93"
+ SRC_URI = " \
+     git://github.com/OpenIDC/liboauth2;protocol=https;branch=master;tag=v${PV}"
  
- LICENSE = "MIT"
--LIC_FILES_CHKSUM = "file://COPYING;md5=9d595462ce402837a45beefc1ef6c70a"
-+LIC_FILES_CHKSUM = "file://Copyright;md5=8d568fb1943269cc991fb280de97eca5"
+-SRCREV = "0357b81c69e4b564a27db7b92f86408cb7a50afc"
++SRCREV = "e92abe52ddf1dc835eaf2920449148438a4c7569"
  
- SECTION = "libs"
+ UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
  
--- 
-2.56.1
-
