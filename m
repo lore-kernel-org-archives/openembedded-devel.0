@@ -1,203 +1,107 @@
-Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.98933.1797338470203279783
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.99399.1797340133730302249
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 15 Dec 2026 04:41:10 -0800
+ Tue, 15 Dec 2026 05:08:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=cWfFLHuR;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.167.45, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c344258d79so1141206e87.0
-        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 04:41:09 -0800 (PST)
+ dkim=pass header.i=@mvista.com header.s=google header.b=bkYEK6Kc;
+ spf=pass (domain: mvista.com, ip: 209.85.216.47, mailfrom: vanusuri@mvista.com)
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b58cdb9088so338470a91.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 05:08:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797338468; x=1797943268; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=eiJjHrVBd50DUxHkfTQaQcM2Li5IsTsKRVWGB8NWQUU=;
-        b=cWfFLHuRSXE7AGJVDLIS7OWOWAvqtCP/8ENeP+fshpodWqJErq00n1XgO6NQMZH6Al
-         apBzWqNZFHwbLJSovPLGn2y/o005tbcdYg3guA8nGC+Q6lSMBqUEPRBEShbQWGAf00gx
-         vPH4MOrlGZ5TxsIyx1B7DjuButThA6pmaAwKQ=
+        d=mvista.com; s=google; t=1797340133; x=1797944933; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=63LBDvZtX7k5jkAqwkuRD8lOVgw41fQ9a+L8bIveE9g=;
+        b=bkYEK6KcgWoVx2KoBNUgVXx6zjHEaRyvWsWGTsU+SCFcKUafrwbYcQQpErwkvl8LTV
+         JxYESms0zH5OAF9ksfevJYw8MLS2cwA9tNUd9MAQFpMn9DsO8tz14J8RWlpnwZczy8tI
+         NfG+duVDRbXFmSTlvRIpWTRHJxaV/BJsz7djo=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797338468; x=1797943268;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=eiJjHrVBd50DUxHkfTQaQcM2Li5IsTsKRVWGB8NWQUU=;
-        b=mflgSMTReqCUjdq0W6+Jv/YCXFISPsJ5tpD92tNB91ENcejqvbK/O8U73/BvDBYUFk
-         FyNxPpItB5bQc59BAeyc6TLG6Xh7AWgPVAmx11NdRaUKcM5bWDtLnDumfD5QP+jKBMzY
-         EAEaF0HdpiIrrX22JcmJBO1ZhkARA11iKhBRVNJ0+Wq/SGXQsldSiIc9EPFcXNnENiK/
-         cihKKb40ZoqKgBQsTWojK7xJ8g/cLXHJgju2kVUMWa97DeZyqo6NJihTl8mnLDd0uSdK
-         TycbsdCS1wX7Qu1EvMKO21eLDngnS6QPf+NuxEATl9/p/10yb36G9Sbx/u57rYWyYqG9
-         U0/g==
-X-Gm-Message-State: AB4q+uEKFQWj6opOHpPFaZaQu5W17GrVoknb/aJ7JVRWqZlrpAWOCHT8
-	O28AvCwFWf5cQdX85v6t3QzoV08aXrurG0zbjwMh/SfiimnPKLLTsz69hoPzKPA/amv1s+Raxin
-	92AF+PsY=
-X-Gm-Gg: AZFdTZdjwP9L/Kr+4m+FrMb+IDWZEIDSe5NIhrtcVNuK6xV1idOpTDrCSR1Xhl4LTyQ
-	wj3Wz7ym7J1w6ocqmyhKLL+eOrxMvydFMVrjXS3/y2TZ1O+agW09nWML6Z+QLk+miFm9sbe6Y8C
-	wnyvpV8iBuu95+pwHR27E1NEdNOY6Im3tirRtPoJ3NoV+VqBJJVLohL0xwh2UN8YemtRv1Kl6pa
-	IaVbGdB2C7hm7midTxVByw1ACoI+ASSTJ3lM2vG2eiMG3q8azmlzu8YatosZ/HekiXsrAQUD61Y
-	+aWb7ojjlrGgm41kKA0TzkKPJFCH4d/WnLpR+bdMeosV3t2PSIwPjFWZgSROwadcHH/EscfMsfh
-	vK9Aeom1Ej93wiKLRyZ4Ia0DL3VYLUuGu9VT2QwRS2ieo51Am1MZb90WmyX6t7q19EKynw8z972
-	jr4N150c2nPo1GiRs71H2JlOPDNZ9wWptT+FRhcPTOeWhIZdScgkQP7dbWw9huAKewhlGgg7wM7
-	yrK5zeUHoScOF7YSAEA/B3yrZ+xE9Q590C4u67GP6tPLeumVbq/WLqjuEKybKUVZNmOkts3KFKj
-	BRUTvyk7qeboN9YRsdJ3OhJDidBjlbm3c+AT2kZD4QncOM6W7YZ1SUXH
-X-Received: by 2002:a05:600c:628e:b0:4bd:84ee:f6d4 with SMTP id 5b1f17b1804b1-4bd8b92dce2mr59257285e9.16.1797338457731;
-        Tue, 15 Dec 2026 04:40:57 -0800 (PST)
-Return-Path: <richard.purdie@linuxfoundation.org>
-Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:bee:5c92:494d:deb6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88446966sm75898515e9.0.2026.12.15.04.40.56
-        for <openembedded-devel@lists.openembedded.org>
+        d=1e100.net; s=20260707; t=1797340133; x=1797944933;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=63LBDvZtX7k5jkAqwkuRD8lOVgw41fQ9a+L8bIveE9g=;
+        b=nShsB+1j1k2eY+/aCDN1rwJVJqJkeHbbpTAS/Pl+929ZoFoZF//by7rV3DY+ThMK9J
+         F/EfvZUB0vz4PcsTc75PsSKzBl7Sf1A+aWgsiFb/LYZCiCM+8EKjtINRuJk6uQNCJRkN
+         +PPG7qdgYtzRCpVSJreWWaqsolB87gKAWWtIasTF0EggRfVLHJb5Tx2/hesCdlaLr9jZ
+         nqu98IVKOhLIcTHK+QiHozxdRmTIGW1mgNFamFBVqtoHngQ9DUwwiaMJtA34rk1NOg6x
+         +I5BJWo/Yw4yIkr45U0sKrAM3MblLgX1nk0bPTQwrAVEIsiIwHMEX1q1xSCjSb97FfS6
+         kuEA==
+X-Gm-Message-State: AB4q+uHGX2jKQyMAtcrsQRABT2+/N8yUypoCttxBOHAKt1+dRv+ljDjD
+	3XuUyRRekG1yXgkTvePJ9Xl8YUZpvsxHtFXzEhe8+5PXnoOcm5tMa4EON7DmXb5x+XjyVI+cqo4
+	g63ut
+X-Gm-Gg: AZFdTZckiK/zwJ48I8uFDj2kG9uQqOvnPdghp5SBsG9AvffthVDOvrUxxTBbXEKphv3
+	rlLHAQ4wps+gymnmMyW1AWOx9st+9xD4k7b1cRxBnUvOV8n3Gv/k2AaOMlDRuaiolDx4rNRL8Cs
+	HFDyz1uzhShSwJLDPqETeVrAccwDG/ghMAxIxMZ3JWHJy/ji+6lMlF9Za+0agmwnNRoAX9xLL9v
+	wUxGmBM+1iszFMYJpY9Qkj23YZhT0CUYlGpGcli9XGAXHr+0zxjzKw+1WgqSoahe0PZaLz8GOxE
+	XucDjIR+fui+fDPO9J8wgrswVpV6JoViv55FGC5Qq0G0mDc1y6CkMafCh1CfSj5/I6q8RpvUFuh
+	3cPxjZp5Vc81cNI2KzDVUsE/Mr2wqyyXbamiPsYRrnRlkEWxeeSPzN/4tRaOtDmYrsQ1IM8Kk9H
+	7UEm+oIF2EEI6P96kLchZOOA6SiBEcrJji31A4fWeeVSwn2Zxdj8Dr72yomG3pg0oljn9pz3u35
+	PUqyoDnZa8apCjy784xXo3uftg1UMK9/KRAvf8YdP5woJCooMPu1DLwZEehIWlBW4aUxiPazT8m
+	CBVdy6AUgvNA9elwF1lBpSFEuUEN3gJg
+X-Received: by 2002:a17:90b:3ec2:b0:3b3:c00e:56a7 with SMTP id 98e67ed59e1d1-3b9314c856bmr2012831a91.42.1797340133041;
+        Tue, 15 Dec 2026 05:08:53 -0800 (PST)
+Return-Path: <vanusuri@mvista.com>
+Received: from atlas.mvista.com ([182.74.28.237])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9352f1945sm3791496a91.14.2026.12.15.05.08.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:40:56 -0800 (PST)
-From: Richard Purdie <richard.purdie@linuxfoundation.org>
+        Tue, 15 Dec 2026 05:08:52 -0800 (PST)
+From: Vijay Anusuri <vanusuri@mvista.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-openembedded] [PATCH 4/9] meta-multimedia: Use booleans for more variables
-Date: Tue, 15 Dec 2026 12:40:45 +0000
-Message-ID: <20261215124050.260560-4-richard.purdie@linuxfoundation.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261215124050.260560-1-richard.purdie@linuxfoundation.org>
-References: <20261215124050.260560-1-richard.purdie@linuxfoundation.org>
+Cc: Vijay Anusuri <vanusuri@mvista.com>
+Subject: [oe][meta-oe][scarthgap][patch] postgresql: upgrade 16.14 -> 16.16
+Date: Tue, 15 Dec 2026 13:08:44 +0000
+Message-Id: <20261215130844.400586-1-vanusuri@mvista.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 12:41:19 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134466
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 13:08:59 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134467
 Content-Type: text/plain; charset="utf-8"
 
-Convert EXCLUDE_FROM_WORLD, INHIBIT_PACKAGE_DEBUG_SPLIT, CLEANBROKEN,
-UPSTREAM_VERSION_UNKNOWN and UPSTREAM_CHECK_COMMITS to
-boolean values to match OE-Core/Bitbake changes.
+Bug fix releases
+https://www.postgresql.org/docs/release/16.15/
+https://www.postgresql.org/docs/release/16.16/
 
-AI-Generated: Uses Claude Opus 5.5
-Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
+Refreshed 0003-configure.ac-bypass-autoconf-2.69-version-check.patch for
+16.16
+
+Signed-off-by: Vijay Anusuri <vanusuri@mvista.com>
 ---
- meta-multimedia/recipes-dvb/tvheadend/tvheadend_git.bb          | 2 +-
- .../recipes-multimedia/dvb-apps/dvb-apps_1.1.1.20140321.bb      | 2 +-
- meta-multimedia/recipes-multimedia/flite/flite_2.2.bb           | 2 +-
- .../images/meta-multimedia-image-ptest-all.bb                   | 2 +-
- meta-multimedia/recipes-multimedia/libyuv/libyuv.bb             | 2 +-
- meta-multimedia/recipes-multimedia/rav1e/librav1e_p20250902.bb  | 2 +-
- meta-multimedia/recipes-multimedia/sox/sox_14.4.2.bb            | 2 +-
- meta-multimedia/recipes-multimedia/svt-av1/svt-av1_4.3.0.bb     | 2 +-
- meta-multimedia/recipes-multimedia/tremor/tremor_20180319.bb    | 2 +-
- meta-multimedia/recipes-multimedia/vlc/vlc_3.0.24.bb            | 2 +-
- 10 files changed, 10 insertions(+), 10 deletions(-)
+ .../0003-configure.ac-bypass-autoconf-2.69-version-check.patch  | 2 +-
+ .../postgresql/{postgresql_16.14.bb => postgresql_16.16.bb}     | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+ rename meta-oe/recipes-dbs/postgresql/{postgresql_16.14.bb => postgresql_16.16.bb} (86%)
 
-diff --git a/meta-multimedia/recipes-dvb/tvheadend/tvheadend_git.bb b/meta-multimedia/recipes-dvb/tvheadend/tvheadend_git.bb
-index 4752e30e13..4d2a4bcc3f 100644
---- a/meta-multimedia/recipes-dvb/tvheadend/tvheadend_git.bb
-+++ b/meta-multimedia/recipes-dvb/tvheadend/tvheadend_git.bb
-@@ -31,7 +31,7 @@ EXTRA_OECONF += "--arch=${TARGET_ARCH} \
- EXTRA_OECONF:append:libc-musl = " --disable-execinfo"
- 
- EXTRA_OEMAKE = "CFLAGS_NO_WERROR=yes"
--CLEANBROKEN = "1"
-+CLEANBROKEN = True
- 
- do_configure:append() {
-     sed -i -e "s|${WORKDIR}|<TOPDIR>|g" ${B}/build.linux/build.c
-diff --git a/meta-multimedia/recipes-multimedia/dvb-apps/dvb-apps_1.1.1.20140321.bb b/meta-multimedia/recipes-multimedia/dvb-apps/dvb-apps_1.1.1.20140321.bb
-index 05ac373fa3..624d00e96b 100644
---- a/meta-multimedia/recipes-multimedia/dvb-apps/dvb-apps_1.1.1.20140321.bb
-+++ b/meta-multimedia/recipes-multimedia/dvb-apps/dvb-apps_1.1.1.20140321.bb
-@@ -16,7 +16,7 @@ SRC_URI[sha256sum] = "f39e2f0ebed7e32bce83522062ad4d414f67fccd5df1b647618524497e
- S = "${UNPACKDIR}/${BPN}-3d43b280298c"
- 
- # The linuxtv hg server is gone and dvb-apps is no longer developed
--UPSTREAM_VERSION_UNKNOWN = "1"
-+UPSTREAM_VERSION_UNKNOWN = True
- 
- inherit perlnative
- 
-diff --git a/meta-multimedia/recipes-multimedia/flite/flite_2.2.bb b/meta-multimedia/recipes-multimedia/flite/flite_2.2.bb
-index af543af80e..5ce775aa67 100644
---- a/meta-multimedia/recipes-multimedia/flite/flite_2.2.bb
-+++ b/meta-multimedia/recipes-multimedia/flite/flite_2.2.bb
-@@ -26,4 +26,4 @@ do_install:append() {
- # | make[1]: *** No rule to make target 'flite_voice_list.c', needed by 'all'.  Stop.
- PARALLEL_MAKE = ""
- 
--CLEANBROKEN = "1"
-+CLEANBROKEN = True
-diff --git a/meta-multimedia/recipes-multimedia/images/meta-multimedia-image-ptest-all.bb b/meta-multimedia/recipes-multimedia/images/meta-multimedia-image-ptest-all.bb
-index a79df33c57..33d8d0ef21 100644
---- a/meta-multimedia/recipes-multimedia/images/meta-multimedia-image-ptest-all.bb
-+++ b/meta-multimedia/recipes-multimedia/images/meta-multimedia-image-ptest-all.bb
-@@ -17,7 +17,7 @@ do_testimage[depends] = "${@' '.join(['meta-multimedia-image-ptest-'+x+':do_test
- do_build[depends] = "${@' '.join(['meta-multimedia-image-ptest-'+x+':do_build' for x in d.getVar('PTESTS_META_MULTIMEDIA').split()])}"
- 
- # normally image.bbclass would do this
--EXCLUDE_FROM_WORLD = "1"
-+EXCLUDE_FROM_WORLD = True
- 
- python () {
-     if bb.utils.contains('IMAGE_CLASSES', 'testimage', True, False, d):
-diff --git a/meta-multimedia/recipes-multimedia/libyuv/libyuv.bb b/meta-multimedia/recipes-multimedia/libyuv/libyuv.bb
-index 70de15c7f0..bc5e60d6e4 100644
---- a/meta-multimedia/recipes-multimedia/libyuv/libyuv.bb
-+++ b/meta-multimedia/recipes-multimedia/libyuv/libyuv.bb
-@@ -10,7 +10,7 @@ SRC_URI = "git://chromium.googlesource.com/libyuv/libyuv;protocol=https;branch=m
- SRCREV = "a149f27525784c9f820a2ff0a536a72cec24e73c"
- PV = "0.1+git"
- 
--UPSTREAM_CHECK_COMMITS = "1"
-+UPSTREAM_CHECK_COMMITS = True
- 
- inherit cmake
- 
-diff --git a/meta-multimedia/recipes-multimedia/rav1e/librav1e_p20250902.bb b/meta-multimedia/recipes-multimedia/rav1e/librav1e_p20250902.bb
-index 00dbc7418e..2d65a229c7 100644
---- a/meta-multimedia/recipes-multimedia/rav1e/librav1e_p20250902.bb
-+++ b/meta-multimedia/recipes-multimedia/rav1e/librav1e_p20250902.bb
-@@ -19,4 +19,4 @@ DEPENDS:append:x86 = " nasm-native"
- DEPENDS:append:x86-64 = " nasm-native"
- 
- # TODO we need to pass -fdebug-prefix-map to the nasm calls
--INHIBIT_PACKAGE_DEBUG_SPLIT:x86-64 = "1"
-+INHIBIT_PACKAGE_DEBUG_SPLIT:x86-64 = True
-diff --git a/meta-multimedia/recipes-multimedia/sox/sox_14.4.2.bb b/meta-multimedia/recipes-multimedia/sox/sox_14.4.2.bb
-index 94e3bc82a1..1583fd0224 100644
---- a/meta-multimedia/recipes-multimedia/sox/sox_14.4.2.bb
-+++ b/meta-multimedia/recipes-multimedia/sox/sox_14.4.2.bb
-@@ -57,4 +57,4 @@ inherit autotools pkgconfig
- # Enable largefile support
- CFLAGS += "-D_FILE_OFFSET_BITS=64"
- 
--EXCLUDE_FROM_WORLD = "${@bb.utils.contains("LICENSE_FLAGS_ACCEPTED", "commercial", "0", "1", d)}"
-+EXCLUDE_FROM_WORLD = "${@bb.utils.contains("LICENSE_FLAGS_ACCEPTED", "commercial", "False", "True", d)}"
-diff --git a/meta-multimedia/recipes-multimedia/svt-av1/svt-av1_4.3.0.bb b/meta-multimedia/recipes-multimedia/svt-av1/svt-av1_4.3.0.bb
-index 771d7b4c95..9259d3a7a4 100644
---- a/meta-multimedia/recipes-multimedia/svt-av1/svt-av1_4.3.0.bb
-+++ b/meta-multimedia/recipes-multimedia/svt-av1/svt-av1_4.3.0.bb
-@@ -10,5 +10,5 @@ DEPENDS = "nasm-native"
- SRC_URI = "git://gitlab.com/AOMediaCodec/SVT-AV1.git;protocol=https;nobranch=1;tag=v${PV}"
- SRCREV = "e3d63405f9ba8219913a7276c2c47d10e5d022fe"
- 
--INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
-+INHIBIT_PACKAGE_DEBUG_SPLIT = True
- 
-diff --git a/meta-multimedia/recipes-multimedia/tremor/tremor_20180319.bb b/meta-multimedia/recipes-multimedia/tremor/tremor_20180319.bb
-index f6c9ebccc8..f976d66434 100644
---- a/meta-multimedia/recipes-multimedia/tremor/tremor_20180319.bb
-+++ b/meta-multimedia/recipes-multimedia/tremor/tremor_20180319.bb
-@@ -11,7 +11,7 @@ SRC_URI = "git://gitlab.xiph.org/xiph/tremor.git;protocol=https;branch=master \
+diff --git a/meta-oe/recipes-dbs/postgresql/files/0003-configure.ac-bypass-autoconf-2.69-version-check.patch b/meta-oe/recipes-dbs/postgresql/files/0003-configure.ac-bypass-autoconf-2.69-version-check.patch
+index 6c6a2c3323..fbb92988d4 100644
+--- a/meta-oe/recipes-dbs/postgresql/files/0003-configure.ac-bypass-autoconf-2.69-version-check.patch
++++ b/meta-oe/recipes-dbs/postgresql/files/0003-configure.ac-bypass-autoconf-2.69-version-check.patch
+@@ -18,7 +18,7 @@ index 9e30e42..4a5937f 100644
+ +++ b/configure.ac
+ @@ -19,10 +19,6 @@ m4_pattern_forbid(^PGAC_)dnl to catch undefined macros
+  
+- AC_INIT([PostgreSQL], [16.14], [pgsql-bugs@lists.postgresql.org], [], [https://www.postgresql.org/])
++ AC_INIT([PostgreSQL], [16.16], [pgsql-bugs@lists.postgresql.org], [], [https://www.postgresql.org/])
+  
+ -m4_if(m4_defn([m4_PACKAGE_VERSION]), [2.69], [], [m4_fatal([Autoconf version 2.69 is required.
+ -Untested combinations of 'autoconf' and PostgreSQL versions are not
+diff --git a/meta-oe/recipes-dbs/postgresql/postgresql_16.14.bb b/meta-oe/recipes-dbs/postgresql/postgresql_16.16.bb
+similarity index 86%
+rename from meta-oe/recipes-dbs/postgresql/postgresql_16.14.bb
+rename to meta-oe/recipes-dbs/postgresql/postgresql_16.16.bb
+index 36134bbd15..724074fb6c 100644
+--- a/meta-oe/recipes-dbs/postgresql/postgresql_16.14.bb
++++ b/meta-oe/recipes-dbs/postgresql/postgresql_16.16.bb
+@@ -11,6 +11,6 @@ SRC_URI += "\
+    file://0005-postgresql-fix-ptest-failure-of-sysviews.patch \
  "
- SRCREV = "820fb3237ea81af44c9cc468c8b4e20128e3e5ad"
  
--UPSTREAM_CHECK_COMMITS = "1"
-+UPSTREAM_CHECK_COMMITS = True
+-SRC_URI[sha256sum] = "f6d077142737920858ce958ccdb75c6ee137a63b5b0853c70693d401ac7e3471"
++SRC_URI[sha256sum] = "9d5cd8633043b75740d5d59749c6b7365e6aeb53c47098b1a5e80bb18f87881a"
  
- 
- inherit autotools pkgconfig
-diff --git a/meta-multimedia/recipes-multimedia/vlc/vlc_3.0.24.bb b/meta-multimedia/recipes-multimedia/vlc/vlc_3.0.24.bb
-index 447ab42baa..3758395ec1 100644
---- a/meta-multimedia/recipes-multimedia/vlc/vlc_3.0.24.bb
-+++ b/meta-multimedia/recipes-multimedia/vlc/vlc_3.0.24.bb
-@@ -133,7 +133,7 @@ FILES:${PN}-staticdev += "\
- 
- INSANE_SKIP:${PN} = "dev-so"
- 
--EXCLUDE_FROM_WORLD = "${@bb.utils.contains("LICENSE_FLAGS_ACCEPTED", "commercial", "0", "1", d)}"
-+EXCLUDE_FROM_WORLD = "${@bb.utils.contains("LICENSE_FLAGS_ACCEPTED", "commercial", "False", "True", d)}"
- 
- CVE_STATUS[CVE-2026-26227] = "not-applicable-platform: the vulnerability is Android-specific"
- CVE_STATUS[CVE-2026-26228] = "not-applicable-platform: the vulnerability is Android-specific"
+ CVE_STATUS[CVE-2017-8806] = "not-applicable-config: Doesn't apply to our configuration of postgresql so we can safely ignore it."
+-- 
+2.34.1
+
