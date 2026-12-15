@@ -1,60 +1,60 @@
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6894.1797372302801350870
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.6895.1797372303877178945
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 15 Dec 2026 14:05:03 -0800
+ Tue, 15 Dec 2026 14:05:04 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=YIw2+Zm1;
- spf=pass (domain: konsulko.com, ip: 209.85.221.50, mailfrom: leon.anavi@konsulko.com)
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1066357f8f.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 14:05:02 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=FdiYZAXy;
+ spf=pass (domain: konsulko.com, ip: 209.85.221.41, mailfrom: leon.anavi@konsulko.com)
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-492f0a1b685so1101460f8f.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 14:05:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1797372301; x=1797977101; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1797372302; x=1797977102; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ixG+CAz68+v/MNsx1ynzrAWrB8p3A3b0KNE+SjQOmpg=;
-        b=YIw2+Zm1wF03xo8irxP1uDW+FYkouEWBqiLZnX/+lnf+VvyhiUzkSS/VlW41uZzM3K
-         Jm0YJZrS/4U3Oro62w/oh/FozFu+z706cI11uK7wK9Cn6VXfI1QKyQFYWkU+5YAoOpFt
-         j6sv8dV41MCNhQ7day8pK/96djvupQEdPwmGk=
+        bh=6Kr91c7eoG+lkafeAeKJxbUUFpmukwvTsOTIRN7/3Ro=;
+        b=FdiYZAXyoV+WUU+kbbSz00wfavXyICPu81GXbqcyoB60oDcY2Sbhph5qWe04x+8bgb
+         zSD++tx6/GiL9v6XKBPwQ7WQQ3SawNIm5uSWaXBsC0qFgvpuPigBbSPvS+/msI45U+q0
+         BkRQtsdl0ZTdudIwcuR1Pj8IdOMXnUtRW74iI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797372301; x=1797977101;
+        d=1e100.net; s=20260707; t=1797372302; x=1797977102;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ixG+CAz68+v/MNsx1ynzrAWrB8p3A3b0KNE+SjQOmpg=;
-        b=cfOk4DxUJ7XbKjdG00QfBKt5WWA1QmgKMrLwTtvhf2UvUmF6mx/qSHRYodv/eZq1PA
-         7MteWd/y7xON+4+cSvnSejcY6nuS8PNA161pzS6urSE2vQNQ1YDnCAJ2PsfnMmE3EhtR
-         /N7yePF4v7RGlpoNNVRQln2klVC1y4yryXSXb3NnjIdTM+b/YR+WswavBMAAWp2P9RP9
-         BBs/MiNdWVAiEXXJJjUdcRsfFdnhilUzxZ0AHJdvMv14yL4NfMRljDwLSFlBo+d6/4tl
-         zkCWxnYt72pvELiyumgpUznDnsUojLg87ogNDZksLv6ZzbYhBg1wlmx7fC0289FAkVvW
-         ilXA==
-X-Gm-Message-State: AB4q+uH4tT6JRvI0pHgsuJWjXtarizBIpDAZWT2avCxGOiJ4E2ORCX1I
-	SYYHy6YsaaMqEFpGDrIj/01SDIoSojJcWoJkYusCk9A/MdAMRA++XOmUXFyRVYT9eiDO2fmh0D1
-	zHgm5
-X-Gm-Gg: AZFdTZdsR6q7SsrCMZHDcKNShbNpbR/5Pw0Vde8NWmclzR+x9BGDpR74pSyEcfZXoxY
-	w2+K4RL3z0FyIJSQibSJCx7vPyU/dRy3C/w34NoZ5GwN6jJdpGh4P7uqAlMtmHEpaTKZuCZKK6k
-	Bi0qC8t5N4x56UrVIxa5AEC5noXWOVBCFDGSnjlRt6EIeyTHFao2Zk7bmuWV2C7V0eq04WJo7Q/
-	syJxy2umRNf6W1YDVF87QK0BEYl55yv9G5euu0eWPAg7+bRDScXQyxbNNGaU+aR1EvreeHEuNev
-	w4si2braaDkFGkpHHLkHQnvfXZojQ2ySnnUNYKSYAhpEaPbfqQF5ncyhcOVmXkKupNmyOZKw0v0
-	OnVRCTY/djMmO5NYxl/3Nzm2ZcITdZFEjlVEH+X0t5grT0x+jMMUEKI8bm0TaHIWCkH3dAfG7cx
-	nydJ61bKJWE1P6laHX+pS/4k3cSOUg0TCTTdero+6u+y6vIMtM1svKzrV6DR49zjYEYZv/jWJk2
-	NVlLgWvf826WcjDZ0cTzfvI+n5N+fDKCfGGjxJ0dNZT/AHVGWo5z7/VyOlQhJYeGY4TASdSJY2n
-	0mTv12Fh9UFLuDhKPYpPwHVyeCOqpzIKr1rba3OoJ7VDMEWL6goYiMmIQ5wImgwWRgEtxbQIwEs
-	c5V/o0cqcHyNzorS3YnrRAtnc3PfjIh+iBLIYCf8j1gaOIKFo6VHBY4evT5nBFcbrAoEBqNisYc
-	E=
-X-Received: by 2002:a5d:59c5:0:b0:4ce:2986:5442 with SMTP id ffacd0b85a97d-4ea7ecd232bmr377232f8f.16.1797372301397;
-        Tue, 15 Dec 2026 14:05:01 -0800 (PST)
+        bh=6Kr91c7eoG+lkafeAeKJxbUUFpmukwvTsOTIRN7/3Ro=;
+        b=XfHw4B9XnUSSiFVjQJ+ORYPkOYjMutZ8Nm6el4hntFtXFH3ykzNdrB0TyCXCKGCXdH
+         nn3tjarZhb3TCNVkKxdFSwNT8mKnZPRL1vJi14mv3aIe27faYtWDQ+gLLFneYMKiLdYf
+         pb6JWlVvFSUGMBQrXp76JSqsbeS+BjEK4AlAmLIVOntcwq5IbY0enep7SU5mARNB2FqG
+         S5z8EPtPV3GoCYlVFz8vvbBS5Myp9LeUZ+GVrf41qzRDhrYW3X/7QkwYmRK7MY+9mRSv
+         GOrVILZm2LT83JjZzBlr0zyEY4xH0OlHjyVs9ZfUaaKAwrz2JKUEmlA1rBc1LLNKQ/rX
+         Ngew==
+X-Gm-Message-State: AB4q+uFRd3AhELr5dp0uIdI4KFxzvvNwPqP4ZMsWJ5LDG03jzhwo6kcv
+	ZHzzLLkxNmSQbLZTXsXUd76ixsEYk2EdvQtcBtDeRzQyGKFScUDKK4ivfKK+wilvlfQ/XNaGWmG
+	MHERQ
+X-Gm-Gg: AZFdTZe6tkVb3QfF35Uvc2bAVcgTwP5nEQP8fw4BQGii2LcMfIBZBgAUMVjyy6Uh4BP
+	5eyN2XiEeN0olM+Ec4sE22N+Cs91Mom/iX7aGcBDQMs8ZPr7JDH3zH++CmGA5Wzwn4hMLil36zs
+	CUAFabrx0nJEA9TumGFsf4e4h/THNXWy0TM+vaabYU6lAFLgfjIyMgcQk8vXfQcOcm0jmrO61RB
+	VYUBS6YDCIW3G3D7tEOdxqwDtUihGY++CPt5E75qX1gwNEfXuWQuTYgXZRpeqW+vgBaFxxZpYJ0
+	1NFgHhL2XMKqSxyVQMtePV+cwaGJI1o7xwfXAdgHVqYMbN9JJCPro2paY+zptKnYu/ggTlvasDW
+	qaPMqjouvS4vYkre6MGyoV4HQn5hUeMHXroGWXDJ0TNcztOkQiXH+TWgnLpFvver1BSpCZj8dNt
+	DNCQ/UdJ/SgQaAujgg1vWqP360Q48PRLAec8dYTvdHwOW8njQhwq4nf7Fn3wQTi91BrvCxwQoTo
+	BgziHXIVJZHHr7+vbG8icw6C62PepOsPhIZawdz1M6C5fHnA8gXSsIsTsIPEkaGMR4rMHXUzWuc
+	halZHDSqtyrEbB2LEeTRcCN8mdrIgaMctQTRd18kUDWhn1bbLyNXpf0lWx62Z2TM4igJAVYMa+3
+	jTJ6gXIl6AR/tTqK2rm3mT7Av0NokuTqnz4qCP/GWxkoolQ5OxtpI7shHyoeYon961gvy7owjGI
+	M=
+X-Received: by 2002:a05:6000:200b:b0:4a5:b0ea:3f5c with SMTP id ffacd0b85a97d-4ea597dd97dmr1305409f8f.2.1797372302520;
+        Tue, 15 Dec 2026 14:05:02 -0800 (PST)
 Return-Path: <leon.anavi@konsulko.com>
 Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5cad0e11sm1224864f8f.56.2026.12.15.14.05.00
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5cad0e11sm1224864f8f.56.2026.12.15.14.05.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:05:00 -0800 (PST)
+        Tue, 15 Dec 2026 14:05:01 -0800 (PST)
 From: Leon Anavi <leon.anavi@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Leon Anavi <leon.anavi@konsulko.com>
-Subject: [meta-python][PATCH 18/21] python3-soupsieve: Upgrade 4.1.3 -> 4.1.5
-Date: Wed, 16 Dec 2026 00:04:34 +0200
-Message-ID: <20261215220437.827542-18-leon.anavi@konsulko.com>
+Subject: [meta-python][PATCH 19/21] python3-txaio: Upgrade 26.6.1 -> 26.11.1
+Date: Wed, 16 Dec 2026 00:04:35 +0200
+Message-ID: <20261215220437.827542-19-leon.anavi@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261215220437.827542-1-leon.anavi@konsulko.com>
 References: <20261215220437.827542-1-leon.anavi@konsulko.com>
@@ -62,85 +62,38 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 22:05:10 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134504
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134505
 Content-Type: text/plain; charset="utf-8"
 
-Upgrade to release 4.1.5:
+Upgrade to release 26.11.1:
 
-- FIX: Quoted values in attribute selectors, :lang(), and
-  :-soup-contains() now accept a hex escape followed by a new line,
-  such as [id="\61\nb"], consuming the single trailing new line as
-  CSS Syntax requires.
-- FIX: Uppercase hex escapes followed by white space in unquoted
-  :lang() and :-soup-contains() values, such as :lang(\4A a), are
-  no longer split into separate values.
-- FIX: :lang() now takes the language of a content-language meta as
-  the HTML specification processes the pragma: the white space
-  before the value is skipped and the first token of non-white
-  space is the language, so content=" en-US " sets en-US instead of
-  an ill-formed tag that matched nothing. A value with a comma, or
-  with only white space, sets no language, so the document is
-  untagged and matches :lang('') unless another content-language
-  meta sets one. Browsers do not agree on these values, so the
-  specification is followed.
-- FIX: :lang() now takes the language from the last
-  content-language meta in the head that sets one, as the HTML
-  specification does, instead of the first.
-- FIX: :lang() no longer takes the language from a content-language
-  meta that is not an HTML element, such as one in another
-  namespace in an XHTML document. The namespace of the meta's
-  parent was checked instead of its own.
-- FIX: :lang() now finds a content-language meta in the head of an
-  html element below the top level element of a fragment. The
-  search stopped at the html element and only looked at its own
-  children.
-- FIX: A quoted value that ends with an escaped new line, such as
-  [attr="value\\\n"], now drops the line continuation, as CSS does.
-  The \ was taken for an escaped EOF and became U+FFFD with the \n
-  left in the value, so the selector matched nothing instead of the
-  value value, and [attr!="value\\\n"] stopped excluding it.
-  :lang() and :-soup-contains() read such a value the same way.
-- FIX: A \ before the \n that ends the selector, such as
-  .class\\\n, is a syntax error, as a \n can only be escaped in a
-  quoted value. It was taken for an escaped EOF as well.
-- FIX: A custom selector name that ends with a new line, escaped or
-  not, such as :--name\\\n, is a syntax error. Before, the name was
-  accepted with the new line in it and could never be used.
-- FIX: In :nth-child(an+b of S) and :nth-last-child(an+b of S), a
-  comment can now separate of from the an+b and from S, as white
-  space can, so :nth-child(odd//of p) is accepted. S also no longer
-  needs white space before it when it starts with a symbol, such as
-  ., #, [, :, or *, so :nth-child(odd of.class) is accepted, as in
-  browsers. Both raised a SelectorSyntaxError before.
-- FIX: :checked and :indeterminate no longer count a button in a
-  radio button group, which HTML only puts input elements in. A
-  button with type="radio", a name, and a checked attribute took
-  the place of the radio button left checked in the group of that
-  name, so the input that is checked stopped matching :checked, and
-  a group with no checked radio button stopped matching
-  :indeterminate.
+- Add ruff annotation checks (ANN, UP, TCH) to typing checks and
+  apply fixes in src/txaio/
+- Fix missing-union-attribute sites flagged by ty
+- Follow ty 0.0.100 renamed rules
+- CI/packaging and shared WAMP workflow updates
 
 Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
 ---
- .../{python3-soupsieve_4.1.3.bb => python3-soupsieve_4.1.5.bb}  | 2 +-
+ .../{python3-txaio_26.6.1.bb => python3-txaio_26.11.1.bb}       | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-soupsieve_4.1.3.bb => python3-soupsieve_4.1.5.bb} (85%)
+ rename meta-python/recipes-devtools/python/{python3-txaio_26.6.1.bb => python3-txaio_26.11.1.bb} (75%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-soupsieve_4.1.3.bb b/meta-python/recipes-devtools/python/python3-soupsieve_4.1.5.bb
-similarity index 85%
-rename from meta-python/recipes-devtools/python/python3-soupsieve_4.1.3.bb
-rename to meta-python/recipes-devtools/python/python3-soupsieve_4.1.5.bb
-index ad230bc948..2a26d80725 100644
---- a/meta-python/recipes-devtools/python/python3-soupsieve_4.1.3.bb
-+++ b/meta-python/recipes-devtools/python/python3-soupsieve_4.1.5.bb
-@@ -4,7 +4,7 @@ HOMEPAGE = "https://github.com/facelessuser/soupsieve"
+diff --git a/meta-python/recipes-devtools/python/python3-txaio_26.6.1.bb b/meta-python/recipes-devtools/python/python3-txaio_26.11.1.bb
+similarity index 75%
+rename from meta-python/recipes-devtools/python/python3-txaio_26.6.1.bb
+rename to meta-python/recipes-devtools/python/python3-txaio_26.11.1.bb
+index 68d660577f..af2f377e76 100644
+--- a/meta-python/recipes-devtools/python/python3-txaio_26.6.1.bb
++++ b/meta-python/recipes-devtools/python/python3-txaio_26.11.1.bb
+@@ -3,7 +3,7 @@ DESCRIPTION = "Compatibility API between asyncio/Twisted/Trollius"
  LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE.md;md5=74851a2f1e5c07496dcb452af6a6bf54"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=f3b6f0e9bfce02a086e4ddfbc8504e33"
  
--SRC_URI[sha256sum] = "13f70186c8f40bf8d0ff7bbab09a18fb149600b465269207b5e5b588f55fda08"
-+SRC_URI[sha256sum] = "ecf116ecab8a6e45683751760e7b0808a830695ee0323ccb297bb25cb2f40646"
+-SRC_URI[sha256sum] = "3ee900b2331c93457530fddbccc1a320c4e2d7ac8f9073d01c3fbe87762ccb35"
++SRC_URI[sha256sum] = "036e11153f7cf73351ad4d001dbda3b139941cac0708a39b8fb663482383d3d9"
  
- inherit pypi python_hatchling ptest-python-pytest
+ inherit pypi python_setuptools_build_meta python_hatchling
  
 -- 
 2.47.3
