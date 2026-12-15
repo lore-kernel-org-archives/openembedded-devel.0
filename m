@@ -1,116 +1,106 @@
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6883.1797372287276536058
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.6880.1797372282417997699
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 15 Dec 2026 14:04:47 -0800
+ Tue, 15 Dec 2026 14:04:42 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=k64GmskG;
- spf=pass (domain: konsulko.com, ip: 209.85.221.49, mailfrom: leon.anavi@konsulko.com)
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a357b1c649so952917f8f.3
-        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 14:04:47 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=iOBNxIhp;
+ spf=pass (domain: konsulko.com, ip: 209.85.221.48, mailfrom: leon.anavi@konsulko.com)
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-49412eb1474so784339f8f.3
+        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 14:04:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1797372286; x=1797977086; darn=lists.openembedded.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BciEweK5bzdTqy4yTxSdzPxkT/jqNprUedM4l3tEMHM=;
-        b=k64GmskGrWO7lR+dx4PLUx59mhZ8a6GaCC69CTi9fsBIUBdieUMiqIM0TUUYhPSKd9
-         FMiyd+wRIL6GPp2puQ2jvyPga8lTWSqQRjjIou5USpM3u+oVEd4JMMbvxcEud4Ni74rl
-         jFamOeBSMWrhF87Bf6pryPMqdDeDz29VWTAWA=
+        d=konsulko.com; s=google; t=1797372281; x=1797977081; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SFwbI6hTg9FINcHk6+PqBKd1vf+wFnHjIRRJYtSsB+A=;
+        b=iOBNxIhpAhPwXuNTBbhZ+Y5AhNrP5Ww8P4EZmJ9+hzPgX65LWw3hOQZbNdO3wpg/n8
+         yzjE0WIeRFNvHjvJcwg2yzK2aY8JvRJLjhMrqfmUx5D7CnDABfEupsd/1E7DtlixY+l6
+         7wRzzA/OMIrKPrvTXvBPUFj6Iy/mlunYu1klY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797372286; x=1797977086;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BciEweK5bzdTqy4yTxSdzPxkT/jqNprUedM4l3tEMHM=;
-        b=mcqeiLFcbr2xURJZ0JjwytOIFrYiaJ9+jlauuH6PwxL6Jq3TODyFxRmQoJIiuSMAoL
-         A/lcHiA9it930K2me0Fak8ZXIGCQAVx401sMCJgGhgffON9LsuS0T4L1efbLHbtZyPQ8
-         mTIfwOXeQ37X8DmxbxROT07BRp313iJwNOsUtNXBhKh1ngqPDZAoy/UFwUDkJHIO0JOL
-         p7qKlq44NClIwC8iUGCQbG8VlMqJZNOgvohF1182iLG1Nkga8PkkL1FXN7665kqtMna3
-         /duXFlmQ8b6QGBoQJGlUzQbToE69XLipHR7oDmiw8MmYJviP2TMlRBW4jmxYv2e3V0lk
-         GPBg==
-X-Gm-Message-State: AB4q+uFrIjHKozYOURfH/9Z2hMK2vCIYcEgheTnhc/8JG0J0EnKHN+Gy
-	WUyddXP7AEYf8F2tQwDVWJn5a7XsCk0Icphe6B14Y6RXlG2m0DcJbyjZWFoLD1I1Fm/zMPbgsGy
-	brfy9
-X-Gm-Gg: AZFdTZcxmoNhTlgjnDlCOITK8UbDxF7wPXIyJerDuy+X5ovsvKr0OZnW1Rtzucf9Z6T
-	5y2VkuqR/mEjpPI2mn2F2rODWqsfPLUNuZz5SORfyjwQXdMzkCzqVCcmVEw4PtxqHVMGRmkZqmi
-	fDKxmNOXJbBgeCRyFJjXqLQtg4adzLNoxeR6M4j/zuqXDVZXXqvy7OBenZr/i0go7zxkEXgwIB3
-	kDagNBh9H9ospkGol4+ONVCzypQbOhhAGUK4m0yT/YZyFg8Iuys2L/q0+b6+DI8fHd2h1dVEoQj
-	BfI0/ooXnDvp0QdZdFxs8lmf85cItvLq+3k3yxIFhc+d5YcTOA+z0vQqLpRAdQcbmrKYQuf2IRK
-	5MvXthYvrH4RFqh+9yEjMIuvqAj1yI8ck2Iy42iOLu1tIoZjcvApGz/RcM7gosU2toXPzdQPJZP
-	/t2sGF4PtaAyEURKSIrxMlyUjLzwtOFrlKwZkX78wHjpVWc+whwYJMqoJnOtJ23KDzwgu+yTl+q
-	7LZZbbswK2ywrdmL8xOvSwfqoYNumx9Vh7mR4Gyw1+ZJzSlREkpVf0ihspes+VDPrdiSmpDLuX2
-	pQSjvSGpPhCQ9aQu3kBkzw+u2MWJTU0BlhngAhyfYRmVDNuoI3Jl4mPwZtXgLTQzOJ1ZewNPYpT
-	BcQRnlFg0CTsw0b/oL0bXxODSBb11ilYP1Guck7hcACz1dUqDWkC20R68ueLDn36KePpF01HpFn
-	U=
-X-Received: by 2002:a05:6000:2b84:b0:491:fd47:5df3 with SMTP id ffacd0b85a97d-4ea59f8966emr844883f8f.7.1797372285868;
-        Tue, 15 Dec 2026 14:04:45 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797372281; x=1797977081;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SFwbI6hTg9FINcHk6+PqBKd1vf+wFnHjIRRJYtSsB+A=;
+        b=RzZu4gYUhwl0q8ZwMSS92ka8a/1iuMnyloab3oEy27bt15oX44nFN57aXg9olef+Du
+         s2H3Bo6Y7nrb7rU9bwwebr8mPGcGHwEzrKt62fTrDf+M/iAxoFw0umShPAIhP3PYbBbk
+         C9B9nzDu/U9SUedp5Z8/hHqwOrcWfDvl9aGajIVP55/9tdhEvfCKI8n2cbf6eY45TxYW
+         oUi4alknji1ZCKwjxy6cob+qrGjOZ80Yg6oii7Lgm+Lsnz3IoqVEzajwkIILiKBYdHwm
+         5PBAbLeAChsEeF+bv9hX74/6s1wyTVSq1+hby2kdG+A+R+JYDgRjKR9iXDBCzHqfRc52
+         NhOg==
+X-Gm-Message-State: AB4q+uGdVkOgUTLlQwt1av0Jyl9TF2KJjtwKqzQ0EXNUt3S7ORlLXq6b
+	Iwlp9MSODUJXxkV7nBpjT65a4C3N126hGj/53ga3IT5UQdlKm//MeC016X09ItQq69S6+nDVk8m
+	pa6Qy
+X-Gm-Gg: AZFdTZdTlzoRR9nl2q1lQsKPtbqppU+k+A2P88/pZW+RE7MbRwTKMXEGx+W8K+P1rkS
+	uIwJVuJFwBbGG6vChqR14Y5QKq1FNhUhJ/VTAszLHN2tqjIq2GqiJJdWjgSJGolKDE5MALzVtQc
+	pjtxCJ97vYJvdXWayhAxobgAknf5HTrpdZGYc61fVBldB+TmTbieSNL3Bt0jEg5gb9POt2MVggr
+	sgFUir8iy08SSXEzdCjFpjEBlv6IGunm7orV0n/MyExqSatA9rFmOzpBVlpcWk9FU+x3KYtmtWG
+	sWCNWGoVHmAQRvyyZs6LYxnoqFdLOlJD/vcf1ReFVVlZlvuZfcGExb6pfM6nDqB13lKcOZuejQF
+	bVbBkadH/HBh6vqnJ5wVGbYn4sGVfQuofh3zcVvyKW+h/4TrSwsZR+atWslGu81TL22LqmLk84+
+	mmQB98BEjVy85PGCUHzhMX5TZ4F14kokac3/h/o6ny6xLjF3Dh9MIAbVB0lyxGXRshWW318Ox1V
+	0SvXYTqGtP6XzbZnW+46mIWAhNmotF4RcAk5BolpYFak1yxFGVpwxbsZyhg4+WJDUOCaNy14+7J
+	84OMKKBqBDy70xkANbtMREea7FSRvTH6CyJarJM6AKLa0NftwH9ehupdvYdFCraywojrFGLyM+5
+	FOWRQdTgz4eMPQX2nBrnX1VhXicbbpmkyJVqfOCNK8Mk81E4nv1n7F2RD6dJ/BN0fnpX5MwlmGG
+	E=
+X-Received: by 2002:a05:6000:250c:b0:4dc:aa9a:aedb with SMTP id ffacd0b85a97d-4ea5cbc9e13mr1184301f8f.52.1797372280331;
+        Tue, 15 Dec 2026 14:04:40 -0800 (PST)
 Return-Path: <leon.anavi@konsulko.com>
 Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5cad0e11sm1224864f8f.56.2026.12.15.14.04.45
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5cad0e11sm1224864f8f.56.2026.12.15.14.04.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:04:45 -0800 (PST)
+        Tue, 15 Dec 2026 14:04:39 -0800 (PST)
 From: Leon Anavi <leon.anavi@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Leon Anavi <leon.anavi@konsulko.com>
-Subject: [meta-python][PATCH 05/21] python3-httpcore2: Upgrade 2.16.2 -> 2.18.1
-Date: Wed, 16 Dec 2026 00:04:21 +0200
-Message-ID: <20261215220437.827542-5-leon.anavi@konsulko.com>
+Subject: [meta-python][PATCH 01/21] python3-astroid: Upgrade 4.3.4 -> 4.4.1
+Date: Wed, 16 Dec 2026 00:04:17 +0200
+Message-ID: <20261215220437.827542-1-leon.anavi@konsulko.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261215220437.827542-1-leon.anavi@konsulko.com>
-References: <20261215220437.827542-1-leon.anavi@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 22:04:48 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134491
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134487
 Content-Type: text/plain; charset="utf-8"
 
-Upgrade to release 2.18.1:
+Upgrade to release 4.4.1:
 
-🔒 TLS fixes for Python < 3.13 and AnyIO streams:
+Bug Fixes:
 
-httpx2 and httpcore2 2.18.1 are a patch release with two TLS fixes in
-httpcore2. You will notice it if you run on Linux with Python 3.11 or
-3.12 against non-compliant internal CAs, or if a mid-stream TLS error
-occurs on an AnyIO stream.
+- Fix a memory leak in the narrowing of values after guard
+  statements. Every tree it saw was kept alive until the end of the
+  run, including the many short-lived trees that brains build on
+  each inference. Memory use when linting astropy's
+  test_quantity.py went from 1.6 GB to 250 MB.
 
-- Default Linux SSL contexts match stdlib verify_flags on Python
-  3.11 and 3.12. httpcore2.default_ssl_context() now sets
-  ssl.VERIFY_X509_PARTIAL_CHAIN and ssl.VERIFY_X509_STRICT only on
-  Python 3.13+, matching ssl.create_default_context() on every
-  supported Python version instead of rejecting legacy/internal CAs
-  on Python 3.11 and 3.12.
-- Mid-stream ssl.SSLError maps to ReadError and WriteError on
-  AnyIO. AnyIOStream.read() and AnyIOStream.write() now translate
-  raw ssl.SSLError exceptions (such as corrupted record or bad MAC
-  alerts) into ReadError and WriteError, matching SyncStream and
-  TrioStream.
+Performance Improvements:
 
-httpx2 has no changes. It is bumped to stay in lockstep with
-httpcore2.
+- Reduce the memory and time used to infer code that uses numpy.
+  The numpy brain built its ndarray class from source on each
+  inference, and several nodes kept caches that gave them a
+  __dict__ of their own. Linting astropy's test_quantity.py went
+  from 61.5 s and 267 MB to 5.1 s and 165 MB.
 
 Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
 ---
- ...{python3-httpcore2_2.16.2.bb => python3-httpcore2_2.18.1.bb} | 2 +-
+ .../{python3-astroid_4.3.4.bb => python3-astroid_4.4.1.bb}      | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-httpcore2_2.16.2.bb => python3-httpcore2_2.18.1.bb} (88%)
+ rename meta-python/recipes-devtools/python/{python3-astroid_4.3.4.bb => python3-astroid_4.4.1.bb} (89%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-httpcore2_2.16.2.bb b/meta-python/recipes-devtools/python/python3-httpcore2_2.18.1.bb
-similarity index 88%
-rename from meta-python/recipes-devtools/python/python3-httpcore2_2.16.2.bb
-rename to meta-python/recipes-devtools/python/python3-httpcore2_2.18.1.bb
-index b2a72c3949..dfaf6f1058 100644
---- a/meta-python/recipes-devtools/python/python3-httpcore2_2.16.2.bb
-+++ b/meta-python/recipes-devtools/python/python3-httpcore2_2.18.1.bb
-@@ -5,7 +5,7 @@ HOMEPAGE = "https://github.com/pydantic/httpx2"
- LICENSE = "BSD-3-Clause"
- LIC_FILES_CHKSUM = "file://LICENSE.md;md5=77c5a523c15d4a5887b081bba41ca110"
+diff --git a/meta-python/recipes-devtools/python/python3-astroid_4.3.4.bb b/meta-python/recipes-devtools/python/python3-astroid_4.4.1.bb
+similarity index 89%
+rename from meta-python/recipes-devtools/python/python3-astroid_4.3.4.bb
+rename to meta-python/recipes-devtools/python/python3-astroid_4.4.1.bb
+index fd4c3e40e4..2822f9d414 100644
+--- a/meta-python/recipes-devtools/python/python3-astroid_4.3.4.bb
++++ b/meta-python/recipes-devtools/python/python3-astroid_4.4.1.bb
+@@ -4,7 +4,7 @@ SECTION = "devel/python"
+ LICENSE = "LGPL-2.1-only"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=a70cf540abf41acb644ac3b621b2fad1"
  
--SRC_URI[sha256sum] = "6c519d0f7b44f7269fa9bbb4d2763db395a4a2370f046d8e8e0a4b38227815d2"
-+SRC_URI[sha256sum] = "102fedc5041ea203b7776445c5a3a41566d8225b030a4bb33cd9c7486645cd5e"
+-SRC_URI[sha256sum] = "d515a105722b72098bbe82d430d65e635f742b6cbac3bdfaf8b7c188b87c5e39"
++SRC_URI[sha256sum] = "952df3bf8027f232a88cbb723d76add49f3f1a6a6876052489154b835095c82b"
  
- inherit pypi python_hatchling
+ inherit pypi python_setuptools_build_meta
  
 -- 
 2.47.3
