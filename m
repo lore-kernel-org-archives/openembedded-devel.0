@@ -1,58 +1,58 @@
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.98923.1797338456226961156
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.98924.1797338457439018036
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 15 Dec 2026 04:40:56 -0800
+ Tue, 15 Dec 2026 04:40:57 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@linuxfoundation.org header.s=google header.b=PmRD/Spo;
- spf=pass (domain: linuxfoundation.org, ip: 209.85.128.49, mailfrom: richard.purdie@linuxfoundation.org)
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so4560955e9.0
-        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 04:40:56 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=OCwm2+HQ;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.45, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so6171795e9.1
+        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 04:40:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797338455; x=1797943255; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1797338456; x=1797943256; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=j7Xri1973j8/cQx35Kv62rlnFdgvsBDWiNQ4JTiOFzg=;
-        b=PmRD/SpojJpjvycFWpioFBsk4XX2mkTkOhqmU5LJyPEyBDqO+u83+QN2hesuLib35+
-         wEJ+APqnUJS++J25PXj1uNXaHFrnBskyCKfMRUvOOWdvlI6OQ9oxDbsMmxXwy5Mzm8US
-         1YgwWXzVSkqiQ63KdrlgloYTjN1snqE+l/4YQ=
+        bh=2qBssprfsciFpu/dpFZ3P0+x+WvlekuH2bx+3k14sss=;
+        b=OCwm2+HQxga/mpTF4cFqAR+3hCb0cIzeCOz7pE4Gg5pleTZ69I4P4xyiyqNVwVdVxf
+         N8TpZ4WDXWiSMnNbpkcfmrdh3xg6Mr1FscDoFForLOIH9IbkLWZ50kqCqE8myT/jAe7L
+         YCvRY3n8iPwN909CyGnHXOVmX4THO26KtosKQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797338455; x=1797943255;
+        d=1e100.net; s=20260707; t=1797338456; x=1797943256;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=j7Xri1973j8/cQx35Kv62rlnFdgvsBDWiNQ4JTiOFzg=;
-        b=kAXgoD+/ll6XdYceR2EWqNnhT0KTW4jDCgPlLv+W6MPa6g6UoYUMoZcZfIYOEe7ww5
-         AohL5CGNtpKHA5D1iasVGjJyr27wzZah9wLtTmTHVGerT4TcjbLEv7SM4yRPnrM1cRG7
-         0VA70P2Obk0vsSs/yvK87HKHnFkXRU7jgW5SNymPpCVnHbqBalT2ajBSSMukeNl6uVbC
-         rUeU7f/D/DVCk/XjJAFmFvoyyoFs7+3tnKizfXjuQIUdA28n167e/QQA0CVCUILMcHNb
-         6sULNRCGCIhpTD8py5cEXyzbaOMTAqz2s87dk0cgCy1R5fnWBAcLEiobgdJJ2ApxBNyM
-         KyJQ==
-X-Gm-Message-State: AB4q+uENSKiIAfHCewLPjDr1dmV6teMpkLLREJkuEDwzxPXrqm0d2LhU
-	DfItd3e8CASTp6ibQjmuBB7eq+uXEm7EPTrUIhkbB6nz2fhB5rW+Rn8v/2d1GIITCmrQX5wpDuH
-	s40RTyJQ=
-X-Gm-Gg: AZFdTZcLOcGHxleDgQUXe9qnoanHqov7xPiTzrHGTzV1a5WmeNkPueOg7EsSQ+gcTPh
-	3KguS3cB20ye9z9LNONs5LYkFrv2vtKU10ZwUomcT3Vuj6pyLU/AiU7MrpnI1i7naidHb7BnzNC
-	tAQ+QLP4/EPJIf47kbb8inbgdSXjJRXJbkk/jhf++g1UOCbLazXTnf+uG0vIRXpZ1OdpShbYHpa
-	7fyoHbSWTjpp9LxKRD22m3pCEAB03AyNQo2cWRqt/wEjFrfdMXZZg54FTy6Y65I3Y4KoctN6Iex
-	LzMtvOhV5CnRvpiCf6v1HVb8aap/PM8CzWR5PMNPxCvB+2ciJznKfMRtLb+w3dsWXIAwQcB/s1k
-	pNVDgzaZfXRH9mXKdWP2EQA7CLNzeOU6W8MQunaBF5mfMoAWnOrN83wWXAMHYPXl7iZ30xMX2YK
-	y13hrYhD+AIJsHupKJrfhQQx7OqjVTVzvyISBjP2UgaLYwXqzx51t0qdq/l4y5DD2Q3TFCwYL5X
-	5qtAw9lh7UoXsrliIaUWvl03dcEG0HVt5HYSgWVAdSoW5Hu3bhp1eLwNOFOUeepYVhi3DAeyGNZ
-	jIeervgcW+L/Fz/ag+HmhJLRwZi1QcMydbeb46a8Fx2k8sh/18mdtrvM
-X-Received: by 2002:a05:600c:1d0d:b0:4bc:1bdd:f603 with SMTP id 5b1f17b1804b1-4bc3688e275mr176799435e9.11.1797338454730;
-        Tue, 15 Dec 2026 04:40:54 -0800 (PST)
+        bh=2qBssprfsciFpu/dpFZ3P0+x+WvlekuH2bx+3k14sss=;
+        b=zpw02zq8VDoosC0H31/EOPex6E+4C3PINFBaFg0FajcghF41psXgV0eJsOja3T6met
+         zvFOGEUuOCqONyRhbs4GppbWic7+troqDuo3uAKNYbCwJq++RvM3MHIu+ojQbHg+aors
+         o8gzcuQzmu3XjAmHFgIWddU25e0hHYX0xDyPopCyF9rpvQ7qgm+ZQ7WzAqXMArTg4Rrw
+         0KI6iTzd7gEzPZEVmtX4EM8zqraap1ihI60/0xm22QDqc6I+yGOtbuFsIs1TSX71KXYW
+         MSuHmEwPVTODpgXhVqPoNeDxBEmff+TbksBzXR9rS6S0g00qkQWjWE2lYnx9oaJgfjn3
+         ckDg==
+X-Gm-Message-State: AB4q+uFFjwSFuVcC1Ej+fmtAjyaDvmqz62P2Ud8kwLR2+jToVRX6Vvdr
+	HHBZQS53xIcyui8mAh+zhV+sudYy9FMAXkDu6UvRmDn3brgwqOV8bNlZfbYRSGt+hH2e/xblJp/
+	+bh+iwYc=
+X-Gm-Gg: AZFdTZdAIjLM6U+OgEOXVkXEwtWZG5vZ+SoFPaR497x3s012v/AY1MOr5rCJr833VkT
+	cQRBuL8qF8CjHtKVGjc13VGJs5dEUhNO4a27fSjztjg75mWAdntsovb7dyhjgBn/+CLnmMUKhAX
+	lgP4XU1g6hUGYp9Lj5I90MU/A1Mhhv2KnuKjJhJrFSNrLC1zCfia3na+wfmAfgOOxx97cWNWbLo
+	6pTu79Rxv01g0LOLDfJ3GvvhOTVF1uLc6x1tS78qLcTWjlctOdjZXtOK0jwwGptEFrVEH7sOhaR
+	zhkWoMGfFTuNryUYbaVmDl+nHo+zM+lpbKZw1oEG7DnZQqM/lkdlQhTRyb1q5In5qAMp5KID+u7
+	K9lrzGaGpvjtoy+bhHOgyG1nUy0W9f9zkE/Hfk7KJX4wTpt1wjYb/MHNoZZKCQj5b74HcQwxavb
+	Nn/5GIPAuir5BHTQu51372aTIR05e5mViAww/m24RAzxdmjfVDOLUrobiG2Ac7JAPGDQyc33+89
+	/JRtQuIg7f61Zqu42b3MCATbyjOGxWwjAt0H0JPQ3s2Ngk1UYsXLLd0begwbzuu1a+uYh3f2D+1
+	TLbboV2L1B8gcdKVLZeLrMmxIE9w98NuMIWQaR/E0EKf4aw+BXicaQrH
+X-Received: by 2002:a05:600c:3555:b0:4bc:2e67:cad4 with SMTP id 5b1f17b1804b1-4bc368f5775mr179054345e9.33.1797338455976;
+        Tue, 15 Dec 2026 04:40:55 -0800 (PST)
 Return-Path: <richard.purdie@linuxfoundation.org>
 Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:bee:5c92:494d:deb6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88446966sm75898515e9.0.2026.12.15.04.40.53
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd88446966sm75898515e9.0.2026.12.15.04.40.54
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:40:54 -0800 (PST)
+        Tue, 15 Dec 2026 04:40:55 -0800 (PST)
 From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-openembedded] [PATCH 2/9] meta-gnome: Use booleans for UPSTREAM_VERSION_UNKNOWN
-Date: Tue, 15 Dec 2026 12:40:43 +0000
-Message-ID: <20261215124050.260560-2-richard.purdie@linuxfoundation.org>
+Subject: [meta-openembedded] [PATCH 3/9] meta-initramfs: Use booleans for more variables
+Date: Tue, 15 Dec 2026 12:40:44 +0000
+Message-ID: <20261215124050.260560-3-richard.purdie@linuxfoundation.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261215124050.260560-1-richard.purdie@linuxfoundation.org>
 References: <20261215124050.260560-1-richard.purdie@linuxfoundation.org>
@@ -60,27 +60,56 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 12:40:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134459
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134460
 Content-Type: text/plain; charset="utf-8"
 
-Convert UPSTREAM_VERSION_UNKNOWN to boolean values to match OE-Core/Bitbake changes.
+Convert INHIBIT_DEFAULT_DEPS, INHIBIT_PACKAGE_DEBUG_SPLIT and UPSTREAM_CHECK_COMMITS
+to boolean values to match OE-Core/Bitbake changes.
 
 AI-Generated: Uses Claude Opus 5.5
 Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- .../recipes-gnome/faenza-icon-theme/faenza-icon-theme_1.3.bb    | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ meta-initramfs/recipes-bsp/kexecboot/kexecboot-cfg_0.2.bb | 2 +-
+ meta-initramfs/recipes-devtools/grubby/grubby_git.bb      | 2 +-
+ meta-initramfs/recipes-devtools/klibc/klibc.inc           | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/meta-gnome/recipes-gnome/faenza-icon-theme/faenza-icon-theme_1.3.bb b/meta-gnome/recipes-gnome/faenza-icon-theme/faenza-icon-theme_1.3.bb
-index a889ef5f14..8bbc476307 100644
---- a/meta-gnome/recipes-gnome/faenza-icon-theme/faenza-icon-theme_1.3.bb
-+++ b/meta-gnome/recipes-gnome/faenza-icon-theme/faenza-icon-theme_1.3.bb
-@@ -12,7 +12,7 @@ SRC_URI = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.
- SRC_URI[sha256sum] = "d4486fda0413f8a81a87e0dd2329f50f2a8a7cb4147b48cf147f0160add8174a"
+diff --git a/meta-initramfs/recipes-bsp/kexecboot/kexecboot-cfg_0.2.bb b/meta-initramfs/recipes-bsp/kexecboot/kexecboot-cfg_0.2.bb
+index 18b831fb72..652ad956b1 100644
+--- a/meta-initramfs/recipes-bsp/kexecboot/kexecboot-cfg_0.2.bb
++++ b/meta-initramfs/recipes-bsp/kexecboot/kexecboot-cfg_0.2.bb
+@@ -60,7 +60,7 @@ FILES:${PN} += "/boot/*"
+ CMDLINE ?= ""
+ CMDLINE_DEBUG ?= "quiet"
  
- # Google Code is shut down; the read-only archive has no listing to check
--UPSTREAM_VERSION_UNKNOWN = "1"
-+UPSTREAM_VERSION_UNKNOWN = True
+-INHIBIT_DEFAULT_DEPS = "1"
++INHIBIT_DEFAULT_DEPS = True
  
- do_install() {
-     install -d ${D}${datadir}/icons
+ # Note: for qvga the label is currently limited to about 24 chars
+ KEXECBOOT_LABEL ?= "${@d.getVar('DISTRO') or d.getVar('DISTRO_VERSION')}-${MACHINE}"
+diff --git a/meta-initramfs/recipes-devtools/grubby/grubby_git.bb b/meta-initramfs/recipes-devtools/grubby/grubby_git.bb
+index 38976707be..73aec914b1 100644
+--- a/meta-initramfs/recipes-devtools/grubby/grubby_git.bb
++++ b/meta-initramfs/recipes-devtools/grubby/grubby_git.bb
+@@ -21,7 +21,7 @@ SRC_URI = "git://github.com/rhboot/grubby.git;protocol=https;;branch=main \
+            file://run-ptest \
+            "
+ 
+-UPSTREAM_CHECK_COMMITS = "1"
++UPSTREAM_CHECK_COMMITS = True
+ 
+ RDEPENDS:${PN} += "dracut"
+ 
+diff --git a/meta-initramfs/recipes-devtools/klibc/klibc.inc b/meta-initramfs/recipes-devtools/klibc/klibc.inc
+index c46a8685aa..cf6209224e 100644
+--- a/meta-initramfs/recipes-devtools/klibc/klibc.inc
++++ b/meta-initramfs/recipes-devtools/klibc/klibc.inc
+@@ -64,7 +64,7 @@ do_compile:prepend:toolchain-clang() {
+ }
+ 
+ INHIBIT_PACKAGE_STRIP = "1"
+-INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
++INHIBIT_PACKAGE_DEBUG_SPLIT = True
+ INSANE_SKIP:${PN} = "already-stripped"
+ INSANE_SKIP:libklibc-dev = "dev-elf"
+ KLIBC_ARCH = "${TARGET_ARCH}"
