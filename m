@@ -1,98 +1,103 @@
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.102458.1797348436471828619
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.102460.1797348437654266180
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 15 Dec 2026 07:27:16 -0800
+ Tue, 15 Dec 2026 07:27:17 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=uNkKz1q6;
- spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a456f1491so1928652eec.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 07:27:16 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=PcfHP89O;
+ spf=pass (domain: gmail.com, ip: 74.125.82.173, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a2a394335so1227526eec.1
+        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 07:27:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797348436; x=1797953236; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z4MOM7DXB9kEuDVLa6E5+M9f7ARVRrXuGt0lbf1dVG8=;
-        b=uNkKz1q6eUTEjkfqLcue+VLjv3vXJZCI+8HYutzypKGCKaein4/dZxWTAQO7ge2+TC
-         DzQ6jKsOFzitSsUSCJbOVs5AW7ZbNMlE5qtZrUFdOfTZKsB7ZEs+i+zxdokPSidyhMfX
-         9fJPi/6jEdV/oFIZ7nSFBTXOd/fl5LiYnewRbQTWfOPLO3NbMQtDBtmzyNZTktZuDdDs
-         /iTZbmOwn22Ecm02rN7CIrns5AL2BwWPTpgyJEy957IAP9syvyZV8M+nsfEA4MpDvq9g
-         /TQHMmbz578hZpgjGwaStXusA+txgiRSBlsbfA4XQrstSwima59tF+/MlsGEvOirtqYv
-         awGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797348436; x=1797953236;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797348437; x=1797953237; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=z4MOM7DXB9kEuDVLa6E5+M9f7ARVRrXuGt0lbf1dVG8=;
-        b=qWCwpUBv/XpZcSR+YMhxAkuMadsQL6vdKKkdF0F2oDxvjtC7M/+Hw6mx0COrBdUe6/
-         /nzpz6Mq3+hTQfFTuOnj3ng6av6t7ZD/kFIjCZlmT0YMN+uBnpqajhwFnNz3gkCTusqj
-         cLm43ewEc5+jPI0ulLVDOyOwmpsQHTb+pmsFVYmV1nWWa7FMFRYYPb3ePSGLDIwFcv/2
-         Db47mkT0yWT+08s7yUHz6xjcSOP7qGo7omBL+XQNoK6kxwEKvDow799og3VY/Zpqb1yF
-         ccrTpmEOHSs/TdqodzORsjFU4ePfhzMmwI2F9JJ5Bbpu1R085rxOFFVVuevlpRvM+VNL
-         DLSQ==
-X-Gm-Message-State: AB4q+uEy6kit1fr45HR877/yKdDcLlIPNkkkiC8olK4mBvUByTvEmrZW
-	Ak0ZcqsSl3f27HJHG06PFpzLWO/C8WH64En/Ro2qSu3T0RZ+S8qTqNqJXQn0sxAzMYA=
-X-Gm-Gg: AZFdTZd6rR3+Zti3SqLqAf+pRVTMUU16ohZr7telTtv/3ka8PY5WCSHL7vD+c+C9G4S
-	YPtOrEsKRGqo345t2aUPHi2wFwGp9I0vpYj1+NDAxZTUbG9IAQok/ccjJ/aX5pOazCtG2C/PvVu
-	babmTUOl4TRtfLVCNv/pP6XomdFdifV19IIG2uX5ViqsMzqBswlVfKYakG3WW2FtAOCHbJfW707
-	CDwrlR0sRscRqJ/f9SI8LGegEyQSYNxtPgEIbLJUhS5rJLLk5Jj26QVCRaF5hMBL5wlokvqOv5h
-	NYVtq+nJ4sjT0INIpSryZ9NN5067ZRKDZUtdtCkAqnOphWu6c7EkoRHBYvBMqH5mjoqx69/hvom
-	GqjA4nH8LKLzBlJ79RkICdrLNa9+ITkUAhMdzMLQHKjwr0fb5nKbM3di/OhtDmDM852KEBKQMGv
-	6+ByX6GIiiYRKL8K+Tc4zdMep/cbaOSOi/6TACNEh9MGc4SVz84MHDApE5g4YIz+1oH+Xc9vSBu
-	sXSR88GT23SKFEw5EzISabbK8S5YHIDu5aGWGrQqfWH+f3maEOUl6VFCelrmPgX4vlPzZElX47j
-	gvO64RsBaCvky0uBO2Wd/JJtlfWXBvC32LZvxKMa5KdvUg959l54JcoFCCzMVRnzn2EmanLDn51
-	1ilzfWjjPu3J7Rrhl+HcgnDMSihWrQUM+z08VT0rv2o7eozN0uNOUq5wgmGH9ECeQv0cscmNFdw
-	pgsIykSGgSjU/1nRBYCfzy9Pcq4xNR1k7LfLje2eo/UwRJKgLuuTVWjJWYLtWdjb25NgCPQo7Ti
-	JK7xEn/lEpYTNEoLsOyKsJdoxqTsX1f4mPMPDl2oq/c0vK8QHEthTcSMYmjn+ZwUhUV/erpj/Hj
-	JQFezCSbhnED/fplp38n15ekF8yNFW0jAscvAXYyYYOblvc=
-X-Received: by 2002:a05:7300:434c:b0:386:a554:1074 with SMTP id 5a478bee46e88-38a40b11b3bmr3177733eec.25.1797348435658;
-        Tue, 15 Dec 2026 07:27:15 -0800 (PST)
+        bh=2eolh3iZPSfckZD03LUhFq25KSVLzBwP9NvtFngTMSs=;
+        b=PcfHP89OlPD1CkYsOG86cZz7C+g2jf0o0hME0YZUjzyVgV2ZA4/NcnKKWESQ7ittzg
+         fu4GFSfSom5A7an4E2g18Ug05zzGbz8jlvo0GjIQ7VPGpDRCWwDZjK4+PJQ0Hn3Lr60x
+         nfP+JW4KGwXnITvbyuWKz9/IcK5XzIUDz857G4eQK1DNlTaSV53fEF2CLEyvopuTi8Cr
+         XhvF2hly08gNwTNwg2zW5/EAqRGrKBrvWpEzg/svfRvwUOa4xPIdfuHXjg5jCdRnYVSM
+         REJiLkCAQ3DWRSuFH8GWT460zl1jKvwXuTDR/13PPucELaQBrbo9PsHiL5zwgTFEG4zL
+         hn5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797348437; x=1797953237;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2eolh3iZPSfckZD03LUhFq25KSVLzBwP9NvtFngTMSs=;
+        b=jBzncrABfvNZ26FrhAWD/QHj+W3FXWP22yGiur3z8btQYkxF7AhcndwqMNz2i6OFIK
+         nX85MPjGCWy4L3rqG80cVMI9hqVtEl/j2w1uOHgl7LNaNhEOotXbGHTGQ+cuLNCPujBc
+         9+0opVLVjacY9/7Pm6klHdutOKFVFgCaQIoeu5jgfjp/OphAkAwbyjW1SqDoHD0iTjLs
+         pTQ6UsoO1IA40rEsOZiyslmuBDpEMBNEpSOvS4y9MwPjAAV7zY9Vtx5jxsHfxnjv0sUz
+         727O4t+3bv5VXPe4BezyEJJXEWbtcwH5pklDRLKb0S7cntG+eJNZDdpoICtcKpdYvEz4
+         rc+w==
+X-Gm-Message-State: AB4q+uH+AkUc+0HCBLIlPFbOFC80nE/Ik4OmSvHQf4tKZ/2ZvvZXvHPg
+	ZUgSEF0FVJOGs5jhldJaIwRmdhFVKpUlbeY3asuivA67gC9yfDSGcXQe1uRLdGNv1yE=
+X-Gm-Gg: AZFdTZehOq1hw44tsLBKgiGB1Cb3330vO/KHnTndoJtE41wz33eJDad6K16HH37blqf
+	1ph0TQC/ca0wLDuv2i+NwYQsqAI09kdC+mQtpt/WfLTDp6xEzZKxVtVoF+JlKUvE4HiaQUgiY09
+	NqPBPzU5QahM05YXzHuJXyu/gI7eh33uTPYoxs7CnjoMfJuEI5vSc/TbyZwxZM+3SA/tXXeal/y
+	zoY3LSmZFs/LChOgg1i829a/fiG/x171CsvR0XfXLJuRTaA9apnzs2opMIQLQZn0xEBaOov0Oq2
+	NVesz1lOLx6AqQS1HtHfh+FCQMbJ6jLUPoB40E42Y6dDRxx3R11NEz6BFRc3rAmZYX6GCTkT3eU
+	mtBJuKS7Vwy/Bl49Nuk7lrdEQlGw6oyKX5eNfyP9huVJPzNN3AkHC051ixghhEsL1qh9zGG26ix
+	XwvOF0ytlGoYbEa0vonM3hv8PZlyuOkmWtbVR+Nz/yHzJjJVrIhLiI5pOFY2OOi/mdGF9bcggeF
+	vO81kyQDPS7eSr031ELpAFnWsKGE8RxLXH1orCh5ed8UXfvQxKMySQE8JTfxZsBNaKUBbbyA2j3
+	qaHagqOToHk4Ku05fkUJ07UgRD9eNDgtlO6kvH17rT1Yd1+sQs/EpNXYDujTrJyriNr4aVlAejr
+	5FDmgp2ww/KYzBaDxMPhmmRyOr17HuI2lIlAkF7iaGMotQD6ZtDhVq7IJw33A8knLMCGL3lTBOe
+	exxzG7jKEdrLx18jPMxsTz4xfUfGKqgE4tt8D38U2kDKtZFaByHi1KwOW3KbhqD63LZxN7+KB5V
+	AFYFNC07V4Z/WyszCKoxrXofSqkGOwj3YdFu86KBxHKvdXE/J1+TXydLSBrL9bP6gHsDUu25evR
+	lkOfsLbcciZ2IkeITDU263H6iA==
+X-Received: by 2002:a05:7300:3b0c:b0:389:cc57:b225 with SMTP id 5a478bee46e88-389fc9222admr13322345eec.10.1797348436792;
+        Tue, 15 Dec 2026 07:27:16 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4bf343b5sm1829093eec.15.2026.12.15.07.27.14
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4bf343b5sm1829093eec.15.2026.12.15.07.27.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:27:14 -0800 (PST)
+        Tue, 15 Dec 2026 07:27:16 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 0/6] meta-oe: Recipe upgrades
-Date: Tue, 15 Dec 2026 07:27:07 -0800
-Message-ID: <20261215152713.3934603-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 1/6] imagemagick: Upgrade 7.1.2-37 -> 7.1.2-38
+Date: Tue, 15 Dec 2026 07:27:08 -0800
+Message-ID: <20261215152713.3934603-2-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215152713.3934603-1-khem.raj@oss.qualcomm.com>
+References: <20261215152713.3934603-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 15:27:21 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134473
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134474
 Content-Type: text/plain; charset="utf-8"
 
-Point releases for imagemagick (security: ten GHSA advisories),
-liboauth2, libtreesitter, paho-mqtt-c (also adds an upstream version
-check), webkitgtk3 and xdelta3.
+Security and bug fix release: fixes for GHSA-46x2-79cw-652w,
+GHSA-f3cg-97v8-wfg8, GHSA-9m33-v4q4-4q69, GHSA-2gxp-3jh9-jx92,
+GHSA-rrg6-6h8x-q83f, GHSA-x4xh-p2vh-mrg3, GHSA-fcp7-h6cg-gm9g,
+GHSA-97qw-mhgq-mqm5, GHSA-7r3f-5pgr-4jvh and GHSA-7895-9fv7-766p.
+The security policy is stricter (a user policy cannot loosen the system
+policy, delegates, backup files and fd:N are checked), readers and
+writers check per-row byte counts for overflow, and several memory and
+file leaks are fixed. Adds a guided image filter.
 
-Built for qemux86-64 and tested in Yoe CI (qemux86-64, qemuarm64,
-qemuriscv64 world builds and ptest images).
-
-Khem Raj (6):
-  imagemagick: Upgrade 7.1.2-37 -> 7.1.2-38
-  liboauth2: Upgrade 2.4.1 -> 2.4.2
-  libtreesitter: Upgrade 0.27.2 -> 0.27.3
-  paho-mqtt-c: Upgrade 1.3.16 -> 1.3.17
-  webkitgtk3: Upgrade 2.54.4 -> 2.54.5
-  xdelta3: Upgrade 3.2.2 -> 3.3.0
-
- .../{paho-mqtt-c_1.3.16.bb => paho-mqtt-c_1.3.17.bb}           | 3 ++-
- .../{libtreesitter_0.27.2.bb => libtreesitter_0.27.3.bb}       | 2 +-
- .../{imagemagick_7.1.2-37.bb => imagemagick_7.1.2-38.bb}       | 2 +-
- .../liboauth2/{liboauth2_2.4.1.bb => liboauth2_2.4.2.bb}       | 2 +-
- .../webkitgtk/{webkitgtk3_2.54.4.bb => webkitgtk3_2.54.5.bb}   | 2 +-
- .../xdelta/{xdelta3_3.2.2.bb => xdelta3_3.3.0.bb}              | 2 +-
- 6 files changed, 7 insertions(+), 6 deletions(-)
- rename meta-oe/recipes-connectivity/paho-mqtt-c/{paho-mqtt-c_1.3.16.bb => paho-mqtt-c_1.3.17.bb} (90%)
- rename meta-oe/recipes-devtools/tree-sitter/{libtreesitter_0.27.2.bb => libtreesitter_0.27.3.bb} (92%)
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ .../{imagemagick_7.1.2-37.bb => imagemagick_7.1.2-38.bb}        | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
  rename meta-oe/recipes-support/imagemagick/{imagemagick_7.1.2-37.bb => imagemagick_7.1.2-38.bb} (99%)
- rename meta-oe/recipes-support/liboauth2/{liboauth2_2.4.1.bb => liboauth2_2.4.2.bb} (93%)
- rename meta-oe/recipes-support/webkitgtk/{webkitgtk3_2.54.4.bb => webkitgtk3_2.54.5.bb} (99%)
- rename meta-oe/recipes-support/xdelta/{xdelta3_3.2.2.bb => xdelta3_3.3.0.bb} (96%)
 
+diff --git a/meta-oe/recipes-support/imagemagick/imagemagick_7.1.2-37.bb b/meta-oe/recipes-support/imagemagick/imagemagick_7.1.2-38.bb
+similarity index 99%
+rename from meta-oe/recipes-support/imagemagick/imagemagick_7.1.2-37.bb
+rename to meta-oe/recipes-support/imagemagick/imagemagick_7.1.2-38.bb
+index ff7310a090..4ff055df27 100644
+--- a/meta-oe/recipes-support/imagemagick/imagemagick_7.1.2-37.bb
++++ b/meta-oe/recipes-support/imagemagick/imagemagick_7.1.2-38.bb
+@@ -17,7 +17,7 @@ SRC_URI = "git://github.com/ImageMagick/ImageMagick.git;branch=main;protocol=htt
+            file://imagemagick-ptest.sh \
+ "
+ 
+-SRCREV = "7f2697b5372ddd9ee47a8ee9ddedfa996090b07f"
++SRCREV = "66f4398441a0cdc08324962a98b0c472f7df0cee"
+ 
+ inherit autotools pkgconfig update-alternatives ptest
+ export ac_cv_sys_file_offset_bits = "64"
