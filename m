@@ -1,65 +1,65 @@
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.102466.1797348442539648080
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.102467.1797348443689844930
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 15 Dec 2026 07:27:22 -0800
+ Tue, 15 Dec 2026 07:27:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=MDJF7HDh;
- spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386ab9ab619so1393684eec.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 07:27:22 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=FmRyggwK;
+ spf=pass (domain: gmail.com, ip: 74.125.82.182, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a2dca7d39so1340051eec.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 07:27:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797348442; x=1797953242; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797348443; x=1797953243; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CXTeT/rEQg32TEYY6m8y9vz+A33h/ebqBg6OwFMcQ/E=;
-        b=MDJF7HDhBkEyuNPJiCVDY2i9fYACO1xDzYqp7nNcKikYKSKad9uK0e4/2WOdnj/VYW
-         ZGkmk9RVe4b5JiELwVToiTis4diTW6DUGS6Nbn6hDrpnpU171F4gxfQimZkoZmIBeuCy
-         mGvP/KnO7AS7AGYGk9DIXd6tSgcP1s5t4LEGkvh60F5gceAs/peHyKGBMA9DPcNN7JEy
-         d8fFFuG1KSWP1pLH2nLrQwT4io0hm1HuwHKQI3g8GMx6ADRymcUSCgWoLBICwdhLqftO
-         umYPSxCToNcGQYBjBNGZvLofICEgpG7C0oSyfl4OvJVJQWUKacLyqC+QfFRBINNrJEnH
-         2zFQ==
+        bh=h0JFmihCXgQ5Hmo7IG68+kFGfGFoK49zUkSgEGXuono=;
+        b=FmRyggwKcB54P82ao5AJV4EJQPcprWc+/gce5opSroIXl1lnRS7b0gR0zfDbXA4LA7
+         CuzIqiU11CN0uJqPVYi+ma3qpWoHe4VqgwH95omhvzHRVXY8MYQnUQX0Yukt+XMmHN8W
+         YoERK6Pr1INMun1fBG0K3efM0qmfvnmGSFq8gbSgd0x//9E0aE5e3B9E6YkYq/GgqEZh
+         cisQp/2QJvmdHBbyVpQN9G3Vd2CGUriitmHdNCTw+9r8Rif/UVfkOc/gjbQu7FNj0V9B
+         lisXqXvLxuOuxmBieEzdsUTM/y/2seKSIogn1scRKMeT9ejA/DXgMAFxoZYtzQ5hWmnF
+         quRg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797348442; x=1797953242;
+        d=1e100.net; s=20260707; t=1797348443; x=1797953243;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CXTeT/rEQg32TEYY6m8y9vz+A33h/ebqBg6OwFMcQ/E=;
-        b=KqFsSYMabvPUKD4e/+ZTDmiV9VaSiGJ5265Zhvi2EnUR24wfH4a/ZZFjdAjHpCAj8n
-         /BmwAQn3Btf8Zzo/zt15MaP6sVFS5KrJvfItBoqF/Rc/ItB7qlrQe++zN/g51qkpzESB
-         uFzd6u/TU8vdxUfjYPsdIYYfmshVdyKR+SitIgPInzkebTb8vWWFBW9IVa12EEFZCnDa
-         kL9G8ZqrBY/jGgZGmGI7/zW6NZbTd48zNlXMu3V1AxquccCd86ARPV4IIEeFu0DzfCyH
-         i8SG8YtxLIGN1haQY5/vj8j+d0BCCo3fYpJHNtbY54ljQ+ZSoi0zb/qLJhmr7u/hcRTq
-         uh1Q==
-X-Gm-Message-State: AB4q+uFiAZ1lyLOUY//tryOVyfOQEJU9y4zwQbifSy6h5svHaCg8904L
-	l3bTEhyz/Q/5L//elrTbK20ZXR1vJh18QRdsfWzuPywg8MfcwYAb6+Aj8RLO0stcXLc=
-X-Gm-Gg: AZFdTZeNHEaXLCwMcK81yd/Y7rAsbTZJjlfk8+rc/bWhRx8VpXzDO+uRQ2f3CyYnp3I
-	u1sh0nSJT+3GMgt35ChEuJQcTIBOR5Jc+1upMWKrc/WjtzplE9rwJXM7QYAYf/I+5N1WLcrTmPr
-	UITf7v8nR/ACAnv5GxrSwg2JoEhoYDKgH+srUPfRISe18FSJVNGylVn/MGMxw3GzNGeHy98frvE
-	2AbY+z4PB5RU+cSIMpYjyD6zDjaDW6uwE3Z8Drw8A7TVnh1liSEWcRYsNt7zJwUiIxqpcxam/T1
-	qHqyc9z2B+A0DiK9VvIIzyYW1oLDuyXPOHrk5KJmfjm9OOOVZ3EYCkY69yOx3Gr27Le8HXhlXOA
-	53jrRAcPSkWVYRqyoV1iDZUr2QdFCRiHnh6OI7AN5oN+70AJRDmw00MKV5tCS8AKluYqfyuqoVR
-	e5neCFhfG/6Q7SAN47N2Iw5CIoViZTcjtIUbiazhP9nHfGEJttGlghtRO6t00h6H+drb5ByE3eq
-	ZeBcIAC8EWA1QMbczPAq7RZEDhp/DM1N+M9d3J9+BknsY7vliVwdPJeLyd5hsE3wJSE+fV4KfbJ
-	V2lzFLfIt4LF0AvQG9RwYN+vWAhaF7uDRkEphjDLEewFSgtwlHFcyQ0qnvb6BC2KLFxgXIyp3aK
-	b3xFxOvbFjjdeQy/GmO8op1Kbt1rbibPb6xnkWxubKg217PhgjC2+nUJYZLYFGlHxQ3IpFP8l5G
-	txeoUFiWLNWPTYrcFJFrqvyjzz2TjGQhM4s90keEwOEbEBNngdvZSa1yLfq5Wsxsp6b6UWi73rq
-	rJN7NoMomGyipr5m1ObfbAKK32dp9iIH30bN6BbQ7p4siQAdp8Wj39wGNCsavzKFYgcEbNUI0eS
-	nxn5fqu5pJT29tT3DOrKmoZMIg==
-X-Received: by 2002:a05:693c:2295:b0:386:548e:e533 with SMTP id 5a478bee46e88-38a40ac4d36mr3401149eec.18.1797348441440;
-        Tue, 15 Dec 2026 07:27:21 -0800 (PST)
+        bh=h0JFmihCXgQ5Hmo7IG68+kFGfGFoK49zUkSgEGXuono=;
+        b=pf5z1rQTn5kGLSSBKoCOhO30pN3LA7vPnvpjofDlJbIJl21i+Wi7+Qtt4zeexJCRYT
+         WrQGr0YStm8Z6YHo+OdE40Odf0wKloBvMWcMQKwMPY3T4GkNqToc3MKm27Goe21HoBJ3
+         a/iStYLDDfuWO2xNUuYhbzsQdWePG6MrhJxNHjxijOtyB9Yrv4hYh73sOUWASyKK5aBE
+         qVmm2JZG3w+XQt6ezvHY050CQv/w2N3qXnif/i2hn6WVW2eAGnFHczckKvx0AaDqBYd2
+         kcF21w4i70/ADayUwKzHmfeoFgxgYW+PN6oD1cSD2akEruj1P5cCWgqu9MnKBlH+gKbi
+         uyBA==
+X-Gm-Message-State: AB4q+uFkr/sxteqOyQVCfH/gSSPpqED0QBf9RNhyzKI3Re2dHN5t5lfN
+	gNISaYkuh/Naqlu2Z5LxY0N2d6CBMXDan+0v3wBSdZu/LGxW7ELIqKJEWgTnt7auUG4=
+X-Gm-Gg: AZFdTZdKxDm4VbH8/0r0jpBVVh/cUkQM9KAuMP+hEjKelJ20snjTVcXViJHHvt9ccqz
+	6f/oJt0m83xSDGAGspzRw+GA8mO8aLlDVD6besCNX4MBxasP7cMGz5ndEeO1G4bGsr5/+/SCoTO
+	GVTqf9Oo2zONPyIDgYbOJR8TqjCJLdFQYqepOz9C/VzfV1y59JPFnGIZ724SxcFWWp149kTALN6
+	SlLZvSbaiSV2cS8BkF6urJtuM47H48mgoWP3P2xeu56r/7TRrWYBw2X1Qvz93Wjo6Y52uGIUVF+
+	tdU1Gse92zFsxU25voTP0A0LfxZmoqQFluZ08qwEoU/Akul5q28qEzQhk7Rm3CS9YcYEk7skecR
+	36lWhooqLvuHZY5GIiU3vCTgVpJqvzp+9djVgAuk9s9QsNK1Ha2r0NC7+1yFIiYzvWMKOPc/w63
+	JFneXISppQLH9ssbji4qljwZSsmznTYbHwYrIwx9rm+RJdDr9hAccZkB6/+By/Rx6osrt3SBzDk
+	UF5LVIQxViLovw80/NOSnIP3ts0P8kYfkRhU8V0OweK9NV7ABpkzVYKBEUD6CHNeVIb7ypYK0KW
+	Uvbw+Yuc25sbpAlmtiEuaP0loTYf6qQWXDtZ2+brKzMGpr7yTPKymLT3Evryvl/lDG468i/GpTP
+	aBI/GkajKAIo7nHoLceGtlDPFZCfbKpj/vukNfXhkxswNPhd0b3nIcyi67RpIWvqsxSNY1+cA3X
+	BaVZOceUowQrp/C1v6+2hm5TQj2oEH+hFTPDpCtLVFrLlOo4/XiYjFAadl+kFd0PViovTqxhfeI
+	zPY+rEWe/kmRBzoo73mWNZu30AMWwKDnAxktu9gWzr9J57qDywZZByOJYDexr2UT3OcVBdVsLWK
+	zYkR4KmXKYMfKcYaDv8e33VtkQ==
+X-Received: by 2002:a05:7300:214a:b0:389:cc82:330b with SMTP id 5a478bee46e88-389fc9666a1mr11619913eec.24.1797348442925;
+        Tue, 15 Dec 2026 07:27:22 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4bf343b5sm1829093eec.15.2026.12.15.07.27.20
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4bf343b5sm1829093eec.15.2026.12.15.07.27.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:27:20 -0800 (PST)
+        Tue, 15 Dec 2026 07:27:22 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 5/6] webkitgtk3: Upgrade 2.54.4 -> 2.54.5
-Date: Tue, 15 Dec 2026 07:27:12 -0800
-Message-ID: <20261215152713.3934603-6-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 6/6] xdelta3: Upgrade 3.2.2 -> 3.3.0
+Date: Tue, 15 Dec 2026 07:27:13 -0800
+Message-ID: <20261215152713.3934603-7-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215152713.3934603-1-khem.raj@oss.qualcomm.com>
 References: <20261215152713.3934603-1-khem.raj@oss.qualcomm.com>
@@ -67,33 +67,34 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 15:27:31 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134478
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134479
 Content-Type: text/plain; charset="utf-8"
 
-Bug fix release: font optical sizing, WebXR jitter, collapsed table
-borders under CSS zoom, media loading over custom URI schemes, the
-PropertyChanged AT-SPI signal, and several crashes and rendering
-issues.
+The decoder's source window is split into smaller blocks, short
+preloads for known-size sources are rejected, forced output that names
+an input file is refused, and NULL pointer arithmetic is avoided.
+
+The bundled BLAKE3 pin (1.8.5) is unchanged.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../webkitgtk/{webkitgtk3_2.54.4.bb => webkitgtk3_2.54.5.bb}    | 2 +-
+ .../xdelta/{xdelta3_3.2.2.bb => xdelta3_3.3.0.bb}               | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-support/webkitgtk/{webkitgtk3_2.54.4.bb => webkitgtk3_2.54.5.bb} (99%)
+ rename meta-oe/recipes-support/xdelta/{xdelta3_3.2.2.bb => xdelta3_3.3.0.bb} (96%)
 
-diff --git a/meta-oe/recipes-support/webkitgtk/webkitgtk3_2.54.4.bb b/meta-oe/recipes-support/webkitgtk/webkitgtk3_2.54.5.bb
-similarity index 99%
-rename from meta-oe/recipes-support/webkitgtk/webkitgtk3_2.54.4.bb
-rename to meta-oe/recipes-support/webkitgtk/webkitgtk3_2.54.5.bb
-index e5cb96bbac..c8f7e8dad4 100644
---- a/meta-oe/recipes-support/webkitgtk/webkitgtk3_2.54.4.bb
-+++ b/meta-oe/recipes-support/webkitgtk/webkitgtk3_2.54.5.bb
-@@ -24,7 +24,7 @@ SRC_URI = "https://www.webkitgtk.org/releases/webkitgtk-${PV}.tar.xz \
-            file://0001-Source-cmake-FindGLib.cmake-do-not-set-include-dirs-.patch \
-            file://0001-libpas-Do-not-include-stdatomic.h-from-C-translation.patch \
+diff --git a/meta-oe/recipes-support/xdelta/xdelta3_3.2.2.bb b/meta-oe/recipes-support/xdelta/xdelta3_3.3.0.bb
+similarity index 96%
+rename from meta-oe/recipes-support/xdelta/xdelta3_3.2.2.bb
+rename to meta-oe/recipes-support/xdelta/xdelta3_3.3.0.bb
+index 71dc076f7f..69f10f9085 100644
+--- a/meta-oe/recipes-support/xdelta/xdelta3_3.2.2.bb
++++ b/meta-oe/recipes-support/xdelta/xdelta3_3.3.0.bb
+@@ -14,7 +14,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=cf96fa0d649f7c7b16616d95e7880a73 \
+ SRC_URI = "git://github.com/jmacd/xdelta.git;branch=main;protocol=https;tag=v${PV};name=xdelta \
+            git://github.com/BLAKE3-team/BLAKE3.git;branch=master;protocol=https;tag=1.8.5;name=blake3;destsuffix=${BP}/xdelta3/blake3 \
             "
--SRC_URI[sha256sum] = "de57254e61b024d60f2a17455c7bcee50722a118f2b623afa0ad42ad1d2c0b6d"
-+SRC_URI[sha256sum] = "006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1"
- 
- inherit cmake pkgconfig gobject-introspection perlnative features_check upstream-version-is-even gi-docgen
- 
+-SRCREV_xdelta = "5f8f5a553181c139d91b0289c009e5c276c5318c"
++SRCREV_xdelta = "ea1ecfb50afc333a5f446ee7cf1cf697fd03ff2a"
+ SRCREV_blake3 = "93a431c78a52d7ccf0f366f106467f5070e6075e"
+ SRCREV_FORMAT = "xdelta_blake3"
+ UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>3(\.\d+)+)$"
