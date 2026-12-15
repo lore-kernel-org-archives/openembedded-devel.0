@@ -1,60 +1,60 @@
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6886.1797372295738740194
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.6887.1797372296493293750
  for <openembedded-devel@lists.openembedded.org>;
  Tue, 15 Dec 2026 14:04:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=kLKmnStr;
- spf=pass (domain: konsulko.com, ip: 209.85.221.44, mailfrom: leon.anavi@konsulko.com)
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a357b1c649so952976f8f.3
-        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 14:04:55 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=S50QGDxO;
+ spf=pass (domain: konsulko.com, ip: 209.85.221.52, mailfrom: leon.anavi@konsulko.com)
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-492f0a1b685so1101384f8f.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 14:04:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1797372294; x=1797977094; darn=lists.openembedded.org;
+        d=konsulko.com; s=google; t=1797372295; x=1797977095; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iyaHkxvQHrqLCq+CCpU4/cYDtnvw4rEWWNPZAmIVtIA=;
-        b=kLKmnStrF/hDUxBo7Q4Kw3zgeE7sbApdQH+uAdQYOXVpHI+yDXBTGMgpork7VS/jJL
-         oKpZIdleWqV514/3Q0ap89/uMNzw/3c9kX68TVuFOhnB22VQQLx8AT/sbftrOFasvFFh
-         PH2pi0NdVqYDj084boZozw5gypr9A+DfdPDXQ=
+        bh=VdEIe9wtDdELpPUqz3+CVMNA9kcV1DZHkvx3/VnchDc=;
+        b=S50QGDxOk7emwaXvAdQVH7B2VRoNXgfIShtUkS2EfANYQn+fxRB66DM1SaMUQaQD5z
+         0vRO078KpqESMDoTPhF0o8eRSzfYWrOY4XUAWZKibymge7qukhsGvbsFLHH/9ghYh48i
+         FOZD1FDktLCh4evcGOALdgXUowoIhIIj+I95k=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797372294; x=1797977094;
+        d=1e100.net; s=20260707; t=1797372295; x=1797977095;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iyaHkxvQHrqLCq+CCpU4/cYDtnvw4rEWWNPZAmIVtIA=;
-        b=nNSWtrZHORWityywylCFxjpb8YkVbb2ezIGKwdbZIPWNV6AAO9YwT5Q/3IHvi5r8v0
-         uNkIqq29ejIQH9KcQVkPlPAnFNfFsQXUfbimdmpwJoLSSdtPqCgy6B5WL2sKk4yNYm1h
-         qTmv7vO4c4WmMLGw+PlGuEtjJaAsEfWN9J4xPqBntN/KC9L9MVHBmK43quaA6FAjs9nt
-         77/u0hl/zJiTIN/Jy0TaL5YYvRVqZZ6MoyNtrKKIo8SZ9Xz4Sj/j86O/FO1L7/XQgltn
-         mS/XIKrRu1JIjq0EQ6kbOnY11OjzkCcyqh3hjGOJ4SII2JK9e9nC7TbaIWq47Yczr3UJ
-         7PPA==
-X-Gm-Message-State: AB4q+uEHr9iwz918OdhUnLHqwuF3J+dnYbZvUu0XMNpyEFbHiXGLSEEO
-	vYGAO1+cB1oRfeSYL87V0ATGtDehGMk7B3fBQr2dz90CYPbkTKPOX+U/JB2Sq3XrCDllZ5NfRex
-	DV05c
-X-Gm-Gg: AZFdTZeCgdypiviZgGQCAEru+hlh513TTyk19D8M0TwdqHlmwj6Ox/5dj6WtGrW2nLR
-	ONwIIcUtNceT/3qSei+t4/opqcHio3egpvpvCN+4VBrotudOLRsor0wD6IxXRkxWWrwFt6aFtYG
-	fcHk74cWl07bmsipgyUB+3RM4/ofRp3T2mAA9GkSU1NKZuI/xBzWmE5ISm3ZoE0Y5h07HAvOiq8
-	+Mxaefzcc1J8yMn99+k9NY6ltSCXCvUXc/+5KykRCevLB4I//x7Mfm2N2sU7NgxRx9X4Yn7xcW+
-	3eeIIPQ2waMCSu6+lNU5X6y+fnuPAHBY6iL3jHmJTN64/gvPFeqSDM7BJpdRiRyxqgSqhfVAW3+
-	vbAXg0CXfTiUSqOmmE5iGGx8CweBxJg5em0B/OS57gt1+VSqH8xy30q3iLoy7LMzyyYBT5RpKzZ
-	F2v7DD0lcxIh+7cEHPGGdf2Jyn/WSMH2O/zEY46wL9x/CWkZvNHhSgU+Mbz5aD8xCptF/YHP7zS
-	9ke0lhtdjsIzu61dyFThiFhRFN1S9FwixsaXzhsyEeVurRWAjWmT3OM3U2jdzbdTAJHBuAA2rJ2
-	OB7kvkewKhVqflEDSqZoIKJnaDOMxGyl9JRTej3+kOqCAJuaBbPJiKHd5I3/5O1+duEQi1sLJ5j
-	UkVdJ1UqqwQ/MhQcY/7JAREPFcyiZdC9FvTmya6D+3W8YkWWmGa/A4IgAnH3sszkP/B3wrn1/6W
-	k=
-X-Received: by 2002:a05:6000:2004:b0:4e5:1d33:66b5 with SMTP id ffacd0b85a97d-4ea5d377e17mr1155505f8f.32.1797372294313;
-        Tue, 15 Dec 2026 14:04:54 -0800 (PST)
+        bh=VdEIe9wtDdELpPUqz3+CVMNA9kcV1DZHkvx3/VnchDc=;
+        b=0o55KCcD99AGIidbsjk8T8LrXWRBRquBBff0hUA1/6EkK0RxoaoiT37ERIwd7V0nBv
+         IXwZOSwuRWVtlW0iT82mr9hxrRToO6fIBCbq7hZFUmQxD95iiBsMrMQ0vj3PxB7Ps7Kf
+         LOk6guRZohB7yPcCeGddNEuCkIpclza+7yp/G3teaVKrHOx8SLTrQqilB1th+LDuvIks
+         AJ9FswRtBiDJsp0+CxLJ9Dt1rwUWBlRR6CDowrCO+VTctGPzN3IZUK2C2D7InqJrFd3Q
+         AVUE5cYO/uYnLEpoKm7GkYjQFua0KrsY/M3KCoAicOPgjoJVUk/94kW3qHDg3aVyyTJ4
+         f0ow==
+X-Gm-Message-State: AB4q+uFlUzsH62ZxcKZuU4oFaZnulsyYO6e9sn5OxgIP55P/RsBUbjaO
+	IYhOhm94IxLvR7DSrKEZXW8f8mYSfcwKYibKjmqpKoIgKp4dLDo0sVWFN3jL0jNtIlurCLgvjOH
+	92nxv
+X-Gm-Gg: AZFdTZdQ1U88DJG88VDRThDK55UdFEC0cII8UfPoxFHdhSGpyaubWaqaJbcGccpVlNw
+	adF83TIoe1PaMRiAYsCFVOETkijxWuxf5UZVXf1YED0RWEKlGCu6uMAKry+5uKO6fflo8O9kMeh
+	ae59dXleTx1BP98tdVnSI9RI0rbVlroD/rK/3ef9gz6XBKOIugfWHYEjnovMwApJ/Kb/vAQKGqP
+	OeAJYem0vapaT9mKA6BhfidVtiLngHLPScZ9JDfLQCN+UCchKeWWW6cjRp/sXk9MqYlNbad7Fpa
+	bnvwxYffPUSw0xyf1pHYf5bEtgnpnEgrnVUZcFn9ZnvxaYz6///twjwLdJY/31VZ9jSI4q8GSSV
+	cBH2PUrgfdRwf0z2OtmZr3JTZ0jlB+t39E3gyr4J9ynYCJKAODdDHPOqvfSLh5gGn/EjMuXA43E
+	mWHnaahsxSOq8DYXZyrsYBppBmB129fxPIrHWSCDI/488jE+H3L0L8EOm2RTsDxioxJfo+ucuQq
+	M6ARpRMJnuvOzadz7ohBstWM7PF7E96WdgoNF0Vq9+LBy6nlMmyXO+RpxTp+7lbQVuIbXVIl1xk
+	rANpqsqsWpqOkqLPTSUXK9xZ8dkR7F3r87FMgzfkSejcqBWXYMne01u5jNCbMJEpdFNE7toQBED
+	2jpcEQp4y7El5/0akCQxwTVxmKivYSRLEpSNK9W0bWonxN2bTHq/3eRc5fUZogRvTf3BDO3aQyS
+	w=
+X-Received: by 2002:a5d:5d0a:0:b0:491:6a7:b4ac with SMTP id ffacd0b85a97d-4ea5cea918fmr1186248f8f.56.1797372295181;
+        Tue, 15 Dec 2026 14:04:55 -0800 (PST)
 Return-Path: <leon.anavi@konsulko.com>
 Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5cad0e11sm1224864f8f.56.2026.12.15.14.04.52
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5cad0e11sm1224864f8f.56.2026.12.15.14.04.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:04:53 -0800 (PST)
+        Tue, 15 Dec 2026 14:04:54 -0800 (PST)
 From: Leon Anavi <leon.anavi@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Leon Anavi <leon.anavi@konsulko.com>
-Subject: [meta-python][PATCH 12/21]  python3-opentelemetry-semantic-conventions: Upgrade 0.66b2 -> 0.67b1
-Date: Wed, 16 Dec 2026 00:04:28 +0200
-Message-ID: <20261215220437.827542-12-leon.anavi@konsulko.com>
+Subject: [meta-python][PATCH 13/21] python3-protobuf: Upgrade 7.36.2 -> 7.37.0
+Date: Wed, 16 Dec 2026 00:04:29 +0200
+Message-ID: <20261215220437.827542-13-leon.anavi@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261215220437.827542-1-leon.anavi@konsulko.com>
 References: <20261215220437.827542-1-leon.anavi@konsulko.com>
@@ -62,36 +62,53 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 22:04:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134498
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134499
 Content-Type: text/plain; charset="utf-8"
 
-Upgrade to release 0.67b1:
+Upgrade to release 7.37.0:
 
-- opentelemetry-api, opentelemetry-sdk: allow the optional
-  arguments of get_loggerto be passed positionally again
+- Warn when parsing JSON booleans into float/double and enum fields
+- Timestamp/Duration From{Seconds,Milliseconds,Microseconds,Nanoseconds}
+  accept floats (rounded to nearest ns); NaN/inf raise ValueError
+- Allow creating messages from memoryviews
+- Reject mismatched CopyToProto targets
+- Invalidate map iterators when MergeFrom()/CopyFrom() mutates a message
+- Initialize new message before attaching to parent in
+  RepeatedCompositeContainer.add()
+- Avoid EncodeError when ByteSize() is called on a message missing
+  required fields
+- Propagate Python C API failures in message field and dynamic
+  attribute handling
+- Fix free-threading data races (PyFileDescriptor creation, obsolete hack)
+- Fix potential Py_DECREF(NULL) crash in PythonMessageMutator destructor
+- Sync sub-objects in PyUpb_Message_MergeFromString on decode failure
+- Fix MessageSet conformance for pure Python
+- Don't emit ClassVar for a file's top-level extensions
+- Optimize pure Python parse path for custom JSON enum names
+- Move naming helpers into a separate 'names' library
 
 Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
 ---
- ....bb => python3-opentelemetry-semantic-conventions_0.67b1.bb} | 2 +-
+ .../{python3-protobuf_7.36.2.bb => python3-protobuf_7.37.0.bb}  | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-opentelemetry-semantic-conventions_0.66b2.bb => python3-opentelemetry-semantic-conventions_0.67b1.bb} (84%)
+ rename meta-python/recipes-devtools/python/{python3-protobuf_7.36.2.bb => python3-protobuf_7.37.0.bb} (95%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-opentelemetry-semantic-conventions_0.66b2.bb b/meta-python/recipes-devtools/python/python3-opentelemetry-semantic-conventions_0.67b1.bb
-similarity index 84%
-rename from meta-python/recipes-devtools/python/python3-opentelemetry-semantic-conventions_0.66b2.bb
-rename to meta-python/recipes-devtools/python/python3-opentelemetry-semantic-conventions_0.67b1.bb
-index a5bfd9b413..78bb4b8aa4 100644
---- a/meta-python/recipes-devtools/python/python3-opentelemetry-semantic-conventions_0.66b2.bb
-+++ b/meta-python/recipes-devtools/python/python3-opentelemetry-semantic-conventions_0.67b1.bb
-@@ -5,7 +5,7 @@ observability framework for cloud native software."
- LICENSE = "Apache-2.0"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
+diff --git a/meta-python/recipes-devtools/python/python3-protobuf_7.36.2.bb b/meta-python/recipes-devtools/python/python3-protobuf_7.37.0.bb
+similarity index 95%
+rename from meta-python/recipes-devtools/python/python3-protobuf_7.36.2.bb
+rename to meta-python/recipes-devtools/python/python3-protobuf_7.37.0.bb
+index 5655f5df99..85112325ae 100644
+--- a/meta-python/recipes-devtools/python/python3-protobuf_7.36.2.bb
++++ b/meta-python/recipes-devtools/python/python3-protobuf_7.37.0.bb
+@@ -10,7 +10,7 @@ LIC_FILES_CHKSUM = " \
+ "
  
--SRC_URI[sha256sum] = "7da5f1a5dc4383eb66711d4d3d3e71824d9403ac1559fea021cc103c1a4c4976"
-+SRC_URI[sha256sum] = "5df8882bf844fb44d1a8e9be1ac71264fbb8a810e3a88bc677677f486c8e6208"
+ inherit pypi setuptools3
+-SRC_URI[sha256sum] = "497d0463ff3316681da6c0b9e8d06cb465d61abce00b613ab42226175644d1bb"
++SRC_URI[sha256sum] = "0d80590cc4d9a7b0ef96537fe9e4dcb5abc9219eea11c8f1db59156940a8ea68"
  
- inherit pypi python_hatchling
- 
+ CVE_PRODUCT += "google:protobuf protobuf:protobuf google-protobuf protobuf-python"
+ CVE_STATUS[CVE-2026-0994] = "fixed-version: it is fixed in 6.33.5"
 -- 
 2.47.3
 
