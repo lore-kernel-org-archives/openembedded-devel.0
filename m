@@ -1,98 +1,86 @@
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.102462.1797348438805140514
+Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.102480.1797348431231980717
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 15 Dec 2026 07:27:18 -0800
+ Tue, 15 Dec 2026 07:27:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=RDDITwDo;
- spf=pass (domain: gmail.com, ip: 74.125.82.174, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38699cf08dfso1283834eec.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 07:27:18 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=oY+CBoAM;
+ spf=pass (domain: gmail.com, ip: 74.125.82.48, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b546061d58so1986883c88.1
+        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 07:27:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797348438; x=1797953238; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wXkHb4dnJvqgJXl1qZ3B+cwMd4vmYr65rL+hi2iD/ds=;
-        b=RDDITwDowj33u8KoH09nKTr1kIIufRNe2c1HgxhNzwn4/I1k6xfs8LAVXSBbtow+eR
-         V+PK6zS9Gl/NDQTO3oG7xyOOVst3MOnlO3HivopMlKROcnD8pErSJ4K1FLiIeE/Q/czV
-         VTs2Th3teuu9NUd8VlozLFq+HOFM1VY52oRalKwXqduUqcnT5T+9LzdRhWDmYRs5dkEP
-         GT0hWVVYXsjBFtbbJsxgOf/MmZY2hYAaIRZFwXSGQAM3f4ldYChkGRtpd/yqAMFQbO6o
-         bofwE6skJN4obdCPBieI2WVDphpUOcIfm89lLrzXtDaav6CfT8DA4l6ugRtrnKFitGDt
-         9xqA==
+        d=gmail.com; s=20260707; t=1797348430; x=1797953230; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=B+usa6nBmAg8vCuY4eaeZbq+SXbf0LVREsDE3JP5L5Y=;
+        b=oY+CBoAM+qrQeNwWdGq42F56NJkWBi8kwN6/dkEn/f8KrRaYGx9+wOtGuhCWMa61/O
+         A2HNh9wk/QdJHBVwtWYOS1JGITtrkk9mA8V+H09QnjAcXbgTw1S/Nwry0R1z3r9AQrq7
+         vx1AyNBv0DyRcc5kvd6RrIuEcKWbIm9LIWPhGMSZvqBjVu5poRJWvzMJdhkjEXpdJYpF
+         FWtl0L2a8PpuqSTChz9+GhFHMthhiktInWLvANF3c6tzPKxIUvKcEaNSXVRLT2AdLT/f
+         PbkDApoK3UfGWGkXWicGa6Wb1L9jOaCRN7YVUvVq/jBSqz5RQbRCt7FPNnmZV7ekINFu
+         KkRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797348438; x=1797953238;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wXkHb4dnJvqgJXl1qZ3B+cwMd4vmYr65rL+hi2iD/ds=;
-        b=w4deEtEVc41sGC5QROp+GYILfhZzJnwBq8yLtmWWRX4bPqLGtd3139EQDrZcB+Lc0l
-         S3H65+aKdbwoO6lKGw7fToHSkyMVraH4jx1I/8KMhSiSaoT7M7CLPYmqwQe+erdMFLxD
-         +iBkiqoTGz7ioWQuuXhsdxeUwk60QWaaIkcJ05VGu0/67t0Ffz6YbdS4fCohFo/2mVdd
-         6x1ZsQ3yM3nKmf9qyCFpQwRXV3m2OEr/BlH8mGodeR9LxAD6ZT+VkkwpM8hSdaipmXF3
-         axQ9QLK5Sn+OqpRUTeLL2WqEexXXzT7mVk0I9LLsiG6xDb3zoNlXPzG3aR6xZphFj96Q
-         ucBw==
-X-Gm-Message-State: AB4q+uEZ6d+DODxbNLi2FeThcuZd0JBs4wTvlBJbbM9X4HC2bTupaiEm
-	7Cmz+t6V3rAVwL9Hah9PEf952wOmXRTp2Loj6V77082oB3LhLodfvbn1aj0rtnw8Fv8=
-X-Gm-Gg: AZFdTZc+llZqOq0D2Ja+L80OmYfRrpAVOLypxxmcBe7FnASCW5Y1yQhWC5egB6z8ubm
-	BtvI726z+RxO0d/CMzUM0dS2vLm1GJ8HdT9kmTCtpitXFF46xQlUkOaK/Qp6i4mL3+GNUQnUqyy
-	jthlJkgvc4Tr3dTQduSd1r3ovUi0gHeEKrgnIYt9FVK2mHLuEmebVWifYN6m6CrZar2AqRwl3M2
-	twsFwqloX06BkifzuwvrujxCHucL6liDf/5eu9ZA1PU/uEGo/KH4Oo1SAqiGL4Mgr9G8JoXKosJ
-	fxcwFzX0443W7BSZNkqC3HIfYhqo46VTGsKMHSMRO3jXXpzDiiZaN0wQzAp6c+CwcrEvoo3M6h/
-	eATT325cfVU2gzNGHze0jmQyc0EPNtaZsjPTr++bK8uUH6+qcpVGukMOihk7tGrlJ21wUPjqCJo
-	txrtfcogvNvYtf5lVO7hAIIcFLaY+LUWdEyb1GihXWPwRKdP0BRHh5XxP6GfMxC+n6+Cvk1iepu
-	BItYmHueu7p0V3hyY09gb9J7pVQ71vSWiI/m/IztZD8Eogslk+s3Ohc4YvabLffLMiPIFuQ4h2f
-	jzUQ1Q2hyS6bKOyRkY7hHi/tufnyWQU76MskCO7aoSaIAxVBkAFwAil3QtHSOad9m3pwnnFJKtY
-	MoL/ouC/OrjRMaeKYBbDVV+hzCGGWZSs2zFGMvIP1ujy2IZ6I+QoF55V0KOMfkG5SV4ppZnHd9T
-	zZym+JtNDx8bTjtJ/sFv0GCyXp6YIwLBdP5BR2fo1IXTOrSJdvULm9Hns6//Pm4MM0wFnODoAJb
-	hW1hsr2Xj1hB1n5pVqzCeUhqXRZyeNeIncc1mI///mjePqWN3UQDa9DBugD6j75qKxEr8rB0LKd
-	2gau7vsqWnzlTROoY1Xu4ctlNQ==
-X-Received: by 2002:a05:7300:a986:b0:376:13e5:e8fe with SMTP id 5a478bee46e88-389fc804f60mr10816198eec.3.1797348437901;
-        Tue, 15 Dec 2026 07:27:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797348430; x=1797953230;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B+usa6nBmAg8vCuY4eaeZbq+SXbf0LVREsDE3JP5L5Y=;
+        b=M9scvrLIFbQyJxJXSwE9CmRkgnmPdyLDNTyPlDnCjoc1N+NV/p0JqeGJlaSfw6A3ZF
+         s+XGn48M+Fl/hd5cZTEcV3o8jc1+ed5+kxKdOZbnDwb474mxtg0eAEy/+eQuwraJSLYY
+         ehZhi65Lmn0DeAQzsYckqMSMnf2rQz9JS2OUD2QyExZfvw5SbUX+5xZgQgKoh8Opib7j
+         m2t98q0QH0/1nmqnIRO1MKOSCyd3HiGzP1wM8K87aYmXVLOZQNGchcwVB2MGOuFeAKyA
+         h7VVJTEWKctBVDJ6betHoM7y/UM1ZYEGyIvpCfQM1YKP6WzExq6R9h8oXvEsBIlGfqP7
+         dmtg==
+X-Gm-Message-State: AB4q+uEnJ7CStk8ihRQEdx/tMLgzxUiZM2AvNjLVGHppEsS37Q54qexm
+	LfqbZRSgt7g2hws81qTESxAVK5zWVDvmtivycr81rVqjKCg0e/okM3z8CFRPM4QFO40=
+X-Gm-Gg: AZFdTZfPrs1pwISM7plZ3CdaoloNzL5rkV2nRkTF/kgvrv+eB7lRBYscCu+CqVfRADM
+	XSxmMqoJzwbV59j5NDouLbEkaIAw7xo0K1eNC3edJL29ZRcPCX+553lQXyxgTK5R9tHftyBCHh9
+	XHpxRB1KlwxRZUCLoIrcnN7txrH9zs4b2Pgu6qcPcnbp9ZgaWOwHIotX8Avng06bEHP4D7YOBQA
+	/CI/pVEBl83R6TNSxl5eLac6QzGo4vZBcq1/ljcQYsnCBpf/RrHWOtEOAwT4Sbosoh9k/7PZxTe
+	Ft+0HBAmo7rjUV+jrFsIgFPsKNoruACxIQmaUT5bWclp64m8rmpgZ46TDV+L7GrB9AJeZoV4Bct
+	0n36Bff6vMGMHx726v4fTBJgfx5bzUv4jGzCdR/PIGq5ueGyxIXITHHwVzaOb4WmmUWIhxMvmgK
+	/C82+QYZkiaCZTkVqaeWwy9H9CUx0KYooCYnNT3Qg4yiRXUbrxpAVCpvOvDhCC5L5V2hz66gTYU
+	2u3xhtfP+jW6CefojbgzUO2B1o0oK/XDHTXdROAtu5+vDYQzo5psuxpPdY73nvJG7n5xf3MI86p
+	hDJbRojxSIOxNDDOUqKL5mcR1WE1yfNtlQ5xOyZ91sXSrf52It4Dlymm/P1+wsIHMht76VxNISd
+	7vrPjqpu6YXDnuSXH7cO/dEWxmi8pgfi/7xjgEi3ZHufGkya+V7ZwtgWCatybvgMvxYRlK7Lhe8
+	NTmFw7R14D2NXcFhmqu7zXqiDCL1MYjuQR+dd/kiqAXpgS0Sk5HIIxc41U5Aml80IxMCO/j1Ffi
+	YjsFtjxGquLQG8mMN1/8WHvkDNyf8WvyRxmhqntZmABarE8eCq3VpmppNzo6qf1RiGPTXEs03iA
+	BEKJf7gi0a5gefdOGaPR1iTtpnPRk8JIKRYDBo4Yh7viJlI=
+X-Received: by 2002:a05:7022:281:10b0:1b7:71dc:8d7c with SMTP id a92af1059eb24-1b771dc9446mr5734842c88.1.1797348430361;
+        Tue, 15 Dec 2026 07:27:10 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4bf343b5sm1829093eec.15.2026.12.15.07.27.16
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a9f3sm4539831c88.2.2026.12.15.07.27.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:27:17 -0800 (PST)
+        Tue, 15 Dec 2026 07:27:09 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 2/6] liboauth2: Upgrade 2.4.1 -> 2.4.2
-Date: Tue, 15 Dec 2026 07:27:09 -0800
-Message-ID: <20261215152713.3934603-3-khem.raj@oss.qualcomm.com>
+Subject: [meta-gnome][PATCH 0/2] meta-gnome: Upgrade gnome-online-accounts-gtk and gtksourceview5
+Date: Tue, 15 Dec 2026 07:27:06 -0800
+Message-ID: <20261215152708.3934567-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215152713.3934603-1-khem.raj@oss.qualcomm.com>
-References: <20261215152713.3934603-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 15:27:20 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134475
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134470
 Content-Type: text/plain; charset="utf-8"
 
-Apache: initialize the module when a graceful restart loads or upgrades
-it. The libtool version-info is bumped to 2:2:1; the soname stays
-liboauth2.so.1.
+Two point releases: gnome-online-accounts-gtk 3.50.14 (translations)
+and gtksourceview5 5.22.1 (encoding, highlighting, snippet and
+completion fixes).
 
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- .../liboauth2/{liboauth2_2.4.1.bb => liboauth2_2.4.2.bb}        | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-support/liboauth2/{liboauth2_2.4.1.bb => liboauth2_2.4.2.bb} (93%)
+Built for qemux86-64 and tested in Yoe CI (qemux86-64, qemuarm64,
+qemuriscv64 world builds and ptest images).
 
-diff --git a/meta-oe/recipes-support/liboauth2/liboauth2_2.4.1.bb b/meta-oe/recipes-support/liboauth2/liboauth2_2.4.2.bb
-similarity index 93%
-rename from meta-oe/recipes-support/liboauth2/liboauth2_2.4.1.bb
-rename to meta-oe/recipes-support/liboauth2/liboauth2_2.4.2.bb
-index 1a27f65a32..6beeec09f5 100644
---- a/meta-oe/recipes-support/liboauth2/liboauth2_2.4.1.bb
-+++ b/meta-oe/recipes-support/liboauth2/liboauth2_2.4.2.bb
-@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=2ee41112a44fe7014dce33e26468ba93"
- SRC_URI = " \
-     git://github.com/OpenIDC/liboauth2;protocol=https;branch=master;tag=v${PV}"
- 
--SRCREV = "0357b81c69e4b564a27db7b92f86408cb7a50afc"
-+SRCREV = "e92abe52ddf1dc835eaf2920449148438a4c7569"
- 
- UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)"
- 
+Khem Raj (2):
+  gnome-online-accounts-gtk: Upgrade 3.50.13 -> 3.50.14
+  gtksourceview5: Upgrade 5.22.0 -> 5.22.1
+
+ ...unts-gtk_3.50.13.bb => gnome-online-accounts-gtk_3.50.14.bb} | 2 +-
+ .../{gtksourceview5_5.22.0.bb => gtksourceview5_5.22.1.bb}      | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+ rename meta-gnome/recipes-extended/gnome-online-accounts-gtk/{gnome-online-accounts-gtk_3.50.13.bb => gnome-online-accounts-gtk_3.50.14.bb} (94%)
+ rename meta-gnome/recipes-gnome/gtksourceview/{gtksourceview5_5.22.0.bb => gtksourceview5_5.22.1.bb} (89%)
+
