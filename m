@@ -1,91 +1,105 @@
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.1934.1797386181386424079
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3359.1797392741782949312
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 15 Dec 2026 17:56:21 -0800
+ Tue, 15 Dec 2026 19:45:41 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=SWZW620l;
- spf=pass (domain: gmail.com, ip: 209.85.210.169, mailfrom: bbnpreetsingh@gmail.com)
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e9316550d7so728016b3a.2
-        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 17:56:21 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=BASQ9SSf;
+ spf=pass (domain: gmail.com, ip: 74.125.224.54, mailfrom: colinmca242@gmail.com)
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-6806ed4e83aso1530421d50.1
+        for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 19:45:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797392741; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Bz3RmpFbJ+94F1jr7znceHsFVkPX1MwllWmwFqSxnYbOTYj6B++7IG7fNgedxh+VAb
+         oyj3Ep1LsvagqzfDuZvSySWixvjrztFr4LFqk7wx+rSdrauUVow8U6JzJjrrBwLlZG1n
+         X+RzoSiy7qBttzX1cc6jOi2pV/lxQhObZnn8ddjC9KKqFm4ge6eNbz9flWeKgSceJI82
+         XSBoEbcKNHQeFXNDt3awCmFU4wb5IzctQ0bABo+6+ny3d+9aTWfA6UA1CYV47AECd0rk
+         r0RBK9/JjWdXLxg8QqrfPbDl31NDTnpBW7OkVQFXHLoJJHIIZGo9eiNy8E5whdn2xyvJ
+         f2SA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=BQ8EvQ3FqCTSTm5dx3AB40DRhie7lz1ejZTR2D/UX2Q=;
+        fh=pgSuNtBd9WV+mTof3gYKFZAQkk03g+8G5+Acac4ed14=;
+        b=EmDDa3XfuG7ne63vbPVRMn3VHHev7y2YLyZq6hqfF03foPxXuAtGDc6fjhcOvwLGqm
+         7+e6dWLelCEcQB7AEWbhuRNv6xAvyiapnLa26gd5rclu76d81NONXNj7g/0yjkOaVlH6
+         chShxYc/BTZZVUjjO6gYkoWVvi5ynIkHKLdZfO7cR18J7WjsnMc/wkqDELlsYhp8AInw
+         sOaXv9H2PhhRtZ2X3kRKDNvOq81C6nfRgHd5at1PFQDgaUn15F3go7KtMEs5hQxmYSMd
+         ldpBmRyJ4giV2cKehAdqbLhjjYNFIW4gM7tIGHmZ3DHyyBTH3XNHGu+UmPRGG0onBiCJ
+         eu0Q==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797386181; x=1797990981; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bGK5ibD6UAwXvf6x/he4jRZWc3/BslpgO+qcoqst2Dc=;
-        b=SWZW620l44j7oPe2TXyw+Y3HAzWsC0qR/hTVKnuM5xLuhN5k+n6XyWxOSn+Y2YIXev
-         lUweuvoTo9Iy0A34tAPmKcwTn+bZdnDFiVR29WGPQFeg9ZZQuTcYplvoz1LSyP6KobIy
-         gsiCWXOZSY301excSzFFI5rK7mwuLugVxNBNCW9v9P0NUIB+EHjaKE9C+fBIk5P8z6XU
-         H8Ki8j1uVbrlUNNS4XBggZ2GHU+wAChZZK+k5CAZWuLv8VGbgOTVdGepaiGqKDjbQFl5
-         oUoUr/L7I4leer3OyX7F9LnxxTs+/h8POp71IOvU4HBI6CTI/GxAS0rtRjgRv8wyMKHH
-         F7Ow==
+        d=gmail.com; s=20260707; t=1797392741; x=1797997541; darn=lists.openembedded.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=BQ8EvQ3FqCTSTm5dx3AB40DRhie7lz1ejZTR2D/UX2Q=;
+        b=BASQ9SSfygHTJWreSlbj/+1XvyPq+IG+/OUp0t+u3az9Rok5YBvYV+JLNFn1+Qx1pq
+         DA/2ywChbA/erUI6LEaUnTgAB1UwKPsBux1tlaK5bsty+3JzSgxJxQV0oJjopn1FA+BT
+         XrZ5BGBvCN5hmarbSEz3dz1iO+RnYzyg4qLGWnFGNxq1xX0ZV3R60QjvuaBwRkbB8zsY
+         +Y2q82E8hrdOmCu1zubKXwibHlyX3Nk16b0nJrmEYf4NWiXeodNtG097RnR99/nmKnZL
+         ybtKEzucFGBajr4jHKh/A7UMhsaxZXuWP1jWNOPyXgS+es/IPShlTGI+wTScJJoSxbFw
+         FKhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797386181; x=1797990981;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bGK5ibD6UAwXvf6x/he4jRZWc3/BslpgO+qcoqst2Dc=;
-        b=mn1ZRVjFqPU54Kzrbz3XglbhqBi621gTR/ANLyeSb7I4X1E2lKzDDBBp3hpdgvPrf4
-         91U2BkeJGsK8rFXh6IQez2SFGSdlnK3IHc0ksNXhzzuHtjAFfkWlvv0OspBIrbrgy6GE
-         0+OeM5TCyLkuFxxJoVVFPm7AWQwGk0HO9yY+Ffnd5xhQxIcSKGTpimmjCva5uCZrkiWE
-         /SW41V3oY4F5p4A1K4APEEiQ3sca8T/M9q/wkWh/eGiOmHzYI2VknvllLbuFzrlvLqFi
-         +hnGKnGqW/P+tEnKr0TX5r8ssDaqQI6OAyA9Nzt/6wG1qJAJ/KU4aq/3Mv909/f/PyuB
-         F3vw==
-X-Gm-Message-State: AB4q+uGsU4pfiIm5isVJXn2d6lkojnr9n3lGhEKz4DtbiKHxdEq2Bt1i
-	5lwj31foFCWdARRqXcXvuPVYJivSYFbAvm8TIfB2OSzv+RGBplqAK1kcWGxHXft1Eaw=
-X-Gm-Gg: AZFdTZcaDvleRsghAafskndvBBTjJLUDuw0+ekf5tA8UUx4DQTpSaGiiXsW57eReSqu
-	tWaUx4WB4Ai8UF+Br5WKRYWKGueMC6faAsqI0VFMpqEuJm89YhgCdIFgtaLcNlmgr/tN4+AzSJy
-	NchJ0HwPdt0pv2GMePKbA7gMFGvMVHCt887uuxPMPjYHzzx/ghMHu+eCRnmK1YlN1xktA+GWOPC
-	ZZqlTq6zA3px4L8XKpA7m1zDWjEnsw1Q2uPbZNoPxa5tkidy/FtoBeKcQTDbX/GXiPhO6O6graV
-	iC7SM3EVYEGQilZNia9NkA6OW8kSCFWrvn11iKAV7pvf4aFFAhNxvoSLYJaWgcqrwHIaZcGyUO2
-	A9X411ucuv53shH5IVtqKNBHVtawMVXAU9oWqkTfAucCKqGCkZXtVCy0ao8HLK0F9fXvBPKId4N
-	8NwlykR5dOQL2+UmU/UYbrBlWbdADdXmUDfGPx9f/3h0BJRmVC3N0QPPfXySxGYulmH0VD+yhFI
-	iP2M0aJFpDA5CT4QkaMlNbSZmIejJSgBxHDwRGhW2OUSEUqpuJUAEYvGby/l8aUp8rZRs133Bat
-	TUwngecnM/gL/RQSUdHH4Z42YqXZVsrQ+Y938ZkgUWyTfYuDv0OyF48+3zNOlQ/jRld7NVsZP20
-	/row9xbm4lknp4iYzB0ZU653DbaRNnSw=
-X-Received: by 2002:a05:6a00:4fc5:b0:8e4:4784:d8ba with SMTP id d2e1a72fcca58-8f0a19dfb43mr598950b3a.26.1797386180695;
-        Tue, 15 Dec 2026 17:56:20 -0800 (PST)
-Return-Path: <bbnpreetsingh@gmail.com>
-Received: from localhost.localdomain ([108.180.159.198])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79be2f9csm3547170b3a.31.2026.12.15.17.56.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:56:20 -0800 (PST)
-From: Babanpreet Singh <bbnpreetsingh@gmail.com>
-To: openembedded-devel@lists.openembedded.org
-Cc: Khem Raj <raj.khem@gmail.com>,
-	Babanpreet Singh <bbnpreetsingh@gmail.com>
-Subject: [meta-oe][PATCH] libsdl3: add alsa-lib to PACKAGECONFIG rdepends
-Date: Wed, 16 Dec 2026 01:56:19 +0000
-Message-ID: <20261216015619.7-1-bbnpreetsingh@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1797392741; x=1797997541;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BQ8EvQ3FqCTSTm5dx3AB40DRhie7lz1ejZTR2D/UX2Q=;
+        b=SWXYFYho2FyBmkBtnuwPtlwo6/+TeQ/yaaTReEOVBNMX3n4tYhqlX5XzJRt4lcO/ZN
+         NNFpKrG+jfzgf8JYaR1p4yHpkBhSPHdrdgGrdgVeNedi/IqL9PDinwOY5zZ+qTw5RBKu
+         LNya+uSTJXaX3onQ3vJ+l2nE5R3EDv2LiTgxu8ZKrpoQl3ZQVpsgohk6WqbzqaEyc70y
+         iA/0pLq+pj4Ix+Y5wNngvciuPXyNFfMVVoQYuR5/8gooBg6MAHFdOHcAY2hJb2kf/Jp5
+         Zsp+gY2LEAf3KhnvOcBhyplgzIvEX5VLo3J5LEQnp7Jd6vDVpebw5MLl7RGCHALASnJD
+         RKtg==
+X-Gm-Message-State: AB4q+uFnIEAL1ada7ZRavZhfvt0a97lql0uSq1bIDCmlBuSWja0QgBRm
+	OIDOPxWWKmqjwXJUr7BlJwzZFH6CEQf9S66nsv/6kNC4nL6/NX4or6LVHmr1Fxm+6D8cAdH46c1
+	pD78YoBL6IRCi+yk59EhjM8p3jsk2UDWWio8Md8w=
+X-Gm-Gg: AZFdTZc7mwWqtv3purM4wi5ayrdRa9CtMVbUjdsTp3jpthfCZyRgSdQn2bCmsf47mpP
+	FhWicDDxwOSVQQuV+xp1u/6Jymfd2Se9mktk2AUZxhNpLYwYkK+KoUltqscwmEuKHXAxmCcanIC
+	6rgs18YBznhlyOoBJe1Oh7a/6bDsIprLqNAXOsafQhwnRh1RiF0vU9BJhughgVBgcNJOlPTrwvA
+	BJtorkNmMVoY4SygVaEpaGQy1SGPdd/zdT1+y0g5yfyD7cyaxHU5Votr+AX/zpMmPvmwAHQzII4
+	2jen2A+IsglysXh1jtG+rTDv9yJ7+UR2hgvzG2gwVW+qMTbGZaNIuhsVwf1ohHk3vUXu+oIkp9c
+	ro8ARnPx0QH9OrVHKhGMxxM2DWM7pzYaUsRYksTWIBCztbgN4LWHaHR7ErZh1A5fzloXZB+kQXD
+	fAzLl+tndfT+S42HOB3ZEi1Hv1f6a5KS4YW6FjLGCeC+ayhy/TcpTGdg==
+X-Received: by 2002:a05:690e:419a:b0:679:90f4:3227 with SMTP id
+ 956f58d0204a3-680a58c4e8dmr293684d50.0.1797392740958; Tue, 15 Dec 2026
+ 19:45:40 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Colin <colinmca242@gmail.com>
+Date: Tue, 15 Dec 2026 21:45:30 -0600
+X-Gm-Features: Aa3M54qH_Uc1fX9jT612BBU6g_jkVF0RW7hO8Ig39WJLP4QYRH1rntLtQMLjN8o
+Message-ID: <CAAyLwgR0km-UXMKH42buF4FuQNGY4aw3JrKCr9jCmuncs5iNtQ@mail.gmail.com>
+Subject: Don't be on Santa's naughty list: OpenEmbedded Workshop 2027
+To: openembedded-devel@lists.openembedded.org
+Content-Type: text/plain; charset="UTF-8"
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 16 Dec 2026 01:56:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134509
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 16 Dec 2026 03:45:45 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134510
 
-libsdl3 loads libasound with dlopen(), so shlibs does not add a runtime
-dependency on alsa-lib. Add it to the alsa PACKAGECONFIG rdepends.
+Season's Greetings,
 
-AI-Generated: Uses Claude (claude-opus-5-5)
-Signed-off-by: Babanpreet Singh <bbnpreetsingh@gmail.com>
----
- meta-oe/recipes-graphics/libsdl3/libsdl3_3.4.22.bb | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Santa's checking his list, and he's not fond of people who procrastinate
+on their CFP submissions. Don't end up on the naughty list: the
+OpenEmbedded Workshop CFP deadline is December 20th.
 
-diff --git a/meta-oe/recipes-graphics/libsdl3/libsdl3_3.4.22.bb b/meta-oe/recipes-graphics/libsdl3/libsdl3_3.4.22.bb
-index e33808e96d..709b5dba2b 100644
---- a/meta-oe/recipes-graphics/libsdl3/libsdl3_3.4.22.bb
-+++ b/meta-oe/recipes-graphics/libsdl3/libsdl3_3.4.22.bb
-@@ -53,7 +53,7 @@ PACKAGECONFIG ??= " \
- 	${@bb.utils.contains("TUNE_FEATURES", "neon","arm-neon","",d)} \
- 	${@bb.utils.contains_any("DISTRO_FEATURES", "x11 wayland","","console-build",d)} \
- "
--PACKAGECONFIG[alsa]       = "-DSDL_ALSA=ON,-DSDL_ALSA=OFF,alsa-lib,"
-+PACKAGECONFIG[alsa]       = "-DSDL_ALSA=ON,-DSDL_ALSA=OFF,alsa-lib,alsa-lib"
- PACKAGECONFIG[arm-neon]   = "-DSDL_ARMNEON=ON,-DSDL_ARMNEON=OFF"
- PACKAGECONFIG[console-build] = "-DSDL_UNIX_CONSOLE_BUILD=ON"
- PACKAGECONFIG[gles2]      = "-DSDL_OPENGLES=ON,-DSDL_OPENGLES=OFF,virtual/libgles2"
--- 
-2.43.0
+Treat yourselves for the holidays and buy a ticket to the workshop on
+February 1, 2027, at Silversquare Bailli (Avenue Louise 231), Brussels,
+the day after FOSDEM.
 
+YOUR TO-DO LIST BEFORE THE HOLIDAYS
+
+* Submit a talk before the deadline on December 20th:
+  https://pretalx.com/openembedded-workshop-2027/cfp
+
+* Grab an early-bird ticket. 75 EUR until December 31 (or until the
+  first ten are gone), after that it's 100 EUR. Business tickets
+  are available too if your employer is footing the bill:
+  https://pretix.eu/OpenEmbedded/OEW27/
+
+* Tell your boss about sponsorship. We're still looking for sponsors
+  for the after-event social hour. Nothing says "we love embedded
+  Linux" more than providing other developers free beer and pizza.
+  There's also a supporter tier that includes a ticket and public
+  recognition. Reach out to board@openembedded.org or me directly.
+
+Happy holidays, and see you in Brussels!
+Colin
