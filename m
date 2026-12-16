@@ -1,35 +1,35 @@
-Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3275.1797446672334434553
+Received: from mta-64-228.siemens.flowmailer.net (mta-64-228.siemens.flowmailer.net [185.136.64.228])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3282.1797446689373297998
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 16 Dec 2026 10:44:32 -0800
+ Wed, 16 Dec 2026 10:44:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.tatrai.ext@siemens.com header.s=fm2 header.b=EqPaNzvl;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.225, mailfrom: fm-1328017-202612161844291d50683e800002078e-1uh9rz@rts-flowmailer.siemens.com)
-Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 202612161844291d50683e800002078e
+ dkim=pass header.i=peter.tatrai.ext@siemens.com header.s=fm2 header.b=IXfaQ81o;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.228, mailfrom: fm-1328017-202612161844462872f4efd500020752-3cmtnc@rts-flowmailer.siemens.com)
+Received: by mta-64-228.siemens.flowmailer.net with ESMTPSA id 202612161844462872f4efd500020752
         for <openembedded-devel@lists.openembedded.org>;
-        Wed, 16 Dec 2026 19:44:29 +0100
+        Wed, 16 Dec 2026 19:44:46 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
  d=siemens.com; i=peter.tatrai.ext@siemens.com;
  h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=bs8+TKInUNy4R1gQztGCN8kbzfxw07PGceQl6WD8Eeg=;
- b=EqPaNzvla8Hk2t2dD39uS27q4/glb6ZPblBGUPhJhTKuLKe++Jtd2dn8hRMCK5UWwyMEph
- /OAfaLElUJocIiZxSPX/u6HLcH4SbqzrwuYEwyDnSFaBuynXHjjTamiaCsmhtEamXTxYjgUA
- M2GdFVZYgTIhwu4cE6oit3peUd7gDASZSq4KeWwKVsneZpL14ekMciwSmJSC3vz+vbQYmhSl
- 5VcD/fH/au4r44TtdKX05tDLOKC9Gn7HcwMw/osTlmtcP3tHy1ghH2McY30Psygl5vBF58xd
- gGZSuDIJS4bJNc38Doftt2iz1nxUvwkS3wScDTpboeWrCkbyVIvE100w==;
+ bh=DAvg/OyaSiy298+MjKJYIFyRUAKENB0oxNA5FCB7ZD0=;
+ b=IXfaQ81oKEshI1Avz4Rp2zyjczK7mAG4J3Cjtv2BHZ+smWmHAV72saHXorB0SQLufy+66U
+ jqoFpwvy46pvv/m/+bGlQsh+FRRLtr4JWl2qsSsusUfAK77adPFlEt/1usXTWJXbNxHA3urL
+ zowS6EQE30w7SRhBooyOVfRgghfLwBteoZuGoUKypLg5ilkxb4/OOz2wLHfL11u7SBwm86ba
+ D8yze1b0sktXlAsUt1UU9rozkWPbjG/YNhOHaj7JHTagPxOsQ2KXUO1csd+S1izRS5RZiGdm
+ qryAS2C00wbkRhkkew2hwB2DctsQ6qdBlOSdLFm3YN71XJ4Y8ud0Dovg==;
 From: "P. Tatrai" <peter.tatrai.ext@siemens.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Peter Tatrai <peter.tatrai.ext@siemens.com>
-Subject: [meta-networking][blacksail][PATCH] dnsmasq: fix CVE-2026-149676
-Date: Wed, 16 Dec 2026 19:43:38 +0100
-Message-Id: <20261216184339.1169110-2-peter.tatrai.ext@siemens.com>
+Subject: [meta-networking][wrynose][PATCH] dnsmasq: fix CVE-2026-149676
+Date: Wed, 16 Dec 2026 19:43:39 +0100
+Message-Id: <20261216184339.1169110-3-peter.tatrai.ext@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-1328017:519-21489:flowmailer
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 16 Dec 2026 18:44:39 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134525
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 16 Dec 2026 18:44:59 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134526
 Content-Type: text/plain; charset="utf-8"
 
 From: Peter Tatrai <peter.tatrai.ext@siemens.com>
@@ -52,7 +52,7 @@ Signed-off-by: Peter Tatrai <peter.tatrai.ext@siemens.com>
  create mode 100644 meta-networking/recipes-support/dnsmasq/files/CVE-2026-149676.patch
 
 diff --git a/meta-networking/recipes-support/dnsmasq/dnsmasq_2.93.bb b/meta-networking/recipes-support/dnsmasq/dnsmasq_2.93.bb
-index 551b3884..7cea585f 100644
+index a01507de..336aa32f 100644
 --- a/meta-networking/recipes-support/dnsmasq/dnsmasq_2.93.bb
 +++ b/meta-networking/recipes-support/dnsmasq/dnsmasq_2.93.bb
 @@ -15,6 +15,7 @@ SRC_URI = "http://www.thekelleys.org.uk/dnsmasq/${@['archive/', ''][float(d.getV
