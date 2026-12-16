@@ -1,94 +1,176 @@
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.4977.1797401951082252537
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4978.1797401951642876960
  for <openembedded-devel@lists.openembedded.org>;
  Tue, 15 Dec 2026 22:19:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=svkorODJ;
- spf=pass (domain: gmail.com, ip: 74.125.82.178, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a3a7cb097so2971278eec.0
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=JuOv4rwj;
+ spf=pass (domain: gmail.com, ip: 74.125.82.49, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b6202bd026so783622c88.0
         for <openembedded-devel@lists.openembedded.org>; Tue, 15 Dec 2026 22:19:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797401950; x=1798006750; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=81aVL9r+Cf89MG0c8KVfDGEdFmrMz+tJByeFor5aLKs=;
-        b=svkorODJsGnLAyFpjfq6dAVCeJGu+MfnB3S97kK/Nb5rMsXj61reOWUCL7e3YMwUB5
-         +9V0+7qQ8WqGCWR88s2XM/cQLgas6ISSotIkzkrS5OBN1qUqXQV7boH4zPkIH6uN4U7s
-         8jY3L9pcIzk6Njz8DVpuQuBxxaiyw2ENC62nXv7tUSR734rnIPdR9zWSFvSO4wbgqqag
-         D9cquladbPQnVQZ3PB62SH6c09TxM/J/ITwOvTOaYr7PCK8zHjhNV80QRbIUU62SX1C0
-         FxiHzR6TLJ7Uj5fWeoWgmX3zzjz9kiBQELAr9VnAk6GBmUYuIunJh3EFNl/JuW7OIaN4
-         keug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797401950; x=1798006750;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797401951; x=1798006751; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=81aVL9r+Cf89MG0c8KVfDGEdFmrMz+tJByeFor5aLKs=;
-        b=f3U0kveXgR/BAZv6GRrJxlNjacvohXJFZq0nJPcpPkkMKjHbSJYdUU7NyVuCETFNF/
-         378+xmol2LLO2kdLteesrL4wzD7uGlWg6N80/qUX8Rwk9YUCnB2ROnP9E/R0Y+9qdETg
-         Rs4A1EnTFOxXN9T6fWBGqVCrtHeUNQ7r9HRe8GNxCnFXjgai2eN7Mlelz2+O4eDlB+db
-         eDS/eiuqxxUggZkmVUKAdU/Wpqb0kxtMjEQi2UrIRrWvSoglrqztjNhO5L6RX/cKYF1W
-         L5ndchxJOAnsrm+gFTYPWMFC93lNzj9tUwh73EcBtdVoLADhALy0j5nBBgxj0MyTPmUh
-         20GQ==
-X-Gm-Message-State: AB4q+uFlQMBzcEYfOVh/GApQFcusTHbedE7sdNwTmlDiZCsAcf/uCspi
-	4SoQvbE+krIgj4+gCfoJPYyuURpJcT6CdJnfEQfwybmES4e4aaYNpGvaliRD/mlPJZk=
-X-Gm-Gg: AZFdTZf88z5WGR7V7aaEjKlkU5tlhdNM+WsZDH4mOj1puaNAxzOiGuKTKRrMawg2rlE
-	P3747mBLG/VPerObgAS/akSBmYAlXaVL2Wnkn2wmESuZjWGH2veT/kl6YZ8D9qUGAwzWJr4mMOW
-	Eq5owUHFbW65W9J02hopLHrUAfZleWLEMRS8TFrjxAPmJJI6zs0VEarw5/kzrnnJVkwvexvVn09
-	hz9XWlFwZ7zabJJ09SIr0oWayZsCSRWb1NgyZc/laOr5kt07acX8zVxyd7mKdnUL5I9TPNAo0fG
-	wBAs0icnkMV+zeIOQBEz4Zev7G4UD0SHvbvywLT2zBLhr6gusPXuc2rGVymJFTEacNeZQMVT1mp
-	x6tHHriau3qVelw4eOOCQ0Ka6Zxk6i+/b5092XtI17x8mb44lcJK2wvAdO/LaXmbU6uALgIzfHY
-	lFrDdznagmMs/1Y+X+tlIiuzjLlguiheDQ8zYCHT1uXntwcROoMKgMiKr+FKJIZpNMBM7qm4TqS
-	w07Vh7ts/AhNwwGtvpIPkuLKyThGD4X2+RLvggRFHWE7+nREHUOZQCDNZ16tZc5aZ5ujC6v8wHE
-	4ES+YhANPwpDqazd+wlS5AEg8USw7rAlfHM9n4AeK1GNajDq/f3/FO/L5bLGg4JXhTTahZh3ajn
-	DeYbEWbd1As6u9tfnDPdlhOkTCITVYnp2Y/kRHgS5d2LM618REHWftQHGbmeB8q7uqhQn//1TUl
-	v3APrzkStsZ4VNn0UhcLObc66+/IGcDp0Pm8ERUFzkEg6/al7Z2P9QDEnQoouyUoaGFO8JrpYHi
-	4U9frp0pvso1zF06Ej8CBQZYF338zKWMzM4j1TwN62+b4uDfdBwm2mU0JZIgaBETE0AEIzvxP7B
-	bdzyu1BLke/ZeymRoC+3DtBmtjF445n3Klf9D/spb1CEZHo=
-X-Received: by 2002:a05:7023:e5c:20b0:1b6:deb3:164e with SMTP id a92af1059eb24-1b859add24dmr1855323c88.21.1797401949968;
-        Tue, 15 Dec 2026 22:19:09 -0800 (PST)
+        bh=wFmFFxaTpYHCgAxfg55UTf89SD6orgxO4xPlQHeKLMM=;
+        b=JuOv4rwjht+k1rRYBSKgLQ6jON7fmpKEWWl3+UYJF6+Xs+BWgw9h+Gi2Zj6bHdS9oW
+         JVAOUxPEjhw3tN99drEJKM/8pem134A9pluzJ90fdWaqotGXjg8uLPt6r/fpP/ELNHiF
+         rFpDpWtM5IQOCxoByFOW4OCr1uunESOkc7Lla984BUIvUk7KaqBrXJP5rPrmSy37cCss
+         X2fH9P64SAfrcc9GjpE3R6Ezc3/dBtM2DKpMri2fUt7372ykla7DIzmYEsWriRxVCmrO
+         +OKMYvLCkLGOCAFLy4SxnZCc9uhFrh725nIvow0slp+PbF3OyB3nrCmY7Pvmu0IJZh+M
+         gm6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797401951; x=1798006751;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wFmFFxaTpYHCgAxfg55UTf89SD6orgxO4xPlQHeKLMM=;
+        b=eday4fQGoCby/WFcCivawYfZ2C64ixfELKz3H6s0rOQgUoS0w3ru7SsNhgSrbcCF0U
+         5asq/+E0ObFBnXXT/Yl8s/FajTD7KlEqcMD2wrQudUbmuZ2XgIXPAW36EwkI8itRueea
+         QbOAI9M6H5pHXgO/4AlAHhXTB+CB5y8YjDigYzztPkx2TzddXEfffs31fy2VHHPxriTD
+         pcWC1xMx6zS8Qcd/LEJrhHjo/2eLUCbl2MiIfdb4XPqbgarMP71bya8CrZbL7/FIaD2q
+         RRQ0vk47FlICqukIrW2zZ7Ky3cmcO/H0wAuRsEYbAc4OOLynvZdeL8F2SrM/528daicK
+         zv2Q==
+X-Gm-Message-State: AB4q+uFk2BsS1PNnxCH3p0r7nAqWYPUool1uuqXpJG0hQcyBr1rJIZYH
+	HWBQh9cvEiq+igD6v5bIohe6Ns2oO7RFhiZeQVWmRsNhC5nSgh/jj13savRWQSWP7mo=
+X-Gm-Gg: AZFdTZfyWH1fsB4cKZ8+zrFv5ST7QCkeZ9K9+YqK6e3u5gMgQqjzxS3s8kTRbEfvd72
+	QpjtHJhwlD5ioEDjBRXZcz0aFeA7GnuG20IEFqcHuem2KcID4dP4Vn3XWLL5lMpqBP3E2cJbXIp
+	INs7SHyaLnsG9bfOc+PJkAYyfUDJXEJC+Cy59rWHjc6WBuUUQA6B/p+FH6A2OgpX65gmOhP6z8W
+	w0mMHLcIof1/xGVy3uHDKPwsFDwdtOIPua6G+KfoxhmFGuMpLK0Php+L5CXjs1WvDUtuqv5H7Uc
+	sVeHuS0yTT6sozvyawIyMH754TDMG4MzGT9jTnOtt8Uozu9z/T7ekoeXu4eoLzk58JFOa8s7c+K
+	40qBiVK0G3d0vRs+Sysbc9sOIHNNMPLHevqxkgew2Pq72IlkLUK8OWIYTVp2ruOUCeCFeyi4QsF
+	Rq1we0ru48BIiIKHFL0qoeKfVdkDF/xjNIqYGqkMuv2wJUxbm2I99QimysB0X17LeGI+YnlvZHr
+	xe8OSKoSu5/NPfP9DXkrT+I0jdI7xSJOMk1lDduuNouWw+pfRIyEZuH7CSQ8lYBTCMFZaGd4M8b
+	/fRZnjHt4PA9fTIJuRufGbUoHnMAvyBxYUFyHOvSPb3HsWyXdQ+9rhr+zl1aSk9owSWXHwpiIFE
+	yFh2lJPF4IzTXeBUKbf34CFsP2t5EvLiB/n3mBxTY+yv+Nx1uKFImpYha2IO+tQBxf/bO7RMwzn
+	xt4QvlBX/RWC9hegleEeR1KZCKW+7LHVTSr2PvetjsCovv3LFXszSp+7yWXFcO8UE5i3lkda7h+
+	FitTXd3aLDy45SiwKOdwEE/GjeGmE3j+0CKh76ihLnbVgEkM3nuslvlbtDOijnRCz+X+utsPjkC
+	JTgOW8tWi6xdOjvehea6R+sldrA=
+X-Received: by 2002:a05:701a:cc06:10b0:1b7:721e:ec17 with SMTP id a92af1059eb24-1b8ed826e1dmr1183775c88.7.1797401950860;
+        Tue, 15 Dec 2026 22:19:10 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841bdb5csm8706429c88.9.2026.12.15.22.19.09
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841bdb5csm8706429c88.9.2026.12.15.22.19.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:19:09 -0800 (PST)
+        Tue, 15 Dec 2026 22:19:10 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 0/2] python3-py7zr, python3-pyjks: Use pycryptodome instead of pycryptodomex
-Date: Tue, 15 Dec 2026 22:19:05 -0800
-Message-ID: <20261216061907.144465-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 1/2] python3-py7zr: Use pycryptodome instead of pycryptodomex
+Date: Tue, 15 Dec 2026 22:19:06 -0800
+Message-ID: <20261216061907.144465-2-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216061907.144465-1-khem.raj@oss.qualcomm.com>
+References: <20261216061907.144465-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 16 Dec 2026 06:19:19 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134511
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134512
 Content-Type: text/plain; charset="utf-8"
 
-OE-Core dropped python3-pycryptodomex with the pycryptodome 4.7.0
-upgrade, because pycryptodome no longer releases the pycryptodomex
-variant (the Cryptodome namespace). python3-py7zr and python3-pyjks
-still RDEPEND on it, so world builds fail with:
+oe-core dropped python3-pycryptodomex with the pycryptodome 4.x
+upgrade; pycryptodome no longer releases the pycryptodomex variant
+(Cryptodome namespace). py7zr then fails to build world with:
 
   ERROR: Nothing RPROVIDES 'python3-pycryptodomex'
 
-py7zr: backport the upstream change that moves to the Crypto namespace.
-pyjks: it has had no upstream release since 2020, so patch its imports;
-the DES3, HMAC and SHA modules it uses are all still in pycryptodome 4.7.0.
+Backport the upstream change that imports from the Crypto namespace,
+and depend on python3-pycryptodome.
 
-Both build for qemux86-64, and the installed modules import Crypto.*.
-
-Khem Raj (2):
-  python3-py7zr: Use pycryptodome instead of pycryptodomex
-  python3-pyjks: Use pycryptodome instead of pycryptodomex
-
- ...lace-pycryptodomex-with-pycryptodome.patch | 58 +++++++++++++
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ ...lace-pycryptodomex-with-pycryptodome.patch | 58 +++++++++++++++++++
  .../python/python3-py7zr_1.1.4.bb             |  6 +-
- ...ycryptodome-instead-of-pycryptodomex.patch | 83 +++++++++++++++++++
- .../python/python3-pyjks_20.0.0.bb            |  4 +-
- 4 files changed, 148 insertions(+), 3 deletions(-)
+ 2 files changed, 62 insertions(+), 2 deletions(-)
  create mode 100644 meta-python/recipes-devtools/python/python3-py7zr/0001-chore-replace-pycryptodomex-with-pycryptodome.patch
- create mode 100644 meta-python/recipes-devtools/python/python3-pyjks/0001-Use-pycryptodome-instead-of-pycryptodomex.patch
 
+diff --git a/meta-python/recipes-devtools/python/python3-py7zr/0001-chore-replace-pycryptodomex-with-pycryptodome.patch b/meta-python/recipes-devtools/python/python3-py7zr/0001-chore-replace-pycryptodomex-with-pycryptodome.patch
+new file mode 100644
+index 0000000000..fd13624d76
+--- /dev/null
++++ b/meta-python/recipes-devtools/python/python3-py7zr/0001-chore-replace-pycryptodomex-with-pycryptodome.patch
+@@ -0,0 +1,58 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Hiroshi Miura <miurahr@linux.com>
++Date: Thu, 29 Oct 2026 10:42:01 +0900
++Subject: [PATCH] chore: replace `pycryptodomex` with `pycryptodome`
++
++- Updated dependency in `pyproject.toml` to `pycryptodome`.
++- cryptodomex package is no longer released from the pycryptodome project, so migrate to the main package.
++- Replaced imports from `Cryptodome` to `Crypto` in relevant modules and tests to align with the new library.
++
++Upstream-Status: Backport [https://github.com/miurahr/py7zr/commit/a03eb532b36a9742d0e9a2f999d3d76a61a99778]
++Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
++---
++ py7zr/compressor.py        | 4 ++--
++ pyproject.toml             | 2 +-
++ tests/test_extra_codecs.py | 2 +-
++ 3 files changed, 4 insertions(+), 4 deletions(-)
++
++diff --git a/py7zr/compressor.py b/py7zr/compressor.py
++index 0f367fbe..09ed8383 100644
++--- a/py7zr/compressor.py
+++++ b/py7zr/compressor.py
++@@ -33,8 +33,8 @@
++ import bcj
++ import inflate64
++ import pyppmd
++-from Cryptodome.Cipher import AES
++-from Cryptodome.Random import get_random_bytes
+++from Crypto.Cipher import AES
+++from Crypto.Random import get_random_bytes
++ 
++ from py7zr.exceptions import PasswordRequired, UnsupportedCompressionMethodError
++ from py7zr.helpers import calculate_crc32, calculate_key
++diff --git a/pyproject.toml b/pyproject.toml
++index 01ee2281..3b749655 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -27,7 +27,7 @@ classifiers = [
++ ]
++ dependencies = [
++       "texttable",
++-      "pycryptodomex>=3.20.0",
+++      "pycryptodome>=3.20.0",
++       'brotli>=1.2.0;platform_python_implementation=="CPython"',
++       'brotlicffi>=1.2.0.0;platform_python_implementation=="PyPy"',
++       'psutil;sys_platform!="cygwin"',
++diff --git a/tests/test_extra_codecs.py b/tests/test_extra_codecs.py
++index 6138b4eb..66b5ffab 100644
++--- a/tests/test_extra_codecs.py
+++++ b/tests/test_extra_codecs.py
++@@ -7,7 +7,7 @@
++ import zlib
++ 
++ import pytest
++-from Cryptodome.Cipher import AES
+++from Crypto.Cipher import AES
++ 
++ import py7zr
++ import py7zr.compressor
+diff --git a/meta-python/recipes-devtools/python/python3-py7zr_1.1.4.bb b/meta-python/recipes-devtools/python/python3-py7zr_1.1.4.bb
+index 102d4964eb..3d763a0a7d 100644
+--- a/meta-python/recipes-devtools/python/python3-py7zr_1.1.4.bb
++++ b/meta-python/recipes-devtools/python/python3-py7zr_1.1.4.bb
+@@ -4,7 +4,9 @@ LICENSE = "LGPL-2.1-or-later"
+ SECTION = "devel/python"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=4fbd65380cdd255951079008b364516c"
+ 
+-SRC_URI = "git://github.com/miurahr/py7zr.git;branch=master;protocol=https"
++SRC_URI = "git://github.com/miurahr/py7zr.git;branch=master;protocol=https \
++           file://0001-chore-replace-pycryptodomex-with-pycryptodome.patch \
++           "
+ SRCREV = "c717d21171bdc66b6370040dc95a6ce9036f4d40"
+ 
+ CVE_PRODUCT = "py7zr"
+@@ -19,7 +21,7 @@ DEPENDS += "\
+ "
+ 
+ RDEPENDS:${PN} += "\
+-    python3-pycryptodomex \
++    python3-pycryptodome \
+     python3-multivolumefile \
+     python3-pybcj \
+     python3-inflate64 \
