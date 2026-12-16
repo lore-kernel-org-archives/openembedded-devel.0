@@ -1,238 +1,106 @@
-Received: from mta-64-228.siemens.flowmailer.net (mta-64-228.siemens.flowmailer.net [185.136.64.228])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3282.1797446689373297998
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8612.1797461824161361217
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 16 Dec 2026 10:44:49 -0800
+ Wed, 16 Dec 2026 14:57:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=peter.tatrai.ext@siemens.com header.s=fm2 header.b=IXfaQ81o;
- spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.64.228, mailfrom: fm-1328017-202612161844462872f4efd500020752-3cmtnc@rts-flowmailer.siemens.com)
-Received: by mta-64-228.siemens.flowmailer.net with ESMTPSA id 202612161844462872f4efd500020752
-        for <openembedded-devel@lists.openembedded.org>;
-        Wed, 16 Dec 2026 19:44:46 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
- d=siemens.com; i=peter.tatrai.ext@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=DAvg/OyaSiy298+MjKJYIFyRUAKENB0oxNA5FCB7ZD0=;
- b=IXfaQ81oKEshI1Avz4Rp2zyjczK7mAG4J3Cjtv2BHZ+smWmHAV72saHXorB0SQLufy+66U
- jqoFpwvy46pvv/m/+bGlQsh+FRRLtr4JWl2qsSsusUfAK77adPFlEt/1usXTWJXbNxHA3urL
- zowS6EQE30w7SRhBooyOVfRgghfLwBteoZuGoUKypLg5ilkxb4/OOz2wLHfL11u7SBwm86ba
- D8yze1b0sktXlAsUt1UU9rozkWPbjG/YNhOHaj7JHTagPxOsQ2KXUO1csd+S1izRS5RZiGdm
- qryAS2C00wbkRhkkew2hwB2DctsQ6qdBlOSdLFm3YN71XJ4Y8ud0Dovg==;
-From: "P. Tatrai" <peter.tatrai.ext@siemens.com>
-To: openembedded-devel@lists.openembedded.org
-Cc: Peter Tatrai <peter.tatrai.ext@siemens.com>
-Subject: [meta-networking][wrynose][PATCH] dnsmasq: fix CVE-2026-149676
-Date: Wed, 16 Dec 2026 19:43:39 +0100
-Message-Id: <20261216184339.1169110-3-peter.tatrai.ext@siemens.com>
+ dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=D3x0+HfY;
+ spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: mfe@pengutronix.de)
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::109])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id C61BF200210;
+	Wed, 16 Dec 2026 23:56:57 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797461817;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qMbwHRlGsqYhOfSLLS42ay2og3ItI8TsjGtPq9L3YLA=;
+	b=D3x0+HfYhy3KRTPa4EvOyP4+YclXfjPiMVxAcPutymBGpic0ThLvA5Oll9t0o6Kfkup554
+	k9cvJOTYtDY40wtPV/N7tpGqp2qrvXzHu1N9bkxLmalh+v3gC1CRvqGOZUh8WeMOow5Ci2
+	Oe1uigMx3GsyZR2txniJyPsb+dJKMdBiZbwjVBUeO9Ny2lc8SJrVMQ9NuCXvYAY6d+aZ4k
+	KsC1c+cCog3tpvy54abdGHJpmJ9P1X91aaIKC4ARr+R89FGmlAftNy+HwTTfE71pVPrlxM
+	RNsa/wChESfnmmVkmBdy7bAKyfmg7k+UMOivmilGuc3dsDf1vYgLCk17hpPVTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797461817;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qMbwHRlGsqYhOfSLLS42ay2og3ItI8TsjGtPq9L3YLA=;
+	b=eVsLHp92DG+KbGO4KDhIMg29reDfFCfH4rpfBn6/QbKCt2ibJhphW3mfZsnNwghKAFgn45
+	UlwVA0ijMucjkblBZImFFVKDvsc8V3ac/tTtIElDimsHC9nJiKg1eeAZHKLorWza4vc9lj
+	z7VxtuaS3K0u4sMA7b2Bw3eg3uXIEfhkdmg5bEZA2la/hbhefzm5rbyejhC5FHkgfXaFIM
+	KQqmrsOruK53uEj5vK3iSNUik/OnRBhNkfeMed4KkvlBGzL/TjmQJ1zDDVLI2qd4i0jkSv
+	uyO7rnefHxmSPRwVkmy8pt27P0H+f0xP505PWatGt6jWqfGNqJRZHeAmAGnAog==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=mfe@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797461817; a=rsa-sha256;
+	cv=none;
+	b=Hpd611eFZpMPqznVhtO4f5ALEB3fZUdkYccCyv/r8KMgaWyQxzbCMnghBpVPhqp/cOMGyA
+	9sVEJfB3pKv07u6A7fvFJeKkQIbWKf63dEb/ElN/6zBwgeyBedoNBBRyC3w2G79Kh/dsVx
+	9kJNrbsMTQtAv+U5HOLlm35rf18nANM9tkRm6a1f1sO4loBCGLMX7ekkzUGW6XdYnR1NMP
+	YMV86KFTFyxx+xHA1S38tHh2jQuVr3rB1uIlV7nnAWVloRicu0sszkBqe2G/H5bbbADHUT
+	k7EdolA37FpE9iahkKVtjHAxGlK+hPHBDvplRuTV/aessSNdPGOG9uPm79FaTQ==
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1064)
+	id 9F4CA1BFA49; Wed, 16 Dec 2026 23:56:57 +0100 (CET)
+Date: Wed, 16 Dec 2026 23:56:57 +0100
+From: Marco Felsch <m.felsch@pengutronix.de>
+To: Khem Raj <raj.khem@gmail.com>
+Cc: openembedded-devel@lists.openembedded.org
+Subject: Re: [PATCH 4/4] rsinit: add support for different build types
+Message-ID: <lfsro2wdxh7dvo2rmkqddcausrjhcnbi56oyml37czn2spamvu@pea3fibnehcw>
+References: <20261216-mfe-rsinit-v1-0-08d9b28d87ae@pengutronix.de>
+ <20261216-mfe-rsinit-v1-4-08d9b28d87ae@pengutronix.de>
+ <20261216173151.1907437-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-1328017:519-21489:flowmailer
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216173151.1907437-1-khem.raj@oss.qualcomm.com>
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 16 Dec 2026 18:44:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134526
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 16 Dec 2026 22:57:11 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134527
 
-From: Peter Tatrai <peter.tatrai.ext@siemens.com>
+Hi Khem,
 
-Backport the upstream fix for a SIGALRM race that can interleave
-messages on the TCP child-to-parent pipe, causing memory corruption
-or cache poisoning during DNSSEC validation.
+On 26-12-16 09:31, Khem Raj wrote:
+> Hi Marco,
+> 
+> This depends on 3/4, so it is on hold along with it. A few things I
+> noticed while looking at it:
+> 
+> The commit message calls the second type "minimal", but the code and
+> the RSINIT_BUILD check use "small".
 
-Upstream fix:
-https://thekelleys.org.uk/gitweb-noai/?p=dnsmasq.git;a=commit;h=295d5467055ecdbad118748fde788c13d2966887
+You're right, I've changed the naming and forgot to update the commit
+message. Sorry.
 
-CVE reference:
-https://security-tracker.debian.org/tracker/CVE-2026-149676
+> For "tiny" on a glibc build, the anonymous python clears DEPENDS and
+> deletes do_configure and do_compile, but ptest-cargo still adds
+> do_compile_ptest_cargo and do_install_ptest_cargo. With ptest in
+> DISTRO_FEATURES, cargo would then run without a toolchain. Did you try
+> that combination?
 
-Signed-off-by: Peter Tatrai <peter.tatrai.ext@siemens.com>
----
- .../recipes-support/dnsmasq/dnsmasq_2.93.bb   |   1 +
- .../dnsmasq/files/CVE-2026-149676.patch       | 164 ++++++++++++++++++
- 2 files changed, 165 insertions(+)
- create mode 100644 meta-networking/recipes-support/dnsmasq/files/CVE-2026-149676.patch
+Unfortunately I've only tested the "default" config. Will try the other
+two configs as well.
 
-diff --git a/meta-networking/recipes-support/dnsmasq/dnsmasq_2.93.bb b/meta-networking/recipes-support/dnsmasq/dnsmasq_2.93.bb
-index a01507de..336aa32f 100644
---- a/meta-networking/recipes-support/dnsmasq/dnsmasq_2.93.bb
-+++ b/meta-networking/recipes-support/dnsmasq/dnsmasq_2.93.bb
-@@ -15,6 +15,7 @@ SRC_URI = "http://www.thekelleys.org.uk/dnsmasq/${@['archive/', ''][float(d.getV
-            file://dnsmasq-resolvconf.service \
-            file://dnsmasq-noresolvconf.service \
-            file://dnsmasq-resolved.conf \
-+           file://CVE-2026-149676.patch \
- "
- SRC_URI[sha256sum] = "cc967771abdafeb43d10db18932d6b59fd4bed2c69c22acf8cb96aff6920d55f"
- 
-diff --git a/meta-networking/recipes-support/dnsmasq/files/CVE-2026-149676.patch b/meta-networking/recipes-support/dnsmasq/files/CVE-2026-149676.patch
-new file mode 100644
-index 00000000..bd27d5fe
---- /dev/null
-+++ b/meta-networking/recipes-support/dnsmasq/files/CVE-2026-149676.patch
-@@ -0,0 +1,164 @@
-+From 295d5467055ecdbad118748fde788c13d2966887 Mon Sep 17 00:00:00 2001
-+From: Simon Kelley <simon@thekelleys.org.uk>
-+Date: Mon, 23 Nov 2026 16:29:17 +0000
-+Subject: [PATCH] Fix race in TCP-process to parent pipe.
-+
-+The pipe from a TCP handler process to the main dnsmasq process
-+is used to return information back to the main process, normally
-+RRsets for caching, but other messages too. This all normally happens
-+synchronously, but there's one situation where this is not true.
-+
-+If the TCP handler process last for too long, it is reaped by ALARM
-+signal, and if the TCP handler process is working on DNSSEC
-+validation which started in UDP mode, but got promoted to TCP,
-+then a report of that fact gets sent to the main process so that
-+the blocked UDP query can be released to fail. By it's nature this
-+happens asynchronously and if the alarm signal interrupts whilst
-+another message is being send down the pipe, the two messages get
-+interleaved and garbage results. If this happens by accident
-+the usual result to a crash, but it could be manipulated by an
-+attacker to poison the cache or overwrite random memory.
-+
-+The fix is to block the alarm signals whilst other processes
-+are sending messages down the pipe.
-+
-+Thanks to Daniel Wade for finding and analysing this problem.
-+
-+CVE: CVE-2026-149676
-+Upstream-Status: Backport [https://thekelleys.org.uk/gitweb-noai/?p=dnsmasq.git;a=commit;h=295d5467055ecdbad118748fde788c13d2966887]
-+Signed-off-by: Peter Tatrai <peter.tatrai.ext@siemens.com>
-+---
-+ src/cache.c   |  2 ++
-+ src/dnsmasq.c | 23 +++++++++++++++++++++--
-+ src/dnsmasq.h |  1 +
-+ src/rfc1035.c | 12 ++++++++++--
-+ 4 files changed, 34 insertions(+), 4 deletions(-)
-+
-+diff --git a/src/cache.c b/src/cache.c
-+index 6bcb1b2..ad243de 100644
-+--- a/src/cache.c
-++++ b/src/cache.c
-+@@ -872,6 +872,7 @@ void cache_end_insert(void)
-+   if (daemon->pipe_to_parent != -1)
-+     {
-+       unsigned char op = PIPE_OP_INSERT;
-++      pipe_hold_alarm(1);
-+       read_write(daemon->pipe_to_parent, &op, sizeof(op), RW_WRITE);
-+     }
-+ 
-+@@ -935,6 +936,7 @@ void cache_end_insert(void)
-+     {
-+       ssize_t m = -1;
-+       read_write(daemon->pipe_to_parent, (unsigned char *)&m, sizeof(m), RW_WRITE);
-++      pipe_hold_alarm(0);
-+     }
-+ }
-+ 
-+diff --git a/src/dnsmasq.c b/src/dnsmasq.c
-+index 2023cfb..1fa4ea1 100644
-+--- a/src/dnsmasq.c
-++++ b/src/dnsmasq.c
-+@@ -1368,7 +1368,7 @@ static void sig_handler(int sig)
-+ 	  else
-+ 	    {
-+ 	      /* udp_to_tcp transfer.
-+-		 If daemon->header_to_tcp is NULL the waiting is over and
-++		 If daemon->header_to_tcp is NULL we're in debug mode and
-+ 		 we can let things take their course, otherwise, send a failure
-+ 		 return down the pipe to unblock the UDP transaction and kill
-+ 		 the process. */
-+@@ -1437,6 +1437,17 @@ void send_alarm(time_t event, time_t now)
-+     }
-+ }
-+ 
-++
-++/* Don't let the alarm handler interleave messages on the parent pipe. */
-++void pipe_hold_alarm(int hold)
-++{
-++  sigset_t set;
-++
-++  sigemptyset(&set);
-++  sigaddset(&set, SIGALRM);
-++  sigprocmask(hold ? SIG_BLOCK : SIG_UNBLOCK, &set, NULL);
-++}
-++
-+ void queue_event(int event)
-+ {
-+   send_event(pipewrite, event, 0, NULL);
-+@@ -2252,7 +2263,9 @@ static void do_tcp_connection(struct listener *listener, time_t now, int slot)
-+   if (!option_bool(OPT_DEBUG))
-+     {
-+ #ifdef HAVE_DNSSEC
-++       pipe_hold_alarm(1);
-+        cache_update_hwm(); /* Sneak out possibly updated crypto HWM values. */
-++       pipe_hold_alarm(0);
-+ #endif
-+ 
-+       close(daemon->pipe_to_parent);
-+@@ -2387,6 +2400,8 @@ int swap_to_tcp(struct frec *forward, time_t now, int status, struct dns_header
-+      {
-+        unsigned char op = PIPE_OP_RESULT;
-+ 
-++       pipe_hold_alarm(1); /* Released below, once the pipe is closed. */
-++
-+        /* tell our parent we're done, and what the result was then exit. */
-+        read_write(daemon->pipe_to_parent, &op, sizeof(op), RW_WRITE);
-+        read_write(daemon->pipe_to_parent, (unsigned char *)&status, sizeof(status), RW_WRITE);
-+@@ -2402,7 +2417,11 @@ int swap_to_tcp(struct frec *forward, time_t now, int status, struct dns_header
-+        cache_update_hwm(); /* Sneak out possibly updated crypto HWM values. */
-+               
-+        close(daemon->pipe_to_parent);
-+-       
-++       /* Nothing more goes up the pipe. Let the alarm in again, so a log
-++	  socket that never drains can't hold us in flush_log() for ever.
-++	  With forward_to_tcp clear, the handler just exits. */
-++       daemon->forward_to_tcp = NULL;
-++       pipe_hold_alarm(0);
-+        flush_log();
-+        _exit(0);
-+      }
-+diff --git a/src/dnsmasq.h b/src/dnsmasq.h
-+index 5a1527a..967f315 100644
-+--- a/src/dnsmasq.h
-++++ b/src/dnsmasq.h
-+@@ -1384,6 +1384,7 @@ void cache_end_insert(void);
-+ void cache_start_insert(void);
-+ unsigned int cache_remove_uid(const unsigned int uid);
-+ int cache_recv_insert(time_t now, int fd);
-++void pipe_hold_alarm(int hold);
-+ #ifdef HAVE_DNSSEC
-+ void cache_update_hwm(void);
-+ #endif
-+diff --git a/src/rfc1035.c b/src/rfc1035.c
-+index d697896..015add1 100644
-+--- a/src/rfc1035.c
-++++ b/src/rfc1035.c
-+@@ -1007,7 +1007,11 @@ int extract_addresses(struct dns_header *header, size_t qlen, char *name, time_t
-+ 		      if (ipsets)
-+ 			{
-+ 			  if (daemon->pipe_to_parent != -1)
-+-			    cache_send_ipset(PIPE_OP_IPSET, ipsets, flags, &addr);
-++			    {
-++			      pipe_hold_alarm(1);
-++			      cache_send_ipset(PIPE_OP_IPSET, ipsets, flags, &addr);
-++			      pipe_hold_alarm(0);
-++			    }
-+ 			  else
-+ 			    for (ipsets_cur = ipsets->sets; *ipsets_cur; ipsets_cur++)
-+ 			      if (add_to_ipset(*ipsets_cur, &addr, flags, 0) == 0)
-+@@ -1018,7 +1022,11 @@ int extract_addresses(struct dns_header *header, size_t qlen, char *name, time_t
-+ 		      if (nftsets)
-+ 			{
-+ 			  if (daemon->pipe_to_parent != -1)
-+-			    cache_send_ipset(PIPE_OP_NFTSET, nftsets, flags, &addr);
-++			    {
-++			      pipe_hold_alarm(1);
-++			      cache_send_ipset(PIPE_OP_NFTSET, nftsets, flags, &addr);
-++			      pipe_hold_alarm(0);
-++			    }
-+ 			  else
-+ 			    for (nftsets_cur = nftsets->sets; *nftsets_cur; nftsets_cur++)
-+ 			      if (add_to_nftset(*nftsets_cur, &addr, flags, 0) == 0)
-+-- 
-+2.39.5
-+
--- 
-2.39.5
+> The /init taken from the musl multiconfig's deploy directory is read
+> directly in do_install. I am not sure a change there reaches this
+> task's signature, so sstate could hand back a stale binary.
 
+Sorry I'm not so familiar with the sstate signatures. What shall I test?
+
+> Were small and tiny build-tested in both libc setups?
+
+Yes, I've tested both small and tiny. With [1] applied I can produce
+static builds for glibc (small) and musl (tiny) builds, else static
+builds are only available with tiny and glibc small builds are still
+dynamically linked.
+
+Regards,
+  Marco
+
+[1] https://lore.kernel.org/openembedded-core/20261209-mfe-rust-static-glibc-v2-0-d5883b78d52b@pengutronix.de/
+
+> 
+> Thanks,
+> -Khem
