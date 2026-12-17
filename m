@@ -1,98 +1,57 @@
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.604.1797525482460353670
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.930.1797526181597231648
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 17 Dec 2026 08:38:02 -0800
+ Thu, 17 Dec 2026 08:49:41 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=gGFZStii;
- spf=pass (domain: gmail.com, ip: 209.85.128.180, mailfrom: schonm@gmail.com)
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b7d6fd7eb6so8696777b3.0
-        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 08:38:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797525481; x=1798130281; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M+FLtYl3h8vMhLV/wMn/3XPiYk7JXx5YVz10oxBmcuk=;
-        b=gGFZStiioaaRACPHQ6RrZQ7Q87e7uclONXBvBtCCvnQO/8XLj8o8QMWn0KE4Gj9qfP
-         9AtdA5RZSeV3EdvkbMAWdBvChuVsjL3tdoa0V6nwDjrin4PYqSUadnacPPcMvzF3xAv+
-         cXxmgOztZzesRQypLICz2e5ACobz3YptMtoU06T00YphSa3kytb2/FWCieiOPLOqdEX6
-         RnQMnkVolpigK6dAFqmg0tTBJDKob1028H8yin/iWUUmDi75icivtcgI4+1nR9Hewu2Q
-         bbDh4BnDOOIvEjxwDetchi+EvLBpO23a4N1g0JdZ4j4AJhlJonluNKik34z8cFeEXZrW
-         HFOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797525481; x=1798130281;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M+FLtYl3h8vMhLV/wMn/3XPiYk7JXx5YVz10oxBmcuk=;
-        b=LV4Fw85S0PFqZIlZW4m8ZqwmoDjGhRN2tBHYXfElbY7O7dw66XuutwxQugyYdX/Uqr
-         6tIWLc2N/oXve9NtbwocoRQa2TVQ2VvR4MdhbnBK0jNQrfcKl6GL0eql4WYLgHQvLjGb
-         DaHUmIvKCn1UlSkbEaacn9t4qm8ZmeDqfEhQFIFXnb3wXHthYLLKFjeEjyemV8H4Fco1
-         ILzuNNEYifiGcdLJyVpggqHwKet3Y/Sm0FY+rKnKIwG5ulvUSsiYIIYJI3IqImn5LrtO
-         mPThadWvXAb4uPYffon0HjIXa0c0QqnAk84mx4J4eG6w901E/l8ieohkVjEZe9kWpAX9
-         W+mQ==
-X-Gm-Message-State: AB4q+uERHLr6a6ieKYSI6CFao8LM/IprNc90mqfTa3OB2ooDwZVdgecm
-	kmEmWXNvqBMKsO6CRcPl3CNWIkkHKHYQtzDeWUYFUnhQFKlfgmlH5FAtDBCmLFKo
-X-Gm-Gg: AZFdTZe2tbLaYaaPp2tYo/ZfF+W0VkyuPwbJL7V53/NuJmUpcFyZ8GHdqSsykNdYk0B
-	DA2TOqxhKRbGFhkEcPZKWgWw8Nrh4OrPEKjxxQsviyg4KvtTKaxzrzof0tjmJuohOqfHa9g7fDz
-	Fd6x2a6aydkETuW2CE5livd8VW1GFWmHmUkuXYWRt+G7cebw49vnFss+SoHhueP7vgEcoY5JokK
-	SNOEqmBderbe9AvnFyHfcfoBvs6MeKBdw+G9v0k6B8B15Yp9vgjvg7PnwFDfT+5bop53Uu/sRQC
-	KFWmVhHY3hCwyU5Uwdf/ZxJfQw+XDJmUfD/tkEsI32TSlFDUO1YXZfESCKq9Xo6CUszvfb9RNA5
-	xOvSkTFbUaFq3WhWxvJcBqTQ2hreRba06FiCIXVlkPAwylwhTK9Q/muZiU3zY/vcwzVls1LQVPh
-	yoCIIbf1wfRuUUjCVx9W6QpgxkmXsdOKwuKhOx/NbFd/roxiUY7rGMdMyIdk7d/affKoROjnPvE
-	WTYRCYOR/IFT2KerUGCBqBv+bbvak+fhB3BZe2nWF4mPT7YNh8lQxu3vTUfx9k/HYuJXXS7rX1i
-	mwoZxFyFBrmfroXmt8n4/IR5IrpUzZrPtYhWkp3b5uoVuwQ0zgk8NIt6u81oY+SOpL/u+wlgutG
-	GH0MhMByhSEfaR8TfI3k6d98zzgsrNX8nZe87vx/5bmbkRjPEAcqsxuL9F77bRu62loFFGYw=
-X-Received: by 2002:a05:690e:474f:b0:680:b70d:3535 with SMTP id 956f58d0204a3-680bd5adbebmr737057d50.51.1797525481340;
-        Thu, 17 Dec 2026 08:38:01 -0800 (PST)
-Return-Path: <schonm@gmail.com>
-Received: from localhost.localdomain ([67.7.74.75])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680ca77aa91sm106417d50.3.2026.12.17.08.38.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:38:00 -0800 (PST)
-From: Jason Schonberg <schonm@gmail.com>
+ dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=bkBq2Wnk;
+ spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: ross.burton@arm.com)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 47CB1143D
+	for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 08:49:38 -0800 (PST)
+Received: from cesw-amp-gbt-1s-m12830-04.lab.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 94D4E3F628
+	for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 08:49:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797526180; bh=kvl7SIPnsAvw/YmMpMWjkPjc5qtacMQvh9pFqaJlue8=;
+	h=From:To:Subject:Date:From;
+	b=bkBq2WnkTUORxXrzBYejX6mGhbD2K8Svr2JYYxrfXajAhu54Ai/XZ+NbMEJ7uMb0p
+	 fJvaJ445Gv1nNHlV3O3AETgM18UxcZXgfEUyEm0ICCdcchaI/s+Vwh80ZRPtFnZmbz
+	 zxCmfCwlbel0L08ZifZGnFGdD5Zyik6S6FM90BfY=
+From: Ross Burton <ross.burton@arm.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Jason Schonberg <schonm@gmail.com>
-Subject: [meta-oe][PATCH] php: upgrade 8.6.0 -> 8.6.1
-Date: Thu, 17 Dec 2026 11:37:52 -0500
-Message-ID: <20261217163752.2437432-1-schonm@gmail.com>
+Subject: [PATCH] audit: add linux_audit_project to CPE
+Date: Thu, 17 Dec 2026 16:49:39 +0000
+Message-ID: <20261217164939.1846946-1-ross.burton@arm.com>
 X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ARM-No-Footer: NoDisclaimer
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 16:38:05 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134621
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 16:49:45 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134622
 Content-Type: text/plain; charset="utf-8"
 
-This is a security release.
+There are historical CVEs (e.g [1]) which use linux_audit as the CPE,
+so add that too.
 
-CVE-2026-151113 CVE-2026-150630 CVE-2024-8928 CVE-2026-150739 CVE-2026-150387 CVE-2026-151070
-CVE-2026-151083 CVE-2026-151112 CVE-2026-150728 CVE-2026-151055 CVE-2026-151056 CVE-2026-128988
-CVE-2026-150185 CVE-2026-150690 CVE-2026-150691
+[1] https://nvd.nist.gov/vuln/detail/CVE-2015-5186
 
-Changelog: https://www.php.net/ChangeLog-8.php#8.6.1
-
-Signed-off-by: Jason Schonberg <schonm@gmail.com>
+Signed-off-by: Ross Burton <ross.burton@arm.com>
 ---
- meta-oe/recipes-devtools/php/{php_8.6.0.bb => php_8.6.1.bb} | 2 +-
+ meta-oe/recipes-security/audit/audit_4.2.2.bb | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-devtools/php/{php_8.6.0.bb => php_8.6.1.bb} (99%)
 
-diff --git a/meta-oe/recipes-devtools/php/php_8.6.0.bb b/meta-oe/recipes-devtools/php/php_8.6.1.bb
-similarity index 99%
-rename from meta-oe/recipes-devtools/php/php_8.6.0.bb
-rename to meta-oe/recipes-devtools/php/php_8.6.1.bb
-index 4c0cc80706..30e5295c40 100644
---- a/meta-oe/recipes-devtools/php/php_8.6.0.bb
-+++ b/meta-oe/recipes-devtools/php/php_8.6.1.bb
-@@ -32,7 +32,7 @@ UPSTREAM_CHECK_REGEX = "releases/tag/php-(?P<pver>\d+(\.\d+)+)"
- 
- S = "${UNPACKDIR}/php-${PV}"
- 
--SRC_URI[sha256sum] = "9e233e38999a89f351a33ae6a7276d1caf5addcba11e09e3bbe3a8d25f411ff1"
-+SRC_URI[sha256sum] = "852d0ef985a1aec95c89c68be9c1a09f7c0d1f87f1305984c0441d3a098b2808"
- 
- CVE_PRODUCT = "php:php php_group:php"
- 
--- 
+diff --git a/meta-oe/recipes-security/audit/audit_4.2.2.bb b/meta-oe/reci=
+pes-security/audit/audit_4.2.2.bb
+index c7bf65ddd5..d31fe45d17 100644
+--- a/meta-oe/recipes-security/audit/audit_4.2.2.bb
++++ b/meta-oe/recipes-security/audit/audit_4.2.2.bb
+@@ -104,4 +104,4 @@ do_install:append() {
+     install -d -m 0700 ${D}${localstatedir}/spool/audit
+ }
+=20
+-CVE_PRODUCT =3D "linux:audit"
++CVE_PRODUCT =3D "linux:audit linux_audit_project:linux_audit"
+--=20
 2.43.0
 
