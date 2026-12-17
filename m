@@ -1,65 +1,65 @@
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.17960.1797503781922068664
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.17777.1797503783045379475
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 17 Dec 2026 02:36:21 -0800
+ Thu, 17 Dec 2026 02:36:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=e4m8QCVN;
- spf=pass (domain: gmail.com, ip: 74.125.82.181, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-386bd881d39so1193204eec.1
-        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:36:21 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=U35oHnS2;
+ spf=pass (domain: gmail.com, ip: 74.125.82.180, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-389abda70cbso786575eec.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:36:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797503781; x=1798108581; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797503782; x=1798108582; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2vG7uOqGh/nbeC6Ia4BDD35pHqPW0g0EPQ6Llrq8eGA=;
-        b=e4m8QCVNlT1IqZycjftQttJtJ2QmlMIvUTNo+TilsqjjoOaohQA2geD/xlPiyiWzIY
-         hPHaocSigvsogb66jhC6slaWc53FVEUcIKE4+k4M6hYfPx2zjFHufnCGsJrGJK/lKdsf
-         IBLstBHUG1QSmTnCU/H6fXF0bBuIc4m5axlVD0Dz9oJEw57vI8F6CDQFuSXMJea8O51Z
-         aYXPi9mXCJOiKjRjaGS3Km7g6htv3YHhNsq7jD3F7RyQRR0Xz9hA0JbLqdNEb2ARbkdf
-         a/SVcdhhmWnyNR1T+t6VZagFjCBq4Qg9aVBJK1q4R03aMW1bVCLO3+NwVDYfjwSqOyuj
-         rJrg==
+        bh=C3Alwua/mvZUSEb2LbjYB2oV+A9kLR3JgOkwiXG7bDc=;
+        b=U35oHnS2xrB76S07hMedbFlO2PLZKe+hSh/A56yWRpDQ5KxpkFKYMQzK/nNS3xocMJ
+         o5J55/r4SDEg5bGeiOBGdKUnK7B3cSlyj2H6X853tZfkpAYiayxatgrUz7RfzTc6t21z
+         6znFXuAvsb91zKJQ3hvZ7ZfWtLNdV39NqcCIcLsGOuE1q6Jo/8WNCnGrshF0r2lfB30T
+         DjKL8f3e9kPWPBRJaxsUqXzwGxyikVK60jXL/oPAhvGVBH2ixUVIpD+P64uwGdM4a6Xu
+         +HTLOBZixLWwIktNkyPM1udmfEE5/f4w4q9SAw2q5wd1uf1MVoiGr1Xdvsdi1gzLWftA
+         Q50A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503781; x=1798108581;
+        d=1e100.net; s=20260707; t=1797503782; x=1798108582;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2vG7uOqGh/nbeC6Ia4BDD35pHqPW0g0EPQ6Llrq8eGA=;
-        b=qNcuca/nSaompPn6S3xLjRQYwZ4mqe64gsOALtJ8Eq1cCjFIXT+xwyXVwesrdiZQ0X
-         ngtEYM28cbDUUofCjgm7iHiIxdXRHDBCTopreKUfFsg4VdfS7k8jUxCIZl5aDLhYWD5Q
-         LC2vZd8SvHH/ZuHPiYmZoaXEL+ZSRsHGhn1wjLNXlu7tt6MKnAAqkU49vndYPoGqHCeF
-         MnQ1L6Sq9BBgzg7F9DVHBPIBIcx21CIIHWvF5gCR8/pYOEPcnjwu66Dp570fYXgBWTQr
-         B55hnTkd0TOjp+kUJfGJZABRxDIbwgn2TBZpv/UnbWZgQLrNhJ47Zh7Yuhqz+2Pwa48F
-         1FyA==
-X-Gm-Message-State: AB4q+uFwf33bPEnXOu7IKpYU39/zZcKMx+I5dSBMAKZqQ/+3dG75FOR7
-	SYVEtZ1eWjH73nC0pytZedG7u0rHTSL7IHJNxohkSU7ShJm/2+7YYvQjHItlMm+sN/o=
-X-Gm-Gg: AZFdTZeIKxB1JxsZ2me/X4rq14fdjL3KUBxWPJqv8MBlyXnhnUPmkPnRcIhFeGwU4FF
-	T2klERffeTyXpV3o4nHvYPouUEDey/RoHyE3+9n/UyajtGsY/IsPq/A101rQlGLUri12NcvoA97
-	H1WWUBjIE6aGcr2qG/QysjOvsi4yhTM3f4PD7MQJRgs0QENzVeueC2u8xLjTK2owcCb36rw2WSf
-	XxzlWN9B4+jTHCMjbg5p2PujE63pSx9JQoiUNm/96mPmBT85W/rhOehAwhGtCCsuvY+mxWnG5hI
-	aEAejkGnEnYnxesHlU9G4UZAWEgem6iOuiv1qJvEvmDaXK97aqgRXD9bSeYz4v1Y7nku+ySU4+v
-	YkFPpFgZoVcYNPbe5Z4Y0IzFBXYWC178mBlkv4pvjR9NoayK57fM+Uyq952+eVMYbdE8CqH5OGq
-	+HjimjZkFSU4DKGrdbF+uXbug+rSSqjvs98ucDaRp5GDCG8EQVORrArBwl1BaxBs313ZK1W/w4p
-	qDQtKUWrwGhWBVsOsnZs/k1QEOJl5ETXDwxWEhx5R3dBAt3vPDI6gFvPCYsWOIwfqbyWpSSK0p9
-	0Edi7ysqtgL5tIqS4sQYIA6v6saQ9frFX+v99kI3kMSHR/BLnqJP3i1rtUC0DfxtgOXsmpL8tlz
-	vLMuM4VG1RPqhkiDXW2hTa6WP7OQ3cmhVH9ABExHoCIv3Skf1bYOrfYN9wkjxuXI9Qt/enwL7Cw
-	+FJXPT7kjaf61MNWzzxt7Mfubs/Sf4mH50OnGTC4d2gKkqeEPbb5m1zdUROiqb1W6yrGo3FymNJ
-	obo88BTDb6hBorM8acQ1e/VLBWl9ERYngNXeZw3YxskwHBWuZSp+cZeI2bUvI4NAMd4nosXlBK7
-	Mj0n8vgE4y4lYRCXnJ1dDQT5mQ==
-X-Received: by 2002:a05:7301:5f89:b0:389:ef53:aa29 with SMTP id 5a478bee46e88-38a72614622mr1879944eec.22.1797503781222;
-        Thu, 17 Dec 2026 02:36:21 -0800 (PST)
+        bh=C3Alwua/mvZUSEb2LbjYB2oV+A9kLR3JgOkwiXG7bDc=;
+        b=t4oB/11PYKFQXnGGZc2l1jmZygdEnUyMmLO/EugBwB8jd2p1iPRpjXzNzPpV5tbjZA
+         Zp/l9LxeO5wByjpdOm0ozrLU+yIMkwZDEx5TM7Fp/baegy/q4ZTs0fwfCgTgNxGr68Y4
+         vilb0dweFwbaLyTGkKbJXxIyZjSul2uuWws7KEuXyO6rxr3UHJ9AhRS8i+fKlBs7njSv
+         VFxw0ZjGPVHSD0dFkhbq72wSi/3liL/lkcj+36OsVTee1rsPs1x7oPctKFMq8bdhqKMs
+         DHNPEv2PQ8b3SPCHfr097ZHYnGiMZcTFvaFWFrDZL/WyS5B9JlyG6+D3O+ULuNSWSMD5
+         q0og==
+X-Gm-Message-State: AB4q+uGc3HMfOe7cc8PrngvwYwe+Dvw94HM2BospW2xdh1RkrBZic3On
+	890XJMSugA1xOUogCmyxrmF6VZGayTzUfx2zajmP19EhW0ESBoCH2cMOPvRp3GzEZ4Y=
+X-Gm-Gg: AZFdTZdBSgoEyxB223Q8HPBz/SR8Sy9H0GLkvSQbCKmS97OlOBs/0friRiQ7p6Z/U1s
+	VtBvr3sO2+fp47mB8/7ztlLxbXYB17bjI8Uguu8cadiMYjfjh3MT8e4psQ3dRo0YBwBTKlNdEuo
+	YRTnJi4xyBmczp1c1jvyUNVpIJwsob/qjpggNJqhTO4AjMCrUMIi1Mk3xA0zQlMP3hvCuCdSyxj
+	j1IedRcAjJ4d/UzZZkFRjWnysqkXP17TwJFg9mI+2z4pJ4xaTJMucse86TyrcoiS0bXlvgm6Sla
+	U8ylXQxSqZXnsxAk7HJg4c7BhWilY9mDb3GJ2mtDd453S9TmA5ATg7PsTMqTVfVZCli+O1p6qqX
+	D7GqtbHR+/7F/m/7AYPjNGv1l/8AZXZDTgYE/HSq9ZLuhP26kpc790U/5ei+agFf4wMSjE16VnD
+	nZRg4ArUszQpHqIhWPbDrsiy98/MuU7E7ijR5fJwKZIY8rdt2wGbojlyYbqfkWzI6aJBqYSlKM8
+	pldKGNv3X2XM58RKg22WkrDPwJwp0csDAXhfeTb74NsokCSlYf/XGSRnohrJ/us6H7PZnJJ1ASq
+	DAq6iJ+JpdLYMy5O5zC6Fd1P3LP+qSZXj17WEZQaUFlBxzjPiPbgq13vFH1FiJLitXy2gChIDwq
+	/ZAb8k3WvD4VYfSy8OfT1zQWQTuqwfaHpjc0UXtVUS8GMhE3xUjLcEeKMt4OP6fDnw+MQlYjQX6
+	ZUROnH24M0KsWDEA1qIw6suhMUsExfdw2ZDgIsAhrujXrTu6NgrKu+PCZVx99HhHqCrR3tPTqIw
+	FSMFxGNcmiyrG2MiweDdphHrzybZB2r14+tDCAZ7QFtiUDFqU+iJ80qhPtons+NF17121tRyROC
+	g5mrPeQtbSXnDSVxCzmu1o/FGg==
+X-Received: by 2002:a05:7300:1887:b0:387:58bf:9f57 with SMTP id 5a478bee46e88-38a725d1848mr1649608eec.17.1797503782341;
+        Thu, 17 Dec 2026 02:36:22 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm18801033eec.11.2026.12.17.02.36.20
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm18801033eec.11.2026.12.17.02.36.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:36:20 -0800 (PST)
+        Thu, 17 Dec 2026 02:36:21 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 08/30] python3-fastapi: Fix telemetry test teardown with opentelemetry-sdk 1.46
-Date: Thu, 17 Dec 2026 02:35:48 -0800
-Message-ID: <20261217103610.603544-9-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 09/30] python3-asgiref: Backport fix for test_timeout_is_deprecated
+Date: Thu, 17 Dec 2026 02:35:49 -0800
+Message-ID: <20261217103610.603544-10-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217103610.603544-1-khem.raj@oss.qualcomm.com>
 References: <20261217103610.603544-1-khem.raj@oss.qualcomm.com>
@@ -67,122 +67,60 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 10:36:29 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134574
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134575
 Content-Type: text/plain; charset="utf-8"
 
-The ptest exits 1 although the automake summary shows no failures.
-opentelemetry-sdk 1.46 calls shutdown(timeout_millis=...) on each log
-record processor when the LoggerProvider shuts down, and the stub
-processor in tests/test_telemetry/test_websockets.py defines
-shutdown(self) without arguments. Both test_validation_data cases pass,
-then error at fixture teardown with
-
-  TypeError: ...Observe.shutdown() got an unexpected keyword argument 'timeout_millis'
-
-pytest --automake only reports the call phase, so these teardown errors
-show up as PASS while pytest still returns 1.
-
-Let the test stubs accept timeout_millis like the SDK processors do.
+The 3.14.0 release still carries a release-reminder assertion in
+tests/test_timeout.py that the package version is below 3.14, so the
+ptest fails with the released version. Backport the upstream commit that
+bumps the bound to 3.15.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...illis-in-LogRecordProcessor.shutdown.patch | 74 +++++++++++++++++++
- .../python/python3-fastapi_0.168.1.bb         |  4 +-
- 2 files changed, 77 insertions(+), 1 deletion(-)
- create mode 100644 meta-python/recipes-devtools/python/python3-fastapi/0001-tests-Accept-timeout_millis-in-LogRecordProcessor.shutdown.patch
+ ...-Bump-timeout-removal-to-after-v3.15.patch | 23 +++++++++++++++++++
+ .../python/python3-asgiref_3.14.0.bb          |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 meta-python/recipes-devtools/python/python3-asgiref/0001-Bump-timeout-removal-to-after-v3.15.patch
 
-diff --git a/meta-python/recipes-devtools/python/python3-fastapi/0001-tests-Accept-timeout_millis-in-LogRecordProcessor.shutdown.patch b/meta-python/recipes-devtools/python/python3-fastapi/0001-tests-Accept-timeout_millis-in-LogRecordProcessor.shutdown.patch
+diff --git a/meta-python/recipes-devtools/python/python3-asgiref/0001-Bump-timeout-removal-to-after-v3.15.patch b/meta-python/recipes-devtools/python/python3-asgiref/0001-Bump-timeout-removal-to-after-v3.15.patch
 new file mode 100644
-index 0000000000..bd51696695
+index 0000000000..2b28a23518
 --- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-fastapi/0001-tests-Accept-timeout_millis-in-LogRecordProcessor.shutdown.patch
-@@ -0,0 +1,74 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Khem Raj <khem.raj@oss.qualcomm.com>
-+Date: Wed, 16 Dec 2026 01:14:36 -0800
-+Subject: [PATCH] tests: Accept timeout_millis in LogRecordProcessor.shutdown()
-+ stubs
++++ b/meta-python/recipes-devtools/python/python3-asgiref/0001-Bump-timeout-removal-to-after-v3.15.patch
+@@ -0,0 +1,23 @@
++From 7f375898586148cb964d10fc38a1e3c78815c23c Mon Sep 17 00:00:00 2001
++From: Carlton Gibson <carlton.gibson@noumenal.es>
++Date: Wed, 16 Dec 2026 09:18:16 +0100
++Subject: [PATCH] Bump timeout removal to (after) v3.15.
 +
-+opentelemetry-sdk 1.46 makes LoggerProvider.shutdown() pass the
-+remaining deadline to every log record processor as
-+shutdown(timeout_millis=...). The test processors define shutdown(self)
-+without arguments, so the logger provider teardown in the telemetry
-+fixtures raises
++Fixes #631.
 +
-+  TypeError: ...Observe.shutdown() got an unexpected keyword argument 'timeout_millis'
-+
-+and the tests error at teardown. Accept the argument with the same
-+default the SDK uses; older SDKs call shutdown() without arguments,
-+which still works.
-+
-+Upstream-Status: Submitted [https://github.com/fastapi/fastapi/discussions/16960]
++Upstream-Status: Backport [https://github.com/django/asgiref/commit/7f375898586148cb964d10fc38a1e3c78815c23c]
 +Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 +---
-+ tests/test_telemetry/test_data.py                | 2 +-
-+ tests/test_telemetry/test_native_integrations.py | 4 ++--
-+ tests/test_telemetry/test_websockets.py          | 2 +-
-+ 3 files changed, 4 insertions(+), 4 deletions(-)
++ tests/test_timeout.py | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+diff --git a/tests/test_telemetry/test_data.py b/tests/test_telemetry/test_data.py
-+index 4529be71..6c4a7740 100644
-+--- a/tests/test_telemetry/test_data.py
-++++ b/tests/test_telemetry/test_data.py
-+@@ -270,7 +270,7 @@ def test_validation_data_without_tracing(invalid_json, logging):
-+             assert data.body == ("{" if invalid_json else {"amount": "private-input"})
-+             observed.append(record.context)
++diff --git a/tests/test_timeout.py b/tests/test_timeout.py
++index 7ebd8b85..2e0ec8dd 100644
++--- a/tests/test_timeout.py
+++++ b/tests/test_timeout.py
++@@ -18,4 +18,4 @@ async def test_timeout_is_deprecated() -> None:
++     assert cm.expired is False
 + 
-+-        def shutdown(self):
-++        def shutdown(self, timeout_millis=30000):
-+             pass
-+ 
-+         def force_flush(self, timeout_millis=30000):
-+diff --git a/tests/test_telemetry/test_native_integrations.py b/tests/test_telemetry/test_native_integrations.py
-+index e54d0d85..87bf78da 100644
-+--- a/tests/test_telemetry/test_native_integrations.py
-++++ b/tests/test_telemetry/test_native_integrations.py
-+@@ -66,7 +66,7 @@ def test_logfire_native_spans_and_exception_logs():
-+                 error["type"] for error in data.errors
-+             )
-+ 
-+-        def shutdown(self):
-++        def shutdown(self, timeout_millis=30000):
-+             pass
-+ 
-+         def force_flush(self, timeout_millis=30000):
-+@@ -233,7 +233,7 @@ def test_sentry_standard_log_processor(sampled):
-+                     scope.add_event_processor(enrich)
-+                     sentry_sdk.capture_exception(log_record.log_record.exception)
-+ 
-+-        def shutdown(self):
-++        def shutdown(self, timeout_millis=30000):
-+             pass
-+ 
-+         def force_flush(self, timeout_millis=30000):
-+diff --git a/tests/test_telemetry/test_websockets.py b/tests/test_telemetry/test_websockets.py
-+index 8b92b7e0..d1b4f52e 100644
-+--- a/tests/test_telemetry/test_websockets.py
-++++ b/tests/test_telemetry/test_websockets.py
-+@@ -177,7 +177,7 @@ def test_validation_data(telemetry, logs, tracing):
-+             assert data.errors[0]["input"] == "private-invalid-input"
-+             observed.append(log_record.log_record.context)
-+ 
-+-        def shutdown(self):
-++        def shutdown(self, timeout_millis=30000):
-+             pass
-+ 
-+         def force_flush(self, timeout_millis=30000):
-diff --git a/meta-python/recipes-devtools/python/python3-fastapi_0.168.1.bb b/meta-python/recipes-devtools/python/python3-fastapi_0.168.1.bb
-index 0b5326ef88..4ec9e6c05d 100644
---- a/meta-python/recipes-devtools/python/python3-fastapi_0.168.1.bb
-+++ b/meta-python/recipes-devtools/python/python3-fastapi_0.168.1.bb
-@@ -6,7 +6,9 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=95792ff3fe8e11aa49ceb247e66e4810"
++     # Review removal of asgiref.timeout.timeout.
++-    assert Version(asgiref.__version__) < Version("3.14")
+++    assert Version(asgiref.__version__) < Version("3.15")
+diff --git a/meta-python/recipes-devtools/python/python3-asgiref_3.14.0.bb b/meta-python/recipes-devtools/python/python3-asgiref_3.14.0.bb
+index 96dcaee763..78cae0cdca 100644
+--- a/meta-python/recipes-devtools/python/python3-asgiref_3.14.0.bb
++++ b/meta-python/recipes-devtools/python/python3-asgiref_3.14.0.bb
+@@ -4,6 +4,8 @@ SECTION = "devel/python"
+ LICENSE = "BSD-3-Clause"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=f09eb47206614a4954c51db8a94840fa"
  
- SRC_URI[sha256sum] = "d1fb01eb0cd91bb28f9363dd7b5f836e51d38df9d03361fe936d968354cb3d28"
++SRC_URI += "file://0001-Bump-timeout-removal-to-after-v3.15.patch"
++
+ SRC_URI[sha256sum] = "3304fce373d20fcfe5aa986f489e93981e8ef83a002c6fa2525d7a549048f928"
  
--SRC_URI += "file://run-ptest"
-+SRC_URI += "file://run-ptest \
-+            file://0001-tests-Accept-timeout_millis-in-LogRecordProcessor.shutdown.patch \
-+"
- 
- CVE_PRODUCT = "tiangolo:fastapi"
- 
+ export BUILD_SYS
