@@ -1,101 +1,102 @@
 Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.17769.1797503761727141613
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.17770.1797503763304179760
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 17 Dec 2026 02:36:01 -0800
+ Thu, 17 Dec 2026 02:36:03 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=VM04kGq8;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=ZOdpoRkN;
  spf=pass (domain: gmail.com, ip: 74.125.82.174, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-33fb4680717so1577308eec.1
-        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:36:01 -0800 (PST)
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3869f03af6aso553456eec.1
+        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:36:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797503761; x=1798108561; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797503763; x=1798108563; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WxAnLK5nP46e0cWPG2JvUSKE1LIM+4v7jM7kbvuEqa8=;
-        b=VM04kGq8oFTprS0Fk78cCvvGSkHsHOMc9ijNhMpEeW14+Rvz5k4WDUFE6rUkhKeOuU
-         9wyR8plI91dYS2QmTQdeUBR/wY/q6dmvOQ4PTmFyIb73gEj3aX1yKEesbdZdbNnMMcdo
-         vKyr0H5NdLqSFgQwh/8BGeyBfgnlJ1ss3VT+lsWgx/GrvWyY75009FWEU4vXq9dKGqjE
-         RIrrWIivYOETom1rqSNGqTF0T9hxw1e9Xo4wbRLzfp/NgHeJDv01C25UFlKuUgO9+AbZ
-         LWboSWrwj2hy3pJt0PECj0Fs6XcSl0fuGJvjuAsuxw/meD9Qln12ehqs/tnwECId7INp
-         9EcQ==
+        bh=vWEKHoxOqUOFbgBMplBQsMMlUgBEobFgaVs5RwRE92I=;
+        b=ZOdpoRkNtImCinGERsGgZaF/sEAlpGqPW4VgtQUWL+T4u8Hb4LVdVE8Dqur6A4jlpX
+         fCJjY0o+Orxkjx84jE1+VQnPjBQVJItklc4ZJDk1Bpu8VWA2DzZ2B8rMTlW7HimWOlPj
+         /WtAK+QKcrfCZDnm9VQiCfNvA18eVVQ6KQLPKlnNJaPh3AaIeF0J3h0uIu+57ZEbStq9
+         0+0mC90SCqy0ueoUobN8N2PQsSs6kQ0JeXZ3WT3hbe3APEgQ/J6uYk/SgzFTsZj+AT1i
+         KCkwSNjAr1MCgAXXH+fpJugqAl4kgOP8GFFNyUBWvKhd0I+xv+SKaf3qHlYQYjmX8Ohk
+         Ck8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503761; x=1798108561;
+        d=1e100.net; s=20260707; t=1797503763; x=1798108563;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WxAnLK5nP46e0cWPG2JvUSKE1LIM+4v7jM7kbvuEqa8=;
-        b=HrxP9byFUPuXZHjeINUtf5w8J7eXyMsDjfCCYB8s8XFAsu19NSXWThk2KqByTjIVut
-         7dlvhZEVbg1XzGpm3YSHnBWM5mlyap//j0MsGdFfD3OGtFu86DRkbrN3z7B6AI2fa/lO
-         1MN6j1nDacmbU1aNGv70Hr7q6gcLYv+ZKq7v5AUCKe6vmaO8HzfZEnf6GSKog0o7Wq0m
-         f/gYhzfYlzng5LfON4Jn8i2yWopfsrlZ51SOmmqDKRgigUk8fgF5QGfDG/aJDuVHEynT
-         tY98rJYqeHc1s4njKuKurLYeI+QF1w7WzI2TFjqi3/Qx7QcqzulIUf4F/vQbxiBzQ9uh
-         s0aA==
-X-Gm-Message-State: AB4q+uFdAPJtigctnL9AgvwKe1vrJXiZGf6biL09pQ/YCMN6gPKSo7cW
-	nJO8bbikS8Sa8wOVGwHNILnWdZgma0rS4Xt0cA2ElPNgEn/Fz2+ykEEnDaM7dOPym2I=
-X-Gm-Gg: AZFdTZetmw4xxzcWY1Zp0IHeFM7f5g8IgCu+d8uZwDdpS0xckyCUFh4mTMsd7IPVRGZ
-	EAF/XkPr1lNIsHlP0T2UwacUpYUoe0kF50NVDe2FrAdnZgyEfI5SkSVCW4lNUNnBBruhRdfBQcd
-	+U0uJQmGrgQ5vZbaDZX6w5FztID1AMZALVC1IDG9Xn0RDutBliucAbTE7WQtMHdvCvskMJ8AmSI
-	4RY9kEd44YSY1A4U2DVJD3obZ4zicvgSmEC9gZPGxM3wPFGNdzA9GogezqrdqPOH+r5aiTpI0Av
-	an4N2hr0JW4qc1GfDOhaSp0cjLHsSn0W4HPTnKpFzjLpaRpNXScRLIS5GSRchZVmACL3zQy7LPH
-	G1pk1K8NvElQXbclYpLsC97N90NNhSHpOy2/nC1Ecio95jR3BNW+zp7hc3SI3J2/xmBJFSfzkfT
-	DqvRnQ0bYaxvEFCtje4lM7/TW2GUDH6jeTQ7QuH/fmjLObCnolv74MwBsF+X7Wlk2dG81G6CdZx
-	r5/xVDNWetaDa2QbAkq7v1A6BjaqustQX0uWk199Tn5v/ox4nmA7wJ9OyN7rtw6SiAywR4RJqPi
-	9+qRrcx/fRbbpjQ769lUZWps3jHqI1UCEoJQ+sniodPl0rfMaCkciZCspuyjZPhqfiGbWfmyYGB
-	9xUX51jySyjM9pIevfu/rGrYH032QcYfNT227pWuqfWZGnzHcJMHn4lpfxVV+fN5k1Pl8iIpMgu
-	/E+B7AfU/KC0sDgsKraIR2HCkEQ+VuxHgBu0Dotum72xTVqCUCjpY+t85hvC62AetqoYKvrBtJw
-	WVupfAZuHmCB57A0oT8xLtYBrhkQkOzgNxMpY1aAQczu++riWmZts+7giPClK6Y9c0d1XADkqqT
-	nhBIFl7E9zvjDP+QIjzSnYklew==
-X-Received: by 2002:a05:7300:2d08:b0:38a:4c47:fecc with SMTP id 5a478bee46e88-38a725c88ffmr1688079eec.14.1797503761087;
-        Thu, 17 Dec 2026 02:36:01 -0800 (PST)
+        bh=vWEKHoxOqUOFbgBMplBQsMMlUgBEobFgaVs5RwRE92I=;
+        b=Ek/xWKMLdXurHt81xcahuhRM2DixVW1gx8Xvdk5hkboMD5M/jDoFl3jxIIiQfeCioD
+         Wg3rnVXwAlQs3YHuO5ZK+AB8iFfli+9ulxS8h5ijW4d/bs3qu0/OAxENfLFj/24uQ3ws
+         U7zjeQV+Gk2IHYQS5Qyx2kpsBstJKVuktmk93Y0ans48kHBaAbRkj7kJvQJSA/ZA+SIR
+         10wXhVALN+OZVWhOQ4wxfwodB3d9wwOUIBokhirTHgsN1HAL9GrqmLk08aa3smEL5Oy1
+         QmiVkrAF1SAVNdD/ys7iq/lGj1YWDplEXBoEcw45K1CLQptG0cY0ykm0508KmVtxvYso
+         mJ5g==
+X-Gm-Message-State: AB4q+uGJf49fvmaDupA+A+ujgeZ1DwgKWp9IvTckIjkNG80Y9Tu6jsj7
+	dL7JsesuHcIPoQddRLEulaipuSRg3qjw6/psWbxpfSylyrHiqNz2gd5gu5qdKmaYOlc=
+X-Gm-Gg: AZFdTZcEw9e9TWk4nDQ7+K4QLYsc5fdEWIpcqYU5u/j0HBx/KC3sNqKtmi6FFq+npzp
+	ps9PCLSIlMJuY4YAF8kTXBals1zaFzma5Ggf0F7X1suspxM1ybVb7I9YQKm59ZD+qgFJpRy6SO7
+	esyzPoH1FEfL/xScuPaYn3kd8yaMbWGoSSWp3pEUckRBcwml+eh9oABFwILAes8KpNhJSSBvgV8
+	0eovV2WZIEymScD0OSQ+T9n1KvhUO27PiTwoKPre3h2mEkDiTwafIqRERNKFGDiIyb41wt95KLj
+	EWPeTbP3y9n38UX1WuFUX6RwoAmvofOBdKyxzOqFLteiWfIQNJI28zU1b3LXVGy5Hz/LmIdwGxF
+	zmO8ZAUxV04qKEQzWpr0cjpi1d/nMRTqLm2yubUgIjK8Qr7PM+UKVspHLThLEOT95aEEqqRx3R+
+	ybY63USqZxJkubkZKJt57rnXdGnzmS6XnESpiN+jStHayRGbPP8M0LTrqT+f06nDy1A1ad43ONa
+	QIya+bRRMWWbUKl2K9XhJVzKQGQ9QoYzfs86IN+3m0KutlMM1Rwozx5hV1cnGdEP5KVLfQ8gL8Z
+	0c/GWkMN7HqmxRwiUNQQFvR51Ww1/Xt7b6sPgF4C8cSm8mr/uIon4jWkxDyWTpqZri2e9AJ8ejC
+	Zw7lXLdzsM5rrhV+p2B4oiCEq8yHCJlnsAC+1PKet7rO9UXn82Ut1TDjiWWsDnrGL42p9wGd8aY
+	a4z9MNdZvAECWX4tDdD4lPvWaZZz2xjU9PhgQ3au9rh8o0EjMhqKsn33dgOcpTPF7Gr0AtclVDF
+	6wHBRL3f2x7PO58hGY5dabM1lH2S1t8nA/bRxO9uX5Pv1V0L30ypG1t/x3ykdXDZLFxEk601epP
+	L6JFXXjjvgFmZ0hlQo/B6i62ag==
+X-Received: by 2002:a05:7301:9f18:b0:389:9ebd:5538 with SMTP id 5a478bee46e88-38a71e7aaddmr2297935eec.0.1797503762476;
+        Thu, 17 Dec 2026 02:36:02 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a684182a8sm6008358eec.25.2026.12.17.02.36.00
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a684182a8sm6008358eec.25.2026.12.17.02.36.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:36:00 -0800 (PST)
+        Thu, 17 Dec 2026 02:36:01 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 16/21] proj: Upgrade 9.9.0 -> 9.9.1
-Date: Thu, 17 Dec 2026 02:35:34 -0800
-Message-ID: <20261217103539.603366-17-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 17/21] inotify-tools: Upgrade 4.26.291 -> 4.26.298
+Date: Thu, 17 Dec 2026 02:35:35 -0800
+Message-ID: <20261217103539.603366-18-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217103539.603366-1-khem.raj@oss.qualcomm.com>
 References: <20261217103539.603366-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 10:36:07 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134559
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 10:36:08 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134560
 Content-Type: text/plain; charset="utf-8"
 
-Updates the EPSG database to v13.108 and fixes bugs, among them a heap
-buffer overflow on too-short network range responses, an off-by-one heap
-write in GTiffGrid metadata parsing, integer overflows in NTv1/NTv2 grid
-handling, the krovak inverse with differing false easting/northing, and
-lost coordinate epochs in compound CRSs and in
-proj_normalize_for_visualization().
+inotifywait gains --oneshot --exists and --type, hardens --exists
+watches against EACCES, ELOOP and self-moves, reports directory events
+that match include filters, and keeps the timeout while filtering or
+batching events. fanotify can watch a mount and keeps file names in
+delete and move events.
+
+Cargo.lock is unchanged, so inotify-tools-crates.inc stays as is.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../recipes-navigation/proj/{proj_9.9.0.bb => proj_9.9.1.bb}    | 2 +-
+ .../{inotify-tools_4.26.291.bb => inotify-tools_4.26.298.bb}    | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-navigation/proj/{proj_9.9.0.bb => proj_9.9.1.bb} (91%)
+ rename meta-oe/recipes-support/inotify-tools/{inotify-tools_4.26.291.bb => inotify-tools_4.26.298.bb} (94%)
 
-diff --git a/meta-oe/recipes-navigation/proj/proj_9.9.0.bb b/meta-oe/recipes-navigation/proj/proj_9.9.1.bb
-similarity index 91%
-rename from meta-oe/recipes-navigation/proj/proj_9.9.0.bb
-rename to meta-oe/recipes-navigation/proj/proj_9.9.1.bb
-index 4c96e51a23..6ac6010f41 100644
---- a/meta-oe/recipes-navigation/proj/proj_9.9.0.bb
-+++ b/meta-oe/recipes-navigation/proj/proj_9.9.1.bb
-@@ -7,7 +7,7 @@ DEPENDS = "sqlite3 sqlite3-native"
+diff --git a/meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.291.bb b/meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.298.bb
+similarity index 94%
+rename from meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.291.bb
+rename to meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.298.bb
+index 75f26e8a97..260fb707eb 100644
+--- a/meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.291.bb
++++ b/meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.298.bb
+@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=ac6c26e52aea428ee7f56dc2c56424c6"
+ SRC_URI = "https://github.com/${BPN}/${BPN}/releases/download/${PV}/${BP}.tar.gz \
+            file://run-ptest \
+            "
+-SRC_URI[sha256sum] = "633c012d30a0f66770454ee15e6d5d24003a61206b4a698cc4b32e6715855667"
++SRC_URI[sha256sum] = "f3864ecb73ebb95cec034bd1257d2c268f75ba4b25c93a7e59147fbc17eb4fdc"
  
- GITHUB_BASE_URI = "https://github.com/OSGeo/PROJ/releases"
- SRC_URI = "${GITHUB_BASE_URI}/download/${PV}/${BP}.tar.gz"
--SRC_URI[sha256sum] = "791a0610547eeabb17006cfd49cdbd2034f3240f47ed5e88a1031811f4e2bcf3"
-+SRC_URI[sha256sum] = "26b62002f5ab5c8b0ea77172b7dcff32e01a69b080e473f3a3b8bf2de5e23fc6"
- 
- UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+)$"
- 
+ UPSTREAM_CHECK_URI = "https://github.com/${BPN}/${BPN}/releases"
+ UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+)"
