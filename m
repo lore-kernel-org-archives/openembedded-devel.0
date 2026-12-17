@@ -1,99 +1,119 @@
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.17964.1797503789863102450
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.17970.1797503799836032228
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 17 Dec 2026 02:36:29 -0800
+ Thu, 17 Dec 2026 02:36:39 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Z4r1sv1X;
- spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386bd881d39so1193431eec.1
-        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:36:29 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Kz88ll+m;
+ spf=pass (domain: gmail.com, ip: 74.125.82.174, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-3869f03af6aso553967eec.1
+        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:36:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797503789; x=1798108589; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797503799; x=1798108599; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Gkl5hN/NrFb4kG8M88QW177mebtCbs1BfHsg1Pd1YqQ=;
-        b=Z4r1sv1XivoVn50GgBT4pb4fSywOR0QZfE6qKgfD9346V/kRltmTizpVMauw+Id37K
-         ze0QZtJLCgiRFR95cOukh//NHhS1sOoQQzc8thBIR7CEfFvaFDTCb4FL7j3Xt40F3baE
-         4bJ6dMpUfyaFKKly7no1OWxI+6bczeaUYQupm6UVlODKi4C3uHjfuriCPt1CXOThOepJ
-         sXqRTZBx1zIrK43wilRBPQJHQVCtbvwwoH/FeRWE4Uo4Mo7lDmA+ng+dB69vwRhETHS/
-         VVK2t7amk2UUtgXe2UANKY82koQXdhgqJolFC4N6yC8J0njKIie/Hmn89wHQdDD2fusF
-         nL1Q==
+        bh=016TKa/CQZwistvXhaqTbrw2xrMvu2QbWaNYVaC4Z9I=;
+        b=Kz88ll+mVkbz9HXJdDIF8DeMoplGOGqS0dSqjXadA6KbeODXrmdcgulcdtXW9VYkg0
+         VvjFTANO2C3qzW0PkRpRyi0VKd4yhpktbkmkO18whkxTHFgaHIAKPUktBUJnembDMBGx
+         2z1en/roqElgbOm+21xHmyCmXw24KjY6/t88uVvjEsZ3diqqd5qwRfmg9jLV+uSIiynd
+         aQ3EzLFywHRuBE8bvVGi3egB6A6zRnXRxvtCKs90F2Px20xPSGbePqkwrplyePs1RVK1
+         Vze1383pXORFOzNLaEW3nNR0CyPEbM6h1hEBOeBVj0nunrSTe7oh73Me1JmAt0oXr2Qv
+         tGLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503789; x=1798108589;
+        d=1e100.net; s=20260707; t=1797503799; x=1798108599;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Gkl5hN/NrFb4kG8M88QW177mebtCbs1BfHsg1Pd1YqQ=;
-        b=HqqJlZyxCTayqDgDH7wAW5pQFVQgri7neF5bq1lyNoBZ0bdhApO20DPqLLCVNKreGK
-         dr5ygjbcyUVkeG9AI+OPZxtZBACbiTa2NkZouJEGULYSDc9cUQ6tlapGtFb3vBXYxmiG
-         oD2ZGn8IlnaEoS595ZXqSqWS/QSo61sddWViqExVUToafhs7HHimizS/81S2oHcuFdy7
-         q9erKuFU9EAFKpVuzdu8qSlEECLctHz+XR3xTUC2ISl9W3j1Foy08BP4XIJd8en8x5u/
-         A0XfkHKOuweydJ9SeFCoZ86E5OBQ42ickU//e48iIj62dPAXUijU0uhHYJ5HjVVZNt23
-         Z16w==
-X-Gm-Message-State: AB4q+uG0mcENUhIWeryvBwOl7huRWqtXhpPq+wTw5LhAT0rcfaAfoZdW
-	+EsTCosStM0+LRuMq9eGZo4OCcREm1HUT8VbYPxqebDLU6N82XtBwTgk2YPbKhhM1cs=
-X-Gm-Gg: AZFdTZf+5NHSfFmxZslnpQ/BAPyTWOOLm3P+6zuFmZanjQssN1dfrayHqfRTronf6/y
-	vMKbjCLWWmhMikjF40z8pRRK/XxYVgru73mTShb8eBcRfSddM8P63qi8anuFU04/u8rQsj0InbN
-	7USfoODIuZ6Dk688EZ+ByvP1NlQGI3aPCZsTbwJREgNJnqcY6RNNJY2fwHzdiKB36FB9ok9+MVg
-	2jUT/y6N1V+BNmvHxXztFCGHWBzAj84sCy6V9jqK0nfG5MDG+yedA4tnQbz4/RCYLC+iPdT3fCi
-	4vr7MQIGLk4MaxpT87xWBVBHEvFUdtFWtBYhW+MZXk9Y8DKW/94dWYiMmZYaaEG1T6z7VilTFX4
-	Oh7S/MiyRsKVXubBkE/82r7ygSw/kuXGQ/zvIr9P8wyuTR78Suq62Bs0vBaGJO6VLieifYbvcEX
-	NXy/hrXrH1yBtoF7CRC5yhikvZioECWgsT+wKMN+v4c7TObqvH3aoE4yT80OkX3WUZpP2XmrEQU
-	dAXvP9bA2YrpLyyEUiMnIRkk94vAID/KujTB0H3O0HDR3fDuYsYN4oMVGyi8dakcwH47v+uqxJA
-	7EpVACOuzLyS2smRnn5rXEVtu2je7ylIqRoWpca6MW2Mr7NuDhDlssFg/V80DydjMKu1728l19t
-	YG6t0ph9af69SPkWKwN6DFf0MpXyCLvGKWmdMovojNHISbtdmmevWY2keopg/Ez2L+xxyqPnRud
-	jS7aKbjftdSw729pPFJzlZQ6EUVT0HLBtwY6u7kymAkxZ0NkiUVyIDEWuHeTS6RNGITp4LlsFZa
-	kOiBbOmbEFRJWNRmdOpDSnoLqG9Ty36KU+5tQMSkqmjTXQTWDZ2mc5E2Wh2oQMHGncfDGCwmrHO
-	JG/hqsKQSovfqqqEMZxe/nJKdQ==
-X-Received: by 2002:a05:7300:5793:b0:378:314:4042 with SMTP id 5a478bee46e88-38a725b3236mr1840675eec.14.1797503789148;
-        Thu, 17 Dec 2026 02:36:29 -0800 (PST)
+        bh=016TKa/CQZwistvXhaqTbrw2xrMvu2QbWaNYVaC4Z9I=;
+        b=q8kMWLvriWvclGm5rFIQxzysybWTwT0Igxl4wCE8ErIZwSKbuqkBHjT1oB4PC3q3Wm
+         Ve0t9twRNGkwqLOp9JztqmZUcUQuS7NUwQMGMq+tw4tThXEKg0MZPpFWMrOjsY5SMvII
+         029fgz7fUmzOlAZUMC7wbLbIqE02io9G6loixEBzlYUV6elSyPwzrsdpivOgOTZDfq1g
+         eEGPcdLAd97Wv2b012+PhhvPe+/Dv8gP/1O8838yzbLa4o8Oq4NgX7aniwx9PmBra39p
+         ktIAO40hKc3EY6fWDeoJu2/LbVlikmFAjhkwUh+6kn4b5ZqsLd35dcvMq4qnw551S2Xl
+         XFMw==
+X-Gm-Message-State: AB4q+uHrCS1Ajv1YXZlTsx+dGk0zwpCUmknUNYLKOVzEmy3tPIivo1+d
+	8kIdRFNlLgDcB9VmmwJVEKbqVLNPL0+Sl6Mhucik2VIKYU3KRVear5QDm/vGdH623ec=
+X-Gm-Gg: AZFdTZfMsgc+QhwP4mGEgpuv0Q83Ddj9NlMSbOZbwgnnthZcnEyouX7HzToL7gBzEOd
+	6KAwEbvZXXQS69vLzmheCTLymYqAcjP7Kx7c+LSkRRvisWROaSWaiihodbecDTcmFTmHolkvIoe
+	qjRsUR5m+3R7QshG6Dg4DYOVEKOYAGpqYGqnz02PFLZ7Ud0tLf53xCx1L4J4zCjjAOUJxhR9MdT
+	+N88NQgQ5clNdHBEU49CWjBmWRh9wVcW6U8RKsvlAPT0l3WYYtp8GjJ9ipj7IP4QJLP5cvvSdD9
+	R+VqmedoqkR0Qo3+WINbZoQgkU2dfL2KLLGtNJKv08FY0p3n2rKZVPFhl1skXF1LyC19av6pgma
+	8kB4oAsI6/x6eDz95mxp1HeD3bzJLB5hznUGaHZrIGAr0QBjXsRkTKLP1Rm4ApULWuKLLqJ9qWX
+	EsN+ZbLby9YlhaCxpC+CBpbt2ZgagDloDi5vgCktjOIGUsb5qC2hrRYRTIz5icbz6knrjn0kFKx
+	LFgQfv672QlSrKavcq5g5g73xjr6tTticE4rwOWrJNljm0vm43g60VejVvYkJzwZje6kgdodiAo
+	De55GeiBjcAMTfHt0sqaz2U9BoARXz0oJkfZTRb4mAY6GozyRNezN4kzQkx3lWN2R/XrG0IOEZ4
+	NldBkYgJ4AXwUs7a9vYCBAE8Xl/XdgHdyJ57K26k9Ect5fUFCmCCyKI5JU1szEPgNbYLcxhMFsO
+	jAJKKdHeFRgKeatkm/j/gQrxVkF2vFjSPrd1+xlv8Kgg540LH44V/F5yanSMkF5u6UiJemUIR0w
+	Svxin6pjtr7pUHWxxDAvRgH/IjU3XilwhTi3+obpRkpLaf4JwdpWx5GCNMTBPh+Syw/zf387Mo/
+	QZu+JAZ2vBY3BlvKaC4NPlT1Bw==
+X-Received: by 2002:a05:7300:818b:b0:38a:71e2:8bed with SMTP id 5a478bee46e88-38a726046e2mr1869764eec.9.1797503799068;
+        Thu, 17 Dec 2026 02:36:39 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm18801033eec.11.2026.12.17.02.36.28
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm18801033eec.11.2026.12.17.02.36.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:36:28 -0800 (PST)
+        Thu, 17 Dec 2026 02:36:38 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 15/30] python3-multidict: Upgrade 7.2.1 -> 7.3.0
-Date: Thu, 17 Dec 2026 02:35:55 -0800
-Message-ID: <20261217103610.603544-16-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 24/30] python3-python-sbom-backend: Add recipe
+Date: Thu, 17 Dec 2026 02:36:04 -0800
+Message-ID: <20261217103610.603544-25-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217103610.603544-1-khem.raj@oss.qualcomm.com>
 References: <20261217103610.603544-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 10:36:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134581
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 10:36:40 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134590
 Content-Type: text/plain; charset="utf-8"
 
-Bug fix release: update() of the C extension is linear again for keys
-with many entries, re-running __init__() on a proxy during another
-operation no longer crashes, and the pure-Python implementation rejects
-None or other false arguments again as the C extension does.
+python-sbom-backend is a thin PEP 517 backend from the python-sbom
+project. It delegates to the project's real backend (hatchling, flit,
+setuptools, ...) and, on Python 3.11+, wraps build_wheel/build_sdist with
+python_sbom.backend so a PEP 770 CycloneDX SBOM is written into the wheel.
+Unless PYTHON_SBOM_DISABLE=1 is set it also requests python-sbom>=0.6 at
+build time.
+
+The tox-dev projects (filelock, platformdirs, pyproject-api, pytest-env,
+tox, virtualenv) switched from the python-sbom hatch hook to
+build-backend "python_sbom_backend:hatchling" in their latest releases,
+so they need this recipe, native included.
+
+The sdist is built with uv_build and has no tests. Upstream version
+checks use the pypi class defaults.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../{python3-multidict_7.2.1.bb => python3-multidict_7.3.0.bb}  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-multidict_7.2.1.bb => python3-multidict_7.3.0.bb} (94%)
+ .../python3-python-sbom-backend_0.1.1.bb      | 20 +++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+ create mode 100644 meta-python/recipes-devtools/python/python3-python-sbom-backend_0.1.1.bb
 
-diff --git a/meta-python/recipes-devtools/python/python3-multidict_7.2.1.bb b/meta-python/recipes-devtools/python/python3-multidict_7.3.0.bb
-similarity index 94%
-rename from meta-python/recipes-devtools/python/python3-multidict_7.2.1.bb
-rename to meta-python/recipes-devtools/python/python3-multidict_7.3.0.bb
-index 9ec7ea3eec..d1e7892913 100644
---- a/meta-python/recipes-devtools/python/python3-multidict_7.2.1.bb
-+++ b/meta-python/recipes-devtools/python/python3-multidict_7.3.0.bb
-@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=b5e9e27554f71f0f132919037cb967b2"
- 
- inherit pypi python_setuptools_build_meta ptest-python-pytest
- 
--SRC_URI[sha256sum] = "e8af3e6f1bdbc31fd762b094133b478b89988eaebc63cbe82b1d9e3bbd15cede"
-+SRC_URI[sha256sum] = "585b872616cf8b13fb406ade703174f8adc7787e947e2819ce7558cb6e56ae1c"
- 
- RDEPENDS:${PN}-ptest += " \
-     python3-objgraph \
+diff --git a/meta-python/recipes-devtools/python/python3-python-sbom-backend_0.1.1.bb b/meta-python/recipes-devtools/python/python3-python-sbom-backend_0.1.1.bb
+new file mode 100644
+index 0000000000..5fffa16425
+--- /dev/null
++++ b/meta-python/recipes-devtools/python/python3-python-sbom-backend_0.1.1.bb
+@@ -0,0 +1,20 @@
++SUMMARY = "PEP 517 build backend wrapper that adds a PEP 770 SBOM to wheels"
++DESCRIPTION = "Wraps an existing Python build backend (hatchling, flit, \
++setuptools, ...) and lets python-sbom write a CycloneDX SBOM into each \
++wheel it builds."
++HOMEPAGE = "https://github.com/tox-dev/python-sbom"
++LICENSE = "MIT"
++LIC_FILES_CHKSUM = "file://LICENSE;md5=11610a9d8fd95649cf8159be12b98cb7"
++
++SRC_URI[sha256sum] = "d25108fe223a90102d039c10712698ce768edda94432db2d1dbf0f4e140bec49"
++
++inherit pypi python_uv_build
++
++# The wrapped build_wheel/build_sdist hooks import python_sbom.backend
++RDEPENDS:${PN} += " \
++    python3-core \
++    python3-python-sbom \
++    python3-tomllib \
++"
++
++BBCLASSEXTEND = "native nativesdk"
