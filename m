@@ -1,65 +1,65 @@
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.17774.1797503767130898650
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.17946.1797503758495479497
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 17 Dec 2026 02:36:07 -0800
+ Thu, 17 Dec 2026 02:35:58 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=jtcITbK7;
- spf=pass (domain: gmail.com, ip: 74.125.82.176, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso759318eec.1
-        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:36:07 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=GmplwXCG;
+ spf=pass (domain: gmail.com, ip: 74.125.82.175, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38431138772so665010eec.1
+        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:35:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797503766; x=1798108566; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797503758; x=1798108558; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Uuz51ZPqiyR93vLYNuGlAs49wA6Z5eibDU8dlBW5kC8=;
-        b=jtcITbK79a5m1nJKtYECr+aMqKtAGGdGHfdda4swnN61hlWzLjFrXV0loXZqp2j0hI
-         P1+92FGF4pGNsQGRPhwiX7Izsnk6otniwQr9RgynjyJbCs+PHRLtU2Cy43H8o9Dnx3Qk
-         42kcHNoycTpGIq3cOQ5CSwPXH3DPUbkiF5tmxJUzdceTZxwrX1/4yKFkqQ2C9JHZmKB/
-         pWxu1eQbmlGtGxgoLxIBo6UCwz0MflnUBpWRcVO1yXS+rhRJozHvvitlBR+CvkqfBC6p
-         KKmEdvqCiP6e0anjes/DIBLLHKeXX5jR4sxn8IAXYJHwXniRRLLZuSJg32cpC2BABNUx
-         rM8g==
+        bh=tWSqxiU6aOzbQrmrIot0yl0REfBN9d6j4ALeBkyON1U=;
+        b=GmplwXCGrKLaxVxe/CLM1wIyC7NOrr+OwASo0xtXRMO764nTF9N/ldWQWlYujx+saa
+         0Q2yHGBPI8V8wz+EmlzrHLaH+KADuaIYy0cSZfFmPLVi7Fc5xOxXmL6bApHWghZrIvpw
+         bUskCatnD0uuEzNa4Wr9GrRcsI1/jC5rp8/i3H0SaWStclSv1PFMF+zKbqQLdXRFGnH5
+         SSIzX7SUmqQnjg7NDrdXO/ujNssmILUdi9RLH988cMJrZvAzVlL97HiWuBAZiaMO7yQ6
+         qAbrXCBdcaUkBoVh/cABHZVi3OkRnkw5tbvd4siNIRY5C6gCGWthyEl6MXv75UtZhQE0
+         DQoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503766; x=1798108566;
+        d=1e100.net; s=20260707; t=1797503758; x=1798108558;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Uuz51ZPqiyR93vLYNuGlAs49wA6Z5eibDU8dlBW5kC8=;
-        b=OJUH/vMk9yIZs3ImulzwbXKPbKAj4YAUPtrMV8UIzJvBrZEdLWf1Fz3FqQGvw5KCnA
-         e7w1IVO8WQozchnt1Vsbdo8CZAsaPEiyfyO70AI8OxHVQYaGWIIb/Asf8lJnAB4qNUO8
-         ZZHEfwowflLjOCtmYBzkGw4oaGN9tZiCJ6YMTFumBXW8D8YKtJdywZ24iv0Qu5zPO4qq
-         pyVZ0/f0kTLX2h4o2DlgwrMYNGUIHzFSQiKEOUFsKFmPuhv2qWYmYrMo4Y+osA8yMn9p
-         9q3o32AjJ65FmWAExwAqJxLM9ngcGmrX4AFNJ3yHaYLz9JwRwF+NGcP/8eSHCLtuDDTg
-         UgOg==
-X-Gm-Message-State: AB4q+uGsW8dgOPwznoVcSxqzZP6mDuYqAy4UJJKIzuqt8wK9ky/FgghH
-	EDqIIxG5IW2tG8Uc+vd7OH4umRL+Ew84dLT+NPr49Ef7FdZR83l1zK+8eQghU3kLp/o=
-X-Gm-Gg: AZFdTZfhmRPopwLKrdEhvuKuyBMEkwZWYVF5j+y2V3b7GJRAAmO2PxrZN/Og1Xe4Gfa
-	oh77H3rSiryCKGqnhhrVKo35lAC10nKNioMAN/YcjnjPLUn8P2E38RmWefYao3nRJEHnfO2r72Z
-	crOG0v78217KEzPGpk5wN2zbi8nsUmsRgBjvLU3FIkkIjR4YsqTA3bCFL3J6kC248HnhtjJz95o
-	7jbRXiWqycqPt/GRAp9gcwtSPUPkiDNYA2/vPUbGHhTTYYlGoY5p+tPmrLsSkfnJc7cEqO6A4Wi
-	F5BUtTwDLKCiHU53glqNMv6agukmeT1BB6yGtp2f/oVbZNph98C9Lz8g5QWgMCxMkdwlsEqrIHa
-	NSRy7SZVWyK32IooFe+Gw6p5KJg/g1+t2o3fTkVJlmNQqok5uAFLqC++VUNt7qG4lSfpmVhdKBP
-	DrNEJPLONRervAGaxAzMJNFm8u9I3s9X964mgV5CNs5QQX2HgGirhB21sOSEoji67Y0yF34Rk7v
-	3Qcp9WMRMBHugmxsd8SKldLDHyTJGVMusFI1bhTL+H+FmvxXWyD3fSgdqU26Zpd9T7w6U5WOCRl
-	Mpn3MYqfUcWMsMl7dzkQ6wx49vnFOzFJ7r7sYf1N78kf62Begh4zW0EbncBEYac/zBhPZbxYS7i
-	ywmsqFBQiK0tDd6XZvmbZ7fW8uR6SwfdVRUOUX+8GtoCB6xMjn1bThYqmLg1nobM2YSvBD/MHxv
-	tssXKRRiBD3DVC8otiN0eVqDftByfi/yLC1I3zMmHyGiCOxT7wJ18b1NCTy5dmhzaHZR/qgH6zD
-	Z3C1TPDGixxrTWU1tK/uZwM9bnKKa8WR3eobstSuBsPj1/hP90XwMr+yVoIpu9h4v2KZ3MX9Fm/
-	ai/u982kuhST8M0tzCpUT+mwCyLzVA4JXlwPNBTEVCELvLQ=
-X-Received: by 2002:a05:7300:cb85:b0:375:ed63:5f12 with SMTP id 5a478bee46e88-38a725f1210mr1822712eec.22.1797503766430;
-        Thu, 17 Dec 2026 02:36:06 -0800 (PST)
+        bh=tWSqxiU6aOzbQrmrIot0yl0REfBN9d6j4ALeBkyON1U=;
+        b=OjqZV7A4kVwJP6SjFWgFgrjma32s+9C1pL6O/IbaF3mrMqlZkq+1lcfuraKbVK115W
+         XuNj34cA3x8wQ5MrBGCtsgpo8rEeztXG5xz778GQFvBk+U3gTqzcIHAhVFJofI8+FY0P
+         qr9QY7CuLHTJ0QscW0c38/NsySrlxiQGTKWNNXA8kGKLy+DbHisfkWIiYGFE2rDbZWZE
+         zbb5n2H2JzVDSLKFTyrpMqsnNlQ7YptmOoIb+pP4f5z0jRUJU55noM44LWWtIcVvGupW
+         jItet5z61aXgQEA9TcXW7CLW2ZbNRlZmexLO6/R939LhRpS7PaoavnUV/+MQ6gVVOqII
+         SSQA==
+X-Gm-Message-State: AB4q+uGzpcviohrHInCLAhuSvg6CZANE7dQSqo1QeTyUGJNBjAAitDK2
+	hlo4Ga2him22jqpAlrk4pCGly3ncs5szSN0IsuiqtdvLVFyc6k+gDfce5b2gXEUoHVo=
+X-Gm-Gg: AZFdTZfn+Vg+P7CQwU02ngc9VVunpxNvFWS78m8P5sknLRGyxTpvk41PcbXOBExLV0n
+	0oWFQe3Dm5Icm/0u7ftIRsJ5oPLxuexFVtp4bVAbw+mnIysDk7kPOG1vhGhgLdywrd1hnJO9hIJ
+	LHFEqFDelNcBMfY4LeiKA7dQDMhnuiEF6lArNa59WloeCw4VkXL634sqm/OKzz7KUow9uioUD5r
+	2UM0jSENWGCtZFC0doa/RtADK1HvEguDf75fVdmPE8r/eIl8aJHm0yZAwOaqPjBr3nFnXz3BJ/N
+	USwj+OGsEUxsWKoFpVHuvrf4XY/uLaf9I/f1WKELgIc/EgYgYAaNNgmgHtUuaZ0Bnt+31AucRyP
+	FrnFdVwPq1D4w17vioeuLZDdvxLksUQpVSio9YngqrpKvX7RizG9cuZ7dGnKYLSvvJnI6IdDXfi
+	tvwvL8FhdBZyEAvBsfULBjpQWuEvr9KR7gSqJKDhmxF8Vp7zND9iBEH1zeQghhf7bRF6RYNSPps
+	V5BZc0nEafnFNzNVAo3LPmsZW10ntTM5JFXaOtodpj93NvRyqQM6AGs9ryq2jg+6t29UCQfVHqJ
+	YumAJ7/CgK1P4jqL1OqaC6q1W7e2cG45lu+AmCJ5L/A+abKBrGJQUZpcSxueSKAaQgIPsURPrTa
+	99QHmVfuxIS2tNQ2SE/wFOnu4XpFSMfnxbEgqqFmByDgp4gJmUPl7VYX2LU5839vGx2JZrv8/dx
+	Cg6usGiuVR/5SPPItIjyZMJRaUIcqjeN8YS/oNHuy+llR3ZFsx7So9e/QuSGAqBA2IjJ4Mywrb3
+	/RdLvt/bBo7sEhi1YvUC2LvllVYJGs2Qz6NubtWoOrdy9b9GMU7GfFBduOAzWGruvFU9Fkd+DXP
+	vMQdDAwXqyTkzP2WyjJFIODV4e+XGDXXzoGLwfZ4wA+VWKk=
+X-Received: by 2002:a05:7300:2202:b0:389:f691:d3f4 with SMTP id 5a478bee46e88-38a725d1869mr1808463eec.15.1797503757749;
+        Thu, 17 Dec 2026 02:35:57 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a684182a8sm6008358eec.25.2026.12.17.02.36.05
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a684182a8sm6008358eec.25.2026.12.17.02.35.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:36:05 -0800 (PST)
+        Thu, 17 Dec 2026 02:35:57 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 20/21] xdg-desktop-portal: Upgrade 1.22.1 -> 1.22.2
-Date: Thu, 17 Dec 2026 02:35:38 -0800
-Message-ID: <20261217103539.603366-21-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 13/21] lvgl: Upgrade 9.6.0 -> 9.6.1
+Date: Thu, 17 Dec 2026 02:35:31 -0800
+Message-ID: <20261217103539.603366-14-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217103539.603366-1-khem.raj@oss.qualcomm.com>
 References: <20261217103539.603366-1-khem.raj@oss.qualcomm.com>
@@ -67,89 +67,124 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 10:36:08 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134563
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134556
 Content-Type: text/plain; charset="utf-8"
 
-Bug fix release: the document portal no longer holds the database lock
-across access checks (deadlock), expires FUSE dentries instead of
-invalidating them and does not take over a working mount without
---replace; Flatpak app info uses a real pidfd and verifies the caller is
-alive; file chooser paths are remapped to the host namespace; location
-and screencast leaks fixed; app launches restore the original
-environment. Translation updates.
+Bug fix release on the v9.6 branch: software renderer fixes (int32
+overflow in image transform, source pixel step in I1/L8/AL88 blending,
+missing swap for opaque L8 in RGB565_SWAPPED), dave2d, DMA2D and LTDC
+driver fixes, dropdown/roller index checks and an SVG dash array leak.
 
-The libglnx and gvdb wraps are unchanged. Add UPSTREAM_CHECK_GITTAGREGEX
-for the release tags.
+Fetch by tag=v${PV} instead of a hardcoded tag and add
+UPSTREAM_CHECK_GITTAGREGEX for the release tags.
 
-Backport the pending upstream fix for musl (flatpak/xdg-desktop-portal
-PR 2258): 1.22.2 uses glibc's TEMP_FAILURE_RETRY in document-portal-fuse.c;
-include glnx-macros.h, which provides a fallback definition.
+Drop 0001-build-cmake-generate-proper-.so-links-when-installin.patch,
+backported upstream as 8df3de9c in this release.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...fuse-include-glnx-macros.h-for-musl-.patch | 26 +++++++++++++++++++
- ...1.22.1.bb => xdg-desktop-portal_1.22.2.bb} |  5 +++-
- 2 files changed, 30 insertions(+), 1 deletion(-)
- create mode 100644 meta-oe/recipes-support/xdg-desktop-portal/xdg-desktop-portal/0001-document-portal-fuse-include-glnx-macros.h-for-musl-.patch
- rename meta-oe/recipes-support/xdg-desktop-portal/{xdg-desktop-portal_1.22.1.bb => xdg-desktop-portal_1.22.2.bb} (91%)
+ ...rate-proper-.so-links-when-installin.patch | 71 -------------------
+ .../lvgl/{lvgl_9.6.0.bb => lvgl_9.6.1.bb}     |  7 +-
+ 2 files changed, 3 insertions(+), 75 deletions(-)
+ delete mode 100644 meta-oe/recipes-graphics/lvgl/files/0001-build-cmake-generate-proper-.so-links-when-installin.patch
+ rename meta-oe/recipes-graphics/lvgl/{lvgl_9.6.0.bb => lvgl_9.6.1.bb} (74%)
 
-diff --git a/meta-oe/recipes-support/xdg-desktop-portal/xdg-desktop-portal/0001-document-portal-fuse-include-glnx-macros.h-for-musl-.patch b/meta-oe/recipes-support/xdg-desktop-portal/xdg-desktop-portal/0001-document-portal-fuse-include-glnx-macros.h-for-musl-.patch
-new file mode 100644
-index 0000000000..868a37284d
---- /dev/null
-+++ b/meta-oe/recipes-support/xdg-desktop-portal/xdg-desktop-portal/0001-document-portal-fuse-include-glnx-macros.h-for-musl-.patch
-@@ -0,0 +1,26 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Duncan Overbruck <mail@duncano.de>
-+Date: Wed, 16 Dec 2026 19:33:52 +0100
-+Subject: [PATCH] document-portal-fuse: include glnx-macros.h for musl compat
-+
-+The `TEMP_FAILURE_RETRY` macro is defined by glibc and not available
-+with musl. It is included in glnx-macros.h for compatibility.
-+
-+Upstream-Status: Submitted [https://github.com/flatpak/xdg-desktop-portal/pull/2258]
-+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-+---
-+ document-portal/document-portal-fuse.c | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/document-portal/document-portal-fuse.c b/document-portal/document-portal-fuse.c
-+index 9add850..dbd33d9 100644
-+--- a/document-portal/document-portal-fuse.c
-++++ b/document-portal/document-portal-fuse.c
-+@@ -42,6 +42,7 @@
-+ #include <gio/gio.h>
-+ #include <glib-unix.h>
-+ #include <glib/gprintf.h>
-++#include <glnx-macros.h>
-+ 
-+ #include "document-store.h"
-+ #include "src/xdp-utils.h"
-diff --git a/meta-oe/recipes-support/xdg-desktop-portal/xdg-desktop-portal_1.22.1.bb b/meta-oe/recipes-support/xdg-desktop-portal/xdg-desktop-portal_1.22.2.bb
-similarity index 91%
-rename from meta-oe/recipes-support/xdg-desktop-portal/xdg-desktop-portal_1.22.1.bb
-rename to meta-oe/recipes-support/xdg-desktop-portal/xdg-desktop-portal_1.22.2.bb
-index 0ae75118ed..7486ce12f4 100644
---- a/meta-oe/recipes-support/xdg-desktop-portal/xdg-desktop-portal_1.22.1.bb
-+++ b/meta-oe/recipes-support/xdg-desktop-portal/xdg-desktop-portal_1.22.2.bb
-@@ -31,9 +31,10 @@ SRC_URI = " \
- 	git://gitlab.gnome.org/GNOME/libglnx.git;protocol=https;branch=master;name=libglnx;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/subprojects/libglnx \
- 	git://gitlab.gnome.org/GNOME/gvdb.git;protocol=https;branch=main;name=gvdb;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/subprojects/gvdb \
- 	file://0001-meson.build-add-a-hack-for-crosscompile.patch \
-+	file://0001-document-portal-fuse-include-glnx-macros.h-for-musl-.patch \
- "
+diff --git a/meta-oe/recipes-graphics/lvgl/files/0001-build-cmake-generate-proper-.so-links-when-installin.patch b/meta-oe/recipes-graphics/lvgl/files/0001-build-cmake-generate-proper-.so-links-when-installin.patch
+deleted file mode 100644
+index 07e6557cb7..0000000000
+--- a/meta-oe/recipes-graphics/lvgl/files/0001-build-cmake-generate-proper-.so-links-when-installin.patch
++++ /dev/null
+@@ -1,71 +0,0 @@
+-From a9841c03f4670d1b0373cb869573740df92cd1cf Mon Sep 17 00:00:00 2001
+-From: Thorsten Schmelzer <t.schmelzer@phytec.de>
+-Date: Tue, 6 Oct 2026 11:58:15 +0200
+-Subject: [PATCH] build(cmake): generate proper .so links when installing
+- shared library
+-
+-Commit 789d453 removed the set_target_properties sections for the
+-library installations. That results in only the plain liblvgl.so being
+-installed in the install location, when building a shared library.
+-Other package and build systems (like yocto), however expect to have a
+-proper versioned library and links like this:
+-liblvgl.so -> liblvgl.so.9
+-liblvgl.so.9 -> liblvgl.so.9.6.0
+-liblvgl.so.9.6.0
+-
+-Fix this by setting VERSION and SOVERSION in set_target_properties
+-for lvgl, lvgl_demos and lvgl_examples library targets.
+-
+-Upstream-Status: Backport [8df3de9c4c5e45ad7b0fef5adc2fa6eaa5d21579]
+-
+-Signed-off-by: Thorsten Schmelzer <t.schmelzer@phytec.de>
+----
+- env_support/cmake/install.cmake | 21 +++++++++++++++++++++
+- 1 file changed, 21 insertions(+)
+-
+-diff --git a/env_support/cmake/install.cmake b/env_support/cmake/install.cmake
+-index cb647af9ea9b..93a0272f81c8 100644
+---- a/env_support/cmake/install.cmake
+-+++ b/env_support/cmake/install.cmake
+-@@ -91,6 +91,13 @@ install(
+-     DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/lvgl"
+- )
+- 
+-+set_target_properties(
+-+    lvgl
+-+    PROPERTIES OUTPUT_NAME lvgl
+-+    VERSION ${LVGL_VERSION}
+-+    SOVERSION ${LVGL_SOVERSION}
+-+)
+-+
+- install(TARGETS lvgl
+-     EXPORT lvglTargets
+-     ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+-@@ -132,6 +139,13 @@ if(CONFIG_LV_BUILD_DEMOS)
+-         FILES_MATCHING PATTERN "*.h"
+-     )
+- 
+-+    set_target_properties(
+-+        lvgl_demos
+-+        PROPERTIES OUTPUT_NAME lvgl_demos
+-+        VERSION ${LVGL_VERSION}
+-+        SOVERSION ${LVGL_SOVERSION}
+-+    )
+-+
+-     # Demo library target (if you build one)
+-     install(TARGETS lvgl_demos
+- 	EXPORT lvglDemosTargets
+-@@ -155,6 +169,13 @@ if(CONFIG_LV_BUILD_EXAMPLES)
+-         FILES_MATCHING PATTERN "*.h"
+-     )
+- 
+-+    set_target_properties(
+-+        lvgl_examples
+-+        PROPERTIES OUTPUT_NAME lvgl_examples
+-+        VERSION ${LVGL_VERSION}
+-+        SOVERSION ${LVGL_SOVERSION}
+-+    )
+-+
+-     install(TARGETS lvgl_examples
+- 	EXPORT lvglExamplesTargets
+-         ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+diff --git a/meta-oe/recipes-graphics/lvgl/lvgl_9.6.0.bb b/meta-oe/recipes-graphics/lvgl/lvgl_9.6.1.bb
+similarity index 74%
+rename from meta-oe/recipes-graphics/lvgl/lvgl_9.6.0.bb
+rename to meta-oe/recipes-graphics/lvgl/lvgl_9.6.1.bb
+index 260ea094e6..f7876a55d6 100644
+--- a/meta-oe/recipes-graphics/lvgl/lvgl_9.6.0.bb
++++ b/meta-oe/recipes-graphics/lvgl/lvgl_9.6.1.bb
+@@ -9,11 +9,10 @@ HOMEPAGE = "https://lvgl.io/"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENCE.txt;md5=4570b6241b4fced1d1d18eb691a0e083"
  
--SRCREV_main = "1d20fadc304f6601452b5db65ed91197dba77041"
-+SRCREV_main = "0340706c212713ed76c5303417dea4c6ebd8edca"
+-SRC_URI = "git://github.com/lvgl/lvgl;protocol=https;branch=release/v9.6;tag=v9.6.0 \
+-           file://0001-build-cmake-generate-proper-.so-links-when-installin.patch \
+-           "
++SRC_URI = "git://github.com/lvgl/lvgl;protocol=https;branch=release/v9.6;tag=v${PV}"
  
- # this revision comes from subprojects/libglnx.wrap file of the main source repo
- SRCREV_libglnx = "ff64d52116ae74f0d25e24f089db28921ea171ff"
-@@ -42,6 +43,8 @@ SRCREV_gvdb = "c6f2359cc1d00f16e0a0e2527fa0bc1882b8b5ab"
+-SRCREV = "80ca777e37a2b176770726a02e07a6fb79ef0b39"
++SRCREV = "a57f5f6880774798fed780267f0c7f7ed28e4973"
++UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
  
- SRCREV_FORMAT = "main"
+ inherit cmake pkgconfig
  
-+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
-+
- FILES:${PN} += "${libdir}/systemd ${datadir}/dbus-1"
- 
- EXTRA_OEMESON += " \
