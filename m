@@ -1,125 +1,117 @@
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10872.1797469163545197114
+Received: from cetc.com.cn (cetc.com.cn [220.181.39.39])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.14549.1797485193888695679
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 16 Dec 2026 16:59:23 -0800
+ Wed, 16 Dec 2026 21:26:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=K8/rqKJ0;
- spf=pass (domain: gmail.com, ip: 74.125.224.44, mailfrom: schonm@gmail.com)
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-680bbcc9b6dso158779d50.2
-        for <openembedded-devel@lists.openembedded.org>; Wed, 16 Dec 2026 16:59:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797469163; x=1798073963; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xluFY8HFgo9vv8VzaUP52z021PBX18hA/nIEKdwoN3E=;
-        b=K8/rqKJ0+zIuOdWifTRXktsf1C+pBPJYw3eu5SqFf392GKssYzSEdCuuDix7NL5YgE
-         bdz6TIVUDKL3hfAi+/KYWcGv209AfQKQJuQVdiVrVX6CMt5kwyrZWLdKRLzZpY63sMuG
-         X/kQ9VxBf5wQULcyNzKpP82++8iXDjJtZeIL5ErslChH9jgueWv6gu5T5jCsbv46aQoI
-         4pQzNo9xa+F44bsstV9epf+Puluu0Dee8rcnJu5VuklrlhzHoL7GPEJ9dB9yonq910C9
-         O4Wafpxj8/DxDcDhFTxRvnuVcxqvyaYd7aqraMQaM/0wZQ7xZLlirOrR1uaVZknEyN0G
-         aBYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797469163; x=1798073963;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xluFY8HFgo9vv8VzaUP52z021PBX18hA/nIEKdwoN3E=;
-        b=VbLapKMV1jLn44KFXBqZDw+SJh29rpQ2hGLs5BPyaf/5zjwSBAT/sGVicQv0B5+UXa
-         cqpDBVwxGEtJI5sx921uAMrQpJ1nusdB23pW2jhc3tswVUfgT7taVffzqK0jEOkGDpA+
-         nmpnS3ZpMV6G3CZyX6fljXuLNsrhzmBtxGqEPiGpc66KSacPHdn8HmXBxjtaMmnjXAiI
-         Ht/Rs3WaKv5Hh+ksiM8vsMB4ctIdSCAli6IerxwgP5y80wcQSjIhIOGxhUBKjyRKqr4F
-         pmjT9V5w6VjJK8sGTRu3KSWYaWd1UegU+nG5kaMMr2NVbZyx1RVm5G2TwoCiMo9wiQ6D
-         8jag==
-X-Gm-Message-State: AB4q+uGvwprPS6RFWSva9ogUWV0ebW3vxG3JM3GSSqHLBoDXyn5a2lke
-	64yTbFAWLeB0wAr2zeDz3VqDQ9LbJNz3FeN22mHtneRom0RwWiRCKb6VV8NvCnjM
-X-Gm-Gg: AZFdTZdFjuxEx/bSomnNbVdn8JwNj4oAksbUkxRjHuCXKvB4511oDrZMPgQgzyV2gVb
-	MBWF4zVL5MEL7LVtpEsd2GUPFSYjQLfqvjTVAwbjzcy9iEXVDuMY8UQCNZAfJj8jRSz2wT0NQV+
-	crwWvn+Q0jErNTPFi7iuD6PzYhb8bwaWvpfYIeYbrjycRp0DO5vK6kAh3EdJntoX0yCvkaf9P4t
-	+3twdinuQ2XqQ4Ro0slonVaIoNIcwv2OlC6ECIUWy4hrHeRnYIR7qQz3n83R2/RUraMV0KsJOti
-	Xx78Aix22OSlvuIy7mHMBmbZGu7ej2B86k/k2kUoLbGxMNqglAgB6meNdcApmU6HGBdY+yt/Zad
-	2eXEgSOu8N+L5tQ/3DIFTBNMH1o9QxtCf2NcwcuAvkFHSEx10eya778NxrlkLMXhW0Uk8qpUKFC
-	d9GOjVNiOTA2OhpzkaP73HHMduL2/d+/Zq82STFUjMkBMEVgCsiCYt2VoZvWk9hzZWQDCTbT2gU
-	rHgs9wewH16UIRmvPivmN2XLViTIIwbfK7JI/XGWencLN+uiLdYryoqWh07lrhqEvD76ksnv/uE
-	0gjzOJFfgdJsN+3cY1YliDzEoYizqct2Yc74kGoRjNUWHeqCjfJ5jLOuVHi8iIlBG3MdOYesR+V
-	4GdDGBpLIitQZhsvi2xGjXBhrY6zHufIHE+DVYTsT7DZhRL/LSAcPUuc5rbPNxQBk7yU+Q40=
-X-Received: by 2002:a05:690e:1286:b0:680:be1f:ec57 with SMTP id 956f58d0204a3-680be1fefe3mr35620d50.36.1797469162606;
-        Wed, 16 Dec 2026 16:59:22 -0800 (PST)
-Return-Path: <schonm@gmail.com>
-Received: from localhost.localdomain ([67.7.74.75])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68095362403sm2609166d50.8.2026.12.16.16.59.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 16:59:22 -0800 (PST)
-From: Jason Schonberg <schonm@gmail.com>
-To: openembedded-devel@lists.openembedded.org
-Cc: Jason Schonberg <schonm@gmail.com>
-Subject: [meta-perl][PATCH] libunicode-linebreak-perl: patch CVE-2026-8594
-Date: Wed, 16 Dec 2026 19:59:13 -0500
-Message-ID: <20261217005913.175744-1-schonm@gmail.com>
-X-Mailer: git-send-email 2.43.0
+ dkim=none (message not signed); spf=pass (domain: cetc.com.cn, ip: 220.181.39.39, mailfrom: chenqi_hycx@cetc.com.cn)
+Received: from mail.cetc.com.cn (unknown [123.125.172.206])
+	by mtasvr (Coremail) with SMTP id _____wAn1LnecSNr9NkAAA--.3379S3;
+	Thu, 17 Dec 2026 13:23:42 +0800 (CST)
+Received: from [192.168.31.243] (unknown [123.125.172.206])
+	by front01 (Coremail) with SMTP id C6CowADXC9d8ciNrbqUAAA--.936S2;
+	Thu, 17 Dec 2026 13:26:20 +0800 (CST)
+Message-ID: <add65e3d-87b6-43fa-8273-9ac9c00c7665@cetc.com.cn>
+Date: Thu, 17 Dec 2026 13:26:12 +0800
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [oe] [meta-oe][PATCH 08/13] audit: Upgrade 4.2.1 -> 4.2.2
+To: raj.khem@gmail.com, openembedded-devel@lists.openembedded.org
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>
+References: <20261204183211.546018-1-khem.raj@oss.qualcomm.com>
+ <20261204183211.546018-9-khem.raj@oss.qualcomm.com>
+Content-Language: en-US
+From: Chen Qi <chenqi_hycx@cetc.com.cn>
+In-Reply-To: <20261204183211.546018-9-khem.raj@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID: C6CowADXC9d8ciNrbqUAAA--.936S2
+X-CM-SenderInfo: xfkh015lbk5un06fv33fof0zgofq/1tbiAQYECmsikFARtgAAsn
+X-CM-DELIVERINFO: =?B?JLD7rKc9tbm9bwt5VqgwP2Pu2dSP9LtrOQxHOAXUJl/eWtrOBydmTZkAAV6p44o2Ir
+	PoODkXvEA96EkWVMgXpQVgXWZJCm556k3Z3FFCxc4IDbvNAi00Rk2RGGcwUmeWFC5QoZ35
+	7NIx5+ffN0h4BZrcx2B2I+anNDsKz31YLIfVD6m7bK+L467DHaANk47ixL8NZA==
+X-Coremail-Antispam: 1Uk129KBj93XoWxuF45AF1kCr18WF1xWF4xXwc_yoW5WF18pr
+	saqFWUtr4Yy3WxZwn7CFyUWr42grZ0kF15Crs8Ar10vFWkuF18Gr45ZFW5W3yag3s0yw4x
+	Jr4qqrW3Ja4kuwbCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3gc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_GrJv73VFW2AG
+	mfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYr7kC6x804xWl14x267AKxVWUJVW8JwAFc2x0x2
+	IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l
+	84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7
+	IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2
+	z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0c
+	Ia020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_
+	JF1lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrw
+	CY02Avz4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2Iq
+	xVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r
+	1Y6r17MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY
+	6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67
+	AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuY
+	vjxUzXo2UUUUU
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 00:59:31 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134531
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 05:26:44 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134532
 
-https://nvd.nist.gov/vuln/detail/cve-2026-8594
+Hi Khem,
 
-https://github.com/hatukanezumi/Unicode-LineBreak/pull/6/files
+4.2.2, compared to 4.2.1, introduced an incompatible change for Yocto:
 
-Signed-off-by: Jason Schonberg <schonm@gmail.com>
----
- .../CVE-2026-8594.patch                       | 24 +++++++++++++++++++
- .../libunicode-linebreak-perl_2019.001.bb     |  5 +++-
- 2 files changed, 28 insertions(+), 1 deletion(-)
- create mode 100644 meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl/CVE-2026-8594.patch
+https://github.com/linux-audit/audit-userspace/commit/3a0f32a827d9bbec0561851fea935b60e8de3ab1
 
-diff --git a/meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl/CVE-2026-8594.patch b/meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl/CVE-2026-8594.patch
-new file mode 100644
-index 0000000000..fdb101cf5b
---- /dev/null
-+++ b/meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl/CVE-2026-8594.patch
-@@ -0,0 +1,24 @@
-+From c1e12797da4226fd5076f434cc96156d824d8af1 Mon Sep 17 00:00:00 2001
-+From: Jason Schonberg <schonm@gmail.com>
-+Date: Wed, 16 Dec 2026 07:15:47 -0500
-+Subject: [PATCH] fix CVE-2026-8594
-+
-+Upstream-Status: Submitted [https://github.com/hatukanezumi/Unicode-LineBreak/pull/6]
-+Signed-off-by: Jason Schonberg <schonm@gmail.com>
-+---
-+ lib/Text/LineFold.pm | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/lib/Text/LineFold.pm b/lib/Text/LineFold.pm
-+index a0bd4db..2afd5c4 100644
-+--- a/lib/Text/LineFold.pm
-++++ b/lib/Text/LineFold.pm
-+@@ -410,7 +410,7 @@ sub fold {
-+         if ($s =~ $special_break) {
-+             $result .= $s;
-+         } else {
-+-            $result .= $self->break($str);
-++            $result .= $self->break($s);
-+         }
-+     }
-+ 
-diff --git a/meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl_2019.001.bb b/meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl_2019.001.bb
-index ae239c30d0..64fae0b942 100644
---- a/meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl_2019.001.bb
-+++ b/meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl_2019.001.bb
-@@ -10,7 +10,10 @@ HOMEPAGE = "https://metacpan.org/release/Unicode-LineBreak"
- LICENSE = "Artistic-1.0 OR GPL-1.0-or-later"
- LIC_FILES_CHKSUM = "file://README;beginline=5;endline=9;md5=b5e8b1099b86b86fbc315b50484231ab"
- 
--SRC_URI = "${CPAN_MIRROR}/authors/id/N/NE/NEZUMI/Unicode-LineBreak-${PV}.tar.gz"
-+SRC_URI = "${CPAN_MIRROR}/authors/id/N/NE/NEZUMI/Unicode-LineBreak-${PV}.tar.gz \
-+           file://ptest-perl/run-ptest \
-+           file://CVE-2026-8594.patch \
-+           "
- 
- SRC_URI[sha256sum] = "486762e4cacddcc77b13989f979a029f84630b8175e7fef17989e157d4b6318a"
- 
--- 
-2.43.0
+It requires:
+1) All parent directories must have no group/other write permission
+2) No symlink in the path
+
+The second one looks easy to fix, we conditionally use 
+/var/volatile/log/audit or /var/log/audit according to 
+FILESYSTEM_PERMS_TABLES setting.
+
+The first one is the concerning one. Our /var/volatile mounts as 1777 
+which is tmpfs default.
+Do you think we should change in oe-core to make /var/volatile mount as 
+0755 by default?
+Any other idea?
+
+Regards,
+Qi
+
+On 12/5/26 02:32, Khem Raj via openembedded-devel wrote:
+> Remote TLS connections now reject peers that do not select the
+> configured PSK. libauplugin uses a new saved-queue format and migrates
+> old queues automatically (records may be replayed once). Fixes
+> dispatcher and listener startup, V0 dispatch truncating events, and
+> rejects malformed GSS and remote V2 frames. Adds Landlock audit types
+> and fchroot to the syscall table.
+>
+> Add UPSTREAM_CHECK_GITTAGREGEX to skip the beta and old audit-* tags.
+>
+> Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+> ---
+>   .../recipes-security/audit/{audit_4.2.1.bb => audit_4.2.2.bb}  | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
+>   rename meta-oe/recipes-security/audit/{audit_4.2.1.bb => audit_4.2.2.bb} (97%)
+>
+> diff --git a/meta-oe/recipes-security/audit/audit_4.2.1.bb b/meta-oe/recipes-security/audit/audit_4.2.2.bb
+> similarity index 97%
+> rename from meta-oe/recipes-security/audit/audit_4.2.1.bb
+> rename to meta-oe/recipes-security/audit/audit_4.2.2.bb
+> index 4a764a1257..c7bf65ddd5 100644
+> --- a/meta-oe/recipes-security/audit/audit_4.2.1.bb
+> +++ b/meta-oe/recipes-security/audit/audit_4.2.2.bb
+> @@ -12,7 +12,8 @@ SRC_URI = "git://github.com/linux-audit/${BPN}-userspace.git;branch=master;proto
+>              file://auditd \
+>             "
+>   
+> -SRCREV = "00659601cc23dc243bb0f451977636ff77fcf80f"
+> +SRCREV = "6926b5ae987e6d2c8873b3e0fe55496db3eea98c"
+> +UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
+>   
+>   inherit autotools python3targetconfig update-rc.d systemd bash-completion
+>   
+>
+> -=-=-=-=-=-=-=-=-=-=-=-
+> Links: You receive all messages sent to this group.
+> View/Reply Online (#134046): https://lists.openembedded.org/g/openembedded-devel/message/134046
+> Mute This Topic: https://lists.openembedded.org/mt/122596216/10573603
+> Group Owner: openembedded-devel+owner@lists.openembedded.org
+> Unsubscribe: https://lists.openembedded.org/g/openembedded-devel/unsub [chenqi_hycx@cetc.com.cn]
+> -=-=-=-=-=-=-=-=-=-=-=-
 
