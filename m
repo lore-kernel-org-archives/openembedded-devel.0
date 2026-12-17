@@ -1,113 +1,125 @@
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10175.1797466799535554340
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.10872.1797469163545197114
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 16 Dec 2026 16:19:59 -0800
+ Wed, 16 Dec 2026 16:59:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=lhYRIxz+;
- spf=pass (domain: gmail.com, ip: 74.125.82.49, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1a2761c69fbso397463c88.0
-        for <openembedded-devel@lists.openembedded.org>; Wed, 16 Dec 2026 16:19:59 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=K8/rqKJ0;
+ spf=pass (domain: gmail.com, ip: 74.125.224.44, mailfrom: schonm@gmail.com)
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-680bbcc9b6dso158779d50.2
+        for <openembedded-devel@lists.openembedded.org>; Wed, 16 Dec 2026 16:59:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797466799; x=1798071599; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TKjXz16ecbplXY75HXhs5F6ACG04OIXBIKFMDEZ/Wd8=;
-        b=lhYRIxz+Xx7eE+vkFoY7ly6pwoBPIK60lRGdOkkAERXHBGxG+okPVRPkD09yOWrohb
-         Zu/rO8/GOKT0CWRNh6wbZLAaQdCP3Xbu7PyTI6t5cAnqozV2v6bswffmmmuTIohRdRcO
-         kZZ7bGOlPcXL+NJNIDmvSjeQ4zyeSuPsy4jOHfX+Xmj9F730JEzUmHWen86nqS0S0jvx
-         dJpwGVTL51SZdNNWTUEDxf0gIDTY5syUo6R1ptbuXJz8FUMQoxUKVnxQ3rKuvkwlbzSL
-         ZoVSSBKfqm74XcS9Atn0OcPQIzYMsCh1c4VW1GobvaK4PmkS3ObUk6BvmMjePS16C8oD
-         Mutw==
+        d=gmail.com; s=20260707; t=1797469163; x=1798073963; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xluFY8HFgo9vv8VzaUP52z021PBX18hA/nIEKdwoN3E=;
+        b=K8/rqKJ0+zIuOdWifTRXktsf1C+pBPJYw3eu5SqFf392GKssYzSEdCuuDix7NL5YgE
+         bdz6TIVUDKL3hfAi+/KYWcGv209AfQKQJuQVdiVrVX6CMt5kwyrZWLdKRLzZpY63sMuG
+         X/kQ9VxBf5wQULcyNzKpP82++8iXDjJtZeIL5ErslChH9jgueWv6gu5T5jCsbv46aQoI
+         4pQzNo9xa+F44bsstV9epf+Puluu0Dee8rcnJu5VuklrlhzHoL7GPEJ9dB9yonq910C9
+         O4Wafpxj8/DxDcDhFTxRvnuVcxqvyaYd7aqraMQaM/0wZQ7xZLlirOrR1uaVZknEyN0G
+         aBYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797466799; x=1798071599;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TKjXz16ecbplXY75HXhs5F6ACG04OIXBIKFMDEZ/Wd8=;
-        b=2AyVFhRfh5oFvbNqfjQgwL3i9fPapgTWnKSHqyz61ExRAWFzG9T+fl7IHonibz6kHt
-         teDbpUhX/EhyDJ6JVZhkhbtnkyK3e3BF+HgRPaF7vyNmq/H1PQFLgOTnEx7SKSH5UPRC
-         CaFxA5Mr++VaLGAkpFzH/+cyYTnCZ/DcPCb8l0flQHHRq5g3b6wSF5TmRJPlINagI3Qz
-         WouHXpBmLTiCU28U4URd+gZsY0s+Ph1znhb6dVeoSxZVUnWWwyDNWw54XtceR/+6gXAV
-         eQIeKVW12rvYtJc21s9z56s/bw05sQ5FtjgZUQrEkplqoctI8QzSeoJxDNeZ1bzvvR5A
-         8BFQ==
-X-Gm-Message-State: AB4q+uFDKcgJ3GSaWEbA8qbREAGVMoWDOfKmIZqMlJnhxIshG31pN0Mh
-	1PxcPGrOGgdO/5C1fNEDyKVYsMRbJdni/rMJl+lXmurUgdNUYKHi2lb/p9oEx5GMpfk=
-X-Gm-Gg: AZFdTZfRdrKD5MybTXumhABnwD/L+Xi83aFi8p3OoDghgvo/vn2FoOA9vSooWEdmGnN
-	eXlqThep4yCrNPI5uLkLvP5f3WAV2+aWrD5OudtUE73t+ycy2ocGMpzKWyfU3733os+epRVxiqO
-	3QojEovK2UDj8kO20ybNguWD8zXK+MbjZC+QlrAhgn8r9q2/AMI9KxbwCFYJbZ4R/wvNSTw2zUg
-	9vzhWm+RXwFiHulVSu1m0/3uZv4BIbGyGCkl7os4BNSn9WGJQcM9G+bvEaydUyTLJNHFZGtOUqn
-	FJ/7mygFu/twc3nUkybhzjVF10iwCv74fkgTQv2NgEC4SLAu/8t62pn681hr2DQGAQZ4cQSOHVq
-	yJK4xqLr3R2whkuythwRzpo8fkxPEZI5B8/DzdmZ8u/hvRMsMeXA52oxUmmbwN90CJewuK8wXoe
-	MSkeAFCgGjhRR+ac3Yhyu0NtcZNkWJJ3i9AFfjRntGiw/o2t2SQh48y0rSsONGE2lhzyG4Btp6c
-	Bh5t4O+JPXaiv2HxlEMzkEISSzHeRrsjB/C19aTZHDEFLEZS4sG/Wc9SigaiBqqxm2xkrAoBZkE
-	WJwDoyKZSayUKXPYEq0pSKYF5BNvPdkXhsr5zrrs5kcfbOgtGtVnPEgBBaGYhbCZdXn/ByfS3Lo
-	2ldrwbHKYgY+VKQKrjicbz3NC0/TiXzyvfBWWJYgJGLYkSW+OmNj3tlsPg4BXSwuFwyrGyvpjwy
-	+KDhALfpL3XvYoINy+VGh6AfV2gDbWfTII35RTLgOBRsc9PBjs8Ir+QweTdil3ypvqm/hGmy3N3
-	aFLx8cNqHoFNJb1r5vMY177dSe7AC9y+7TW+4DSqwkRdDH6B/FIvxoZ9JqETAIDQOMu7qZ/uyAA
-	haA9iQ3wPo+V853Yj7GDseSmjw==
-X-Received: by 2002:a05:701a:6950:20b0:1bb:5bd:be0a with SMTP id a92af1059eb24-1bc0c4e5b70mr25803c88.29.1797466798702;
-        Wed, 16 Dec 2026 16:19:58 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a92e5sm13976388c88.8.2026.12.16.16.19.57
+        d=1e100.net; s=20260707; t=1797469163; x=1798073963;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xluFY8HFgo9vv8VzaUP52z021PBX18hA/nIEKdwoN3E=;
+        b=VbLapKMV1jLn44KFXBqZDw+SJh29rpQ2hGLs5BPyaf/5zjwSBAT/sGVicQv0B5+UXa
+         cqpDBVwxGEtJI5sx921uAMrQpJ1nusdB23pW2jhc3tswVUfgT7taVffzqK0jEOkGDpA+
+         nmpnS3ZpMV6G3CZyX6fljXuLNsrhzmBtxGqEPiGpc66KSacPHdn8HmXBxjtaMmnjXAiI
+         Ht/Rs3WaKv5Hh+ksiM8vsMB4ctIdSCAli6IerxwgP5y80wcQSjIhIOGxhUBKjyRKqr4F
+         pmjT9V5w6VjJK8sGTRu3KSWYaWd1UegU+nG5kaMMr2NVbZyx1RVm5G2TwoCiMo9wiQ6D
+         8jag==
+X-Gm-Message-State: AB4q+uGvwprPS6RFWSva9ogUWV0ebW3vxG3JM3GSSqHLBoDXyn5a2lke
+	64yTbFAWLeB0wAr2zeDz3VqDQ9LbJNz3FeN22mHtneRom0RwWiRCKb6VV8NvCnjM
+X-Gm-Gg: AZFdTZdFjuxEx/bSomnNbVdn8JwNj4oAksbUkxRjHuCXKvB4511oDrZMPgQgzyV2gVb
+	MBWF4zVL5MEL7LVtpEsd2GUPFSYjQLfqvjTVAwbjzcy9iEXVDuMY8UQCNZAfJj8jRSz2wT0NQV+
+	crwWvn+Q0jErNTPFi7iuD6PzYhb8bwaWvpfYIeYbrjycRp0DO5vK6kAh3EdJntoX0yCvkaf9P4t
+	+3twdinuQ2XqQ4Ro0slonVaIoNIcwv2OlC6ECIUWy4hrHeRnYIR7qQz3n83R2/RUraMV0KsJOti
+	Xx78Aix22OSlvuIy7mHMBmbZGu7ej2B86k/k2kUoLbGxMNqglAgB6meNdcApmU6HGBdY+yt/Zad
+	2eXEgSOu8N+L5tQ/3DIFTBNMH1o9QxtCf2NcwcuAvkFHSEx10eya778NxrlkLMXhW0Uk8qpUKFC
+	d9GOjVNiOTA2OhpzkaP73HHMduL2/d+/Zq82STFUjMkBMEVgCsiCYt2VoZvWk9hzZWQDCTbT2gU
+	rHgs9wewH16UIRmvPivmN2XLViTIIwbfK7JI/XGWencLN+uiLdYryoqWh07lrhqEvD76ksnv/uE
+	0gjzOJFfgdJsN+3cY1YliDzEoYizqct2Yc74kGoRjNUWHeqCjfJ5jLOuVHi8iIlBG3MdOYesR+V
+	4GdDGBpLIitQZhsvi2xGjXBhrY6zHufIHE+DVYTsT7DZhRL/LSAcPUuc5rbPNxQBk7yU+Q40=
+X-Received: by 2002:a05:690e:1286:b0:680:be1f:ec57 with SMTP id 956f58d0204a3-680be1fefe3mr35620d50.36.1797469162606;
+        Wed, 16 Dec 2026 16:59:22 -0800 (PST)
+Return-Path: <schonm@gmail.com>
+Received: from localhost.localdomain ([67.7.74.75])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68095362403sm2609166d50.8.2026.12.16.16.59.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 16:19:58 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: openembedded-devel@lists.openembedded.org,
-	Marco Felsch <m.felsch@pengutronix.de>
-Cc: yocto@pengutronix.de
-Subject: Re: [PATCH 4/4] rsinit: add support for different build types
-Date: Wed, 16 Dec 2026 16:19:56 -0800
-Message-ID: <20261217001956.551897-1-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <lfsro2wdxh7dvo2rmkqddcausrjhcnbi56oyml37czn2spamvu@pea3fibnehcw>
-References: <20261216-mfe-rsinit-v1-0-08d9b28d87ae@pengutronix.de> <20261216-mfe-rsinit-v1-4-08d9b28d87ae@pengutronix.de> <20261216173151.1907437-1-khem.raj@oss.qualcomm.com> <lfsro2wdxh7dvo2rmkqddcausrjhcnbi56oyml37czn2spamvu@pea3fibnehcw>
+        Wed, 16 Dec 2026 16:59:22 -0800 (PST)
+From: Jason Schonberg <schonm@gmail.com>
+To: openembedded-devel@lists.openembedded.org
+Cc: Jason Schonberg <schonm@gmail.com>
+Subject: [meta-perl][PATCH] libunicode-linebreak-perl: patch CVE-2026-8594
+Date: Wed, 16 Dec 2026 19:59:13 -0500
+Message-ID: <20261217005913.175744-1-schonm@gmail.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 00:20:01 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134530
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 00:59:31 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134531
 Content-Type: text/plain; charset="utf-8"
 
-On 26-12-16 23:56, Marco Felsch wrote:
->> The /init taken from the musl multiconfig's deploy directory is read
->> directly in do_install. I am not sure a change there reaches this
->> task's signature, so sstate could hand back a stale binary.
->
-> Sorry I'm not so familiar with the sstate signatures. What shall I test?
+https://nvd.nist.gov/vuln/detail/cve-2026-8594
 
-I looked into it, and the dependency itself is fine. bitbake turns the
-mcdepends entry into a normal task dependency, and OE's signature filter
-keeps it, so the hash of the musl do_deploy goes into the glibc
-do_install hash. A change on the musl side does make the glibc side
-rebuild.
+https://github.com/hatukanezumi/Unicode-LineBreak/pull/6/files
 
-You can confirm it like this, after a tiny build with RSINIT_MUSL_MC set:
+Signed-off-by: Jason Schonberg <schonm@gmail.com>
+---
+ .../CVE-2026-8594.patch                       | 24 +++++++++++++++++++
+ .../libunicode-linebreak-perl_2019.001.bb     |  5 +++-
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+ create mode 100644 meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl/CVE-2026-8594.patch
 
-  bitbake-dumpsig -t rsinit do_install
+diff --git a/meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl/CVE-2026-8594.patch b/meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl/CVE-2026-8594.patch
+new file mode 100644
+index 0000000000..fdb101cf5b
+--- /dev/null
++++ b/meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl/CVE-2026-8594.patch
+@@ -0,0 +1,24 @@
++From c1e12797da4226fd5076f434cc96156d824d8af1 Mon Sep 17 00:00:00 2001
++From: Jason Schonberg <schonm@gmail.com>
++Date: Wed, 16 Dec 2026 07:15:47 -0500
++Subject: [PATCH] fix CVE-2026-8594
++
++Upstream-Status: Submitted [https://github.com/hatukanezumi/Unicode-LineBreak/pull/6]
++Signed-off-by: Jason Schonberg <schonm@gmail.com>
++---
++ lib/Text/LineFold.pm | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/lib/Text/LineFold.pm b/lib/Text/LineFold.pm
++index a0bd4db..2afd5c4 100644
++--- a/lib/Text/LineFold.pm
+++++ b/lib/Text/LineFold.pm
++@@ -410,7 +410,7 @@ sub fold {
++         if ($s =~ $special_break) {
++             $result .= $s;
++         } else {
++-            $result .= $self->break($str);
+++            $result .= $self->break($s);
++         }
++     }
++ 
+diff --git a/meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl_2019.001.bb b/meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl_2019.001.bb
+index ae239c30d0..64fae0b942 100644
+--- a/meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl_2019.001.bb
++++ b/meta-perl/recipes-perl/libunicode/libunicode-linebreak-perl_2019.001.bb
+@@ -10,7 +10,10 @@ HOMEPAGE = "https://metacpan.org/release/Unicode-LineBreak"
+ LICENSE = "Artistic-1.0 OR GPL-1.0-or-later"
+ LIC_FILES_CHKSUM = "file://README;beginline=5;endline=9;md5=b5e8b1099b86b86fbc315b50484231ab"
+ 
+-SRC_URI = "${CPAN_MIRROR}/authors/id/N/NE/NEZUMI/Unicode-LineBreak-${PV}.tar.gz"
++SRC_URI = "${CPAN_MIRROR}/authors/id/N/NE/NEZUMI/Unicode-LineBreak-${PV}.tar.gz \
++           file://ptest-perl/run-ptest \
++           file://CVE-2026-8594.patch \
++           "
+ 
+ SRC_URI[sha256sum] = "486762e4cacddcc77b13989f979a029f84630b8175e7fef17989e157d4b6318a"
+ 
+-- 
+2.43.0
 
-The list of tasks it depends on should include
-mc:<your musl mc>:...rsinit_0.1.0.bb:do_deploy. Then change something
-that only affects the musl build, for example add a RUSTFLAGS append for
-rsinit in the musl multiconfig conf, run bitbake rsinit again and check
-that do_install reruns:
-
-  bitbake-diffsigs -t rsinit do_install
-
-should point at the do_deploy dependency. Also compare
-sha256sum of ${RSINIT_MC_DEPLOY_DIR}/init with the /init in the rsinit
-package, before and after.
-
-What the signature can't cover is the path. RSINIT_MUSL_MC_DEPLOY_DIR is
-guessed as ${TOPDIR}/tmp-<mc>/deploy, while do_deploy writes to whatever
-DEPLOY_DIR the musl multiconfig really uses. If the two differ, or the
-musl TMPDIR is changed later, do_install either fails or quietly picks
-up an old init left in tmp-<mc>, and the hash will look right either
-way. Please document that the multiconfig must use that TMPDIR, or
-check in do_install that the file is there and newer than the stamp of
-the musl do_deploy, and fail with a clear message otherwise.
-
-Thanks,
--Khem
