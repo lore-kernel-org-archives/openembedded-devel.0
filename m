@@ -1,90 +1,106 @@
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.210.1797524588747565525
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.228.1797524652184741858
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 17 Dec 2026 08:23:09 -0800
+ Thu, 17 Dec 2026 08:24:12 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=LJW8AnrZ;
- spf=pass (domain: konsulko.com, ip: 209.85.221.45, mailfrom: leon.anavi@konsulko.com)
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a42b34e930so785301f8f.2
-        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 08:23:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1797524587; x=1798129387; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5MpwhJ+UFvkgWZ1OGtNbP8A7dCjpyL8czJ/inzAxw9M=;
-        b=LJW8AnrZApDuYMEJiu52pblbuEobfLy6K5Hn/YbG7IgvNQwmHd9BfT9h7Wajb7mPV9
-         7aEUKCMTtqsvtig6w6cXUcMUXIn19aeBr+iov7i33KyMK2f+A+h4itxfoB3J/ekroUXt
-         rcb1g35rfHWeTIbQDtYbvyrgc+cbZJSn4MrEk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797524587; x=1798129387;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5MpwhJ+UFvkgWZ1OGtNbP8A7dCjpyL8czJ/inzAxw9M=;
-        b=j+ownt1ac168dvYoB8ZahW8BolNKpVDPc8moRjqP6Ekoki3HSWJtXJPel8atHSEt7H
-         1pgSn4o25L9VLowKtEe1TyRds7ifk5XKbv5dLv7wxlE8G/jHKix6QpFwkW2x2EVwVnUz
-         F+y8/hOpZZq+Sg7ev+iRZrPbDGUB62Hcyvw8tJipYmBks0Qsy3X4i1WBHRCA3ipSkCc7
-         P7gqXxWudzGfrMK4TSBowggUeUVtG4gKzA4EraPDzcplnks0aGdA3+lvQc+0qIU6pBxA
-         nT+PW9JM741j2u8ETDV/UDuchnrUubdwVO9J1NuAxfVKSPg1G/fkZs/dV0PY0F3rH363
-         M5rg==
-X-Gm-Message-State: AB4q+uEdqVITOPWx17GHs//27fGmlDCZgCHOsav6gkvLCOfijrKNjrLX
-	+HuUKUmm1m/TUzl4dHzhHBHVMli3793tg6p5ZiAHevOUKI2DioLKDr4PU3PTxg5fznsNI6XpRI1
-	Nz0HGFSU=
-X-Gm-Gg: AZFdTZfw/Ge/sGzUhZdo8zfUiG1vkMcImsncdHSGd622jBUjvEkpIhsKbJBIRLAOACq
-	HcJC5mNosCDIVWJlKzqyO/gxkY0/d4to8HrYuBK5FQ0VLYUsIzo2qpE3o3YeUUAOxCLxReryGVc
-	FL9xa2HD1MsLmo5ZQutBSS26urLRKTGmygfH8CgymGuIwlabMu/iJ74IFQjdqK+PjAMc6sGBu1H
-	OYGbHUqHS2RIiV/ID1+1ztP+Vy0MFuiTiE55R50Ldkr3Y2EOJfwRLuV2BCa0I+qHgTGQP8HP1Go
-	t94pILMJvaoYSZsb/uXSiNbmQckZXJdkm788YhWsNU3wTAJFwZ7guB/P9Og0NNGUUSaAw5gfQR0
-	RrnpYbHm+YPAzuf4vXB5/p5RZHNMEk3Az6jI5mSkST9586rCDi3rGqL9y05a3p2Vs47r3r1KxZr
-	MANBII7My3YzYwXnctkZN3A/OR+ETuBxGJ/zVbxrX6xC7r7Itf729MyUuQWNm/D+xrRTN/D6Bka
-	U+LLRS2wWPga/b00DHJQ/CIkFqnR9W32UO9YYs6Y3LCmwmdfQ1Z7ztXnBIdW7joccEOJg4wsxid
-	a06h6fR1HmmK4DX8K5qQ/5qDp6Nlg966J2TKBxY3QDSpUnPaGCH/n8d4uiKlr0sqyI17b1mT5Ts
-	SvWVg7oNkZQ5AHrD2H/x3J9QXHOvcKwXcMmNY+XK0rlQGtHBVhnDfWD/RgdCkhC6B+15IvNp1f1
-	M=
-X-Received: by 2002:a5d:584e:0:b0:4eb:ef33:8fec with SMTP id ffacd0b85a97d-4ec1d79c5aemr4614513f8f.15.1797524587253;
-        Thu, 17 Dec 2026 08:23:07 -0800 (PST)
-Return-Path: <leon.anavi@konsulko.com>
-Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e6asm14313788f8f.35.2026.12.17.08.23.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:23:06 -0800 (PST)
-From: Leon Anavi <leon.anavi@konsulko.com>
+ dkim=fail reason="dkim: body hash did not verify" header.i=@arm.com header.s=foss header.b=OgUsdfxr;
+ spf=pass (domain: arm.com, ip: 217.140.110.172, mailfrom: ross.burton@arm.com)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E1A0C143D
+	for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 08:24:08 -0800 (PST)
+Received: from cesw-amp-gbt-1s-m12830-04.lab.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 394FC3F628
+	for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 08:24:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797524651; bh=7vmtiKTQFStIqFvMn7QyJxGBD0Y19zXBgV83/nPYs+4=;
+	h=From:To:Subject:Date:From;
+	b=OgUsdfxrNPHVFi/MApRXiR1Syt4xXX8xX6261sO/m83I6WSIqjFZtpUGIQiiQzyPJ
+	 hu3K92ftWuITED29XLZe1EIVaXucHcn4xJCD5NNoniXOKMCiceHVhD6AdSrkBosHLE
+	 xJRTKPYX3ilXf+dYSr/MoEQ3TqhTmR7akDQQRbdU=
+From: Ross Burton <ross.burton@arm.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Leon Anavi <leon.anavi@konsulko.com>
-Subject: [meta-python][PATCH] python3-python-dotenv: Use booleans for PTEST_ENABLED
-Date: Thu, 17 Dec 2026 18:23:03 +0200
-Message-ID: <20261217162303.534386-1-leon.anavi@konsulko.com>
-X-Mailer: git-send-email 2.47.3
+Subject: [PATCH] libsdl3: inherit dlopen-rdepends
+Date: Thu, 17 Dec 2026 16:24:07 +0000
+Message-ID: <20261217162407.1407754-1-ross.burton@arm.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ARM-No-Footer: NoDisclaimer
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 16:23:10 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134613
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 16:24:21 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134614
 Content-Type: text/plain; charset="utf-8"
 
-Convert PTEST_ENABLED checks to use to_boolean(), following the
-same change in openembedded-core:
-https://git.openembedded.org/openembedded-core/commit/?id=325845f5b5d8c3b3f5266986c85accef7f5db05d
+libSDL3 uses the UAPI .note.dlopen[1] hints since 3.4.22[2], so inherit
+the new dlopen-rdepends class to generate the requires dependencies.
 
-AI-Generated: Uses Claude Code
-Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
+We need to skip some of the dependencies in libSDL3, egl-es-pvr loads
+the PowerVR driver and storage-steam loads Steam libraries, neither of
+which we package directly.
+
+[1] https://uapi-group.org/specifications/specs/elf_dlopen_metadata/
+[2] https://github.com/libsdl-org/SDL/commit/0a6b80717ccaa86a8eb61a70c1d7=
+d71c728febc6
+
+Signed-off-by: Ross Burton <ross.burton@arm.com>
 ---
- .../recipes-devtools/python/python3-python-dotenv_1.2.4.bb      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ meta-oe/recipes-graphics/libsdl3/libsdl3-image_3.4.10.bb | 2 +-
+ meta-oe/recipes-graphics/libsdl3/libsdl3-mixer_3.2.6.bb  | 2 +-
+ meta-oe/recipes-graphics/libsdl3/libsdl3_3.4.22.bb       | 4 +++-
+ 3 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/meta-python/recipes-devtools/python/python3-python-dotenv_1.2.4.bb b/meta-python/recipes-devtools/python/python3-python-dotenv_1.2.4.bb
-index 7b59ad5a13..487b8718bc 100644
---- a/meta-python/recipes-devtools/python/python3-python-dotenv_1.2.4.bb
-+++ b/meta-python/recipes-devtools/python/python3-python-dotenv_1.2.4.bb
-@@ -11,7 +11,7 @@ inherit pypi python_setuptools_build_meta ptest-python-pytest
- 
- # Uncomment this line to enable all the optional features.
- PACKAGECONFIG ?= ""
--PACKAGECONFIG:append = "${@bb.utils.contains('PTEST_ENABLED', '1', ' cli', '', d)}"
-+PACKAGECONFIG:append = "${@' cli' if bb.utils.to_boolean(d.getVar('PTEST_ENABLED'), False) else ''}"
- PACKAGECONFIG[cli] = ",,,python3-click"
- 
- RDEPENDS:${PN}-ptest += "\
--- 
-2.47.3
+diff --git a/meta-oe/recipes-graphics/libsdl3/libsdl3-image_3.4.10.bb b/m=
+eta-oe/recipes-graphics/libsdl3/libsdl3-image_3.4.10.bb
+index aca72a73c2..47a656dcd4 100644
+--- a/meta-oe/recipes-graphics/libsdl3/libsdl3-image_3.4.10.bb
++++ b/meta-oe/recipes-graphics/libsdl3/libsdl3-image_3.4.10.bb
+@@ -16,6 +16,6 @@ EXTRA_OECMAKE +=3D "-DSDLIMAGE_JXL=3DON"
+ PACKAGECONFIG ?=3D ""
+ PACKAGECONFIG[av1] =3D "-DSDLIMAGE_AVIF=3DON,-DSDLIMAGE_AVIF=3DOFF,libav=
+if"
+=20
+-inherit cmake pkgconfig
++inherit cmake pkgconfig dlopen-rdepends
+=20
+ FILES:${PN} +=3D "${datadir}/licenses"
+diff --git a/meta-oe/recipes-graphics/libsdl3/libsdl3-mixer_3.2.6.bb b/me=
+ta-oe/recipes-graphics/libsdl3/libsdl3-mixer_3.2.6.bb
+index b039f00ee5..ba4968efcd 100644
+--- a/meta-oe/recipes-graphics/libsdl3/libsdl3-mixer_3.2.6.bb
++++ b/meta-oe/recipes-graphics/libsdl3/libsdl3-mixer_3.2.6.bb
+@@ -9,7 +9,7 @@ SRCREV =3D "53390b72d605efddbd7385e6fcfcef592e9d82c0"
+=20
+ UPSTREAM_CHECK_GITTAGREGEX =3D "^release-(?P<pver>\d+(\.\d+)+)$"
+=20
+-inherit cmake pkgconfig
++inherit cmake pkgconfig dlopen-rdepends
+=20
+ PACKAGECONFIG ?=3D "flac wave vorbis"
+ PACKAGECONFIG[opus] =3D "-DSDLMIXER_OPUS=3DON -DSDLMIXER_OPUS_SHARED=3DO=
+N, -DSDLMIXER_OPUS=3DOFF,opusfile"
+diff --git a/meta-oe/recipes-graphics/libsdl3/libsdl3_3.4.22.bb b/meta-oe=
+/recipes-graphics/libsdl3/libsdl3_3.4.22.bb
+index 709b5dba2b..3417f5c3e9 100644
+--- a/meta-oe/recipes-graphics/libsdl3/libsdl3_3.4.22.bb
++++ b/meta-oe/recipes-graphics/libsdl3/libsdl3_3.4.22.bb
+@@ -22,7 +22,7 @@ S =3D "${UNPACKDIR}/SDL3-${PV}"
+=20
+ SRC_URI[sha256sum] =3D "60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd9=
+6016dcdbe3ec9427"
+=20
+-inherit cmake lib_package binconfig-disabled pkgconfig upstream-version-=
+is-even
++inherit cmake lib_package binconfig-disabled pkgconfig upstream-version-=
+is-even dlopen-rdepends
+=20
+ CVE_PRODUCT =3D "simple_directmedia_layer sdl"
+=20
+@@ -75,3 +75,5 @@ CFLAGS:append:class-native =3D " -DNO_SHARED_MEMORY"
+ FILES:${PN} +=3D "${datadir}/licenses/SDL3/LICENSE.txt"
+=20
+ BBCLASSEXTEND =3D "native nativesdk"
++
++DLOPEN_DEPENDS_IGNORE_FEATURES =3D "egl-es-pvr storage-steam"
+--=20
+2.43.0
 
