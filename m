@@ -1,116 +1,97 @@
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.17786.1797503802009993381
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.17791.1797503811980372099
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 17 Dec 2026 02:36:42 -0800
+ Thu, 17 Dec 2026 02:36:52 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=vd0HP2zO;
- spf=pass (domain: gmail.com, ip: 74.125.82.181, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-387486ad5abso944181eec.0
-        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:36:41 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=knX+P7s1;
+ spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386ab9ab619so949225eec.1
+        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:36:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797503801; x=1798108601; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797503811; x=1798108611; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0waCsPOmD8bWJVlxYSECtfEPxPaNBYTytUlNe5h5TIY=;
-        b=vd0HP2zOPgxZHtxhLboBkPml+pzIGRAIzGWjxdeHTHSxO6Djwv9hWI1c4JLrKf0bgC
-         j6vVrE7FQoj4oECmu5YmoJ8qkMD0ZUKT6goASlezLM4n6VMlMp+gqK87nIGnxBC7aJhQ
-         CPjR4IGwrEVa0wJkqhNuKhjOtpKUZLSBi1MKcPZO564cyRQDbmUiA4kgZp2pq3GOtKvy
-         8lJF1pY+fb7RsFBsmNk5/X2z1dWFhF5bbPPowuTX2rQ5mtuBZtKdVloXnZVuXZcF8LoP
-         4wWw0iUDXzP3cq7LeSZLhRKDOikx6Ff9mQqFi87K8ERt4pO4ezQthCXck2e1wzywVgIA
-         icSA==
+        bh=md+vSBxgS6kbsbWSHqjJ9yal+fRXKPr+sNDlV6UU154=;
+        b=knX+P7s1oEK31+WHRWXI+cPchIft96FIum1bJVubOX676NsyFcTyBqKg8EP7Sc1Aa/
+         p1FmRxLkusSaw+f1mhxDxrFDUtoRoQVAfB5Z7Y7Fs3WDQYQwXoBQWyf5svStdJbHS6tP
+         yTo42pPVSrEbF2EP79ItnCP+Xj4+CseZ07kuVy66Kf43mty/QTBPP7UIhYgf+ibLQpaN
+         dlWeKBH/8zI3fMSUX3x1mYLtAnWlicZdag4MiYFrkU4GVTf8auz+YEmBhCFwb6JQxYYo
+         974FBdu2fJkFAWpZeFSHR+XjoE55Am0LWNysJ+w0h/waqIfv5e3bkVnSgtq1RcxYJf4y
+         RJQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503801; x=1798108601;
+        d=1e100.net; s=20260707; t=1797503811; x=1798108611;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0waCsPOmD8bWJVlxYSECtfEPxPaNBYTytUlNe5h5TIY=;
-        b=wZuPffYyZmvjGx03yMuMsOrxqS7cdypmkZQwnB1jHVdocz1BieoFj0C8RyCiMWLklS
-         KWaw8Ht8H4JXB1uzUU0yNWs5g3cvRgV11UihLSSUzgEdutAnavsA/HitVJpl/sVAyGrC
-         8RPAo0aJDVEk/PuEdBu24z8ijBTeDPV+oQrLKv+JIbMJh5sPf/Hqi94qtFBoKg8PvnbL
-         6Snql1jlw5OQL8HrQL42HxOnIKSBjqLalzdF6H2AIDCXYPUPkYheH7w3wylU/4e8IptV
-         837pqKf4/RD5LzhLtnhK7suMbOhD2sKhrD8sHbT6aE1k+MPkAvcOywkMBDvrSuMyfaZZ
-         UyZg==
-X-Gm-Message-State: AB4q+uG1/9VyEu5nCXGMs8TuLTijWqETPUq/2xRNlpdF78d1UCTKx9ta
-	Ug5XCrs4POiZOm6Btz1oCkriBkIlAEyKEtSlzMYg9TRleGbhZ0I6lOWlzQwHkiccSyM=
-X-Gm-Gg: AZFdTZePtgYoHfffm2J40oVpbPKzrxX30su3cHMD/PoOYXXOZCPEHpWy2YbU1D767Lh
-	lphBuEt+x6r1dQAIC0pXArHi+xVuUXx1Ssp6uBaA2/bdy5VhdDP45ut51LGPNWfm4fF+3CRkeic
-	PuqaHjJssAUiVUdr4a1Oh6YyNhMF4KLFEJ7VXFj+LYYgjJL5sgJjxAm/AJu42ibJogz3p9CgtNI
-	ry4QnjXUbRi7UzDCvSjQZIev4HKvJLkR46T+Bcprg9SwPqwC9JdppLXDKkPP8InnCK1ijDA7L0M
-	Ag/e0nJ/Q3kEtDr5V06N2gs5O2UmavQIedA0d3TjwAtVQlTiLOZAHj1jVWXyWkatr1I/yD454cX
-	/M4Rkg6b+OyonlPD6xz1NsQqEVun8z4ZX0R/hD53jBUCMSFq4rl12xrmee7217zCPPKeFcUKXPB
-	kJeilRHZDTBbxqdGLQgmMpQJDBXvIrYQrliKXGUCVop1S5U4m28d19P2l7OX6GMO/oGwtwbPXqV
-	lA1U3LYkQqx54+wUrc1XeNAvKlJAoYD+7ojnQpwGGbweYojAhxecQYCGKlMM+srMkKgY3rYTlhT
-	S2PxfkzIQ8RaQ3OpkygLcWde4Tr3Ot76ntwDMDR/uNlCCza8fZ9kwmK/FufIxQr4xilpJ4ClhWj
-	+hlWVQ1CyawiZz/hl2MPNC9bE/OG5ubb1SyIhM4nx6K7gIkiehn5ub++4PmULn7X0SVzNIW3tFw
-	sc3KdVpzuEOmwDPzoG9zpsJWZuL3fivEgthWaQY5QdV6YKF8082f2QKMe7fYQGaJBSpz/BIQzsc
-	1xmrNdshPevTPQUmOV416XjRjRMrE212YZAYLqNjKXm67znY3GO8OXsydJc1zjPyaOvhdkf/rOa
-	qEZ54SHdzzfNiL2YLM7auOfWhw==
-X-Received: by 2002:a05:7300:5408:b0:376:b957:bfb with SMTP id 5a478bee46e88-38a725e3725mr1665749eec.17.1797503801210;
-        Thu, 17 Dec 2026 02:36:41 -0800 (PST)
+        bh=md+vSBxgS6kbsbWSHqjJ9yal+fRXKPr+sNDlV6UU154=;
+        b=IVe4S8zjjH4X4XSviIgcq1SG0Pu6/uODmA1JZzJsEtNSqkvZM7SgOFN9EdYH25rbiD
+         jc1faPS2mmTEKJ2jnjfqUa8tfphsyimrfq6zoPrBmmH7oErOXNKXwQo23iQZbzKFbvS0
+         IEBqT83I4ZYoXev26sY0H2SCW+t9DgywNAgbvEodqkeLPYytiILNG7IJAG/6AOKrKJIw
+         NUnUet3jLJyv23KTKBzACHZ1hpU6Hcb3SBQQVzLqraIP8Gkkw/zseOPjyyMXIjc01FQX
+         fHiAZeeJDeJxVWl7bgh4rBrCdFnrcxPFaXIW7GlGTugfSPQZo1XSsteAVvbttJ8TF7Zq
+         d9DQ==
+X-Gm-Message-State: AB4q+uGT8I7oKNcjjk8eZGLCwVOysgNW4Xrt1KoT3KCp12+q8wuPo3QA
+	gldch4xUdWH46tAjJJ6yRbN8rNC2Sapgs42dLzWY7zbEY99FoNZhcLZ5FYuDnIgchYo=
+X-Gm-Gg: AZFdTZdTVRfIh6qKGcFe5w5Hd3RieJR034kOJ5Vc61QVvczklchZ236i6o2eZxY9+w9
+	EjmikzArx10wW8TcPgdIsM0kDtMqFZaYxxlabMd/QaCXiPq1AFYhYGJ88RIZNV3hUvXoKowhppT
+	9LT/a49Sr0RhhzjFa2mJIJQdhmCj/ttSES8jRB0JG+NuxUPPtWQL0fMUmSr2zdIPT1NyPv3Pshh
+	qnXwOtvTMunZ7evg0xr781aaJd7ZV1WBU2OeO9IETdGjKxyVEjcWNjMwwNjuPFpEDBMjoxW17ub
+	THubVHf2mxtzQgM8oAHboWJ3bt7O5D0AlnpSjJNnaPzRAtqNzArrcufwb+z+J9ruhyr/6+kIfU+
+	eQqapGN4QoIw5/Kf4vTxw5v3dMn88BY5HrZbc0N8TKfYgrX+DciA4txnEHJ/5kyRheNO6/2NN9C
+	WL5KedWvnFCGmLBmmVTnS9W3sPtC7yQ3FKGtXK1Ry+w64OQxNCAFwGJVbnbV4//CfLVbYagH1AN
+	uvESLHpm5W880Lfb09TeHBzsEaUqYNbeDXBB0zOv6CGy4DevsKGeKCdCiBoOUwp/cgXcYQz+9Mm
+	AfMEbm8mzSGQokLUfXvGJTyR6XBwdsUQjgGcs/t6rOrYDnvCF8rmUYswRNbtfb3dPvt5qcm7Upr
+	rI4Fa5mGEVB/o900IAO6xfYh/KGEj+XXfuIElOsRB+Erdj8bHZADO3+t3zCESjbC1hIpDnMHKG4
+	pQ7dyv7kcilQ3lvCZSwZOw10f2PWAt5R44XhM5BtZNjJnjLFVaXrvOMPt6owZNjSGIDk9WJjFwp
+	StHRCltB+xve6SSZ6fQPlnmUYmWlpQkXIpA1NY+Ao7/7NIKn4QhpSR7t4HjWDzl6R7PyBPKquIg
+	QNVnmFhJ9Y51BBWltxc9NBnpmmQ=
+X-Received: by 2002:a05:7301:9c87:b0:389:f0ff:7dab with SMTP id 5a478bee46e88-38a7221a1b5mr1852687eec.1.1797503811265;
+        Thu, 17 Dec 2026 02:36:51 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm18801033eec.11.2026.12.17.02.36.40
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm18804308eec.11.2026.12.17.02.36.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:36:40 -0800 (PST)
+        Thu, 17 Dec 2026 02:36:50 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 26/30] python3-filelock: Upgrade 4.5.3 -> 4.6.1
-Date: Thu, 17 Dec 2026 02:36:06 -0800
-Message-ID: <20261217103610.603544-27-khem.raj@oss.qualcomm.com>
+Subject: [meta-xfce][PATCH 1/8] xfce4-dev-tools: Upgrade 4.21.3 -> 4.21.4
+Date: Thu, 17 Dec 2026 02:36:41 -0800
+Message-ID: <20261217103648.603687-2-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217103610.603544-1-khem.raj@oss.qualcomm.com>
-References: <20261217103610.603544-1-khem.raj@oss.qualcomm.com>
+In-Reply-To: <20261217103648.603687-1-khem.raj@oss.qualcomm.com>
+References: <20261217103648.603687-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 10:36:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134592
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134599
 Content-Type: text/plain; charset="utf-8"
 
-4.6.0:
-- Type checkers infer the AsyncReadWriteLock / AsyncSoftReadWriteLock
-  subclass after acquire_read()/acquire_write().
-- SoftFileLock reclaims stale locks on 32-bit ARMv6 Linux when atomic
-  file exchange is supported.
-- AsyncReadWriteLock uses the supplied executor even when it is falsy.
-4.6.1:
-- Less overhead for audited calls such as id() after the first lock use
-  on CPython 3.12+ with fork support.
-- Build backend is now python_sbom_backend:hatchling;
-  PYTHON_SBOM_DISABLE=1 builds without python-sbom.
-
-Add python3-python-sbom-backend-native to DEPENDS.
+xfce-build works with podman, xfce-do-release drops xfce-test and
+xfce.cfg accepts a full path; the rest is CI container changes.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../{python3-filelock_4.5.3.bb => python3-filelock_4.6.1.bb}   | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-filelock_4.5.3.bb => python3-filelock_4.6.1.bb} (91%)
+ .../{xfce4-dev-tools_4.21.3.bb => xfce4-dev-tools_4.21.4.bb}    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-xfce/recipes-xfce/xfce4-dev-tools/{xfce4-dev-tools_4.21.3.bb => xfce4-dev-tools_4.21.4.bb} (91%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-filelock_4.5.3.bb b/meta-python/recipes-devtools/python/python3-filelock_4.6.1.bb
+diff --git a/meta-xfce/recipes-xfce/xfce4-dev-tools/xfce4-dev-tools_4.21.3.bb b/meta-xfce/recipes-xfce/xfce4-dev-tools/xfce4-dev-tools_4.21.4.bb
 similarity index 91%
-rename from meta-python/recipes-devtools/python/python3-filelock_4.5.3.bb
-rename to meta-python/recipes-devtools/python/python3-filelock_4.6.1.bb
-index 74c649e58b..3717a79393 100644
---- a/meta-python/recipes-devtools/python/python3-filelock_4.5.3.bb
-+++ b/meta-python/recipes-devtools/python/python3-filelock_4.6.1.bb
-@@ -9,7 +9,7 @@ CVE_PRODUCT = "tox-dev:filelock"
+rename from meta-xfce/recipes-xfce/xfce4-dev-tools/xfce4-dev-tools_4.21.3.bb
+rename to meta-xfce/recipes-xfce/xfce4-dev-tools/xfce4-dev-tools_4.21.4.bb
+index 5ccbd0a22e..5e2e1cd27e 100644
+--- a/meta-xfce/recipes-xfce/xfce4-dev-tools/xfce4-dev-tools_4.21.3.bb
++++ b/meta-xfce/recipes-xfce/xfce4-dev-tools/xfce4-dev-tools_4.21.4.bb
+@@ -11,7 +11,7 @@ SRC_URI = "https://archive.xfce.org/src/xfce/${BPN}/${@'${PV}'[0:4]}/${BP}.tar.x
+            file://0001-m4macros-Check-for-a-function-provided-by-libX11-in-.patch \
+            "
+ SRC_URI:append:class-target = " file://0001-Run-native-xdt-csource-on-tests.patch"
+-SRC_URI[sha256sum] = "e3137493ed47e36a4a177843e9043c7959eaf412e50600de4ab62d3454f50902"
++SRC_URI[sha256sum] = "1c203e28dc1e48f9a9e299a221a23d9fa9f345a8da2541d2f380934b905b4fee"
  
- SRC_URI += "file://run-ptest"
- 
--SRC_URI[sha256sum] = "d61a1ef06e7eb38e07eff592fc365bbb57e1811fc3f916cd571518a1f2743f60"
-+SRC_URI[sha256sum] = "b72b07931ad7e6033dd8c056d539727a97ada691de0b78cdc4c6cdc917fcc5c0"
- 
- BBCLASSEXTEND = "native nativesdk"
- 
-@@ -18,6 +18,7 @@ inherit pypi python_hatchling ptest-python-pytest
- DEPENDS += "\
-     python3-hatch-fancy-pypi-readme-native \
-     python3-hatch-vcs-native \
-+    python3-python-sbom-backend-native \
-     python3-python-sbom-native \
- "
+ UPSTREAM_CHECK_REGEX = "${BPN}-(?P<pver>\d+(\.\d+)+)\.tar"
  
