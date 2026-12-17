@@ -1,94 +1,96 @@
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.17952.1797503770542810285
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.17957.1797503778569651664
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 17 Dec 2026 02:36:10 -0800
+ Thu, 17 Dec 2026 02:36:18 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=R+VudXiX;
- spf=pass (domain: gmail.com, ip: 74.125.82.178, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-386bd881d39so1192886eec.1
-        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:36:10 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=oqkwHC2d;
+ spf=pass (domain: gmail.com, ip: 74.125.82.45, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1a2761c69fbso1464661c88.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:36:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797503770; x=1798108570; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EhE7iOC1dpVmFpUju+pzfuA0bSLUuAybikwg3zOMb1Q=;
-        b=R+VudXiXPBKNDQeY3wApDkBSsRKZoao4S7i4jydNGH7zjDM24g9CsUp63CuI4lFlX4
-         MOQWEVr3stgbHxqLlcBeVYN/FSy3BX4qsraTeCItzehe7PaSE+m1KXSvIZtK1U0XLgAR
-         +ju8HjQ8Far0LSMq0ZtJS2tJXDR0I6gv4wlO5MryvCYQJvYc3krY0pe2Ip4JXOQZhYkz
-         FkU2vQdcaVUdlxyvHcyZWUU6Va8nYdilCGA5vpZRqcAc88AvSMmdQd9qq1MKCJy90kef
-         szhT0mMQ8+yoUngvmxYvDZ+JuRJTYHR6e6u2npYEfCb3qeSo1GUEHY+TMEuZFsFQjU4s
-         mxCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503770; x=1798108570;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797503778; x=1798108578; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EhE7iOC1dpVmFpUju+pzfuA0bSLUuAybikwg3zOMb1Q=;
-        b=nTvlQdR10K821Bn/JSdlVSU6iblJ1kaI6cGQvu1fgbNTzl6BYV+jEr4J7aNwafP4KS
-         FPOeKjMTo8668cvgV0BtZ/YF9y0w6R6LRW3sb8L/lsBYE3GscpI2bmN5oAXFbwLYhGFU
-         ngvTIItkohcKQU69HMwWnRKrx+mbx5ApsmDoVB0qEhqNKoZy6DBE62lm1voqzC1jK6kA
-         XhnGap6/UkiACmcaZ/kY2WgcmiEhjhLKAFPMc9f4NhxVeZCHQEUJKOe9RSFCa0ZC7Bm+
-         Zs1MnCU21+aipAy13LU4sRIVFyysEDqPoHmPCBTZqNmBvX9RNvEZ1ueC/9wL0gPRtPnN
-         Qz6g==
-X-Gm-Message-State: AB4q+uGL8hFEDxZHhEaJMq/AnJbdH7q3T5fZK4Hk487EKicjg+LEyc/m
-	IuUfEWOG9c/AJQczAS3uQtmpZbcccjucoVlfxGu86gpGFYYtJHPwVUHEaO5nZbyisOg=
-X-Gm-Gg: AZFdTZdwTVw6cLNzczXFiwYBoWERViReFG0TDhMt+fU92/SKsUKs+sOknyOlnMDU2VQ
-	JbofABYevEvkGyq0t2lsK2IrO85zyGl7WwN/BKH/bkju2b9Vg/uJL7TJtdtzDbMaF7Ee+PXd7A1
-	hRwNs5e4mq0k4jbd0c4ynoq/7/4wY81uWug7e8QYc/QVcSsTpJzNz86bWbLLpIaHEh9fRdwVVrw
-	Y3TkGLN4QziR+83IEkVLjvCha50RnyAraM99wQfHp1cDGhLHyadah7yImlCeyXt8J1I4OU5l8kD
-	JHcvevh+f5/vPu9iHzFQMjQyZ1wBN/OgW+kKYvT0tfqoZaHXRLGDZIQQQnwA28rGs+mFRRSYq2a
-	fbufW6X6Yyap/pkp7Wz4pDkAxXiXa5+jWwsUVUpaXKCxD4WqkAAlKpXOcCMnAmAisLx/+bV3ISN
-	LEvSQnyJyreQWQGDCwKQvVMsZGIowgXNrrqF3RLGINBx1zLanHWt8r4qWRoS+yLdKlhmDoIeikA
-	77iMuKwR6Z5juwumt/ja6tq8JZ3Jq7icUTQZFy7pgVhKYl6JCRsgPR6jCr4mjbh04BpmWvS9V8g
-	58khpYaIKGqrw6ZVUw4TrkVEDkJ2hXE5HfBBll4eowwIgbYXiitzmNCR6bUaGXoRwNZQmD9gozA
-	ruUTYvWugUhQrtk1NvZxboTRD79PMqVl5tRh4616CKgujQZM62FlDrayxDuM5ZO8nM43c9YCHMJ
-	YStghMF0znTPBZ4OI8Wq16Ygyeaalv5oL5LYG1iWm00+2PfVx41GhVH1YDpVDIgf4iCTZSKvl24
-	eJBpTyKtDQrGxKC/q7Fo+o6p13oV/5cdoskuTIbJdRWh90ddxJ2k6l8epXv686e+7/8b6PNnLl2
-	0Fd5Jv8PdJ6SbHOeT5ubIriCTQ==
-X-Received: by 2002:a05:7300:691c:b0:381:c532:3d88 with SMTP id 5a478bee46e88-38a7261a6a8mr1601812eec.23.1797503769875;
-        Thu, 17 Dec 2026 02:36:09 -0800 (PST)
+        bh=FC4Yk9BxbAkvws/Es1em8FTqO7KVlUwS0Y2Ihkgn5xI=;
+        b=oqkwHC2dZwg4wTY0OUtFPpPHWLFmaiiLGlVEHZYyzAkgDa8nSjKukPLr13l0kcq560
+         S551p7ZNqUmELJEYA4ba1y6k/zpNFXWH0AViQTERXTjWcFHe4G3Zka+Hd+9fpIL0m6t9
+         f7YuqD0nInL+bnQrnL2C2cYfFL+t1X6t04QDfoR7xwUSs1njHSHKbPaHduug8SVOfbSC
+         0/3oi69GM3nAv8ysagvCienr3q1PNkYj8OQVO31kZCrwf/CH2QZZBGT6+vNPYRn3rvwc
+         GUTvo2zYJ40EFr+MP5i1KARNFMPjd7HOXrkXEB92m3pXUN4OC9RqOdGi0xhnALPn2DD7
+         yrFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797503778; x=1798108578;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FC4Yk9BxbAkvws/Es1em8FTqO7KVlUwS0Y2Ihkgn5xI=;
+        b=Ar8yAzW4ROGcM4w2Zc41vJ502uY8SbgdrZAOLRqCfwqe0A0FGofeKIeDV5u+CSdPaL
+         s0NIPKU3P05GftQrY6FOGKQe+FQu0iIoC8AbayYiLnZ6RPx/f7QI9lR/Sf87s1hSXjE9
+         dyKMt4GO64l070hHRv0TZ+ijceXWcig7nePItCZB43qyMwoUBX48L970JsZlQDt28p0g
+         Nd/Xq4GDMwlr141Jv+U1ng26vheLbLzoTULRdMQvSBizO/F+7fLliuRqJ1K39bAFS/e/
+         Y0Vvc1uPGjdiPl+h3Zqo1Qiwu/57Ne3w5YgOssdTlFG/JNkdtIA+gUp1N+1NmbLjO5Ar
+         ZI5Q==
+X-Gm-Message-State: AB4q+uFWEtlgPTrUP3e8+sxw7ROPPEfkFAXr5rx4EDMxc12epmhqKllb
+	MHIKlKmCK4+E/O3KAubvp8a+P/QBghzPYWd7ipNFs+V1n64iG/UK+zKtPZIuWVCaI2M=
+X-Gm-Gg: AZFdTZdggQHVmiYTynMj+sNVvk9iknMAat4a5Aqo4WPVgclzsk0U4g5VfCeJN31BS5z
+	PGqz7+jPTPs7P2ChbR/sgor0/vc8dE11Xu4fgXscybG32seu8b12a9QnE0Ipuv61iN7X525FEpd
+	6lnDityaEx0EOLZVu8Ej+cLr1EpvZQSTC6wpyNqSxH64Fv9gtK8wo/F2L9eU+oH3uH+9visnEky
+	+8Vhxksl9FmCdlfD5crFoUZTUDd16JxIe52MvIQmp4u7Nd/k1j5WN7UGh5jxbyV6Hzta54Durs9
+	KKZHEZD41pUGh3bZkc3kFhGYPq+snAYqbLRFYCLNBhod+fXs9YQp/fsW48llyt+DGNkLQLkwb6b
+	bwOSG5dGsKJo8IjyInCT0dIKCM6zIiN7dLyClQviMnDovtzAndeDRNg+7vcubSr5EWwV3mTGxvX
+	8tuMcOe8WYoO8WZeDXu5+NY6U81G5cANA94bUSzSW57aoJpuYDVH3SH5iT0riiwLMxl5iUoTv8R
+	xfSDpioNBUpB6SGd9VLdNvvcXz9pZL1qdYy5Vz8r0mN0U6fyeeBV720zCly+XT7+0TISs39RIsn
+	dMfmD72GHXZadg2FeQ5RJuXI31cGd5/04YQ7AxpcFw69dvDVgPLfCwGzTmMiJ1YP0gHzWlK6DOG
+	OXNwPLy3OyRqymNKlflrL7dUWEiKzb5WMYh3MBZj9cdiJ+LffT2sgV7VsKP+HWx1XFFPxWJSH1F
+	m2j2S3+n7zJhWt6cEsllfLNSojVZAOB5tVYUb/jDg+t2dPHEDfTJtskCsr3KTimPU5999T5CQS0
+	ZvD9BJnYqzzTpJVdxD0qxK7ctHQp9s5MRwR9UwE4Yo6uch7a/3hFZ1Gm2m1hSMf/y9FgYeqsbDy
+	jTz+QYbLaZoPcalo3cr/X/eeuaeOLbrbUeynpThRWduyQes=
+X-Received: by 2002:a05:7300:3b2b:b0:386:ebc5:3dfe with SMTP id 5a478bee46e88-38a725f4ea7mr1780298eec.22.1797503777796;
+        Thu, 17 Dec 2026 02:36:17 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a30a7csm18216860eec.17.2026.12.17.02.36.08
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm18801033eec.11.2026.12.17.02.36.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:36:09 -0800 (PST)
+        Thu, 17 Dec 2026 02:36:17 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-perl][PATCH] liberror-perl: Upgrade 0.17031 -> 0.17032
-Date: Thu, 17 Dec 2026 02:36:08 -0800
-Message-ID: <20261217103608.603515-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 05/30] python3-google-auth: Upgrade 2.63.5 -> 2.63.6
+Date: Thu, 17 Dec 2026 02:35:45 -0800
+Message-ID: <20261217103610.603544-6-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217103610.603544-1-khem.raj@oss.qualcomm.com>
+References: <20261217103610.603544-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 10:36:19 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134565
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134571
 Content-Type: text/plain; charset="utf-8"
 
-Error::Simple->new no longer strips the trailing "at FILE line N" with
-a regex that is quadratic in the message length (CVE-2026-119252).
+Documentation only.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../{liberror-perl_0.17031.bb => liberror-perl_0.17032.bb}      | 2 +-
+ ...hon3-google-auth_2.63.5.bb => python3-google-auth_2.63.6.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-perl/recipes-perl/liberror/{liberror-perl_0.17031.bb => liberror-perl_0.17032.bb} (93%)
+ rename meta-python/recipes-devtools/python/{python3-google-auth_2.63.5.bb => python3-google-auth_2.63.6.bb} (92%)
 
-diff --git a/meta-perl/recipes-perl/liberror/liberror-perl_0.17031.bb b/meta-perl/recipes-perl/liberror/liberror-perl_0.17032.bb
-similarity index 93%
-rename from meta-perl/recipes-perl/liberror/liberror-perl_0.17031.bb
-rename to meta-perl/recipes-perl/liberror/liberror-perl_0.17032.bb
-index fe9647c4b8..bbc5e81621 100644
---- a/meta-perl/recipes-perl/liberror/liberror-perl_0.17031.bb
-+++ b/meta-perl/recipes-perl/liberror/liberror-perl_0.17032.bb
-@@ -33,7 +33,7 @@ RDEPENDS:${PN}-ptest += " \
+diff --git a/meta-python/recipes-devtools/python/python3-google-auth_2.63.5.bb b/meta-python/recipes-devtools/python/python3-google-auth_2.63.6.bb
+similarity index 92%
+rename from meta-python/recipes-devtools/python/python3-google-auth_2.63.5.bb
+rename to meta-python/recipes-devtools/python/python3-google-auth_2.63.6.bb
+index a0de2e80b3..5c01859ded 100644
+--- a/meta-python/recipes-devtools/python/python3-google-auth_2.63.5.bb
++++ b/meta-python/recipes-devtools/python/python3-google-auth_2.63.6.bb
+@@ -9,7 +9,7 @@ SRC_URI += " \
+         file://0001-python3-google-auth-Skip-mTLS-tests-in-ptest-environ.patch \
+         file://run-ptest \
+ "
+-SRC_URI[sha256sum] = "bfe8f0e09f8e58e8e4c84cb05852a6ec7cfc41f843700b5ff79f3fd77e06914f"
++SRC_URI[sha256sum] = "726e51026e783101621746efabc8331ab2bf5551dd752e18f9f3af5f7e1a694f"
  
- SRC_URI = "${CPAN_MIRROR}/authors/id/S/SH/SHLOMIF/Error-${PV}.tar.gz"
- 
--SRC_URI[sha256sum] = "0a85374cf9cbde5a5075f16e62246e5d36abde63ec08c5c5694f128f4546852f"
-+SRC_URI[sha256sum] = "66674dccea5d1eb58366112ccef2bcc2437b0210615968215c6f4de64c6b5871"
- 
- S = "${UNPACKDIR}/Error-${PV}"
- 
+ RDEPENDS:${PN}-ptest += " \
+         python3-aioresponses \
