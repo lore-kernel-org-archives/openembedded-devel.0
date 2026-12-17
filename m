@@ -1,65 +1,65 @@
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.17765.1797503756116206373
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.17944.1797503747453354966
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 17 Dec 2026 02:35:56 -0800
+ Thu, 17 Dec 2026 02:35:47 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Q58fGfzk;
- spf=pass (domain: gmail.com, ip: 74.125.82.173, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a18d15c4cso873214eec.1
-        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:35:56 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=IK+8WfLD;
+ spf=pass (domain: gmail.com, ip: 74.125.82.180, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso758797eec.1
+        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:35:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797503755; x=1798108555; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797503747; x=1798108547; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WBIJhzaYoWLBYjwTjW1EaKtqAtm6AgJeqXxgX9wVD14=;
-        b=Q58fGfzk8U0QcSXcMoQW8sFvIV63Q/8PUI5Gt1qX/RDe2e6TGGxVjGy2eFBjnPiZfa
-         V26hsXSZvAfLwinlzCcm6LdI089dWJslO+NTBkRIevbOYLYyhnZue8+UReMpBycsZwxH
-         38DFnHEMMqRmipYg3M0d4ogffov0lgBKxk2+7DYvTzysS2X4u7fQ7TgJnDY1Q3hyPfaG
-         LLjkyX/qocVRVIRe27i/AaEgelVhAzQe8LFOOKOxsn3Ni6znvBrsYWqmF4lzPg9ZoHNn
-         +fKB1Co+bC8+/B9PGq1AMUptEp/aff0zRpynnos9NzoPqPjQ++WKCTMme+6nHpI5Uv3l
-         UQIA==
+        bh=ZzWWRCEiiRfqR2tsxL1++B+bCr1bDqSdtvA43KZjMQM=;
+        b=IK+8WfLDXzY93WrSFaeSqWUAAa2MSnsj7vcwG8fhgqy0ArHblK5PYhou4szAGVvSrV
+         HXFRVypGJwnSKAdRviSSynyHllqKdMzs03sA0R5qrvvHeSNZG9+r+2v6vVCt/fzdg9xO
+         QbwxxCUOkTPXxI3Sots2GpHCF59xp/jpQG0CpZyaSGBmCrlhDaEgBMQRP4Wt3vCGBQQk
+         arHGgOdhHE22tDTIoe3ESUQd4aayM+MMNeSdYoECwIv1O3oFelEV+mvmojeznKkWtdOy
+         3aISGzzIwnhTWpih3nvBGHkZCyu9T/VkaMuf98AC4ZnzoYYjM6q6EMhNwTp9PfHeZ7tg
+         EKhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503755; x=1798108555;
+        d=1e100.net; s=20260707; t=1797503747; x=1798108547;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WBIJhzaYoWLBYjwTjW1EaKtqAtm6AgJeqXxgX9wVD14=;
-        b=xpkUS0dXR8T76Hg3VYY/tVKUgU09eGzKq+0ODm5t6OmhhX6hLRxpH6WiXkbHZPrLYV
-         QAvtqi0/aP24eDiolrqlWLtRvpZ/4eKCXcTCZLfDgLVxtKItuZKiyBHtFSmbtupZ1XLM
-         sBpVqYAVtGFLyVyy3lAuU2r1USeFkFW6vD4bCfgHrAs64iL/aNROLWLKFry2oENsG8tN
-         37ldvpiWWc4hivaqLS08AMNujcHMwXHAC5xnh7ZGAoKc16/Ka4YEuG2YDnm9+3oKTbje
-         WUckw9r1b1o3Jl6auWXcop/5/ehc7YExcMyoVgJ3UyIwFX2i9EI5dm1zkQxA9BK7hZyB
-         /FCA==
-X-Gm-Message-State: AB4q+uH4KHDjZ+8z7TGeh65yBrDRpS7Or0/3JlLnEBKRvPn69Iq1QF/f
-	cKO3dMn3fumLWqQm/G1+pLBsvzDoyIqUdIQIgLuLoMo5Tle88NnmY18//8IC0HXA8z4=
-X-Gm-Gg: AZFdTZcND28SysbfMFbObn0R4D9wkQuyzeuxEiGz+ucysu5ZirMyBB2CQdMKVn7gb7X
-	0sUIV2I+ruYJGyPAREGMkskgDR3biQxub8HGJPFH4kVvMJcP+jPIeD3yBERy7Cb0UXuQioLGnSo
-	9CMmaoH37ht68WpJ6Ll1dmIT54qSjGTeG0Y4j2DCPE0m7+nBgIkJAirEAolbr5l5RM322p6SnKt
-	W/bK5b7FIxLTuYlrK+REAtNAvfXQdcrFI6tdXXnlQCxBNoBaIwY0NV6L8VTwJyRtgKd0GdFMHOB
-	Myo7+3T84kJvRs/yB5yRqf8fjnqcGEQPCr2tFNXR7BErIrGeF2xzXlleqaZUnvo8g67dZhwDgXg
-	ghyr/rN/bS6GDzPAELkaaibWy7QX4QqWTZN/nPY7vF2TLgpYo5qbHk+iF9cdmGSZ/mvfhhOsrVC
-	2cSTu6XoOoWEIoohcIQvPrBoD09JWYpG1QGNDJt2E728CMSOK9HBK7LCLBgOg96kzd4aAjfCouC
-	uJ90BJ/KWSTQEIHuC+i0IBfbnqdKWHYz2ePNh0GdBwCB2nXb/70oe3xecrYAQyZjv+ImMOYA3kd
-	4j095Buqa0KuPJProR0O/Umyc3bdP60gwD6iQgAV3c1llxsPqCdvrR0zTutdBgBV6a9PIbQHKG6
-	QoX9ccYh/5Qmiu2xjF6uwYIuXGsfG0+neBSZlgRoSJEPTUkRGDrKkBkX4uIoykuFQfsDjHKAWzG
-	MBsk3XaGfaXjo8hY9vq5EOyccZ0v636Owbu8Jivekh6AUdqSkvBOQHnIQZE4BaNJdUaD7RfHpyr
-	4M1YUQ74ZVMU8ynqodyAe0evmCYEzS5EDtFpERoXD0cEAeesCTTrh2sEjrbeRUEQ/9KfZRUvGnr
-	bjgC6AJ9GA3SjYTrOUvDVtfdBA==
-X-Received: by 2002:a05:7300:a194:b0:36c:a42d:9bc9 with SMTP id 5a478bee46e88-38a72633c44mr1498975eec.25.1797503755417;
-        Thu, 17 Dec 2026 02:35:55 -0800 (PST)
+        bh=ZzWWRCEiiRfqR2tsxL1++B+bCr1bDqSdtvA43KZjMQM=;
+        b=JSR9dUJRz+g2EaiQ7SDbfsIaKG3VJSyLnSfNTDW6d7Zvp5SP1EsZyqNGtJTmT78Pdq
+         a8C1WCHGCNWn/ZLI47MdvbDxf+ng4Q7j17bBQyabbYmJOkegrtAnRPVLbd/ijAdw0HX0
+         XfACKqPnbFyC5G3DXvzFSmsYiFOAn3OT2VkJpnIRsIIqkx23PA8qXLXoCKwAFI/3G5gB
+         O93saO2HCjeWPNlk+OE9RrA2PoJ+ZemVqt2T71Ts0M7zwOsZavSQMETktc+zA4PDMqrT
+         xV8w84bt8WwzzwpNswy4ifCdtiWyOLhvWXvgC3zMLfY/N7WJgbFQV6RMVf9rwRXQ5jpY
+         OeDw==
+X-Gm-Message-State: AB4q+uHY+mmxhpnDXb5t1XqLVlGPDifABtX3w+HehplTIJXzpfKo1P1x
+	YOazV+b2fD2PeHzInyNfsc7Kq3kln6F5JoBaFJO2A5MTy67qe5OKV/nyB5W9pTRpfqI=
+X-Gm-Gg: AZFdTZcB6aT6TaBpKIvWUzv8KkzooO2JyAApMssu0ouimQcrkp7++WuZB9HfNsCXBig
+	UrvAGXcu/jQkW2KVWpwBbd/I+sKerYrSy2IH2N2nKIfu1Kezvr2cTQ45iSyFTjUyn6fDM6v1wRG
+	QVzFVcMlMiZZtMt2Ycu2zxSW7+5/u0QN4SH9BvzUXmwqvEhBrdHDSHDrKYlpj6LF5aEDOctVcfL
+	rJiIbHtQFNIAxddpemk9XvTLrePBq0vx96pYd7ByY9Fniiq95AI7ONkjbmd0+fueSg1rpLxE2BP
+	SjUurVqvch1E2fcKjAWFBq9e4flVRY9/jTHnPYv4BL1gkNnoxigLPr38UUPcLrErAmTm81Igpbc
+	CaNEfTwdcD7Rpi56+deqlxNnlaV7vTMyT8Upffj2gLtUnhr/Grp2TVBrN/yhav5zHNSib1B++IU
+	I7AzWO0MAk3Xhx08agkhnCeagpiNTy+COCHA9YAa07HQPFaDnttQkifRO/VHnwowMWOGKo5JIWJ
+	GzZtvPub2WG2GKIBBMq0gGrYd5JaWcmLfm0afWEvs3emiTAT0R2NIdKqxaRoy+wtr7yXpwGK2x/
+	oyaZaEDAGvO0OL7whUQKmIxppKwo+lr38Gf2iJIWdIx3qDhq2AZJMlw4P2ViTPuQ/ZLBOtmw95p
+	w/ek9amDsxakGSfIz10P2G1MS9+cEvtcw99zRAPy3oRCblDZoM1to4cuajEYGOwbHRPNctb8V+j
+	BF1OuIL1MjnZOKj4MnA1fSCqlt8b9Xt8+hg12nHCe9xP72t2jM9QTLQDiV3nf5KXBhOIs7z+WyP
+	FBCrXeqHKg6Xlwa5X8n61ZJZq9psLrIujp9D6KkEMLGUfrSuv80fUxFQdHyqldxB/drORTOJXdY
+	VWMVt9gwHXdNeIFWkkMzlKQJPA==
+X-Received: by 2002:a05:7300:6da2:b0:387:52b8:e54f with SMTP id 5a478bee46e88-38a7259458cmr1652355eec.10.1797503746664;
+        Thu, 17 Dec 2026 02:35:46 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a684182a8sm6008358eec.25.2026.12.17.02.35.54
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a684182a8sm6008358eec.25.2026.12.17.02.35.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:35:54 -0800 (PST)
+        Thu, 17 Dec 2026 02:35:46 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 11/21] tbb: Skip test_resumable_tasks in ptest
-Date: Thu, 17 Dec 2026 02:35:29 -0800
-Message-ID: <20261217103539.603366-12-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 04/21] fluentbit: Upgrade 5.2.1 -> 5.2.2
+Date: Thu, 17 Dec 2026 02:35:22 -0800
+Message-ID: <20261217103539.603366-5-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217103539.603366-1-khem.raj@oss.qualcomm.com>
 References: <20261217103539.603366-1-khem.raj@oss.qualcomm.com>
@@ -67,42 +67,33 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 10:35:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134554
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134547
 Content-Type: text/plain; charset="utf-8"
 
-test_resumable_tasks intermittently hangs on qemux86-64 and hits the
-300 s ctest timeout. It is the hang that led to the per-test timeout in
-the first place, and it has since failed twice more in Yoe CI (glibc
-qemux86-64, 141 of 142 tests passing, whole suite taking 715 s instead
-of about 290 s). Reruns of the same build pass, so the test is flaky
-rather than broken.
-
-No oneTBB issue or fix covers this hang. Open PR
-https://github.com/uxlfoundation/oneTBB/pull/2163 fixes a deadlock in
-nested waits in the task dispatcher, but it is not merged and not shown
-to cover this test. Exclude the test the same way as
-test_scheduler_mix, so that it no longer fails ptest runs at random.
-conformance_resumable_tasks still runs.
+Maintenance release: backported OTLP, Go output reload and presigned
+S3 fixes, validation of formatted Elasticsearch/OpenSearch index names
+and HTTP/2 response offsets, bounded include patterns in config files,
+and bundled c-ares 1.34.9 and nghttp2 1.71.0.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- meta-oe/recipes-support/tbb/files/run-ptest | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../fluentbit/{fluentbit_5.2.1.bb => fluentbit_5.2.2.bb}        | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-extended/fluentbit/{fluentbit_5.2.1.bb => fluentbit_5.2.2.bb} (99%)
 
-diff --git a/meta-oe/recipes-support/tbb/files/run-ptest b/meta-oe/recipes-support/tbb/files/run-ptest
-index d2681a7174..6a634e69bf 100755
---- a/meta-oe/recipes-support/tbb/files/run-ptest
-+++ b/meta-oe/recipes-support/tbb/files/run-ptest
-@@ -4,10 +4,11 @@
- # anything other than Passed/Skipped/Disabled (Failed, Timeout, Exception, Not Run) is a FAIL
- # test_scheduler_mix hangs intermittently on every architecture
- # https://github.com/uxlfoundation/oneTBB/issues/1281
-+# test_resumable_tasks hangs intermittently on qemux86-64 under load
- # --timeout makes any other hung test a single FAIL; without it ptest-runner
- # kills the whole suite after 450s without output
- # --output-on-failure keeps the output of failing tests in the log
--ctest --timeout 300 --output-on-failure -E '^test_scheduler_mix$' | awk '/Test +#[0-9]+:/ {
-+ctest --timeout 300 --output-on-failure -E '^(test_scheduler_mix|test_resumable_tasks)$' | awk '/Test +#[0-9]+:/ {
-     if ($0 ~ /Passed/) res = "PASS"
-     else if ($0 ~ /Skipped|Disabled/) res = "SKIP"
-     else res = "FAIL"
+diff --git a/meta-oe/recipes-extended/fluentbit/fluentbit_5.2.1.bb b/meta-oe/recipes-extended/fluentbit/fluentbit_5.2.2.bb
+similarity index 99%
+rename from meta-oe/recipes-extended/fluentbit/fluentbit_5.2.1.bb
+rename to meta-oe/recipes-extended/fluentbit/fluentbit_5.2.2.bb
+index fecf42fda7..209d78be0c 100644
+--- a/meta-oe/recipes-extended/fluentbit/fluentbit_5.2.1.bb
++++ b/meta-oe/recipes-extended/fluentbit/fluentbit_5.2.2.bb
+@@ -17,7 +17,7 @@ DEPENDS = "\
+ "
+ DEPENDS:append:libc-musl = " fts"
+ 
+-SRCREV = "d83ce705c6abae6526dfdeecbc736aa199eda339"
++SRCREV = "959d430e1bf106ce359efd04da1feb0a394e138c"
+ SRC_URI = "\
+     git://github.com/fluent/fluent-bit.git;branch=master;protocol=https;tag=v${PV} \
+     file://0001-lib-Do-not-use-private-makefile-targets-in-CMakelist.patch \
