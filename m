@@ -1,99 +1,97 @@
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.17954.1797503774117018099
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.17776.1797503775280892853
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 17 Dec 2026 02:36:14 -0800
+ Thu, 17 Dec 2026 02:36:15 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=v8ac6Re0;
- spf=pass (domain: gmail.com, ip: 74.125.82.180, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-387486ad5abso943653eec.0
-        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:36:14 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=VCizfuxt;
+ spf=pass (domain: gmail.com, ip: 74.125.82.178, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38431138772so665316eec.1
+        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 02:36:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797503773; x=1798108573; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797503775; x=1798108575; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WpPeUb90KMcDbiPC/hMHelA7uWJPVnPt64xArcjbCgQ=;
-        b=v8ac6Re0rDNGa9tLTMW/C4F/7Njko7Ic3AmTdaWVqoH5PaKHLJxTk6ESb/ge/ebRRX
-         1WrOrQRwOmA5bS0FxFIi6Ky3/pP/MmRHCThiZAQgU+qoG6uIBYu9y2c3BfSGtsIVG1GN
-         7QOQK3IZRsidLzw7KF8e5oB236dRIqJx5NCPAlaGrb2znY9ceIaC9JBJkBbyKsW72wF0
-         SYOigmPmPlrgdkrh/ZBeJ8+nqJmMKtyokOy/6xEqw6yiVwGvC9CNzVdn+QmzYYQ4fBuW
-         U1BkUGWcSSPgYS2ftpYENXnjSnAYr7p9kF0C3ZJeIVktyxtYMemm47K9O3bOyXOiZ5ew
-         EXWw==
+        bh=tXNnr3EYsAf1QkwkXYVsQIhCaSfVcegh8NSEBV44kPk=;
+        b=VCizfuxt5T8damkNAKRM2uJ9hiGwPuWiJ13obWB2ixIw/Edg5wURhW2NccmVHtXeb4
+         GFdywm1h2t1QlMxNXGRxYeRt5a8mtwioXE9sx+YsOvgBnLFyo3p2jbFppb6iaArPKU6s
+         Y3EHVWc7ECmtcBwy51mlv1ZrONePFdjPbXmhs5HIUltQFDQn6CMieKE8d7qXUkNH+AMc
+         QRusJUXuHD4HtznjDqDrBUnUo3FCBKM+9fE8lKsFNUnO+s3KXfdUrSzHb0zNOWaBy1l/
+         Z1ScemhjUL1HE18gPcZURhq1OyJEwUY3nUcQ/HJSnE/sHjIJyU1LMCPCWvkZU1bwxdly
+         nEpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503773; x=1798108573;
+        d=1e100.net; s=20260707; t=1797503775; x=1798108575;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WpPeUb90KMcDbiPC/hMHelA7uWJPVnPt64xArcjbCgQ=;
-        b=dkAvM+AyWCamsS0XHPEr4/OKNjP6HQs6ekmf5CM7eJ/l7fXg4tGnukyHwyS1JzBmxX
-         oib3txZeL/33hsWLZlNTPFUMaNKhIqjMFrHhbnHiDtAyLGYCT783FZsMrda4dQ4RsRoj
-         kzfHmVPDE1S2JRaGghSvsZy1kpfppJ9wqPHUBPM4uvYAr8UqbNj7plqzuwffQ/ugeORH
-         1zB95ks1k2ZYPquTwyPtPagRFpqYql3jKgzrw+NQBhdBcO285QruXMNeYg4/t718qjFr
-         pqippT7iwosuDDRDCgeFIDVFbGCKvf6XnuOiJX+tFuBC2l29EXVH+t78grQn2SiY61f1
-         6kbA==
-X-Gm-Message-State: AB4q+uFUBkyEOT/RNmkCrWdigYDsNhtxlnOGzxxlNJ/jPSCnVAguVipr
-	Vg06Wgz8UrkKEN6CPfgPOGiYse8TaJe8D8vEvQgGKC+pAdN9x1vwf01IwzTBMxP81gU=
-X-Gm-Gg: AZFdTZdYCOICFaiW0xnNHdrNHFg/+Bkb3Egud1RWhEcW+mqp5sEX1Dp6Ir5cjb6Or+o
-	YveAd5HS8m98B7ht92Eap58MLYCxRjfP/Hzrbxuznv1q/Y9NqEO0o2x+px5e1Wnf6k+BnDZ/D9v
-	HzUj9pgub0ioQ3tQh4FMnXaYcpu9oPUvcdbmu79HigkXxjHV6toFrW97Y+An8i425Tg+56mjCxU
-	dEdEULtOo6pUlXrh5g6KW3PxUayW+p1BFvhnV1fN6PuZ1ufpCPOUz1v2Zpsggd8SWCW9YxV57SZ
-	bhYmP8RZrXp1PY5xwpg2ildKX+2GPoZ/kbys6fa0qwJf4/mZmqUP15TUjwdRkKgKQt8MiJEu7TA
-	0SLszeKIdsHc9Y/pvt8GC7qHrwSf/YFlWELUVHwRnoSNfIcH6L1WJhcRUyLbO4ST34g3Wvb625M
-	2CUGiSHzVHjnU0hvn3wtdnCVCpYAtV81kdNrescTqjSc1k2FVe8jsdnbaD+W3YKDwcTS1BjI0wn
-	pm8uaBk1kRGP4bIBtQRfNavSiAqlWCf4822P7eS67WRe2iaFl9ksPqceWQp7Y75Ux3qjmf+lw/G
-	Mad3TqwZ7vJB5Ffii1j3N2TpY+BWKTVnU7BlmmDir2K/nosr0KEncj11nBGamoBXFkpNpG4KbIT
-	/UV3It7/oI6aoNGKPoQ8q3vRjD5fAPkrQQulzQdlN18+DwSpaG5DJ1sGU81e0kJC2HXEDvasP9n
-	koRmD3P/fK/UXUO2rx1SVcets3OUmLXnlIvoq7/bAVcpcRT0BOMSFvKZSxu2lg25qluBUFMNruK
-	QeeAPd6lpcf5YMX7jb8sB/lerf/Aud4ogMHpKmP+1M/pXlM+ZjwW7y+9/C0oiYgJDSeNxL6+GcP
-	yNS3LrQIiDL+90QDvyeiNOj/pqm3L6oNF7qmIqqKV9WGC58=
-X-Received: by 2002:a05:7300:2202:b0:386:9ba8:2864 with SMTP id 5a478bee46e88-38a71e6a6eamr1941578eec.0.1797503773414;
-        Thu, 17 Dec 2026 02:36:13 -0800 (PST)
+        bh=tXNnr3EYsAf1QkwkXYVsQIhCaSfVcegh8NSEBV44kPk=;
+        b=yBCOK+r4ncHbOdLS8MObuMrbXGjgRstkAHlKY/+kUrMuoSwyT3ot5NgSQIShSWcSA+
+         w74zA0GS9FFk7N6ZssYlG5FWQKtEJKENDOdFkNFuIGtAs7de3yMu0Dzr/FydbT4CkEet
+         DEy2V46IdMGAHh785nqEw4geidUPBoX6kgPKG0mwjfCLV6U2QHuLriahkHTATV42Ujkt
+         +xWzgmO5naaW1eMv9gIhDx7GRlxwTThlL49KGzN606Mgsc1uZC91R9U/ywD6+KBTpyiH
+         1MlhTk7F3m0QQY22Uw6wLyzaIqe+pessHl7IU87ICPUOiaY3T/yO7coul40kh7JxHMO+
+         OpXA==
+X-Gm-Message-State: AB4q+uEGa2JqEPpjuAANjKObGRaaITY9uDI0dCqTL3ZvKrVl6T2q6RBz
+	Ne0Lq/Ti9OPiFctVqs8uszOMXVeHzJYuMyTnAL1yuTrhNfUblIF/bE+OCPmf4L1CH8s=
+X-Gm-Gg: AZFdTZd/Pl9qRalUKOW/lzYhoeeoWo3L/EjR0RntXhUW4tirinXi9EaEEvCrmkkl145
+	RZLslRNzBsFCL5p4iYtfOjz0KltMnL5LMGAG6n/0sNT9xXYJ4t1/uYh5YFSCebvVzEOFWH12t5u
+	eeE59HnoqB2a7E8i1nf/tthm5g/MPVRAe3peUQREh0NQ9C4OW6MVWWta7mUBcpA17cv/Vj/M285
+	dqL8iykRAIrUnZjgw74kQG2kh4MtuMmKs9XHt2jkvGTk6tMgT6b/won+X7BnbKZQGeATUdYbAVJ
+	pSZAjZc5s5asGwbLipKN5HlI5HdBwqmhSMUFA4fB1JfBweU2FX0vZVB1k7s2MxBM5mvBk6MnF/p
+	lTruXf5ATOdfj58bcTAomiXQ0BBuQP9TaVAf60XiY1eyMJCcR5bVvu91uW/hBA59zb1Fo2+OWLO
+	YtvXrCtoH11AUhxRFQkWpCxyanLnqOrwTfyG+emaiYBKnjBw9gfMHefibKS8Cdj1Sz1Ri2srgf/
+	drzq6Wr+6hJcDZvALTNpZt1ZLTK/Y+lx+ji9DAVzQ4DdEsNJyKYEqJPDlc9GuGW7/uvvz8MtdTa
+	OH6r5oUSsHDYpLH3YuZL6vVRWYIV8Na8GtBSkeVIAfJUxx9Dr3mfBXSeufPzqmLM71qwDZLgvF8
+	J2InRN4te6JmJkCqdDF/okvPhruaghqWWBLzZJIXdsW1gwrIq6ggeIAZXtJnwww652+99qMOa9o
+	D9/Gqc6tC+mE8Fj2h12tHosuxNVVTxSf1kCIAdBUV9zf2Qxz1ZRHsGMDoIQ9LUje3HRBhmRSzm2
+	cDnz19QdBwV9RZhfSks5DOryc8EFxoSUIHVz7LmIHmtE7bc8lyF6da2MihcAHcG2snkBsQA1Rwa
+	bV99TlgEfSY+1UdAO2gNJXp8sg==
+X-Received: by 2002:a05:7300:5408:b0:38a:5af9:a948 with SMTP id 5a478bee46e88-38a725a4bfcmr1713381eec.10.1797503774479;
+        Thu, 17 Dec 2026 02:36:14 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm18801033eec.11.2026.12.17.02.36.12
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm18801033eec.11.2026.12.17.02.36.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:36:12 -0800 (PST)
+        Thu, 17 Dec 2026 02:36:13 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 01/30] python3-asgiref: Upgrade 3.13.0 -> 3.14.0
-Date: Thu, 17 Dec 2026 02:35:41 -0800
-Message-ID: <20261217103610.603544-2-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 02/30] python3-cchardet: Upgrade 2.4.1 -> 2.5.0
+Date: Thu, 17 Dec 2026 02:35:42 -0800
+Message-ID: <20261217103610.603544-3-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217103610.603544-1-khem.raj@oss.qualcomm.com>
 References: <20261217103610.603544-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 10:36:18 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134567
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 10:36:19 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134568
 Content-Type: text/plain; charset="utf-8"
 
-Adds asgiref.sync.get_current_task(), and fixes a context variable leak
-with Local(thread_critical=True) in async_to_sync, lost context changes
-in async_to_sync called from a sync_to_async thread, and context copied
-back from a still-running worker after cancellation.
+Packaging and CI changes only (musllinux wheels, CPython 3.16 and
+riscv64 testing); no library code changes since 2.4.1.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../{python3-asgiref_3.13.0.bb => python3-asgiref_3.14.0.bb}    | 2 +-
+ .../{python3-cchardet_2.4.1.bb => python3-cchardet_2.5.0.bb}    | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-asgiref_3.13.0.bb => python3-asgiref_3.14.0.bb} (86%)
+ rename meta-python/recipes-devtools/python/{python3-cchardet_2.4.1.bb => python3-cchardet_2.5.0.bb} (76%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-asgiref_3.13.0.bb b/meta-python/recipes-devtools/python/python3-asgiref_3.14.0.bb
-similarity index 86%
-rename from meta-python/recipes-devtools/python/python3-asgiref_3.13.0.bb
-rename to meta-python/recipes-devtools/python/python3-asgiref_3.14.0.bb
-index bbc2a1739d..96dcaee763 100644
---- a/meta-python/recipes-devtools/python/python3-asgiref_3.13.0.bb
-+++ b/meta-python/recipes-devtools/python/python3-asgiref_3.14.0.bb
-@@ -4,7 +4,7 @@ SECTION = "devel/python"
- LICENSE = "BSD-3-Clause"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=f09eb47206614a4954c51db8a94840fa"
+diff --git a/meta-python/recipes-devtools/python/python3-cchardet_2.4.1.bb b/meta-python/recipes-devtools/python/python3-cchardet_2.5.0.bb
+similarity index 76%
+rename from meta-python/recipes-devtools/python/python3-cchardet_2.4.1.bb
+rename to meta-python/recipes-devtools/python/python3-cchardet_2.5.0.bb
+index 2350cccdad..f68037b9b4 100644
+--- a/meta-python/recipes-devtools/python/python3-cchardet_2.4.1.bb
++++ b/meta-python/recipes-devtools/python/python3-cchardet_2.5.0.bb
+@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/PyYoshi/cChardet"
+ LICENSE = "MPL-1.1"
+ LIC_FILES_CHKSUM = "file://COPYING;md5=6ecda54f6f525388d71d6b3cd92f7474"
  
--SRC_URI[sha256sum] = "034cc8cbf72d00553b4be256703ac545120b4e50af13b49dec99da899aeeecb4"
-+SRC_URI[sha256sum] = "3304fce373d20fcfe5aa986f489e93981e8ef83a002c6fa2525d7a549048f928"
+-SRC_URI[sha256sum] = "3e3b0b9f11f24b66dc34997035e4d9c570594277e59c878ef004f666b3f45124"
++SRC_URI[sha256sum] = "6405909b3baea2dca12bac4e5d431b6d9779b29f828832f91fe3c644581b27e7"
  
- export BUILD_SYS
- export HOST_SYS
+ inherit pypi python_setuptools_build_meta cython
+ 
