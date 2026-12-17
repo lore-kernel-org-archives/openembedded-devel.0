@@ -1,99 +1,99 @@
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2990.1797531280594025448
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.1425.1797537934105706573
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 17 Dec 2026 10:14:40 -0800
+ Thu, 17 Dec 2026 12:05:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=r6s5QkC3;
- spf=pass (domain: gmail.com, ip: 209.85.128.182, mailfrom: schonm@gmail.com)
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b7c85ac7f6so11400477b3.2
-        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 10:14:40 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=TqpQlH1G;
+ spf=pass (domain: gmail.com, ip: 209.85.128.180, mailfrom: schonm@gmail.com)
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b4ea3c5afaso8573167b3.1
+        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 12:05:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797531280; x=1798136080; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797537933; x=1798142733; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iQsmZa0MTn89RJiyQoKwQxXISPCA0WshFLRJWiUoVhU=;
-        b=r6s5QkC3qI8KN7KaVOTBLhxjNeT4x4o36qzEkYsN7xE1lTs99WefvvJaLenpIYVFJJ
-         pFeIy+rJzHlZ7bSVyXapDQEt4WHjEfLa1FTrRqvNCcywNDDPgoPhIhEdkwrl9PoMwrX2
-         N0p2M2DmVDSoam1ld7T9xDQEksKFJGQ6rIF+zMv8QRqtCt2868t2dsU6P26/f/pH6v9m
-         L4ZZRliIN8MnpXh1OUGUCjAgZwgQIT5QWRFG49kRvzFr+i4CtQ5pNHCd7guhAbgp19eI
-         h386S/lAFdbnCfyv2Hg+XlE/u2X7NX53ZRdefj1PlqHSLiFBcgHwydhdtpftr8G2bQAh
-         DUww==
+        bh=AbAC8+kHx3KXL2d8q/c5uvMhvvMKcpDnOu9a32wRz3c=;
+        b=TqpQlH1Ggg6wIslZunbMMCMb1BMLLepifoDTYXRNTIi99CqVbA+nk+zz1t4on2D1qb
+         +IGq32n9T5DkhRjm61EcqzfHEekuqERMD2mZi+s9h+WWdorPtN5FvziSQPoOmhM8KrXj
+         2MV9Pkfshup+DVXq6foU9R54xwWalFb6qLeOSDTF+QzpnK7WWw6BBRrEbyTSn9RHX5KW
+         IX+OoPJVrLktGMHGna+kUG9f1id7PT+aPgXdk0Vdj0UgWFHFyqtM6yRyAGRvgJIrX70k
+         0bAvLnW+4cJFBpT808y07TyzzJ4UQLtbPYzREkCMdFxWObNYMSdmiDsl6NpR5WIL/lca
+         qOcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797531280; x=1798136080;
+        d=1e100.net; s=20260707; t=1797537933; x=1798142733;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iQsmZa0MTn89RJiyQoKwQxXISPCA0WshFLRJWiUoVhU=;
-        b=gOCycbljoMnPSK4qj6NamDtvfjywDT3bbMcEG1iApMQRviNkGUV/i6XhMcvn+RHteU
-         c7jUTe+PHV1lkDCVehzHXUHJKX3LtlYZy4n3ovNLRGuwY0sV8OxMfwTDxCfGLPcefVlR
-         qfKzn+xL5WDYkWdkhmkdTFez8h/dCTVzJ0bYpGl4d2sEgxsfo47RC3d1Nddr9L+oV2NZ
-         HJwlXkZZkz5DYXkXoL3kH0VRrDBLCIh9fOzd3JeIguxys1kTxSjwPUAj3xsKc/otwwD3
-         OPll0cFGlDjVIR1uUfH8+sptI51cu4ZFaVOiLj007dl/jNOhBbkk8DLqzNVG+eydM1tr
-         ZXpw==
-X-Gm-Message-State: AB4q+uF3kcvBgKU30Q2eTKhD6607xkE04y/hy3gi5rm7X8WQ83Z6jdv7
-	8tQUrRghf0FF381vu+5mcg5TsnkmLLLhP1B3k1budlUduC4cAuxDQqUyOH4Kev9d
-X-Gm-Gg: AZFdTZecbVsoGkVKi+JXhUvxorwbm7AzlVpws0X3thkMXdqCqM0TkBoetWHZGb4v70z
-	wvPZAKIg1ng/LLfd87kO/eFnc8v7ScguaTR/q0SFWm2WRt4Q+klh6uW5+mFg0X3MMFWDFIziEzB
-	jIPvBHSssQalpa+caVPfMOmgcDaI69BLKXG0575cr5XNK5L6F6J6ZXehPVfXcyuGp3zCCduQEix
-	9R1+cF1vk/R8flVuZGOPIr9yTjWSTZSYceabNvrAo+X4zk0NxSDT92HIfP3BL8tiCQVDGORbfoi
-	V8iggQEB4SSwOdUrkTu7QSIAsqdljbATNAvNSUGGv6HW2twrQOrWHyw9ZEEBEZPWWGjAiCJLCX5
-	5i0t4D4x9ohE+I31U/Gxd/XYFHr6mBOT//kk/nDWxdYlXf7MrH7R+gfMu2LA+a7NICstPRaRc4a
-	LPF9d53uNKqCCq227D8JTbK4tC1BFAzk/GA9BZ3AykTZP+0lklXwMVD/elNtRhX2M7gyRpr10fG
-	9qPtQ4Dyslj5rbDbGAWQqjAL3KLcT+am4nNFhzdKL2tZ51beCwh2W3+mX8kWCTnIvpz+qJREz4f
-	oMBrNGDlqqXcmHqLxjkzZQls/+QKGj8RQBZrIzYJtqKpLnFBsL5SqGNvh/hFaE8okEW2tcq1RI2
-	wU092r1MVa4ZksZzs5uzVQh1/Dd58VImFdPjzpcGyjRp0Xud1xauqMS1deARFmUPTgwahUJ0=
-X-Received: by 2002:a05:690c:a19a:b0:8b5:341:a113 with SMTP id 00721157ae682-8b7d8a21007mr8237737b3.64.1797531279568;
-        Thu, 17 Dec 2026 10:14:39 -0800 (PST)
+        bh=AbAC8+kHx3KXL2d8q/c5uvMhvvMKcpDnOu9a32wRz3c=;
+        b=oQjd6zpIidb2AmgaFyXTXTC2AcZ/0HI2tRlDgSUGiD1k7cwlyv9N7/wqkXKC+4yIrj
+         n5yFsTIsLqmd1/tbsA9clmGI/q8dmxDTKaRGHauNfAm3JQmGE9L0La/TdJ+SWiDnKTUm
+         GNYYZCEFI9ADcLDASXj+QkWCwznWxt459JWdAYQBSkjXB4Q1W4T2buR47b8N4kgQ9cH1
+         dt5oD2fJMnXZVISOsG/LuQZ23oSoTPMRMmePWLcIZDY6jSWs4NtRA+Yg5jsbuCmCq+hk
+         w/8vscwtMeZFDe0GEpNP2HW+5EN50SUcvzzdXmBADWJ3H+6GRHMq1f8Br7NSTBWktG4R
+         OdMg==
+X-Gm-Message-State: AB4q+uHXNSNQwep2qoEhbVqXxIqFyVbsija59mrp1Zcwds3eUR97cYFp
+	8MmVgxdOCxqeTyPFAeMdyAluHZvOQrmHx4fT5ua0liJduS+3u1DnoGfrhzGcNdWS
+X-Gm-Gg: AZFdTZcgd03479z8c8K4VHt3zCMFCEGOjkFY60iLykiQxZF5PpZcxh/2o8YieN83QTy
+	K7YIM5c834qfYXbN9b9vW+QmnJTNnnYTdR1xKkBtF9zHJFXw1BrO1fbh/FOG+Gh+EMdD7HUokg8
+	oTx5ARGlkPKSfOEnz46cOmqWnK7VMkP/Eey+a1sr6N7kOvwd3iQcAwCdoHa1Dw6TmJf+t51OQBv
+	TgOGvL66z1PRw/nZL65hWhznteP8npTYy81M3RomjEyAqWe0KVom6dbXPY0DdSEGMGboXEZoPgO
+	LZUccJ3QZ+I8aDusz+hbzCA9XWVjFPDWyMYmz8SMG6gnCn75/dAwh4mHUb3cufWv2yKlme3lZ6m
+	srNy5Q6D05dWyMGKYEa7KTyFPkeO4urBAxDNE27w23bQCu+IjuyXKh6QzHy5yEaxQ7xGC/6uHNd
+	s1RMIR4dz+Yg59VirxLsJRomOTd59NVhAWNnWfMYsxKJCR15ZLiaL6L+/0+Mr60xOCg7ohtxqrf
+	nLttbGkQgwRLbWZgTr54bU/YJnMNlPeOmwrWA9akJXAOo0zCLbyoAQ5e9mKdM610Ai4mAqvv111
+	6gck1ZI8PhpT9G+ubstgKEZpmoet71VnrEvLhIQr/qEbHAqxxyq+n844X7bIGGk7+Qhgg0iUn6N
+	UOXNWyctuGjfSoQzX1krsf3X360ZI9bgt3YFmet1cJNUZrEKB1yPocwgUV2MxIfDm6azor4k=
+X-Received: by 2002:a05:690c:60c1:b0:8b3:56bc:497b with SMTP id 00721157ae682-8b7d88d2674mr10524777b3.16.1797537933137;
+        Thu, 17 Dec 2026 12:05:33 -0800 (PST)
 Return-Path: <schonm@gmail.com>
 Received: from localhost.localdomain ([67.7.74.75])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8355766sm42944917b3.6.2026.12.17.10.14.38
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7cc5acdf2sm21734947b3.32.2026.12.17.12.05.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:14:39 -0800 (PST)
+        Thu, 17 Dec 2026 12:05:32 -0800 (PST)
 From: Jason Schonberg <schonm@gmail.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Jason Schonberg <schonm@gmail.com>
-Subject: [meta-oe][scarthgap][PATCH] php: upgrade 8.2.36 -> 8.2.37
-Date: Thu, 17 Dec 2026 13:14:32 -0500
-Message-ID: <20261217181432.2514160-1-schonm@gmail.com>
+Subject: [meta-oe][wrynose][PATCH] php: upgrade 8.5.13 -> 8.5.14
+Date: Thu, 17 Dec 2026 15:05:23 -0500
+Message-ID: <20261217200523.2775842-1-schonm@gmail.com>
 X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 18:14:45 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134626
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 20:05:39 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134627
 Content-Type: text/plain; charset="utf-8"
 
 This is a security release.
 
 CVE-2026-151113 CVE-2026-150630 CVE-2024-8928 CVE-2026-150739
-CVE-2026-150387 CVE-2026-151070 CVE-2026-151083 CVE-2026-150691
-CVE-2026-150690 CVE-2026-151112 CVE-2026-150728 CVE-2026-151055
-CVE-2026-151056 CVE-2026-128988 CVE-2026-150185
+CVE-2026-150387 CVE-2026-151070 CVE-2026-151070 CVE-2026-150690
+CVE-2026-150691 CVE-2026-151112 CVE-2026-151055 CVE-2026-151055
+CVE-2026-150728 CVE-2026-128988 CVE-2026-150185
 
-Changelog: https://www.php.net/ChangeLog-8.php#8.2.37
+Changelog: https://www.php.net/ChangeLog-8.php#8.5.14
 
 Signed-off-by: Jason Schonberg <schonm@gmail.com>
 ---
- meta-oe/recipes-devtools/php/{php_8.2.36.bb => php_8.2.37.bb} | 2 +-
+ meta-oe/recipes-devtools/php/{php_8.5.13.bb => php_8.5.14.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-devtools/php/{php_8.2.36.bb => php_8.2.37.bb} (99%)
+ rename meta-oe/recipes-devtools/php/{php_8.5.13.bb => php_8.5.14.bb} (99%)
 
-diff --git a/meta-oe/recipes-devtools/php/php_8.2.36.bb b/meta-oe/recipes-devtools/php/php_8.2.37.bb
+diff --git a/meta-oe/recipes-devtools/php/php_8.5.13.bb b/meta-oe/recipes-devtools/php/php_8.5.14.bb
 similarity index 99%
-rename from meta-oe/recipes-devtools/php/php_8.2.36.bb
-rename to meta-oe/recipes-devtools/php/php_8.2.37.bb
-index c7bffa3087..015063266d 100644
---- a/meta-oe/recipes-devtools/php/php_8.2.36.bb
-+++ b/meta-oe/recipes-devtools/php/php_8.2.37.bb
-@@ -34,7 +34,7 @@ SRC_URI:append:class-target = " \
-           "
+rename from meta-oe/recipes-devtools/php/php_8.5.13.bb
+rename to meta-oe/recipes-devtools/php/php_8.5.14.bb
+index 0fbcfd6ea2..4459469875 100644
+--- a/meta-oe/recipes-devtools/php/php_8.5.13.bb
++++ b/meta-oe/recipes-devtools/php/php_8.5.14.bb
+@@ -32,7 +32,7 @@ UPSTREAM_CHECK_REGEX = "releases/tag/php-(?P<pver>\d+(\.\d+)+)"
  
- S = "${WORKDIR}/php-${PV}"
--SRC_URI[sha256sum] = "f4306b4ada602637ef35df2e0f4aa059d559952bc87926ed746fad2b0a777b72"
-+SRC_URI[sha256sum] = "2dd641c14a70a215fd76dcbeb3378deddcb84fcdb89f862e2ddd23a5a5de7186"
+ S = "${UNPACKDIR}/php-${PV}"
  
- CVE_STATUS_GROUPS += "CVE_STATUS_PHP"
- CVE_STATUS_PHP[status] = "fixed-version: The name of this product is exactly the same as github.com/emlog/emlog. CVE can be safely ignored."
+-SRC_URI[sha256sum] = "47d50c36016784a4a71f019cd7bfa29c31e4be0de22d3fa06095b280a6299e2f"
++SRC_URI[sha256sum] = "594630390311b5a5414c10976290c1c7ccc89dfd6527ea8ca9287b6643093c55"
+ 
+ CVE_PRODUCT = "php:php php_group:php"
+ 
 -- 
 2.43.0
 
