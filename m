@@ -1,152 +1,94 @@
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.9309.1797595444212397447
+Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.9446.1797597004307110108
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 18 Dec 2026 04:04:04 -0800
+ Fri, 18 Dec 2026 04:30:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Qnf/o97f;
- spf=pass (domain: gmail.com, ip: 209.85.128.42, mailfrom: sympthicode@gmail.com)
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so18549955e9.3
-        for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 04:04:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797595443; x=1798200243; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8jfyi+JogpPz0GV8KasQjNW0J+kpENqQNpeZvgCsjYw=;
-        b=Qnf/o97fwP/p+hsPNI+e+ZyWklmSO9EaGVDJQEbymEzQ7r4xyWn1na1ltOSLttDgyc
-         SIWykKRyVLXA6ibaBl2fLevWrtvaPXyUHMbdkxwX3fhc2orw5saNP+70Eaj+aSPO01Rt
-         BDEPmoNaGUMTREfHDNRHEHl2rnYOAXJ5IcrP5Y9Dpb2FqWfmLhrTED7fCWRINwA6UN0N
-         GJ7HQ7yC2jWJfrP0uVNQyZPDLTC5x7h33pvyZKMUsIyW7z4bTh8ro+khpvZxb882Xu2N
-         yMrGhNN1xdNsd8Yb6kSpI9U9a7Ut/MWKqjwmSNEnAIJMKk23avGDd4gflAbSCKHXLpN7
-         dDVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797595443; x=1798200243;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8jfyi+JogpPz0GV8KasQjNW0J+kpENqQNpeZvgCsjYw=;
-        b=hMmIJjKWl32sdXpvnXCMKnCfba+ky2OpxYrbtwsFQyNcw5fWArh0iDPpNn0XHAKWv4
-         r+NLCtyWlaHfx7M0gY91WRIMsi11THhtSXNNvUG6Ngo4GUiNnvI7JvxAa0HkIquMispC
-         Hz7una3GsqR9AmLDlyzbtB5I6og2NigeQ8GeDr6g4Nmj4Oq1Q3rQkDC16Kw3+z5QSNPp
-         gLHQ+zmnuO+p6wlZbq/FLjHgRF/wYv3fRkAo78UjVpe4VH5GKj2vRuwgoDCXIHYT6yJn
-         VxWMTG0X9ZS/4Qcg+3SFVNbsMROz0K3ge/Lgz7OeUSYieTkqjVME8/QMwEcpmVG/d6bz
-         lBKQ==
-X-Gm-Message-State: AB4q+uHNQGCpEIw7Ts9IilYorgxfHT3UXcdcfR4l4h4O2mqR/15D+7lf
-	Lpkq0frSK+2LIpJ8enqgsUB/Uxfe2NcEYCT9KkxWoh5mWen9G+s0cu4W90Hnhw==
-X-Gm-Gg: AZFdTZfzs+nNQ0elXD+q/Cems9Vk26NPcvHek7vnFnCiBPvy9IFU3+kXTLhjOtXgP3A
-	IKehcxJFOZlsy57wAyyNPvjtLgcEjIYW3J39Vxgd9BHLDjTn1c99VwRIu9dn49Sngb2r7k0Rhrm
-	+D4bGAUbmQ3BmoM66VQyhdzvaKBJCHkfb0Ms6B2ijp8enkfU9XTvITaAKM9JiqjABO8vIOM2f3D
-	9tReFXbNJ2qaSa1wtMfVyp3YTwekkiMMQB87R3u2kdf0MGMnJygHvEtyc/7zxEl1WLidMZzonRc
-	O9Y/KOtO49nnGntWcfYPGfqPLCDUl6aFhTwqPmoCYvKudfBZPyy5+t/sI4enb3ElpT/h6UXHUIs
-	DAusDsFXH87aE6SNYjbEct2PXKuk13bUhtSI+zxzHzqJoaLuPQVFAODnRKKlzi4TYcp+GXN7O5L
-	NgSw8LLRaG5BPhhgCfbpsdvqg9zT6JPPaWy02HML4fiN+eXLv5b9kpnA853gK9jdTOR5Wg0QXsz
-	Tzgzics6jF+AavlNHG0Zk/JKn+YwicAJUCSLGJi0/9Um89bJMPX0BlSkoJVJBdoiOXR/5Gl3uPC
-	wZhyQOZa4rDCd6urX5UyfQuMg0jG8YY+YYBM4vJBimPDFSxoGRUoiW8gJTvhBlcCpACWa2rMcyY
-	qBNkdaz3+nXDIbDf4cuAcXUjvcw==
-X-Received: by 2002:a05:600d:3:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bd9e0cf7a1mr68677285e9.31.1797595442294;
-        Fri, 18 Dec 2026 04:04:02 -0800 (PST)
-Return-Path: <sympthicode@gmail.com>
-Received: from FLK-9XB2VN4.home (217.97.92.213.ipv4.supernova.orange.pl. [217.97.92.213])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2b3dsm285363095e9.13.2026.12.18.04.04.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 04:04:01 -0800 (PST)
-From: Krzysztof Kaszubski <sympthicode@gmail.com>
+ dkim=pass header.i=alexander.sverdlin@siemens.com header.s=fm2 header.b=DwBhYRf4;
+ spf=pass (domain: rts-flowmailer.siemens.com, ip: 185.136.65.226, mailfrom: fm-456497-20261218123000622ba4117b00020718-bb6kok@rts-flowmailer.siemens.com)
+Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 20261218123000622ba4117b00020718
+        for <openembedded-devel@lists.openembedded.org>;
+        Fri, 18 Dec 2026 13:30:01 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
+ d=siemens.com; i=alexander.sverdlin@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
+ bh=ehfBAum9noysjDbvBvQerAX3wY6LsJeUojSyO3C6gfM=;
+ b=DwBhYRf4S/DiWLIL9zIyI31MhBTU0lqBvw7wPIUZ9co+12uN6OIVmBW5TMfm014/2F/C35
+ 5K101P7fhfBfkPohHuIt8FqOKXTN7WA4Rq9zu5rrijtzcGpjrK2q2+0ywFbSDgRSoleoCVNl
+ T851CbMkDzzsYnSvDcIRS3KAFp81ENrPlYXAvSqJi3bj2R9MeECqDOzGWKZ1HQMWwA2VQdJn
+ H4px/a6dL13RuV3GXpLImibwQFXoXmWEKE7DdBGx+XXz/qyOkmkLyrI7sb5/0C0zZ1i/nzFt
+ XkVVlsgUPYb7Yf58RFuwn7xhpGMs78RyWYj9LiOP7Npa8tQDNyl97tnA==;
+From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Krzysztof Kaszubski <sympthicode@gmail.com>
-Subject: [meta-oe][wrynose][PATCH v2] gpsd: fix time_t size on 32 bit kernel
-Date: Fri, 18 Dec 2026 13:03:03 +0100
-Message-ID: <20261218120356.102693-1-sympthicode@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Subject: [meta-oe][PATCH] kernel-selftest: don't build in the shared kernel build artifacts
+Date: Fri, 18 Dec 2026 13:29:52 +0100
+Message-ID: <20261218122956.1763126-1-alexander.sverdlin@siemens.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-456497:519-21489:flowmailer
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 12:04:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134638
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 12:30:14 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134639
 Content-Type: text/plain; charset="utf-8"
 
-Partially revert upstream 42309b8f, that includes:
+From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-"include/gpsd.h: revert shmTime Sec fields back to time_t"),
-which restores the 96-byte struct shmTime layout on 32-bit architectures
-built with -D_TIME_BITS=64 and fixes SHM compatibility with chrony.
+module-base exports KBUILD_OUTPUT=${STAGING_KERNEL_BUILDDIR}, so 'make
+headers' and the selftests build write into the shared
+work-shared/${MACHINE}/kernel-build-artifacts: scripts/basic/fixdep,
+scripts/unifdef, the generated uapi headers, usr/include and the whole
+kselftest/ build tree. fixdep is relinked on every build, as its command
+line differs from the kernel's, so external modules compiled at the same
+time randomly fail with:
 
-Signed-off-by: Krzysztof Kaszubski <sympthicode@gmail.com>
+  kernel-build-artifacts/scripts/basic/fixdep: Permission denied
+
+Use a private KBUILD_OUTPUT instead, and point the kernel headers include
+path and the clang prefix map to it.
+
+AI-Generated: Claude Opus 5.5
+Fixes: 30779662be11 ("kernel-selftest: Build bpf tests again")
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 ---
- ...e-ntpshm.h-Partially-revert-42309b8f.patch | 53 +++++++++++++++++++
- .../recipes-navigation/gpsd/gpsd_3.27.5.bb    |  1 +
- 2 files changed, 54 insertions(+)
- create mode 100644 meta-oe/recipes-navigation/gpsd/gpsd/0001-include-ntpshm.h-Partially-revert-42309b8f.patch
+ .../recipes-kernel/kernel-selftest/kernel-selftest.bb  | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/meta-oe/recipes-navigation/gpsd/gpsd/0001-include-ntpshm.h-Partially-revert-42309b8f.patch b/meta-oe/recipes-navigation/gpsd/gpsd/0001-include-ntpshm.h-Partially-revert-42309b8f.patch
-new file mode 100644
-index 0000000000..9f707e7869
---- /dev/null
-+++ b/meta-oe/recipes-navigation/gpsd/gpsd/0001-include-ntpshm.h-Partially-revert-42309b8f.patch
-@@ -0,0 +1,53 @@
-+From 8f7a59f768a87d45f546643ec7ea0546be4e0dbf Mon Sep 17 00:00:00 2001
-+From: "Gary E. Miller" <gem@rellim.com>
-+Date: Tue, 30 Jun 2026 20:32:13 -0700
-+Subject: [PATCH] inclide/ntpshm.h: Partially revert 42309b8f.
-+
-+Armian uses 64 bit time_t on 32 bit kernel, but does not
-+set _TIME_BITS.
-+
-+Upstream-Status: Backport [https://gitlab.com/gpsd/gpsd/-/commit/8f7a59f768a87d45f546643ec7ea0546be4e0dbf]
-+Signed-off-by: Krzysztof Kaszubski <sympthicode@gmail.com>
-+
-+---
-+ include/ntpshm.h | 18 +++---------------
-+ 1 file changed, 3 insertions(+), 15 deletions(-)
-+
-+diff --git a/include/ntpshm.h b/include/ntpshm.h
-+index c8d5128ad..1c118525d 100644
-+--- a/include/ntpshm.h
-++++ b/include/ntpshm.h
-+@@ -1,5 +1,5 @@
-+ /*
-+- * This file is Copyright 2015 by the GPSD project
-++ * This file is Copyright by the GPSD project
-+  * SPDX-License-Identifier: BSD-2-clause
-+  */
-+ 
-+@@ -39,23 +39,11 @@ struct shmTime
-+                  *       clear valid
-+                  */
-+     volatile int count;
-+-#if defined(_TIME_BITS) && 64 == _TIME_BITS
-+-    /* libc default time_t is 32-bits, but we are using 64-bits.
-+-     * glibc 2.34 and later.
-+-     * Lower 31 bits, no sign bit, are here. */
-+-    unsigned clockTimeStampSec;
-+-#else
-++    // time_t may be 32 or 64-bit, depending
-+     time_t clockTimeStampSec;
-+-#endif
-+     int clockTimeStampUSec;
-+-#if defined(_TIME_BITS) && 64 == _TIME_BITS
-+-    /* libc default time_t is 32-bits, but we are using 64-bits.
-+-     * glibc 2.34 and later.
-+-     * Lower 31 bits, no sign bit, are here. */
-+-    unsigned receiveTimeStampSec;
-+-#else
-++    // time_t may be 32 or 64-bit, depending
-+     time_t receiveTimeStampSec;
-+-#endif
-+     int receiveTimeStampUSec;
-+     int leap;                   // not leapsecond offset, a notification code
-+     int precision;              // log(2) of source jitter
-+
-diff --git a/meta-oe/recipes-navigation/gpsd/gpsd_3.27.5.bb b/meta-oe/recipes-navigation/gpsd/gpsd_3.27.5.bb
-index ed16ee4fc1..b63a6c43c7 100644
---- a/meta-oe/recipes-navigation/gpsd/gpsd_3.27.5.bb
-+++ b/meta-oe/recipes-navigation/gpsd/gpsd_3.27.5.bb
-@@ -13,6 +13,7 @@ SRC_URI = "${SAVANNAH_GNU_MIRROR}/${BPN}/${BP}.tar.gz \
-            file://CVE-2026-58459-3.patch \
-            file://CVE-2026-60122.patch \
-            file://gpsd.init \
-+           file://0001-include-ntpshm.h-Partially-revert-42309b8f.patch \ 
-            "
- SRC_URI[sha256sum] = "409873f5048462ef1ac413a51ab35caa8b50b31be62b3347bee1cc2994e7c649"
+diff --git a/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest.bb b/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest.bb
+index c6fe876645..a5c80b1a23 100644
+--- a/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest.bb
++++ b/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest.bb
+@@ -146,7 +146,7 @@ EXTRA_OEMAKE = '\
+     CC="${CC} ${DEBUG_PREFIX_MAP}" \
+     AR="${AR}" \
+     LD="${LD}" \
+-    CLANG="clang -fno-stack-protector -target ${TARGET_ARCH} ${TOOLCHAIN_OPTIONS} ${DEBUG_PREFIX_MAP} -ffile-prefix-map=${STAGING_KERNEL_BUILDDIR}=/usr/src/kernel -isystem ${S} -D__WORDSIZE=\'64\' -Wno-error=unused-command-line-argument" \
++    CLANG="clang -fno-stack-protector -target ${TARGET_ARCH} ${TOOLCHAIN_OPTIONS} ${DEBUG_PREFIX_MAP} -ffile-prefix-map=${KBUILD_OUTPUT}=/usr/src/kernel -isystem ${S} -D__WORDSIZE=\'64\' -Wno-error=unused-command-line-argument" \
+     DESTDIR="${D}" \
+     V=1 \
+ '
+@@ -158,6 +158,12 @@ EXTRA_OEMAKE:append:toolchain-clang = "\
  
+ CLEANBROKEN = True
+ 
++# module-base exports KBUILD_OUTPUT=${STAGING_KERNEL_BUILDDIR}, which would
++# make the headers and selftests build modify the shared kernel build
++# artifacts while external modules are being built against them.
++export KBUILD_OUTPUT = "${WORKDIR}/kbuild"
++do_compile[cleandirs] += "${KBUILD_OUTPUT}"
++
+ KERNEL_SELFTEST_SRC ?= "Makefile \
+                         Documentation/netlink \
+                         MAINTAINERS \
+@@ -202,7 +208,7 @@ either install it and add it to HOSTTOOLS, or add clang-native from meta-clang t
+     # Add kernel headers to CFLAGS to fix PTP selftest compilation
+     # Required for PTP_MASK_CLEAR_ALL and PTP_MASK_EN_SINGLE definitions
+     # introduced in kernel v6.7 (commit c5a445b)
+-    export CFLAGS="${CFLAGS} -I${STAGING_KERNEL_BUILDDIR}/usr/include"
++    export CFLAGS="${CFLAGS} -I${KBUILD_OUTPUT}/usr/include"
+ 
+     oe_runmake -C ${S}/tools/testing/selftests TARGETS="${TEST_LIST}"
+ }
 -- 
-2.43.0
+2.56.1
 
