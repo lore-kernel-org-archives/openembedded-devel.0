@@ -1,240 +1,302 @@
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3976.1797566386482819621
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3998.1797567182524387162
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 17 Dec 2026 19:59:46 -0800
+ Thu, 17 Dec 2026 20:13:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=Jl/PMDhr;
- dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=FdraRrho;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.180.131, mailfrom: anuj.mittal@oss.qualcomm.com)
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3bmbh4144787
-	for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 03:59:45 GMT
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=c5Df2Tv/;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=UWwNaEzn;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.168.131, mailfrom: anuj.mittal@oss.qualcomm.com)
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3b0vh938057
+	for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 04:13:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	aT/9uG5CrEuJSleA/WqKuLbmQ1WxAb1Pt61DCqKoc+8=; b=Jl/PMDhrdiWKt9S6
-	/GSptQzDo0OaDRhBoj/+zjFr7xPmHfaVf9Givqj1f+A5daEDeW2zcNgtLvrYro7o
-	DrVR0WtUhtDnKAEjjCSBlOqz485xOYWFX5WnWxBWa+yriQ5mRd3Untdp2ErxbPfy
-	UmVxVhxg8MQvhb9urY3umcFBzJ/3qSXPdl1qbZcmMrKaMyrHPSqjDTCryZAlJChl
-	Wr8Qrwrl4edW82i+ohLpItw88gt0sqqqvCGV0p3UsuQiUaUvfg3BBb13fftBrNQ2
-	3iXDFyeneA/9UBJLM+UEvKYeKLxNBiaPkiod40jU2narRfcWrvKKXnqNv5Ajo1mI
-	6dmWXw==
-Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7h9nwf-1
+	IN61XAqO/pus5AKsKm+lft1QH96cjlAwkixCY4ceXFM=; b=c5Df2Tv/dCq5QcdJ
+	/MM+gcHWAQHc6QGeid6xpCPWs4nE/S2ow2tDxxHra1Kcvlx/Xs6vSuVi6YPyBlu2
+	Z1BXnlCDjhDkihaNkiPFzq4sV0/Oz9wt7KbcZZ1d8zgypLLv5J/bK5P4ljBN16bN
+	9bUPHw1raCqVXPzEPsMSWhTFk4i5WVQXi5hHHvwx8hHDcf5oPI6CfgI9ohTLHJlp
+	ydqVzQ02LEUtLa39CraXWnLEjiaCbfX65YAtu+O6D2NBBBSipjicMZYEPu6sZ+7p
+	bhLk2V9o8IE5qToh6oBG2OcpS+KCpMQf3luYrAAXx07XA2hmpypzoYspSYttqY8o
+	SoHY7g==
+Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmum58ck6-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 03:59:45 +0000 (GMT)
-Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b51464f007so22723447b3.0
-        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 19:59:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797566385; cv=none;
+	for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 04:13:01 +0000 (GMT)
+Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b74e885da7so26718327b3.1
+        for <openembedded-devel@lists.openembedded.org>; Thu, 17 Dec 2026 20:13:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797567181; cv=none;
         d=google.com; s=arc-20260327;
-        b=LyF2UXgG0Bq0IrMXW7FCTMHGnR/LvmSXyANAp5ybIH724TOOs+vPdypDWCgnoXHn4Y
-         nkb7lVw0ktB6INpGbdxN3sy3zeh3b9YpQZItB8S22OxOC0mxkwgPgKh868qrEch+KRvh
-         G71IoRQd4zVACP9WD/FzCn8nIXhEDJJXoR13OENnUHRnlFJTpEskGDO2c552c9AvgBnx
-         rfOVkbu1Jq0KkGa1uQ+W73++O5dPV01unmTFiGvX9oZNrQAGxN3K3Gy40fDDy8DT1EsB
-         SBVANKeqIrJKGwRKQ4jyQzgM/rBQ+OhZkYPpMDK5/0oOQD3HfDPMezjXrIBd+YkChEa0
-         FvvA==
+        b=Nm2osFo+QP7UDRDv7NYEs4TovyTii/t9VEi2ofGOkKiafquOqheQyrGkircnZFlr96
+         UZBHuRzQYg4/GRM6Jsvrm+xq0D8J+APtCVTNiozkpq4YNikDkuyRbsdbM06WAx3hlZb+
+         N+Gy+NilnFvOMw2TsPBk0pATkMsp0QXvG59Img3SkmaxCKN/6qhg+7o8rp5pBjqVtyiv
+         F8SVM1Bq5JQ7w3vlGX5rPFY3GkuO9kz93/zgBrv4QR2N5UxkNI3jnkgAKAtHNrTlFpsD
+         A87m18j1KO9f2SJaYM2CNqyl+4qEelmF5Y/40Yg9gxIynZTrEEd+2puPzV0NgjuCEEHn
+         l9vQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=aT/9uG5CrEuJSleA/WqKuLbmQ1WxAb1Pt61DCqKoc+8=;
-        fh=jgVeGHrozm8azKL2HVjLSMHDfxbMwjDO4mq9stzUw5Y=;
-        b=E0bHpmJBkL0gZfk6/6Xw9wYD2eerOi2Zq+XrVKpoomSi2eIpqZdQLI5xz8Kiv6ZOrM
-         gK1k7uq9jd5QV07ep4ygi56LtKtaLHH9rgL6VaQVvysgW304MLes7XW6WeM3hYwNCoPX
-         V/g+Zg82r9TxZRZfYH4OGqtF9CJm1ZUmJy4lCaqxe+DLMAvw93vVdEO+XZO8SVLWdlKg
-         FEESvl791GedeMCB/++LVSgxeDzA0PX52M8F78TnRWQvd41eyoFZbj37FP4cJnPp9uf9
-         VztJgEKKkDDHVntC51EUh70ZjaM1y7NI24hEAHrM1wGr4XKH8wi1nQ85ztnxvhlVCL20
-         kpkA==;
+        bh=IN61XAqO/pus5AKsKm+lft1QH96cjlAwkixCY4ceXFM=;
+        fh=N3H+ws6gupY3nESZFJT+UZTvc/8nVpLwCxPcZ/GIbDg=;
+        b=WsP+grX11DB5USPSguMziLMpvY/TcfNe0ohM1KgJrq4eOY8wr9CNhP4vbYAcOrgMRv
+         Kh4VPKmdT/DbFfPnOMwqkjl2PKsjQJbi7Z9ZGMBdVForSmwxo6wO8smu87aoJfJIeuVu
+         RwAtQ8lypo3w0OTdG0YzheBUwQCQYjJO7vokSZ+N3ZhxsAYoOGEg1Pxr8QODHGxYOCP3
+         xPgLQX1xVrRGm1trSWWv9nbIUd2Vkmi4mO/Fawkpg0uoeaaKPCyQBieCXfbEUtAAZUPQ
+         fxVQnrIwXNmIZav9/Rbw15BP6nGsIwQuAvcpvme/RyLMQtWqK+gCwF33kiBcDnlcs9ca
+         ONqg==;
         darn=lists.openembedded.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797566385; x=1798171185; darn=lists.openembedded.org;
+        d=oss.qualcomm.com; s=google; t=1797567181; x=1798171981; darn=lists.openembedded.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=aT/9uG5CrEuJSleA/WqKuLbmQ1WxAb1Pt61DCqKoc+8=;
-        b=FdraRrhokN0DoCyrHSGWAizprTDUGC/1s3TYyfbnhYzHNpYpfJtmCOBTUzAt+eozfc
-         WkGEVvYDCFCp5VSdyWuqJvMj7GYlQIMM9bnrwhnZuv8W8LmYmv7LpwalIsC4H4fyPKJq
-         RMWHEE6Lr1b58IeWCQoP1oButvxyrO4vvctfA1trtZxoy5BbBKrtlvuuhCChF5g3zyVA
-         lWUg4KqSKDGlwgO/oByXMYDb80G26cQYQ/PB21DuaRIOiqlZ/yLF5Ksc9PeSuJmI0b7M
-         KfIln2D84TwQuq7VOl9NrHlSw1C0uD6qkX4DOkhNNgtuM8okhgcA8Zito47zxOHb9SNd
-         8q0A==
+        bh=IN61XAqO/pus5AKsKm+lft1QH96cjlAwkixCY4ceXFM=;
+        b=UWwNaEznp+s5y8g/kANBU48CBnvD/4GVFwlY9H3eSJFUsZ/2EnBX8TVZQ0q5Pv9BYq
+         MHzFKCVMO9eEikw2xDOHGMC/4aJU2Z2AD6YWWstLdPzXSx0cmSF0Qww7X2pIkA8rRTyy
+         pu4OElPlCXB+cdytnnvH/nZrnrcS1Vb0Ubb1veB2sR/+9f0w6ztReDa1xf7kgiiH8/xa
+         BjfCvn3O5p9Fc0P5q2QSbBu+FQ0PPGwsj4kXCmxKOv1qfEf18N0yMpF3aIVWjAJw/Fvw
+         9vWBZgHKeXDUUxHjO1bBIEaONvlW6HELhIIY0k5MYY9vS153TFFDsBqE/bkzN6bPvnud
+         eIpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797566385; x=1798171185;
+        d=1e100.net; s=20260707; t=1797567181; x=1798171981;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=aT/9uG5CrEuJSleA/WqKuLbmQ1WxAb1Pt61DCqKoc+8=;
-        b=MYR7N1DDmiqja3gqBgbTlmvQe8WF3x96veOgHwf3dZtE9qwN0VsT2ooKOopP2qlspL
-         7g2Td4ru2qoIwxvkF/rVWB7bGS8hEirhRhkz0PK/+CLbgbAhL96qR8iaF5HXgU7uiK+G
-         w4gQ8wFgAKSCWP5foFZ+MajiolDWRw0TcIrPcNAtFnvF5rSihorygTCDg0E8o60wpfNO
-         F/sf1C2PrpwLWwqPeD71PKPIoC/My+QMw5UGRPDl5AtpAJaKBd9kU1wM1YZGsLTr3bi/
-         a9TCYCV+9OUZ7gpnEHkfG6V8dpHJRM69INdy9+asodEC+R1LkyKrv3tclAHQ57p+FPX7
-         afKQ==
-X-Gm-Message-State: AB4q+uH5dwEAPIA3ZLzOZiqUejiN+EHf+aaJ084GtlEYPnoyZb/mvSd7
-	PgsrJgrz0I/l5Re+GkTyFM3RpQ93Iay4j6JBukjkU9D3fzKgcCyTcQA4Qxqb9R7Wkha9kJ8vpGx
-	Ln/UCI9b8xqRUDou393gkTns1CJvC42trrbQJNzpP3fMBt2vIxZ0g96UFoJEt5kw3YtS7Jl+N5i
-	Um6+MwXj1XU7mhceB2tIFmtpRbrZ0DLNlY9pPeKd7/7w+yb2uVGt+Vz3Ir/vk=
-X-Gm-Gg: AZFdTZfFmC/Z5u62DrpwZ+EDzkaEj1zqP6qM/i6RjXAqzmooXU9kl3i51l/4JXq76z1
-	ToErcfSmFC+ldgBY+duUSpP429gbEzpe86HWuHRwh/4hcvTFdwh54ng0ggxYHa4jbnci4RjqcPd
-	kmfResTufQue3vJ4umUta9M23H5Dd0JQXDWbVEUWdfquLo6mD+aPr1Rx6C85SWVDdZ1IB4
-X-Received: by 2002:a05:690c:fcc:b0:8b2:e7dc:dff5 with SMTP id 00721157ae682-8b7f3d4ed8fmr2729027b3.50.1797566384504;
-        Thu, 17 Dec 2026 19:59:44 -0800 (PST)
-X-Received: by 2002:a05:690c:fcc:b0:8b2:e7dc:dff5 with SMTP id
- 00721157ae682-8b7f3d4ed8fmr2728927b3.50.1797566383853; Thu, 17 Dec 2026
- 19:59:43 -0800 (PST)
+        bh=IN61XAqO/pus5AKsKm+lft1QH96cjlAwkixCY4ceXFM=;
+        b=SwyF6yJ6yF8mrff0N94Q5JcBsKlhTVmzpVLvj36Xj0daZOoziFnJyIdCtFNzRLQfcC
+         MzpLLgABrVLPzplANZzpdmb0J7fslVyvThtXzcRmXCGOHyyY1Ydh9wOPkhMcAchPCgHJ
+         6CSbEAV44+rVlm3BrApeXy/2g79Cy9XjPt0/Sc+q9dp2Ipid0ISsznvDqmscOhpQCYJB
+         G1ExXSqzg4ApQthWfEqgKNNYukjl5b+Ny4AMrl2pJO1Mvknv/GKM/vRfd6bWVY3a//vJ
+         KmuIM4zcT09u1uVc7ZtHPfvXmNvY8OaB0dRBBOBeeQQNcc+DjSjzLXUkVHja+tO1h39Y
+         lNWw==
+X-Gm-Message-State: AB4q+uHIfLJ0b+4mp11UujYzuJx79roZa4MMbafS55DBfxK3XQIc75Jy
+	86DoWSd4iUMCWSzkvxinMG8GH2jYiRqK1tZBUzYJHtF2BD2fTDGABNodsxYRDrBe36S8/nuoZvT
+	F4T8bJOJ3Bipiv+hkCTGVPsALXbr6WV2Nboy2Sk9N60gVHtm1GPspg5DsY0aYniGFBwORSKawdf
+	3qZ2ocxEVMKQxijLJKMBFO+WsCEv4OfiyDkmioPeBRFsn4Jg+xtmpBNy944dk=
+X-Gm-Gg: AZFdTZcPFcbT0PrlA+GYyd+F+LLMcV82DFAD8y0RXQBxiwBvX3gNXYaHYuFRNgHugp9
+	5/lOTLuTbQe4sNPchsDdhWC42bcr6cunzkKrP6c8zjUeoNyvEyx8n6RcZRo3d566jR9b/nDutBu
+	hDY22ByhDjjxECYGTwoArEwEQVKbz3Sx+R4w9G37wUlMixaixZ+hrclVJxIdiZYmsb5miQ
+X-Received: by 2002:a05:690c:c602:b0:8b4:d6de:975a with SMTP id 00721157ae682-8b7d89b18a2mr13698657b3.17.1797567180815;
+        Thu, 17 Dec 2026 20:13:00 -0800 (PST)
+X-Received: by 2002:a05:690c:c602:b0:8b4:d6de:975a with SMTP id
+ 00721157ae682-8b7d89b18a2mr13698557b3.17.1797567180342; Thu, 17 Dec 2026
+ 20:13:00 -0800 (PST)
 MIME-Version: 1.0
-References: <20261209083729.128355-1-sympthicode@gmail.com>
-In-Reply-To: <20261209083729.128355-1-sympthicode@gmail.com>
+References: <20261111052938.3691463-1-dkelaiya@cisco.com> <CA+s=J=wgvEwwA9LFdkNsYAkJDzXsmOgRHQCF3LSLZNDwTKULeg@mail.gmail.com>
+ <1457096.1796126405891301219@lists.openembedded.org> <CA+s=J=ys1pt3CQpLgNL0yT5VOat_sniWQfY0kkwp+EyrxSGeAg@mail.gmail.com>
+ <1457096.1796203202822489770@lists.openembedded.org>
+In-Reply-To: <1457096.1796203202822489770@lists.openembedded.org>
 From: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 11:59:32 +0800
-X-Gm-Features: Aa3M54oeIBvpC0JQv9V6JZJmdTpDsgAoHl697UeBBvSjZFRaCecoe3QRoWGPofM
-Message-ID: <CA+s=J=wJCJjyAkznXDQPhT43v=hS-H8Wg6CPZxBRzMgh+E++8A@mail.gmail.com>
-Subject: Re: [oe] [meta-oe][wrynose][PATCH] gpsd: fix time_t size on 32 bit kernel
-To: sympthicode@gmail.com
+Date: Fri, 18 Dec 2026 12:12:49 +0800
+X-Gm-Features: Aa3M54qP28Io-TZsxRa61982vlZM9Eb3gL2YG6r8J28WwvznKB8-bIe69Gpf3d4
+Message-ID: <CA+s=J=xJy+2UMHx0iGGCnj8npmkWhDv-xWR6JKBXqPOzihqFTg@mail.gmail.com>
+Subject: Re: [oe] [meta-python][wrynose][PATCH 0/9] python3-filelock: Security fixes
+To: dkelaiya@cisco.com
 Cc: openembedded-devel@lists.openembedded.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxNSBTYWx0ZWRfX/u0K9YRW/PDQ
- YUQkYlW99lOSxrn3tzXe/Hu3eWgX0nYl2vYhLkU3NFxLuD2ruTzsYnLqaFnLSdwCJQsrHDpLSJz
- 3kC7EhRubkyc45LIMfQB76s/7gTSi0GPOg+xZgZICyLPh6kbVZGi1WRti1V/pBJtrsFCA0XxnWx
- JYgDTaSFx8R4SRktdbzKZXInIs1ZXEkDUKHjbg6RfXYQKAW0iqjeNmumZuBMTtO+WHDqSh+JKZ8
- EUsSGkmBh3/JdgVTBAWjVcAwt0L1QUwydjw+boTO+mYpdW0HgqdTt6KOCePqjSyChACE2+AUz8H
- XhaC6D8S/RUb0yYFfS/3La2PcXv92jOI8MsjHu/TRI4q2euvbxctbOYL5BR8aU1cCD1HEfLGbC8
- 5IPW6HVO5b+xqmmXDRZ7LVvh7kR4rVv/VOoJZwEm2eBcf9qBsXu+ZoA6TzyWzvrA0GTGIwANMzn
- n6GjThYZBaj+GERoMTA==
-X-Proofpoint-ORIG-GUID: q_ElWOaaKOlcGr6LNkn_17J7ALGqhYnP
-X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b24afb1 cx=c_pps
- a=0mLRTIufkjop4KoA/9S1MA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAxNiBTYWx0ZWRfX5YBTVq4WLIVA
+ DFb7HcV51xkx/Q64vVhz9NMHMJu0S89yFLgM2VZUAjknb2FYBuxvAciiYFzf7jJ7+pWgyBeQR81
+ ZqTvjnfmI42LY5XeSlmLKXTmrvVov6/4gNEZjMnUoW9ueK+Q7SORpw/Leh1Hf3FQQ0iqFsctWh7
+ KdCTulSpCXE/7do3tJTRlM9aRVCTKiMGAXClfPkl3avhDedCBGiclIVpHN7NjLa9rNlN83jnW/d
+ dWyxxVwcoEVDlmb33z/Nxm+fb6kbbG2SCmCMEqPjUlzC0r9JG4EOljQ8Mo3gcDPiIbMBGyFDTEI
+ ytaIaFuDHdgEqBffXTqpUbp8GEHu6ElQwGFrqhcebjistYKXbSKPwV4Lgru+tyifaIpqtFUtuFU
+ nWJdeb2dxfCQ0ukhqG80ny/PtBpiZtsYMijiLeA56MBkcDX9oyktjHOmWZ3ifSKHaCXOVJWqcLY
+ 9exY0rNJupjDQ0QU+vA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxNiBTYWx0ZWRfX36nQfC2fPYN9
+ qNoajsLWmVW80KsP7Xy+MNlerEu5cXa8H8qNsRaSrucEJS9Ln9SlUPApjLZCbSZBpHtZpWaasHM
+ fMTFSz7MM4NEVaDCVajbSa1+SCURox0=
+X-Proofpoint-ORIG-GUID: 6duOwhH1GLRvfE8ezkhkx1KwF7DUioum
+X-Authority-Analysis: v=2.4 cv=MKT1C8Zl c=1 sm=1 tr=0 ts=6b24b2cd cx=c_pps
+ a=g1v0Z557R90hA0UpD/5Yag==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yx91gb_oNiZeI1HMLzn7:22 a=p0WdMEafAAAA:8 a=Q4-j1AaZAAAA:8 a=pGLkceISAAAA:8
- a=92nO639oAAAA:8 a=EUspDBNiAAAA:8 a=xZoeX2hMegBtYfR34CIA:9 a=QEXdDO2ut3YA:10
- a=WgItmB6HBUc_1uVUp3mg:22 a=9H3Qd4_ONW2Ztcrla5EB:22 a=pN20C1INMN7QP9mcRVHm:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAxNSBTYWx0ZWRfXzk29IpGJoEWT
- HBMFwfa39C/RmUxlmZSAxBSUJ5yllGV5TVvXoXnhy24UxvEl5vRgcTLzryQm8GlNI2YeLDZMnTM
- EqbitEsc6T4EDkkXqTdLkuL9oNGkf1A=
-X-Proofpoint-GUID: q_ElWOaaKOlcGr6LNkn_17J7ALGqhYnP
+ a=Um2Pa8k9VHT-vaBCBUpS:22 a=iox4zFpeAAAA:8 a=xNf9USuDAAAA:8 a=PYnjg3YJAAAA:8
+ a=Q4-j1AaZAAAA:8 a=AUd_NHdVAAAA:8 a=EUspDBNiAAAA:8 a=VUJCH2vfmuLT5__qaTEA:9
+ a=QEXdDO2ut3YA:10 a=MFSWADHSvvjO3QEy5MdX:22 a=WzC6qhA0u3u7Ye7llzcV:22
+ a=9H3Qd4_ONW2Ztcrla5EB:22
+X-Proofpoint-GUID: 6duOwhH1GLRvfE8ezkhkx1KwF7DUioum
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
+ priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0 spamscore=0
+ clxscore=1015 suspectscore=0 phishscore=0 lowpriorityscore=0 malwarescore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180015
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180016
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 03:59:47 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134629
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 04:13:07 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134630
 
-On Wed, Dec 9, 2026 at 4:37=E2=80=AFPM Krzysztof Kaszubski via
-openembedded-devel <sympthicode=3Dgmail.com@lists.openembedded.org>
-wrote:
+On Wed, Dec 2, 2026 at 5:20=E2=80=AFPM Darsh Kelaiya -X (dkelaiya - E
+INFOCHIPS PRIVATE LIMITED at Cisco) via openembedded-devel
+<dkelaiya=3Dcisco.com@lists.openembedded.org> wrote:
 >
-> Partially revert upstream 42309b8f, that includes:
+> Hi Anuj,
 >
-> "include/gpsd.h: revert shmTime Sec fields back to time_t"),
-> which restores the 96-byte struct shmTime layout on 32-bit architectures
-> built with -D_TIME_BITS=3D64 and fixes SHM compatibility with chrony.
+> I cannot claim that testing proves it has no regression risk. The decisio=
+n to submit it rests on verifiable evidence. Filelock 3.25.2 is within the =
+affected ranges of the six upstream advisories. These include CVE-2026-1129=
+40 rated High (7.1) as per CVSS 3.1 [3].
 >
-> Signed-off-by: Krzysztof Kaszubski <sympthicode@gmail.com>
-> ---
->  ...e-ntpshm.h-Partially-revert-42309b8f.patch | 52 +++++++++++++++++++
->  .../recipes-navigation/gpsd/gpsd_3.27.5.bb    |  1 +
->  2 files changed, 53 insertions(+)
->  create mode 100644 meta-oe/recipes-navigation/gpsd/gpsd/0001-include-ntp=
-shm.h-Partially-revert-42309b8f.patch
+> My earlier CVE-2026-1129014 was a typo for CVE-2026-112914.
 >
-> diff --git a/meta-oe/recipes-navigation/gpsd/gpsd/0001-include-ntpshm.h-P=
-artially-revert-42309b8f.patch b/meta-oe/recipes-navigation/gpsd/gpsd/0001-=
-include-ntpshm.h-Partially-revert-42309b8f.patch
-> new file mode 100644
-> index 0000000000..ab93244e26
-> --- /dev/null
-> +++ b/meta-oe/recipes-navigation/gpsd/gpsd/0001-include-ntpshm.h-Partiall=
-y-revert-42309b8f.patch
-> @@ -0,0 +1,52 @@
-> +From 8f7a59f768a87d45f546643ec7ea0546be4e0dbf Mon Sep 17 00:00:00 2001
-> +From: "Gary E. Miller" <gem@rellim.com>
-> +Date: Tue, 30 Jun 2026 20:32:13 -0700
-> +Subject: [PATCH] inclide/ntpshm.h: Partially revert 42309b8f.
-> +
-> +Armian uses 64 bit time_t on 32 bit kernel, but does not
-> +set _TIME_BITS.
-> +
-> +Upstream-Status: Backport [https://gitlab.com/gpsd/gpsd/-/commit/8f7a59f=
-768a87d45f546643ec7ea0546be4e0dbf]
-> +
+> There is a distribution backport example [1] which fixes CVE-2026-112909 =
+in its maintained 3.0.12 package. I have not found another distribution car=
+rying this entire six-CVE backport. Debian testing and unstable took newer =
+releases, while Debian stable still tracks CVE-2026-112940 as vulnerable [2=
+].
+>
+> The backport is substantial, but its fixes, dependencies and regressions =
+are identified in the individual patches. Given the upstream provenance and=
+ completed validation, I request that the series be considered as submitted=
+.
 
-This patch needs submitter's Signed-off-by as well.
+I am not sure if we can claim upstream provenance here considering in
+some of these patches, the code is less than <40% as per the fix we
+are citing.In case of 112936, it's 11%.
 
-> +---
-> + include/ntpshm.h | 18 +++---------------
-> + 1 file changed, 3 insertions(+), 15 deletions(-)
-> +
-> +diff --git a/include/ntpshm.h b/include/ntpshm.h
-> +index c8d5128ad..1c118525d 100644
-> +--- a/include/ntpshm.h
-> ++++ b/include/ntpshm.h
-> +@@ -1,5 +1,5 @@
-> + /*
-> +- * This file is Copyright 2015 by the GPSD project
-> ++ * This file is Copyright by the GPSD project
-> +  * SPDX-License-Identifier: BSD-2-clause
-> +  */
-> +
-> +@@ -39,23 +39,11 @@ struct shmTime
-> +                  *       clear valid
-> +                  */
-> +     volatile int count;
-> +-#if defined(_TIME_BITS) && 64 =3D=3D _TIME_BITS
-> +-    /* libc default time_t is 32-bits, but we are using 64-bits.
-> +-     * glibc 2.34 and later.
-> +-     * Lower 31 bits, no sign bit, are here. */
-> +-    unsigned clockTimeStampSec;
-> +-#else
-> ++    // time_t may be 32 or 64-bit, depending
-> +     time_t clockTimeStampSec;
-> +-#endif
-> +     int clockTimeStampUSec;
-> +-#if defined(_TIME_BITS) && 64 =3D=3D _TIME_BITS
-> +-    /* libc default time_t is 32-bits, but we are using 64-bits.
-> +-     * glibc 2.34 and later.
-> +-     * Lower 31 bits, no sign bit, are here. */
-> +-    unsigned receiveTimeStampSec;
-> +-#else
-> ++    // time_t may be 32 or 64-bit, depending
-> +     time_t receiveTimeStampSec;
-> +-#endif
-> +     int receiveTimeStampUSec;
-> +     int leap;                   // not leapsecond offset, a notificatio=
-n code
-> +     int precision;              // log(2) of source jitter
-> +
-> diff --git a/meta-oe/recipes-navigation/gpsd/gpsd_3.27.5.bb b/meta-oe/rec=
-ipes-navigation/gpsd/gpsd_3.27.5.bb
-> index ed16ee4fc1..b63a6c43c7 100644
-> --- a/meta-oe/recipes-navigation/gpsd/gpsd_3.27.5.bb
-> +++ b/meta-oe/recipes-navigation/gpsd/gpsd_3.27.5.bb
-> @@ -13,6 +13,7 @@ SRC_URI =3D "${SAVANNAH_GNU_MIRROR}/${BPN}/${BP}.tar.gz=
- \
->             file://CVE-2026-58459-3.patch \
->             file://CVE-2026-60122.patch \
->             file://gpsd.init \
-> +           file://0001-include-ntpshm.h-Partially-revert-42309b8f.patch =
-\
->             "
->  SRC_URI[sha256sum] =3D "409873f5048462ef1ac413a51ab35caa8b50b31be62b3347=
-bee1cc2994e7c649"
+The fix for CVE-2026-112935 brings in CVEs and design issues that that
+design had introduced (which are not being fixed here). Also, there's
+a risk of introducing this fix specific issues. Considering this has a
+CVSS score of 4.7, that's too much code that is specific to OE. I
+don't think having custom code that we don't validate enough is the
+right thing to do. At least, we right now know what are the issues.
+
+
+>
+> [1] https://www.suse.com/support/update/announcement/2026/suse-su-2026546=
+1-1/
+> [2] https://security-tracker.debian.org/tracker/CVE-2026-112940
+> [3] https://nvd.nist.gov/vuln/detail/cve-2026-112940
+>
+> Regards,
+> Darsh
+>
+> On Tue, Dec 1, 2026 at 08:31 PM, Anuj Mittal wrote:
+>
+> On Tue, Dec 1, 2026 at 8:00=E2=80=AFPM Darsh Kelaiya -X (dkelaiya - E
+> INFOCHIPS PRIVATE LIMITED at Cisco) via openembedded-devel
+> <dkelaiya=3Dcisco.com@lists.openembedded.org> wrote:
+>
+>
+> Hi Anuj,
+>
+> I checked the later vulnerabilities against the code actually imported. T=
+he backport avoids the arbitrary malformed-marker aging involved in CVE-202=
+6-112906 and the symlink-following restoration involved in CVE-2026-1129014=
+. For CVE-2026-112937, the imported SQLite link-directory cleanup checks th=
+e directory inode and uses descriptor-relative os.rmdir, it does not use th=
+e vulnerable recursive deletion.
+>
+> It's really hard for me to verify this without completely relying on
+> Claude. My point was that by doing this, how do we ensure that we are
+> not introducing more issues than we are solving, especially for non
+> critical CVEs?
+>
+> I don't see any distro picking this up. Are there any examples?
+>
+> For testing, I applied all ten current source patches to the recipe=E2=80=
+=99s checksum-matched tarball in SRC_URI order without fuzz or rejects. On =
+native Python 3.14 with SQLite 3.51, 314 synchronous tests passed, 20 Windo=
+ws-only tests were skipped, and two async-marked tests were deselected. The=
+ async modules were excluded because the available older async test harness=
+ also times out on unpatched 3.25.2.
+>
+> Please identify any additional CVE or affected function you believe this =
+series introduces. I can then check that claim against the 3.25.2 baseline =
+and the submitted patches.
+>
+> Regards,
+> Darsh
+>
+>
+> On Mon, Nov 30, 2026 at 09:04 AM, Anuj Mittal wrote:
+>
+> This is a pretty complex backport, changes internal design and from
+> what I can see, introduces CVEs from the version we're backporting
+> from.
+>
+> Please share more about how all the backports here were tested.
+>
+> On Wed, Nov 11, 2026 at 1:29=E2=80=AFPM Darsh Kelaiya -X (dkelaiya - E
+> INFOCHIPS PRIVATE LIMITED at Cisco) via openembedded-devel
+> <dkelaiya=3Dcisco.com@lists.openembedded.org> wrote:
+>
+>
+> From: Darsh Kelaiya <dkelaiya@cisco.com>
+>
+> Backport six filelock security fixes to the 3.25.2 recipe on Wrynose.
+> Record three Windows-only CVEs as not applicable to the Linux target.
+>
+> The fixes cover soft-lock marker permissions, atomic stale-marker
+> takeover, UnixFileLock integrity, ReadWriteLock symlink handling,
+> bounded SQLite schema work, and private SQLite database and side-file
+> names in shared directories.
+>
+> Include the upstream recovery-PID, raced-restoration, ENOSYS ownership,
+> descriptor-test, WAL-header and inherited-ACL corrections with their
+> corresponding fixes. Retain the 3.25.2 public API and persistent
+> ReadWriteLock connections.
+>
+> The final three patches set CVE_STATUS for CVE-2026-112907,
+> CVE-2026-112910 and CVE-2026-112913, which affect Windows oplock,
+> permission and SQLite side-file handling.
+>
+> Darsh Kelaiya (9):
+> python3-filelock: fix CVE-2026-112939
+> python3-filelock: fix CVE-2026-112935
+> python3-filelock: fix CVE-2026-112909
+> python3-filelock: fix CVE-2026-112936
+> python3-filelock: fix CVE-2026-112915
+> python3-filelock: fix CVE-2026-112940
+> python3-filelock: ignore CVE-2026-112907
+> python3-filelock: ignore CVE-2026-112910
+> python3-filelock: ignore CVE-2026-112913
+>
+> .../python3-filelock/CVE-2026-112909_p1.patch | 312 +++++++
+> .../python3-filelock/CVE-2026-112909_p2.patch | 53 ++
+> .../python/python3-filelock/CVE-2026-112915.patch | 280 ++++++
+> .../python3-filelock/CVE-2026-112935_p1.patch | 945 +++++++++++++++++++++
+> .../python3-filelock/CVE-2026-112935_p2.patch | 90 ++
+> .../python3-filelock/CVE-2026-112935_p3.patch | 425 +++++++++
+> .../python/python3-filelock/CVE-2026-112936.patch | 382 +++++++++
+> .../python/python3-filelock/CVE-2026-112939.patch | 107 +++
+> .../python3-filelock/CVE-2026-112940_p1.patch | 699 +++++++++++++++
+> .../python3-filelock/CVE-2026-112940_p2.patch | 104 +++
+> .../python/python3-filelock_3.25.2.bb | 20 +-
+> 11 files changed, 3416 insertions(+), 1 deletion(-)
+> create mode 100644 meta-python/recipes-devtools/python/python3-filelock/C=
+VE-2026-112909_p1.patch
+> create mode 100644 meta-python/recipes-devtools/python/python3-filelock/C=
+VE-2026-112909_p2.patch
+> create mode 100644 meta-python/recipes-devtools/python/python3-filelock/C=
+VE-2026-112915.patch
+> create mode 100644 meta-python/recipes-devtools/python/python3-filelock/C=
+VE-2026-112935_p1.patch
+> create mode 100644 meta-python/recipes-devtools/python/python3-filelock/C=
+VE-2026-112935_p2.patch
+> create mode 100644 meta-python/recipes-devtools/python/python3-filelock/C=
+VE-2026-112935_p3.patch
+> create mode 100644 meta-python/recipes-devtools/python/python3-filelock/C=
+VE-2026-112936.patch
+> create mode 100644 meta-python/recipes-devtools/python/python3-filelock/C=
+VE-2026-112939.patch
+> create mode 100644 meta-python/recipes-devtools/python/python3-filelock/C=
+VE-2026-112940_p1.patch
+> create mode 100644 meta-python/recipes-devtools/python/python3-filelock/C=
+VE-2026-112940_p2.patch
 >
 > --
-> 2.43.0
+> 2.35.6
 >
 >
 > -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
 > Links: You receive all messages sent to this group.
-> View/Reply Online (#134251): https://lists.openembedded.org/g/openembedde=
-d-devel/message/134251
-> Mute This Topic: https://lists.openembedded.org/mt/122668435/3616702
+> View/Reply Online (#133825): https://lists.openembedded.org/g/openembedde=
+d-devel/message/133825
+> Mute This Topic: https://lists.openembedded.org/mt/122207627/3616702
 > Group Owner: openembedded-devel+owner@lists.openembedded.org
 > Unsubscribe: https://lists.openembedded.org/g/openembedded-devel/unsub [a=
 nuj.mittal@oss.qualcomm.com]
