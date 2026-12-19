@@ -1,65 +1,65 @@
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.17160.1797695890276119927
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.17415.1797695891907233563
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 19 Dec 2026 07:58:10 -0800
+ Sat, 19 Dec 2026 07:58:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=IGL9PnX6;
- spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38aa699ce1cso283492eec.1
-        for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 07:58:10 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=e8BP6rNK;
+ spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a456f1491so8826570eec.1
+        for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 07:58:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797695890; x=1798300690; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797695891; x=1798300691; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AAZBpfSjknE6b6EiN96+ZUYGRlh3J/yBRFR9Xc/44mI=;
-        b=IGL9PnX6VqQaUwel35iiAbuda+lpK+gzgtR4gHnsQ+gZ0fJ30nHsY5ulIvcvaxLGGq
-         d3gTJQ2FickeZDPc9tfJe97v0HfLEBdld3Y6rq0OiNBKy/PwHsRvnWUjFBVkdiLxAiGZ
-         5IKeSSOGE9vFY152HoqCl9MKbwNJSNfyLI1Zw+SYCplS7PeBJZ0W9Yy4534m9sn5zoMl
-         TdmCzu7Hllx6pWa6kSROXcXHpTPjyH7HOXb9MZ2DMMn1UqHoaYSOJa5G0wVcWYtuzqd1
-         ZmWNodXsVg+CTbdGRSXQH3s1jzFrHf6wFUo0/9//PsIOXVQjNghsu89T81hrXI9V3Gmz
-         YvcQ==
+        bh=ljwtd72zyf9bw15/X2N6v1MU4fv+eGqNSBQwZZZIVto=;
+        b=e8BP6rNKkMKndWrr930nIkXq8sxwFYU91Nlc7gYQ+xo2BNDOB4hcoq/ny91MipdffM
+         0pXqa8WeetNCxvBMznyR/syDs3UDG3R0hjQ09MxaJQO1BFQ0xUWINE7m6AA9NgIL43Uk
+         HEbACso6bwrj0fORBlsAL+hNeMWjwOAxXZ6pprlaJykd0mReuZGCQ2rSaR3LjFsqPq0A
+         /qE69jjWbHIVMtJebeFxVRTHyaDBRITm+Z/GtkLiIxWzajw6VBaTmwZYwQMm7wsz357M
+         7HHEv99zdnYV8V6GFUZlCqWdnw9vt6Nvv9AP2yZLzYQSEoeLMteMCbTSR92cFcutWray
+         6kWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797695890; x=1798300690;
+        d=1e100.net; s=20260707; t=1797695891; x=1798300691;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AAZBpfSjknE6b6EiN96+ZUYGRlh3J/yBRFR9Xc/44mI=;
-        b=SfeORe0syjcAhRWZ2rMtznX790apP51HB3Ss5VKa4l5p24KfhtpN5hu+wZgb6wV4EJ
-         JO9JvHdM5pqIH++6ORXl156nTw/018hMhPoRzAOUWVWjN9Acnt2XqHZ8zLFhJdMcQnFx
-         pNf68QoDGMw85MAX3r4f420CenyjG0B3xey0sDgM/rqW8RitR01FDoIRx9D/SkzJo4DN
-         TTq2/UfDrCfLPyLQ8zQOJJmVuBXF/DpKkqi/QVWG5CFqTm64f45Ps0ku1oswIKR+/YwE
-         MnSpAoGCAgwZcEBlqfcmxDItmPcrzeHitcJiKU+du+bOyqpfzsIvMzUzxMerClYSJBRi
-         qSjQ==
-X-Gm-Message-State: AB4q+uEeFa1/My1m0nbozz46DE8VEYLEy9JxMkqAs/awcmxJ27AurzF1
-	b34rkbmqwT1W/Ex5EVqvrVoaGKcCqJOP/Z10qoqs39GMVxXMLe7HDQJ6FZA7zbr65CI=
-X-Gm-Gg: AZFdTZcrzKnZvqMzAuMA5f4HgJpO8pWviL07ADXU5rwfGMChvtYGhi7qiJpjfVWXH9z
-	jfIOHblTz/L7vi6EVGdv1lzfZ/OPPSUMXeX3GcpsKVibKF/ymi6BgYMQwnpAlvSL3DFMxnjBuu0
-	vFca0JHM7i+1/a2Doe09Bsi9BpPU/VgaL3qWxP9fy3s18FZY1kk6fIiHCBCLRUDJ3nSZRhbZukW
-	9iBCh5RUghzJD76Y6F3uruPknEywpeDfGfQtATlWYTheJ2D90WO6WAvmg/HKCOxA4LQhD5dG5pX
-	G9JaiCBz+uhhm9sAr04JNdQlY9CGXJV3TIfryAg7X5bqJWg1WHnQgFLgSNGOX530jXCvOwlvVSA
-	Y8O3qo+PsXT8gZ/xI+0pldCzF4m/fdb9cm3+u4kvgpqUzivMYM2i8CT0YV1idyt+SQwV1vIa22E
-	cq0hO7sZ4Qh8BNUE4DpOvlZM8zVj5wki1RpS+Gw88gPwP4t6HabCgyZpYi+ccXMIpqDD+1thVhd
-	KXLFVW+oLCiFDuOwMhdlmFwZRfpRBSkwWc5+U5E55zEC5Ounkz5j/ce2iEyggh7O7tNkaKTXGGH
-	X0ZxEt2ZjRVrwuhGoI3PseZZaYQtMggMvVSlN8WTIBq2kQEIBHBRVR44BNNDjoS8/jz7pn3vcLe
-	PFqkBgwvtlDr1qXT6I40mJiCxiLqWKQCcvAZSf4ndNL6+mcaIgogc+xQ+wNqKOnUmVuQQ17id89
-	30d6eSej1vJsnCCnTdmxN3q4cubJyTclLxlNhNoubvDY/zgpp9X+z6Vr8eoSgox1SJBukyu+or/
-	0Y0W3g5VZboXns8baeVDuMrJaoBgN8AzYG8FRUmaTdHkY25dEOQvB4v1vq7xKjJeOGM/tPuTIXr
-	/3rQ3UEGdUUsTbEdYEaetsZmYw==
-X-Received: by 2002:a05:7300:72c4:b0:386:bc40:1508 with SMTP id 5a478bee46e88-38a9a10f0c2mr2798413eec.14.1797695889565;
-        Sat, 19 Dec 2026 07:58:09 -0800 (PST)
+        bh=ljwtd72zyf9bw15/X2N6v1MU4fv+eGqNSBQwZZZIVto=;
+        b=LGaRv8tDsgscB2xK1EPY/27s2XMgm5/xD+Qk21ZSzsBmmbwpsV/hoC9CJ+FfRiMGwd
+         BQPTgOH/1MSfpBBzaqbmj0J6PiYgY1295VegUgleMbXqhd6oJtmyeS7Xe4GgMtORCP4v
+         iE18XeaWr1hsLzLh67SP7QRZxHpkwOL3HrwAIYE0diNTaVkvM/OQoWmd/q2Mj0JDZ+vg
+         ScvfhYCFudGJ9Eo8rRKnoPHvC7XIu63O5HQvKmmuRBcONAfknr9fcsOPs0DWX1j+IEgE
+         jHpuFn0DPjbhj4UNepC3eFX15KdsajjdsYFhhftubF/VGF/yv3QP9lQjKElB2QsHKEYx
+         uOXA==
+X-Gm-Message-State: AB4q+uGtHY+blvsTPjajVPotzfk/bkZ/JAchlygimIFaMu3vTfBB6SLL
+	8ZFk0YNlDmya2QgHsDSApMBuqRVLmPTWIz2vTRFsnSnjf35Z/ck9BeYaKg2gJfQAGNc=
+X-Gm-Gg: AZFdTZfPvE4OiYVH+JVxFQU9qUQRlnw+vVgoFi6/PKpR2wvjHf+tSBq2BYJ51CLLq/v
+	qYys2sWG8FE5cnSevu9AmtWXjxj2AIsKJKx3ZgBgIEmVNkCn5LB84WRFKEX1jBlBkTFLP38PLoS
+	TCvw9IU5i0EuPT+bQPXvHz0y0MqNykZjyt2BxKMWEyaRuG+Lt5KWVTXq1M+JxUIzdq60UNFeggP
+	6q1MCL2Ifeo30XZORytx5N3p9uzln2Eg+Ts13UbSvezF9K/1AF1TDkClJqT37HNTaJ9vQ65Hlk/
+	AuMr5cwocoxtZf8l4sN6UkocLF8kZY4eKbKv36kG9BOABuD3C0SmKdDbQIdxqaob/726+DRJ4N4
+	Flh0MwPsors71UXKZcu48GTGvhMuu8R4/+tCvKupXrbBxXaQ8XhXr/ShfTR6reYSsWbmmYABXIt
+	aCP+mWSxJcuAylLAKdb3bQPGMxrA40vlX5qWDdK+zTlP1eluzLBAwQx4OMSyUDjWsEviy77P8Tv
+	2NqKzek18k0H0Ogk8xUBVsv2kakR5ofOE7gLPP6fktWvQUdy+CrLKusLRoEvYGStGzMu/3oI9yh
+	MU41yqe4/qs3PTZIRxZfxKcTLWkVFXRbUBnPUKfR7gMPX0hGZDVQRB5dhWc+Rp3KPgCxjyYbH5g
+	OLDsuKxbC/oLpBXGBWk/kiEW8kejZD2Dsy9FbSvAaSvZkeIFr9lW/vDyqxlZ1dAXz1kikiO8e9u
+	TijXYgFJngsh8hqezaa60D904+4bl+zEvWCRj2OWBqYFI/NVCgzXL+uBUafNTJbew3YmPdE0uR/
+	x+St9+PHc49yLKc5c2AdD5zWLVDxKffCqxW3fHodYpjNroGVUiAkjx0NuSqv5foG5G4Xz19l99o
+	LamE2Tj7b2/jgEyjzeD7khJRnQ==
+X-Received: by 2002:a05:7300:30c8:b0:38a:68b2:729 with SMTP id 5a478bee46e88-38a9a0a6880mr2764473eec.25.1797695891262;
+        Sat, 19 Dec 2026 07:58:11 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fe9dfesm6904089eec.2.2026.12.19.07.58.08
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fe9dfesm6904089eec.2.2026.12.19.07.58.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 07:58:09 -0800 (PST)
+        Sat, 19 Dec 2026 07:58:10 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 10/13] python3-starlette: Upgrade 1.10.0 -> 1.11.2
-Date: Sat, 19 Dec 2026 07:57:54 -0800
-Message-ID: <20261219155757.423015-11-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 11/13] python3-tox: Upgrade 4.70.0 -> 4.71.1
+Date: Sat, 19 Dec 2026 07:57:55 -0800
+Message-ID: <20261219155757.423015-12-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219155757.423015-1-khem.raj@oss.qualcomm.com>
 References: <20261219155757.423015-1-khem.raj@oss.qualcomm.com>
@@ -67,54 +67,40 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 15:58:15 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134723
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134724
 Content-Type: text/plain; charset="utf-8"
 
-- 1.11.2: avoid regex backtracking between repeated parameters in one
-  route segment; StaticFiles rejects colon paths on Windows.
-- 1.11.1: compiled route patterns are anchored with \Z, so paths ending
-  in %0A no longer match; FileResponse stats the opened descriptor.
-- 1.11.0: multipart form text is always decoded as UTF-8 (latin-1
-  fallback), ignoring the outer charset; new URL.append_query_params();
-  StreamingResponse normalizes typed memoryview chunks; sorted 405 Allow
-  headers.
-
-The build now uses uv-dynamic-versioning: add its native DEPENDS and set
-UV_DYNAMIC_VERSIONING_BYPASS = PV (the sdist has no VCS metadata).
+- New --cpus-per-worker for parallel runs on Linux; TOML ranges can
+  count down.
+- Security: mask URL credentials, sensitive inline flags and secret
+  environment variables in tox config output.
+- --force-dep now reaches the deps of existing environments;
+  install_command keeps its {opts}/{packages} slots when built from a
+  TOML ref/if or an INI generated environment.
+- INI: environment ranges with surrounding whitespace expand correctly;
+  paths with spaces accepted in deps options; a change_dir that cannot
+  be created is reported as an error (exit code 1).
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...arlette_1.10.0.bb => python3-starlette_1.11.2.bb} | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-starlette_1.10.0.bb => python3-starlette_1.11.2.bb} (76%)
+ .../python/{python3-tox_4.70.0.bb => python3-tox_4.71.1.bb}     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-python/recipes-devtools/python/{python3-tox_4.70.0.bb => python3-tox_4.71.1.bb} (93%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-starlette_1.10.0.bb b/meta-python/recipes-devtools/python/python3-starlette_1.11.2.bb
-similarity index 76%
-rename from meta-python/recipes-devtools/python/python3-starlette_1.10.0.bb
-rename to meta-python/recipes-devtools/python/python3-starlette_1.11.2.bb
-index d8d19053c6..b6dc9177d6 100644
---- a/meta-python/recipes-devtools/python/python3-starlette_1.10.0.bb
-+++ b/meta-python/recipes-devtools/python/python3-starlette_1.11.2.bb
-@@ -2,10 +2,20 @@ SUMMARY = "Starlette is a lightweight ASGI framework/toolkit, which is ideal for
- LICENSE = "BSD-3-Clause"
- LIC_FILES_CHKSUM = "file://LICENSE.md;md5=11e8c8dbfd5fa373c703de492140ff7a"
+diff --git a/meta-python/recipes-devtools/python/python3-tox_4.70.0.bb b/meta-python/recipes-devtools/python/python3-tox_4.71.1.bb
+similarity index 93%
+rename from meta-python/recipes-devtools/python/python3-tox_4.70.0.bb
+rename to meta-python/recipes-devtools/python/python3-tox_4.71.1.bb
+index 43192280fe..672a9ba1b0 100644
+--- a/meta-python/recipes-devtools/python/python3-tox_4.70.0.bb
++++ b/meta-python/recipes-devtools/python/python3-tox_4.71.1.bb
+@@ -6,7 +6,7 @@ HOMEPAGE = "https://tox.readthedocs.org/"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=11610a9d8fd95649cf8159be12b98cb7"
  
--SRC_URI[sha256sum] = "b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b"
-+SRC_URI[sha256sum] = "1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc"
+-SRC_URI[sha256sum] = "d08a8a5d0f21687d9c31ebf94ad3b95e896e5102c94d10c660139c5c5bb42cf0"
++SRC_URI[sha256sum] = "edb1f1c35f37ad6a8e67d3ce0cf9c06d176da33bf1b6e1f1751e502b8e2a6d20"
  
- inherit pypi python_hatchling ptest
- 
-+DEPENDS += " \
-+    python3-dunamai-native \
-+    python3-jinja2-native \
-+    python3-tomlkit-native \
-+    python3-uv-dynamic-versioning-native \
-+"
-+
-+# The sdist has no VCS metadata; pin the version instead of the 0.0.0 fallback
-+export UV_DYNAMIC_VERSIONING_BYPASS = "${PV}"
-+
- CVE_PRODUCT = "starlette"
- 
- SRC_URI += " \
+ BBCLASSEXTEND = "native nativesdk"
+ inherit pypi python_hatchling
