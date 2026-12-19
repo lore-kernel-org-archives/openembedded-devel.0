@@ -1,65 +1,65 @@
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.10300.1797657133896683218
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.10294.1797657125028660457
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 18 Dec 2026 21:12:13 -0800
+ Fri, 18 Dec 2026 21:12:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=B8Z3NZzx;
- spf=pass (domain: gmail.com, ip: 74.125.82.170, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a3a7cb097so4566566eec.0
-        for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 21:12:13 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=kgaMbVaM;
+ spf=pass (domain: gmail.com, ip: 74.125.82.178, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a3a7cb097so4566432eec.0
+        for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 21:12:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797657133; x=1798261933; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797657124; x=1798261924; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+AiRA0RAntrzKe/mbARBI1KojMrrZHZ4fADJvW6GeQA=;
-        b=B8Z3NZzxAI27WB653zYFPIo5Ktb865Hp7b3mwx6fm8JSHGSKzAq0FICNO9hjMQ6ulq
-         6f5dl69BZ5ePbUeTUp0Q/f900yNKhQchWJ0ypELOybBnaPw80dnMQzsoj0CJcF4dwA2L
-         FLbXhWWGc1vIrApvTxDWcTHZPqvMnBErWWxAE0Wvcdyb+Q4gpIYdVvYVZZfilN8KTaEF
-         6wMj3lwJxqHBioGuWla09Qu93Cwo/NEsOE9Ism1YA6ul9oTwefnjGOE/ekYVwq8kWcZ/
-         KchgOjZ7ya86CAXzzuHoTNrF13FhlSRbpFTHwfJYmIVHHQhK2QPWv13IV5Ysys3d4ng+
-         qv1Q==
+        bh=VMGWdWmmELRDu+FGpXKfU+T9TQHEEzLUF//X7pRuD+c=;
+        b=kgaMbVaM8dQ/aUvpobPdiw80uO/UgoJYw8sWIhyhTQdGfJi91Jy9EYLL+Ka0bsXWfv
+         VQmbIG+JYjBvaI15p75ZXTKpENASvMce9cNOWzTfIy5YRQkrBBZuWObWJnfLIHMFizNR
+         4fpuMkgjOTzM7gGYjozC9K+eLh6qDD7nMGje8l4WZ0JVNhvRpLxFVJc86P6rj/pagWU6
+         SQC4o2ZwzYroKmkS/qEh2z+4LuQ/bwpsGw0AN8UzQbRBl3XshL5bokQxrp0o6PzoITKq
+         jYkuq9AgP/ZIq3UwaC3ZAyqgMq5vf5cOxuo6Wh8B0lbZwBmSPLNi4b8Kf82U4d2UHuFf
+         SDmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797657133; x=1798261933;
+        d=1e100.net; s=20260707; t=1797657124; x=1798261924;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+AiRA0RAntrzKe/mbARBI1KojMrrZHZ4fADJvW6GeQA=;
-        b=A7Vos9PDfx8r0iuCbENaEwYY0NhMFjJgSFOczO1jWOpeDpw6O1z5vk3VnbyAvHc9y+
-         YNPk9hmajsltiizo5WrHi+6ofLoKAfMyv8e+/62W8gV67A1aqaK44eVYLNe/9Yu2tOfU
-         i5DpmbqG9X3XSKyndFGTXAdRIN0B1MkTF7vIWd2Wb94ocqKI5HKVvAtC6PSxdrcZ78x+
-         /DKj7CxxSBkn7vvJRChiIjts/nLsRr0GB2Oxj+rxJATaRJRf5P1PLARWYF8HbDEjQn0w
-         OsgR12sm/tIXKCWrISwSqHm5SjX9EIiSccGDP50Wdf+71HZ0l7G19WDLnYWMGsm7aotS
-         S97Q==
-X-Gm-Message-State: AB4q+uFtKBWtHemBP9ztEItv/YmGz2R9kfnm0SRNzCEV6NKmHJWw/hZl
-	fyc3hEvofa7kAHykDSg9/I94EoQpoO+XAwTtpItYGdUF1aROHq3V+A7Zr+g8X+1gMX4=
-X-Gm-Gg: AZFdTZeJgcIkZ/2MWZ1lp2dMgJmmz1SxhtSHGVtnF0k0BonlJo//s9Z4VrKELoDw2ef
-	qXkYiLlF+s/s45FEbZV/vzCVErE7OhwCwdsJzwBE6M9cXH70ZsF9Ccz1rTLImHTz7xJvw8ODHoS
-	DeiooGpe4/9WNMSxbklYchMgawEbk5HK2JNjUyaxuMZjLN5hD2rYw5krYxCVQ3GXH2B7EV1Co/H
-	agRIv1QExIrSegSGaSpCTlkZc4HnOyttpTErxEdh6ZFDKGTKHwMFf4XwklouovBSJaRvJLSnqWq
-	tpoy4aRotKjcImC4xbCHxQ+3VhtuuGrk/SngXwYLAIu3mk9v56Lz8bxU6JB+KbP2ExLVGYTNj7Z
-	S1K/UNvdFprIZczkhvu3fIWBfcOgxq9OnzeT/cXx8Q3ESpXZGq8/ZLQEJuSUrRIXcQkQAbitpye
-	DKkCCFLQlsh2HTGOeQmjH2RzMEJRrcMyvHAc3gIKObEtWvyyCfQO6N1COMbTJ2zlbX37VDKmmpK
-	ecQTkX117MtjrQqSUoy1SRVBxp6Oot2XuorQAL1fRT8KRfTPFzVj/slo9k1kO6qOXVPNEcAFGnO
-	fK0FL2IK7iumCDcROXMPqwbUVdYkZ4z6hwaJ8IkMUBHgeV/WMnZQFVd24LYXjrMThQg9XufG0gC
-	j4/KqKJ7SAJ2WE3isqNw+C6lgcZl+JyyIgmsMXZw3AsaX4UAZqhD59ANezx81bCBpQI+VCE9RQC
-	dtgC2kRwwSIQP9rJL9pkZdYE43YEDdIHufTWsazrTF03cQ/DKYAJudU+lreK+swNh3UPfDWwWjY
-	U7JbdblscmhYcE2Y6UFXiGY4Ycl8HD3P6WKwMN9EwrDOwqhIzhMx1WGw1WYbfLw/H0hHC7qzO4+
-	yssf3KGzneUj6OxW7hN8J3uMlIA=
-X-Received: by 2002:a05:7300:6da5:b0:38a:7c15:6207 with SMTP id 5a478bee46e88-38a9cf8fc55mr762797eec.14.1797657133323;
-        Fri, 18 Dec 2026 21:12:13 -0800 (PST)
+        bh=VMGWdWmmELRDu+FGpXKfU+T9TQHEEzLUF//X7pRuD+c=;
+        b=L8yFfhQrDWZDzNtN0evbW44cr4k5+xdCYyAKV7EIU2js+62kWyFYGVnBlhXx0Tdr5f
+         JQtLD1dtct0IObdwiiSGx+sjOw2/O0MMT+2hpHitlXivsFq431wDixaAGcPya5o1F5JK
+         wOirl2FGy6y0Zv+o4st6VLzmxccVYWywEiD1CJleBYjGPj7cf75Y2Kj8dSptym3T65kg
+         4dTCp+iszGLqRvLrrxlkbiVLlEtpcY+ylPStzl19elFaOjHKjEV+zKqFOnQ1qsXgg8H8
+         rDKNOhabDwpN7PfHTfcvZSyQ8dmEfG/WosMooVKYdxAmNmxJta43+i+E35E8Ap/4Zoln
+         bG+A==
+X-Gm-Message-State: AB4q+uHnnB4TPzFzCgD1HC5wx8yVka4Np+klZ+rtaJxQHUkC8fi2n1Ct
+	8hZU9NPj710KJpZ8NQgf4wiTWyNzfwmi/KPj14yhbLGyDZ1iBA+FalSAy34DT/XlM4c=
+X-Gm-Gg: AZFdTZezsvXUxpeR6A82e9qCEcq2Mtllv54oVQqRI8G7mwmBWE6qat1yCJxUtl68y2v
+	ZVi6pqEdjgiEXQd6CMJtc7Ls88PsNoqOgUoSBaNQJ5dEqEnCCCnfR9AoS/E2C/aax2rAomeAe+h
+	jKm9uYqniaLb0Tw2QCNWkOlW2+VXETr5xVz2q2OTmp9MY3ipdAMy6SrLJdz8UVX4Fl/FFxrA7DV
+	m/rMvvTs3oa64mK54b1ICtpJhpdo3JEkn0igbHgQxqB8SjEdBcu66zCuT3y71AxrTzcx/DOs0LM
+	EIYAj869YvIvKu2TsLMqmFM60Y481RwJ+7nIhUvOuX2SKOqzLS5516pmApMB+EikRwA4B+6PGwv
+	jfTAwkiq9nVOBddKLdcsxbeNP2POVuOMwBCyxJSqPVFCAnvQC+UVgq604yEVRuQBMuEVo2lodRL
+	YgjGHQAW8lNoqupKyVkBnY1//2ygmm8BMMYoipqcneM/Xq86OuhmfGxaolHPiP6eZdW7o5sDrkC
+	vQafdIcTJmHkfylsePpzUiKh0WkGLty1NvGDK8UjdNV0cxkxV+CcQIlOdYeDy2044EUU1oHboPw
+	E53sD33cBlY4DrLGOM1+mcPl+TaUJKSGHPSNsFTp9wV7avYnxEUP8fTYKFWORBVNezrHr85dK9g
+	j55DQwkaQFmbSuLgZ41/dHAF02Fo7h8qkVwKYR+cW57bspyZk5Z4HJPZGhbMV5JEjvpSmvH13rS
+	FuPkkgUAcRd4OtnwbcuZLgdfL1CDdnT2hwyyW7nutsmtasCD82hzGmd9l62RxLaqV2V6yWVPENL
+	HkfhS4sEumJdqUWtgLhWrPFFT9Oh7nX0oO7zv8kdr+i+9qNox5NTAoUekP1AVmvGuZdKP1N62EP
+	GQBU9rwDn16livATJmNJLuHYDA==
+X-Received: by 2002:a05:7300:3249:b0:387:4916:5f2c with SMTP id 5a478bee46e88-38a9cff9f13mr719022eec.31.1797657124316;
+        Fri, 18 Dec 2026 21:12:04 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36374fsm2282861eec.16.2026.12.18.21.12.12
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36374fsm2282861eec.16.2026.12.18.21.12.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 21:12:12 -0800 (PST)
+        Fri, 18 Dec 2026 21:12:03 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 27/32] python3-python-sbom: Upgrade 0.6.0 -> 0.7.0
-Date: Fri, 18 Dec 2026 21:11:39 -0800
-Message-ID: <20261219051144.75146-28-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 18/32] python3-wheezy-template: Upgrade 3.2.7 -> 3.2.8
+Date: Fri, 18 Dec 2026 21:11:30 -0800
+Message-ID: <20261219051144.75146-19-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219051144.75146-1-khem.raj@oss.qualcomm.com>
 References: <20261219051144.75146-1-khem.raj@oss.qualcomm.com>
@@ -67,36 +67,32 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 05:12:15 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134694
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134685
 Content-Type: text/plain; charset="utf-8"
 
-- Projects with an in-tree build backend can use
-  python_sbom_backend.Backend(__name__) (python-sbom-backend 0.1.1) to
-  add an SBOM after their own wheel hook.
-- python-sbom-backend no longer needs Rust to build from source.
-
-Dependencies are unchanged.
+Security: the file system loader rejects names outside the search path
+(path traversal with relative or absolute names).
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...ython3-python-sbom_0.6.0.bb => python3-python-sbom_0.7.0.bb} | 2 +-
+ ...heezy-template_3.2.7.bb => python3-wheezy-template_3.2.8.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-python-sbom_0.6.0.bb => python3-python-sbom_0.7.0.bb} (91%)
+ rename meta-python/recipes-devtools/python/{python3-wheezy-template_3.2.7.bb => python3-wheezy-template_3.2.8.bb} (77%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-python-sbom_0.6.0.bb b/meta-python/recipes-devtools/python/python3-python-sbom_0.7.0.bb
-similarity index 91%
-rename from meta-python/recipes-devtools/python/python3-python-sbom_0.6.0.bb
-rename to meta-python/recipes-devtools/python/python3-python-sbom_0.7.0.bb
-index 2f36560681..87d462dc06 100644
---- a/meta-python/recipes-devtools/python/python3-python-sbom_0.6.0.bb
-+++ b/meta-python/recipes-devtools/python/python3-python-sbom_0.7.0.bb
-@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = " \
-     file://src/python_sbom/_validate/schemas/LICENSE;md5=68aefe2439be54463bf213af4ca4d678 \
- "
+diff --git a/meta-python/recipes-devtools/python/python3-wheezy-template_3.2.7.bb b/meta-python/recipes-devtools/python/python3-wheezy-template_3.2.8.bb
+similarity index 77%
+rename from meta-python/recipes-devtools/python/python3-wheezy-template_3.2.7.bb
+rename to meta-python/recipes-devtools/python/python3-wheezy-template_3.2.8.bb
+index 1fee7634a0..f712d7049e 100644
+--- a/meta-python/recipes-devtools/python/python3-wheezy-template_3.2.7.bb
++++ b/meta-python/recipes-devtools/python/python3-wheezy-template_3.2.8.bb
+@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/akornatskyy/wheezy.template"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=fa10554c46b94944529c6a886cf85631"
  
--SRC_URI[sha256sum] = "421c17401046b3eeafb5b46cdac1ff3b5d56664ea63fb2b0155977fe11c54898"
-+SRC_URI[sha256sum] = "fdafa03cb556cf8132b78acbe9a033c56055d3a79e062d7666a5c37da502c4ff"
+-SRC_URI[sha256sum] = "8e286a5e708ae2dea75d17796885a036cfb5860b7202d111f18855919ced3c11"
++SRC_URI[sha256sum] = "4317471c0cb41a400874e05cd1cc5cf20c202408a5526a9a1adc333603c2cacc"
  
- PYPI_PACKAGE = "python-sbom"
+ inherit pypi python_setuptools_build_meta
  
