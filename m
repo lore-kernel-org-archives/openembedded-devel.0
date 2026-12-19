@@ -1,104 +1,113 @@
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.17150.1797695882234428676
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.17144.1797695874492278641
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 19 Dec 2026 07:58:02 -0800
+ Sat, 19 Dec 2026 07:57:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=v/CVeU0m;
- spf=pass (domain: gmail.com, ip: 74.125.82.176, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3869f03af6aso1837011eec.1
-        for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 07:58:02 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=bgITIXwv;
+ spf=pass (domain: gmail.com, ip: 74.125.82.178, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a3a7cb097so5113788eec.0
+        for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 07:57:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797695882; x=1798300682; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797695874; x=1798300674; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IAc0jqXtchae5fYjLGgsRHIEZ0/Q4lH6ESgftLsPfJc=;
-        b=v/CVeU0mz89a+TspS9RSN7ECLVwo7TSrQn/pJggj5ANHbDpAsMxuMfeG3LZhQMXXM9
-         W0Lq1qPtU12f+fmubbHk3SAqG/uJ1R0TkLlrY3TfghUZ3WsTeEtEcIa1kL0TVwP91Wr7
-         1Ibzxglv+o07HJ26Fq8iV9EbBIjWYNkzrtmSpb6hQwVuE7rhAoyhE0uuxnzHKK+qcvyX
-         G2kiDyV79Q6SltdfddMZP/b3cfG1FjxWCqmVLtQMnxLCCITHl/UWeXeELErb24nc4V1a
-         7ThesFhPY5x8zQZKrmTW27sJ47dB+ghPyM9j+fdp9A1fQS76e0O9thKhmFB5DtnrbYKu
-         ftyQ==
+        bh=t5UQ3iklREyMYTP2V6xbBw2mcAOl4xiGY/4kLdyQxpU=;
+        b=bgITIXwvC21PY1agUiRRrW7xQDf7alL9EFZ+zdLWMbS76GlERclYjaBXOo5sJ2fNGJ
+         rs2Fwr2iG3NxNYhTP3+u0sCGWL3woWh1FQnhBI/6rCT28IC8XY0lQadNdAeoPd8IpsaT
+         9jQOublqJaOYUESR4DOxFOZv87zIF85gIhd5go43KVwVKNlXKcthToCqu7HktcSVGpHt
+         r1vYJOQb7FFA2cBqJCqaWg+9skClmBzWhTaH7TqCfjLgaaItmDuEppg48thVt+I9nz6M
+         6aICjllru4g7JdSy786PzXB29GgXbb3S/wVqZwc9zhxCdK8BLjsMkZlZ7XttBCG3iv7h
+         n4qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797695882; x=1798300682;
+        d=1e100.net; s=20260707; t=1797695874; x=1798300674;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IAc0jqXtchae5fYjLGgsRHIEZ0/Q4lH6ESgftLsPfJc=;
-        b=g5+zCnVXfCAzEKjj3zsGB34Y7lOcEbrKDbsiBr0zI3OkgJleTA9B7yVjzIem6wMGdj
-         VzMSS7odB34N0Pq1GA458q9QE1/lDLmQ033hOH7j9KWw7WS07UNhAKganMdw9vv7TNz+
-         fz0JJ2d13VwF6TreL0TqG+u+AtSu1644ZQOarFTG4OcQFKhqVcgUUQ5vJngB+EKqF14o
-         p4Dmp4lJBsCDw3+04pEcIaapD9k1UTLErR4PC3jeRopHrEGOEYpCuYdJxfORBX/CZjoL
-         q6RPyZJxmelgvC/kLSxolwc9EvFiZBC1tcBYpDqUh7iPP5ioVwlS1YURGTe/PKTwaXku
-         39cg==
-X-Gm-Message-State: AB4q+uEex1654lwSV5IhNvEyXITDYVLHnD0Wbc78qaha7PqLLNLNZwSd
-	bzr1xerrDhDS4oLC780AZXCX4zAyEKDM50S6kDu6dX2ZEzxfQr8mNyQw78O75fDd7pM=
-X-Gm-Gg: AZFdTZfkUa2tneXJhBbT9s3/qhwN9nKkmol6yuS6feMdz7ijGXMGU3X/b4x3mDFfLQO
-	4EIPlntBZnqd09VYq0BPgu4CVR48j4NqYi3uLx7RrWowfenWS8FJw/oUHTrMXz+DidwUOcuYyUb
-	BrtXA2S2D5V9m4OOmw9j3CMlMNbDgwazjmd0Zk4u9OGgJG1Z1VYI2Z17bhWdACPT67J6UTvlo4+
-	vzeKgcXFoVFm0U0yRfbKlTwg34UsF2pr/dR8N89gJVvyple81H6/BsA5JG/tYBbz58O8aAI2Vnu
-	l2OHk0Rk2Ety3qTlPvb0QXGrrJ4DQy+/dcrgjJgNyhKKoCjpSe67eLQGrSjis/fKn2ueLwZn2sH
-	yOKrg7Tmw41OJquzAM0/dl5PeR9FiCCLB4g22irjlT2II+3bJYrBijgnBP+W+kfJTsxCSKKMtq1
-	/McxE0OHXoieQ7XTkTfwySVd+Oa29FNKfRgJ1FRlDeaG/cChZxcw38VNNJt49niai0Jxky81Pzo
-	zVFcmQcZm9foqTzdxvHTx6Yzd6R5NeB3FbmrEtktUraRDnD+zZh0qJOqrdS7BM5ZVEqD8/tcWqV
-	IiN9VBvUkMLjcbfQ8/pQzfiNi6xzDpyeFv8al8G74joyeU28+KiZQHfnI/UQY9DFLRhaLBie5Dm
-	FM90AkV6WLkxSrxzR1be5DPSnt1UN4yq1KVA2VsqhqmKrG3u7HlIJMBujtUDMI6uozKmDQ5FB9s
-	ZzCCoj+Kteg1BrVEVGOSyCtwK8k6RK/SgwqExf36gqOJO/I5yiYOi69a7XsdghCEOEC88uYUOMt
-	LYhWEIqF0pmqBKAbIvjcpBY+Bafw0QLN91udjmbj+QXI9FAQP1WuYbGsPzw7P4uBQ36mHuAYwyQ
-	MyN7v+QUZ9k6M1GEnc1fiEIXCQ==
-X-Received: by 2002:a05:693c:2285:b0:386:9e9c:867 with SMTP id 5a478bee46e88-38a9a0dc397mr3390770eec.10.1797695881575;
-        Sat, 19 Dec 2026 07:58:01 -0800 (PST)
+        bh=t5UQ3iklREyMYTP2V6xbBw2mcAOl4xiGY/4kLdyQxpU=;
+        b=Abt26WZmiT9j/P5XT+QUz3VVtyb/RdFHVqBOhGnaPLAk0UKIyxEDBOfaUJCyTgqQN1
+         D7lgot3hg406IYt2ZxXRVN85BvGaJ3wZPkq7o1hHEMn2iw+g9/36tU1bAuh1awhkCHWI
+         2YhNAh8BIiY0rTVYF4nLdRrJwgO/RemrxR9+ZYETY4VwPWKWWeRYFG2x3VLv2oIAEObW
+         3X2FrRKOZgf0zfe5guuDr3QwD9xupZovHzv09wx91YDwoAKevrmPxB4xHlNQCJdovQP3
+         icCTUErxmp3q+4lIXRm5s0zuJHcYAK4zdFGqulLLc6F+EmkRqsk42hYjeKz6xkldYo6r
+         QfDQ==
+X-Gm-Message-State: AB4q+uEjqGiFYmz8/8tuZO5hrPQrBSs834UPlptAeAivK3gjJlABI5Bw
+	pnmqp11goqO7Unuvis3a6G5jfkDxB9l8BxDulErK9Oprq23AaWpjmZQTuYpaW7GCbr0=
+X-Gm-Gg: AZFdTZdOMIizxDbYh/iGQjs3aMu0tguHKdwAO8iTEsrcA0ZVKSP8ycQ0kQNd1IDpeZf
+	bpjGBvhUVE/0CoGVDaZAeEWG2zn1iud+PkOp5KU1AxhllTejxe38/c3wr6wkYBLGCrt2k4uUekR
+	1SyPmeE8D4BHHV/mrcj1l1jozf4yxq4vJBZSH5t4AbyiofIaECqvYRyk/x8SiZR5PF4qVbIZhWN
+	kmfW10/ZawBIVDtjAjg7hBROT7bOacdp0bgKr7oyMtGVgELNvdFr3trJCXNg9PSbmH05JDY1c6x
+	XqGphcJqsD21XiV9CDnEHHPf6c88xEHeg+xoBl6PH3WH15l27JauNvUzLpkcHiETT917zPCJsOl
+	te9sy5AiarxjA7EJbqN8w/UT8TGaT2Pu55VhWd49Llmd0eoz+8/8p0KgxcA7GIg99ArszCoJRZW
+	aOHMXRUT2o9G2AVmiO+owxsUJXQpoNNIFytZUjbV4OlFuej6zWol2AfmtBoJmn9vOeroArEN3+d
+	IZw3LwFcLDI1MgSgOp5ATMv5cckmJZfmalEW2sKRSUUFOcdjQyWfiVQD38xm6ll5m29W4DlyS4b
+	cRM/VgJuF7+F1jGzvqxIDrJ07Lh2RSaeqj2RVz4So/Zwf55gt5CfCt/qH/3O3zwTkGrL1NeFew8
+	lEH7bGgkTLbq3+Vwy6e1KhTbqz5a0af6W4LFt4uXTNhl4CmSeZJbB+W9r0ghYlfLik41rY1YUvU
+	8zIjqhddAI+wwhLvHeLCkZjKkBzTp81DzEPbGZ7dBeV+TD+Y+bcfhYMzSBE57KLxMeWRM0M0Oso
+	twK7Tnqsn5TP9qBhC1xKOXwDVX8p1P5qUTVe3QZ4k3CBzs8Q+ZiAdNzuCOeMOWddD1bb6m4mYRa
+	M3xYduGFKgeNNAEaadycn/MzLQ==
+X-Received: by 2002:a05:7300:372c:b0:389:aca0:ed41 with SMTP id 5a478bee46e88-38a9cfe6062mr2665315eec.27.1797695873796;
+        Sat, 19 Dec 2026 07:57:53 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fe9dfesm6904089eec.2.2026.12.19.07.58.00
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm7495500eec.13.2026.12.19.07.57.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 07:58:01 -0800 (PST)
+        Sat, 19 Dec 2026 07:57:53 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 02/13] python3-can: Upgrade 4.6.1 -> 4.7.0
-Date: Sat, 19 Dec 2026 07:57:46 -0800
-Message-ID: <20261219155757.423015-3-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 5/7] linuxconsole: Upgrade 1.8.1 -> 1.9.0
+Date: Sat, 19 Dec 2026 07:57:44 -0800
+Message-ID: <20261219155746.422953-6-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261219155757.423015-1-khem.raj@oss.qualcomm.com>
-References: <20261219155757.423015-1-khem.raj@oss.qualcomm.com>
+In-Reply-To: <20261219155746.422953-1-khem.raj@oss.qualcomm.com>
+References: <20261219155746.422953-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 15:58:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134715
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 15:58:04 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134709
 Content-Type: text/plain; charset="utf-8"
 
-- Requires Python 3.11 or newer; wrapt 2.x is now allowed (<3).
-- New listen_only argument for can.Bus (interface-specific listen-only
-  options deprecated until 5.0), BusLoadListener, BitTimingLimits,
-  can.player --loop, can.viewer --separate-dlc.
-- ASC timezone/relative timestamps, MF4 channel option, TRC writes
-  remote and CAN FD frames; seeedstudio hardware filters.
-- Removed: ThreadBasedCyclicSendTask.event, can.player --file_name,
-  the pywin32 extra.
+- inputattach supports the Extron DA HD 4K Plus HDMI splitter/amplifier.
+- ffmvforce now requires SDL3: the sdl PACKAGECONFIG depends on libsdl3
+  instead of virtual/libsdl2.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../python/{python3-can_4.6.1.bb => python3-can_4.7.0.bb}       | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-can_4.6.1.bb => python3-can_4.7.0.bb} (89%)
+ .../{linuxconsole_1.8.1.bb => linuxconsole_1.9.0.bb}        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+ rename meta-oe/recipes-extended/linuxconsole/{linuxconsole_1.8.1.bb => linuxconsole_1.9.0.bb} (94%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-can_4.6.1.bb b/meta-python/recipes-devtools/python/python3-can_4.7.0.bb
-similarity index 89%
-rename from meta-python/recipes-devtools/python/python3-can_4.6.1.bb
-rename to meta-python/recipes-devtools/python/python3-can_4.7.0.bb
-index a45b3968c0..d6e998f949 100644
---- a/meta-python/recipes-devtools/python/python3-can_4.6.1.bb
-+++ b/meta-python/recipes-devtools/python/python3-can_4.7.0.bb
-@@ -4,7 +4,7 @@ SECTION = "devel/python"
- LICENSE = "LGPL-3.0-only"
- LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=e6a600fd5e1d9cbde2d983680233ad02"
+diff --git a/meta-oe/recipes-extended/linuxconsole/linuxconsole_1.8.1.bb b/meta-oe/recipes-extended/linuxconsole/linuxconsole_1.9.0.bb
+similarity index 94%
+rename from meta-oe/recipes-extended/linuxconsole/linuxconsole_1.8.1.bb
+rename to meta-oe/recipes-extended/linuxconsole/linuxconsole_1.9.0.bb
+index 24b2c58b6a..ac53438118 100644
+--- a/meta-oe/recipes-extended/linuxconsole/linuxconsole_1.8.1.bb
++++ b/meta-oe/recipes-extended/linuxconsole/linuxconsole_1.9.0.bb
+@@ -18,7 +18,7 @@ SRC_URI = "\
+     file://inputattach.service \
+ "
  
--SRC_URI[sha256sum] = "290fea135d04b8504ebff33889cc6d301e2181a54099116609f940825ffe5005"
-+SRC_URI[sha256sum] = "081931457a878fc5620e3214752288360dd2b300a0d51e44e7fc2bec7530e8f4"
+-SRC_URI[sha256sum] = "4da29745c782b7db18f5f37c49e77bf163121dd3761e2fc7636fa0cbf35c2456"
++SRC_URI[sha256sum] = "805fa9ed6e588fcf2b08e88a4583a7786f3df2255837a7d78e9468cf1fd81885"
+ UPSTREAM_CHECK_URI = "https://sourceforge.net/projects/linuxconsole/files/"
+ UPSTREAM_CHECK_REGEX = "linuxconsoletools-(?P<pver>\d+(\.\d+)+)\.tar"
  
- PYPI_PACKAGE = "python-can"
+@@ -36,11 +36,11 @@ SYSTEMD_AUTO_ENABLE:inputattach = "enable"
+ PROVIDES += "joystick"
  
+ PACKAGECONFIG ??= "sdl"
+-PACKAGECONFIG[sdl] = ",,virtual/libsdl2"
++PACKAGECONFIG[sdl] = ",,libsdl3"
+ 
+ do_compile() {
+     if ! ${@bb.utils.contains('PACKAGECONFIG', 'sdl', 'true', 'false', d)}; then
+-        # drop ffmvforce so that we don't need libsdl2
++        # drop ffmvforce so that we don't need libsdl3
+         sed '/^PROGRAMS/s/ffmvforce *//g' -i ${S}/utils/Makefile
+     fi
+     # respect nonarch_base_libdir path to keep QA check happy
