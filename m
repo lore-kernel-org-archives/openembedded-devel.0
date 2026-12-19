@@ -1,65 +1,65 @@
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.10276.1797657086905348219
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.10277.1797657087747334660
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 18 Dec 2026 21:11:26 -0800
+ Fri, 18 Dec 2026 21:11:27 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Y76Nn5pp;
- spf=pass (domain: gmail.com, ip: 74.125.82.52, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b589050416so3268159c88.0
-        for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 21:11:26 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=EMo8Hz0Y;
+ spf=pass (domain: gmail.com, ip: 74.125.82.50, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so2898809c88.1
+        for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 21:11:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797657086; x=1798261886; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797657087; x=1798261887; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CJiECxdiGBMBvJCfbZHo7M0X/DONc+Q3Gh43qWcWNNs=;
-        b=Y76Nn5ppm0ZHiKQt2sGodgPCcAYdH6PFfp6c4yW6N1lLyocK03fvdgNSmOBYH9Xmzj
-         7ZInFR+ESvKeOpx7hO5Mn5XPnU9szgygC3IvPuPuLevZX+poKHPamrhxjF/Q0ZMEN85q
-         zYlqCUuUhheK+/uzeDdVIDQZt3G7VJqv5Aa80FLd2J+v93onDSrl521ThZ48a+QFZyCf
-         pqNAtdE0YfTPqp8fOhu/zYrThpddXdeZ0jOCXbvcEKUSk/RtMtmNQSld076DqxBIgYbC
-         iQ9CJ8C/JJ6escNtuZJdHdkfcJE3OLAASRIAo8TiEMZJuBDOzpX799yGhpECyJT39/D+
-         pQgA==
+        bh=4lQx8TXpLshAE8N6qmC6riyc4B52SYHp28r/XIq/9SI=;
+        b=EMo8Hz0Ya4GTBFV/1lXGfmJMXOGS6V5w+NumEr1hA72LpyxTBggydIXemGaWL5aLWX
+         DgwfjU5tYjE1Wq9qdp/UWQDmc7BpYYeD4PPkmmwTijtMzbtIiWZSQyiDY9U8Rt4/vvXk
+         stFbtiq6EGOYnYD1/ChLlA6CE21snB0aVY2Gy/Zu5KoQHXpHPe4OG8btZhk4FW2++/Yd
+         cwFDzwlD6ubEmh0O6MKaQFEqIMbQH2HT88Vrz4O10yAc3LVkudwtjQAvZMqnCTYVXdsM
+         gDHqlPQe63EFMUbQh+6MLsaXCow1vEDmDY9316zvRM2bu8y89dhrLRubukoMs+/WXIsR
+         TClw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797657086; x=1798261886;
+        d=1e100.net; s=20260707; t=1797657087; x=1798261887;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CJiECxdiGBMBvJCfbZHo7M0X/DONc+Q3Gh43qWcWNNs=;
-        b=xHnirSr++LWRm0heCLd/UBGCUS7Dlu736Hgsmtm1LNcYQ39+0esoWvew/WsCVQNvvc
-         KsxeQI8dCrERIkhyibtOiZWZmuZaXnhe2abPQCdPOSWgh7aUGsO5vsUq5o9kNTwS1AuA
-         mqi3QSHzbEfgxBpGfJFG4RQL8Z8Li0XqDzECNoEDPDvqmNixQsqJ4j+IvDOPU0Zpylmo
-         Enz3i6h/zJ48x/SMdihCBrYN4vgDi1xcAedxS8Vh16XobXKAdgfejBTmExko0y5m+890
-         XHXdejmqXMajVZW33w5zndcpYmbhRCxBKtzTdutQheYP0DBqTOCmHNXsx6WGrm/CTUPR
-         Aj0A==
-X-Gm-Message-State: AB4q+uGJRpsLcMoXPTqWQMpSOKGS7OzyJdiTxsYwHfvX6naO55Wt4N4z
-	T/HgeatdjC+aCue/UWmR976FDrbbmDsKrMHRyerbROjdYEwLOaiICwSpsaAH/xEFVDM=
-X-Gm-Gg: AZFdTZdooeVem/PzzLeNS4SIjHyMVvxt2MyDK/MrOyHKuwQq2jOaaGlNMO9o+t6pW8X
-	dUQQVHzftZX8uG6l9pYo5bYOBwP8EGKMkESfx+BYAa5Coh0RRYxlp4GzZ4g2HzJPh0zyYmDIM9H
-	jSV1x0FH2XEBGB9kG6ARLpvb2P5HKv3g1TyV2JlphuSegPdOGRVh/VJly0O9fhFaUAg05KshkZf
-	WdG6GEOWf9CSZ+qj6iIfjhP2zkM6A7sF/QhTNXpjK5l0KRxjxs8hG17soMABOHSMvWCeOcTcN1b
-	EerERbe+9v+1hAMhF5cUUQxa5AxKDwHbl1zp4TTnaWpD6qMrUJo42eXR6vzlE++xR8VO9dO+noL
-	DNLErrCf7+ckeA8Rky+ADMkBFQPyHv9M50nJO1T3D+NgEgEoI2Hfxlg4KGQXw8Tb90SUBwbUg+H
-	a8QUbkwBwgZXFQKPAAqEVAP4SSZzRegfQU1kuFP3Z7LJ2JncHRh8pOwz+yjiPJHwr09cAQ4K54q
-	/MiJjrova6jWb91h3Ni+IC05urBnWgZLHqxTfNYuaS4XTRfQxYfWnZn8gP92HkrZ8ZJtNPwx6RF
-	EgEnZkq05Zz0nu2yFTSdFbpIT3EgeuS8NyZ/GNStvyFdHQnO00PfGu06uG7fVb78da0cv42UQ87
-	pqIyeCsdQUGm3G/dKFgNvow19GUub/2t+Ndz3JlbH3rEWBshTkYsoFyEt+YeJ+ikJziCoql8qGO
-	saPVZbIsO2g+WIorfOOOLAjfn6/38miakAfxEJgwMTG+DdI8AbyD3iKSRxPXCMSVzjQkRWbkwgQ
-	gXsrlwSsN8nlrJhWMJ0gIIByfNyO/mlxm59DJXOzWmwDFu1b+jC6m+qY+rg6J+7Zm0YQbhLFWvY
-	hkeOMbxywIjkTOr4H7fpsEYqGQ==
-X-Received: by 2002:a05:701a:6953:20b0:1b7:fa12:62b1 with SMTP id a92af1059eb24-1c14f466749mr980622c88.6.1797657086176;
-        Fri, 18 Dec 2026 21:11:26 -0800 (PST)
+        bh=4lQx8TXpLshAE8N6qmC6riyc4B52SYHp28r/XIq/9SI=;
+        b=M6gCTr9QF93q2CZxI1z942+c/hBocqof5z7zD1NZ6gu4PCdr7F2udJHa4By9r9AUwn
+         vbAzPrjgr/RtC1L5rF2FMXIdCumM9mGKC+uiXtp71XZIXsNNyWmTm1fSkMm9VzTD1+TW
+         I8wICZK/Xiv8gQ74vIn21TCY8CFV8i9fx3/ULJLXh0ChWPFZf7uiNAJ59JF/hEaljbW5
+         vf9y0UzdkPhquRXtYDiY7IaT/DcAT5GYZ77hhklFvSLBN/ahVJcq8IhTrvK+iRGZIsnl
+         23xeiTQaWXr2/Cucg9DE4BVzL7tWAp16jH9YysaVpYMXuGkXwPRee1jsZA7KOwGe4psm
+         qfeA==
+X-Gm-Message-State: AB4q+uG5xsPqBmoTf8AS2giZAZpwwOUZg2ZAJmH1XmHtjuPbcEC7qX6h
+	XLO1H7UAfHCAI3tA+jbhLnjFrRA3ZCgSjFbU7IN8aUALSFwLoaHUMg5MaMcZ/wCMg6Q=
+X-Gm-Gg: AZFdTZezuPuhWGLEkZ9n5TR8LCsLmmhadIaQ81betChwuUeH1YXECWAaYgkClfN5FdM
+	XYhGY42QY5lMpIViYJiWNEKvioXx11+Hv5aqrngou55gnomhlmB0ziEc+tzJcIPrY0ms+DrIoNO
+	MpM7JjncLUTTFRC8ZIbR19T+VtRCn/6WpTrGYdSAmwX5eiu1MJPMUOhH+2el4PAz/JtcKhN+O09
+	njgGlMZKmMRCha9C2Xz4OxSK6waI8KCLtmp6Z9WLp7ZARJb3n7Wb3yNvKZji3EZ/udPXtj8A2Ss
+	ubCnCH2Ep7L/e5CldF4ycZoPQaK3gpNqXjwtJUoFElBvTBEARIgtfLbQdse5n8r1sT9JbEFX9uV
+	zyyPdfly30M6hRuAGpexZXH/tIPjQcaCYcEeSKkwu6812J3XzDjUzEy0QlGv+CtRPXLjSyCckEF
+	4Sp5gEeK4qDuqzEIwj+gZKtgk+xNcARJa/g/Z7kUb74eCEXzdGx/A7sWVmqa/Cv8+iqAha/x/3/
+	xh+nOHvOFeTTJJMh/V/wXtS7niV1slTcZblomo2a9IGPzeCukO2d91ptpMTEpYYCh5UbixU/jFW
+	21Ua6ZIVl92BToPHmBmuhlpYtJf1/De6MLtFYb6MRroHjqbVRNAKVYV6jToa8ssgRqe3JW5suRs
+	Tev7UiCFiff4Kq0mJoJE0qLzpfYgOGGC5My2YpxDseSgshTGzLUvmR7PFWEjZRz+O9dUJWN/ybD
+	q5zA5uCCZ33ymzERxssSNA3WoWlEEZ0tGUENXbulaIeqb9VPDQXlc8tL3sa0hlETxFxWAmloWaK
+	kQW5dnttIQoCBvV7582GD5KBre1ya0RQdBhI9/UoEZpuqRquOU9fgfQv2fm7xcJyHWq2cJskrzQ
+	5Uyh/9EFp/ssWQ2bqzlrZtMrCg==
+X-Received: by 2002:a05:701a:cbd9:20b0:1b7:7c3d:5521 with SMTP id a92af1059eb24-1c1c2a74b16mr483161c88.15.1797657087029;
+        Fri, 18 Dec 2026 21:11:27 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm2692989c88.7.2026.12.18.21.11.25
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm2692989c88.7.2026.12.18.21.11.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 21:11:25 -0800 (PST)
+        Fri, 18 Dec 2026 21:11:26 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-networking][PATCH 6/9] samba: Upgrade 4.25.3 -> 4.25.4
-Date: Fri, 18 Dec 2026 21:11:15 -0800
-Message-ID: <20261219051118.75060-7-khem.raj@oss.qualcomm.com>
+Subject: [meta-networking][PATCH 7/9] tailscale: Upgrade 1.106.6 -> 1.106.7
+Date: Fri, 18 Dec 2026 21:11:16 -0800
+Message-ID: <20261219051118.75060-8-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219051118.75060-1-khem.raj@oss.qualcomm.com>
 References: <20261219051118.75060-1-khem.raj@oss.qualcomm.com>
@@ -67,43 +67,33 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 05:11:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134650
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134651
 Content-Type: text/plain; charset="utf-8"
 
-Security release:
-- CVE-2026-151236: talloc array functions truncate large element counts.
-- CVE-2026-135115: local privilege escalation via ncalrpc_as_system.
-- CVE-2026-125632: unauthenticated heap disclosure in the svcctl RPC
-  service.
-- CVE-2026-125636, CVE-2026-135112, CVE-2026-142144, CVE-2026-142146,
-  CVE-2026-142145, CVE-2026-142149, CVE-2026-120375, CVE-2026-135113:
-  AD DC domain takeover, heap overflow, double free and resource
-  exhaustion issues.
-- CVE-2026-142147, CVE-2026-154253, CVE-2026-154254, CVE-2026-154252:
-  Heimdal KDC heap overflows and PKINIT/address handling issues.
-
-Needs libtalloc 2.6.0.
+Version bump only on the release-branch/1.106 branch (VERSION.txt);
+go.mod is unchanged, so the go-mods and licenses includes stay as
+they are.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../samba/{samba_4.25.3.bb => samba_4.25.4.bb}                  | 2 +-
+ .../tailscale/{tailscale_1.106.6.bb => tailscale_1.106.7.bb}    | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-networking/recipes-connectivity/samba/{samba_4.25.3.bb => samba_4.25.4.bb} (99%)
+ rename meta-networking/recipes-connectivity/tailscale/{tailscale_1.106.6.bb => tailscale_1.106.7.bb} (98%)
 
-diff --git a/meta-networking/recipes-connectivity/samba/samba_4.25.3.bb b/meta-networking/recipes-connectivity/samba/samba_4.25.4.bb
-similarity index 99%
-rename from meta-networking/recipes-connectivity/samba/samba_4.25.3.bb
-rename to meta-networking/recipes-connectivity/samba/samba_4.25.4.bb
-index 9047aeaec3..0e17e81a58 100644
---- a/meta-networking/recipes-connectivity/samba/samba_4.25.3.bb
-+++ b/meta-networking/recipes-connectivity/samba/samba_4.25.4.bb
-@@ -35,7 +35,7 @@ SRC_URI:append:libc-musl = " \
-            file://samba-4.3.9-remove-getpwent_r.patch \
+diff --git a/meta-networking/recipes-connectivity/tailscale/tailscale_1.106.6.bb b/meta-networking/recipes-connectivity/tailscale/tailscale_1.106.7.bb
+similarity index 98%
+rename from meta-networking/recipes-connectivity/tailscale/tailscale_1.106.6.bb
+rename to meta-networking/recipes-connectivity/tailscale/tailscale_1.106.7.bb
+index 2d4c0fc1fd..320edd3e30 100644
+--- a/meta-networking/recipes-connectivity/tailscale/tailscale_1.106.6.bb
++++ b/meta-networking/recipes-connectivity/tailscale/tailscale_1.106.7.bb
+@@ -12,7 +12,7 @@ SRC_URI = "git://github.com/tailscale/tailscale.git;protocol=https;branch=releas
+            file://default \
+            file://tailscaled.init \
             "
- 
--SRC_URI[sha256sum] = "c16093f019b82c36b18e261d7719e6ccb3a9cbe4c86da3c94f2474f7629f0f34"
-+SRC_URI[sha256sum] = "1a9e4545100e412e5404879689e07be8d9ded2b9675745984dbe115ec3e61355"
- 
- UPSTREAM_CHECK_URI = "https://download.samba.org/pub/samba/stable/"
- UPSTREAM_CHECK_REGEX = "samba\-(?P<pver>\d+\.\d+(\.\d+)+).tar.gz"
+-SRCREV = "bd219a1824803eebe7d61aa7454d94c684f2d22d"
++SRCREV = "d2641f8fb86254fe12d145ff57e6846603ef0257"
+ # Stable releases have an even minor version, odd minors are unstable (-pre)
+ UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+\.\d*[02468]\.\d+)$"
+ SRCREV_SHORT = "${@d.getVar('SRCREV')[:8]}"
