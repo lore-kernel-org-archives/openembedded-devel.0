@@ -1,65 +1,65 @@
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.17143.1797695873517065917
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.17146.1797695876333890480
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 19 Dec 2026 07:57:53 -0800
+ Sat, 19 Dec 2026 07:57:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=X5ZBTSAA;
- spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38a2a394335so3726926eec.1
-        for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 07:57:53 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=pM7OuhTt;
+ spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a3a7cb097so5113811eec.0
+        for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 07:57:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797695873; x=1798300673; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797695876; x=1798300676; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=skMue5le5vDeV2RpHLL0stO0bkQsqcolBMPFWlnEj8Q=;
-        b=X5ZBTSAA2arbANp8eYTPuxoAO0tnFSPFD8QIVK8ldoiKZBFBE2teTKcaDh8eQwResc
-         ihTM2DT+wI2KDBOzaeddbmNfyglUgTWitOUgmSEI9mMe9xmoMnLySDLIuJ9bRUH0ofkF
-         psgnIxsENFRCglbFO1DFlR0iZmvAmYSSI8+bZLP8xkbQ6chOV0f+tUZWJTa/TWwfou1+
-         /a2SN5fklq8cVZ3UaEEwB4kQ3p/UgfGAgoANMNHe9VoLJeKbN6BZGVivc+N7Ad8Y52Uj
-         fSJYaCLEYd2NdAnU8NNiBqr2qHmI8tJuTz9somO8t8QG+oLfRe8t6XTTIFz9gk7c447x
-         3lmQ==
+        bh=IpiHA5oj/tHcAnjgL06FWlut89GdSpAer0WePs5ZbYs=;
+        b=pM7OuhTtFZSEBWryR+Y53Zl8nhDcVGqNvu2N5K4tRMssZb5I5sThKPCblaj9CXNQck
+         TeDP6bFZmM7hfxgWxIENlW7XaSV141Zg6VlyYhdvYaiZAViylJINgEeVr6m4Q4Bxk6cr
+         RJMR3y3lZslz4Is9kW0U9BsLw3RFw5YNBqYBK+L7c+tN4YN3IhIy1+PKCOfzhcckWZmd
+         +qb2FoYwS0X/v/fcI4hgb8Sf/NqCtRnJhnKCJrGt7aKJDnVB4VRoBWtbtvpAA08Xn/Wf
+         r+TGUIEfj/d3kXTJVOQvtmKjGFZWk6W+nMJ6jBbbhHwKxb+OvFhwT196o52HywNlaHmV
+         /HgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797695873; x=1798300673;
+        d=1e100.net; s=20260707; t=1797695876; x=1798300676;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=skMue5le5vDeV2RpHLL0stO0bkQsqcolBMPFWlnEj8Q=;
-        b=gBmACXdEfO7CJc3ZRppvrNBLyvKPoio4l9vc3THIOjjM5GgosU9n9Xk+xRljTZ7ro3
-         OTNZqW1nGg+aFvzrCPGBehXWjOE9yZ4OtbaOCYna4c+lqwQ+poBjTSr4Tx6zvQl4B/Yb
-         Xm2HudVFaEJmzUyFpirzef/w1+aFNl1/+vfborfUOuRdUmFfCH9HerkHsoXn6mpZ1hUA
-         60BM7z86dCwfMGrzpLUhhb6LGOQyEoFN3J98XaiYzDqMv8mLXKGmT+KcVlhQ6hHXa4gp
-         NhjQvrXN9vYhvjqYbe5Tp56mdEjgKHvAVq8e80DtPA4CUClNidEFUnUQFIwVCFqpIvO+
-         e4bQ==
-X-Gm-Message-State: AB4q+uEnavvRBKsgAaYwCP3xhZc6YU2V5xiDyx3Y+scpQxDmDSo1wQDB
-	C9RPGeVpJQoP+r5KabgQztx5LbiU5xifW7vZqBe8tcvdIWNO+boyGaT79cPrng6NRM8=
-X-Gm-Gg: AZFdTZeT6kgwOl7ba0lViJAqqmjCs4J+C+BlHn0f9wXbC/JxfPewObvEbG0JjsPtRmL
-	mK8NLRo1etmlqXgsXjbiYmqo27OFWdHmbuEweprXaX94/7PJsFfBIOsPcB8TIhJdyV48P9w0TVH
-	uY2iSCwKpT4a5clQRJAYtH8v41mYDqqzPSCLwNOVi/ZWEeXDuNBJRixzZSvcK+JOVkcIepjt51s
-	zSSL3ncpenPFVq8qURE/tldyHs+zaN1ccFqOioOByzGqddaNmess+YDRJG/goOCDyHD2Z+ZBgIZ
-	lMIKIu0/NbR4xqQG7db9U/BJFJpTry1fFmgmg9bxuVWokT3ATuIjNQ5aYrcedbie/2xsDzfSkuQ
-	8s8UF8GymzRcG0Wm7IYNgo8UQHKBGzyOiB3ebVjmJ1bk5HOlahL4vLblcfeZF7m1dJRvBV//d3S
-	AfEvWZcTYGwA1IoT+uYPpAlhH+ZrM7bGRQkyyWnFDiiLjGhjOBwkilT+D+GL4dGIkqlIIG9RFho
-	x5rQfJd9p7qxEfGCOn7r2h/eeoisMtEBAUMecC+RCaDfx+68Zs0xS5S7dzAevhAK5NuThoAUsbz
-	fW9WYw9xcX94S97Bq+moMArlbTyjb8MxH8t/dCgLf84WXIjfPYhg6BWNTLG7/gIBR5lb1+L5+bU
-	r2jiYIMjhF3d3o2+h6IVlBBjpmWtejBZ5zVS3lAZzrAEzwueDW56//mdevdXLHTSMbRyIkYBKpo
-	RenYBSI3/I1Mn/mOgxfBDaoOe1ol+SzLqtdBKdApJGr48WhIKlmLsteta/ay2s9kk+7Zb7yvOuo
-	JkECFc4QMUkguYj1t5D9ZtfScclwXdfA6NrjW4C+L1ONTxy+dV7CRKyic8KkK1GmYQ3Y/UnW3t2
-	f2lMmS8o3a/0iCpGwGDpIq7tpA==
-X-Received: by 2002:a05:7300:8193:b0:376:37a2:87f3 with SMTP id 5a478bee46e88-38a9a3c3716mr2739997eec.31.1797695872832;
-        Sat, 19 Dec 2026 07:57:52 -0800 (PST)
+        bh=IpiHA5oj/tHcAnjgL06FWlut89GdSpAer0WePs5ZbYs=;
+        b=sFbaEovL5/amhQYZriUHNq8k3h0EbkUQo9efMjc3wFZeuxab9ldyzTnGC5RMYl49xg
+         c2Ho2wwpAxo8KvuEa8cqhbI59hIfpP624Cl3ecb8yWWcuBzo7OEWk/x7CMxXHkJ8Zh/c
+         hpxB3aExNc3v2Ppvrs/MDRUlMORw3Q6W1FAxKunIMkFIqs99H78sut1H8/nZ2Iuv1o9s
+         sOFbSQAmqMajdaGbjfmD24lfyVVAfYpdRqy/cZjcaO8eNJ+hrNT57zeRCDWntvjwB0ib
+         1jxJ/e3wsW79lP9mP6uzV0yojlPyKjcUgUbOeCE9KkKOm9xfCW7UyJFwTf3JtQdFzOAy
+         fDuA==
+X-Gm-Message-State: AB4q+uEtU4QKWr60CQ+kdVcK5WNE6H143d4xsmijHPCND2GnL3DaxdoP
+	ihqWYzCUP1MPaQd0skDVlECHGkYSB5mIJXrqKdIQxDUaLlAtdiFyYoK61Ug1pH7NzcY=
+X-Gm-Gg: AZFdTZcLLT3ERL3GoeqpTJMAC5rpf4gQLHfHHXS3EntRCFul7S/Ap60eJON/faChCmn
+	iNbzym+x3PXaGZ2P9BAjsKlRIEs8sV7laG9rX8GTE7hCdqk0GZc180zx0ZKZ8t69QpXzx65wczs
+	FyTAKIYyuZQI/zv6i+a68v2xCQI0FS1/wYS7maZHF213uHSiWN6gmVSK5t1YtnJAt2GYMi2p2KO
+	NDDW/YUZoQAq4GmAI2jP8pYx8e1rrbR0QVcy2KunQPrScQB2zjYvYPpQlOBI266bqlrzP4fyN4v
+	4UkX+Ja0Bj+Qhy2izcfiyYNNkSwayVAMma8nvWKs5xgByUQ5eUl/3RnZc/6sYu5ReDK2YxjSrzO
+	PzC2CYzJd2tSe8kvOzY6bbnq6eC58h7oy4V3DYAdPjQavfntf67HKj/DAwnEXW8NnUf4KysRqrQ
+	XjX5mqMnZ63vo7D68mbovIBPsbbRDcJJK9BvOQcb72nCqgoSRe/yzg8SsjAQDi7yyaRBiAh+iWv
+	LSCiOv8IBUEx0dBzh3CvyD7BWHV/6WCmA2rUe/QZJA8wj62UVTZGuyBDDoTH1mqplqwkUiqhkiz
+	SYW5Cainc825tNbs3ze6M06A1mvMEo1/9/wiNraEeUQfrmixZOdwEq8qKr2/C+FdBNTf+wGF4Om
+	n7SfKqzujzf7FHamlfTfWEhpUp9jkvS8eOAWTHUne1SAbRXfP3/jZ4JWZ+snI/8LgErK77uFSKS
+	CpNaTYXrFtkgIo/yKjAUsIX8NBq3JrCazQc9IveAz5lcZKg0oivkSYPkiAJgL0Mu24RI7G7IcVc
+	vSg9n7at6WwqKzYbZMjvc04IA8Ekgsd+G8oymntvrHNPtZFk9ACES3MVcB7mSYAP362IK6wmISE
+	2dkQsLN/a7sONjVwzvXSru4FWg==
+X-Received: by 2002:a05:7300:508:b0:386:ab5a:d3f6 with SMTP id 5a478bee46e88-38a9cfbda0cmr2587986eec.19.1797695875620;
+        Sat, 19 Dec 2026 07:57:55 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm7495500eec.13.2026.12.19.07.57.52
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3376d4sm7495500eec.13.2026.12.19.07.57.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 07:57:52 -0800 (PST)
+        Sat, 19 Dec 2026 07:57:55 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-oe][PATCH 4/7] krb5: Upgrade 1.22.4 -> 1.22.5
-Date: Sat, 19 Dec 2026 07:57:43 -0800
-Message-ID: <20261219155746.422953-5-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 7/7] zsh: Upgrade 5.9.2 -> 5.9.3
+Date: Sat, 19 Dec 2026 07:57:46 -0800
+Message-ID: <20261219155746.422953-8-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219155746.422953-1-khem.raj@oss.qualcomm.com>
 References: <20261219155746.422953-1-khem.raj@oss.qualcomm.com>
@@ -67,41 +67,46 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 15:58:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134708
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134711
 Content-Type: text/plain; charset="utf-8"
 
-Bug fix release following 1.22.4 because of a kadmind regression:
-- Fix an invalid free in the kpasswd server triggered by a password
-  change request (CVE-2026-155441).
-- ksu follows the normal principal-to-account authorization rules
-  (krb5_kuserok()) when there is no .k5login or .k5users file.
-- Build fix for OpenSSL without MD4, keytab short-read detection, KDC
-  and n_key_data cleanup fixes.
+- Security: fix a buffer overflow in history case conversion when the
+  result grows in multibyte length, and corrupted output with multibyte
+  disabled.
+- Work around a name clash between newer PCRE2 headers and an ncurses
+  macro; fixes for undefined behaviour in input.c and pattern.c.
+- ZLE undo and bracketed-paste-magic fixes, completion updates (git,
+  tmux 3.8, ssh, vim).
 
-Add UPSTREAM_CHECK_URI/REGEX pointing at the MIT dist page.
-
+License-Update: copyright year range in LICENCE extended to 2026 (license unchanged)
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../krb5/{krb5_1.22.4.bb => krb5_1.22.5.bb}                   | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
- rename meta-oe/recipes-connectivity/krb5/{krb5_1.22.4.bb => krb5_1.22.5.bb} (97%)
+ meta-oe/recipes-shells/zsh/{zsh_5.9.2.bb => zsh_5.9.3.bb} | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+ rename meta-oe/recipes-shells/zsh/{zsh_5.9.2.bb => zsh_5.9.3.bb} (93%)
 
-diff --git a/meta-oe/recipes-connectivity/krb5/krb5_1.22.4.bb b/meta-oe/recipes-connectivity/krb5/krb5_1.22.5.bb
-similarity index 97%
-rename from meta-oe/recipes-connectivity/krb5/krb5_1.22.4.bb
-rename to meta-oe/recipes-connectivity/krb5/krb5_1.22.5.bb
-index f23a7a1194..8840b6b113 100644
---- a/meta-oe/recipes-connectivity/krb5/krb5_1.22.4.bb
-+++ b/meta-oe/recipes-connectivity/krb5/krb5_1.22.5.bb
-@@ -31,7 +31,9 @@ SRC_URI = "https://web.mit.edu/kerberos/dist/${BPN}/${SHRT_VER}/${BP}.tar.gz \
-            file://krb5-admin-server.service \
+diff --git a/meta-oe/recipes-shells/zsh/zsh_5.9.2.bb b/meta-oe/recipes-shells/zsh/zsh_5.9.3.bb
+similarity index 93%
+rename from meta-oe/recipes-shells/zsh/zsh_5.9.2.bb
+rename to meta-oe/recipes-shells/zsh/zsh_5.9.3.bb
+index 7f6b0e7511..46bbb8a511 100644
+--- a/meta-oe/recipes-shells/zsh/zsh_5.9.2.bb
++++ b/meta-oe/recipes-shells/zsh/zsh_5.9.3.bb
+@@ -6,14 +6,14 @@ HOMEPAGE = "http://www.zsh.org"
+ SECTION = "base/shell"
+ 
+ LICENSE = "LicenseRef-zsh"
+-LIC_FILES_CHKSUM = "file://LICENCE;md5=1a4c4cda3e8096d2fd483ff2f4514fec"
++LIC_FILES_CHKSUM = "file://LICENCE;md5=c20903c4e711fa45f15541a525bd275e"
+ 
+ DEPENDS = "ncurses bison-native libcap groff-native"
+ 
+ SRC_URI = "${SOURCEFORGE_MIRROR}/project/${BPN}/${BPN}/${PV}/${BP}.tar.xz \
+            file://pcre2-config \
  "
+-SRC_URI[sha256sum] = "36fa734374b44783582cec09bcd67822e2f992c779ec1624ab5596df078d2f81"
++SRC_URI[sha256sum] = "460a07591097aab196da8befad6941e9495bd8412d1470e2fc3fac6b74d40c26"
  
--SRC_URI[sha256sum] = "f5e132ab96875c4baeadaa14073ee90c10af30da69c1be931a19410fd47cd06d"
-+SRC_URI[sha256sum] = "b46a99a5e56ea8f027e9315dd0a149f37b72257d56c61d415d6293d43674f43d"
-+UPSTREAM_CHECK_URI = "https://web.mit.edu/kerberos/dist/"
-+UPSTREAM_CHECK_REGEX = "krb5-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
- 
- CVE_PRODUCT = "kerberos"
- CVE_VERSION = "5-${PV}"
+ # The SourceForge download mirror has no browsable listing; check the per-release
+ # directories in the project's file area instead.
