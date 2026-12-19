@@ -1,65 +1,65 @@
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10343.1797657116809467627
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.10344.1797657117773442022
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 18 Dec 2026 21:11:56 -0800
+ Fri, 18 Dec 2026 21:11:57 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=wUDB7s3b;
- spf=pass (domain: gmail.com, ip: 74.125.82.175, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33fb4680717so4492739eec.1
-        for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 21:11:56 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=zLo8i04D;
+ spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso3904586eec.1
+        for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 21:11:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797657116; x=1798261916; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797657117; x=1798261917; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gHIDRFJmF5PeQq/G5yBMO7WgedQvXWAjXIF8NuVYp+I=;
-        b=wUDB7s3ba5NQbqVWKY5qBR/pexiE8g4sI6D8MsMO1z4I2Jb4PdQ5VekoWbqJfsP3tW
-         rtqE+9FnXjCAP1bh8V6ckqGjiNFRAYlWLpn6IjYSNoVZxTJB0Qxgm03J1G0N9QIgvHLK
-         8HIjBAw98LbD+VzID4n8P4UeXikaulTGObu4X2TMI0XyACNs4W05mcz+cXRsTaK4Agc9
-         tvvTDgCvZsIxXHRwFyxrV/oJPPLYXM8HRVrLHD7gCptFmaoX1JExL/PE2SIhcCwHnZfZ
-         njuM8+N0GM6isnggPTzNTnBKEAT1I6aUoQ8kH4vDEv0Dp88UATPSR7pwU4xtpPxjwrZo
-         ZYag==
+        bh=kb5Xn9QMv4KxrLXx0oNpRRcAW8gNIBlceA1QPWjamoQ=;
+        b=zLo8i04DJ6R89cS7CsleBUXOivlDjDFh0oB9zskvihA5S/ED/lW6h2qiZQVQA5CZ7H
+         Fjc7OMUJv8YvxnnNtuzGEv6S3HmevTxfmYHnmTzhd2VCixsILe681LaXbzD6DbapF992
+         ScA6lBdIHy3FCT+8ZYKzsZQpjrLDs5FyhNTADViDpWofTmwjFvXaPepjOa6hyojYxIhD
+         RgDT41w8wkqUNarpSO4n3Twley4a7UfrY2YWoCYx+xfJwPt9jL+t0VMPINiOD/jrJuAh
+         fbottm2Gi6y3BgzYRFoxFj6NpFWDJ8Nc9lB2eiaWz7kVfqQYR4K7y22iS+PRjz+MeZcw
+         n5mA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797657116; x=1798261916;
+        d=1e100.net; s=20260707; t=1797657117; x=1798261917;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gHIDRFJmF5PeQq/G5yBMO7WgedQvXWAjXIF8NuVYp+I=;
-        b=KBNDVDlh8lIlI+fgUYPkUENRrc9gJ7OPPdZjfUDe4XyVPYSHGKUhk0tYsSAWFHGAez
-         icVC6/eSdzRzlL5a9M1WX7VUnXa/0U0tDRQO08gPWTAa6qedaUOD9jHWQJQfqf3NO+3i
-         BemKTLu5BG6sXIaRU2QEodGuB1+Cbtt+BFQsjy6FKvFJaKrigJ7b/KiZUvnf25lIpIKd
-         p2S2Ah0AdBpHteN64WAun/Ag7OEWdivX1Ggg6/lgr7JCemRFsfodcP8Qy+WuVn6F11Cn
-         N/Bw7PyYFBVkucX+KhC814XjHv6oHokZ1TY/lefkZ5kZPPBwdf/aoLyDrY7ssZvjcUng
-         n38w==
-X-Gm-Message-State: AB4q+uEW5fdOealFQsUhEOFeK1VWV0bmwsspHcfvuFUemqGlrZTrhC8v
-	/hNEeq+WyQ9k8eSQ5acWxA417eqPQqm32idc1NL5CHsanq0uyzVVSXpt/qPOuZZAl14=
-X-Gm-Gg: AZFdTZcVq6S9RCx1As+fIZlZuEnUhjE6gi/Z9bWWlnrT0xgodXxtpjLJQXSzXgGE9sI
-	wxmRKwUIWHqIwGj9ySJQpCda4jg6e2cmxXxELTKGorJkDM3B4t+SS5KmLfEmcSRXZBqOeCr/WhQ
-	pf0JMSZtcm9ET/KnvEbKUgGyViMFV/gGya+NRSZHvxzPQCHBoICM/qmYWDH8EH4Gvp9JfCPvrjC
-	5P9+s5n60m49SaG+m1hCPfoxC8KmrsvkMB4VeZ+75jsFFan3iMjEwQsREj3en+J7oKpm2roQp8w
-	soK6zmHUj/Xp0YDP+izX+PuNXZpEQyaNS92e9M4tNO3sLz6IYe8cfa4yVuIXXfyFwDy5j0n5V14
-	W890B2vF/0677JEUDx9q3El1i17pw+nFLEWdZosEdbgtaSdlVnrC/Sa+fCHIBtAeX8mZTbaAp2C
-	tfHUrBs3uLreLXG6M53sJR+ZQCATtgZkT9G/qf5x2d6ciMbT6OZ8pRgCw84csAnSFn/aJ7coqfa
-	lSnfQ5dRrF/wtzmjLPoqKBi5O1hHvlYhN4H6eDjcAtEYpVjXXpgKuOk8UMdf9dDnqOqmeqyvuUM
-	2DMy2ckPBNdTQF+SvLNOXcDS0S1uLdNGFsiAzO1zp0CewBP+FuYzuPCC64Anm13bEuQWDLKU2pW
-	m/l+wqAY5CKOZ/NUaKZr7oQ/44a2CtidzylFDAsxRM5Uj0G8EiGec8WHvcNSALxVoSFMyiskulV
-	m0LF1QtWC/lwyu/MAOvsADL/7towFzPG5uHSxHx8w+7sbLYD1temOpnbql0is68F9s/n3x5SXGi
-	JM8OdyV5ypif+kR+mseMmAlZi11TcqmWOtBXxU0UN/PBQr+UgZRNex2/4D8x3IduITUQAkm5m86
-	/HbMdeVJE4lGWpKA+U5AoGNr8A==
-X-Received: by 2002:a05:7301:9c95:b0:376:5b99:a816 with SMTP id 5a478bee46e88-38a99ff7f9amr1198478eec.3.1797657116217;
-        Fri, 18 Dec 2026 21:11:56 -0800 (PST)
+        bh=kb5Xn9QMv4KxrLXx0oNpRRcAW8gNIBlceA1QPWjamoQ=;
+        b=laB7ELLmXB0DXEJpKg4HGdXIvHQR3U53QM22Szl7tNK433O+QQTTbxyLmqGs5g3zA8
+         9mMhsFVpf/HaQCXzFgh/g7aHK5uXlYy5YHmcs2uugrswUHsx4hHL4vwInRei24wqBOcz
+         6fDRRZ0ksa/9Z0ibhyd87DLAQrwJU2kWC1AcHoNfrmfvHSeNzDas4CR6OB+wjTksKpbq
+         XCbGgh7mn+gpINpHw5lkUE61lTleT2u/u4+ZcAucEHZXarN3EaAKUlHRIgJjB3BUtue4
+         gAZ8f+OHy4sLfM+53BcaCXklD6F2B/6U+jyXzdNghcks4iPZUsyb9WrpAzP717PnrhKP
+         UMtQ==
+X-Gm-Message-State: AB4q+uGuTzSqArJoVUq/OO9Viv9kHBWYiatItQ4zhkkmLjLMNanRRMje
+	OQG41sdzx8L7QKUBxvIBFf3sJWU18DF8Z8CSlvi/I/KVjwmuC/efhL6Ze5XEZMvYULg=
+X-Gm-Gg: AZFdTZeZtZeO8QzOTlbfwFRp+Q42a8sDOxZhxgkuiMI2OHpSUI666ccUMqNCK8c9/cY
+	twARHMcVET8BM+nPweiwaaS36W+0LaWy4FxaNSKAm4Px5wBTxvUdkOQdWrEliZN6aFhv10YuTXo
+	5BNHfXResPjeFCzS+Bjpa2DLHJ/LFHmZjXADT9zrBfLBbU75P6fOvBHUrGNUT0pWIMH1atqE7mY
+	oeisuGCly7lhk7UtB5CbZ89J+uW7PMet3KsmUFGQicoAfdPrD7KoE57/yaExJ/C8tku1HSu8V9o
+	OEPn0oua6F5YHdhuBIsVrowi1nx7uft44GFaRju00UCuKEo+1KDcxBd5pW42ymDoT9WSQVKyNPs
+	AwLsZ5H4oHh9lp7n/nq+IbAMsTJEkRNd3gsMBIkMxcMHK52aU4gt/BuUovdCyatNjLwir7JLyGw
+	WLIYcZ764tzbmuM7DwrPMuNTKVk5H39mnp9ZX9o1W0XKvh1Y9iBgByWZdcapxZY/FGILT9fTUxL
+	HGRCH5yHga6LbqS3dcOghoxUylWr0pYPW4wOVdRiu8Ai5IXyC4PKkXu19DKuuDhqxVINZR8ZF2T
+	xHdw44Kf1N8si65LfmXvgDu14cz3/p5UhCszU2tcBjxW9/KrocO6CEq8RPTjP83r887wIlZ4NMe
+	9+b3NSsR/4jYx5UbffLfUY3FL19a1xww+lueEkjK1AUtC/RwGmpIlvCTDsqNa5TeSslIxVzc/+C
+	ydscmeknkINxP9Wc07CNL7ZqS4V/jjNviHmjRbL5KlO5Iw4vq5/3hnJRyv/pWTk64FEUoq3ZgF+
+	4a1eTIC4isKuNyvd5DMk2PWtsip15AG434lYZzVyvbY4VWIuxuXMyaPyH7AyXnMDp9GIlt0mids
+	YS2PzYjjxCLnyROcytUtai10Og==
+X-Received: by 2002:a05:7301:9f08:b0:38a:474c:f835 with SMTP id 5a478bee46e88-38a9d0c3a81mr695203eec.31.1797657117138;
+        Fri, 18 Dec 2026 21:11:57 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36374fsm2282861eec.16.2026.12.18.21.11.55
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36374fsm2282861eec.16.2026.12.18.21.11.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 21:11:55 -0800 (PST)
+        Fri, 18 Dec 2026 21:11:56 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 10/32] python3-pypdf: Upgrade 7.4.0 -> 7.4.1
-Date: Fri, 18 Dec 2026 21:11:22 -0800
-Message-ID: <20261219051144.75146-11-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 11/32] python3-python-multipart: Upgrade 0.0.34 -> 0.0.36
+Date: Fri, 18 Dec 2026 21:11:23 -0800
+Message-ID: <20261219051144.75146-12-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219051144.75146-1-khem.raj@oss.qualcomm.com>
 References: <20261219051144.75146-1-khem.raj@oss.qualcomm.com>
@@ -67,33 +67,79 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 05:12:03 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134677
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134678
 Content-Type: text/plain; charset="utf-8"
 
-- Security: limit memory for the ASCII85 filter; do not retain
-  decoded_self for XObject images and XMP streams.
-- Look up generation numbers once when cloning in incremental mode.
+0.0.35:
+- Boundary padding, near-delimiters and repeated separators are scanned
+  in C instead of per byte in Python (adversarial input performance).
+- Quoted-pair escapes in parse_options_header no longer swallow
+  following parameters.
+- MAX_FIELDS and MAX_FIELD_SIZE also apply to multipart/form-data in
+  FormParser; CR and LF in multipart boundaries are rejected.
+0.0.36:
+- Repeated Windows drive prefixes are stripped from uploaded file
+  names with UPLOAD_KEEP_FILENAME.
+
+The build now uses uv-dynamic-versioning (hatch version source): add it
+and its dunamai, jinja2 and tomlkit dependencies to DEPENDS, and set
+UV_DYNAMIC_VERSIONING_BYPASS to PV since the sdist has no VCS data and
+would otherwise fall back to version 0.0.0.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../python/{python3-pypdf_7.4.0.bb => python3-pypdf_7.4.1.bb}   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-pypdf_7.4.0.bb => python3-pypdf_7.4.1.bb} (89%)
+ .../python/python3-python-multipart_0.0.34.bb | 13 -----------
+ .../python/python3-python-multipart_0.0.36.bb | 23 +++++++++++++++++++
+ 2 files changed, 23 insertions(+), 13 deletions(-)
+ delete mode 100644 meta-python/recipes-devtools/python/python3-python-multipart_0.0.34.bb
+ create mode 100644 meta-python/recipes-devtools/python/python3-python-multipart_0.0.36.bb
 
-diff --git a/meta-python/recipes-devtools/python/python3-pypdf_7.4.0.bb b/meta-python/recipes-devtools/python/python3-pypdf_7.4.1.bb
-similarity index 89%
-rename from meta-python/recipes-devtools/python/python3-pypdf_7.4.0.bb
-rename to meta-python/recipes-devtools/python/python3-pypdf_7.4.1.bb
-index 38f2d01d65..23ed3ccbe1 100644
---- a/meta-python/recipes-devtools/python/python3-pypdf_7.4.0.bb
-+++ b/meta-python/recipes-devtools/python/python3-pypdf_7.4.1.bb
-@@ -6,7 +6,7 @@ HOMEPAGE = "https://github.com/py-pdf/pypdf"
- LICENSE = "BSD-3-Clause"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=15692a75ec5daafc92ff9e5505a17cc5"
- 
--SRC_URI[sha256sum] = "dc7965d25055a11ede1fc1ea5c2a737505c46eb747f702f45b2c696eeaa524ec"
-+SRC_URI[sha256sum] = "b4bea2fabd23f45eb2857fa96260314b8303e65d9d2e616b73f7ab81147724b8"
- 
- inherit pypi python_flit_core
- 
+diff --git a/meta-python/recipes-devtools/python/python3-python-multipart_0.0.34.bb b/meta-python/recipes-devtools/python/python3-python-multipart_0.0.34.bb
+deleted file mode 100644
+index 785f8105b9..0000000000
+--- a/meta-python/recipes-devtools/python/python3-python-multipart_0.0.34.bb
++++ /dev/null
+@@ -1,13 +0,0 @@
+-SUMMARY = "A streaming multipart parser for Python"
+-LICENSE = "Apache-2.0"
+-LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57"
+-
+-SRC_URI[sha256sum] = "b998ae90ca6e1e363261ce2e0e230281b8af53867b757970abd69ee9edcd843a"
+-
+-inherit pypi python_hatchling ptest-python-pytest
+-
+-CVE_PRODUCT = "python-multipart"
+-
+-RDEPENDS:${PN}-ptest += " \
+-	python3-pyyaml \
+-"
+diff --git a/meta-python/recipes-devtools/python/python3-python-multipart_0.0.36.bb b/meta-python/recipes-devtools/python/python3-python-multipart_0.0.36.bb
+new file mode 100644
+index 0000000000..b63993f288
+--- /dev/null
++++ b/meta-python/recipes-devtools/python/python3-python-multipart_0.0.36.bb
+@@ -0,0 +1,23 @@
++SUMMARY = "A streaming multipart parser for Python"
++LICENSE = "Apache-2.0"
++LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57"
++
++SRC_URI[sha256sum] = "3468d7e9f2d72ccd7d649b99318df3253de0b4c67f2a6db83fd5f40a01d63dcd"
++
++inherit pypi python_hatchling ptest-python-pytest
++
++DEPENDS += " \
++    python3-dunamai-native \
++    python3-jinja2-native \
++    python3-tomlkit-native \
++    python3-uv-dynamic-versioning-native \
++"
++
++# The sdist has no VCS metadata; pin the version instead of the 0.0.0 fallback
++export UV_DYNAMIC_VERSIONING_BYPASS = "${PV}"
++
++CVE_PRODUCT = "python-multipart"
++
++RDEPENDS:${PN}-ptest += " \
++	python3-pyyaml \
++"
