@@ -1,65 +1,65 @@
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.17412.1797695885147720465
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.17156.1797695888396024961
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 19 Dec 2026 07:58:05 -0800
+ Sat, 19 Dec 2026 07:58:08 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=cbRd+zpU;
- spf=pass (domain: gmail.com, ip: 74.125.82.180, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a2a394335so3727048eec.1
-        for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 07:58:05 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=PbhKYXwM;
+ spf=pass (domain: gmail.com, ip: 74.125.82.181, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38a456f1491so8826466eec.1
+        for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 07:58:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797695884; x=1798300684; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797695888; x=1798300688; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HL7iDYaSsEOEPuk8jPuuMan2G345uDwgRg+2zRHWYKw=;
-        b=cbRd+zpUHtLGvlD2h4ZngxJItZuSn02MaQfK4jODMGNqICLh/cOQVUtW6QZAtw/DsN
-         u2NHSgEjNUw1B84jQxvtL66e9i3LSrtb29aJ+BYZyIZ93Eny3rvBPYTrMebTURwq2Xfr
-         KTbcR6LK6cYr5kmxWRDBe9iunZgrfuavAFOlaa/OBs2d2UPBAyz0sNZoEJ2RQe3s67Ny
-         QvP/Xv0X5+k2M+wCaRQUE2ZOyiGLYgWKScXRwvWtXG6pDd2nrdn18kAx+a8XlT4eSkZJ
-         snFtz6bUC0Cs+WLJnCwwzJIaykaRNXVn6uAXZLJlBM2MDpdouBzkCrDn1neJjOIOz2J8
-         xzcA==
+        bh=Se8HxxIHsxtBIzZwM+XQ5KGrVudMSH7+8p0ADpeupb8=;
+        b=PbhKYXwMNbmDazdBxvP+jLvogmZFP393KqaOV+sv2hG5OCjb+Me1OASxusbn4/S1NU
+         fSQcAL7BcARXE/eME4C3firuDg8vtmbbqQmUUA2LW2q8742Jo5oC5s4Wh4x6x/gxmZZk
+         gHJWxILk4/4+JAK35JXqQ4AtN5KZTYUhvqqlAyFGKHEizf8rWHlSQbRCcXlxOs0/UN25
+         uX3ios73Tm3GcPxGQNo7LWbyfZ27iHfLV7EQY6yHwKCmCRxCr4jup0AOkFdpQSIhUcrE
+         7Wewbbe7xuy9aC+lCz6pmyhoTEoe8EIul1Qj5TRSiW2HaZ/88PhQzODBrJ154KUYsO1A
+         WPTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797695884; x=1798300684;
+        d=1e100.net; s=20260707; t=1797695888; x=1798300688;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HL7iDYaSsEOEPuk8jPuuMan2G345uDwgRg+2zRHWYKw=;
-        b=J66znzku4JOxOKnWsSfOBpr0DeWberuZG626zcb66FYs06sb9MoUSqmiZ3XKu6Hifg
-         69Tv1IPp83v2/UluZKWPkrfB5iUKZBjPDt9XGEp/dIDOGTnvY4sfFBW/s8yHmbBiydOV
-         qyWj06fPq2z1Hp0uG1x0uxKJngPfXmwbyBhMOM3lfPJ5S7QghWTzFKuu8xwnW9i0MKXa
-         9ogsCcwJFF7g088h1Wg+GXObwUeabS3ETR3OkJ0NFeWB+B4cCkNeyH5s0gvVqtbMwr6N
-         ypl2k9NRfulaGJIZpCjxHhjGCxXeP7OAq4nuRADJLbfAffC4jWK6gJJvXtNahTNbuoJP
-         hYpg==
-X-Gm-Message-State: AB4q+uGVHbKKve653KAPGJmKOAJczScqagYPKqQm8EMywHrCxcVgOjwT
-	pkyhVJyplVetladBpnTrKNvwMHqjGwWXJ3F2iQIPDgjManG+NnUzvQQk9zqYKYCux/k=
-X-Gm-Gg: AZFdTZcBv00udtKK52v02HQDl+VNXC8V4BdxL0Fcz/0TYXlIpuvWy7rGHAW2yK/gmjW
-	UjJHggE6Y2mlLFvvSBYJQ+UP+StaD+ezMLYDi7PvNwHc57G8ZZm4AypldDt9JZjhA+DvHR3nx9l
-	a9lvMSiYrkKKPlGiAb2lo8Rvy+RASlXN5OT2UWVG824iLQ6C0cVcJKBdHC3T0ZHPFc/aUNzdzkC
-	dKcwP6vzYiUOyXIBMwG82yGOlKvpZt4ABB32Rg8j+SMINhlDqr1TbEgez/0y9X08gH9ubPyA5p+
-	fqMPjkrO6y0ZrHmIQcl4Lj6MhauMxXZJyfEj7qUkmY/35fFcWOOkARcbbm6nPX7hY6pqRfyAR9Z
-	LC5+38Ea+2L/xc9Y9/GSsR07vwQD5iCT1Eq5wWEWCKn0L1p/6C/S7v6Dg7FQYXVgSXxJlkPCM2F
-	2sgTbknQGN1fOI0SkRGCTbU9S306FCJl/Mmw1N06WeMMyPFKx2WNeUlXzYVo1IKpP6qBa7YX5l6
-	bN5fht/ltVwX22bH+f7+dFovoPrhVCmEH558DRnp7jJczdY+S55GlT1F90IlOXFBe/XD703HCGm
-	yfoQsdmPVPfjinfF86DhKZFnmnVQoEKvXfiGyySmlAXbCpXzE+0PpOY9KXiauHid+XE9BQcBhRi
-	D3Uj75LeKKng98pve4RCZSoeXkSK4LJnhXEwhbbJoCganpvjeVZHMPY6A+jAhc6pLSVa4/P8tMW
-	UGZJdmLpkN2wa5NNgzcRg5WjWfMcE7c1f+wBFAgxSfLTA56ptmXWAfOa3WlTlpLKBb4v61e+mUX
-	l2OpESKvwA2hpBVHGM69YlqEYQHVt+LL2USlWHH8kSAXeFcD/ShNVOu2FMVDkijBpsix/NDznbE
-	Y5yDjrvxwrdHXzwgRP2j2GgZrA==
-X-Received: by 2002:a05:7301:2f86:b0:385:3595:5e87 with SMTP id 5a478bee46e88-38a9a36239emr2839120eec.16.1797695884406;
-        Sat, 19 Dec 2026 07:58:04 -0800 (PST)
+        bh=Se8HxxIHsxtBIzZwM+XQ5KGrVudMSH7+8p0ADpeupb8=;
+        b=m4MIG6kqk/I/OKXxVYiCh1PdXJgL6c7vBezBCwxrSumKTghrtnbUOJFXlxyY9WoCpU
+         errfqFr7OGUSS2dhu4px32/TQdHrYv3WiozM+R4ppFIJEfdkJF0vBawuo1RBqxTVa5TB
+         +Gs+6hh0GquhWWOF0DpSv4tohswaYEB7Gj26ysVNLLaYaXzsunwZ7Icr5rT0TzRlBVj9
+         2SByn5DMXyHP+GFQ3oQdbBN0JTCpACZDN753pPf0rL92ogYPtexfZah8H8dYb3K2cujP
+         yw6oss3BWCbeQ6U5kVVCWRxqeuuEHXcfmXiJPTAd9VlVD0gIRZwZ1z8nGpCc0eWNjmvD
+         Ox3A==
+X-Gm-Message-State: AB4q+uGYfdDNWtx2sgAXcnSw1wjhJd6wbXVgjV4vTeiUSSrHAnWHSYYi
+	wSSFUlNSzS4S3Z3hG9WyRy4XAhncofqbaA+iUIQOkbvwA8fwQaOAL8YLjQm/UnLVbYE=
+X-Gm-Gg: AZFdTZesmn7TdN+cP+SqcoJ8Qocq/G8DIt7UMOnOVNTbLohBTf79pzjZnpsSBhZTgYu
+	qmPrYbKj43ZtYfOKc6dAPc6WOLFQIm0E9Zfs9UI8BJFh0dsYJw4hzyASGGF8T5G92ye85S+OJhS
+	uML5N22favp2v0r5X493k4bju+b7SkwUJKmGzM8TY6UAQonQI+0+VCs2o3Lo//9/4wGG1IxBZHd
+	v5l8k1mpVdMLXQxuq43XLRdGUC3pReD3nguroneWqTZxzrTDGjue/mr1RIJgWgYhXi0UVi1a9z/
+	bnd/8JH0NGsG4h/F6JzWilBko8mJMlDTxj0vntftKDiD4jlVGAosgEOTfkF3RMpCpfmAnJacQnF
+	Wz2YosQGgtQ9SkiN/SbpvAchIBdT7qk5VSuv0gH7Ogi3R4FKB7TB8i9K28qiei8HhDY6IvgBl1i
+	ZP+F5L7vs0vovKy/wS0Bh25L7VU4e2zOZHt0z9MCArIbeYfvRVSLyr/giGtKmLzrXHZtrIPOc5P
+	o6QkEz5pxEB3wkHSycVLr32941C2Nd22cHa4jghbxjIA9Pp0AiqZdUE2v6riJXeyzS3p8VdyTcK
+	xFyLIXT3UQPKbVx0s7zUbLmI6hjKYXZ70V/j6TO9KF9KcIrIHDIBOcZdDA8g7eW+QsbUMVj9sED
+	yXsBrgdrGXtbUO2yCSvCtCYEPM3ykC9CovjkOGFZXHsavPCjLe69ZiPBMtgClLbKze6ArtfeDXB
+	d5eirF9KQgLKCZPjHR0VzqDuvnm44/laX2YpWnMqHKf6wL7LAa4OPpIEfya4qW/DsnhpYDRsXvZ
+	sZglNhUnHjBx02dct6u9aSihbnBxmLq/NnjXymH1WEvCdL/jjxL4TEnwNSuCq0eMcXggxdrnjUX
+	6+4Gk30Qi8HyIBq/hJt2k3daUw==
+X-Received: by 2002:a05:7300:50a:b0:389:ade8:b005 with SMTP id 5a478bee46e88-38a9a01993cmr3265443eec.9.1797695887688;
+        Sat, 19 Dec 2026 07:58:07 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fe9dfesm6904089eec.2.2026.12.19.07.58.03
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fe9dfesm6904089eec.2.2026.12.19.07.58.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 07:58:03 -0800 (PST)
+        Sat, 19 Dec 2026 07:58:07 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 05/13] python3-pypdf: Upgrade 7.4.1 -> 7.4.2
-Date: Sat, 19 Dec 2026 07:57:49 -0800
-Message-ID: <20261219155757.423015-6-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 08/13] python3-regex: Upgrade 2026.12.10 -> 2026.12.19
+Date: Sat, 19 Dec 2026 07:57:52 -0800
+Message-ID: <20261219155757.423015-9-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219155757.423015-1-khem.raj@oss.qualcomm.com>
 References: <20261219155757.423015-1-khem.raj@oss.qualcomm.com>
@@ -67,33 +67,36 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 15:58:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134718
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134721
 Content-Type: text/plain; charset="utf-8"
 
-- Security: fix the upper limit check in the ASCII85 filter.
-- Include the font descent when auto-sizing multi-line form fields; find
-  page fonts in layout mode as in plain mode.
+- Fix a segfault in regex.compile() when a group containing | is
+  repeated many times (issue 668).
+- Fix an uninitialised start position in search_start() (crash or
+  garbage in Match.span()).
+- Fix hangs with a repeat followed by a full-case-folded string and with
+  a fuzzy repeat of a body that can match the empty string.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../python/{python3-pypdf_7.4.1.bb => python3-pypdf_7.4.2.bb}   | 2 +-
+ ...{python3-regex_2026.12.10.bb => python3-regex_2026.12.19.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-pypdf_7.4.1.bb => python3-pypdf_7.4.2.bb} (89%)
+ rename meta-python/recipes-devtools/python/{python3-regex_2026.12.10.bb => python3-regex_2026.12.19.bb} (80%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-pypdf_7.4.1.bb b/meta-python/recipes-devtools/python/python3-pypdf_7.4.2.bb
-similarity index 89%
-rename from meta-python/recipes-devtools/python/python3-pypdf_7.4.1.bb
-rename to meta-python/recipes-devtools/python/python3-pypdf_7.4.2.bb
-index 23ed3ccbe1..27bf9e8d23 100644
---- a/meta-python/recipes-devtools/python/python3-pypdf_7.4.1.bb
-+++ b/meta-python/recipes-devtools/python/python3-pypdf_7.4.2.bb
-@@ -6,7 +6,7 @@ HOMEPAGE = "https://github.com/py-pdf/pypdf"
- LICENSE = "BSD-3-Clause"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=15692a75ec5daafc92ff9e5505a17cc5"
+diff --git a/meta-python/recipes-devtools/python/python3-regex_2026.12.10.bb b/meta-python/recipes-devtools/python/python3-regex_2026.12.19.bb
+similarity index 80%
+rename from meta-python/recipes-devtools/python/python3-regex_2026.12.10.bb
+rename to meta-python/recipes-devtools/python/python3-regex_2026.12.19.bb
+index 8252920a0b..a3a1e5a45e 100644
+--- a/meta-python/recipes-devtools/python/python3-regex_2026.12.10.bb
++++ b/meta-python/recipes-devtools/python/python3-regex_2026.12.19.bb
+@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=7b5751ddd6b643203c31ff873051d069"
  
--SRC_URI[sha256sum] = "b4bea2fabd23f45eb2857fa96260314b8303e65d9d2e616b73f7ab81147724b8"
-+SRC_URI[sha256sum] = "f1051628b0743fbbb547b7d2a2cfac8a66dafd038605502b8a0f5fd815ce9f59"
+ inherit pypi python_setuptools_build_meta
  
- inherit pypi python_flit_core
+-SRC_URI[sha256sum] = "85c33bab61df950b78b0084d72bd1ef636da68aaab453bd7a9852d3cbdb98c0f"
++SRC_URI[sha256sum] = "a37cc60c211acc3964e62acea22188636f90c6d4a017e0b1adf171219f7ae724"
  
+ RDEPENDS:${PN} += " \
+ 	python3-stringold \
