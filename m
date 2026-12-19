@@ -1,98 +1,98 @@
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.17155.1797695887511021261
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.17545.1797696442222724279
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 19 Dec 2026 07:58:07 -0800
+ Sat, 19 Dec 2026 08:07:22 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=nlsfEjAT;
- spf=pass (domain: gmail.com, ip: 74.125.82.171, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38aa699ce1cso283446eec.1
-        for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 07:58:07 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=A1101PYn;
+ spf=pass (domain: gmail.com, ip: 74.125.82.174, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-389abda70cbso4322280eec.0
+        for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 08:07:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797695887; x=1798300687; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797696442; x=1798301242; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SVsnM38W7wj1K3BjgTV56hFkvACHiOS3cz7ST3tcy7M=;
-        b=nlsfEjATLXBKCeHBouwrwG29mj8vE9T82WvC8xCGVbvwjXS7vl7xowkxsTuNHclFtV
-         wMeTnUIjl+GX+lbKS2G4LEjvE5WJ8UQtitOCTjJJ0Fts19JOGPQyj3jgwy9adobDuclr
-         UeFuTPWcyCGarv2MNZjWhZbLWqD0quuBklnc3s4zZWaJLZcaOdi2s4fVtZIWPbQw4In9
-         kVOQngkFBI3YZtMRq+/Ktl1MdfIwVpgLQTrRX76tYcYGmFOsDbq/gxVNoFt1lm7HgF2/
-         o94foID+K8TRAa477Zt/DqFxCV8wijibgl1I99Igrjq8jXsMRrB1tE3XsQN3k87QQHoP
-         9WOA==
+        bh=mTXgDILSB3LAUReBF8RD6woGyhDcHSNak+H/3RWf0Pg=;
+        b=A1101PYnQD7AUPI/B5PDkg1PkIJciHYznFGPv2O1Z8yJr4hnUfUYFbBPLfdD4vaKvQ
+         kZVnvM3sNFCkl21Gnf1uAy0LgAPxOs0h2bUgOjSaxPgxT//J6QzjU9+vfTV1PMM/NIbF
+         POhSYgNLCGM4HK8MA6tO/wD1w67GL+L8SspEu/uzDEM2Fg22Sd9jRb10IsKpFJD5PBJM
+         +bg52Rw7b3b2DVQJgHpLFAHhuwoje4/7bFW3eJPZL1Ljspx3ze+/gXFLNsM+Ph0VFzG5
+         4wXIOYgGuteKDJ5MWXIPhjwrw+dK7gutAoc3i7dnim2hk7mpLdAfOFo0pj/NKBiNHp7x
+         us3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797695887; x=1798300687;
+        d=1e100.net; s=20260707; t=1797696442; x=1798301242;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SVsnM38W7wj1K3BjgTV56hFkvACHiOS3cz7ST3tcy7M=;
-        b=B7nUn7eBalz+LDf6Ve2MHtQazOTVYDobeQ+UERLm36PGTJPrCQcCmz3TiZA1tvlv6B
-         uftYwXwAwVGiKC8PzNeHxzmO/Z0Q+NaFvQ6IHobmLcv7uums3FfRX6eX8rkuvJ8zTWtD
-         XN/Et1idJKDdNLy15fqk0rNen4kcqGsKMOZGqrRyIdssJuDtBbuoUrJdw6IGzsbFFqUw
-         1nn0qU3PMpH/8r3XjRFHkrec0aEvGVw5MnNpAPlNFeF+Gs5xh+B7wzLnoNNoWGg1wmA9
-         ydhEBKXl+OoRuav/eaZD3i1p7P9gwKwtZHAkxNoCJtW32kEUHsePG+UVm+C8KGl/5KwV
-         zX6g==
-X-Gm-Message-State: AB4q+uGYPygNzxnhvBg00lwWfPt4m3irdT86xnv0sLR1BPkxM3ofwmdB
-	4AG7D8GKAy6D6jRmWZmZ3x+gtWEpRiREBe2R6ELLilMNzORI0RrbhUD4qzz5nTTng94=
-X-Gm-Gg: AZFdTZcO7E30FvuTvTvxQF7/Sf2jV3mgCKJ396s4RiE937sZfg7Ez7rsTD0PxJWtn3I
-	NtIXhLTqRfkNKkUYrhpPqStm88OMjFVr6yUXqcufNct6Vj793sUyXMX3HG/h49Q0rhYC/6JZ8fM
-	0VazQkwoJ9Lmg8wQ1avqhNaICEXlCA4LLvdYeeWlS093e9J7g3aWlqah7XwWZrF8FGu2P889Kor
-	N9h291yt2oF3I629oR9lY+DYlr4H21zgL1cOZzd43Y4IW6eqlAOXjgO3EylbpoJ0LxU8xyxL1Po
-	j6+GaYCruaR9OK1s+2ilxVuooLLdFL4ULXz7bkN4Dh3IGmYEQTsxk03lduVZesSXlU5Er5oO0In
-	aKW3akHZRq+yy8UuWe9WwrDgyHsR9bWt6eVlBGVnxOKRqxYERDpyYbCPz3SrLjIyZBahss0acis
-	TdvQhe6aCRHCOr+MMuTmve+CqBoSxIpe4fLySk3QJJhd2yc8Q5ww5Uw9I9xlHPstCPaGQUS1tSU
-	a5gu0afyACe0zbjNrPNaHaT4HeNoioUbGXQmmdK2M1tnMC42iqNYv1/qQ6HE8QgV16s590eFoj+
-	m90THKVi9mLZM+gEp/2OvG9ZIb5lYekCbgtd9hfPregrN+lmjQcPSXNIE5M1VDou7B+cKbv7bP6
-	XxTKl5jd2TF7ixDHwTq0D5OK0WZOqpcLNXcaRKjMEoAZGI8B2nPaDQvJ/BrB6XcMYSad5hCb/2f
-	0f5qIx+IH/5Bu0CctNEVDaOS7UhMaUu02gylKKzkzirRQqthO8//rm4q3ESHTdTkPYNSZAUJNoZ
-	kpNtlnoqkbokkAo/e5GsoEntVx1JYdtW5Z1OLN6+ti0I8YgLDtv/fXdSNdjOrH/bgPVd+oUoSRT
-	O/6cLgj8sRZ6AfINZAN9NAcIRA==
-X-Received: by 2002:a05:7300:214b:b0:381:6b5:56e6 with SMTP id 5a478bee46e88-38a9a1111f8mr2796836eec.16.1797695886737;
-        Sat, 19 Dec 2026 07:58:06 -0800 (PST)
+        bh=mTXgDILSB3LAUReBF8RD6woGyhDcHSNak+H/3RWf0Pg=;
+        b=ZI5ShtGKJtT0laioGqxCJvmw6nQfsrR1ulezVOGnef1bx+7lX9znJIx9MCVMGLPa8N
+         vEC7vIRQqMBI8cBY3vq/UR7vr/Uijn6/o+Lcyr9EvWs2CdEN9GB4v07YyX2/WHOfvFSQ
+         GAagcN1zL/xjik5fbkqn1EzGEyTbhACu8sxcFIcLjtXB8B6FraqdKlaTHn/qaqpmjhP1
+         wxw22GDVz88LhA4BlES7nfSWlxOdo0XpujkQnaD8uzu4aYdlVJNDrnJAQf8GJ4BaLqo3
+         RFfnXHUHK7xO8CfbMUi2Nh1SkFNZUGHAK3zRxMxQ9X4s8M/ta/zQ08CTbdIGQdA+R21T
+         zvuw==
+X-Gm-Message-State: AB4q+uHd4p/F2AFAQx2MZ2ywQ7jCLWk2Cj9gcEPxOhefHifJfjj3VjCj
+	baLi7SepR/9xpW7qsjMkOz9swdzD8vUljn36XOvBWvAdClkZXFSNV/jwXB0RnQeBqt4=
+X-Gm-Gg: AZFdTZeVTuWUONQxm2IMNR/GN5e/tW3qnrw9o/E/wIFT0xBJcwi51kYW6LUXLhVSqSs
+	N0FVSYJScENR6HUw8H5W/6EW17pc1/+/u02ZjhhwnfufEVflc/eV+hsaRtZ5/YkhbRmzVB5uQFE
+	bsyznmR8PMcIEqAqWGgl1MwtCwKp6CM0OIHKmqpb7byGGUp1iKupluEyhYlbTh/B7KrgkGqhZGY
+	k/pyOUMQkn9ViirUT4o8+Wh1bYcx+DrH7nVNFJPMMOTyTLXKYbsoVJRn5I4pd0vIP+hVXttGOud
+	43BUfgIQmFh6x0sjAENYxVYERfx2ODdXTZPMVjcjsBiHVO3nxXSsPqNFAHknwQ9x5bqQEa23BUz
+	VwnIegcbVtQ87vKvn1AiFWFuF8TBevW/QaJ2dI7dkJe9fjoDOJAfuqBi/CaeX/AOsbw5jCcGE8N
+	kFL3SotFWdI5+Uw840olG3o7vNrUZwWTrA0lMfwMXWVpQS8i2oyPhbsU4GXxJ2eG1z3IgyaSZIe
+	DTlQk3ZjsbRyXXw1WkY2JjGofhw7bG0R0sKt/v3OaxniqE+uyY/Ke6xZOrA2sneKcJ5GjP2M8Wv
+	L9GBBniExx18ZUcXHIgC46coSypac1ZSPLpMHRFP5/XEi094X/fH/bA0uBahTzsBpdgumO2DR6F
+	cBXcC2DFsFKHEuiw9j5hTq/kQZPYjr3ts24kj4ciSzj0sR8MPHveyLmH2Youk2ozdPhScjGQjUH
+	myZEalOLzSYTT3+WvmyNnUWzR0TGJpEp/onN0Nh81CLd5Aaf7yOdKI0kT/ZOA6UR12/rXrHU6Oz
+	iBB+QzIt2KwQgzz+z7EELvVxPU7enW0i+rX3eBf75xMH2lPLk7mz1i17JG8bxxB+89FJxhhiqPf
+	LJ6ri1FcFXB2U6ZePHEBuh/YZA==
+X-Received: by 2002:a05:7300:324e:b0:38a:7c33:acb0 with SMTP id 5a478bee46e88-38a9a345e8dmr3121639eec.6.1797696441541;
+        Sat, 19 Dec 2026 08:07:21 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fe9dfesm6904089eec.2.2026.12.19.07.58.05
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a36687fsm7212339eec.20.2026.12.19.08.07.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 07:58:06 -0800 (PST)
+        Sat, 19 Dec 2026 08:07:21 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: openembedded-devel@lists.openembedded.org
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-python][PATCH 07/13] python3-python-sbom: Upgrade 0.7.0 -> 0.7.1
-Date: Sat, 19 Dec 2026 07:57:51 -0800
-Message-ID: <20261219155757.423015-8-khem.raj@oss.qualcomm.com>
+To: Marco Felsch <m.felsch@pengutronix.de>
+Cc: openembedded-devel@lists.openembedded.org,
+	yocto@pengutronix.de
+Subject: Re: [PATCH v2 0/5] rsinit updates
+Date: Sat, 19 Dec 2026 08:07:19 -0800
+Message-ID: <20261219160719.424923-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261219155757.423015-1-khem.raj@oss.qualcomm.com>
-References: <20261219155757.423015-1-khem.raj@oss.qualcomm.com>
+In-Reply-To: <20261218-mfe-rsinit-v2-0-0df6905e8b95@pengutronix.de>
+References: <20261218-mfe-rsinit-v2-0-0df6905e8b95@pengutronix.de>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 15:58:15 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134720
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 16:07:26 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134727
 Content-Type: text/plain; charset="utf-8"
 
-Packaging only: the tests can be run from the python-sbom-backend
-sdist without a separate checkout.
+Hi Marco,
 
-AI-Generated: Uses Claude Code
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- ...ython3-python-sbom_0.7.0.bb => python3-python-sbom_0.7.1.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-python-sbom_0.7.0.bb => python3-python-sbom_0.7.1.bb} (91%)
+Thanks, this landed nicely. A few small things for follow-up patches:
 
-diff --git a/meta-python/recipes-devtools/python/python3-python-sbom_0.7.0.bb b/meta-python/recipes-devtools/python/python3-python-sbom_0.7.1.bb
-similarity index 91%
-rename from meta-python/recipes-devtools/python/python3-python-sbom_0.7.0.bb
-rename to meta-python/recipes-devtools/python/python3-python-sbom_0.7.1.bb
-index 87d462dc06..3df63cb006 100644
---- a/meta-python/recipes-devtools/python/python3-python-sbom_0.7.0.bb
-+++ b/meta-python/recipes-devtools/python/python3-python-sbom_0.7.1.bb
-@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = " \
-     file://src/python_sbom/_validate/schemas/LICENSE;md5=68aefe2439be54463bf213af4ca4d678 \
- "
- 
--SRC_URI[sha256sum] = "fdafa03cb556cf8132b78acbe9a033c56055d3a79e062d7666a5c37da502c4ff"
-+SRC_URI[sha256sum] = "8bd026d6f6b15d6c00d7ae8ff853aec50981496e1fb73a171c0f3ec7c29fda95"
- 
- PYPI_PACKAGE = "python-sbom"
- 
+In delegated mode rsinit-tiny's do_install reads a path with MACHINE in it, but
+the package is still tune-arch. Two machines with the same tune then get
+different signatures for it. Setting PACKAGE_ARCH = "${MACHINE_ARCH}" when
+delegating should fix that.
+
+RCONFLICTS in rsinit.inc compares against PN. With multilib, PN is lib32-rsinit
+and the conflicts get the prefix too, so it ends up conflicting with itself.
+Using BPN there avoids that.
+
+The deploy dir check compares DEPLOY_DIR, but what's read is under
+DEPLOY_DIR_IMAGE. If someone moves DEPLOY_DIR_IMAGE, the check passes and the
+init isn't found. Comparing DEPLOY_DIR_IMAGE would catch it.
+
+Since the ptests build with panic=immediate-abort, the first failing test takes
+down the rest of that run. Might be worth a note in rsinit-small, or building
+the ptests without it.
+
+We haven't exercised the glibc + musl multiconfig path yet maybe it will be good
+to do that set.
+
+Thanks, -Khem
