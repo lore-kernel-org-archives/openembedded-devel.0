@@ -1,65 +1,65 @@
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.10325.1797657085992921686
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.10276.1797657086905348219
  for <openembedded-devel@lists.openembedded.org>;
  Fri, 18 Dec 2026 21:11:26 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=h22j+Uj9;
- spf=pass (domain: gmail.com, ip: 74.125.82.50, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3472159c88.1
-        for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 21:11:25 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Y76Nn5pp;
+ spf=pass (domain: gmail.com, ip: 74.125.82.52, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b589050416so3268159c88.0
+        for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 21:11:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797657085; x=1798261885; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797657086; x=1798261886; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Sg8cHnSXicFAhGe5BbBexX2EP44rzao4jzrv7Ifbx68=;
-        b=h22j+Uj9VBf80SKSeqGth/49CHYtn2rfTHdjrNjpRgiMvC2JPAzBnVcGOob92KjHCe
-         KLyGjGE5/F/F1216u+3wBAgN39NdQJKbHQZRzAQtY5DrTU2ch0NRVRFV0NLLVk2a93++
-         TGfy09jSZlJNvhlhNuzsm+XaOxZzGNo39GWiv/xk1HMN7fFsBn8Ea+eeRp9JmYI+29cv
-         9uaJD0BCoGv7SCDr1x54XbMFm3qXt+1zc+Ap4tue/SEKMBbGpOAjKMc4m0zBR/E3hCBi
-         2cZB+rYxdlCPmAhQP4NRnmkyVCSzKDHVf70SWv74t26bUmeFtqPc2cT2jx62u0Wb9jBq
-         VNIQ==
+        bh=CJiECxdiGBMBvJCfbZHo7M0X/DONc+Q3Gh43qWcWNNs=;
+        b=Y76Nn5ppm0ZHiKQt2sGodgPCcAYdH6PFfp6c4yW6N1lLyocK03fvdgNSmOBYH9Xmzj
+         7ZInFR+ESvKeOpx7hO5Mn5XPnU9szgygC3IvPuPuLevZX+poKHPamrhxjF/Q0ZMEN85q
+         zYlqCUuUhheK+/uzeDdVIDQZt3G7VJqv5Aa80FLd2J+v93onDSrl521ThZ48a+QFZyCf
+         pqNAtdE0YfTPqp8fOhu/zYrThpddXdeZ0jOCXbvcEKUSk/RtMtmNQSld076DqxBIgYbC
+         iQ9CJ8C/JJ6escNtuZJdHdkfcJE3OLAASRIAo8TiEMZJuBDOzpX799yGhpECyJT39/D+
+         pQgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797657085; x=1798261885;
+        d=1e100.net; s=20260707; t=1797657086; x=1798261886;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Sg8cHnSXicFAhGe5BbBexX2EP44rzao4jzrv7Ifbx68=;
-        b=wFPKBlu0VN794ZaPHljuWtmQnVeauXlS0yEV3l4/9mfbEAA7i0cPs6B4Bl0DKdsJoR
-         EwXc6BIblWM9qd85p9jc5q6ye2HHP6tUrTt+e310B/k2y+pvPm5zmOHHqQ8egBQbyoQi
-         tiD+FZ2rshevCRtf46VfFmB4yiGJPMom5qEiOOvqK1M48fka4QRx6Yfi+G7IxySptdbq
-         zCz6CbW4uWyyjbid7x/11BT8lF1+F6XzzlVDAaKFzzIO2Hzo5pLCuqhDFn/U6Df1gxKr
-         BgVAfZfz0c1lxzHQKZ20EYzTips70QWOkft+eVnpsX2xdd/2r8qySW0NS5DxRUlZXC15
-         Jzkg==
-X-Gm-Message-State: AB4q+uHNrNen9BrKbBUVo3J5Gsj6oPDI/Hg0NYu+6ngY5XfuYM08KCyi
-	u5sIOT5eMCbtfPnKI7AoROLXllMd7EXvvuTfh8bOoxoKTcqP9UeE+Igb3AikC10A/lE=
-X-Gm-Gg: AZFdTZe/wpaA6/vOYshV50S5Yw88o+LGLErds6k3oZoa1IJO2HT+8F5hI9M1GqQmlmA
-	Bagn8TqceCqvRm7ny8AhV0hn2aZGgiQWRLeOHY43N7myTQBg3kvaerNYOBYJSMuzVckhBDVauoX
-	Vg5Qd3ei0uhJUFjU4K02qVzv4QOtLZ00nwdMLHECd3U7Hh1Pk30EUOxXdY1h9JepttkRFnP0GXQ
-	AgXbKEXeuTU8Lw8ETvWqWJXn5rVs+exAKdwGzzkMEJjiXS3dWddrzFsiC6aUVBWEAgUnqG69Yuk
-	v1+Ef+b3a+a1UevpNhNdmmp/dbVMfghOJQ9C2gCdb5qMmo7Bos7UrVpu6LG/gRqRjJ2+4Q7B8k9
-	1w50RnKM6/10F3kHyUX6C/sNqDVYhzwJlfCE+4OZKEPS0I2gSHCW/De7rENYwZ/I+5VmWyiYIVd
-	8EYSIEOaHFLxDWbcyfW13Gl6keoCOg6Angmbg845NhnfWQfomqSo/yMjrGyVqs/2wcTNk/FhUnV
-	NNxWWV9pdX1E3uXS3OMyQsdqOSM9C8QZyzj2IK6Pva7izWxFu4DbuH7b+CTUeP41ypPKmzDO7Lf
-	nYmTFleyzFocCLSBBW3UG4jJoSiGrn8TN3R0amgjkJM1B6Xbqmym/E20I9n5HU5V3JMCiz6W5dm
-	IA+JqJ4aw9EHkivSvyTY6in+gXqMYdkhEPZW0uISudjXX4iYMabKVn3BCeMkwM5MIdA2eREC4Et
-	9vNruPyiyywefD6bToCQs85Zaegj+5sHJUc6anMs5wLf8/qoT62XpLdNow71dsIbiYCj1LJ3KY7
-	yiqTq4TYnYAwAOBtOX2Mi94y80zysBGO7LT6l+sxgplBuXbGczBI4dpFGdk1LnldCjgOZqqd5aO
-	Y9ed3k3l5INFt8P5Gsnj7R2/rA==
-X-Received: by 2002:a05:701a:cc5a:20b0:1b3:ac53:da84 with SMTP id a92af1059eb24-1c150e6d1a9mr1017193c88.32.1797657085249;
-        Fri, 18 Dec 2026 21:11:25 -0800 (PST)
+        bh=CJiECxdiGBMBvJCfbZHo7M0X/DONc+Q3Gh43qWcWNNs=;
+        b=xHnirSr++LWRm0heCLd/UBGCUS7Dlu736Hgsmtm1LNcYQ39+0esoWvew/WsCVQNvvc
+         KsxeQI8dCrERIkhyibtOiZWZmuZaXnhe2abPQCdPOSWgh7aUGsO5vsUq5o9kNTwS1AuA
+         mqi3QSHzbEfgxBpGfJFG4RQL8Z8Li0XqDzECNoEDPDvqmNixQsqJ4j+IvDOPU0Zpylmo
+         Enz3i6h/zJ48x/SMdihCBrYN4vgDi1xcAedxS8Vh16XobXKAdgfejBTmExko0y5m+890
+         XHXdejmqXMajVZW33w5zndcpYmbhRCxBKtzTdutQheYP0DBqTOCmHNXsx6WGrm/CTUPR
+         Aj0A==
+X-Gm-Message-State: AB4q+uGJRpsLcMoXPTqWQMpSOKGS7OzyJdiTxsYwHfvX6naO55Wt4N4z
+	T/HgeatdjC+aCue/UWmR976FDrbbmDsKrMHRyerbROjdYEwLOaiICwSpsaAH/xEFVDM=
+X-Gm-Gg: AZFdTZdooeVem/PzzLeNS4SIjHyMVvxt2MyDK/MrOyHKuwQq2jOaaGlNMO9o+t6pW8X
+	dUQQVHzftZX8uG6l9pYo5bYOBwP8EGKMkESfx+BYAa5Coh0RRYxlp4GzZ4g2HzJPh0zyYmDIM9H
+	jSV1x0FH2XEBGB9kG6ARLpvb2P5HKv3g1TyV2JlphuSegPdOGRVh/VJly0O9fhFaUAg05KshkZf
+	WdG6GEOWf9CSZ+qj6iIfjhP2zkM6A7sF/QhTNXpjK5l0KRxjxs8hG17soMABOHSMvWCeOcTcN1b
+	EerERbe+9v+1hAMhF5cUUQxa5AxKDwHbl1zp4TTnaWpD6qMrUJo42eXR6vzlE++xR8VO9dO+noL
+	DNLErrCf7+ckeA8Rky+ADMkBFQPyHv9M50nJO1T3D+NgEgEoI2Hfxlg4KGQXw8Tb90SUBwbUg+H
+	a8QUbkwBwgZXFQKPAAqEVAP4SSZzRegfQU1kuFP3Z7LJ2JncHRh8pOwz+yjiPJHwr09cAQ4K54q
+	/MiJjrova6jWb91h3Ni+IC05urBnWgZLHqxTfNYuaS4XTRfQxYfWnZn8gP92HkrZ8ZJtNPwx6RF
+	EgEnZkq05Zz0nu2yFTSdFbpIT3EgeuS8NyZ/GNStvyFdHQnO00PfGu06uG7fVb78da0cv42UQ87
+	pqIyeCsdQUGm3G/dKFgNvow19GUub/2t+Ndz3JlbH3rEWBshTkYsoFyEt+YeJ+ikJziCoql8qGO
+	saPVZbIsO2g+WIorfOOOLAjfn6/38miakAfxEJgwMTG+DdI8AbyD3iKSRxPXCMSVzjQkRWbkwgQ
+	gXsrlwSsN8nlrJhWMJ0gIIByfNyO/mlxm59DJXOzWmwDFu1b+jC6m+qY+rg6J+7Zm0YQbhLFWvY
+	hkeOMbxywIjkTOr4H7fpsEYqGQ==
+X-Received: by 2002:a05:701a:6953:20b0:1b7:fa12:62b1 with SMTP id a92af1059eb24-1c14f466749mr980622c88.6.1797657086176;
+        Fri, 18 Dec 2026 21:11:26 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm2692989c88.7.2026.12.18.21.11.24
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm2692989c88.7.2026.12.18.21.11.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 21:11:24 -0800 (PST)
+        Fri, 18 Dec 2026 21:11:25 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-networking][PATCH 5/9] proftpd: Upgrade 1.3.9f -> 1.3.9g
-Date: Fri, 18 Dec 2026 21:11:14 -0800
-Message-ID: <20261219051118.75060-6-khem.raj@oss.qualcomm.com>
+Subject: [meta-networking][PATCH 6/9] samba: Upgrade 4.25.3 -> 4.25.4
+Date: Fri, 18 Dec 2026 21:11:15 -0800
+Message-ID: <20261219051118.75060-7-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219051118.75060-1-khem.raj@oss.qualcomm.com>
 References: <20261219051118.75060-1-khem.raj@oss.qualcomm.com>
@@ -67,43 +67,43 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 05:11:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134649
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134650
 Content-Type: text/plain; charset="utf-8"
 
-Security and bug fix release on the 1.3.9 branch:
-- mod_sftp: NULL pointer dereference with a mismatched public key type,
-  key exchange messages for a non-negotiated algorithm are rejected.
-- mod_tls: several TLS SNI / session resumption / PSK vhost confusion
-  fixes, stricter client certificate checks with OCSP (nonce, signal
-  handling) and CRLs (future-dated CRLs), session ticket keys rotated
-  on SIGHUP.
-- FTP HOST commands can no longer avoid TimeoutLogin; mod_ifsession
-  resets on a vhost change; <Limit OPTS> honored before login.
-- AllowOverwrite off uses O_EXCL for uploads (issue #2541).
+Security release:
+- CVE-2026-151236: talloc array functions truncate large element counts.
+- CVE-2026-135115: local privilege escalation via ncalrpc_as_system.
+- CVE-2026-125632: unauthenticated heap disclosure in the svcctl RPC
+  service.
+- CVE-2026-125636, CVE-2026-135112, CVE-2026-142144, CVE-2026-142146,
+  CVE-2026-142145, CVE-2026-142149, CVE-2026-120375, CVE-2026-135113:
+  AD DC domain takeover, heap overflow, double free and resource
+  exhaustion issues.
+- CVE-2026-142147, CVE-2026-154253, CVE-2026-154254, CVE-2026-154252:
+  Heimdal KDC heap overflows and PKINIT/address handling issues.
 
-Fixes CVE-2026-145552, CVE-2026-145553, CVE-2026-145554,
-CVE-2026-145555 and CVE-2026-149063.
+Needs libtalloc 2.6.0.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../proftpd/{proftpd_1.3.9f.bb => proftpd_1.3.9g.bb}            | 2 +-
+ .../samba/{samba_4.25.3.bb => samba_4.25.4.bb}                  | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-networking/recipes-daemons/proftpd/{proftpd_1.3.9f.bb => proftpd_1.3.9g.bb} (99%)
+ rename meta-networking/recipes-connectivity/samba/{samba_4.25.3.bb => samba_4.25.4.bb} (99%)
 
-diff --git a/meta-networking/recipes-daemons/proftpd/proftpd_1.3.9f.bb b/meta-networking/recipes-daemons/proftpd/proftpd_1.3.9g.bb
+diff --git a/meta-networking/recipes-connectivity/samba/samba_4.25.3.bb b/meta-networking/recipes-connectivity/samba/samba_4.25.4.bb
 similarity index 99%
-rename from meta-networking/recipes-daemons/proftpd/proftpd_1.3.9f.bb
-rename to meta-networking/recipes-daemons/proftpd/proftpd_1.3.9g.bb
-index ce0d375fbf..74b6a9235f 100644
---- a/meta-networking/recipes-daemons/proftpd/proftpd_1.3.9f.bb
-+++ b/meta-networking/recipes-daemons/proftpd/proftpd_1.3.9g.bb
-@@ -4,7 +4,7 @@ HOMEPAGE = "http://www.proftpd.org"
- LICENSE = "GPL-2.0-or-later"
- LIC_FILES_CHKSUM = "file://COPYING;md5=fb0d1484d11915fa88a6a7702f1dc184"
+rename from meta-networking/recipes-connectivity/samba/samba_4.25.3.bb
+rename to meta-networking/recipes-connectivity/samba/samba_4.25.4.bb
+index 9047aeaec3..0e17e81a58 100644
+--- a/meta-networking/recipes-connectivity/samba/samba_4.25.3.bb
++++ b/meta-networking/recipes-connectivity/samba/samba_4.25.4.bb
+@@ -35,7 +35,7 @@ SRC_URI:append:libc-musl = " \
+            file://samba-4.3.9-remove-getpwent_r.patch \
+            "
  
--SRCREV = "d06d978448e2f58007873f30ac14ce74873b00ae"
-+SRCREV = "d8176df984d2a6dbce8875bc4027de43b0ad2c39"
- BRANCH = "1.3.9"
+-SRC_URI[sha256sum] = "c16093f019b82c36b18e261d7719e6ccb3a9cbe4c86da3c94f2474f7629f0f34"
++SRC_URI[sha256sum] = "1a9e4545100e412e5404879689e07be8d9ded2b9675745984dbe115ec3e61355"
  
- SRC_URI = "git://github.com/proftpd/proftpd.git;branch=${BRANCH};protocol=https;tag=v${PV} \
+ UPSTREAM_CHECK_URI = "https://download.samba.org/pub/samba/stable/"
+ UPSTREAM_CHECK_REGEX = "samba\-(?P<pver>\d+\.\d+(\.\d+)+).tar.gz"
