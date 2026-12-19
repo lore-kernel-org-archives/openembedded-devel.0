@@ -1,102 +1,120 @@
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.10273.1797657078903638709
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.10322.1797657081305598844
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 18 Dec 2026 21:11:18 -0800
+ Fri, 18 Dec 2026 21:11:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=wZFjd4yZ;
- spf=pass (domain: gmail.com, ip: 74.125.82.173, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38431138772so3262841eec.1
-        for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 21:11:18 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=G0CUaBMs;
+ spf=pass (domain: gmail.com, ip: 74.125.82.42, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a3c08d6928so4054532c88.0
+        for <openembedded-devel@lists.openembedded.org>; Fri, 18 Dec 2026 21:11:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797657078; x=1798261878; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797657081; x=1798261881; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=42KdktkQXweMZtumYteMExuUE/IntaGTudzMNwCP9yo=;
-        b=wZFjd4yZ8wwQWzsNaxl3BuoUB7GaPLi9SRwGLC+ikvt65FpEtyJ9aU63EkkWiHbCOU
-         kRSkI2tBJI+vqa+QRZMCurHOzgKwgNrfk3Cu0M89D0mp4z4r20mxMqQaxubmO38pJko8
-         Twc9yeN0akNwEiZzh4yi49A69ivUADkndFVE6qkbImUd4LhwS4s/rGnRhd4rNQ3UuvDB
-         AmMjmuz2PS83A3gh5Qxa6xitoUUyjUmBt/VwUZQkFPtV8WzxEQu7RsSHrEUJab+5Vq+2
-         7LzX0o3ZWKArRCVAh61xUPSJ1SajamdQLlnBPAMxCDb7bEqvKJ0RjeNsBoDyOYUpPHna
-         Sflw==
+        bh=UQn35Sh+MOXmjmkI3vI5v+4aUaVNnF/kIkP4Vc9pldA=;
+        b=G0CUaBMs7yEUfSoCmekDn8YgdZSZclUhb4/yfj7HXX9YInc9mpBcYV2Ps07JyGCyNy
+         LgZIWB1GqfbueYvO2MxzS4WOLTM1y00uGawIUxHqvU6Pl0hAfZEeCcP9Z+b3qZxs0Pos
+         XwGrJ81haZvHNEzfuNiwnDS6nE/HR0QPEbxU2gUjwXonGJsoxYZvn8ctXMJd8+uLuToN
+         ozwczoIgxUB5PkceulxWDUjR+8oCqC8dibDx1gf99E1Wk9nUcWVs8DwCoVWUudVhjVli
+         X7siIN3xeKkdlucyKYqTpq0Ti4CR1ShEQWpuNHtUDc4hub5cyRErbZJxuH+EUkgtYMwv
+         1pLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797657078; x=1798261878;
+        d=1e100.net; s=20260707; t=1797657081; x=1798261881;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=42KdktkQXweMZtumYteMExuUE/IntaGTudzMNwCP9yo=;
-        b=a+tQijsfKoJTyHCVZh1QOoXfllZ1d2v6rDgKNYVwKFawq7eyh8nFBpRiDFaw7qdqoJ
-         xmqMj9jAp2k1gjhFJ9gZTMLntOATdvhgDNe0U4vli0/3Rgq2ug+dtMLgdn+sTMcwelcq
-         PHI8JEsb2Ic8IQbROOswN/aRn2q2jZepvXbGL/XOYWzU5gyHTPGgBW6y6DFWJ29aRv0e
-         nJzZGkMhudKecobTxIou3m652Wb5tyl0ZXvURBqO0hVpw7E90kVzeAGUKOqbmpw1szRa
-         cmtAVV29UNyOYA5UlNn+BAOaoAXP5crptt47hSbM9iP8yo/0WaVu1jnaINZfQb7wbHkA
-         T9ug==
-X-Gm-Message-State: AB4q+uH+hD7pka9/cmHjlsoDo4ArCu+fzLPvar6+7nOuwXMrCg3vfOVL
-	U/Fqz0KQmzey0JWTdReW8VYmbudllxuoxIlGzWkYM/25t0qAxIyWbnm9Q9nir/01WXI=
-X-Gm-Gg: AZFdTZdzc3CbNkWPfmCXItB8dWEZ5HI7iZchGrbYJy9+S4+M9KwluMde6Xv4zbjTt06
-	MC7AGGzz1Kdg+pWSw3jVDtxA4DXT6uWw+GXkEpN1PXEk8FEngtPaw0AZ+Wqk7zoA2pDRQ+RVCtg
-	3v/bdVuVcq4ZdzRFr5GDXb3nQYfHdgfi6PDTThTg8kuK8Wa0w/pcWhnJ1qBI8cUU7zrduZjxQNs
-	RCCz2+1oJQ9z0xxruYMUjiDUar3Xa1ik8NPfZAoDjwA+OM3/E4pFfuDuSQ36phJyyjZDhk6bVtj
-	W0x6ZV1IOYqRhTkE4DWRTxa6DWwofWbPKIW9zHUE36WBn7sNe3u9KIhlciIt3MDeAPkGM6Yyi0H
-	Hmx5mcNdLqFIymQF7hM1rRXvRRkkSWenaF6YnuwHoULqsPdmTu0uc/OoEHlWIXZd9cmtJSmNhpN
-	L+Drc1DFE5Uhi9JonJV+8zOPSgTmJFdDcgRLy8dr2CjzGPsRIFHNsLViCvDSuDMbxmKyNbQ9+Ed
-	mzSRqV029Mp0sQ9MC0G6IPKZPODV4PNDBD+msmnixD6WtLKTmIPq8JE/uWDXZWDf7HYjg+udZoh
-	P08qchIwFxNiP91gJoCGVwSWZZzHyFGiduBGkdR1iVk8ySE+LMmBqwKfJHE+O9dXm3fwGO0cqXs
-	L607mW9P8s7vmsGTUn0ayohg1651liSWV1aCT9FbjV+ZLTUa8Fd2LOtAmlmQsrJAegq6yAyxEGW
-	ijir24xXwrARz8Emg+ci/Djft1VPDkg1SR8HTcAZtJhbSqx5k3qwBy7fquEg1iB228SrO6+tRjx
-	DQjkZQiQCmwExap//Ku6DTrHMNtok6wrY5s6Nqg6/gPDtSJzFoAOHMfKVThzBp+SRPXqTCvacfo
-	lttVkuqE674OBjo4mfvG/V2XBg==
-X-Received: by 2002:a05:7300:6145:b0:387:2e08:8085 with SMTP id 5a478bee46e88-38a9a4d9148mr1236988eec.31.1797657078155;
-        Fri, 18 Dec 2026 21:11:18 -0800 (PST)
+        bh=UQn35Sh+MOXmjmkI3vI5v+4aUaVNnF/kIkP4Vc9pldA=;
+        b=ddB/9okLxfCWse4jXjMhNiDDYgaIl7gUsLh6pXUYLa8QKLXaHd0vwEurMuQFPkmtU3
+         tol+Ch7bRdHwjfnpC1BDM4bafWMcFzpWmsya4ncfLCGQ7wj2SfL1HUmJUlVS4MXaZaN/
+         U9Do7ZL0EWvEz9pH/gad5NQ/ASF54vwPEUpEfefcze7AmIqzJgJM8QABIuYMjiuHPKK1
+         NzdQK2T4ZFhpOH9QrxZwYkkvLvYqGVmUeedKWH4F83rXFVFm3yFz+YM8l/hsse05iY4n
+         x/g28xV7leWwZULmWZERrqYEoUDmvavIQBWW5H9ox/WTxPHwT2sKU/uESeOYpwVlqLuQ
+         UcEA==
+X-Gm-Message-State: AB4q+uFAWh15/eiHIB6lFzgq8y3/22ieDJzEYdprhcuLWs9HAdrdFlof
+	bgvBYqNmhs1tkYNHPRejFm9cJHbHcRzUxWgJmqj2beYmaEbXDJlLA0FjfPUn9csAEiI=
+X-Gm-Gg: AZFdTZemR/rdYcxDhWCsrEuk4ljIZaqh1zWTVZn7fNhfnR5UxNTeiNjmrUQRVIu1lFh
+	t1gj4DobE9ipyvKGR4s/v/hdELTXo9XqgYK1uBV+R2JK7OP74ZGCMW3UE8lxWLCpzm6V4ckvRlN
+	/mBil39uY0Ek5dwIQlJVm2i/Tp49oDP1HhioGfx048XYVFiRN/fQ5URhvIbyvxqF1/YsZBdnD9W
+	7K2vYondkTIa5Q0RcRc4bOAnTHrs57uyuclug/gI9rmMF1WE7XpF6vIavnjt16VEVZWvxP1ronw
+	9gGaPGW9vz6NuIBTc5bWLUXRt9AstdTfiP4sidarcSn0LVnvJhhxdLsIvDnDW/YMIzc+9FMCsYq
+	GjOZJ02bD09DIZvrKSqTkE2MlEZ/BYrniPYvVIXZMKSf+XIr5sMvcbrq++vIhm32mNijEJYCbZd
+	XkSYL/GFpIEDmCexydwz4CMBCYDObBE/wZY0SfBvHslT5fL06DnZ6DvUXhEruehrk5eY+9tXzgW
+	ojcYbEaEo+Iw9GDRdIHSufWCKoNbJcf2DqjoSMg3HKL4kGvRh61zjiwzFS3Bq6w5KqrrXHFS+ru
+	ph2hPsn1LQh6fIs/di3lK8MgJsr/Psk7UpPsm6Bo5HiY0xGhga/cl2F88tTIO+d2Ehu3OcJAcLV
+	jBiVxoLjNGq5DHNgtKZEc6EIcTFXTsOk8+Kr7SJFh6GwKvl74LNuCEE5yOyRWGlBNmzyRoeWYxu
+	1/u1mup8GOVxpugKWKEuo5Hu4Tt2S0vt+ocubhZeNKjGglIVFY+1WSXYbfQZQASfkB5FkCriKMT
+	KTPHAdPZ6iyj5ettB9bpE6VHV+7gkOwVlWDnYq5oe/ZmivbFOfMBeGOX+R+K21eiCXTCg53y0xD
+	dlOIIPEyAR0LCEMf3mEGrNkewg==
+X-Received: by 2002:a05:7022:41:b0:1b5:c7ab:b57 with SMTP id a92af1059eb24-1c14fd14ac6mr1625132c88.17.1797657080498;
+        Fri, 18 Dec 2026 21:11:20 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a366864sm2270480eec.21.2026.12.18.21.11.17
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm2692989c88.7.2026.12.18.21.11.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 21:11:17 -0800 (PST)
+        Fri, 18 Dec 2026 21:11:20 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>
-Subject: [meta-filesystems][PATCH] ntfs-3g-ntfsprogs: Upgrade 2026.11.30 -> 2026.12.17
-Date: Fri, 18 Dec 2026 21:11:15 -0800
-Message-ID: <20261219051116.75040-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-networking][PATCH 0/9] meta-networking: Recipe upgrades
+Date: Fri, 18 Dec 2026 21:11:09 -0800
+Message-ID: <20261219051118.75060-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 19 Dec 2026 05:11:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134643
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134644
 Content-Type: text/plain; charset="utf-8"
 
-Bug fix release:
-- compress.c: fix two regressions from the implicit truncation fix
-  (reading compressed clusters) and undefined behaviour in
-  ntfs_compressed_close.
-- lowntfs-3g: possible use of an uninitialized value in
-  ntfs_fuse_read, nonnegative result on getxattr errors.
-- Missing malloc checks in security.c, byteswap fixes for signed
-  types in several tools.
-- New FS_IOC_[GET|SET]FLAGS and FS_IOC_[GET|SET]FSLABEL ioctls.
+Point and security releases for cloudflared (two releases), libiec61850
+(MMS/R-Session/IED server security fixes), libtalloc (security:
+CVE-2026-151236), mtr, proftpd (5 CVEs), samba (security: 15 CVEs, needs
+libtalloc 2.6.0, so libtalloc comes first), tailscale and miniupnpd.
+The mtr upgrade includes a musl build fix (0.97's braille display needs
+_XOPEN_SOURCE_EXTENDED for addwstr()), submitted upstream as
+https://github.com/traviscross/mtr/pull/669.
 
-AI-Generated: Uses Claude Code
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- ...-ntfsprogs_2026.11.30.bb => ntfs-3g-ntfsprogs_2026.12.17.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/{ntfs-3g-ntfsprogs_2026.11.30.bb => ntfs-3g-ntfsprogs_2026.12.17.bb} (97%)
+libiec61850 1.6.3 applies on top of Tanguy Raufflet's "libiec61850:
+make python bindings optional" (2026-12-15), which is not merged yet.
 
-diff --git a/meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-ntfsprogs_2026.11.30.bb b/meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-ntfsprogs_2026.12.17.bb
-similarity index 97%
-rename from meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-ntfsprogs_2026.11.30.bb
-rename to meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-ntfsprogs_2026.12.17.bb
-index f29ef108d3..20b06174d7 100644
---- a/meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-ntfsprogs_2026.11.30.bb
-+++ b/meta-filesystems/recipes-filesystems/ntfs-3g-ntfsprogs/ntfs-3g-ntfsprogs_2026.12.17.bb
-@@ -9,7 +9,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=59530bdf33659b29e73d4adb9f9f6552 \
- SRC_URI = "git://github.com/tuxera/ntfs-3g;protocol=https;nobranch=1;tag=${PV} \
-            file://0001-libntfs-3g-Makefile.am-fix-install-failed-while-host.patch \
-            "
--SRCREV = "76c5f3de5103c50889c7ad1709bb423139489eba"
-+SRCREV = "54f904ce9ac2abcbc357bc67cebc9eb521f34279"
- 
- UPSTREAM_CHECK_GITTAGREGEX = "(?P<pver>\d+(\.\d+)+)"
- 
+Built in Yoe CI on stage dacc3405: qemux86-64, qemuarm64 and
+qemuriscv64 world builds with musl, and qemux86-64 ptest images with
+glibc and musl.
+
+Khem Raj (9):
+  cloudflared: Upgrade 2026.12.0 -> 2026.12.1
+  libiec61850: Upgrade 1.6.2.1 -> 1.6.3
+  libtalloc: Upgrade 2.5.0 -> 2.6.0
+  mtr: Upgrade 0.96 -> 0.97
+  proftpd: Upgrade 1.3.9f -> 1.3.9g
+  samba: Upgrade 4.25.3 -> 4.25.4
+  tailscale: Upgrade 1.106.6 -> 1.106.7
+  miniupnpd: Upgrade 2.3.13 -> 2.3.14
+  cloudflared: Upgrade 2026.12.1 -> 2026.12.2
+
+ .../cloudflared/cloudflared-go-mods.inc       |  6 +--
+ .../cloudflared/cloudflared-licenses.inc      |  6 +--
+ ..._2026.12.0.bb => cloudflared_2026.12.2.bb} |  2 +-
+ ...c61850_1.6.2.1.bb => libiec61850_1.6.3.bb} |  4 +-
+ ...iniupnpd_2.3.13.bb => miniupnpd_2.3.14.bb} |  2 +-
+ .../{samba_4.25.3.bb => samba_4.25.4.bb}      |  2 +-
+ ...lscale_1.106.6.bb => tailscale_1.106.7.bb} |  2 +-
+ .../{proftpd_1.3.9f.bb => proftpd_1.3.9g.bb}  |  2 +-
+ ...c-Add-configure-options-for-packages.patch | 14 +++---
+ ...{libtalloc_2.5.0.bb => libtalloc_2.6.0.bb} |  5 +-
+ ...are-wide-character-functions-on-musl.patch | 46 +++++++++++++++++++
+ .../mtr/mtr/CVE-2026-14461.patch              | 32 -------------
+ .../mtr/{mtr_0.96.bb => mtr_0.97.bb}          |  5 +-
+ 13 files changed, 74 insertions(+), 54 deletions(-)
+ rename meta-networking/recipes-connectivity/cloudflared/{cloudflared_2026.12.0.bb => cloudflared_2026.12.2.bb} (96%)
+ rename meta-networking/recipes-connectivity/libiec61850/{libiec61850_1.6.2.1.bb => libiec61850_1.6.3.bb} (93%)
+ rename meta-networking/recipes-connectivity/miniupnpd/{miniupnpd_2.3.13.bb => miniupnpd_2.3.14.bb} (95%)
+ rename meta-networking/recipes-connectivity/samba/{samba_4.25.3.bb => samba_4.25.4.bb} (99%)
+ rename meta-networking/recipes-connectivity/tailscale/{tailscale_1.106.6.bb => tailscale_1.106.7.bb} (98%)
+ rename meta-networking/recipes-daemons/proftpd/{proftpd_1.3.9f.bb => proftpd_1.3.9g.bb} (99%)
+ rename meta-networking/recipes-support/libtalloc/{libtalloc_2.5.0.bb => libtalloc_2.6.0.bb} (91%)
+ create mode 100644 meta-networking/recipes-support/mtr/mtr/0001-curses-declare-wide-character-functions-on-musl.patch
+ delete mode 100644 meta-networking/recipes-support/mtr/mtr/CVE-2026-14461.patch
+ rename meta-networking/recipes-support/mtr/{mtr_0.96.bb => mtr_0.97.bb} (81%)
+
