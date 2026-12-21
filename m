@@ -1,107 +1,113 @@
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.53143.1797869140184145860
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.53486.1797871185186558924
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 21 Dec 2026 08:05:40 -0800
+ Mon, 21 Dec 2026 08:39:45 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=JTQaJ0xe;
- spf=pass (domain: konsulko.com, ip: 209.85.128.43, mailfrom: leon.anavi@konsulko.com)
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so3334555e9.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 08:05:39 -0800 (PST)
+ dkim=pass header.i=@linuxfoundation.org header.s=google header.b=b7n/Vtyc;
+ spf=pass (domain: linuxfoundation.org, ip: 209.85.128.44, mailfrom: richard.purdie@linuxfoundation.org)
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso13528295e9.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 08:39:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1797869139; x=1798473939; darn=lists.openembedded.org;
+        d=linuxfoundation.org; s=google; t=1797871184; x=1798475984; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9HcWT3wAwhZukHtK3IY1KUrOHymVezNEUI3R67WxAf4=;
-        b=JTQaJ0xehDZ6vF4fkXlmGjGEDehmBKG1z0mM6aqCK1eYnVZLO78QKltXXwOa2sPXac
-         f/WqI6KL47U9R49blXrXcUFn/fIyd98+E1oJBYvwqGvLonOUFT29j19RXvI/dQLEdeYL
-         PmRqv90oU/Dzwbh2gD3pLgOEuMaQb+3U7R+pc=
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=pkXM2pnI75mHlaVnVQ9jqAFtn3h3gA7iQsDJpOEI2ps=;
+        b=b7n/VtycYPO0k4kJgEv0kFImOk35gWtiAdpLRuRldqMmG2CgREpq8+u9Y8NMyr6Ks/
+         GFtY645Z+hkvaNaHSdOSUxY79SPaYwWaQWOeStXI5QVhDxgNa7mMM7u37gR9ke4kN+6k
+         uGWPnKEc28xq7N04Nc3keTmhtP7faUsqkg08Q=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797869139; x=1798473939;
+        d=1e100.net; s=20260707; t=1797871184; x=1798475984;
         h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9HcWT3wAwhZukHtK3IY1KUrOHymVezNEUI3R67WxAf4=;
-        b=S1VWTyDQuP+k0VkM/HB4zv2Q4A6z8jEAMav2ix67gojDpBoa9pVygv3tj48jUI1y48
-         yziA+237/AoPkBj+n0Aci57ZKoF81jtfXqb0T5lH0KCN9smS3QqnHb2qQ0IyhFUmqD+P
-         vv/kEIlgQpoWQt0Kaawi97bLGo6CtJA+gnGESExYwFXekoAvvPsYwUv3ybYeP01IpcI+
-         xTgW23nRjfcCX4758RFcWttUEnSq6QEAMQlwS1Pdx7UWlM46Vv17letVBW7hP9jwGOB+
-         ARpJ2ZKfFl9jhJKalzvPKfEBtLQ3QYrL36lr0qKYEN7TtffbRRhhm0aClYbR38y5KJ7V
-         1isg==
-X-Gm-Message-State: AB4q+uFkUA5F1FLlHYOdqWFizxPFQqZt8V0sMQLL5jTHApb1In6VQqw0
-	RrAex85cQP8vRfKhHh4r0BG+7do9Bq75GWf0ITlBduM/EmAeQDbnqnBqNSG6FDSFS+6yo6mtzYZ
-	vedIXdxI=
-X-Gm-Gg: AZFdTZcR5vVz6yCfCg8Xg/4aXPkVI/3GfiT1RR6OUySwbAO+KbAMvOfw7obIeYKblbR
-	lqsxy+BT6ttaMvnu7X5HqYYYQaTn2lFl2gpMxS3f2umVC7DJUR3vLED6qDBQw21nKBlVcSrkMVD
-	5gaiOYP+0sxHuoPnaIcnRfTTrWkTAbF+VshS2LiKEJBNTFD96K7q2ExbEd8cq2mZEDDuUvl/srZ
-	XPhhe3Vc40Ushb5XfIPMN1KJe1RZj1ZjLyRkZbvJS4N+RngQ98uTnaz5eT7e0L/A7b/TKi+2epv
-	2N7Z7Mj0lzIdVfihcJDYV3vSLG27649ZGIwU66Xl0E1iApKqNihjlby4/ozVC+671e+Ci+0PpKR
-	iAE9XWu4UamFSWoiihl2gqeWPCz580+fKcEXizgRJfOcl/fXUkt4YtAPOQUlGeDBW5DFJH4/Cd2
-	OaZT7JKZkTaPQ1ZLJUIhtqZat8beyHVUWOKeFzqCQc48dQO2jrdScEPgu30o7skDf48TQRlQi+g
-	QFGprGCRdBQaxtsAIKcySeoeyoYomiqO06MP0iMzEXnThc9+n0LsjjDGTsbpliivX4mNF5wrxNr
-	btQettnxSuyHART/OXnyLPeszdQPZ56IIvytnNoi37QtPeVHC/yDRrX0QmLVlL+pcV4PsJ32FJ+
-	CYsNHpSLjdlcIBTeJtc8r5xqtc4eFvavV6ebPH0dRMKSTyJKZzRjuH9tTTlMV
-X-Received: by 2002:a05:600c:4445:b0:4bd:bba8:3ca1 with SMTP id 5b1f17b1804b1-4bdcce218cdmr10807835e9.3.1797869138423;
-        Mon, 21 Dec 2026 08:05:38 -0800 (PST)
-Return-Path: <leon.anavi@konsulko.com>
-Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm206619275e9.3.2026.12.21.08.05.37
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=pkXM2pnI75mHlaVnVQ9jqAFtn3h3gA7iQsDJpOEI2ps=;
+        b=oUcCF5ucJgmYeTX7+z5IZ0UzE4sB6t9xRp4nLqS7/JL7Trnpu0OPpcR51hE+LDfSOX
+         8m5lU/RQBYAToecbsIxlJPolCfhELMYKvcSGBuaohNU5HeTImombLIKthLVa9eXMHNNO
+         BTQNufYPtCeenCYfhAPZiGAA3854EO72zmKa/YDhtXhsNkvCGskpDwcACqQf7+jITpJs
+         ium03rPiHCL52wHOQlT0DtCrUYNlJLI2+JsZblDnZlirrOG9RceJBwF8ziymKBZamyvx
+         qx/kjcMMT8D6geQ8UNV2TNqB05ai1Ow+pMJTPssi8+GndugboZ7ey/1EuKaQpynyS1CD
+         WRJA==
+X-Gm-Message-State: AB4q+uH1wt4M/uL52Xv2QLos7F8E4jRM/1OZPoCLIo+Lb4uhpHrzg2LN
+	1NnNGRXrWXJMHkoRWt/l0eQNLd+vk3cQ2oHnKhk05aWVqdsIqAFLwtHiBG0ADctbU1ZolidADZC
+	yPlx1Su8=
+X-Gm-Gg: AZFdTZdRNp8y9IEpyhwflE2MQGyRViRgvoK4WpmM8X8ky6MzEddJmGjdfYmOZ6jPsh/
+	/3/ocgh4iNYWRMXbcMqc/gFeWDdUbLZwP66sU+iTubZc+IG1GPYcZ2nKYt+ZsnYJbaQ7Q7T/+Mb
+	njOE/Mrm5ir1F72l/eBP4W53DNXiiQyrV1wzoYQyJ925SqnkSX44nyt0v3NZVDFRh7n2Vt8QUvL
+	8Ct76zj/hVTjU2nioXu/XK7wLWY7xKLFzt3ToLnKOnW5TMLyKX+B1Z9vRI3VNKQu+NVvHcccKdZ
+	oGvp3L36H7Z7LLsgYhKn24+4GVVap7Gj1N8OD7e3Bdx71s2oHgERgj+8clxLcZazrPL9u4cO4VA
+	2WV1d/ql9i5yDdMaD4Z+grhide2BD7NqDZCvb9cn4+RrK/wnTOHmvowLaYOJ0kgrqHru7j1ozjU
+	pUlJqVKxdM5M3v62Ir8R9836ZCYs+afUufVK34pbKu8lUjnnn0JGmGcdZ71QDjRAXnOyUCOB0Xb
+	0fQZOM+RrQ0OG+UKXbJOxPVoGSmS+1X6aW+dvx7P3Q5IUNaySL7o6nMf1vv8aB3Mat0hKorNcEg
+	bzjoDRP/WukvmZtn5vntEpW84TeLZPOx/G/y24cB78qwJE0BtJXVld5Rz6+BRF1GqQzrwpfVcWO
+	R0Q==
+X-Received: by 2002:a05:600c:6748:b0:4bc:39a6:e418 with SMTP id 5b1f17b1804b1-4bdb28b5f72mr120878495e9.28.1797871183540;
+        Mon, 21 Dec 2026 08:39:43 -0800 (PST)
+Return-Path: <richard.purdie@linuxfoundation.org>
+Received: from max.int.rpsys.net ([2001:8b0:aba:5f3c:5f8e:b058:c86:3e2f])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm115636105e9.10.2026.12.21.08.39.42
+        for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:05:37 -0800 (PST)
-From: Leon Anavi <leon.anavi@konsulko.com>
+        Mon, 21 Dec 2026 08:39:43 -0800 (PST)
+From: Richard Purdie <richard.purdie@linuxfoundation.org>
 To: openembedded-devel@lists.openembedded.org
-Cc: Leon Anavi <leon.anavi@konsulko.com>
-Subject: [meta-oe][PATCH 6/6] sip: Upgrade 6.17.4 -> 6.17.5
-Date: Mon, 21 Dec 2026 18:05:31 +0200
-Message-ID: <20261221160531.164329-6-leon.anavi@konsulko.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261221160531.164329-1-leon.anavi@konsulko.com>
-References: <20261221160531.164329-1-leon.anavi@konsulko.com>
+Subject: [meta-openembedded] [PATCH 3/7] meta-multimedia: Use booleans for ALLOW_EMPTY and DEBIAN_NOAUTONAME
+Date: Mon, 21 Dec 2026 16:39:35 +0000
+Message-ID: <20261221163939.1258362-3-richard.purdie@linuxfoundation.org>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261221163939.1258362-1-richard.purdie@linuxfoundation.org>
+References: <20261221163939.1258362-1-richard.purdie@linuxfoundation.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 16:05:41 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134789
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 16:39:52 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134792
 Content-Type: text/plain; charset="utf-8"
 
-Upgrade to release 6.17.5:
+Convert to use boolean type values.
 
-Bug fixes:
-
-Fixed a regression in v6.17.4 that cause bad code to be generated
-for classes with non-public dtors.
-
-Testing:
-
-- Added the cfg_no_protected_is_private attribute to build test
-  modules with the --no-protected-is-private option.
-- The GitHub Windows CI is disabled because of an unexplained
-  problem with pytest running the whole suite.
-
-This work was sponsored by GOVCERT.LU.
-
-Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
+Signed-off-by: Richard Purdie <richard.purdie@linuxfoundation.org>
 ---
- meta-oe/recipes-devtools/sip/{sip_6.17.4.bb => sip_6.17.5.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-devtools/sip/{sip_6.17.4.bb => sip_6.17.5.bb} (87%)
+ meta-multimedia/recipes-connectivity/rygel/rygel_46.1.bb        | 2 +-
+ .../recipes-multimedia/libopenmpt/libopenmpt_0.8.10.bb          | 2 +-
+ meta-multimedia/recipes-multimedia/pjproject/pjproject_2.18.bb  | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/meta-oe/recipes-devtools/sip/sip_6.17.4.bb b/meta-oe/recipes-devtools/sip/sip_6.17.5.bb
-similarity index 87%
-rename from meta-oe/recipes-devtools/sip/sip_6.17.4.bb
-rename to meta-oe/recipes-devtools/sip/sip_6.17.5.bb
-index f9d459a548..724e5a1977 100644
---- a/meta-oe/recipes-devtools/sip/sip_6.17.4.bb
-+++ b/meta-oe/recipes-devtools/sip/sip_6.17.5.bb
-@@ -10,7 +10,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=236276327275fdb261636fb40b18d88d"
+diff --git a/meta-multimedia/recipes-connectivity/rygel/rygel_46.1.bb b/meta-multimedia/recipes-connectivity/rygel/rygel_46.1.bb
+index 56bf7adae8..d4f1782f21 100644
+--- a/meta-multimedia/recipes-connectivity/rygel/rygel_46.1.bb
++++ b/meta-multimedia/recipes-connectivity/rygel/rygel_46.1.bb
+@@ -63,7 +63,7 @@ FILES:${PN} += "${libdir}/rygel-${LIBV}/engines ${systemd_user_unitdir} ${datadi
+ FILES:${PN}-dbg += "${libdir}/rygel-${LIBV}/engines/.debug ${libdir}/rygel-${LIBV}/plugins/.debug"
  
- inherit pypi python_setuptools_build_meta python3native
+ PACKAGES += "${PN}-meta"
+-ALLOW_EMPTY:${PN}-meta = "1"
++ALLOW_EMPTY:${PN}-meta = True
  
--SRC_URI[sha256sum] = "a184c7d01adc6de0bccb50278b604e1ad45c22a6c0493f2b516d8e847e6732a9"
-+SRC_URI[sha256sum] = "e42d39775fd05784131ddf25d90da4aa327088ee7a202320337926357baa3753"
+ PACKAGES_DYNAMIC = "${PN}-plugin-*"
  
- DEPENDS += "python3-setuptools-scm-native"
+diff --git a/meta-multimedia/recipes-multimedia/libopenmpt/libopenmpt_0.8.10.bb b/meta-multimedia/recipes-multimedia/libopenmpt/libopenmpt_0.8.10.bb
+index 32ef0e7556..416bdb217c 100644
+--- a/meta-multimedia/recipes-multimedia/libopenmpt/libopenmpt_0.8.10.bb
++++ b/meta-multimedia/recipes-multimedia/libopenmpt/libopenmpt_0.8.10.bb
+@@ -73,7 +73,7 @@ FILES:${PN}-openmpt123-doc = "${mandir}/man1/openmpt123*"
+ # Since version 0.3, libopenmpt uses SemVer 2.0.0 versioning.
+ # The SemVer versioning scheme is incompatible with Debian/Ubuntu
+ # package version names.
+-DEBIAN_NOAUTONAME:${PN} = "1"
++DEBIAN_NOAUTONAME:${PN} = True
  
--- 
-2.47.3
-
+ RDEPENDS:${PN}:libc-glibc = " \
+     glibc-gconv \
+diff --git a/meta-multimedia/recipes-multimedia/pjproject/pjproject_2.18.bb b/meta-multimedia/recipes-multimedia/pjproject/pjproject_2.18.bb
+index 9bf4b4f2db..b3b0ffe628 100644
+--- a/meta-multimedia/recipes-multimedia/pjproject/pjproject_2.18.bb
++++ b/meta-multimedia/recipes-multimedia/pjproject/pjproject_2.18.bb
+@@ -118,6 +118,6 @@ RDEPENDS:python3-pjsua2 = "python3-core"
+ # Static libs only: everything lands in ${PN}-dev (headers, libpjproject.pc)
+ # and ${PN}-staticdev (the .a files) by bitbake's own default FILES
+ # patterns - ${PN} itself ships nothing.
+-ALLOW_EMPTY:${PN} = "1"
++ALLOW_EMPTY:${PN} = True
+ 
+ CVE_STATUS[CVE-2026-26967] = "fixed-version: fixed in v2.17"
