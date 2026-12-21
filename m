@@ -1,95 +1,119 @@
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.47389.1797848268909136295
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.47390.1797848271873771248
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 21 Dec 2026 02:17:48 -0800
+ Mon, 21 Dec 2026 02:17:51 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Mo5B0Pgz;
- spf=pass (domain: gmail.com, ip: 209.85.215.176, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cc4be0e5351so1817380a12.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 02:17:48 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Irqh9hc1;
+ spf=pass (domain: gmail.com, ip: 209.85.215.174, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so2319918a12.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 02:17:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797848268; x=1798453068; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797848271; x=1798453071; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RiqoCXWcL8/eLJF5emDXtVQSnpa2cFTUSsxgj0anjjE=;
-        b=Mo5B0PgzLClgJVKcCfAseVjTlwlWXlVbI9SMzwdqyhPXmhkjeVkV/HMUXhJAl+Sfjo
-         eh9h2rbrCYnGJGDdfT1acRwRnm5aVc//xJel/qXoAMls+a7HwzkHjyGmWGsOOszfwZv4
-         yPvr3GMBLaYomE1H/UEbZpoztNKyqrS0oHIz2WpjSfZFOt3mHh8vTyD5dTjGv22zdBwr
-         QjrOKXtf/aMZKYDtnVgfKb7HCykLNJC4/FoRJ3FWSdRWeaKf9TfLzZuymBTRjsgAWDYB
-         jQTp+t1g6hiE3XQKvgJDsQmeQt5Zns0HNfNyfEa4jzs5pQVTtt/oLjivUV3iLG2w6/sl
-         bUtQ==
+        bh=s3wNmVESg1CbvCCle4/NT9JMFg21QSqlDLxLFxMN1ww=;
+        b=Irqh9hc1uOolNaJh8j66t4KatANJ4GHqY1O+QNB2g6fVvINcuQkIlD12aNxW69FuHx
+         oPCoH0//G0ytX8sPd+ZhKw0Go5Sw81XQX+6EyGzvT20VrOB4UKeteayT9vQ0AdNt+c3F
+         13tFTsm+ToySN7lQEozrZflp5iOnqe5+KXSaKE+Jx1s/8Y3zCqy+UChqiPWnJwe7ezro
+         Tv6p86g9/kOkve9NuhBIZtiQblw3xoAqbBgLAeDCsgopvMmXuNKJ6HMMnIGsyQllhi//
+         wCtdYqm9D+Hq7OLdBuGwqG1tEYHggR4Uw/aF2NT65pCBz28wLwYFn0TX6yNSgp/8IhHN
+         KWEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797848268; x=1798453068;
+        d=1e100.net; s=20260707; t=1797848271; x=1798453071;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RiqoCXWcL8/eLJF5emDXtVQSnpa2cFTUSsxgj0anjjE=;
-        b=fM7Wf5le4+ODZCbBjI7PxFTWGgAGB+ePlZNMwyIACNFUEEEnTbAr7FRbROuR0XGtpT
-         F0f9gbILlHt1DzcbOsisHHQgCkeLUPinb8LxuDd89+dEIDBeBkPmovmIdPVgL7qTbTmq
-         wIqMFe77AuU1lWlpkW09dbcmJ50g90JuQrqW5VPPJ9w4yxGdxNp3A1SZiDzelTUMO++p
-         B6H1DSPCEHHbKdnP80UwkzQl70zznPhiJdyKvDLJ+s1c5f3visS4vTSs3xHVou+VQ0P7
-         5zWWd2SHz/L2BTSrSfqR834LYAwf5DciH+ykwEQ/Z+bpdooBtWvDz112bBOVXVkdAUPO
-         WsYg==
-X-Gm-Message-State: AB4q+uElfDVg0Xyfn/SEVPa/zk9tl/kYpnt76QP+nFl5MwrqAFAhZ4EX
-	3j7lEV2x2iZP5uGS2vQJqdd3n/ioBt7U7CozyySrLtUQKfUcsf7fLp/uDSX5ag==
-X-Gm-Gg: AZFdTZfA+ATXLncnvr3CCn+QERis+L7QKxjEQsic/Gu+GZm9HUwc5dAm39qdGJ8c3ZQ
-	/1ryavTnn2fVlvoDQITO4CryXE+I4bemtKzIZCf3Bi91+ojOoS7hYdiFocnxEhaDncHK//N/P0l
-	f+erzX3T8ehaSlyTDigc92xw+ybzM1YdElWUG9QZJErZpFABa1gXvEIFx0q/PAMB80x2n86Uksp
-	MafvZF59a0Omldpsp92dP9OAxc9h+oNafntJdV4euzrfEJxGT3VWWMex6i9T7Bm+QcBzNJiuR2c
-	ucs6qaxG8fGg3jmibpvSKE6NYNt/Zvnf7OnubsqdY0kCRY7E5bXJP2Hc7VwEBhNRp6d1eXZyXE6
-	/Loog/ylG0ZYeMMZ5RznPyWpFGdB/gk/2KvnEZBGnAITsRu4bXHIvv7984BdWpTXtlbdtYvowzz
-	a5pmr0DfVEA4H2qff1NLND3nd1rke1FBR3uwaflxr9t8QJ5yilmj+MxZo3XSI/ZPUWOzNe5nKz+
-	+XuovPIZTzMFi1qwXvOuXtjivZstQy9gEKiDh4gGLRyxRfb063r3/GTO7JimK+qaKb0bk51RUTi
-	gNgjILAXQstIsWmNyZwJ0VBmXlU6wYmMsf7Qd4sr7E/8jF/DEV10a3jLETGsQxm9Zp/CsnISFef
-	wXk5aya6SN8Ln0hG/ktoiAjkjz0zzdMtkhosgID9q0yDfPIg=
-X-Received: by 2002:a05:6a20:3ca3:b0:3e2:3392:53f1 with SMTP id adf61e73a8af0-42cb3a938b2mr5861586637.5.1797848268154;
-        Mon, 21 Dec 2026 02:17:48 -0800 (PST)
+        bh=s3wNmVESg1CbvCCle4/NT9JMFg21QSqlDLxLFxMN1ww=;
+        b=BSjsLPJFYqKSthIFzEeUe9+sxbcOGKQVxSD8y2J4hgl9tFRXXS/dlJyav9ZF6Zq1i8
+         W3S5+KHhPBMrVwk9TrOi+hZejDmyMTu3DDga49l6ZtDbBcNi9Ho1BQ7JY8d46Zn1JNEG
+         bB/hQT29wG9jsFbMF4RVullphTELT4HM8SU6btaWcuZdW1sM6lWh+yp6i/uINzqVjGrh
+         bRxNinEHBy3217BtJQKecPkbATYozr5++eFdUh8VDEfubsEs9mhLLwu65jhBn78ICQ1D
+         VL7iVnxGu5ZuMDuxlUHWHVUsxH8tR7NjpGuOTtiAwJ7jFN7zjDp74gR6j7naNiXnXcwU
+         Gk3g==
+X-Gm-Message-State: AB4q+uHWp/drtUiBgAXgCfYdaoHwJIfyygAlntVdU3yQHf6bje24DWal
+	o+UdV/Ivu9MXQUdxaTicqJJQBoEdKjLxQip7fCDSpx9PpPeVS+waxEVcVvalJw==
+X-Gm-Gg: AZFdTZdi+cAb4CiBFOSfa34MQCL8amLP62tmSTXtfzJgZUZBUrTwzFu7Uuhg3cR3fGv
+	Qum91+TPHLxMgbyi8D6hOkcjRHdoY9bvvZNXuWyiK/4lVFm7Ej0Xp9mJ0GRHtzqzOEWhMAb4OkS
+	D7EzCsFImNz3DBu9d0RZE81n4TLWm1tii97rzEvxhBjWaCpFBhSfxu/7Dama1K/wpNTs94QZSyC
+	zj/8l3e/lh12NxzcccuM/L9wX5RkFqKA+Xxltedj4VBE+fg+LxZtFp501v4Ob2DUe6Pzd6Rw8HK
+	vTaIlYvXAte2pwgzBKkGhOlWyY25txPl66fyMvUYfFbjwwxmISu8e0DD3UB4mw7V1PEtQBMlJ2/
+	wLkvPbKpFHopuYLjiz6Bn+HP8s3CKNe++JX64eQBY54vcMZekeCG9LT2lHESlRShD0PHiyfuhbb
+	QING/NoEbQcXeRfaqhnyaZ/5PfHeXdgsSoiPy1LogXAYjin1DpH7XWf5QIffBX25bEDV4Af3sGw
+	PO+T0sLyDXygC3/2CFRiz+2+Mz1NN10Y02gxrxw+xPmSN9GgqEGIy2vmVvdSVTgLPph+OWSJRTM
+	oyq1AOkO2jG7De2F2xcwzVYx5sbJpOxNwEtY0vRc6bffk/yt4Z4qkpZ4JOam+IWyh1v2jJOwUgB
+	ZLswkH1neUTSmpml5nzSHXNaD6q02fJJL2xs0QrofSZI7HEyhFoeXtsCGDMbJm56+aw==
+X-Received: by 2002:a05:6a20:3d0b:b0:41d:6ff5:ce41 with SMTP id adf61e73a8af0-42cb787ca8fmr5616958637.82.1797848271110;
+        Mon, 21 Dec 2026 02:17:51 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.217.17])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143acbsm5374566a12.11.2026.12.21.02.17.46
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143acbsm5374566a12.11.2026.12.21.02.17.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 02:17:47 -0800 (PST)
+        Mon, 21 Dec 2026 02:17:50 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-oe][blacksail][PATCH 2/25] valkey: upgrade 9.1.4 -> 9.1.5
-Date: Mon, 21 Dec 2026 23:17:12 +1300
-Message-ID: <20261221101736.2032361-2-ankur.tyagi85@gmail.com>
+Cc: Peter Marko <peter.marko@siemens.com>,
+	Khem Raj <khem.raj@oss.qualcomm.com>,
+	Ankur Tyagi <ankur.tyagi85@gmail.com>
+Subject: [oe][meta-webserver][blacksail][PATCH 3/25] nginx: upgrade 1.30.8 -> 1.30.9
+Date: Mon, 21 Dec 2026 23:17:13 +1300
+Message-ID: <20261221101736.2032361-3-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221101736.2032361-1-ankur.tyagi85@gmail.com>
 References: <20261221101736.2032361-1-ankur.tyagi85@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 10:17:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134733
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 10:17:57 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134734
 Content-Type: text/plain; charset="utf-8"
 
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+From: Peter Marko <peter.marko@siemens.com>
 
-Changelog:
-https://github.com/valkey-io/valkey/releases/tag/9.1.5
+2026-12-09 nginx-1.30.9 stable and nginx-1.31.11 mainline versions have
+           been released, with vulnerability fixes for use-after-free
+           when discarding request body (CVE-2026-137663), segmentation
+           fault in TLS 1.3 keepalive connections (CVE-2026-141128),
+           buffer overflow when using underscores_in_headers
+           (CVE-2026-141132), memory disclosure via $document_root
+           (CVE-2026-141133), use-after-free in HTTP/3 with OCSP
+           (CVE-2026-141135), and buffer overflow in the
+           ngx_http_mp4_module (CVE-2026-141138).
 
+Also add CVE_STATUS for fixed CVE, similar as for all other recent CVEs.
+
+Signed-off-by: Peter Marko <peter.marko@siemens.com>
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+(cherry picked from commit ba71952e8ed82bd0b2b4531f1ac8706b98c9f1f3)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../valkey/{valkey_9.1.4.bb => valkey_9.1.5.bb}                 | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-extended/valkey/{valkey_9.1.4.bb => valkey_9.1.5.bb} (98%)
+ .../nginx/{nginx_1.30.8.bb => nginx_1.30.9.bb}            | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+ rename meta-webserver/recipes-httpd/nginx/{nginx_1.30.8.bb => nginx_1.30.9.bb} (68%)
 
-diff --git a/meta-oe/recipes-extended/valkey/valkey_9.1.4.bb b/meta-oe/recipes-extended/valkey/valkey_9.1.5.bb
-similarity index 98%
-rename from meta-oe/recipes-extended/valkey/valkey_9.1.4.bb
-rename to meta-oe/recipes-extended/valkey/valkey_9.1.5.bb
-index bca742b64a..22cc5a3b45 100644
---- a/meta-oe/recipes-extended/valkey/valkey_9.1.4.bb
-+++ b/meta-oe/recipes-extended/valkey/valkey_9.1.5.bb
-@@ -15,7 +15,7 @@ SRC_URI = "git://github.com/valkey-io/valkey.git;branch=${@oe.utils.trim_version
-            file://0001-src-Do-not-reset-FINAL_LIBS.patch \
-            file://GNU_SOURCE-7.patch \
-            "
--SRCREV = "8efb5bb3dd3b69f707777352a105bbea911affd3"
-+SRCREV = "0c5bff54799b795a4c8c960a93a54febaa907ed2"
+diff --git a/meta-webserver/recipes-httpd/nginx/nginx_1.30.8.bb b/meta-webserver/recipes-httpd/nginx/nginx_1.30.9.bb
+similarity index 68%
+rename from meta-webserver/recipes-httpd/nginx/nginx_1.30.8.bb
+rename to meta-webserver/recipes-httpd/nginx/nginx_1.30.9.bb
+index ef737edcf9..07f90f59fb 100644
+--- a/meta-webserver/recipes-httpd/nginx/nginx_1.30.8.bb
++++ b/meta-webserver/recipes-httpd/nginx/nginx_1.30.9.bb
+@@ -2,7 +2,7 @@ require nginx.inc
  
- RPROVIDES:${PN} = "virtual-redis"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=79da1c70d587d3a199af9255ad393f99"
  
+-SRC_URI[sha256sum] = "f867314ada32e717b949930859656c48a72dc6657aec598db58af2f98a40e1c1"
++SRC_URI[sha256sum] = "ac9d2bdee6da1f98e12eedf25775048dab2ca2253a4979f54f0402eaaf414039"
+ 
+ inherit upstream-version-is-even
+ 
+@@ -21,3 +21,9 @@ CVE_STATUS[CVE-2026-123634] = "fixed-version: Fixed since 1.30.7"
+ CVE_STATUS[CVE-2026-123640] = "fixed-version: Fixed since 1.30.7"
+ CVE_STATUS[CVE-2026-125283] = "fixed-version: Fixed since 1.30.7"
+ CVE_STATUS[CVE-2026-132779] = "fixed-version: Fixed since 1.30.8"
++CVE_STATUS[CVE-2026-137663] = "fixed-version: Fixed since 1.30.9"
++CVE_STATUS[CVE-2026-141128] = "fixed-version: Fixed since 1.30.9"
++CVE_STATUS[CVE-2026-141132] = "fixed-version: Fixed since 1.30.9"
++CVE_STATUS[CVE-2026-141133] = "fixed-version: Fixed since 1.30.9"
++CVE_STATUS[CVE-2026-141135] = "fixed-version: Fixed since 1.30.9"
++CVE_STATUS[CVE-2026-141138] = "fixed-version: Fixed since 1.30.9"
