@@ -1,156 +1,143 @@
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.53141.1797869139549662878
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.53135.1797869135676086560
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 21 Dec 2026 08:05:39 -0800
+ Mon, 21 Dec 2026 08:05:36 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=bUEQZv8w;
- spf=pass (domain: konsulko.com, ip: 209.85.128.52, mailfrom: leon.anavi@konsulko.com)
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso41702975e9.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 08:05:39 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=oIc2oXs2;
+ spf=pass (domain: konsulko.com, ip: 209.85.128.50, mailfrom: leon.anavi@konsulko.com)
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd81927addso34024705e9.2
+        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 08:05:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=konsulko.com; s=google; t=1797869138; x=1798473938; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IWFm9HWGSGtq6k00Y8DB/nfdpW0heHu+vg9LIHtkI4s=;
-        b=bUEQZv8wnUIb1ccw5TZ1nOqwcZ+vKosT0/Lv17XKYG4R7cDdzvpakrm6uKatYcs3ev
-         wI675/RRilWqaL65a1M9hwWQOazbrSAK359Y80ewgSpLSAPB+Q/Rg0+IojMLY1lPM8U4
-         fj8XE8jkRL+CkHoT3ukyiehjDmHiisn4rUeUU=
+        d=konsulko.com; s=google; t=1797869134; x=1798473934; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dZP5kLcbVVacbJZpsfdAAEonLJ+hLJqR+6yBLNVnwI0=;
+        b=oIc2oXs2EPK2yioq3I6ZqC0Nz0aw4Ce7Mmn1LC75uiZEkndu05j6HH8858Pd3lCpXY
+         /od/RZaoz/7lcbg9V2ef30xLhOm9A5EPyw6nJMRtKSNIdmZCCY1wh6N74iZf3O0y8kwv
+         JwwOO2bExqP3F63QmwyZUgrqNzrxus2lkD768=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797869138; x=1798473938;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IWFm9HWGSGtq6k00Y8DB/nfdpW0heHu+vg9LIHtkI4s=;
-        b=KhaZoJiUU7uHe8L9N/+rK2kphp8ghSXQ3xh0L3+Nromy9YGjuhkBgSOXPFXzw35ebj
-         M46GCOEZV6v3jX786i/up6KFjy2nh5RPaEWU1SkTn+bDAUWttrWwPHWbb2K9xOJzvWU7
-         KkxVgZqstFUrHkz5Px5Ms36ed0MybSwbqqX73Jvhl4+OIqWQsL7XMfOgSA7vY0gzZjcm
-         h++NA7iW2XCk8smNavuwoWCmRfjZu2pCa9qN/Y56ciYsZssSS1ovcpS8Qu1GqeFIHFU+
-         8jo6eQk50lGMGaRRRt1CgUnQdPGJZkZxqBirP9v6VrB3MG5LmLA8L6paeVTPLifxFgC7
-         JOCg==
-X-Gm-Message-State: AB4q+uG7+/R3hxPeI+lOEGOBRfhgf0qDjfM+R4BOpBU6qAtTCHjlpzYx
-	WmVUcOWdb/JWvUWyo6VSk1GiRGO521cqprNShCDTpsRCINwzQpiRvEWJSozY3YWnZCpB4/l744J
-	pOs2V1Gg=
-X-Gm-Gg: AZFdTZcaNP+39FRro/4oNjCTefyE9C4VkvAT/p+qzPGxq8WC0ypWkqKJDcuSxj++knL
-	MOezpTlIo/69xQ/C46ZlQ7aBHkpH2x6q9N3e5qGIpZALDPryvm2GioaTr79zoRkQy3Y/PjEot8T
-	2HJfSWfpHjbmz0dGtf7iXgMwVWNw09FYfSENimsJwrA9av/gNUd5htj0t0ARkarDIDnYSxqXYiK
-	gWFJl95wuIgVJUPaCVrFP1E1/514QPRTV/H4z2TgTTqYwm/A8vIcjQidxtxLvMhtZQ+eys0jLft
-	A/OoZCqzLZbjiaUisyexjDq9cJO5gk8JwvRVOukTlkeibn/WtJjBcG3cY+fqxO6YfPZ0oT3VUyl
-	zD1uFs29llIfjLUTdYEf27breSOpWmxrpDfA+SPariRTD/y+CI1z0HQDNIdT87OhoZq2VCAexl7
-	sFeWPNyl7+WrKHCYNertnyJGUl9PX2MJItonxnxlmK4X7FIXqZtMjLcTOB5p958cKueVbGptX6d
-	SxTB5LkXj1XOls4q86hHhh4L7lsx27qNI7yJ9CRDKonX5sHkbV9r7rWrEPr01Po01eYAylasF7Q
-	qoOpOEHbxDZDFm0PAe3XSdsgoiDLn6lvK5ZGONMdA1f2AzPQdIQXCNogF+bH+bBVfIKWYu7nL99
-	JU0a7oglrrEaMd7tyHEMYKpPPNM9bHS7dxlLcApbQOpPFAPcKeZlBRIc8OFXRFJzVwn3PPPcsw+
-	wHKtx9hCvBjmClLzdkUq2U
-X-Received: by 2002:a05:600c:1d02:b0:4bd:81fa:b086 with SMTP id 5b1f17b1804b1-4bdb2581313mr121546615e9.20.1797869137453;
-        Mon, 21 Dec 2026 08:05:37 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797869134; x=1798473934;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dZP5kLcbVVacbJZpsfdAAEonLJ+hLJqR+6yBLNVnwI0=;
+        b=FZhBdccQ63uvhHnLd4+EHad6F7zDv1+1TCj4V/aU7YNMg7ilgdtj+0yZXTG5rktCme
+         oLALeZ+li6gZ6NiF48OV+d5hegpc1PD1kHNjOJouC2VyyBKVpkRi8T1q4TnjkWc58UwN
+         zkk9ndOSaTpD5cLIBqzEOHSeTUzZPPO4NQ71DaNwkT3FJ6Ci2cpsbj13CLYZ/vT4aVHa
+         fkc8o74wB1EiCG8O3yGHfODZA+5whuz89rBNE5Ux9+dfc3Z4TirIzO8lks+U/jYxHRub
+         XJ7q0W9c8TCmhUcbNiW27Tz58pvFJjcEFBwNfUZgOg6/QbB/G9UNbypJX8T32sRaKoUU
+         Fcxg==
+X-Gm-Message-State: AB4q+uGjCNWxMv6bHIqmbwDfWnYpCWY9jHwgBJXP6hj3B2pQxfZdgT5a
+	yWHUjpRogbir+UAID5AZrssGMjA2LnP8Yry7jfqkP18vwMT7gngMD0E/Ucl40Dz+EJdNdbBllbn
+	k5jJK2e0=
+X-Gm-Gg: AZFdTZcRMy/9LYKUbZEZdIWdqKojDaR6V1m9d35QVtmz8Wg5tiZbUTLpwnpsdRa3lbx
+	yGIPFfCw/wP/9tvnqp2f8SrzcBuP5hyZhqp7GaP6d8aTeH6OTFFjV2hm8OCRZmSqi5pLTwNDG/Q
+	Nj9w+aJ/tVg+FcItVUm+ykScRcLnCIE9oRExpRAEeWydYZwfk699knBPDNIX+kkMeVMB12Z6mvV
+	sDqyIoF1pZT0nCiBDYGGgfjShbwvcdDTPPTruO47TanS8s0Q5waVsirI+2nPCD7gwISWWxK9HcT
+	5bKWjkTr1fUNT0Nx78K7FRS5wXzt7TyqVdJ/1/PnvUCeYUjLbF6lRdrOKa8L17MjuMMRp3H5qY2
+	i/R/PTolWZAjhQbOeIkEwsbbz4H6+1TNlma2DPNd7g9zK80ug9R4xO75EXyIW7NsmGdltBtwQYO
+	zhQFRiHehpdYijhPmf4oeugtzWIjP3r/Vf3jRZNvCDdwqOF7rDDu1AY23q1cq2RWfPf+W4QVhdK
+	toocPH8V3MawKl0Uhy12wHxtgHem8uomj6Y0qYW8U96hVOsr0RCzUTi/URQyowosqTn++E/dNyA
+	FhXiOi8fyM0H2e3ly5qamz3912QaTgfRZ3ccX9WGrvIQVjh7WDtm38aJA6RQdJCIr0rlldZu1e8
+	A512WQZCxsyM8SIwLS0jdqfPV+XBcjm7neU0XI8U+mTC5NX6oO8jT15tE/ZBfBAs0NCA9FH4oqN
+	A=
+X-Received: by 2002:a05:600c:5395:b0:4bd:b7cf:b1cb with SMTP id 5b1f17b1804b1-4bdb7cfb252mr92667705e9.20.1797869134127;
+        Mon, 21 Dec 2026 08:05:34 -0800 (PST)
 Return-Path: <leon.anavi@konsulko.com>
 Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm206619275e9.3.2026.12.21.08.05.36
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm206619275e9.3.2026.12.21.08.05.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:05:37 -0800 (PST)
+        Mon, 21 Dec 2026 08:05:33 -0800 (PST)
 From: Leon Anavi <leon.anavi@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Leon Anavi <leon.anavi@konsulko.com>
-Subject: [meta-oe][PATCH 5/6] python3-apscheduler: Upgrade 3.11.3 -> 3.11.4
-Date: Mon, 21 Dec 2026 18:05:30 +0200
-Message-ID: <20261221160531.164329-5-leon.anavi@konsulko.com>
+Subject: [meta-oe][PATCH 1/6] asio: Upgrade 1.38.2 -> 1.40.0
+Date: Mon, 21 Dec 2026 18:05:26 +0200
+Message-ID: <20261221160531.164329-1-leon.anavi@konsulko.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261221160531.164329-1-leon.anavi@konsulko.com>
-References: <20261221160531.164329-1-leon.anavi@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 16:05:41 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134788
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134784
 Content-Type: text/plain; charset="utf-8"
 
-Upgrade to release 3.11.4:
+Upgrade to release 1.40.0:
 
-- Included job IDs in scheduler and executor log messages so
-  adding, running, and removing jobs with the same name can be
-  tracked
-- Fixed AsyncIOScheduler permanently stopping the processing of
-  jobs if _process_jobs() raised an exception, as the wakeup timer
-  was then never rearmed
-- Fixed compatibility with pytz 2026.4
-- Fixed CalendarIntervalTrigger skipping valid dates after a
-  forward DST shift that crosses midnight (backported from \#1138,)
-- Fixed ZooKeeperJobStore returning jobs with identical next run
-  times in a nondeterministic order when they were created within
-  the same millisecond
-- Fixed IntervalTrigger returning a first fire time before
-  start_date or now when they fall in different occurrences of a
-  repeated DST hour
-- Fixed CronTrigger returning the same instant twice when the
-  previous fire time was a wall time inside a DST gap that equals
-  the first wall time after it, as with a 30-minute shift
-  (America/Caracas in 2016, Australia/Lord_Howe)
-- Fixed trigger jitter being applied as wall-clock time instead of
-  elapsed time, which could move fire times backwards during a DST
-  fall-back transition (making CronTrigger jobs loop indefinitely)
-  or onto non-existent times during a spring-forward transition
-- Fixed CronTrigger comparing end_date by wall time during a
-  repeated DST hour, which could return expired fire times, reject
-  eligible ones or unnecessarily cap jitter
-- Fixed CronTrigger skipping a fire time when moving to the next
-  day, month or year crossed a forward DST shift (for example, a
-  daily job at midnight skipping the day after the shift)
-- Fixed CronTrigger skipping a day when it arrived at a wall time
-  inside a DST gap by incrementing a field (as with midnight
-  shifts, like in Africa/Cairo), and returning non-existent wall
-  times when a field was set to such a time
-- Fixed AndTrigger and OrTrigger comparing fire times by wall time
-  during a repeated DST hour, which could make OrTrigger skip a
-  fire time and AndTrigger hang or return a time an hour too early
-- Fixed CalendarIntervalTrigger returning past fire times when no
-  previous fire time was given, using the wrong date when the
-  previous fire time was in a different time zone or had been moved
-  past midnight by jitter, and defaulting start_date to the current
-  date in the local time zone instead of the trigger's time zone
-- Fixed IntervalTrigger accepting a negative interval, which
-  produced fire times in the past and stopped the scheduler from
-  running any jobs; a negative interval now raises ValueError
-- Fixed IntervalTrigger calculating the default first fire time in
-  wall-clock time instead of elapsed time across daylight saving
-  transitions
-- Fixed IntervalTrigger sometimes skipping a fire time when the
-  first check landed exactly on a fractional interval boundary
-- Fixed date strings with fewer than six fractional digits being
-  parsed as a count of microseconds instead of a fraction of a
-  second (for example, .5 was parsed as 5 microseconds instead of
-  half a second)
-- Fixed the scheduler computing its next wakeup time with wall
-  clock arithmetic and comparisons during a repeated DST hour,
-  which could make it retry a failing job store without any delay
-  (or an hour too late), or wake up too late when several in-memory
-  job stores had jobs scheduled within the repeated hour
-- Fixed AsyncIOScheduler, TornadoScheduler and TwistedScheduler
-  running due jobs and trying to rearm the wakeup timer when a
-  wakeup was queued behind shutdown()
+- Fixed a hang, when using epoll, in subsequent operations on a
+  stream socket after a send or receive fails or reaches end of
+file.
+- Fixed a co_composed memory leak that occurs when the coroutine
+  body throws an exception before its first suspension point. This
+leak was seen with gcc 14 and later.
+- Fixed execution_context construction to destroy any services that
+  have already been created when a service_maker throws an
+exception.
+- Fixed a data race in the channel try_send_n functions when
+  delivering to a waiting receiver.
+- Fixed try_send_n compilation for channels with a void(error_code)
+  signature.
+- Fixed compilation with gcc when using libc++, such as on QNX, by
+  checking for <experimental/string_view> before using it.
+- Fixed io_uring file operations hanging when more completions are
+  ready at once than are reaped in a single batch. This affected
+programs that use io_uring only for files (i.e.
+BOOST_ASIO_HAS_IO_URING without
+BOOST_ASIO_HAS_IO_URING_AS_DEFAULT).
+- Fixed io_uring file operations hanging when the "reactor" /
+  "io_uring_ring_count" configuration parameter is greater than 1
+and the operation is started on a ring other than the first.
+- Added tutorial steps that introduce completion tokens and
+  coroutines.
+- Added an example showing a service that owns a private thread
+  pool.
 
 Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
 ---
- ...hon3-apscheduler_3.11.3.bb => python3-apscheduler_3.11.4.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-devtools/python/{python3-apscheduler_3.11.3.bb => python3-apscheduler_3.11.4.bb} (83%)
+ .../asio/0001-tests-Remove-blocking_adaptation.cpp.patch    | 6 +++---
+ .../recipes-support/asio/{asio_1.38.2.bb => asio_1.40.0.bb} | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+ rename meta-oe/recipes-support/asio/{asio_1.38.2.bb => asio_1.40.0.bb} (94%)
 
-diff --git a/meta-oe/recipes-devtools/python/python3-apscheduler_3.11.3.bb b/meta-oe/recipes-devtools/python/python3-apscheduler_3.11.4.bb
-similarity index 83%
-rename from meta-oe/recipes-devtools/python/python3-apscheduler_3.11.3.bb
-rename to meta-oe/recipes-devtools/python/python3-apscheduler_3.11.4.bb
-index 9facd84b6a..356f15eeeb 100644
---- a/meta-oe/recipes-devtools/python/python3-apscheduler_3.11.3.bb
-+++ b/meta-oe/recipes-devtools/python/python3-apscheduler_3.11.4.bb
-@@ -4,7 +4,7 @@ HOMEPAGE = "https://github.com/agronholm/apscheduler"
- LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=f0e423eea5c91e7aa21bdb70184b3e53"
+diff --git a/meta-oe/recipes-support/asio/asio/0001-tests-Remove-blocking_adaptation.cpp.patch b/meta-oe/recipes-support/asio/asio/0001-tests-Remove-blocking_adaptation.cpp.patch
+index b1e91d9981..bedeadd42e 100644
+--- a/meta-oe/recipes-support/asio/asio/0001-tests-Remove-blocking_adaptation.cpp.patch
++++ b/meta-oe/recipes-support/asio/asio/0001-tests-Remove-blocking_adaptation.cpp.patch
+@@ -1,4 +1,4 @@
+-From 125f69ba681677d50061dcb2554dcb2970d9165d Mon Sep 17 00:00:00 2001
++From 42a82c2a3edb3030125ca6113128be1f8dd4ab9b Mon Sep 17 00:00:00 2001
+ From: Mingli Yu <mingli.yu@windriver.com>
+ Date: Thu, 10 Oct 2024 13:58:38 +0800
+ Subject: [PATCH] tests: Remove blocking_adaptation.cpp
+@@ -21,10 +21,10 @@ Signed-off-by: Mingli Yu <mingli.yu@windriver.com>
+  1 file changed, 1 deletion(-)
  
--SRC_URI[sha256sum] = "cd2fcc9330039a81a5893472ad49facf23a6d5604cbe1d918c835c6de7834d5a"
-+SRC_URI[sha256sum] = "057fc1520780346156f980dfb74e67ac37a447f09ae0502d0acf814b2d157ed8"
+ diff --git a/src/tests/Makefile.am b/src/tests/Makefile.am
+-index 32b67f2..e972c7f 100644
++index 9c3ec70..9db9ef7 100644
+ --- a/src/tests/Makefile.am
+ +++ b/src/tests/Makefile.am
+-@@ -74,7 +74,6 @@ check_PROGRAMS = \
++@@ -75,7 +75,6 @@ check_PROGRAMS = \
+  	unit/error \
+  	unit/execution/any_executor \
+  	unit/execution/blocking \
+diff --git a/meta-oe/recipes-support/asio/asio_1.38.2.bb b/meta-oe/recipes-support/asio/asio_1.40.0.bb
+similarity index 94%
+rename from meta-oe/recipes-support/asio/asio_1.38.2.bb
+rename to meta-oe/recipes-support/asio/asio_1.40.0.bb
+index ef2341a67a..67a8cf4cfd 100644
+--- a/meta-oe/recipes-support/asio/asio_1.38.2.bb
++++ b/meta-oe/recipes-support/asio/asio_1.40.0.bb
+@@ -19,7 +19,7 @@ ALLOW_EMPTY:${PN} = "1"
  
- PYPI_PACKAGE_SDIST = "apscheduler"
+ LIC_FILES_CHKSUM = "file://COPYING;md5=068306999fcd4c4f2ba32622dae406ac"
  
+-SRC_URI[sha256sum] = "c04e0e66ac29741faad763a56f3c50196421d4b968009fc237c53314769bf8ad"
++SRC_URI[sha256sum] = "e5a837381f48370cff194b926589da81582091f22676bf6f5f7c27ffd66abdfe"
+ 
+ # Releases live in per-version directories named "<pver> (Stable)" / "<pver> (Development)",
+ # so match only the stable ones.
 -- 
 2.47.3
 
