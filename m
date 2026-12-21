@@ -1,60 +1,60 @@
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.53138.1797869137468898474
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.53140.1797869138322176152
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 21 Dec 2026 08:05:37 -0800
+ Mon, 21 Dec 2026 08:05:38 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@konsulko.com header.s=google header.b=gOYE0PCl;
- spf=pass (domain: konsulko.com, ip: 209.85.128.53, mailfrom: leon.anavi@konsulko.com)
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so31519675e9.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 08:05:37 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=eBkciFj1;
+ spf=pass (domain: konsulko.com, ip: 209.85.128.48, mailfrom: leon.anavi@konsulko.com)
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bdb7bf1054so10983995e9.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 08:05:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=konsulko.com; s=google; t=1797869136; x=1798473936; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j3kDID7us3UB9tlH8EtasTbDq+ZAjVGOQtjsmvimVxA=;
-        b=gOYE0PClkAfJRatVIoF/KCvSy+CQkVYCI/rjWXz9hQihhcLum05vISOo+v5aXr2Lb2
-         vhhi8MOqTw2a4/b0V2Ge4Ghu/je7OyfrMoSAUHjfGxCz71FfSVKhRpbk5C9/NEdj0R48
-         LQF72VohQMlFVQVsq9JNgBR9EZPO+ehb+k7Io=
+        bh=dhujy6P5wFskN5INQ5s+2WV814TL20c+0TqxZ7a9XN4=;
+        b=eBkciFj1OGBvCOELbTAJDjJX7t/86oAjID7ieNuMUzHhBI2y3OAeOWKQKgfXOP4tAi
+         WRPQzHeaLjQFgNZDSqCTs8LRE/dZtH4L78/gKLNjPj1tEkvqk2iDCiJ4OqhkzZbdTO2q
+         9+ndFDpR2hdCWxXCzJn5Jhz/o5m+wkCdWcYsc=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797869136; x=1798473936;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j3kDID7us3UB9tlH8EtasTbDq+ZAjVGOQtjsmvimVxA=;
-        b=haRfY6AZWpdoS8Ygg97vHkKqsLjnaxyi106M6SSEMvQK7bt2K1j162d5q+YR6LfLet
-         9Ys2dlc/qLLZd8XeIuPuwh4YoTv8Q1cMRNaxlI6uo9M/dElZEg8dzsyZ4o4WGTqlLabR
-         f4ZJa+rKZBnlKAX36LzQQoVVB2rpaslaJ6kRRm1b3cbZsyZDS1zM6Vhd4OudV+s9P/PU
-         5ouHuwVxuiVxmqdUnkTAGkg0O5a0ucRILVzRqYouPGijAGJthd5CbCNCWqqrTcaOXbf/
-         uTewjbgw2U2Nutdp7uiZyHqWU1I/4Lpt+faL6btetefXwqbEBTk3QGvsHOShYRep8FP5
-         llkQ==
-X-Gm-Message-State: AB4q+uGmCUJSeeDVAlioAlUXSckv93KbyVTM2xiukjMh6huYqByXKcbH
-	n6ZG/4DJg5knfFo+4umjGNXpvSwANYfll2TX+VkzOIP36Rkk8RSG4TwZN91vcATV6eKNntZROcp
-	f4mZWJCU=
-X-Gm-Gg: AZFdTZf/ic+kZSsoOQs6eQTRxe7ZkwOies5xzweDsELnu+HiKmW2jHOQF4iAtdG4BAJ
-	m/Q4JLXBvnXknjGfErxozttdJemzvQ+Bw0E3of8W4T0ScRqPy41twTr5nne/PHyDWQ21z3633u9
-	xpAfA8WEfUs455HfMLGXKPmrDz1n5/aMu9k0OiCF5RvI2t9SK8tsreGS/CrRkKAEQS4ufNKiBLK
-	M61nosPQbRd0KO0NhIXkXQKSqApzIfQ0bPZLsLjx5rFPGin1tbsGby5wFubVKvZ13HCAGGyxtnI
-	CHk2WDGQpBKeO+zTYs52Ge2BJedftLxfUpUAW1yDpxPjGYR+wLaGn6wZcibJ0wcyujCEbRXac9F
-	6lQP6hNTJRaaBeLoZPsJEoz0FoX+9yUOMCCPWox7e2PJcE9ijVjC9vfHjaD/nSxXg8pg5rLFB81
-	YLUs15gUQoIcD1/NkD76zNZ6l9Kg2hRxDi2uVJnUQz+7VVAJsxNpFPqYwjs7wvuoIeflOX0WC+w
-	6Ne/wq7rZjQ05prOhY23wFpiQ1cAaZSE3YM7+3pTMW+BXH5LdsLMkmPxdPXsN125AGhs1Snrw/U
-	nMHr4eFWpyFoQRt2cYyZ1twZ76uBePlE21jaEs0MAQOkNttdbPqveOiLrUkky72kFCgnpTo+MSv
-	DQPUJm2hE5idklciVzn4iUUhxPj3ZZ3Yy9pQf9SOcMr/2n8ZmR6N/vWggAgusAjReFhVB+F+HhS
-	bO2ICQW/ePJi/hgjiUghWs
-X-Received: by 2002:a05:600c:8597:b0:4bc:3a74:5cda with SMTP id 5b1f17b1804b1-4bdb253364dmr98968545e9.10.1797869135835;
-        Mon, 21 Dec 2026 08:05:35 -0800 (PST)
+        bh=dhujy6P5wFskN5INQ5s+2WV814TL20c+0TqxZ7a9XN4=;
+        b=ZghJdJD3rjG4xktaZv2TnuIUPXW232UzBCHFK9FAVXrRrofVv69o0/QHB0kZu3BW6A
+         3XnvqMHmUGgEmQc6pr/UQMChjdBMjKCkrV6Eu1Lhq6mXieqrquAw3KJPKrZv+o0zQuLH
+         9hEpRRvolw52+ObE07KCDBMP4X2psv0LcneF884dE70ghABOGpzpz8hvExpVfuU1KthN
+         6hvv3p9mgPKvpY5Wpl0v6nFzlQfmPtvOWq3Gb04/KiZI0Wv4gFuHY/QTrhy9ZfubCmxu
+         YjSNH13NhKxgnpjkwPRyWMD38GD9HAIxCwRN4MixGPwcA1xzTNxseblYjQd+2bjBC2LN
+         j/dg==
+X-Gm-Message-State: AB4q+uHagDzfSkUvflpXoBerhPOD81US+1zy0sg8KT0Y1Bkbc5xQfPJA
+	OyLY4MkRrYLU5CFdabi1vJo2j69dxq9C5v/28NZhzcLfoeSoy67dKG3iruNXeG7ufWamUyyvwHM
+	z8n868To=
+X-Gm-Gg: AZFdTZfHIGvMXFvjdJ7Ogt+qdT07ufd1buuShPLMNJyZ72YdkUdenRIXQpYRgIB5crS
+	CxcZmVGyKwmKhK4O7ZOOA0fc14Rpte1PhZS345YqI6WIeK0mW65Z0FDHazHdRllbUVRBQZnwiys
+	WhQBeoRpgQL7Yu7PLprlKzuRtK0IFhSOAZLjYd2w6Z5C3yb0Gvv+TD8dJUwe6HHkLu6jz12h9va
+	L3hfdGCHAeVYZObnD+QTwK7/CwwgFggptsfA8CLPO8WqKx0dwAT/K7yxmHrjVKcuMfLmxSXjPiM
+	oGtHRZHPswnwxRYsQYaHfrepQ3FDVrfq+WHJqDMhP85Huxa6LxnZb474Icky6BzM7VTZXejiOLb
+	gaQ8clUdext+CGUjQym1i/QcRkjRhI/skydWc8nPbpUq2Dip05gLlACzvLk4xw1cX4ihl1sKhm5
+	QdDyW6zFMCD8laUovEFI6mKfRR8aHgN+zE72l+YMtZG4Anx3oZ2aCc2QpPq1H+syw2vnWOkF1Md
+	wgioLoqrbEvA37CT+FmMIlk97VM6ganWFwcK4OTUu/CqyO8BSDRXq8fP5JfiLfv3P8MieJdwhEx
+	dNh5Mcnp5B8+ld9ndre0rZXoflE5mShkxh3MwpLJ+xPrKbYDXi/tITRwbnSXBQH8EY2W2Hso9h1
+	mKv4Jg91jYikhjMfl3BS4PjHQUH/+u3y2bqA5lchWet9RTe/kYsfBYnCCHK4/fEc4FfXht05el0
+	0=
+X-Received: by 2002:a05:600c:4689:b0:4bd:97e8:ff39 with SMTP id 5b1f17b1804b1-4bdb256f886mr134202785e9.27.1797869136624;
+        Mon, 21 Dec 2026 08:05:36 -0800 (PST)
 Return-Path: <leon.anavi@konsulko.com>
 Received: from tone.k.g (lan.nucleusys.com. [92.247.61.126])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm206619275e9.3.2026.12.21.08.05.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:05:35 -0800 (PST)
+        Mon, 21 Dec 2026 08:05:36 -0800 (PST)
 From: Leon Anavi <leon.anavi@konsulko.com>
 To: openembedded-devel@lists.openembedded.org
 Cc: Leon Anavi <leon.anavi@konsulko.com>
-Subject: [meta-oe][PATCH 3/6] libtatsu: Upgrade 1.1.1 -> 1.2.0
-Date: Mon, 21 Dec 2026 18:05:28 +0200
-Message-ID: <20261221160531.164329-3-leon.anavi@konsulko.com>
+Subject: [meta-oe][PATCH 4/6] mpich: Upgrade 5.0.2 -> 5.0.3
+Date: Mon, 21 Dec 2026 18:05:29 +0200
+Message-ID: <20261221160531.164329-4-leon.anavi@konsulko.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261221160531.164329-1-leon.anavi@konsulko.com>
 References: <20261221160531.164329-1-leon.anavi@konsulko.com>
@@ -62,53 +62,48 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 16:05:40 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134786
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134787
 Content-Type: text/plain; charset="utf-8"
 
-Upgrade to release 1.2.0:
+Upgrade to release 5.0.3:
 
-Changes:
+Security fix: GHSA-f4h5-53qq-99fr
 
-- Add tss_set_ssl_verify() to the API to control TLS certificate
-  and host verification
-- Enable TLS verification by default; the plain http URLs are no
-  longer used unless verification is disabled with
-  tss_set_ssl_verify(0). A custom URL passed to tss_request_send()
-  is always used as given.
-- Embed the Apple Root CA and use it to verify the default TSS URLs
-  and custom https://*.apple.com URLs, since many CA stores (e.g.
-  on Linux) lack it (with libcurl older than 7.77 it is passed as a
-  temporary file)
-- Preserve optional Rose live nonce in TSS requests
+When MPICH is built with the ch4:ofi device, creating a dynamic RMA
+window (MPI_Win_create_dynamic) could register the entire address
+space of the process for remote access. With some libfabric
+providers, an attacker who can reach the process over the network
+could then read or write its memory.
 
-Fixes:
+Besides the security fix, this release includes:
 
-- Check the results of curl_easy_perform() and plist_from_xml() in
-  tss_request_send()
-- Fix memory leak in tss_request_send() when allocating the
-  response fails
+- Fixes for wrong data with Fortran 2008 array sections
+- Fixes for MPI_Isendrecv, MPI_Isendrecv_replace and
+  MPI_Get_elements
+- Several RMA fixes, including hangs, crashes and early completion
+- Fixes for multiple VCIs, process startup, Hydra, PMI and ROMIO
 
 Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
 ---
- .../libimobiledevice/{libtatsu_1.1.1.bb => libtatsu_1.2.0.bb}   | 2 +-
+ .../recipes-devtools/mpich/{mpich_5.0.2.bb => mpich_5.0.3.bb}   | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-connectivity/libimobiledevice/{libtatsu_1.1.1.bb => libtatsu_1.2.0.bb} (84%)
+ rename meta-oe/recipes-devtools/mpich/{mpich_5.0.2.bb => mpich_5.0.3.bb} (96%)
 
-diff --git a/meta-oe/recipes-connectivity/libimobiledevice/libtatsu_1.1.1.bb b/meta-oe/recipes-connectivity/libimobiledevice/libtatsu_1.2.0.bb
-similarity index 84%
-rename from meta-oe/recipes-connectivity/libimobiledevice/libtatsu_1.1.1.bb
-rename to meta-oe/recipes-connectivity/libimobiledevice/libtatsu_1.2.0.bb
-index 5eff8c8693..3661dfe16a 100644
---- a/meta-oe/recipes-connectivity/libimobiledevice/libtatsu_1.1.1.bb
-+++ b/meta-oe/recipes-connectivity/libimobiledevice/libtatsu_1.2.0.bb
-@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=6ab17b41640564434dda85c06b7124f7"
- SRC_URI = "https://github.com/libimobiledevice/libtatsu/releases/download/${PV}/libtatsu-${PV}.tar.bz2"
- UPSTREAM_CHECK_URI = "https://github.com/libimobiledevice/libtatsu/releases"
- UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+)"
--SRC_URI[sha256sum] = "18f471f131c1d55ccc02fa09565d870030c6ce92f737b89fe1b3849941ebb303"
-+SRC_URI[sha256sum] = "db7aa8129d942ab176391eb8e175f7bf514fedf738adf7a757e85025bbf28796"
+diff --git a/meta-oe/recipes-devtools/mpich/mpich_5.0.2.bb b/meta-oe/recipes-devtools/mpich/mpich_5.0.3.bb
+similarity index 96%
+rename from meta-oe/recipes-devtools/mpich/mpich_5.0.2.bb
+rename to meta-oe/recipes-devtools/mpich/mpich_5.0.3.bb
+index 6e939a0085..b06d909476 100644
+--- a/meta-oe/recipes-devtools/mpich/mpich_5.0.2.bb
++++ b/meta-oe/recipes-devtools/mpich/mpich_5.0.3.bb
+@@ -6,7 +6,7 @@ LICENSE = "BSD-2-Clause"
+ LIC_FILES_CHKSUM = "file://COPYRIGHT;md5=3a296dfb961b957b0e8adf67d8478d3d"
  
- DEPENDS = "curl libplist"
+ SRC_URI = "https://www.mpich.org/static/downloads/${PV}/mpich-${PV}.tar.gz"
+-SRC_URI[sha256sum] = "928c2f18d350a91443fe8024ad01ce2c6009e9c551e0a73e797fc567f119137d"
++SRC_URI[sha256sum] = "918238f0f68360f4b101138fe83f458a2b10851403de45f330b384acdfc6630d"
+ 
+ RDEPENDS:${PN} += "bash perl libxml2"
  
 -- 
 2.47.3
