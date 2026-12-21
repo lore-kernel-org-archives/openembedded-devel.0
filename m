@@ -1,106 +1,88 @@
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.48031.1797851341445787550
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.49646.1797858811416737199
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 21 Dec 2026 03:09:02 -0800
+ Mon, 21 Dec 2026 05:13:31 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=g8ozBn9R;
- spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: mfe@pengutronix.de)
-Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
-	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 27B9E202012;
-	Mon, 21 Dec 2026 12:08:59 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797851339;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ud99snIDZOPehvlCSlcmUpOBllLXGiEs0EfpUxUQqJk=;
-	b=g8ozBn9RLwRjLKd3gKxe5eKeT/iYBAF4MGl5+ZxHpcwOrvBpDLpVMkhGg+e7VnnWO6ur2T
-	sLprSNf9O9d1AroBPmRj2IcD30nqs7zaasdrhYR/B5iaN6Ayl/a2lgSOhB3QREbgTujUVl
-	5LTFpESIV2qYqGAQDm7cyXXVbqcKCOhJ64M3wuy1TstnUWQkaGUVrgvtk1SqbOpdGU2yf8
-	zWFGidj20a4hE39zl8I29b/w5B2Q9MrATwcDE4E/HzC0b4euMl4RnNI6Tnu0ht3rXJkvll
-	OToNbPJIBLNPWmsuG7iqxUXUaKTMpppjVIA70MmiOX7Pql+xDE4t8MwGCyalug==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797851339; a=rsa-sha256;
-	cv=none;
-	b=CdnzSmdE9mwQ7LOTN3YaE0YyfNW6Ilv+dfutnPBs+JmLUcWPAZpvAQyC9N5lXUsRMo0THk
-	S3C3/zSSejz+4YbDqHzuG83upyVwQmflkIde9s/jMUQy6XXGfQbLLm4/2RNWuHNwIBYdge
-	eykdCiXMAu6z13hUeTjHIKfbiOpgX7fAGNUdbWHPUrfjcfg/LTpesaOl3voaCdVT86sCPB
-	bdcBdTbHVK0e1r0j8VN7+l1C2S1k7AMzyOwuknGWDttRvgyRnjlxuzLtQZkJnv9YnB0EzD
-	IyMVtd8h1ZrtonTez/Ez2de5tNeZ3wpDy7XRVl3oCtK6xhXKNhguybVQOZ4fQA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=mfe@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797851339;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Ud99snIDZOPehvlCSlcmUpOBllLXGiEs0EfpUxUQqJk=;
-	b=DgM5x9sWp8MeeEJaLzePqKxHPzPZoNn7/3omyWny2tDtO7dP4O0u3DP0gzCVVK0ro7g3PM
-	5zWvodXvB27oM8S0kPrqVfDFCikOEVh5vEDJ3El4bD62QiBFrpk/itZbdUh5D7XyzTvBf9
-	cqy9uPR3wEYJ+q7hmaB3vM68Zzc/eMLgqcszIrsQWKnk6L5YDQXPKz7hgqNiBcITg5xbyr
-	U11x15/yEyc3q5zn32s0XWiIqM483J+w3ArjNpimVJximz43bJodF5r9XyBFy+hWVkU4NA
-	xSDPEPPoD8boYFMCpHKNJGrd2CWoORrkfcpLXBgBILrGsdnwKVl2tqZD5KiXTQ==
-Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1064)
-	id 100A41BF7CD; Mon, 21 Dec 2026 12:08:59 +0100 (CET)
-Date: Mon, 21 Dec 2026 12:08:59 +0100
-From: Marco Felsch <m.felsch@pengutronix.de>
-To: Khem Raj <raj.khem@gmail.com>
-Cc: openembedded-devel@lists.openembedded.org, yocto@pengutronix.de
-Subject: Re: [yocto] [PATCH v2 0/5] rsinit updates
-Message-ID: <ivp6kyzy3pel34nhzol2pppnsajuakakhvofk4nmhpgxnqkqmx@grtrabvgjfvc>
-References: <20261218-mfe-rsinit-v2-0-0df6905e8b95@pengutronix.de>
- <20261219160719.424923-1-khem.raj@oss.qualcomm.com>
+ dkim=pass header.i=@intel.com header.s=Intel header.b=Ff2B0tIi;
+ spf=pass (domain: intel.com, ip: 192.198.163.5, mailfrom: yogesh.tyagi@intel.com)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797858812; x=1829394812;
+  h=from:to:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=q9f0Tc+uk9ybIFp0fNYtW1kF3SlRFJV3aaMtQUo8h+U=;
+  b=Ff2B0tIiE/WN+T9BUfnutSmEBacBlRUXyJdc7o1IoK+RwR5NBNc6S54+
+   mV5PxzMwtdoPWcZk+KVRfH0Z711lG2mkT/OCNVbknARmZwk7nmPry7J0w
+   /0us7UOY67OPCDOidGAjbPrlPSf91QfhrY+2JK8CAICk0QnZ8EfWo/RL0
+   nw2BrouxKCAaPTyYTeo0uVLGT18A9jN0W8tcDjcNP1odfn7o7Ae5Aca6F
+   vdH+9dkqj8VAmZRRSN3u+dTYv7M6gYlR3URYLZLUP3+ijOC9NF3EvBdAt
+   NK+kN3IiaRCdg4itFam+OXhapdTzndu0cMI9fYJevuvTtBhhzGa64MLBc
+   w==;
+X-CSE-ConnectionGUID: MvKUJ7oVRwie0UbomvCP9w==
+X-CSE-MsgGUID: ZWTKp1FBS5qS52VJJStKsg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="958189"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="958189"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 05:13:31 -0800
+X-CSE-ConnectionGUID: qp9Up4fVTRihKgvWtAT1aQ==
+X-CSE-MsgGUID: r8RPCF99TfmLSxnLkhiJFQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18810268"
+Received: from andromeda02.png.intel.com ([10.107.232.49])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 05:13:30 -0800
+From: yogesh.tyagi@intel.com
+To: openembedded-devel@lists.openembedded.org
+Subject: [PATCH] xdotool: always regenerate libxdo.pc
+Date: Mon, 21 Dec 2026 21:13:29 +0800
+Message-ID: <20261221131329.928441-1-yogesh.tyagi@intel.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219160719.424923-1-khem.raj@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 11:09:02 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134757
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 13:13:34 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134758
+Content-Type: text/plain; charset="utf-8"
 
-Hi Khem,
+From: Yogesh Tyagi <yogesh.tyagi@intel.com>
 
-On 26-12-19 08:07, Khem Raj wrote:
-> Hi Marco,
-> 
-> Thanks, this landed nicely. A few small things for follow-up patches:
+The release tarball ships a prebuilt libxdo.pc that hard-codes /usr/local
+for libdir and includedir. The previous fix added pc.sh to the recipe so
+that the Makefile's installpc rule can regenerate the file, but make only
+does that when VERSION happens to be newer than libxdo.pc. When it does
+not, the shipped libxdo.pc is installed as is, with the wrong paths:
 
-Thanks for all the further input :) Definitly worth sending a 2nd batch
-of patches.
+    libdir=/usr/local/lib
+    includedir=/usr/local/include
 
-> In delegated mode rsinit-tiny's do_install reads a path with MACHINE in it, but
-> the package is still tune-arch. Two machines with the same tune then get
-> different signatures for it. Setting PACKAGE_ARCH = "${MACHINE_ARCH}" when
-> delegating should fix that.
->
-> RCONFLICTS in rsinit.inc compares against PN. With multilib, PN is lib32-rsinit
-> and the conflicts get the prefix too, so it ends up conflicting with itself.
-> Using BPN there avoids that.
-> 
-> The deploy dir check compares DEPLOY_DIR, but what's read is under
-> DEPLOY_DIR_IMAGE. If someone moves DEPLOY_DIR_IMAGE, the check passes and the
-> init isn't found. Comparing DEPLOY_DIR_IMAGE would catch it.
-> 
-> Since the ptests build with panic=immediate-abort, the first failing test takes
-> down the rest of that run. Might be worth a note in rsinit-small, or building
-> the ptests without it.
+Remove the prebuilt libxdo.pc in do_configure so that it is always
+regenerated by pc.sh from INSTALLLIB and the default include directory.
+This makes the build independent of the mtime ordering after unpack and
+installs a libxdo.pc with the correct paths:
 
-I don't know the policy behind ptest and OE-Core/meta-oe. IMHO ptests
-for the rsinit-small isn't very useful at all, except for running unit
-tests with different build options. Therefore I thought dropping ptest
-for rsinit-small too, what is your opinion on this?
+    libdir=/usr/lib
+    includedir=/usr/include
 
-> We haven't exercised the glibc + musl multiconfig path yet maybe it will be good
-> to do that set.
+Signed-off-by: Yogesh Tyagi <yogesh.tyagi@intel.com>
+---
+ meta-oe/recipes-graphics/xdotool/xdotool_4.20251130.1.bb | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Can you elaborate your ideas please?
+diff --git a/meta-oe/recipes-graphics/xdotool/xdotool_4.20251130.1.bb b/meta-oe/recipes-graphics/xdotool/xdotool_4.20251130.1.bb
+index a1a792f45d..a5af4164f2 100644
+--- a/meta-oe/recipes-graphics/xdotool/xdotool_4.20251130.1.bb
++++ b/meta-oe/recipes-graphics/xdotool/xdotool_4.20251130.1.bb
+@@ -25,6 +25,9 @@ UPSTREAM_CHECK_REGEX = "v(?P<pver>\d+\.\d{8}\.\d+)"
+ 
+ do_configure:append() {
+     install -m 0755 ${UNPACKDIR}/pc.sh ${S}/pc.sh
++    # Drop the prebuilt libxdo.pc so that it is always regenerated by pc.sh
++    # with the correct libdir/includedir instead of the shipped /usr/local ones
++    rm -f ${S}/libxdo.pc
+ }
+ 
+ do_install() {
+-- 
+2.43.0
 
-Regards,
-  Marco
-
-
-> 
-> Thanks, -Khem
-> 
-> 
