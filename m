@@ -1,65 +1,65 @@
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.51519.1797864959479317849
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.51521.1797864960576224887
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 21 Dec 2026 06:55:59 -0800
+ Mon, 21 Dec 2026 06:56:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=MVmdGCpH;
- spf=pass (domain: gmail.com, ip: 74.125.82.180, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso10488728eec.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 06:55:59 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=H2xVderg;
+ spf=pass (domain: gmail.com, ip: 74.125.82.176, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38aa42d64daso3115155eec.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 06:56:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797864959; x=1798469759; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797864960; x=1798469760; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=/P7vZ2r5FZ3nTaox9sUn/CpmjRt0tfsvFpi+3GCXgSw=;
-        b=MVmdGCpH+Qhi9NBp4VYcd+jskn6yuxFHwGR7a2gQRehVbuWzyeKma6RGPHhtYUyk63
-         9wCGoF0GL3U50h1uVQPsqgiXZEdbVLX01qMLgkIQcvJQ8bEaqiObf76aFRvKSjBG3YGp
-         ewh7rpT7qL/mWvfKr6RbOHHM6tkqzhX+XqiCkrMRx2eHFufpKfN1erY/bR9kdp7RZAvc
-         G/kbpMw+JoZUeHhonP0SyTv561GCNN5yFhaCMoeHj+8Z2QIwYMmtIMLWHY9dUHbuuRQg
-         Qh1K841awV85m66odQhpiRc3BYq/GPpHN4+s4ftjBQjIuifOQg56cJU5U3/W9I0Z6OEL
-         kdeA==
+        bh=Dei44liImNkx8J6p9/+Z1kIfxtd51TvgJcQc0YMj4FQ=;
+        b=H2xVdergS7YabDFk/YlBD+VdTGajYg+syweHqy+jw0kPZRdNgKYrtXYtYWnW2BYO3R
+         McPZqn+vA6BS7DH+3Ib4Ka7vxdsRgYpMzfww0PEHEceWPXU4M5/U4IOPdttgBFCo0Sk6
+         cXHs4AVhrFqRXmxRx2lq0us/HSyX9NbVHhD91th/ts6/IFV9Me+0XIiovd6LhOY+Pm+S
+         4+KG03MR+nSLJLDTHJ/Sxm3+ho5djh0yBGisjKZXDP9MpuXjEIropRie5gF6LTfmV9KQ
+         DVoEXo6uIqCShH25NmxaAUj7lA3N+ndDTifEFR3H8vZO7sWjsXMzi8QbjsZfGdH7tnr+
+         9tQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797864959; x=1798469759;
+        d=1e100.net; s=20260707; t=1797864960; x=1798469760;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=/P7vZ2r5FZ3nTaox9sUn/CpmjRt0tfsvFpi+3GCXgSw=;
-        b=wqzYsjOLL5LHIBtmtdpHR0D1A9h+40jurFphms62iqJREPWg3Y0x8/ESTs9nfmTJJh
-         hXPMWIaOHXGQdccQPBBJPfhyXbQb9KEGqfszSgpzO7XVb2dyQGxk29hxMzBEw8f/Zc8n
-         44wwEm/G5h5n6Kzt6CxJvemH0fMWKOT0xNX2/UdVxqvbvyhZleS6Hs90U84cksPVuWWy
-         6TprJYQj956AT6bwa0K0W3KBdfs7nFpayI7Fo0Fm5eQ8P+1lZQoSglmupCyn71/YhvQN
-         iggLGl8nLLzWUi4G3hmAmxmmIz4syq1VGKdMlL1RSdnTrJgPvNxwDpGBjuvW/eRoGOou
-         rpvg==
-X-Gm-Message-State: AB4q+uFZiUo/q+PYHuBx8VZMLGhUWFlU300lFX9dioA7WcjkTEdd65ei
-	/XR08OwtsT5dU1ZOsyVjfSf+UctREXzgBcSB+qdkFzcnLk0xmp/crq3jIZsZr4WhV3xKS5RY
-X-Gm-Gg: AZFdTZe3oHsm47tdoSYaK2gErU0cggpV5+xV1n7NQk8OVJt1siJg2v9MefnN3oLsPyy
-	tzOStPHOGUSP/bsJ4tW9A6EZ3vk0QEeI0sO5+KjQCHl1ZH8jkzrA/4BqZaxqeAlmWtQPKCRFMUX
-	EtdAyVLxDtXMWd5RQgJ/msKqFG+oRfJcoMb0lX4TRFQvUeWrtdWXrcxRtDi1E+G7A9KDpdFZFbV
-	Sk+apQuWbKc1apINHezhD5RcsU9vtsfB/8RGNud8T9yTlYwlwMbQoQ+5G5iXvDXU9x43s1OGger
-	r5FH7k8PDnNuksDV4lqhY5k4FFSWAS++KNIVrbyEV+hMEyn8qBrj2uaQoLrzL8rwSnGTnhoAVtL
-	rbHChp2Z9C7wQw86xFONVYgCV5sPuuPyUsKoL1aMfAEyHT75c9VjzTvdhwOxm5SNps+sqZhKiET
-	DupB37sin+Gogmx3N1lttSwrukgXWD4M64YB6p9CyA+rdeBDjUSwnxopKBgnOT7gekGh0oVgXn9
-	6xeowD2xIgaWuxbVh2rL5IjA9B5KdclYRJiXc0s0JMEanZTbAer4XYpnM2XK1z3H3CjHWkZL1JP
-	G11iFfgkVuGY2L7NqwlKyf1nnncrZYVLmF0AE4B2gdHv/eNscfj/w0GUMz9QdiScJj0Kwfwzs0D
-	6A4QqZeJ21HH0MbkqJZ0wZVf3QCnIIniiS9WZCbx3NE2MsGF2YRaijuUcktCWyvokTaR9Hxps+t
-	661qQUuw2GPnxvroZjOOZfAhbVCMjs1+h0d7YVcgeLd0eLUXq8AlTxM7v6OR6+dTEimMMUtQiXd
-	T4KbJzmDXLerH0BWn2wCLLq8LijQYChzvdBjdI6hRgB9WSimoz8rU1sOhKCiTK0qaQW0BGOy+Fc
-	9MHNfotZjpo27y7uBffEemjszw==
-X-Received: by 2002:a05:693c:2d97:b0:378:314:4042 with SMTP id 5a478bee46e88-38a9cf768cbmr10591053eec.14.1797864958814;
-        Mon, 21 Dec 2026 06:55:58 -0800 (PST)
+        bh=Dei44liImNkx8J6p9/+Z1kIfxtd51TvgJcQc0YMj4FQ=;
+        b=oUGLtL0ZJmZkg+Xfgj7ax63vJR4+AgmI5ZXxW8SULt4eAOl1cvhuA6HWfymEi7loe2
+         jrzfwUdz+D4V4PHIzmAMwfXpP/IJJSsyd6HSGLpuk00+cvNKFM/Hx5Ie3IzXPxhkg3xm
+         BgWnTe6xPDgl8+omfnC3492EgVjKBYW5Us0qbKXDROPjSt/epJCmOGcpbCfFrdBc+e6D
+         Bv/b2p6KqsW+VkxHOtJYHS+wijQ79ahdpfN7G9Y0bqmlH7BBFGXhdZAbRZloyHfch4mW
+         ErYgo/Hj9WMA3UKD7m4+y2bf7tIZh8ZSySsGtRsyM0hR+Sr0NtzTf2+dmnMd79w+fnHa
+         tmEA==
+X-Gm-Message-State: AB4q+uFBmV1TVjo6vU0HfEK01vEcWW7Z5BpEBpcQKEp5eahMZgz3vKQd
+	Daxx0x7JbSXvE+A7xemAkin6U6z5rZ1BscGDATtTgnORXogNUZ/JHVLlMXT5K6nym7gGKOsG
+X-Gm-Gg: AZFdTZdcsxSvaNKUlRRVopnaTfCo45QkxX7lmrsWgEbrCheqCkh3okMk1cDc1o4deIC
+	FrqPlKYipoTKuWZupdwSH0nPb5rCY/A0bIknsNGq5Oxrb5GYWFW1HnSn6NSvf6QF2luvZU5srCz
+	NvklwGoOuQqSaiGBgsL8BDFVBi5qdw42H6kGqy0XUbe+ujmb7H+FnF/IrID+ol/Hd7l8OB5PWzq
+	dT3szbq/RTLl0B2/qR2AHzseu2BFic825l62TMj87clR1k5DXjiZ6o4uN0OVi18TZqb0oxQP6W2
+	g6t31tlmGRfBtK2fZjCykDSo9wFm5XSBvrdbWlF6WU2kAXqytFVouVtOEeSIIwXo8OO4jN2Alpg
+	DZhOP1LY4f4kDJvgxGvy2B6OrysOkvcsb7z05ysBSucQBsCYzQVnhX9kbw9pPgdKL530gQWFYmo
+	oBoUMz4DsOiE2AtlUbo2Ts9m8QJXahUs/bHbdohh+pTJYz29ZtSutr9l2cZv9SGqKA05kbPZ5Cj
+	DmgXHF5Yd6XXDybglF4ib8UX9hCnSwbTc5Ny+tVLlgXz/ESXjOFWYJDoqfupEki9X+mQ1WjLOuC
+	NJEQwCeclSEN3646jLYnWWnauivaG6q9SNDsQq9kF3ylrpPj75wJYDyiPC99uMEYaXX7+f67DYy
+	LpcwS+UXqivog944I0EGRlNrvqg8RlzHFQwIVxdNkUzgfM82EC4flJoOJudxnsUdJ5oQs30T2/c
+	EOPpV/aJ/iAb0kCL2RUFuLiCIXTXu9A0rehOCrvAQKGC65MyXGry2YXzp1N+A2Mne390UgNW+ve
+	VgKD4Fahf8UfcDLvUYtCs4Nc6J7o9vMzLflII9bqyUG/UqQvheJx4GJ8+BIYHSgngXgK7VPhZ6U
+	lUfgyHRz16PYWed3XhRY60zFnA==
+X-Received: by 2002:a05:7300:6d08:b0:38a:b962:e61b with SMTP id 5a478bee46e88-38ab962e7f3mr5113810eec.3.1797864959645;
+        Mon, 21 Dec 2026 06:55:59 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
         by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm29634474c88.11.2026.12.21.06.55.58
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:55:58 -0800 (PST)
+        Mon, 21 Dec 2026 06:55:59 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 3/8] ctags: Upgrade 6.2.20261213.0 -> 6.2.20261220.0
-Date: Mon, 21 Dec 2026 06:55:49 -0800
-Message-ID: <20261221145554.4042684-4-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 4/8] mpich: Upgrade 5.0.2 -> 5.0.3
+Date: Mon, 21 Dec 2026 06:55:50 -0800
+Message-ID: <20261221145554.4042684-5-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221145554.4042684-1-khem.raj@oss.qualcomm.com>
 References: <20261221145554.4042684-1-khem.raj@oss.qualcomm.com>
@@ -67,37 +67,49 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 14:56:06 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134766
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134767
 Content-Type: text/plain; charset="utf-8"
 
-Weekly snapshot, parser fixes:
-- CPreProcessor: handle C23/C++23 #elifdef and #elifndef
-- JavaScript: class expressions in arguments and arrays, binary
-  operators after ++/--, trailing spread
-- TypeScript: consecutive untyped class fields without semicolons
-- SQL: tag all names in a comma-separated DECLARE
-- main: honour disabled extras in isTagWritable()
+Bug fix release:
+- Fortran 2008 array sections with gaps or more than INT_MAX elements
+  produced wrong data
+- MPI_Isendrecv(_replace) status and noncontiguous datatypes,
+  MPI_Get_elements with pair/mixed types (division by zero), MPI_PACKED
+  messages split between segments
+- RMA hangs and timeouts with multiple VCIs and after freeing the
+  creating communicator; MPI_Comm_idup deadlock with multiple VCIs
+- UCX and OFI fixes (flush ordering, double frees, address exchange
+  overreads); dynamic windows no longer register the whole address
+  space with OFI
+- Integer overflows in address exchange and shared memory sizing,
+  Hydra spawn and singleton connect/accept fixes, malformed PMI
+  commands are rejected instead of crashing
+
+Add UPSTREAM_CHECK_URI/REGEX for the release directory listing,
+skipping the rc directories.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../ctags/{ctags_6.2.20261213.0.bb => ctags_6.2.20261220.0.bb}  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-devtools/ctags/{ctags_6.2.20261213.0.bb => ctags_6.2.20261220.0.bb} (96%)
+ .../recipes-devtools/mpich/{mpich_5.0.2.bb => mpich_5.0.3.bb} | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+ rename meta-oe/recipes-devtools/mpich/{mpich_5.0.2.bb => mpich_5.0.3.bb} (91%)
 
-diff --git a/meta-oe/recipes-devtools/ctags/ctags_6.2.20261213.0.bb b/meta-oe/recipes-devtools/ctags/ctags_6.2.20261220.0.bb
-similarity index 96%
-rename from meta-oe/recipes-devtools/ctags/ctags_6.2.20261213.0.bb
-rename to meta-oe/recipes-devtools/ctags/ctags_6.2.20261220.0.bb
-index 7c92e21822..599a5f149a 100644
---- a/meta-oe/recipes-devtools/ctags/ctags_6.2.20261213.0.bb
-+++ b/meta-oe/recipes-devtools/ctags/ctags_6.2.20261220.0.bb
-@@ -14,7 +14,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=0636e73ff0215e8d672dc4c32c317bb3"
+diff --git a/meta-oe/recipes-devtools/mpich/mpich_5.0.2.bb b/meta-oe/recipes-devtools/mpich/mpich_5.0.3.bb
+similarity index 91%
+rename from meta-oe/recipes-devtools/mpich/mpich_5.0.2.bb
+rename to meta-oe/recipes-devtools/mpich/mpich_5.0.3.bb
+index 6e939a0085..5b1d9ea9e8 100644
+--- a/meta-oe/recipes-devtools/mpich/mpich_5.0.2.bb
++++ b/meta-oe/recipes-devtools/mpich/mpich_5.0.3.bb
+@@ -6,7 +6,9 @@ LICENSE = "BSD-2-Clause"
+ LIC_FILES_CHKSUM = "file://COPYRIGHT;md5=3a296dfb961b957b0e8adf67d8478d3d"
  
- inherit autotools-brokensep pkgconfig manpages
+ SRC_URI = "https://www.mpich.org/static/downloads/${PV}/mpich-${PV}.tar.gz"
+-SRC_URI[sha256sum] = "928c2f18d350a91443fe8024ad01ce2c6009e9c551e0a73e797fc567f119137d"
++SRC_URI[sha256sum] = "918238f0f68360f4b101138fe83f458a2b10851403de45f330b384acdfc6630d"
++UPSTREAM_CHECK_URI = "https://www.mpich.org/static/downloads/"
++UPSTREAM_CHECK_REGEX = "href=\"(?P<pver>\d+(\.\d+)+)/\""
  
--SRCREV = "96296206a762ee6d49bad215c67816d1b502db22"
-+SRCREV = "dafd23fc6c602f938b8981d1581b5fa51215435b"
- SRC_URI = "git://github.com/universal-ctags/ctags;branch=master;protocol=https;tag=p${PV}"
- UPSTREAM_CHECK_GITTAGREGEX = "^p(?P<pver>\d+(\.\d+)+)$"
+ RDEPENDS:${PN} += "bash perl libxml2"
  
