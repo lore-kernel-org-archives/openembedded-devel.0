@@ -1,109 +1,105 @@
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.51242.1797864966941049779
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.51528.1797864971311660364
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 21 Dec 2026 06:56:06 -0800
+ Mon, 21 Dec 2026 06:56:11 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=nLhClJp5;
- spf=pass (domain: gmail.com, ip: 74.125.82.175, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38ac0618b8fso1718596eec.1
-        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 06:56:06 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=FXAqPFDj;
+ spf=pass (domain: gmail.com, ip: 74.125.82.178, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso10489145eec.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 06:56:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797864966; x=1798469766; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797864971; x=1798469771; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=rVKrjZoVeWm1QDIC7K/cVOFkBo17vSqDUSks3M2uDkc=;
-        b=nLhClJp5OFC8nhhLIW0oyTzld0tNDECPyMVeu4mZkIowtxo1S0vpCMqY+YKG2Pl7ZY
-         TlBLXwZS37N14G0Y7LgnpMJ41iyTxL9FKiKWjPjt/5T4QcLjHO4Wye6Xp9i8XJUJ3Aeg
-         RBZ0h20eGnmHBg9va5VowlT/if6FQNxM9uODO300zHoPCxmPlxrd6asBEXdj9AOml3cW
-         s/gamwAbwrQ1hIXIXEBZsfHenf0FfhU/T0nPbUescX9A/yYB/oUjImrxZkgbHq16TNgu
-         bgCjLGhsw7JIz3fsKajQXYaxxXCd2qz31xpO0h2+cEWSmjY3wi/kN90CWhss0yd3MmGp
-         6OcA==
+        bh=qtT8gkhbXrBVGSOP0TKlar3/jOlX7GYBkJTE7YoTMWI=;
+        b=FXAqPFDjtD0Es1AKUQwpUH857T+Tb2jPyuwyS9MrL3WKaNa3c04LnqYov5Qq2hT/hN
+         mnKeHvjSECmlpMWCpLhwsjCpAataFxkE6FCRtgUKEsDO0YUte9WqFimWUEAkVnu5pL4X
+         +NmyniF63jZAYabTcuXkCybOJSyihBViIVwYKl/ObV3h1ReGZ7c7snizZ4fh8GQGUr5Q
+         uHHmi3oKe6orDGWHlhCtLGfhV8Lf+HIFaKDdH22nXeWbrah6U12qmMapUmBt+ZL3Jean
+         HqfEM67R06GyfPsEUfBPhV6TnBKmYcTeFKF0c8fBPiycr6FM4wwSeCYiRQgJKHoeIkkG
+         aJ0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797864966; x=1798469766;
+        d=1e100.net; s=20260707; t=1797864971; x=1798469771;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=rVKrjZoVeWm1QDIC7K/cVOFkBo17vSqDUSks3M2uDkc=;
-        b=YL3HCUNWOPNyr69mh64/VUqDh+3EhWLv4ZZO7Pwy1HAypSgo3CmFXdgaVch+ofhXkx
-         UEmW5wnygtBAMJenVAldAhyMT+/RUgc7dx+31mHMf0AuAzLz+PIeZTIMm03MTpj+Tug+
-         IxvfuPbY5CIKHACHm9e9KF3kTv8h/1DDTou/B0/h1Prb1+dg66u2WryBxir5W/f0unbi
-         SgYORoqCh/6d4bOnjm0vak9or8YDT4FcxXDc1I96L12/DqJY1D/0tZpbAD5wVhFHhA5z
-         T0Vy9NmNEcKK4f5rR1nc3Jk7ZxIdhffY/l34fjWq6SVM1UdPv7HsGVH/WBwP7ChOseGO
-         LpRw==
-X-Gm-Message-State: AB4q+uE+DACt/BvXXKzdHdVB6+8roVWGk8uM6EXHENMLrunY9tYKxbH5
-	aNcVmJX+uJDJcSOyfVcGtHtt75VHkQCqa1KhJ20D3RAvpr2ddbJClHxee0AbBNZ/FzFM6nls
-X-Gm-Gg: AZFdTZdsmgHU/6TLc5RlgGeGVfALc6ub1CSg9Cfrc51buRrHghjQtsJu+vLu/Dczntr
-	7BsSTTzKJ5P9LAVeq/WzRCfexRMvwVN6HFo7UWvc0LgDmJhq2NJ/ZbbymHIJOdSrw5QTl2Tk7k9
-	sl8ryphEEET565itjTLLecOtGuklH8pEBBkAHa0Va6JRm5wn55HrpQR+l4vMDf14H3QtXPxPyvt
-	6Ex0eaGrHhTFLIvQbAYn5fPyC+kPg4qDW6ngMKsV1vS1w/kWsX84Q/XfbSxeoY1qmwleeFWUcT3
-	V6SzFb4IFtxMsMkvXR4iBLiu8uKHySbFju62xmOlYAx86JInf04CfhV41Fj+Q/yhRF5KmC8LrLL
-	DOu66W2Pz0Q/dlDCqzjfiNBAt3++jyDG7KP++WA3Uc+eHGcg8deOqhsP0oanar8eCKBLqOi1tEl
-	2UCXVRmyjgLpFe7tWcwK1exwFpNXe0608hfaLezh7/FpcjalqRPa+H6Al1sjpIvbGiM/r+h0IrW
-	0+IhvH7BAh3bMk4DHRsQNkJ4LIaXMl15imKUboZOMx9gyTU+1gjwYAr95ubIUV+ZkaSUVWkIwqq
-	hd6FwD77LPaVfEsm3lLxbW8MqRbUv2SY5XfVQOzKmuxXR/hHKFiFQ7qHsi8g+Sp+d/MfpbCku8n
-	P74lcVHUWyvc7k3I0JkTKz+mHSxdlCiKEjm//EhdtnBaoRLUQu5Kcd6H4pSbJmWFPG+UHT1HMnd
-	Px6Aja4hgCrkVhsRH/cZrHhH/+03msZ6uafMExDgjQ94bX3YEl5WL1lKkcRCRqkCQe1d/u1607m
-	aF1epma0fLjP6xnRJnpIz0BfiYhp9oFI4W8XoPqYMPDnrtSTbEEJ3Gp2NkKZvsolp4K4ZVJRK8v
-	uQz0xDZx+CZlstUKf5OY9InLUA==
-X-Received: by 2002:a05:7300:f187:b0:386:aa60:d560 with SMTP id 5a478bee46e88-38a9cfe8bd3mr10793840eec.8.1797864966065;
-        Mon, 21 Dec 2026 06:56:06 -0800 (PST)
+        bh=qtT8gkhbXrBVGSOP0TKlar3/jOlX7GYBkJTE7YoTMWI=;
+        b=K4vvrFsd9ApowCOaJMnkkXKALOhAVymsR1IypPspsBUTKj6fVLculeOCd0FhHf3OUS
+         MSewrY4imEBR//QLC4fGAPC9KIuahpcs+DXWIlcIHcL5Z3xxGyociMeKLvY7bOrxeChX
+         eAr3oOyK0pDBkwrwJZLn9hKrgTf9EspcY8rfl+EKDYjrmOZaUzJ7IQIgJzDPQKy3SwFS
+         W6x4QY1dU+3e+9oxbBWc4sJp930Y8jqyyzr5hjysmnS011ORYN2SBAgGdbmQbN3KpYjv
+         nMmsfxyFLIiY4mx7YJ0OgEWxdQfdv3w9D6b419l3UPoA54ezIe9P2toeawwgp7IbdY8T
+         BgrQ==
+X-Gm-Message-State: AB4q+uEjsoHDxBq45Q22raIUgqcQQ0rrXut3W9Sg97gu+VmlRApqynTU
+	ZCIOu5ltRqtHJGT+EZLjpqT51kyrHUyH2k+S2domruwb0CPEMZImLIzoUqe2/F1D9YjWQwpY
+X-Gm-Gg: AZFdTZe5p8llgYhILLak6y/5DTFxG5b9KAcs78X9uOFjEO6VVP3S5t1hDPsBq65hpE+
+	8sJbDJZrF9Au8RX55R1nCLQNWSujiafoRAeBccT68XmjwStpqBiUl/Lq3n1IvtNGrkVgDg/XOkl
+	u6OIlD1AU2m0XRPUwT2z9xxRAlNZvF8H4agZgABGl++jCgZqlj93Rc4CUoRaruXIZrov8+8ahQK
+	PO2WhBK+R26U0WCUyURXd8/bNgcusJVdCCvUtXz8RgbHt6VZILwLaH8p/B297JS6nMJAVmPYmXu
+	jxfFu84/GRnDdVZpsWNAV1Kn1y8Ez2TRDbm4BGajWYUl9hXa0mICJc2GUETofdvJZ/JxeKyUmMA
+	5IUxKMdcBRVNtiWp4RrSb4IXm4FEAsR9ZHNElLt2N4NimkpULMtpVw2zkXaiYUXSlOfppvzGmwP
+	wiYCIoMbQU6oRTFRQFM1pSyaAVMmg+Otulw7eqqoU7+KxXsOCpzvCqIcoCFaoFnMUra3ZtdVeb6
+	K7Y/J9Fg+SxZ25PEz4isH4QwXZTeMbUKm30fISptkQCCqrwnyMkxuSi1cfG1KBOaZ0PeOY3c/KJ
+	thhWAQwhZtPuJcf81mxaxJsWLIDXctHRMtwLSOf+IN2/sDTbtxLp2LqWQVdY2F+NBL6gH13pM/H
+	MHaTUdziDicWg/GKvBHUWsED9M9scYUKAD1SYJAqE/5A0ancls/e7QK/ps5YXzpfhQl8JScaZW1
+	f8R3nrgV7tUm/PELpzbza4bGb2hwz+6o2MD7nNnSQIYcdBuTTK2Npvaez/W4C7f4KoLXvALG5AG
+	sbDALD65bpNvyKcN3ohcDBkhPw4ENVx2tmM4nUvO85MLcs49ey0UTQGrv/TggjBQDLuG9zV5pYq
+	QYmZldmLuJU3pliQw9k3s8k8C7PkY8XjQd1iFGzXugIHVF8=
+X-Received: by 2002:a05:7300:6da0:b0:389:aa56:1ec8 with SMTP id 5a478bee46e88-38a9cf76674mr10277503eec.15.1797864970497;
+        Mon, 21 Dec 2026 06:56:10 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm24253124c88.9.2026.12.21.06.56.05
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99cd3e62sm24349362eec.0.2026.12.21.06.56.09
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:56:05 -0800 (PST)
+        Mon, 21 Dec 2026 06:56:10 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-multimedia][PATCH 1/2] libopenmpt: Upgrade 0.8.10 -> 0.8.11
-Date: Mon, 21 Dec 2026 06:56:02 -0800
-Message-ID: <20261221145603.4042725-2-khem.raj@oss.qualcomm.com>
+Subject: [meta-networking][PATCH 2/2] ngtcp2: Upgrade 1.26.0 -> 1.27.0
+Date: Mon, 21 Dec 2026 06:56:07 -0800
+Message-ID: <20261221145607.4042757-3-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221145603.4042725-1-khem.raj@oss.qualcomm.com>
-References: <20261221145603.4042725-1-khem.raj@oss.qualcomm.com>
+In-Reply-To: <20261221145607.4042757-1-khem.raj@oss.qualcomm.com>
+References: <20261221145607.4042757-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 14:56:07 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134773
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 14:56:17 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134777
 Content-Type: text/plain; charset="utf-8"
 
-Security and playback fixes:
-- MO3/OXM: out-of-bounds read with shared Ogg sample headers and a
-  crash on malformed Vorbis samples
-- MED arpeggio out-of-bounds read, MPTM division by zero with very high
-  ticks per row
-- SymMOD and DMO Echo DSP plugins: out-of-bounds reads and writes with
-  extreme tempo factors or output sample rates
-- Playback fixes for volume column portamento seeking, AMS, IT, MDL,
-  UNIC, STK and XM files
+- qlog output follows the latest working group draft
+- New NGTCP2_WRITE_STREAM_FLAG_ALLOW_TAIL_SPLIT_MERGE flag and
+  NGTCP2_ERR_EXCESSIVE_LOAD error code; BBR updates
+- Robustness: limit frame retransmissions, CRYPTO vectors and NEW_TOKEN
+  frames, enforce encryption limits during the handshake and on
+  ACK-only paths, verify the CID in the preferred address
+- Fixes for connection migration, stalls after path validation failure,
+  a picotls invalid free on the server, PING deadlock, a performance
+  regression from bad app-limited detection, and pointer arithmetic
 
-Add UPSTREAM_CHECK_URI next to the existing UPSTREAM_CHECK_REGEX.
+Still needs nghttp3 >= 1.18.0 for the examples. Add
+UPSTREAM_CHECK_GITTAGREGEX for the vX.Y.Z tags.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../libopenmpt/{libopenmpt_0.8.10.bb => libopenmpt_0.8.11.bb}  | 3 ++-
+ meta-networking/recipes-protocols/ngtcp2/ngtcp2_1.27.0.bb | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
- rename meta-multimedia/recipes-multimedia/libopenmpt/{libopenmpt_0.8.10.bb => libopenmpt_0.8.11.bb} (95%)
 
-diff --git a/meta-multimedia/recipes-multimedia/libopenmpt/libopenmpt_0.8.10.bb b/meta-multimedia/recipes-multimedia/libopenmpt/libopenmpt_0.8.11.bb
-similarity index 95%
-rename from meta-multimedia/recipes-multimedia/libopenmpt/libopenmpt_0.8.10.bb
-rename to meta-multimedia/recipes-multimedia/libopenmpt/libopenmpt_0.8.11.bb
-index 32ef0e7556..512139d8ce 100644
---- a/meta-multimedia/recipes-multimedia/libopenmpt/libopenmpt_0.8.10.bb
-+++ b/meta-multimedia/recipes-multimedia/libopenmpt/libopenmpt_0.8.11.bb
-@@ -14,8 +14,9 @@ DEPENDS = "virtual/libiconv"
- SRC_URI = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${PV}+release.autotools.tar.gz \
-            file://run-ptest \
-           "
--SRC_URI[sha256sum] = "976d259288c40cd285771f77d09eff3d02514511d5677ecfcfb53be5013317e2"
-+SRC_URI[sha256sum] = "8cb9e1952fa7dc362a31cce97a6c4586de22edf042de427121a8d4919d77e724"
+diff --git a/meta-networking/recipes-protocols/ngtcp2/ngtcp2_1.27.0.bb b/meta-networking/recipes-protocols/ngtcp2/ngtcp2_1.27.0.bb
+index a11b510d10..7a3cfa5cf2 100644
+--- a/meta-networking/recipes-protocols/ngtcp2/ngtcp2_1.27.0.bb
++++ b/meta-networking/recipes-protocols/ngtcp2/ngtcp2_1.27.0.bb
+@@ -6,7 +6,8 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=de0966c8ff4f62661a3da92967a75434"
  
-+UPSTREAM_CHECK_URI = "https://lib.openmpt.org/files/libopenmpt/src/"
- UPSTREAM_CHECK_REGEX = "${BPN}-(?P<pver>\d+(\.\d+)+)\+release\.autotools\.tar\.gz"
+ SRC_URI = "gitsm://github.com/ngtcp2/ngtcp2;protocol=https;branch=main;tag=v${PV} \
+            "
+-SRCREV = "6a22a4d7a111f6b52391910e40ad3681a09cfb9c"
++SRCREV = "7e02290f4b90f7986eb7ff298e90e0cd30e10403"
++UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)$"
  
- S = "${UNPACKDIR}/libopenmpt-${PV}+release.autotools"
+ DEPENDS = "brotli libev nghttp3"
+ 
