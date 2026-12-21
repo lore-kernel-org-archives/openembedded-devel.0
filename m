@@ -1,155 +1,110 @@
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.47415.1797848327249333781
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.47418.1797848329839535530
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 21 Dec 2026 02:18:47 -0800
+ Mon, 21 Dec 2026 02:18:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Fw5V+LwY;
- spf=pass (domain: gmail.com, ip: 209.85.216.45, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3bb73499772so626701a91.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 02:18:47 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=DuE0XwMY;
+ spf=pass (domain: gmail.com, ip: 209.85.215.179, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce1b324c772so2210855a12.2
+        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 02:18:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797848327; x=1798453127; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797848329; x=1798453129; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mORY1zDT84YWWxYavReEMbXwEm45qZa5bry7M2/fwpc=;
-        b=Fw5V+LwYS3e+KJsU51k2/P77TmgaNQcAXzbX0bTTm4ITUvC1FdfL7Sw7sXmRQMwNHq
-         IwIWkDt74O3wkFVmeUW5spi/e5L17AvwUzbKOheUVMIJYo/jeAdNnbw6PbNIzCJC2a/f
-         G8PbEX69GGzhbClDBWwQwowioHAiL78wYPmj4Ye9voSH4VvEwcZ4oIJP+nMr+/FRdCUc
-         DuBduWZh+5xB/wkreZ/x7fOUqx8/b9RAWbVBfhj+oLLf/xZWmfJyWNqRJ7pRGMlackMe
-         bhNuRJXiCOlV9egr2u0XCbDMJJbUfyft6LflkLePTFfZ1w1Xz0IHf6Wj+pxJq8ShH9Ky
-         PcNQ==
+        bh=M7+ZcBgFwqhCyH+zKVDibFp14fCf0uf8WdLnxeLv/Bk=;
+        b=DuE0XwMYTr/SU7LfDoTWB4/IsKBIdGDf8b3o5MU+6TvMAg6OAyMZs5v67Vcn0HEpn6
+         UJcwUjzNqx8ETVO1v/otEPJ/ii64W3HsP9IGO44Lto/qw59Lg5TtmXRd2+lw2wjMprLz
+         eGQc8UPWrsRhPP/DxdTYOGy/BwJ9T38hG1/nrRqdamGtZ5uTDqGyKt7Dtn+q18sxvxGX
+         J6faxH+vZqhL6qGfVCApeM9AwJeecXs6kvDfFKlrOl+zfzAH+qOp4PWSlimkSSoxecnt
+         Ez7/9eCw19H13AnM0p2jbHbB15nhetGBq5AmRLQGJCVUGEHEgmdOS2gMcPgMk8+iYi8k
+         jJLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797848327; x=1798453127;
+        d=1e100.net; s=20260707; t=1797848329; x=1798453129;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mORY1zDT84YWWxYavReEMbXwEm45qZa5bry7M2/fwpc=;
-        b=y+jDI5Qi0YMV2cHfKcOIhfDmWtJIobWwYuCXCIYL4bYVx4b15DrHtyJcfQayjoN+IA
-         nDjAb0c383CuykmVw+7tMidJzRcUyWinFx044bNS/ZMgE9yQlOw0DZrVeF0+662pCJXK
-         cdhg6ir1b+TM18nYaYpS7qtkDv00msDBcSmXPO7mOKXloD2+U20JaNmd/YKtsrH1sqGy
-         70/vqcFMLEj2CsbydtFC8nmohpzcaYME7mpTzgA8jnrmjmW0iHbhA6lo+DeVJvM/W/rP
-         2tB2QNlXe7Jt7yksG+5AklYMZsUrWK1b+FE/o7NY6J1K0DRd9Alv3aN3KozzW2ojFTnY
-         2TtA==
-X-Gm-Message-State: AB4q+uERK3yd7QczJBafuhtH/zdBadWxuE/pYxZPvYZBliV4UUQQM9ca
-	SauVQTBT/6xdNoJJ7hL7DKXdlr+Nv2uAID+qVvQkwKKPTCgwgBXqn65C/cSwlQ==
-X-Gm-Gg: AZFdTZemyKXg4RXnnyyffWLPdVVRMFuQUSX4U4YEz4CABoCHOM4ibQVrURTuNWcr7np
-	k0AsjsF+rPeqgIXg0Mm4MNTHykse2319TjZHMiTAS3PIl9SjW+Gyo86WoKIv8O9A6DnqjWCsaU1
-	RUEIhOhjiMEy91WROSbwzNVv5j+Zrd+wl/wSGMstoyVC7+8YxGkrxve4ljPG7v2tXGlx9XrXvM7
-	qA5VNm2mvu788UIH77/yQUTp3GPoInwKFKpYeuG0QN9u+xzbpzz+z3XThMmKenohEzJtH1R/T0r
-	H1zDTPMmIG0IrOLtRlI6s/OWfPdPGG/Z0b1ubvLFnUPunL1Oe8NFC89fDO5PdIzlbWglwewyi+b
-	cg2BkmlaFoumh1QyP0CewRE2Bk4SwUO3rRnBO0L46MUjWyNXNnSvRh3MvEntvwOWE9tchwvul0k
-	fLjX/HrdyRZxwGNM/5nJ0vT0xkzsQGLtusZtVWajXN8uGKr9InE32nSoouTjf9WgaQu9BW2aWGM
-	PUNuQsjOMmGm8frxJNqylSBjiAoO+M0DuaHLhizX023VVr7gL74LJqaRuhVJXZ47WEKOgpZf12n
-	t4MZFkVkhq1iwXdEaD4/sTo0lN4WhZJVSlbcw4VSuotKPlLzv4VJ2EN2m1wfdwxOq+t/dFHhNeI
-	QtpIxgPbBvOzB/OrYIWxK6VeQ0zdQ1fiMYPUePEBatwLN
-X-Received: by 2002:a17:90b:3ecd:b0:3bb:8a5a:f7df with SMTP id 98e67ed59e1d1-3bb8a5af90bmr1597094a91.65.1797848326555;
-        Mon, 21 Dec 2026 02:18:46 -0800 (PST)
+        bh=M7+ZcBgFwqhCyH+zKVDibFp14fCf0uf8WdLnxeLv/Bk=;
+        b=nZcsddN1EnvYgGNAKR76zc+vjIlj9eKBm/kJtP0V7Rjr8kwu22LPKUq6DcEHiW2Oso
+         KNfXci96ZDz2+2t9WGSOOiRQjdzhfv6Ytz7XaFoh4uYSUKZ5MdFEpvXT89ThuOWQKEYG
+         Vv7xO1FWLDdg30PfY4ecxEyKj8SoyGVMfpcBrSZ/laJX8Yey3bSxOM/1I/TDmbpgC16H
+         pefYXOUSfUMq8u0R5jLvaxON66ghLtF2aICQSaneuB+1buWh5ZZfIrVJjA7RlgsVtVPQ
+         MfxADJ2YegUoAXq+pUcXUk1EX9N0dCyokMGjFDUD+3Sjp/gyIkLUVrZNVCLcX/e/bTz3
+         bpwQ==
+X-Gm-Message-State: AB4q+uG8HLFbVxaywzPtzKcyxJlorWn9BIfvdWejlAs6HZpO2th0LUfh
+	iQTzJ0Tujqx2kn27fd+klFc00meUzw86oB81vq1Y7jjd32PCaUStrU0KP1NVNg==
+X-Gm-Gg: AZFdTZdcehyntCafgZDp/qMHT73g/11E8/Uoxu5sYcaehj0tKle0+0+lppOnanbCLwr
+	kxLSZ49eP5+YRPhQtZL0RHPPSwO2W6Fpnez4KhhyEq3HmrFd2CYste4w1qGUnaH54zMuLCzwWTc
+	WXdDDEN5U4Iusd41xPI2B9c5Sqf0fZvxIlle+448Vt/3ftwB0Eqf9ZXj1W8CnrTq04II9dq6ZCq
+	s2Z61qGXPgregeXerPINJJoSLPGHyjx1wksuuKDB2Lovq5GSRsrzaul/Fg87xZhyAbkZ4BXVmr7
+	Hy0vOr5S//IC0P68P2Oe2IjSV3RbhY7yt5jcI8uqAe9vyD7R28v2GhEuX1aYfnztoW3/kbqSMwE
+	4Xt+qWmt+TmLW+oVt+4idfK1anX5pM4acmE+EpwiVdwBGs1tLkfbZQj5s3G23AuQK++JhjW/tN6
+	x7vYDVIaNrwHpkufN0gorSIvMdWK9NhZimNGscRvz8EdrOsYrPb7JQdQQZ6gM4k+xTj/4dHAY4Z
+	0rBQACEBZ+0zqK9x1KagGYERT7mZESTJSeT10QzjbQMnn8Vz71YYGGLQXkwvKTMqilCrVuQJ/Rq
+	ve9TO0U46JlycC8biOHtMwb0jQjIZeH+2sebmFO7+wLINalHw7dhqIH+WSG1h9mOH/+BrQ0YLVI
+	IyAKZwKWHJpxSaEKNJ2uPYU/jXkXFH1W8efW0G1vlMuZP
+X-Received: by 2002:a05:6a21:2c03:b0:42d:2212:c967 with SMTP id adf61e73a8af0-42d2212cd17mr5129376637.65.1797848329212;
+        Mon, 21 Dec 2026 02:18:49 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.217.17])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143acbsm5374566a12.11.2026.12.21.02.18.44
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143acbsm5374566a12.11.2026.12.21.02.18.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 02:18:46 -0800 (PST)
+        Mon, 21 Dec 2026 02:18:48 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-networking][blacksail][PATCH 24/25] freediameter: patch CVE-2026-150359
-Date: Mon, 21 Dec 2026 23:17:34 +1300
-Message-ID: <20261221101736.2032361-24-ankur.tyagi85@gmail.com>
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
+	Ankur Tyagi <ankur.tyagi85@gmail.com>
+Subject: [oe][meta-oe][blacksail][PATCH 25/25] gensio: Upgrade 3.0.4 -> 3.0.5
+Date: Mon, 21 Dec 2026 23:17:35 +1300
+Message-ID: <20261221101736.2032361-25-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261221101736.2032361-1-ankur.tyagi85@gmail.com>
 References: <20261221101736.2032361-1-ankur.tyagi85@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 10:18:48 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134755
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 10:18:58 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134756
 Content-Type: text/plain; charset="utf-8"
 
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+From: Khem Raj <khem.raj@oss.qualcomm.com>
 
-Details:
-https://nvd.nist.gov/vuln/detail/cve-2026-150359
+Upstream calls this a security release ("upgrading is strongly
+recommended"):
+- msgdelim: use the proper length when allocating the receive buffer
+- mux: set all transmitted data lengths to zero on a received close
+- telnet: range-check the RFC 2217 baud rate and startup position
+- error-path fixes in ax25, ll_fd, net_addrinfo, telnet and serialdev
+- OpenSSL 4.0 build warnings fixed in ssl/certauth
+A Meson build was added next to autotools; the recipe keeps autotools.
 
+Add UPSTREAM_CHECK_GITTAGREGEX so the -rc tags are not reported.
+
+AI-Generated: Uses Claude Code
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+(cherry picked from commit 59c0d49f8065f2c8f0753580257a29118b767184)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../freediameter/files/CVE-2026-150359.patch  | 57 +++++++++++++++++++
- .../freediameter/freediameter_1.6.0.bb        |  1 +
- 2 files changed, 58 insertions(+)
- create mode 100644 meta-networking/recipes-protocols/freediameter/files/CVE-2026-150359.patch
+ .../gensio/{gensio_3.0.4.bb => gensio_3.0.5.bb}                | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+ rename meta-oe/recipes-connectivity/gensio/{gensio_3.0.4.bb => gensio_3.0.5.bb} (87%)
 
-diff --git a/meta-networking/recipes-protocols/freediameter/files/CVE-2026-150359.patch b/meta-networking/recipes-protocols/freediameter/files/CVE-2026-150359.patch
-new file mode 100644
-index 0000000000..b8c159abc1
---- /dev/null
-+++ b/meta-networking/recipes-protocols/freediameter/files/CVE-2026-150359.patch
-@@ -0,0 +1,57 @@
-+From dae8560a4527bf4df5af8598f5362d67ddba3d18 Mon Sep 17 00:00:00 2001
-+From: Sebastien Decugis <sebastien.decugis@st.com>
-+Date: Fri, 11 Dec 2026 15:30:50 +0100
-+Subject: [PATCH] app_radgw: bound Reply-Message text built by the auth plugin
-+
-+The Error-Reporting-Host Reply-Message was formatted with "%*s", which
-+is a minimum width rather than a precision, and the value returned by
-+snprintf() (the length that would have been written) was used as the
-+length of the data copied into RADIUS attributes. A long host name, or
-+a long locally registered AVP name in the Failed-AVP text, made the
-+conversion read past the end of the stack buffer.
-+
-+Use a precision for the host name so the AVP length is honoured, and
-+clamp the length reported by snprintf() to the bytes actually written
-+in both places. Add a regression test running the plugin's answer
-+conversion, designed for AddressSanitizer builds.
-+
-+Reported-by: @D7EAD
-+Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
-+
-+CVE: CVE-2026-150359
-+Upstream-Status: Backport [https://github.com/freeDiameter/freeDiameter/commit/08272fbbf4cdc0e5e5d1cdf3ead1f62e54acdffe]
-+
-+Dropped changes to test during backport.
-+
-+Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
-+---
-+ extensions/app_radgw/rgwx_auth.c | 9 ++++++++-
-+ 1 file changed, 8 insertions(+), 1 deletion(-)
-+
-+diff --git a/extensions/app_radgw/rgwx_auth.c b/extensions/app_radgw/rgwx_auth.c
-+index f78b97e..7e24436 100644
-+--- a/extensions/app_radgw/rgwx_auth.c
-++++ b/extensions/app_radgw/rgwx_auth.c
-+@@ -1389,7 +1389,11 @@ static int auth_diam_ans( struct rgwp_config * cs, struct msg ** diam_ans, struc
-+ 				case DIAM_ATTR_ERROR_REPORTING_HOST:
-+ 					{
-+ 						char buf[254];
-+-						int bsz = snprintf(buf, sizeof(buf), "Error-Reporting-Host: %*s", (int)(ahdr->avp_value->os.len), ahdr->avp_value->os.data);
-++						int bsz = snprintf(buf, sizeof(buf), "Error-Reporting-Host: %.*s", (int)(ahdr->avp_value->os.len), ahdr->avp_value->os.data);
-++						CHECK_PARAMS( bsz > 0 );
-++						/* snprintf returns the length it would have written, not what fits in buf */
-++						if ((size_t)bsz >= sizeof(buf))
-++							bsz = sizeof(buf) - 1;
-+ 						CONV2RAD_STR(RADIUS_ATTR_REPLY_MESSAGE, (uint8_t *)buf, bsz, 2);
-+ 					}
-+ 					break;
-+@@ -1413,6 +1417,9 @@ static int auth_diam_ans( struct rgwp_config * cs, struct msg ** diam_ans, struc
-+ 								CHECK_FCT( fd_msg_avp_hdr ( favp, &favp_hdr ) );
-+ 								bsz = snprintf(buf, sizeof(buf), "Failed-AVP: code %u, vendor %u", favp_hdr->avp_code, favp_hdr->avp_vendor);
-+ 							}
-++							CHECK_PARAMS( bsz > 0 );
-++							if ((size_t)bsz >= sizeof(buf))
-++								bsz = sizeof(buf) - 1;
-+ 							CONV2RAD_STR(RADIUS_ATTR_REPLY_MESSAGE, (uint8_t *)buf, bsz, 2);
-+ 						}
-+ 					}
-diff --git a/meta-networking/recipes-protocols/freediameter/freediameter_1.6.0.bb b/meta-networking/recipes-protocols/freediameter/freediameter_1.6.0.bb
-index 9f71d48d12..eaf104eaff 100644
---- a/meta-networking/recipes-protocols/freediameter/freediameter_1.6.0.bb
-+++ b/meta-networking/recipes-protocols/freediameter/freediameter_1.6.0.bb
-@@ -26,6 +26,7 @@ SRC_URI = "git://github.com/freeDiameter/freeDiameter;protocol=https;branch=mast
-     file://0001-bison-flex-Add-flags-for-carrying-user-specified-par.patch \
-     file://CVE-2026-139986.patch \
-     file://CVE-2026-154164.patch \
-+    file://CVE-2026-150359.patch \
-     "
+diff --git a/meta-oe/recipes-connectivity/gensio/gensio_3.0.4.bb b/meta-oe/recipes-connectivity/gensio/gensio_3.0.5.bb
+similarity index 87%
+rename from meta-oe/recipes-connectivity/gensio/gensio_3.0.4.bb
+rename to meta-oe/recipes-connectivity/gensio/gensio_3.0.5.bb
+index 0ddeb115ec..500c0f42ae 100644
+--- a/meta-oe/recipes-connectivity/gensio/gensio_3.0.4.bb
++++ b/meta-oe/recipes-connectivity/gensio/gensio_3.0.5.bb
+@@ -5,9 +5,10 @@ LIC_FILES_CHKSUM = "file://COPYING.LIB;md5=4fbd65380cdd255951079008b364516c \
+                     file://COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263 \
+                     "
  
- LICENSE = "BSD-3-Clause"
+-SRCREV = "e66b91f3359c432fe7e054486908d1caa22630d5"
++SRCREV = "e31c1647019982862342513be3bdbdf9e0880f29"
+ 
+ SRC_URI = "git://github.com/cminyard/gensio;protocol=https;branch=master;tag=v${PV}"
++UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
+ 
+ 
+ inherit autotools
