@@ -1,121 +1,106 @@
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.51526.1797864970566144620
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.51248.1797864977701461728
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 21 Dec 2026 06:56:10 -0800
+ Mon, 21 Dec 2026 06:56:17 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=l9XOK0fv;
- spf=pass (domain: gmail.com, ip: 74.125.82.182, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38abd922fc3so1691212eec.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 06:56:10 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=KhuNZIs8;
+ spf=pass (domain: gmail.com, ip: 74.125.82.51, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso7331818c88.0
+        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 06:56:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797864970; x=1798469770; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=apDAMNfQKXiA+TBQVkFiXuQulnCypWvKKW/jUGCOA9c=;
-        b=l9XOK0fvKoL7As3czjcl9Q+9zx+sse8wi0BEN4E4irG/SabQbAW/DhIHIE/OEa7MmG
-         kspEouDXStUSR7Zx3Y5eLZL5HNxS5H6poaUNCLkq80cjMenlEgbJHtt1XIkNAqc/hfuC
-         bFNWaGeGF3NQdm7JRTdQfbie2q6MVY5RZqkfau2naYvCePGg45Qx3StgwzTaEK7Jf0oF
-         MeCrFvYL5aUKLnx8yfpg9TgitmV2fjFGMQhEfJsOIEY6PG2L831/FzkP/3Fa3NPLPpaz
-         pM/MVkaw31vXlazWSp4KdyOerO7MNUuCQUIMT/xdg0ZmqDMZrkK/Qn0cIZBpHiu3nEZ+
-         XVFQ==
+        d=gmail.com; s=20260707; t=1797864977; x=1798469777; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=yUrVF0j0IP82eQVDNwZzdwK/IJYWZNpvVPGWGQT2hrw=;
+        b=KhuNZIs8zZ/eGGVNtwRpX3e8KZnoPi29llozIqOexJhxcZPCIF/dFY9b+Eb1rDsclk
+         tItzRlaBlJOr4caG3aCqcFdXiuMH5a/7EQTE597/DPlFhH/hz3nSs2LQtXV445zjuB/d
+         w5/LEaEHRhSU6W8p9DbWYfEXbGytXXZ7qPy5gHbeYalimc8wc3LMs4+xOqYbLpekNK+8
+         oyC9qCp+fEQwto8rH+gFHsFv5ZrJM/bRo9HOD5mVsjBFEC1QnRqUlOwHmN841IUm2b4H
+         MqgGb3fy6GPYi7HQc/AhCzMFJPeimxeBvJ01R1xb/2eCmpt1M9XbLna0aMQfnWz7tBhj
+         kgaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797864970; x=1798469770;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=apDAMNfQKXiA+TBQVkFiXuQulnCypWvKKW/jUGCOA9c=;
-        b=bK6bKyfeLQ7tYj5ZL3hLpz4Kn+n5l8oFpF2AbC8Sf1UX+0HZZy8FyG9Zjx6ld4sL+6
-         uGsaSlCYWbtalnGV14rhD4UzD0FOPghj0bkZv4v4tza1w7y53xgTX3FAq4St/htgfUDZ
-         JFxS3b65IuSSoplPA9Y4m8tYkmAT9u7iZWKFtn8xMn30DcExomDiHcOIPzTqPQPgArKL
-         VzJuxat1hmmcojmSZ+59JzTHsyVgnCamk6rOtP1tNC+i09srtYq/x2btkQL6whQyeJER
-         srApFLf2EwCrD5E/hj2gR6nI2WlK+Xs5Kn8CCIDKkc/NXtstBAqd7Nfd15fK/3y/ZU4B
-         uzmw==
-X-Gm-Message-State: AB4q+uGxsf9C3JWzZUOHg9vVj1ltMQqXkeXVX4RWP+GhiZt4M4oEMHGc
-	J1TacOiHcwaBXtBN2Y2j21WGUncldkG/Lz9RDTuA9gubU8MQZZpzLrFl/t1fpMGlE8h57ubH
-X-Gm-Gg: AZFdTZcE7La336xGCDVhFnMEqD6pKPQh8zcnWhV6EY/m2zDZg6u5kBcsQBYAJ33DAOa
-	PBf7X9IVqe964PXTHBYY1650ylwRVDVeTl5zlfqYzTh8F8ynKjIOWePJAnn5CV5JHfT0auLrxul
-	PfiO9r3bce3FaaNfy+kfia+5lcBdZwJ8vRjcMUXmuxZqgC7+Xo70JIns33wFpvb4wcfOUMxbkb8
-	7VUGXzNHfJdSIQvxmzbVH40osGA5K7hvP4goDKKJRRAigXO80LIQ6ov2e1Zlhc/7CFSxhp/M6zG
-	oE9iNntg9GVoRwhJLxCKu6fUVnvb4+pQg5oIOTPwr5zLluBMZqrFTpSUjLN04zM9cKwtq2a6AN7
-	Zd7pUtSypAmd1bXv7WBmYwjSOwEtt/vs4SEtmHyGIs7QvJZv/bv0kzPkHrJhUpiQrrcNZiy+6nO
-	xSQ4s3wOrnIt0kplguLXW/Tluj1spAtoY50b0gu58f2JrE6u1vxk6/XlFBRdFPiDMSN3+Q7ygw/
-	1d95pLWVhXAfo81tQjs0/ggq4rKginsnOZJRMhI+m0UBwxMQ+HfJyIMER9o7ury1eUkfb+l0RHn
-	OCzuZVzpGdlBnfseU0qWkEYMAsRmooTTFc9x25loaLVjrFxNeBm5Gm2lvTbP8NvDLGwTBjVSHcF
-	VWd6y3JeqxVtfvdpurMjBhBAFVGXQVoiEB35YvKv1hBkH/K8JCm7Rn21xclAwbm5B9PuxVn8alj
-	SmrgrA4VDrPnk2XmXXzXf5jrXEFobCIfmYE6UJNRyAHWCrILbao9RGqgOWtFnVSY2pyNTbRZmTm
-	3gObCzA2FaejIiqMEKrB5xut/a3RJK2mcsGExW1IVER0vDRso6NPrcbcIAiMK7qZeSeG6VKB2d3
-	KK/f3gsojJk4FRbm+RF8tH1gJQ==
-X-Received: by 2002:a05:7300:1907:b0:387:435c:c223 with SMTP id 5a478bee46e88-38a9a3900d2mr11448619eec.32.1797864969684;
-        Mon, 21 Dec 2026 06:56:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797864977; x=1798469777;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=yUrVF0j0IP82eQVDNwZzdwK/IJYWZNpvVPGWGQT2hrw=;
+        b=0CTHahCl/ld4tQO0afT0tS5L3iV6PDy05Iu85akattEsGSVAwPYrQJbbcoSFXQLpJp
+         5aOZiAPRfHLKonVp7a7d18zvfzVucIkuFMdKaSG4Bcj8yGUOXOKAWPG8Av6pXNaOOtZ3
+         ULv66WCqw5P8QlmEixK0oGrCAfkQ2jZCP9aeGtyq2JpiHfiA3fM0OSDAR4Kvn86eCHjZ
+         U07hso9fD0jTKIhj5yJVyt884DQD8bcAtkZ5rWFF2nmABpDJg9IMoeh8j4JXGxvCccwb
+         oTYooL2V1yYMZmOER2a/0q/R7+bvu/s1fH4X6+oJR0iaALUI5f68Kf4wG7RjrENUeKAc
+         C9RA==
+X-Gm-Message-State: AB4q+uE/mj/xuvI4bbipkaBchpZT/8/RHrzXoBQpNKE14fATex4ZiGQu
+	1qXTDlSMN7E3OH5kcEdPIu145nzJtu7xuGmW+aM7QKmo5QQUCqSUnj3NQ4N8tD9ySBT04l1V
+X-Gm-Gg: AZFdTZcOHOqy7Lw0tUa9bzmJ9jnmiTanckb+jYXBZoW3EZ8HXEg0H8vfbDp83PsHxvh
+	FVfnNBmWlSak4HekfezmUPisdLfP16dQTr4BuU5xza6eo8K3sklZj5OZhFZsrXHO9Qui/UDYw+V
+	zXZZgwcmi6pTdU5yE0CAlUXxqaDDb2Ifm2vawjaagb9u/bnrGtSIWMkpSkeB7xcR+//9iu1OlJP
+	LNNSvvM7GtHSPEIfEHKk2BA54/Q9XvOxpRPq+Xd0LGBT3fHMrHUfjXtwLxVJX347+CwbJVnXGab
+	7maS5CWgvTL9mblQnE8xXK8/AoRc9+wch77BNncnKnZ6AMguRDKBbT/Du0bV5t9muexqiVCgPin
+	aPJEAf5DUF8KDTu3I3QxqCrxNmmNjDri4ZAEcoqI4WARceLf5bGIQ81FxCWRYq9eAgEATSK+Vau
+	7YJ0kALdl0ERt4C9lCBhsmqOVXvWhq5/0AvT2CFmMyO8xKXY5DLIUCotwgMWhvr0TQURdDczkQz
+	Ipb+UUiEvTKR+QCNudgWUTRE0R1UmQ8mFcbql9alK9aRoyig06ypgGKreRGlvKBfoX+G+1AQVeg
+	t6VpDwLssODhaA5Q7cDntfMTJ/IoxiKyQK9dZX8GeFbVfBRE1HACK/UQkhW9C46u+qxuqTEKI96
+	PMHvnc5pyWT6zNxcHvU3wBD5a0666ZX4XpuAD3C1IfS4dNrni4Pc6pZhbFO+zCluu1j+ZHvg45d
+	GIXrJqohGSWaaq7cZGa/sXD5JgqmNsA+UMSFGwbw8DOlGwq57VbmVu31BK8dtAvV4V7w18H6q2T
+	RWgVeDKM9uX9Mzdj4NB9Lj/MmAEjvcPCnq90/+vBldL1iegA53+xfD4/dULrFzz6z1ruPD/10Aq
+	zu6NMoC3YKPWHKK5BgNtNqgYtg==
+X-Received: by 2002:a05:701a:c952:b0:1b6:2e32:f5d9 with SMTP id a92af1059eb24-1c14fd135f5mr6848055c88.30.1797864976953;
+        Mon, 21 Dec 2026 06:56:16 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99cd3e62sm24349362eec.0.2026.12.21.06.56.08
-        for <openembedded-devel@lists.openembedded.org>
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm27049450c88.10.2026.12.21.06.56.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:56:09 -0800 (PST)
+        Mon, 21 Dec 2026 06:56:16 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-networking][PATCH 1/2] nghttp3: Upgrade 1.19.0 -> 1.20.0
-Date: Mon, 21 Dec 2026 06:56:06 -0800
-Message-ID: <20261221145607.4042757-2-khem.raj@oss.qualcomm.com>
+Cc: Derek Straka <derek@asterius.io>
+Subject: [meta-webserver][PATCH] hiawatha: Upgrade 12.4 -> 12.5
+Date: Mon, 21 Dec 2026 06:56:15 -0800
+Message-ID: <20261221145615.4042806-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221145607.4042757-1-khem.raj@oss.qualcomm.com>
-References: <20261221145607.4042757-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 14:56:18 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134776
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134782
 Content-Type: text/plain; charset="utf-8"
 
-Hardening release, mostly against misbehaving peers:
-- Enforce max_field_section_size, limit unacked QPACK encoder/decoder
-  stream lengths, the priority field length, the number of streams
-  (also those created by PRIORITY_UPDATE) and charge the glitch counter
-  for more protocol abuse cases
-- Fix QPACK table index overflow on 32-bit systems, QPACK encoder
-  field section prefix and dynamic table eviction, memory leaks with the
-  direct QPACK API, pointer arithmetic in nghttp3_buf
-- Validate :protocol, content-length handling for CONNECT, reject empty
-  headers in requests and responses
-- New API nghttp3_qpack_encoder_set_max_concurrent_streams()
+- Several bug fixes from an audit report
+- Bundled mbed TLS updated to 4.3.0
+- The EnableSandbox code is split per platform; on Linux it uses
+  Landlock for the filesystem and seccomp-bpf; new hiawatha-sandbox(5)
+  man page
 
-The munit and sfparse submodule commits are unchanged. Add
-UPSTREAM_CHECK_GITTAGREGEX for the vX.Y.Z tags.
+Add UPSTREAM_CHECK_URI/REGEX for the download directory.
+
+Upstream re-rolled hiawatha-12.5.tar.gz on 2026-12-20; the checksum is
+for the re-rolled tarball, whose only change is that the bundled
+Let's Encrypt script accepts HTTP 201 on new-account requests.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../nghttp3/{nghttp3_1.19.0.bb => nghttp3_1.20.0.bb}           | 3 ++-
- .../ngtcp2/{ngtcp2_1.26.0.bb => ngtcp2_1.27.0.bb}              | 0
- 2 files changed, 2 insertions(+), 1 deletion(-)
- rename meta-networking/recipes-protocols/nghttp3/{nghttp3_1.19.0.bb => nghttp3_1.20.0.bb} (89%)
- rename meta-networking/recipes-protocols/ngtcp2/{ngtcp2_1.26.0.bb => ngtcp2_1.27.0.bb} (100%)
+ .../hiawatha/{hiawatha_12.4.bb => hiawatha_12.5.bb}           | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+ rename meta-webserver/recipes-httpd/hiawatha/{hiawatha_12.4.bb => hiawatha_12.5.bb} (94%)
 
-diff --git a/meta-networking/recipes-protocols/nghttp3/nghttp3_1.19.0.bb b/meta-networking/recipes-protocols/nghttp3/nghttp3_1.20.0.bb
-similarity index 89%
-rename from meta-networking/recipes-protocols/nghttp3/nghttp3_1.19.0.bb
-rename to meta-networking/recipes-protocols/nghttp3/nghttp3_1.20.0.bb
-index e39a05a755..99e5ed7123 100644
---- a/meta-networking/recipes-protocols/nghttp3/nghttp3_1.19.0.bb
-+++ b/meta-networking/recipes-protocols/nghttp3/nghttp3_1.20.0.bb
-@@ -9,11 +9,12 @@ SRC_URI = "git://github.com/ngtcp2/nghttp3;protocol=https;branch=main;tag=v${PV}
-            git://github.com/ngtcp2/sfparse;protocol=https;branch=main;name=sfparse;subdir=${S}/lib/sfparse \
- "
+diff --git a/meta-webserver/recipes-httpd/hiawatha/hiawatha_12.4.bb b/meta-webserver/recipes-httpd/hiawatha/hiawatha_12.5.bb
+similarity index 94%
+rename from meta-webserver/recipes-httpd/hiawatha/hiawatha_12.4.bb
+rename to meta-webserver/recipes-httpd/hiawatha/hiawatha_12.5.bb
+index 87bf6e5409..66fb9c8225 100644
+--- a/meta-webserver/recipes-httpd/hiawatha/hiawatha_12.4.bb
++++ b/meta-webserver/recipes-httpd/hiawatha/hiawatha_12.5.bb
+@@ -12,7 +12,9 @@ SRC_URI = "https://hiawatha.leisink.net/files/download/hiawatha-${PV}.tar.gz \
+            file://hiawatha.service \
+           "
  
--SRCREV_nghttp3 = "dc83309ca5fd2beb91cc5c030a2d30525e9f2a00"
-+SRCREV_nghttp3 = "e06a4e9d4e40880e396484c29db30413ac0ffaba"
- SRCREV_munit = "11e8e3466b2d6a8bdfd4b05a3d1ee7805c5d3442"
- SRCREV_sfparse = "4b313cfd2e1b389ae632b36dcd50402307289af2"
+-SRC_URI[sha256sum] = "c80f87b5f9f04520b57af96ac52905198f96de38c3b7d988abc0f758cdd46d2e"
++SRC_URI[sha256sum] = "4535e5591c4da4284cf787f094f8126a0b4e6b01e1182ff0c8c0a50f42ee837f"
++UPSTREAM_CHECK_URI = "https://hiawatha.leisink.net/files/download/"
++UPSTREAM_CHECK_REGEX = "hiawatha-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
  
- SRCREV_FORMAT = "nghttp3"
-+UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\d+(\.\d+)+)$"
- 
- inherit cmake
- 
-diff --git a/meta-networking/recipes-protocols/ngtcp2/ngtcp2_1.26.0.bb b/meta-networking/recipes-protocols/ngtcp2/ngtcp2_1.27.0.bb
-similarity index 100%
-rename from meta-networking/recipes-protocols/ngtcp2/ngtcp2_1.26.0.bb
-rename to meta-networking/recipes-protocols/ngtcp2/ngtcp2_1.27.0.bb
+ INITSCRIPT_NAME = "hiawatha"
+ INITSCRIPT_PARAMS = "defaults 70"
