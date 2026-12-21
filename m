@@ -1,65 +1,65 @@
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.51522.1797864962233708484
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.51239.1797864964189780621
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 21 Dec 2026 06:56:02 -0800
+ Mon, 21 Dec 2026 06:56:04 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=sv+tKZT0;
- spf=pass (domain: gmail.com, ip: 74.125.82.42, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a3c08d6928so6237398c88.0
-        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 06:56:02 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=FPNRnmIr;
+ spf=pass (domain: gmail.com, ip: 74.125.82.47, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so5562560c88.1
+        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 06:56:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797864962; x=1798469762; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797864964; x=1798469764; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Z4dWSe/yMcfT+OsjWg2v+k3USsHkERIJfSYi+htL49Q=;
-        b=sv+tKZT0qLUHOpeOEvtEAQvt7D8tDOXCrYwwt87/07iJniztC01uDFyJwhOLgNdcW/
-         TsYQB50seiRY4HqXilw5bPIeapf+k4fz1/Pi8EWNDjU7oBMC8U0cYPZ8NzHsJX8tmtpP
-         uR9Ts6w0h47xbUQj2PN+rXyrVPAbbiPL70qmXKZPQzNUbfJorkBj+Ue0aVe+k+/CZ2iU
-         mrO3oOIFwTdUMdqxOOiZ5S+Pt3LGqkED7lTwWhQusyCKkaSzEcvJkFZ/OV1mS0j69C+V
-         HgS1bAjAYuTRJM15toWbR45+1mK1+Y3Ee1tKaMx9fivzwbrG4FjgGoZusrtnPo+qDPzS
-         lNtA==
+        bh=xAEp8J2bv3EB2ec6mUeeyoqpVU1YqfVhSjO6mzRcWDs=;
+        b=FPNRnmIrmqqc9hzEa7wa/XnMIFb1r094LJe3d30dYN5WHFLKRImJjTXWSLKQrZdSUZ
+         gnZiplEOfsUF8w0zLW7fQ+nlPckcmFC025P6WQgaE9j0hwMmJtEn/zuLFZ3Sk1zqKR/g
+         hxYh22n+dKLkjwMdFYf33iQ+dqmOfSJU2LFW/tTriyHqSbuV+ycYvNEAEsMRqd1WCuoS
+         m78DFl0pLjt8lRqB2fBIX8HyWXJPz6CsDHteJhAmjFCLEk5hiFvRL2y+K/wkDhlP8v6Q
+         VLEGS+b6ksuc1oIbcrSOZb/mgwJUr3mnZqs6YPWv1d9eV3Cdi8sSadx9qVLQqphvG6Ah
+         QK5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797864962; x=1798469762;
+        d=1e100.net; s=20260707; t=1797864964; x=1798469764;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=Z4dWSe/yMcfT+OsjWg2v+k3USsHkERIJfSYi+htL49Q=;
-        b=FG2uALjuNgVlNgqRGb0Je14+Z4pOh9K9o/XVVueNdgnlKpArZ8NtrgshaJtY4+PLFt
-         6Z3BskQA5AeVHFLPSbnZwiKtYQWFmD/v9jzpF2X3erVExlX4duAsqC66EfFs2r8IK3Z3
-         cbAw+m7eUpoQhAS6HDAm1UuMJp+Th1Q8yg7dos8H5xM1yOWMbHvAGXo7sQ0vZ+eCkJL0
-         mYftiArkx8JRrFYjZ1RLwBlrbuXJ9r3T6L7OVyvHNvo5RIwq8WvTCCTGHVbVBDplmkXi
-         dIw0dlrkZ2aeBqUWQ+iT3rdcB09MM8ZB0hPCT3r48dVMtNIe2yFgYkG4P/9NkxobBn8Y
-         jwxw==
-X-Gm-Message-State: AB4q+uEi6fXDz+fjSkfw8O5Qyf7qDMH6u1S71UY21axkHDMjSquXDj0g
-	fm6ktxs57iDcAgh8rt4LOarJUG4gM1GKla4AiiTmnRnIgecuFnp7+V3aDkaLgmNINwO5eq0x
-X-Gm-Gg: AZFdTZdhK5FIR72U0WVswmK4hkJ00LwLix3gdzFw+aQ5j9AnQTyGrnUQf62RkGnJq6O
-	kwyW2+aSBzT79qFRqGygu1GW3yVWgaUDLwwCSNM9kIueU42rbnjdkeck4lRzQyR6JrcjZ5BIXDj
-	n9pV1O+A204iq9FTXhg13YFbs/mKant/8pxE9ZulV9yheynf0hbADmWjb+qALPdxY/VdCxMYfbv
-	ZI4qU6NGiA6SQHKciOGY2jh106V2VvdFckOvE/nlRNzFdo1DbIWjkWO/UrWmKWJPDldOhfzmgfF
-	umEIacmoq5eujXuacl+cmIDOn7ivBTy2Dx4zzH2vEhtlUDKV+nYxLjA45LwehnO/EYmzMll1QeR
-	RFykVkQDqar27oaWBzc9pxAnbK5cCxJrrggRtP/Wpj3jbrsKiKIvXwKRo9lKw1tgk9QAtzcyIuQ
-	LVdI8TFSGB6Wgdji5RostHA4QvmkMlxFoTHYY/FKlPcXlp4e1x0UlpUYki1tZ+PXSqq7/nnlF24
-	xmQlyYQjjSBV4KJpVT4IGYdAP6REgckFl5oyyocwoS3ywJiecaVteEMSaGae283qCaWAvhiC2x0
-	bKoo7L18pxcLJivIKvRxFgJKpGhSqCXzIMENNqTWISexRW4w0ADLd2ZYeN85q9gEXlPllp76iey
-	S0MJwPeWwO/K+uryq0GsE57Uth8SCFSU7hIiJ1pU/zBJ5ufTVSfy4SQ1HV9K6yoSim+TkFV6euM
-	Axh1abR6NvPy3tOPggmOjqcbt3pX/uNpYh3AA4R6eZ2RGHewQuR08NyDnKCH8qlJ+g7ZHe2jy5w
-	nA+ZsehC6yfD5lscoeiWGt/HhSi8v6aA1az6VikgG+Lt/1GQQoQz2iNHuEGBXhzKJfP4rLq8wVA
-	fqoaFdSQt58hRzGOlm/ErY2fdg==
-X-Received: by 2002:a05:701a:6989:20b0:1c4:52cd:f658 with SMTP id a92af1059eb24-1c452cdfbcdmr4029602c88.26.1797864961487;
-        Mon, 21 Dec 2026 06:56:01 -0800 (PST)
+        bh=xAEp8J2bv3EB2ec6mUeeyoqpVU1YqfVhSjO6mzRcWDs=;
+        b=kw+zLgzFtZpquVxzd1AXc/54FpgV4Pk83yNzw8D9fPHdGR3cS5ycgO5KPjw53TgHV7
+         0y2A/NTPyBesZhy7g9+NO4jq9MPm76stTacJG36E9O6irPyGFMqplJX6Ed44Gpciha6F
+         T/IE98nW2ZviOMe061ocfJnTMo6ByHR8rLne2NbDDqLBxueiQKFhtBa/ZylR96O1bJGQ
+         HLYkDjKGCCPY6+YlXQB4nPOudHRYLw/7q+t8XJDVCzNorVLPUsfDMCc84scCw2L+zjZS
+         wvLPc+NqHW5ldQaXmA/G/AakBRM6MG/9m5S9ai0U5Ktif+4LWIPNxCoNAOrM9BYH9MIr
+         xOAA==
+X-Gm-Message-State: AB4q+uHcoTobgpssQpgZ0Yv5h+JfJU9T0ZIo79ml8N1C8Jt8fKVsPGQM
+	NVbOSpGPyDIPWT8au31E2+ovm1+QeTMcaBdW/zwrXvrhK80XlCrmd+XP35tMJgC990i8XSZk
+X-Gm-Gg: AZFdTZeDMuwKUtHeP44XRj+GbO2LypI3gNsyRxCsNipN8iEx5Ab/BW0CiQnhNXeO+66
+	W6+nbbonkj/wSRODMlkgUWdJkT9/UzISOaItjMUbmlFgR1XdFakA+XRc6UpF4jKkp2gb8OVG/28
+	9+8Ls460lazfHWltO/u5xqdtCxKrb8BoWxvDA9sTmxCsMn+YExANMnnbKoTCkZJXVonyWKl9Zht
+	0HGy87az4o285T43JFqZnddVtL5Xzt9PM2c4gkgKKPAE1TaU3M+7Rc9s7zhSH3LUzDVZoWE9Tm2
+	x+unofHGmwU3hY/5jhqTCIznWA2wWsDJRPO6aaE5daUPPh16AzW9Ng/NHdKa79lhKuHzRX3rhjI
+	Yv9tSPlTiXWTbNi2p8nIeokqmb1zUDxkV188KsB2nqxdsuX31zAoJ2vMF5OQyFvpIJMQB4kyTg9
+	Adubm5LFvoYALb73E776ktkNNfds3VXRu4N4zV3nL6ThEsy4JBFy63CrFfystg1QpqwV98+pJY4
+	JleLqRIwFzIMdSs8CTBPcfb/ol97S5WM1LNlg4k/2ykpwQoTxg006K02qZlKnjKyw21xDHKx3dF
+	K4C0KqrmeuUE5bQ0QVELh3HxljojVvYjPoQw68pl+OvQ0duxIlc7JG3pv0eQ1EGESReDo0VDqiq
+	q6GwpDCbv2vvIrGttO87z646vtvD84hvG5JaK733hz4HGJ2qrdalBtO0GR2HJMjN1ElB/OZ5FgM
+	VOi3cE/7rlvLHMNikTcbE24yAxpKTmSg9woSz9rMA8SbeQoPRnL9zk1gEor9cZVg4h3koRCIgAx
+	WA6OtRO+JW/vrco1wPAgwr/OUg5MkW3V8GlBeG2vFDnq3aCDvEiZnlqkJPvN0O0c1bscyt+inQI
+	Xx6FmuJrEVBGrcM3Io12oiPPKOCkEYSvlDFEfFbCEyYnM/M=
+X-Received: by 2002:a05:701a:cbda:20b0:1b7:7637:250a with SMTP id a92af1059eb24-1c14ecb6135mr7132051c88.8.1797864963491;
+        Mon, 21 Dec 2026 06:56:03 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm29634474c88.11.2026.12.21.06.56.00
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm29634474c88.11.2026.12.21.06.56.02
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 06:56:01 -0800 (PST)
+        Mon, 21 Dec 2026 06:56:02 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 6/8] tesseract: Upgrade 5.5.5 -> 5.5.6
-Date: Mon, 21 Dec 2026 06:55:52 -0800
-Message-ID: <20261221145554.4042684-7-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 8/8] asio: Upgrade 1.38.2 -> 1.40.0
+Date: Mon, 21 Dec 2026 06:55:54 -0800
+Message-ID: <20261221145554.4042684-9-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261221145554.4042684-1-khem.raj@oss.qualcomm.com>
 References: <20261221145554.4042684-1-khem.raj@oss.qualcomm.com>
@@ -67,43 +67,49 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 14:56:07 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134769
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134771
 Content-Type: text/plain; charset="utf-8"
 
-- Fixes many crashes, memory errors, endless loops and long run times
-  with crafted images, model files or parameter values, found by a
-  security scan and OSS-Fuzz (upstream asks all users to update)
-- Faster LSTM code on ARM64 (NEON, SDOT, i8mm) and x86_64 (SSE4.1,
-  AVX2, AVX512-VNNI), for recognition and training
-- The legacy engine no longer limits the seam search of a page by
-  default
-- Source now ships an SPDX SBOM (sbom.spdx.json)
+1.40.0 is the stable release after the 1.39.0 development release.
 
-Add UPSTREAM_CHECK_GITTAGREGEX for the X.Y.Z release tags.
+1.39.0 features:
+- asio::eager completion token, trampoline executors,
+  execution::staging_executor, cancel_after with a trigger operation
+- Multi-datagram send/receive (sendmmsg/recvmmsg), a "spin" reactor
+  backend, Perfetto handler tracking
+- channel and concurrent_channel promoted out of experimental (the old
+  names remain as aliases); dependency-free spawn() on x86-64/AArch64
+- Behaviour change: io_context::poll() runs the scheduler task at most
+  once per call; custom handler tracking must accept
+  ASIO_HANDLER_CREATION without the context argument
+
+1.40.0 fixes:
+- epoll hang after a failed or EOF send/receive, co_composed leak with
+  gcc 14+, execution_context cleanup when a service_maker throws, a data
+  race in channel try_send_n, io_uring file operation hangs
+
+The remaining test patch still applies; restinio and crow build.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../tesseract/{tesseract_5.5.5.bb => tesseract_5.5.6.bb}       | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
- rename meta-oe/recipes-graphics/tesseract/{tesseract_5.5.5.bb => tesseract_5.5.6.bb} (84%)
+ meta-oe/recipes-support/asio/{asio_1.38.2.bb => asio_1.40.0.bb} | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-support/asio/{asio_1.38.2.bb => asio_1.40.0.bb} (94%)
 
-diff --git a/meta-oe/recipes-graphics/tesseract/tesseract_5.5.5.bb b/meta-oe/recipes-graphics/tesseract/tesseract_5.5.6.bb
-similarity index 84%
-rename from meta-oe/recipes-graphics/tesseract/tesseract_5.5.5.bb
-rename to meta-oe/recipes-graphics/tesseract/tesseract_5.5.6.bb
-index 0f17b35f9d..d243b5c595 100644
---- a/meta-oe/recipes-graphics/tesseract/tesseract_5.5.5.bb
-+++ b/meta-oe/recipes-graphics/tesseract/tesseract_5.5.6.bb
-@@ -5,9 +5,10 @@ BUGTRACKER = "https://github.com/tesseract-ocr/tesseract/issues"
- LICENSE = "Apache-2.0"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
+diff --git a/meta-oe/recipes-support/asio/asio_1.38.2.bb b/meta-oe/recipes-support/asio/asio_1.40.0.bb
+similarity index 94%
+rename from meta-oe/recipes-support/asio/asio_1.38.2.bb
+rename to meta-oe/recipes-support/asio/asio_1.40.0.bb
+index ef2341a67a..67a8cf4cfd 100644
+--- a/meta-oe/recipes-support/asio/asio_1.38.2.bb
++++ b/meta-oe/recipes-support/asio/asio_1.40.0.bb
+@@ -19,7 +19,7 @@ ALLOW_EMPTY:${PN} = "1"
  
--SRCREV = "4292f6890aa86ef64eba32090358f40f69dd6d28"
-+SRCREV = "fd17c671c51d6f752f5497345b8cd789297042a6"
- SRC_URI = "git://github.com/${BPN}-ocr/${BPN}.git;branch=main;protocol=https;tag=${PV} \
- "
-+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
+ LIC_FILES_CHKSUM = "file://COPYING;md5=068306999fcd4c4f2ba32622dae406ac"
  
- DEPENDS = "leptonica"
+-SRC_URI[sha256sum] = "c04e0e66ac29741faad763a56f3c50196421d4b968009fc237c53314769bf8ad"
++SRC_URI[sha256sum] = "e5a837381f48370cff194b926589da81582091f22676bf6f5f7c27ffd66abdfe"
  
+ # Releases live in per-version directories named "<pver> (Stable)" / "<pver> (Development)",
+ # so match only the stable ones.
