@@ -1,110 +1,106 @@
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.47418.1797848329839535530
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.48031.1797851341445787550
  for <openembedded-devel@lists.openembedded.org>;
- Mon, 21 Dec 2026 02:18:49 -0800
+ Mon, 21 Dec 2026 03:09:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=DuE0XwMY;
- spf=pass (domain: gmail.com, ip: 209.85.215.179, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce1b324c772so2210855a12.2
-        for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 02:18:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797848329; x=1798453129; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M7+ZcBgFwqhCyH+zKVDibFp14fCf0uf8WdLnxeLv/Bk=;
-        b=DuE0XwMYTr/SU7LfDoTWB4/IsKBIdGDf8b3o5MU+6TvMAg6OAyMZs5v67Vcn0HEpn6
-         UJcwUjzNqx8ETVO1v/otEPJ/ii64W3HsP9IGO44Lto/qw59Lg5TtmXRd2+lw2wjMprLz
-         eGQc8UPWrsRhPP/DxdTYOGy/BwJ9T38hG1/nrRqdamGtZ5uTDqGyKt7Dtn+q18sxvxGX
-         J6faxH+vZqhL6qGfVCApeM9AwJeecXs6kvDfFKlrOl+zfzAH+qOp4PWSlimkSSoxecnt
-         Ez7/9eCw19H13AnM0p2jbHbB15nhetGBq5AmRLQGJCVUGEHEgmdOS2gMcPgMk8+iYi8k
-         jJLw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797848329; x=1798453129;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M7+ZcBgFwqhCyH+zKVDibFp14fCf0uf8WdLnxeLv/Bk=;
-        b=nZcsddN1EnvYgGNAKR76zc+vjIlj9eKBm/kJtP0V7Rjr8kwu22LPKUq6DcEHiW2Oso
-         KNfXci96ZDz2+2t9WGSOOiRQjdzhfv6Ytz7XaFoh4uYSUKZ5MdFEpvXT89ThuOWQKEYG
-         Vv7xO1FWLDdg30PfY4ecxEyKj8SoyGVMfpcBrSZ/laJX8Yey3bSxOM/1I/TDmbpgC16H
-         pefYXOUSfUMq8u0R5jLvaxON66ghLtF2aICQSaneuB+1buWh5ZZfIrVJjA7RlgsVtVPQ
-         MfxADJ2YegUoAXq+pUcXUk1EX9N0dCyokMGjFDUD+3Sjp/gyIkLUVrZNVCLcX/e/bTz3
-         bpwQ==
-X-Gm-Message-State: AB4q+uG8HLFbVxaywzPtzKcyxJlorWn9BIfvdWejlAs6HZpO2th0LUfh
-	iQTzJ0Tujqx2kn27fd+klFc00meUzw86oB81vq1Y7jjd32PCaUStrU0KP1NVNg==
-X-Gm-Gg: AZFdTZdcehyntCafgZDp/qMHT73g/11E8/Uoxu5sYcaehj0tKle0+0+lppOnanbCLwr
-	kxLSZ49eP5+YRPhQtZL0RHPPSwO2W6Fpnez4KhhyEq3HmrFd2CYste4w1qGUnaH54zMuLCzwWTc
-	WXdDDEN5U4Iusd41xPI2B9c5Sqf0fZvxIlle+448Vt/3ftwB0Eqf9ZXj1W8CnrTq04II9dq6ZCq
-	s2Z61qGXPgregeXerPINJJoSLPGHyjx1wksuuKDB2Lovq5GSRsrzaul/Fg87xZhyAbkZ4BXVmr7
-	Hy0vOr5S//IC0P68P2Oe2IjSV3RbhY7yt5jcI8uqAe9vyD7R28v2GhEuX1aYfnztoW3/kbqSMwE
-	4Xt+qWmt+TmLW+oVt+4idfK1anX5pM4acmE+EpwiVdwBGs1tLkfbZQj5s3G23AuQK++JhjW/tN6
-	x7vYDVIaNrwHpkufN0gorSIvMdWK9NhZimNGscRvz8EdrOsYrPb7JQdQQZ6gM4k+xTj/4dHAY4Z
-	0rBQACEBZ+0zqK9x1KagGYERT7mZESTJSeT10QzjbQMnn8Vz71YYGGLQXkwvKTMqilCrVuQJ/Rq
-	ve9TO0U46JlycC8biOHtMwb0jQjIZeH+2sebmFO7+wLINalHw7dhqIH+WSG1h9mOH/+BrQ0YLVI
-	IyAKZwKWHJpxSaEKNJ2uPYU/jXkXFH1W8efW0G1vlMuZP
-X-Received: by 2002:a05:6a21:2c03:b0:42d:2212:c967 with SMTP id adf61e73a8af0-42d2212cd17mr5129376637.65.1797848329212;
-        Mon, 21 Dec 2026 02:18:49 -0800 (PST)
-Return-Path: <ankur.tyagi85@gmail.com>
-Received: from NVAPF55DW0D-IPD.. ([147.161.217.17])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143acbsm5374566a12.11.2026.12.21.02.18.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 02:18:48 -0800 (PST)
-From: ankur.tyagi85@gmail.com
-To: openembedded-devel@lists.openembedded.org
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
-	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-oe][blacksail][PATCH 25/25] gensio: Upgrade 3.0.4 -> 3.0.5
-Date: Mon, 21 Dec 2026 23:17:35 +1300
-Message-ID: <20261221101736.2032361-25-ankur.tyagi85@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221101736.2032361-1-ankur.tyagi85@gmail.com>
-References: <20261221101736.2032361-1-ankur.tyagi85@gmail.com>
+ dkim=pass header.i=@pengutronix.de header.s=20260414 header.b=g8ozBn9R;
+ spf=pass (domain: pengutronix.de, ip: 185.203.200.13, mailfrom: mfe@pengutronix.de)
+Received: from ptx.office.stw.pengutronix.de (ptx.office.stw.4.pengutronix.de [10.9.0.3])
+	(Authenticated sender: relay-from-ptx.office.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 27B9E202012;
+	Mon, 21 Dec 2026 12:08:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797851339;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ud99snIDZOPehvlCSlcmUpOBllLXGiEs0EfpUxUQqJk=;
+	b=g8ozBn9RLwRjLKd3gKxe5eKeT/iYBAF4MGl5+ZxHpcwOrvBpDLpVMkhGg+e7VnnWO6ur2T
+	sLprSNf9O9d1AroBPmRj2IcD30nqs7zaasdrhYR/B5iaN6Ayl/a2lgSOhB3QREbgTujUVl
+	5LTFpESIV2qYqGAQDm7cyXXVbqcKCOhJ64M3wuy1TstnUWQkaGUVrgvtk1SqbOpdGU2yf8
+	zWFGidj20a4hE39zl8I29b/w5B2Q9MrATwcDE4E/HzC0b4euMl4RnNI6Tnu0ht3rXJkvll
+	OToNbPJIBLNPWmsuG7iqxUXUaKTMpppjVIA70MmiOX7Pql+xDE4t8MwGCyalug==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797851339; a=rsa-sha256;
+	cv=none;
+	b=CdnzSmdE9mwQ7LOTN3YaE0YyfNW6Ilv+dfutnPBs+JmLUcWPAZpvAQyC9N5lXUsRMo0THk
+	S3C3/zSSejz+4YbDqHzuG83upyVwQmflkIde9s/jMUQy6XXGfQbLLm4/2RNWuHNwIBYdge
+	eykdCiXMAu6z13hUeTjHIKfbiOpgX7fAGNUdbWHPUrfjcfg/LTpesaOl3voaCdVT86sCPB
+	bdcBdTbHVK0e1r0j8VN7+l1C2S1k7AMzyOwuknGWDttRvgyRnjlxuzLtQZkJnv9YnB0EzD
+	IyMVtd8h1ZrtonTez/Ez2de5tNeZ3wpDy7XRVl3oCtK6xhXKNhguybVQOZ4fQA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-ptx.office.stw.pengutronix.de smtp.mailfrom=mfe@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797851339;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Ud99snIDZOPehvlCSlcmUpOBllLXGiEs0EfpUxUQqJk=;
+	b=DgM5x9sWp8MeeEJaLzePqKxHPzPZoNn7/3omyWny2tDtO7dP4O0u3DP0gzCVVK0ro7g3PM
+	5zWvodXvB27oM8S0kPrqVfDFCikOEVh5vEDJ3El4bD62QiBFrpk/itZbdUh5D7XyzTvBf9
+	cqy9uPR3wEYJ+q7hmaB3vM68Zzc/eMLgqcszIrsQWKnk6L5YDQXPKz7hgqNiBcITg5xbyr
+	U11x15/yEyc3q5zn32s0XWiIqM483J+w3ArjNpimVJximz43bJodF5r9XyBFy+hWVkU4NA
+	xSDPEPPoD8boYFMCpHKNJGrd2CWoORrkfcpLXBgBILrGsdnwKVl2tqZD5KiXTQ==
+Received: by ptx.office.stw.pengutronix.de (Postfix, from userid 1064)
+	id 100A41BF7CD; Mon, 21 Dec 2026 12:08:59 +0100 (CET)
+Date: Mon, 21 Dec 2026 12:08:59 +0100
+From: Marco Felsch <m.felsch@pengutronix.de>
+To: Khem Raj <raj.khem@gmail.com>
+Cc: openembedded-devel@lists.openembedded.org, yocto@pengutronix.de
+Subject: Re: [yocto] [PATCH v2 0/5] rsinit updates
+Message-ID: <ivp6kyzy3pel34nhzol2pppnsajuakakhvofk4nmhpgxnqkqmx@grtrabvgjfvc>
+References: <20261218-mfe-rsinit-v2-0-0df6905e8b95@pengutronix.de>
+ <20261219160719.424923-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261219160719.424923-1-khem.raj@oss.qualcomm.com>
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 10:18:58 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134756
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 21 Dec 2026 11:09:02 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134757
 
-From: Khem Raj <khem.raj@oss.qualcomm.com>
+Hi Khem,
 
-Upstream calls this a security release ("upgrading is strongly
-recommended"):
-- msgdelim: use the proper length when allocating the receive buffer
-- mux: set all transmitted data lengths to zero on a received close
-- telnet: range-check the RFC 2217 baud rate and startup position
-- error-path fixes in ax25, ll_fd, net_addrinfo, telnet and serialdev
-- OpenSSL 4.0 build warnings fixed in ssl/certauth
-A Meson build was added next to autotools; the recipe keeps autotools.
+On 26-12-19 08:07, Khem Raj wrote:
+> Hi Marco,
+> 
+> Thanks, this landed nicely. A few small things for follow-up patches:
 
-Add UPSTREAM_CHECK_GITTAGREGEX so the -rc tags are not reported.
+Thanks for all the further input :) Definitly worth sending a 2nd batch
+of patches.
 
-AI-Generated: Uses Claude Code
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit 59c0d49f8065f2c8f0753580257a29118b767184)
-Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
----
- .../gensio/{gensio_3.0.4.bb => gensio_3.0.5.bb}                | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
- rename meta-oe/recipes-connectivity/gensio/{gensio_3.0.4.bb => gensio_3.0.5.bb} (87%)
+> In delegated mode rsinit-tiny's do_install reads a path with MACHINE in it, but
+> the package is still tune-arch. Two machines with the same tune then get
+> different signatures for it. Setting PACKAGE_ARCH = "${MACHINE_ARCH}" when
+> delegating should fix that.
+>
+> RCONFLICTS in rsinit.inc compares against PN. With multilib, PN is lib32-rsinit
+> and the conflicts get the prefix too, so it ends up conflicting with itself.
+> Using BPN there avoids that.
+> 
+> The deploy dir check compares DEPLOY_DIR, but what's read is under
+> DEPLOY_DIR_IMAGE. If someone moves DEPLOY_DIR_IMAGE, the check passes and the
+> init isn't found. Comparing DEPLOY_DIR_IMAGE would catch it.
+> 
+> Since the ptests build with panic=immediate-abort, the first failing test takes
+> down the rest of that run. Might be worth a note in rsinit-small, or building
+> the ptests without it.
 
-diff --git a/meta-oe/recipes-connectivity/gensio/gensio_3.0.4.bb b/meta-oe/recipes-connectivity/gensio/gensio_3.0.5.bb
-similarity index 87%
-rename from meta-oe/recipes-connectivity/gensio/gensio_3.0.4.bb
-rename to meta-oe/recipes-connectivity/gensio/gensio_3.0.5.bb
-index 0ddeb115ec..500c0f42ae 100644
---- a/meta-oe/recipes-connectivity/gensio/gensio_3.0.4.bb
-+++ b/meta-oe/recipes-connectivity/gensio/gensio_3.0.5.bb
-@@ -5,9 +5,10 @@ LIC_FILES_CHKSUM = "file://COPYING.LIB;md5=4fbd65380cdd255951079008b364516c \
-                     file://COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263 \
-                     "
- 
--SRCREV = "e66b91f3359c432fe7e054486908d1caa22630d5"
-+SRCREV = "e31c1647019982862342513be3bdbdf9e0880f29"
- 
- SRC_URI = "git://github.com/cminyard/gensio;protocol=https;branch=master;tag=v${PV}"
-+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
- 
- 
- inherit autotools
+I don't know the policy behind ptest and OE-Core/meta-oe. IMHO ptests
+for the rsinit-small isn't very useful at all, except for running unit
+tests with different build options. Therefore I thought dropping ptest
+for rsinit-small too, what is your opinion on this?
+
+> We haven't exercised the glibc + musl multiconfig path yet maybe it will be good
+> to do that set.
+
+Can you elaborate your ideas please?
+
+Regards,
+  Marco
+
+
+> 
+> Thanks, -Khem
+> 
+> 
