@@ -1,282 +1,139 @@
-Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.7455.1797980413802483850
+Received: from BL0PR03CU003.outbound.protection.outlook.com (BL0PR03CU003.outbound.protection.outlook.com [52.101.53.124])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.7178.1797979241707039586
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 22 Dec 2026 15:00:13 -0800
+ Tue, 22 Dec 2026 14:40:42 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=z7mqHG3H;
- spf=pass (domain: gmail.com, ip: 74.125.224.42, mailfrom: raj.khem@gmail.com)
-Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-681e5bf3614so1284901d50.2
-        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 15:00:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797980413; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KseWMQDTjw1u5cDViwAjFha11JVDoaQTE4iWSPgTE0ENvKuHE9KkI7U5Ug80+D5gDZ
-         an4TGr/ta5ReaAPH4pubmakae2q3LONj7jaLxJ5GkPhVRsVRBizRxTYlc3Zn3WmVtIKU
-         RrrVkGLidqFWbX/ZG68nBo/Wc9gkYRhPQ4r6uglC/bJ/QbF/o8IGEL6vc/P43fjZt1en
-         kFVY/BB40h/VQrTn8AOdYsTE5qmvjj1AC1zHlIV9PzyxjBvfISoYzn0uV61zu8wIgc3M
-         +EJLF1XZbg/Z63JA65CE9uxoXQ1OUucYFsyX6HJvhWC2G71l50LFeMVRoU4W0Onu5ItR
-         Q8jw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=6KSQvwJcZLUQ2DohQSWGv/dRqnqb5ggGOJ+jWuutYds=;
-        fh=2GLhWM3KoFOXCnDU/RZwLCAFFY/uxUElxuaXneOhTuA=;
-        b=rxH+IqCHvH5od84rGZDFP0SEWK6Q3GbC3DWywQdCfz2A7dn494HkcR7ghokD91h0OJ
-         AqcJuseG1T5Nb0D9S2/68lYCl12lrFpuJFBdrk6+IeQpK1aunuIyqTmGHwT6HnH1vXNL
-         40AOtjD5kqh8jWkQfcy1BS0KnJnyZCyH6mE8bd0qxkaVJ3Mz5cPk4/kp5OVUbiwzjC5i
-         K9+oxtxh82Vp69ucaSXtcKMVHppp28K6MbYhFenzdmMFfwGEs3oUOkHXXQBMJer4Q4nj
-         pBL3sSSBPeDQl8EV2ifq1UHj06OxhCtxxJPaG4FQNWBazR/PdjRFanaWT3fR6LjHBfU9
-         Zjpg==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@novatechautomation.com header.s=selector1 header.b=ZkkWC4wA;
+ spf=pass (domain: novatechautomation.com, ip: 52.101.53.124, mailfrom: eric.schikschneit@novatechautomation.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=KgStzUYMOmd/jtBtDzRRBmJ0w48fkCCavXowCnKmfHtvjL9C2mQUG3PjYo+49CW9DQQd6lwZmIXi1apZ/smvFMLgvk3TuwOSbu15/0QyBeNUKHQnQLypZDCIMevRRGGuLDkHCHI4X6rBHYTtS782AnXH92UWFv3SXvXzftWHxPVlonSLIOW9KLAbumZnAd5OrsjuWOxBpwHRspxaAsidaSr2HoF5pOxH5bZmKyfCYb37DkpDCwnQmmA3atxVwlnmrjRjntHIRpmgXBBDMcTGCAotFD3GiyeV2S4UdO5sacderwmfPK5PvBNXMCiXkbqcozAEAZD+wjN1P1I0eXnGnQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=om4aHYELArdWPRSBudNMlKZy7zoYlTgvTkucOuPItz4=;
+ b=k+blm4cQesJ5D9t1p27a+KeH8IU+Ng/ce2X50KW1sKj4kJ6texhl2mAV33k5I5XtYr2toab0G7eC+gIJHnM2zdMgTptnBev1IZ2TFg3dPd5uM+R5UUajJeH2YNUqzh+8khRSzRFZU8gAsD6wxyG+LySk0mY0JjUPAN+Acp/EozYbllHGfUNAmlTLQp4/cbJsHLV9IlZ1+JC1wnF1RIDG2hcT0rIRU9GMxftyO4Wxs4h9PGCwR5MTW4v5Xkq9TpRsYRHKQ22kCj0PNf7YRqkn3KHo7ID5QkF0Sr87fwhyOw22kmslW9bcB38HSk8kbGLmNv58UiPAUF6lXpL3hyzqcA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=novatechautomation.com; dmarc=pass action=none
+ header.from=novatechautomation.com; dkim=pass
+ header.d=novatechautomation.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797980413; x=1798585213; darn=lists.openembedded.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6KSQvwJcZLUQ2DohQSWGv/dRqnqb5ggGOJ+jWuutYds=;
-        b=z7mqHG3Hul5rgovbF1GLTsagKQ4nF12gsrAl1Wb01MXmhFK3elV9lPUVuE7ewzqr7V
-         XJAyfGdkjIOh7leUubE9FEE5WMlOo04eNUSydmEgpL4jkNka5x+4jbHuJHfBXnXqbTtA
-         v222CTNbwklR65uWcUNQsZnIsH6ow6z1iS2+oS5K7ieghKoJyvz2We1vSZKTmtc5Q0TT
-         XW7Mm9TYXKncghyFJFvQUXv2ECEe8U/ufpPWaPo9CPduuzBhi7eOUXpybuVW3lf5mzin
-         DCGLt/GPGMZbDAyGN9EvN1131ocDSi2kNEaDziECuUJKE9e/R+VVf1O1uoEGVj6QxS70
-         Vdzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797980413; x=1798585213;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=6KSQvwJcZLUQ2DohQSWGv/dRqnqb5ggGOJ+jWuutYds=;
-        b=FEI8+Ih1ntw4kGXh8JGnnpN69vhloywSVCmH/A2fTmL5i5XkwPw+KIz0ECOO1yOw9B
-         cr/E5LoJzZ/BSttMBPd6bYPNyrbHpsCHFe+mOteaCyGmXlsI5q0H0wx38Q79WBfyoB4P
-         lh2rqOvR1mb8QmWjcVFJU1vknVSa8m0I8f9chh6p0t3CJ5r6t/kERx8lQ/9FTiUNV9Ms
-         pqpISvqPSJqliA1RDOJthIMdcvUelq08FNYMzMcjDHiJCT6sw1Xj/ZwtQRJ9TDpaf9bb
-         yNeBcoXAzdCJEy9FU8yQPJFgr/zPt+0BAFjZqubztSuiaUcJJL4CsK0PRtIfEKhjwfno
-         dEJw==
-X-Gm-Message-State: AB4q+uFHPsG8oeOkqHFq0/WUgJG0mfnYASKgWE4ctJe7Fu3Hwhoh555w
-	cSIs1wEbD+sHkaIUICaDLz3JT+tDnKkj2ks+Sam6VgmXxPwJ3EC58kU9pfEA4KmCz2YPnIkXTxm
-	bHGBv2xNtMsp/zUr9mZ9Fs0ZYWu/31vk=
-X-Gm-Gg: AZFdTZfconrYVWschxGtwIh3Y7IhSithY5Moz/pYGl7Tws0kyptZOkFjzNxB8bJpOzk
-	brEUladxwqMUxcPBkeFFW+b+nsYCMbdDyYTysc35EXWVGKq3ZgXmKqa86PZAakjcSbMKfwY5juJ
-	YOW6o2iYYsswpINTNBV6bUze0B30n1p+7I31mZORwKPHBPMU7sdfKACgz5xwiPfSCHNFvr5nl7Y
-	T/sE8Dw5QYf9zOoj3PV0C6N7eV2RS0+gJF5Og8Uzvn9RGt+hzf9bRvxQSSBR5BUP9jtsl/TkLXW
-	52c/ZiltUTJdpdilMFAZZ0FOCkRY1sn4u0Y5koyYiU/z9RhT9ZzCmCUkz5/KRTsK0/B5wwmfVkb
-	vo7HfS60bHEq6w5pEm5A3zvHt30iNbhK8NyIAijGlyf4odQwKlddW3VQQpiUp+LoJ0iXm6oUhrn
-	JIU32tcIMcUpsHANXT0SqMu6p0tFHGxPUwpyhMtPVhJtpttO8tFZV8+ohf6iLVtpvTrcyiGf0oR
-	NJRKMJ4tD0zVUVAgtjaYK7yWiBlbrkIhRAZx/8OTKUH5MwssFRwN9hFXaZ5iTTm+QUztqQELPAX
-	i5HH6Cip8NWzLv5DJjk0EkUHZiseebghNaeWTvJsRNh8qnxU6g0YxplaoKaB926yEXuoH5hf/hT
-	KjPJuis7Q
-X-Received: by 2002:a05:690e:80f:20b0:682:88f:1334 with SMTP id
- 956f58d0204a3-6820e99ad24mr865549d50.2.1797980411670; Tue, 22 Dec 2026
- 15:00:11 -0800 (PST)
+ d=novatechautomation.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=om4aHYELArdWPRSBudNMlKZy7zoYlTgvTkucOuPItz4=;
+ b=ZkkWC4wArXydewa05WqQHdl9/fh3SF7EyZqlhdxxq7OJsR4FHS989zo+i3vLMwa13O7C4N633KQurrZCM3SVsj0eg9vyAFIkSgsT3hBrndqIVugGVzV59kZqL1/PbY+CPknBO0Bqvy5chXyydxmTtPEMdTwIl7GFVVEzNjMtJd9YQit0o1qnHNS+jwF/7Guh4M5FkIGe61+0NOtuWcE0tocTAj0ZsFHybiH4hFxkIMXHVdRwvi8VsYTw1TNThm11/3ubtQLSpVT79B2uhSpDunDgLtBDbUV7736cXpTYmQaaX15J7JZS2OBmEx28nc21lh8nRdoGXlMNost4g819ow==
+Received: from EA3PR07MB231813.namprd07.prod.outlook.com
+ (2603:10b6:303:30a::13) by SA3PR07MB890711.namprd07.prod.outlook.com
+ (2603:10b6:806:53b::22) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 22:26:22 +0000
+Received: from EA3PR07MB231813.namprd07.prod.outlook.com
+ ([fe80::cc49:bfe7:d7b1:366a]) by EA3PR07MB231813.namprd07.prod.outlook.com
+ ([fe80::cc49:bfe7:d7b1:366a%4]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 22:26:22 +0000
+From: Eric Schikschneit <eric.schikschneit@novatechautomation.com>
+To: "openembedded-devel@lists.openembedded.org"
+	<openembedded-devel@lists.openembedded.org>
+Subject: [meta-xfce][wrynose] Please backport 175d2fca (xfce4-panel build race fix)
+Thread-Topic: [meta-xfce][wrynose] Please backport 175d2fca (xfce4-panel build
+ race fix)
+Thread-Index: AQHdkmNKt0xQeOPSxkWWRBJ7R5JW0w==
+Date: Tue, 22 Dec 2026 22:26:22 +0000
+Message-ID: <EA3PR07MB23181319575071969DA93C0C058158A@EA3PR07MB231813.namprd07.prod.outlook.com>
+Accept-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=novatechautomation.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: EA3PR07MB231813:EE_|SA3PR07MB890711:EE_
+x-ms-office365-filtering-correlation-id: 91fb1c3c-c7cd-45cc-8309-08df607a9bb1
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|18002099003|260925022911599003|10067099003|38070700021|260925021911599003|260925021311599003|261022105027099003|261021121427099003|261022075727099003|261022115727099003|261102123227099003|261009223027099003|261028144727099003|261026140227099003|56012099006|11063799006;
+x-microsoft-antispam-message-info: wxumzL/KoHnFh7m1QOz+6gPWSbIXon8TGTKSO8Dm8hmwzn9ncp0wCW+PthPG3SnmAZcdysOQE0oFBqWickC0gVtqmVgCIN1e1k2uDtM999+q/32fGbwhUCz0fBzapiHY8XXjTqyE7v7fFiywMCeK2LYiez2nmZry78/FJrl5waRFL1FWR7Ok5OitJWK8kE+32InN8Jslyat+8V8GURb4Lnhl9yW5VmFNq4FySSh7mPPns33PEJkjrwYKnyshnmxgxO2aOQZsMtHNF3/P2FbGxAe5Lyo/ZbM+35AgpuA06UegO/aCFe9rQFGCNKP52me4CcQ1u7qEpzSsF4CbQJ+fX4DZse/DTiV773x0Y1N3gunAd99pJ4kD7NQPp8QOPUduKCh8TW9exz/RhNaRa7ITrmrX8Uf9y2i9yC/8JCO60AGg9mcSE+mo5Quua6mPyE5Hlhig0ehVt3VEGn9Jp8RlCLKWpuCzZJOhiJ2Ngkr7ibP0NYT5cgVwJ9T/djYsqhZ8BZKEt2UDVFw7IawvXGnxbNCfnYGvt9RGaSddlY1nOH/nQwANGiDTySiup+yoGaMPYoHdPoMr312YpA1ka855afk41viThCc1kHJjlnQ9LXWDtzyzpTdFY78z06gfxnxHe01/Eql5a+vQpacyX9mrsPcDVGEYFvJpcAspH1I2mX7Q07FYRV8+ds+KjZof2o4hdlcoXMC4IirjkyymxUWR1/r5LpCywJc9huHTFKjj6A4=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:EA3PR07MB231813.namprd07.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(18002099003)(260925022911599003)(10067099003)(38070700021)(260925021911599003)(260925021311599003)(261022105027099003)(261021121427099003)(261022075727099003)(261022115727099003)(261102123227099003)(261009223027099003)(261028144727099003)(261026140227099003)(56012099006)(11063799006);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?cG9obVZVeUk1VVpKRTI4b0FHem56QVoySVVXL0F0cytwU3Y0T2xJWnNxRG9F?=
+ =?utf-8?B?KzlST0FNaXdwKzdhcUZzN2x3RlA3OGI2STNULzJyTHpiVlhWdG9ZS2VER0Fm?=
+ =?utf-8?B?d2ZIQUlzSGw1SUhJSjF1N0RZUVpyd2FFS2VjdHhHK1hVMVJhbm8xbUpjTlVF?=
+ =?utf-8?B?TWNGUGxmZXFmTHFPMXM1cDBaeDVkREp5Qmc4WkZhK213ZnRmZjA1cFNFcWV4?=
+ =?utf-8?B?VmN2ci83bTFkZ0RzNUhhVllMTk0vWlFLb1R1eHpiRXQwcUk0aEx0VFRtRTRj?=
+ =?utf-8?B?OFlyRkJuekFLbW12YTVtN0hlK1hSaDcwY1VzckV4UThtdFpVSXR6M2NCdUN5?=
+ =?utf-8?B?UThjWStnSlpMWjZIMmNJVm5Nbi9FVnQ5U1FkOUZCNXFTWHpzZVVnWk0xWXlE?=
+ =?utf-8?B?TUp4US9JYjR3RzJGa2J2UllwdzFwcGVoaFF2aFB5NXQ2UkVDcCtoL3I5dGNw?=
+ =?utf-8?B?bStPNVoxNDFuMzBta0d1U1UvVGtIYXNjeXBrVXMrS3I0WjVmT2d5ZFpUYTF5?=
+ =?utf-8?B?ZEhhM0pWSXNMVWZvbzJNTS95UERpUE9tUUhic2huSS9mWlF1cnMrcUZpOXFR?=
+ =?utf-8?B?cW5jdnc0WlM5S1prbjZzT0VheGNoUDAvOFlWVG5YYzZrU2FUdDZRbFpOTVlw?=
+ =?utf-8?B?c05LUUUzMWNJMytseTVCSm5uWnd4NVBVcjI2RXNQeWFTTXFIa0VsbjRCRnRO?=
+ =?utf-8?B?aDlJLzNZMzJLL0psV1pBRFlvZDlkUW5Gb01hNkMxdVZNc1ZYWXVLRUsrR2Fa?=
+ =?utf-8?B?OG9TWFZlRlNwWVFadTFWK1lWQzlDY2w0VnB5eFByWDFoM0p2QXk3NmxUOHFH?=
+ =?utf-8?B?WDN3bHpiS21yUGg5dTloeEljd3RSQ3pmRTZYb2hCSnh3VU5mdHczRXpsRS9v?=
+ =?utf-8?B?Vk9xTVlHTHlqdi9MaTl3TDZJWXhCZkt3U2U4MXFEMU0vRy9rMHlvc0VzN1V1?=
+ =?utf-8?B?ZHdHa20zQUl5NnM5Y1FHYjdFT1lmN0w1K3NHN3h4ZHVQK3hrZ1JrQ0pmRGdG?=
+ =?utf-8?B?VUMvZUZKelY3NWVzUVFianF0WjlMcGlRNmwycFZRY3NibkQ1MDlXamJLU0NV?=
+ =?utf-8?B?cnN4NlhvMWJrSCs5WXQrcmdzaitFTUljUkdXeVFmSER4UTBiS1g5OFhLRWQr?=
+ =?utf-8?B?TTNyVkcvNTAxOTdjSCszYWtWTytRb2NVaW9pTFNGcHBUSVpXbnFOemZGd1BK?=
+ =?utf-8?B?cHJya1lIY3FwYnBPSW5MSlpwN2xsckl3QWpPT2tUMzJYRnZ6MlFSenRSNDJv?=
+ =?utf-8?B?Uzc1MjQ4cVlIWkFqQnE0R0EvOFNQZXlJdG11U0c3QXRNdCsrRXBhc2Z4WGV4?=
+ =?utf-8?B?T1RGbTJXQW5HazBiTEt0YmdDWUgzNDhObXRRMXZNZHFQR0FUNFNtekx4YVg1?=
+ =?utf-8?B?U20yZVkycDFZdmlDR3Y4R1FBS2JSbDhPM3FvQVlMdkcxejhvU0RwMG1OV29s?=
+ =?utf-8?B?dFlZek0rTCtEbWU0V015NGFNQzlpK3UvNHFCUDFpdXZUS1U5UFNOL2xMSHlV?=
+ =?utf-8?B?eXUyTkpCMWJNVzc0ZjkrS1FTTGRMU0JVSzFwdlduVE5WdkxaRkpVMkxZdW5S?=
+ =?utf-8?B?UHZKYmgvMVdyWW5pV3lQNU8rTlJSSXpaTTVPOHdQcjU1cFdyYWduWWc0ZHNJ?=
+ =?utf-8?B?a3B1OVlmZWNkK0ozMVNlK28vVnI5MEpUUUJKekpiWnJwQkFhc3V0ZTJDaDFl?=
+ =?utf-8?B?TUpwMEl2T2k5dXFFMEwrb3BSQTJLVVhNbTVxMmNxUi92NDlPZE1TSFBzRWhv?=
+ =?utf-8?B?aTgxNDJMQnFXVTFaK1I1VWlOSDEwdHdVamU3bnM0RTI5MG9VRldIclBFeWVj?=
+ =?utf-8?B?RFI3SlhjSFBCZkdUQkw4ZENHc2VrUi9nc2MzN3hwVjN1R0JHcGx6c3JYWTZs?=
+ =?utf-8?B?anF6dHlRQ005aForaXYyUkNGMFVBb01UMGY2allOSUtXVG5rZGViaXgrTERv?=
+ =?utf-8?B?eXdXb3RsM2NBYTFhZU82RXJwTUdEWjZTdFJMNHBQMFZVN2grWUs4Nm5xRVpM?=
+ =?utf-8?B?K3VwS2ovWE5wSWNBM3k1M2J2Wm93L1R5aGdWVXRCaXNvejFpOEpuZU83RSt4?=
+ =?utf-8?B?Ym9oYjdOQmVDQ2FLZHp3Wk9MSEhUZ1k1eUdSUW9yNzJHYWg3WENJTXdmQ05r?=
+ =?utf-8?B?bjFVUjFMcGhGdWZSQUxVTEgybENWQWFpc2w0eitPOCt2RFhXbEpSZ2lGQXZV?=
+ =?utf-8?B?MUtySCtwVTJYMWVDTE9UanFBc2p1TUJ2VldkT2dMTWw3V0xEamVLNkNFekN3?=
+ =?utf-8?B?eDd5dG9nS2NjcVY2MTV4ak05bVFRR0lvTTQ4VUh0SVdoV2xKQ2paWnM2aUkr?=
+ =?utf-8?B?emJLWjlMcXR6TjZwS3RhRUhsR0lxOERxL2NMQnpmekFSZ3hUYlVTNi8vQ3NP?=
+ =?utf-8?Q?bzRTDHlyVbwaqqjd4ZcLe9Q9xucQkQHdptqMw?=
 MIME-Version: 1.0
-References: <20261222-to-meta-python-v1-0-c8dba9241292@roosesweb.de> <20261222-to-meta-python-v1-2-c8dba9241292@roosesweb.de>
-In-Reply-To: <20261222-to-meta-python-v1-2-c8dba9241292@roosesweb.de>
-From: Khem Raj <raj.khem@gmail.com>
-Date: Wed, 23 Dec 2026 07:00:00 +0800
-X-Gm-Features: Aa3M54qSXdRN0QWIZXM2ZgQOYe9SXnFSF-DTF185M1xJan8BFUlCrE2zwcZyZMI
-Message-ID: <CAMKF1soALSSSd6zqAL3X-NbGk6Y2dppBQzqe8SRxjT4pStrZiw@mail.gmail.com>
-Subject: Re: [oe] [meta-python][PATCH 02/12] python3-pycryptodomex: add recipe
-To: devnull+thomas.roosesweb.de@kernel.org
-Cc: OpenEmbedded Devel List <openembedded-devel@lists.openembedded.org>, 
-	Thomas Roos <thomas@roosesweb.de>
-Content-Type: multipart/alternative; boundary="000000000000c0356c066340ef56"
+X-OriginatorOrg: novatechautomation.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: EA3PR07MB231813.namprd07.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 91fb1c3c-c7cd-45cc-8309-08df607a9bb1
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 22:26:22.3957
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: eb0f6598-d3e5-4ff3-a8b8-fe893d304059
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: yAYEiBpASuZ3+QySsdEf8rfoggMg49pQFmoHPwpBDLTixd3sFHCnQ57S4JCO+nsSN+ORT9TyKsG3RFF6wGQiDdxt1iDCJezLRNpzIR3XDhyGZ7Fc2TtGv+HZoryZ94Ll9Rj8Q7CngdmBAzDFQtf6Qw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR07MB890711
+Content-Language: en-US
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 23:00:21 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134892
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 23:20:54 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134893
 
---000000000000c0356c066340ef56
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Can you check if these recipes can be upgraded or fixed to not need it
-
-On Wed, Dec 23, 2026, 1:12=E2=80=AFAM Thomas Roos via B4 Relay via
-openembedded-devel <devnull+thomas.roosesweb.de=3D
-kernel.org@lists.openembedded.org> wrote:
-
-> From: Thomas Roos <thomas@roosesweb.de>
->
-> openembedded-core dropped the recipe with the upgrade of pycryptodome to =
-4.
-> reolink-aio and other packages still import the Cryptodome namespace.
->
-> AI-Generated: Claude Code
-> Signed-off-by: Thomas Roos <thomas@roosesweb.de>
-> ---
->  .../python/python3-pycryptodomex_3.24.2.bb         | 32
-> ++++++++++++++++++++++
->  1 file changed, 32 insertions(+)
->
-> diff --git a/meta-python/recipes-devtools/python/
-> python3-pycryptodomex_3.24.2.bb b/meta-python/recipes-devtools/python/
-> python3-pycryptodomex_3.24.2.bb
-> new file mode 100644
-> index 0000000000..782dc47887
-> --- /dev/null
-> +++ b/meta-python/recipes-devtools/python/python3-pycryptodomex_3.24.2.bb
-> @@ -0,0 +1,32 @@
-> +SUMMARY =3D "Cryptographic library for Python (Cryptodome namespace)"
-> +DESCRIPTION =3D "PyCryptodomex is PyCryptodome installed under the
-> Cryptodome \
-> +package name, independent of the old PyCrypto library. PyCryptodome 4.x =
-\
-> +is only released as pycryptodome (Crypto namespace); the 3.x branch of \
-> +pycryptodomex still gets security fixes, and packages such as reolink-ai=
-o
-> \
-> +import Cryptodome."
-> +HOMEPAGE =3D "https://www.pycryptodome.org"
-> +LICENSE =3D "BSD-2-Clause AND Unlicense"
-> +LIC_FILES_CHKSUM =3D
-> "file://LICENSE.rst;md5=3D29242a70410a4eeff488a28164e7ab93"
-> +
-> +SRC_URI[sha256sum] =3D
-> "e4dbc29e2575365d15e272f769329106277649aea081e2119cf43d66950f8f8f"
-> +
-> +inherit pypi python_setuptools_build_meta
-> +
-> +CVE_PRODUCT =3D "pycryptodome:pycryptodome pycryptodome:pycryptodomex"
-> +
-> +RDEPENDS:${PN} +=3D "\
-> +    python3-cffi \
-> +    python3-ctypes \
-> +"
-> +
-> +PACKAGES =3D+ "${PN}-tests"
-> +
-> +FILES:${PN}-tests =3D " \
-> +    ${PYTHON_SITEPACKAGES_DIR}/Cryptodome/SelfTest/ \
-> +"
-> +
-> +RDEPENDS:${PN}-tests +=3D "\
-> +    python3-unittest \
-> +"
-> +
-> +BBCLASSEXTEND =3D "native nativesdk"
->
-> --
-> 2.56.1
->
->
->
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#134869):
-> https://lists.openembedded.org/g/openembedded-devel/message/134869
-> Mute This Topic: https://lists.openembedded.org/mt/122899548/1997914
-> Group Owner: openembedded-devel+owner@lists.openembedded.org
-> Unsubscribe: https://lists.openembedded.org/g/openembedded-devel/unsub [
-> raj.khem@gmail.com]
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->
->
-
---000000000000c0356c066340ef56
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">Can you check if these recipes can be upgraded or fixed t=
-o not need it</div><br><div class=3D"gmail_quote gmail_quote_container"><di=
-v dir=3D"ltr" class=3D"gmail_attr">On Wed, Dec 23, 2026, 1:12=E2=80=AFAM Th=
-omas Roos via B4 Relay via openembedded-devel &lt;devnull+<a href=3D"http:/=
-/thomas.roosesweb.de">thomas.roosesweb.de</a>=3D<a href=3D"mailto:kernel.or=
-g@lists.openembedded.org">kernel.org@lists.openembedded.org</a>&gt; wrote:<=
-br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8e=
-x;border-left:1px solid rgb(204,204,204);padding-left:1ex">From: Thomas Roo=
-s &lt;<a href=3D"mailto:thomas@roosesweb.de" target=3D"_blank" rel=3D"noref=
-errer">thomas@roosesweb.de</a>&gt;<br>
-<br>
-openembedded-core dropped the recipe with the upgrade of pycryptodome to 4.=
-<br>
-reolink-aio and other packages still import the Cryptodome namespace.<br>
-<br>
-AI-Generated: Claude Code<br>
-Signed-off-by: Thomas Roos &lt;<a href=3D"mailto:thomas@roosesweb.de" targe=
-t=3D"_blank" rel=3D"noreferrer">thomas@roosesweb.de</a>&gt;<br>
----<br>
-=C2=A0.../python/<a href=3D"http://python3-pycryptodomex_3.24.2.bb" rel=3D"=
-noreferrer noreferrer" target=3D"_blank">python3-pycryptodomex_3.24.2.bb</a=
->=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0| 32 ++++++++++++++++++++++<br>
-=C2=A01 file changed, 32 insertions(+)<br>
-<br>
-diff --git a/meta-python/recipes-devtools/python/<a href=3D"http://python3-=
-pycryptodomex_3.24.2.bb" rel=3D"noreferrer noreferrer" target=3D"_blank">py=
-thon3-pycryptodomex_3.24.2.bb</a> b/meta-python/recipes-devtools/python/<a =
-href=3D"http://python3-pycryptodomex_3.24.2.bb" rel=3D"noreferrer noreferre=
-r" target=3D"_blank">python3-pycryptodomex_3.24.2.bb</a><br>
-new file mode 100644<br>
-index 0000000000..782dc47887<br>
---- /dev/null<br>
-+++ b/meta-python/recipes-devtools/python/<a href=3D"http://python3-pycrypt=
-odomex_3.24.2.bb" rel=3D"noreferrer noreferrer" target=3D"_blank">python3-p=
-ycryptodomex_3.24.2.bb</a><br>
-@@ -0,0 +1,32 @@<br>
-+SUMMARY =3D &quot;Cryptographic library for Python (Cryptodome namespace)&=
-quot;<br>
-+DESCRIPTION =3D &quot;PyCryptodomex is PyCryptodome installed under the Cr=
-yptodome \<br>
-+package name, independent of the old PyCrypto library. PyCryptodome 4.x \<=
-br>
-+is only released as pycryptodome (Crypto namespace); the 3.x branch of \<b=
-r>
-+pycryptodomex still gets security fixes, and packages such as reolink-aio =
-\<br>
-+import Cryptodome.&quot;<br>
-+HOMEPAGE =3D &quot;<a href=3D"https://www.pycryptodome.org" rel=3D"norefer=
-rer noreferrer" target=3D"_blank">https://www.pycryptodome.org</a>&quot;<br=
->
-+LICENSE =3D &quot;BSD-2-Clause AND Unlicense&quot;<br>
-+LIC_FILES_CHKSUM =3D &quot;file://LICENSE.rst;md5=3D29242a70410a4eeff488a2=
-8164e7ab93&quot;<br>
-+<br>
-+SRC_URI[sha256sum] =3D &quot;e4dbc29e2575365d15e272f769329106277649aea081e=
-2119cf43d66950f8f8f&quot;<br>
-+<br>
-+inherit pypi python_setuptools_build_meta<br>
-+<br>
-+CVE_PRODUCT =3D &quot;pycryptodome:pycryptodome pycryptodome:pycryptodomex=
-&quot;<br>
-+<br>
-+RDEPENDS:${PN} +=3D &quot;\<br>
-+=C2=A0 =C2=A0 python3-cffi \<br>
-+=C2=A0 =C2=A0 python3-ctypes \<br>
-+&quot;<br>
-+<br>
-+PACKAGES =3D+ &quot;${PN}-tests&quot;<br>
-+<br>
-+FILES:${PN}-tests =3D &quot; \<br>
-+=C2=A0 =C2=A0 ${PYTHON_SITEPACKAGES_DIR}/Cryptodome/SelfTest/ \<br>
-+&quot;<br>
-+<br>
-+RDEPENDS:${PN}-tests +=3D &quot;\<br>
-+=C2=A0 =C2=A0 python3-unittest \<br>
-+&quot;<br>
-+<br>
-+BBCLASSEXTEND =3D &quot;native nativesdk&quot;<br>
-<br>
--- <br>
-2.56.1<br>
-<br>
-<br>
-<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-Links: You receive all messages sent to this group.<br>
-View/Reply Online (#134869): <a href=3D"https://lists.openembedded.org/g/op=
-enembedded-devel/message/134869" rel=3D"noreferrer noreferrer" target=3D"_b=
-lank">https://lists.openembedded.org/g/openembedded-devel/message/134869</a=
-><br>
-Mute This Topic: <a href=3D"https://lists.openembedded.org/mt/122899548/199=
-7914" rel=3D"noreferrer noreferrer" target=3D"_blank">https://lists.openemb=
-edded.org/mt/122899548/1997914</a><br>
-Group Owner: <a href=3D"mailto:openembedded-devel%2Bowner@lists.openembedde=
-d.org" target=3D"_blank" rel=3D"noreferrer">openembedded-devel+owner@lists.=
-openembedded.org</a><br>
-Unsubscribe: <a href=3D"https://lists.openembedded.org/g/openembedded-devel=
-/unsub" rel=3D"noreferrer noreferrer" target=3D"_blank">https://lists.opene=
-mbedded.org/g/openembedded-devel/unsub</a> [<a href=3D"mailto:raj.khem@gmai=
-l.com" target=3D"_blank" rel=3D"noreferrer">raj.khem@gmail.com</a>]<br>
--=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
-<br>
-</blockquote></div>
-
---000000000000c0356c066340ef56--
+SGksCgpDb3VsZCAxNzVkMmZjYTVlICJ4ZmNlNC1wYW5lbDogYmFja3BvcnQgcGF0Y2hlcyB0byBm
+aXggYnVpbGQgZmFpbHVyZSIgYmUKY2hlcnJ5LXBpY2tlZCBmcm9tIG1hc3RlciB0byB3cnlub3Nl
+PwoKd3J5bm9zZSBpcyBzdGlsbCBvbiB4ZmNlNC1wYW5lbCA0LjIxLjEsIHdoZXJlIHBhcmFsbGVs
+IGJ1aWxkcyBjYW4gZmFpbAppbnRlcm1pdHRlbnRseSB3aXRoOgoKICBsaWJ4ZmNlNHBhbmVsL2xp
+YnhmY2U0cGFuZWwtZW51bS10eXBlcy5oOiBObyBzdWNoIGZpbGUgb3IgZGlyZWN0b3J5CgpUaGlz
+IGlzIHhmY2U0LXBhbmVsIGlzc3VlICM5NjkuIG1hc3RlciBnb3QgdGhlIGZpeCBpbiAxNzVkMmZj
+YTVlIGFuZApsYXRlciBtb3ZlZCB0byA0LjIxLjIsIHdoaWNoIGluY2x1ZGVzIGl0LiB3cnlub3Nl
+IGhhcyBuZWl0aGVyLgoKV2UgaGl0IHRoZSBmYWlsdXJlIGNvbXBpbGluZyBjb21tb24vcGFuZWwt
+eGZjb25mLmMgYXQgLWogMjAuIFdlIHdlcmUKY2FycnlpbmcgYSBsb2NhbCBwYXRjaCBhdCB0aGUg
+dGltZSB0aGF0IG9yZGVyZWQgdGhlIGhlYWRlciBmb3Igc29tZQp0YXJnZXRzIGJ1dCBub3QgZm9y
+IGxpYnBhbmVsX2NvbW1vbi4gVGhlIHVwc3RyZWFtIGZpeCBjb3ZlcnMgdGhhdAp0YXJnZXQgdG9v
+LCBzbyB3ZSBoYXZlIHJlcGxhY2VkIG91ciBwYXRjaCB3aXRoIGl0LgoKVGhlIGNvbW1pdCBjaGVy
+cnktcGlja3MgY2xlYW5seSBvbnRvIHdyeW5vc2UuIEl0IGFkZHMgdHdvIHVwc3RyZWFtCmJhY2tw
+b3J0cyAoYzI1OWRmYmIgYW5kIDE1MWZlYzVmKSwgd2hpY2ggY2hhbmdlIG1lc29uLmJ1aWxkIGZp
+bGVzIGFuZAp0dXJuIGxpYnhmY2U0cGFuZWwuaCBpbnRvIGEgZ2VuZXJhdGVkIGhlYWRlci4KCldp
+dGggdGhlIHNhbWUgdHdvIHBhdGNoZXMgYXBwbGllZCBvbiB3cnlub3NlLCBmaXZlIGNsZWFuIHhm
+Y2U0LXBhbmVsCnJlYnVpbGRzIGFuZCBhIGZ1bGwgWEZDRSBpbWFnZSBidWlsZCBwYXNzZWQgYXQg
+LWogMjAgKGFhcmNoNjQpLiBUaGUgcmFjZQppcyBpbnRlcm1pdHRlbnQsIHNvIHRoYXQgaXMgbm90
+IHByb29mLCBidXQgd2UgaGF2ZSBub3Qgc2VlbiBpdCBzaW5jZS4KCkkgY2FuIHNlbmQgdGhlIGNo
+ZXJyeS1waWNrIGFzIGEgcGF0Y2ggaWYgdGhhdCBpcyBlYXNpZXIuCgpUaGFua3MsCgpFcmljIFNj
+aGlrc2NobmVpdApTZW5pb3IgRW1iZWRkZWQgTGludXggRW5naW5lZXIgSUlJwqAg4oCLCsKgCk5v
+dmFUZWNoLCBMTEMKMTM1NTUgVy4gMTA3dGjCoFN0cmVldCB8IExlbmV4YSwgS1MgNjYyMTXigIsK
+TzogOTEzLjQ1MS4xODgw4oCLCsKgIOKAiwpub3ZhdGVjaGF1dG9tYXRpb24uY29twqB8IE5vdmFU
+ZWNoTGlua2VkSW7CoA==
