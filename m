@@ -1,186 +1,145 @@
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.71293.1797931802278476583
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.71294.1797931802547609353
  for <openembedded-devel@lists.openembedded.org>;
  Tue, 22 Dec 2026 01:30:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=TapTyBkC;
- dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=DDub3I5N;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.180.131, mailfrom: anuj.mittal@oss.qualcomm.com)
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9BoJ62187716
-	for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 09:30:01 GMT
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=ZHFMDr64;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=HUYqGVBJ;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.168.131, mailfrom: anuj.mittal@oss.qualcomm.com)
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9BS6q3964953
+	for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 09:30:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=fLn9UbBs4mH
-	/l1OZRY9r1Kici4C4kVjotbrTx4N7RZk=; b=TapTyBkCzpE9bfNWhxrRiqJ6jkk
-	Pyh13TWJWB8vPW5oCkg2oGv5Bkf0rN+Fbc71n99ISZ7SL6c6P9iux3/ouJy2qPkq
-	My0KvplKhvD5JIPzyTqVX76B8ZcKuhrZsCTByA4rN49Vy91BhyJH6jWMlienA+8k
-	KJcck4eYpFg/ZczfyDyMBU1uC7ddvXHFrOL4XdJko9uJRt1KdkFZw2shNYGCRObo
-	9rh+yYXkqZwtAmKn8EOYIkIuTNLV84E6Ve2wjBwZy5V/Tycs56YpPfehLKaoDhSb
-	NX5CQCVBEBUxgVCBN0kvdto/HbrfhOifdlfsQdiyu8JnmR8HVxpHDaw7BMg==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=A6ZGkAP6oC8
+	spl8tZBlL103YeSgVh/vq420d6iOyjJk=; b=ZHFMDr64sueqlv0v9jeg4dtU+Zf
+	8zX4tFmLtonemPI8trngzlt9iyepxZpQ0VB3dbEgLvwX7UtLee0wTozI5G1uU5ap
+	2ux/nK7d0hB+uIcEBMvO+KX+zGa6A4op0hDHbVwa82nfNE8l6ORckXMmutQR5yjS
+	csWv7lb1bIqgJ40zSyXjjQ2sNDofx4KgHFGTOBTVq6Be9xuqOUzTTYib+OBqrYGn
+	8GaDJM+0TuS6u27quBNhdWxOh6HZayrnNTbwD46dXsf2xo33Mn2ORzZFSfIu7ugA
+	3f9sntmoVfiMqdTEQQrBElZWcB059795rPKqVeypCM5+tlBsQ1dh4nQVi4Q==
 Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqpc4023c-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqm1tgn6r-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 09:30:01 +0000 (GMT)
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5d5f5190fso270185c88.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 01:30:00 -0800 (PST)
+	for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 09:30:02 +0000 (GMT)
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b6202bd000so1337667c88.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 01:30:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797931800; x=1798536600; darn=lists.openembedded.org;
+        d=oss.qualcomm.com; s=google; t=1797931801; x=1798536601; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=fLn9UbBs4mH/l1OZRY9r1Kici4C4kVjotbrTx4N7RZk=;
-        b=DDub3I5NPpJhvV2U5xU8hu1IhSgTICtsf6W4ttv8nhuL8gDmKNBseGQYbVOIshuSrj
-         Jfy/fb0GFZF1imKdrFa9WBAU1616gVJRPShZd++dGeR0rZDJu6on7CZXohKadaCxVhCh
-         vjjeZbecEkb+xYBE+FHKfPnGLU9Z4nLU0yXV0BYAI/ANv5cNApDtVzUFcy2zfvg/oGdY
-         G1zovLP/P5v9VBLZIFrNJF609y4WS1Y1Uuig1ukiJmHO6x0mEHbR9Y9Bpo4saRGMCh5T
-         sFrS5o/wq3z8JFpaUPQtI02HYc5sGxU/o/4CDNMBGDvMBSmr6+jZk/muJfKHFK5B0YwC
-         sOBA==
+        bh=A6ZGkAP6oC8spl8tZBlL103YeSgVh/vq420d6iOyjJk=;
+        b=HUYqGVBJMlw2TawqOTQ1ifcmunlOZ4xXO8bTCV1Q4IIFdfAWdT5fgJNmnszzP7fTdr
+         pIFW/ANcj0u89rCoDcvJyk+p5uQnxJ6TTinty5jymcGdxmZLGfBhPfBZC6HvB6lNjsBG
+         TGpbH9G25r1kdObZWdkk7Sxn7jHc826QI2uImYfm7a/RUvmuSmRcB9mqF1qkkV3Nq2VN
+         Md0VwqG1FHmcd+zpsxDcAxeD3zPymHCPT2zncpVV3GqG+1cjZLHupuwEjaw7spfsAN8y
+         xrWEICPohO/8yTdaVA0ion/lroHlY41VrMSo71D2mTUyNnGtvblp9XpzlqQbCPRXHgow
+         /N5w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797931800; x=1798536600;
+        d=1e100.net; s=20260707; t=1797931801; x=1798536601;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=fLn9UbBs4mH/l1OZRY9r1Kici4C4kVjotbrTx4N7RZk=;
-        b=0MoKmyMuUNY4PeUzy+4mPap+K/fnJCOn847Io9Qfm+/+Ongpvx6osMZJPr5QiCuXBe
-         WMnHcgGWwTq7CSK8Tlp/nO/51LGZ4JYFQdhLcKBxbRiEc8+ZOiPLfSUvH3yFJsJNxdhQ
-         dPi78WHP5BCc6DLRGMW9/BI7VpH/VhKtK49KIv8jDZkkat7MFuN3p99emoimECrA8Bmz
-         5xa5Ie7R+wfGVztSZYNckxIxZwjdjyYlGwE6SiZ5kQ58QNjMH7HivlCk2bFoDFCORoVW
-         VS84el8+1cdjRFWaIV9YULHA57fjFr+kn+NdPhCoyw7JQhsM62yiS3/9q0apixgABcMT
-         O+9g==
-X-Gm-Message-State: AB4q+uE3CX059lZQ43yLbiYvMhHuueTpPgPqm1EyV2TmvI4DjJQLjUPF
-	E3USTSSsxmjKo44SfJZ2DMV8I8/v64bnAyW7hnoE/ApLP0OPRo7XhbK5DdB6YweAkJQs2ioN5Kt
-	GzP7N+Lu+psEMwfLu4gL5b48Atjkd1UYALOcJGYDWoIAgyKoryEq9zwSfsScL0HWKBaLmNVFife
-	I7WAPkseLHzyOxzG+9bLslzg==
-X-Gm-Gg: AZFdTZcOEvo6CBsBHd3vSeYEyJ/euco4SdIGT61ond5x93RwAlCUJhP0FxAK5RYZpfn
-	N9ggYgFZS2/2xJyL3k5gXbN1LCST4J4heUxPkLSvXi1GPLfm2YaNf531+5gzhnc7lWYC1SXamRk
-	CKpGXDscG7lS/vBtLoKDQYlOVfD43QHVZ9OYPvKv8nScu7TKtAlbCd4xpjfaRc7nbMpoYNosMwh
-	ZQDn4GrPXBvGZsWEiKPkYdKXJeoIG8lTrmzsKsMyS0JLbofTDAHVi0m0H7wRSAYRHC+9vumOTH9
-	YqdKqf/VmapnPnZR+CrjFbqYHwUckr90pPcPY68n/irvIywM/SmQTeSy8UkmZVKwAY8rUAIHeig
-	Rw2P45KHTeFtRrdB93Jpyr9uQ1T0AHFqy48DMozxpdJIW9Frn38gJ1/QR+yePBIoY66vNjh/L+Y
-	HrqnElg6WNS4ekCME=
-X-Received: by 2002:a05:701a:cb89:10b0:190:da74:2c89 with SMTP id a92af1059eb24-1c9b7132fa4mr1331509c88.21.1797931800056;
+        bh=A6ZGkAP6oC8spl8tZBlL103YeSgVh/vq420d6iOyjJk=;
+        b=fbQ6WqNf8zqpFow4fEhlYdHqU3u02AC7MUZh29V6sPBvzQdsJ2Xd8g0UIAIyDqexoS
+         ugQSdFc3Ho71EFP+tSUFQg1kxvQYdrSuMnFzHNwePyPXOECcvi9scMvmtPuhuGJKEtsD
+         /L6hb9Pb9VAJw69tqB8swg0OYgOwbDDYIxWvQ+vnJOARGzQ0sx2INkBIcr1/gHHvwyJb
+         iDG3nccNIcT5tmzXqypgKDVfDNXsd9ak/LzHuNXWIixjc3E+j3DOxMl7LAEnEusprhd3
+         hdAcfyINywj+5KvkQx3mZiXcDb+lQBVbzLeJkydsWefnHiCEE68907pY7lpBr9fX4Qsa
+         hE6w==
+X-Gm-Message-State: AB4q+uEuCT0QEFBNnbMQDp+BusRm9wPTJY4OvzkfpVFfL0BRrXk8uOgM
+	38fK8gJNloh0YNFnU9aFa5Xmz2OiOV3aW1l8hZuPyykiko1H0/echNtN767vDe1NJ6DjSw0EMoJ
+	fSviSOGlYCwti8MOr0ojHXHGWMnTQx1JNdanm4wRMD6xRHlZv93u9dEjezN2t+hkrvSITafMLK9
+	e564fEBFZZ6e7z7lC8xal0nA==
+X-Gm-Gg: AZFdTZdhEmximfBGWzOWbzCpBrm9YCLJx6Y541JsOkLkTlZJtyLP7bExJ0T35tADo3p
+	coaNX8fRpBX2GBj9DnWzDLhfKzFPnD/sTDw77jbFeFHmrhAMI4T7JgDXcsI+VsbW4zmuS3ZixLP
+	6eIPqwEsvhRPwm05XXVyh1cgLhXvz3+fUvxl4J356eL5mtCVFLJAu7gysBbyhVqk6xRw9/qYDfE
+	FS57sDOhlqeYqssbytrY10QCdqFm+UlpsuKdzwL5gOUQoMfkn1freiAYXJs5VdIDpUCTzPTJ4U7
+	X5LU3lDk2Yo4Bhi82OAnPTmoiDV1aE30D0YNl5pZdlQ3mIbTvtKLeJjt1frzS/O+OUASc5GRROg
+	zfSOZ//6pevWgNw/+51oWSGRZKwqPjJ/DGtg+QKdsqBKMtFjn6aJJNBgLZwC1yGrysZFcaY0i9m
+	mlIMjtkNfxqPOu84w=
+X-Received: by 2002:a05:7022:296:10b0:1c3:de26:3b97 with SMTP id a92af1059eb24-1c9b81886bbmr1387221c88.14.1797931801390;
+        Tue, 22 Dec 2026 01:30:01 -0800 (PST)
+X-Received: by 2002:a05:7022:296:10b0:1c3:de26:3b97 with SMTP id a92af1059eb24-1c9b81886bbmr1387200c88.14.1797931800840;
         Tue, 22 Dec 2026 01:30:00 -0800 (PST)
-X-Received: by 2002:a05:701a:cb89:10b0:190:da74:2c89 with SMTP id a92af1059eb24-1c9b7132fa4mr1331490c88.21.1797931799422;
-        Tue, 22 Dec 2026 01:29:59 -0800 (PST)
 Received: from hu-anujmitt-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm20938318c88.4.2026.12.22.01.29.58
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm20938318c88.4.2026.12.22.01.29.59
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 01:29:59 -0800 (PST)
+        Tue, 22 Dec 2026 01:30:00 -0800 (PST)
 From: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [wrynose][meta-oe][PATCH 42/56] libopus: fix build on ARMv8 AArch32 with GCC
-Date: Tue, 22 Dec 2026 14:58:38 +0530
-Message-ID: <20261222092853.1254691-42-anuj.mittal@oss.qualcomm.com>
+Subject: [wrynose][meta-gnome][PATCH 43/56] libgtop: Upgrade 2.41.4 -> 2.41.5
+Date: Tue, 22 Dec 2026 14:58:39 +0530
+Message-ID: <20261222092853.1254691-43-anuj.mittal@oss.qualcomm.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261222092853.1254691-1-anuj.mittal@oss.qualcomm.com>
 References: <20261222092853.1254691-1-anuj.mittal@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: M20W_HUrkRauWU8tpySLwPWTLOTOM5sU
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAyMCBTYWx0ZWRfX45FC4PAJgMXO
- A3fTFJHHNh1FUdlMZcVk0/29bLOnMN++MJN7fPlJX0u6aCTZxBUWxnfBLsADT9TIbhWn9XyqOeV
- lPuF7q9W0gmCSV0/OII8iMjwPIJPMgiO5UKiBXwEw+STVUcTk4df8aqCF6OuUnDZIDRpJHDP1He
- kzBtHbPBu6jIqh5FZXyT/SLom2vWmhWWBt8VW7KBPhXZY0bFPgC+KcSH7T/ZU71fHIN/gNY/MIu
- PSaDEvwrdGyILiCc6m3fJIcZmp4lH2alq3zNt7vvuEReY/dvkbsMHvdFCrx0tSUGl1cJu391dGJ
- j/jk0sGISTYMoby3xXZdmElDvvz2TGssTZIq+uQdqU28TxznRAlruJsEiwVY/dhMA0lXABn0uZ/
- UAclLZyniO2aHjuEiYVRSiM1cn+sMkROIwLDmn+3yRYONQYroVpy00h06PP6q0EGgt1B89/gIxX
- mLfwxuF6lzmhNC+Uoxw==
-X-Proofpoint-ORIG-GUID: M20W_HUrkRauWU8tpySLwPWTLOTOM5sU
-X-Authority-Analysis: v=2.4 cv=Sd5i5fRu c=1 sm=1 tr=0 ts=6b2a4319 cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAyMCBTYWx0ZWRfX6VDGDgTcdDLj
+ 59VneId+O18DqCpBcab7jmyTJdhBFi8zmJ7n65JAn9LlNFeZdvLE+Zg3NwTyDVR8c/kCFcfb05M
+ bdyFe8N8+9yKd/TtkRvdBFyWtBxmXJI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAyMCBTYWx0ZWRfXwLbX88Q3laCr
+ jVJjTXxqDGBP+MuaMGqLOPNdf/luRpZ114pT2pMr2KhTCY/4JAkWSBtVoQCcdCtyCJsDtELHJwS
+ v1duyvJEGwTS6XJjeZxE6Tf7zNVY+5cyb+/DL5jJoVc7jQnG5NCvicwIXf37P9mCQtxbWE+URTo
+ BruNy58fdzCJaS+8yHdNmy8KPNHxKj9PhIsTEpwe03B18JNJAoNYzI5WSvSEk1b1k8aTXk9VC5t
+ R4a50JctaC1pB95yMkdXwcTf1jUnKzTyYtNefdC5vzLDZrypE3PYDGLUs0JsyGqCtOlP0cocMfd
+ Z23Jwyj3gZXnxp69lWOpjbrIbWs7Sc9md+aecSQHDVRo5kiTFa11gbK98TZL50wW0ZuDNA6A/Mx
+ /HZwxlKpWblKuvTrJ/YTQgTcxnj+Y/s+bON/MWTOg57f3sLoEITsjbehhlnmF18Wahkf8IFX22V
+ ndcz6nR5HmeZI7GwG6g==
+X-Authority-Analysis: v=2.4 cv=FpuQbGrq c=1 sm=1 tr=0 ts=6b2a431a cx=c_pps
  a=JYo30EpNSr/tUYqK9jHPoA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=L2IpWlmwAAAA:8
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=ifUNwL5NAAAA:8 a=N48p1IVngA43RUK5WWoA:9
- a=Fk4IpSoW4aLDllm1B1p-:22 a=yxSZtuE-OvTTNxukw10G:22 a=qS9Kuk6iI_iifmvc2s9q:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAyMCBTYWx0ZWRfXxJVac15CsLXL
- RKS8vqy6hhRwbk67rxbOqcc8FrNkM6t1Qn9ypaF0TCVfuYnQFr7stDZKB9AKR7khFuxclCPozLp
- Mxv4XkxXr0l2spO4qDTmsWMzERQ1ck4=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
+ a=E3wcjC8J0IuGbnQdZ-gA:9 a=Fk4IpSoW4aLDllm1B1p-:22
+X-Proofpoint-GUID: Xxb363aWlXKDWqve590G2qKE74dG_kO3
+X-Proofpoint-ORIG-GUID: Xxb363aWlXKDWqve590G2qKE74dG_kO3
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 bulkscore=0 adultscore=0 lowpriorityscore=0
- impostorscore=0 spamscore=0 suspectscore=0 phishscore=0 clxscore=1015
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220020
+ clxscore=1015 phishscore=0 bulkscore=0 adultscore=0 malwarescore=0
+ spamscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612220020
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 09:30:09 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134838
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134839
 Content-Type: text/plain; charset="utf-8"
 
-From: Alex Kiernan <alex.kiernan@gmail.com>
+From: Khem Raj <khem.raj@oss.qualcomm.com>
 
-opus 1.6.1 uses vcvtaq_s32_f32 on any ARMv8 target, as ACLE allows, but
-GCC's AArch32 arm_neon.h lacks the float32 vcvta intrinsics, so an
-ARMv8-A AArch32 tune fails to build with GCC. Take the fix submitted
-upstream.
+- Gather the CPU model name from lscpu
+- Bound the inline parameter copy by the parameter size (fixes #79)
 
-AI-Generated: Claude Code (Claude Opus 5.5)
-Signed-off-by: Alex Kiernan <alex.kiernan@gmail.com>
+AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit 024fa86f2b84fc196f23c5bc28bfaf4b678e5f68)
+(cherry picked from commit d1a8bd68184c104e73971217384873138cda5f3c)
 Signed-off-by: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
 ---
- ...1-Use-vcvtaq_s32_f32-with-clang-only.patch | 32 +++++++++++++++++++
- .../libopus/libopus_1.6.1.bb                  |  4 ++-
- 2 files changed, 35 insertions(+), 1 deletion(-)
- create mode 100644 meta-oe/recipes-multimedia/libopus/libopus/0001-Use-vcvtaq_s32_f32-with-clang-only.patch
+ .../libgtop/{libgtop_2.41.4.bb => libgtop_2.41.5.bb}            | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-gnome/recipes-gnome/libgtop/{libgtop_2.41.4.bb => libgtop_2.41.5.bb} (85%)
 
-diff --git a/meta-oe/recipes-multimedia/libopus/libopus/0001-Use-vcvtaq_s32_f32-with-clang-only.patch b/meta-oe/recipes-multimedia/libopus/libopus/0001-Use-vcvtaq_s32_f32-with-clang-only.patch
-new file mode 100644
-index 0000000000..526c8a0004
---- /dev/null
-+++ b/meta-oe/recipes-multimedia/libopus/libopus/0001-Use-vcvtaq_s32_f32-with-clang-only.patch
-@@ -0,0 +1,32 @@
-+From 395ca7f1475f9516dbe1732b32ef0dd3054eb922 Mon Sep 17 00:00:00 2001
-+From: Michele Comignano <mcdev@playlinux.net>
-+Date: Tue, 16 Jun 2026 00:37:05 +0200
-+Subject: [PATCH] Use vcvtaq_s32_f32 with clang only
-+
-+While intrinsics vcvtaq_s32_f32 is present according to ARM docs,
-+gcc doesn't make it available.
-+The fix, ensure its only used when compiling with clang which is
-+known to propertly make it available.
-+
-+Upstream-Status: Submitted [https://gitlab.xiph.org/xiph/opus/-/merge_requests/193]
-+Signed-off-by: Alex Kiernan <alex.kiernan@gmail.com>
-+---
-+ celt/arm/mathops_arm.h | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/celt/arm/mathops_arm.h b/celt/arm/mathops_arm.h
-+index b1f91699..3be61b23 100644
-+--- a/celt/arm/mathops_arm.h
-++++ b/celt/arm/mathops_arm.h
-+@@ -37,7 +37,7 @@
-+ 
-+ static inline int32x4_t vroundf(float32x4_t x)
-+ {
-+-#  if defined(__aarch64__) || (defined(__ARM_ARCH) && __ARM_ARCH >= 8)
-++#  if defined(__aarch64__) || (defined(__ARM_ARCH) && __ARM_ARCH >= 8 && defined(__clang__))
-+     return vcvtaq_s32_f32(x);
-+ #  else
-+     uint32x4_t sign = vandq_u32(vreinterpretq_u32_f32(x), vdupq_n_u32(0x80000000));
-+-- 
-+GitLab
-+
-diff --git a/meta-oe/recipes-multimedia/libopus/libopus_1.6.1.bb b/meta-oe/recipes-multimedia/libopus/libopus_1.6.1.bb
-index 14c1cbe0cd..13469e15ee 100644
---- a/meta-oe/recipes-multimedia/libopus/libopus_1.6.1.bb
-+++ b/meta-oe/recipes-multimedia/libopus/libopus_1.6.1.bb
-@@ -8,7 +8,9 @@ SECTION = "libs/multimedia"
- LICENSE = "BSD-3-Clause"
- LIC_FILES_CHKSUM = "file://COPYING;md5=4b365c2155d66e550e1447075d6744a5"
+diff --git a/meta-gnome/recipes-gnome/libgtop/libgtop_2.41.4.bb b/meta-gnome/recipes-gnome/libgtop/libgtop_2.41.5.bb
+similarity index 85%
+rename from meta-gnome/recipes-gnome/libgtop/libgtop_2.41.4.bb
+rename to meta-gnome/recipes-gnome/libgtop/libgtop_2.41.5.bb
+index 31cd8ccdd1..46ce62274d 100644
+--- a/meta-gnome/recipes-gnome/libgtop/libgtop_2.41.4.bb
++++ b/meta-gnome/recipes-gnome/libgtop/libgtop_2.41.5.bb
+@@ -7,7 +7,7 @@ inherit gnomebase lib_package gtk-doc gobject-introspection gettext upstream-ver
  
--SRC_URI = "http://downloads.xiph.org/releases/opus/opus-${PV}.tar.gz"
-+SRC_URI = "http://downloads.xiph.org/releases/opus/opus-${PV}.tar.gz \
-+           file://0001-Use-vcvtaq_s32_f32-with-clang-only.patch \
-+           "
- SRC_URI[sha256sum] = "6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1"
+ ANY_OF_DISTRO_FEATURES = "${GTK3DISTROFEATURES}"
  
- S = "${UNPACKDIR}/opus-${PV}"
+-SRC_URI[archive.sha256sum] = "d3c18158549218835a00517d9c454a2de825ac7808efe84101a8b7e2a8ab6663"
++SRC_URI[archive.sha256sum] = "e23e58345c8cd4db99138ca4fd68ea9030f8f68f74cca9d5a88dd480e5d42482"
+ 
+ UPSTREAM_CHECK_REGEX = "libgtop-(?P<pver>\d+(\.\d+)+).tar"
+ 
 -- 
 2.55.0
 
