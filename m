@@ -1,69 +1,69 @@
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.6478.1797976840612927875
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.6477.1797976840415212421
  for <openembedded-devel@lists.openembedded.org>;
  Tue, 22 Dec 2026 14:00:40 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=Sel3yRqe;
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=PnJ017gS;
  spf=pass (domain: kernel.org, ip: 172.234.252.31, mailfrom: devnull+info.algorism.eu@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C41CE411FF;
-	Tue, 22 Dec 2026 21:55:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3B94841213;
+	Tue, 22 Dec 2026 21:55:32 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797976531;
-	b=WCJuBF2HGbFHJN7H1n8x8KC8qnHlQfukbtprrpVn5gg76W/hl4cCXdvDzqm7eXNtJ94Z
-	 wXdAFG5QrrEnqQu66JVv3kyMQXFpTA8JP3b0XbutK/AcNi1JCZbE9a175cyz9Jbk/VUdj
-	 nMh1N63tab15sgeR2FyfPT5QndtQVdEXSn4cuyeHUKj36LU2JFblnRBZ2qGUOgUlvRmww
-	 mBS8JndnLNyQ58+OXQ2dV9RKU5tfTkRvGx6qo369E7ciMjiQTLvqrveL7SOvonNPsxUFU
-	 UFnLVIwsmvwZsmZdOCT3b4HbxoB4W/OIv+D3YA8OcMgTxrOm1gtICVol3XOtn7P/v3Q==
+	t=1797976532;
+	b=e0OYsrLJjA6fqDyTfhpSboI74pfvJdAIkyWcEnH7xq7+3tZTg/482McLqoeHWjgDo/4V
+	 T4k9LAEXc/prPLP2WDOwlKeSjEBGBUqoXE57FK3OybzsYwEhDxQODS9g6VIe3KWaWKDum
+	 y9FuEpH78JTgFRdliP58L1qSxOMDj8p6IKx+BBOhit4p4Hqa5ECUTP68HudrCw43FYfuX
+	 ndCBkOJXOGSKtihsD/MTUwbpqdgW6+h2Tojkw/eL9T6vYInbtR7s2gnYS3yRHEFgrYNG9
+	 pPQ0THjTFuXW2pqNLC9JE2c3HuqMD1qFHCsAzBBN4/Wwavi6kvfpLhs5YxfSyVsEojg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797976531;
+	c=relaxed/relaxed; t=1797976532;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LVJk7Wp7A1melUvA0rJmecPtLN0CKZK5HJPtMJ8+A0s=;
-	b=tVlp24Ds1JGScBml8BCgzn18XS8gsAzs0tcogrjJHbsamqW3YKrfwZS6FBWbtLUZaPxJ
-	 NMQBiIBrCPz2txX0nwd+LomBcZC/ecqXCks6IxyGuq+uBSl830PACN7CrEbd+q+408kKU
-	 eJv6hi0affJbjcXtzYD91LUgK79C7FggVfHnRGmxKipjnDsrAlkGf5SjrYElyRLrJNo44
-	 ZpBdmMiQS5WAggZYK1MYZwGdQqadZ9pgShPl0ExjRqGD+0E4s5cB/3ujWbsE9dnSegvO9
-	 uK1aWfO1lnfnk8odSTeecNfmJW/JvOrQpcxmeCuABcAlkJyxYzWWuX052N2dVHwzJBg==
+	bh=7C2BTcujferchK224E7u5xf3EGR3j//4/w3UvxJaTQE=;
+	b=uSh/bFmEcZ99RmhzwAzKByAmC6NCVufhCmaQBCLnuNmRkL7wwNDCrn3OB9/gLjFBwtye
+	 JYG8hvfcXK5Ao+rXX8B0QPth4MwMWgTHOO+upLsBPqrbIJ2MPXlnOnYUXvjsp9mKiN7br
+	 0vWb/tU+4CjoJfQWlJ8cXtnAafxyQlzYwPAnhvHiwVd+q3/T0OSPDQQQgeg0Qdd6rLJnR
+	 a1L7iwciImVHAS9S841Mhg0mjuCmqiMeuEI4kjlntNcwiinDaGXlNNPyLUddBlxyz7+58
+	 rc94qwZgk8f0IS+zLkJx61eAnNtT/oL2UinjOi1wxfkq+/ToR2abjLOlVAmOqsAB7UQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A3DB51F000DD;
+	by smtp.kernel.org (Postfix) with ESMTPS id D994B1F000DA;
 	Tue, 22 Dec 2026 21:55:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797976531;
-	bh=LVJk7Wp7A1melUvA0rJmecPtLN0CKZK5HJPtMJ8+A0s=;
+	s=k20260515; t=1797976532;
+	bh=7C2BTcujferchK224E7u5xf3EGR3j//4/w3UvxJaTQE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Sel3yRqegWvPzY/8uVeRLO8dkGhG+ozJznXd21sx702i2vTNWbzOPCmsUseYLVwcA
-	 5JB2qCYxQeSt/azMUiQm96tJ5JAW/2GPvAbFBASzOSBEXU6q1R6o1TUmCi544DJlSp
-	 4D5Rrs9BRnlen2nK/OBZtnpgCld7ymfQRHuEQAw08S4mYxUbpsY2if5xZbCfNsnh9m
-	 QDno/0RXo6ATlF/k05MIgZlb6EAA9N6awLQnLFTInruPOc3u9siLhI/d9e+KVhZFcU
-	 h7Z4XNyAsCJXhriRxgFV67DH23yMMPG9HH/xT3w0dU09r8XUgRbkFIprSVt0TQzeRI
-	 h42b9aYt95FGg==
+	b=PnJ017gS5fnz2jdswUN6DyO7mL+2PEw5cl0k9MdeeRK8LYs5yX6lTS5nDOT59zqdJ
+	 0nM+PQEkw4U8/MAF3wATW2mCM2/Ta9H3GMqtYNIIRS9HoipTVoPGSly76zTkr2RrFy
+	 XDhWpmt7oV8JIk21o17CUI0FSk9Nj4CmiqhFrqDZOv6FpfoRGCP2qcWkIlmLmkmPon
+	 gdwmYZq6Vy4grINDn9TB8jykX50rsi1hAuNCK3DYnAnz1VobZljnf0b42UAxzyxwx7
+	 GvlSX/7wkew/7uchGCMnMRAZcU6PaQLsxCSnk/3k0UXENQY/cDLsTJBnbFk/JDAjVz
+	 Go8br0jovbg9A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 345B556B43;
+	by lkml.kernel.org (Postfix) with ESMTP id 6A3DD56B47;
 	Tue, 22 Dec 2026 21:55:30 +0000 (UTC)
 From: Wais Abawi via B4 Relay <devnull+info.algorism.eu@kernel.org>
-Date: Tue, 22 Dec 2026 22:55:30 +0100
-Subject: [meta-oe][PATCH 2/4] opencv: fix CVE-2026-137083
+Date: Tue, 22 Dec 2026 22:55:31 +0100
+Subject: [meta-oe][PATCH 3/4] opencv4: fix CVE-2026-135290
 MIME-Version: 1.0
-Message-Id: <20261222-opencv-cve-master-b4-v1-2-e6237c264c82@algorism.eu>
+Message-Id: <20261222-opencv-cve-master-b4-v1-3-e6237c264c82@algorism.eu>
 References: <20261222-opencv-cve-master-b4-v1-0-e6237c264c82@algorism.eu>
 In-Reply-To: <20261222-opencv-cve-master-b4-v1-0-e6237c264c82@algorism.eu>
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>, Wais Abawi <info@algorism.eu>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797976528; l=5998;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797976528; l=4468;
  i=info@algorism.eu; s=20261222; h=from:subject:message-id;
- bh=YIl+96O4Z+HOq9LSldXeK9ucIM0uewJYN9RZzGZPejM=;
- b=EW+RowsJEf8wqRwnOeAsuHkFMNGRbGbnSELZz31E2HuMlshpPx5EMMaeeZfgTmCr6SqQ9muir
- dXvTDp2yXmbBv6S60xqtiXAWqfU6qfSKgnKu2pngdwTRUPZmUAUATJ9
+ bh=GJAuzXKxE1EGILDZL34wBL3YE5dtsa6XrL5d7c0EOik=;
+ b=/gbpRv9OwxHN3bUxVIEaXNcqkQYSSsz7MsPJfoW17MfyqmOpKu4+knJfchKI1DlfGWEg2Plgk
+ LYu4dwrILbbBqu7A3VifKlGLgNBcn5xkaMT1BlPQGofxp8+NXBS/Aun
 X-Developer-Key: i=info@algorism.eu; a=ed25519;
  pk=/GXOawBxhobKhuFkVIiJsqVg3eMeboj4dpQmP4nWMfU=
 X-Endpoint-Received: by B4 Relay for info@algorism.eu/20261222 with
@@ -73,140 +73,105 @@ Reply-To: info@algorism.eu
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 22:07:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134886
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 22:07:31 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134884
 
 From: Wais Abawi <info@algorism.eu>
 
-OpenCV 3.0.0 through 4.14.0 and 5.0.0 through 5.1.0 contains an
-out-of-bounds read in the built-in MJPEG encoder when writing grayscale
-frames, due to incorrect level shifting in convertToYUV(). Pixel content
-written as grayscale MJPEG video can trigger unchecked cat_table and
-huff_dc_tab lookups, leaking adjacent memory into the output file or
-crashing the process.
+OpenCV through 4.14.0 and 5.0.0 through 5.1.0 contains an infinite loop
+vulnerability in YAMLParser::parse that allows attackers to cause denial
+of service via crafted YAML dash lines. A line that starts with '-' but
+is not '---' after the first document, opened through cv::FileStorage,
+hangs the thread at full CPU.
 
-Backport the 5.x port [1] (PR #31525) of the upstream fix from
-PR #31094. It applies to 5.1.0 without changes.
+Backport the upstream fix [1] from PR #31041, which reports a parse
+error for such a line. It applies to 4.14.0 without changes apart from
+line offsets.
 
 Reference:
-https://nvd.nist.gov/vuln/detail/CVE-2026-137083
+https://nvd.nist.gov/vuln/detail/CVE-2026-135290
 
-[1] https://github.com/opencv/opencv/commit/85fbc208373d793c58ac40a926e1f2e3f7cffa62
+[1] https://github.com/opencv/opencv/commit/ede3313ae7157662b6c038adf758ad409cfedf40
 
 Signed-off-by: Wais Abawi <info@algorism.eu>
 ---
- .../opencv/opencv/CVE-2026-137083.patch            | 90 ++++++++++++++++++++++
- meta-oe/recipes-support/opencv/opencv_5.1.0.bb     |  1 +
- 2 files changed, 91 insertions(+)
+ .../opencv/opencv4/CVE-2026-135290.patch           | 55 ++++++++++++++++++++++
+ meta-oe/recipes-support/opencv/opencv4_4.14.0.bb   |  1 +
+ 2 files changed, 56 insertions(+)
 
-diff --git a/meta-oe/recipes-support/opencv/opencv/CVE-2026-137083.patch b/meta-oe/recipes-support/opencv/opencv/CVE-2026-137083.patch
+diff --git a/meta-oe/recipes-support/opencv/opencv4/CVE-2026-135290.patch b/meta-oe/recipes-support/opencv/opencv4/CVE-2026-135290.patch
 new file mode 100644
-index 0000000000..406c16ad1c
+index 0000000000..d7c61355b0
 --- /dev/null
-+++ b/meta-oe/recipes-support/opencv/opencv/CVE-2026-137083.patch
-@@ -0,0 +1,90 @@
-+From 85fbc208373d793c58ac40a926e1f2e3f7cffa62 Mon Sep 17 00:00:00 2001
-+From: Abhishek Gola <abhishek@opencv.org>
-+Date: Thu, 10 Dec 2026 17:22:09 +0530
-+Subject: [PATCH] videoio: fix grayscale scaling in the built-in MJPEG encoder
-+ for 5.x (#31525)
++++ b/meta-oe/recipes-support/opencv/opencv4/CVE-2026-135290.patch
+@@ -0,0 +1,55 @@
++From 29a31a187daa221ab80537417b3136c199db2b55 Mon Sep 17 00:00:00 2001
++From: Pu Cheng <geekpupu@gmail.com>
++Date: Sun, 22 Nov 2026 03:39:22 +0800
++Subject: [PATCH] core: report an error for a '-' line after the first YAML
++ document
 +
-+Codex prepared this port and description at Abhishek Gola's request. This PR is a draft for author review.
++After the first document, YAMLParser::parse() expects the next one to
++start with '---'. A line that starts with an alphanumeric character is
++rejected with "The YAML streams must start with '---', except the first
++one", but a line that starts with '-' and is not '---' is neither
++consumed nor rejected, so the loop that looks for the next document
++never advances and FileStorage::open() does not return.
 +
-+Ports #31094 from 4.x to 5.x, preserving the original authorship and cherry-pick references for both commits:
++Report the same parse error for such a line.
 +
-+af03528c87642e9a1af98685c2334fe4a0b65a9e: correct grayscale luma scaling in the built-in MJPEG encoder from pixel * 4 - 128 * 4 to pixel - 128.
-+6bc0ed605ef0feac702f2ae6cc9ba4922bbb9223: retain the final regression-test tolerance of 16 for ARM64 compatibility.
-+Both commits applied cleanly on upstream 5.x at eb35acd606b677dd9cf03556f580e1d210132316. No API changes or additional test data are required.
-+
-+Validation on Linux x86-64, GCC 13.3, Release build:
-+
-+Built opencv_test_videoio successfully.
-+All 6 targeted MJPEG tests passed: grayscale round trips at qualities 75, 90, and 100; the existing put_bits_no_heap_overflow test; and the two existing color MJPEG synthetic round-trip tests.
-+git diff upstream/5.x --check passed.
-+
-+CVE: CVE-2026-137083
-+Upstream-Status: Backport [https://github.com/opencv/opencv/commit/85fbc208373d793c58ac40a926e1f2e3f7cffa62]
++CVE: CVE-2026-135290
++Upstream-Status: Backport [https://github.com/opencv/opencv/commit/ede3313ae7157662b6c038adf758ad409cfedf40]
 +
 +Signed-off-by: Wais Abawi <info@algorism.eu>
 +---
-+ modules/videoio/src/cap_mjpeg_encoder.cpp |  2 +-
-+ modules/videoio/test/test_video_io.cpp    | 39 +++++++++++++++++++++++
-+ 2 files changed, 40 insertions(+), 1 deletion(-)
++ modules/core/src/persistence_yml.cpp | 2 ++
++ modules/core/test/test_io.cpp        | 7 +++++++
++ 2 files changed, 9 insertions(+)
 +
-+diff --git a/modules/videoio/src/cap_mjpeg_encoder.cpp b/modules/videoio/src/cap_mjpeg_encoder.cpp
-+index 41eabb4d37..31910bf424 100644
-+--- a/modules/videoio/src/cap_mjpeg_encoder.cpp
-++++ b/modules/videoio/src/cap_mjpeg_encoder.cpp
-+@@ -1138,7 +1138,7 @@ inline void convertToYUV(int colorspace, int channels, int input_channels, short
-+         for( i = 0; i < y_limit; i++, pix_data += step, Y_data += Y_step )
-+         {
-+             for( j = 0; j < x_limit; j++ )
-+-                Y_data[j] = (short)(pix_data[j]*4 - 128*4);
-++                Y_data[j] = (short)(pix_data[j] - 128);
-+         }
-+     }
-+ }
-+diff --git a/modules/videoio/test/test_video_io.cpp b/modules/videoio/test/test_video_io.cpp
-+index 4acd2ddf32..2296ae35c5 100644
-+--- a/modules/videoio/test/test_video_io.cpp
-++++ b/modules/videoio/test/test_video_io.cpp
-+@@ -1304,4 +1304,43 @@ TEST(Videoio_MJPEG, put_bits_no_heap_overflow)
-+     remove(filename.c_str());
++diff --git a/modules/core/src/persistence_yml.cpp b/modules/core/src/persistence_yml.cpp
++index d926fd0b2e..82123036a3 100644
++--- a/modules/core/src/persistence_yml.cpp
+++++ b/modules/core/src/persistence_yml.cpp
++@@ -818,6 +818,8 @@ public:
++                     }
++                     else if( first )
++                         break;
+++                    else
+++                        CV_PARSE_ERROR_CPP( "The YAML streams must start with '---', except the first one" );
++                 }
++                 else if( cv_isalnum(*ptr) || *ptr=='_')
++                 {
++diff --git a/modules/core/test/test_io.cpp b/modules/core/test/test_io.cpp
++index 3a696a6ef1..a6a7c7ec71 100644
++--- a/modules/core/test/test_io.cpp
+++++ b/modules/core/test/test_io.cpp
++@@ -1743,6 +1743,13 @@ TEST(Core_InputOutput, FileStorage_YAML_empty_key)
++     ASSERT_EQ(0, std::remove(fileName.c_str()));
 + }
 + 
-++typedef testing::TestWithParam<int> Videoio_MJPEG_Gray;
-++
-++// Grayscale frames should be read back with the values that were written.
-++TEST_P(Videoio_MJPEG_Gray, roundtrip)
+++TEST(Core_InputOutput, FileStorage_YAML_dash_line_after_first_document)
 ++{
-++    if (!videoio_registry::hasBackend(CAP_OPENCV_MJPEG))
-++        throw SkipTestException("CAP_OPENCV_MJPEG is not available");
-++
-++    // 8 pixel wide stripes with large and small steps between neighbour 8x8 blocks
-++    Mat frame(24, 32, CV_8UC1, Scalar::all(0));
-++    frame.colRange(8, 16).setTo(Scalar::all(255));
-++    frame.colRange(16, 24).setTo(Scalar::all(100));
-++    frame.colRange(24, 32).setTo(Scalar::all(155));
-++    frame(Rect(0, 0, 4, 4)).setTo(Scalar::all(255));
-++
-++    const std::string filename = cv::tempfile(".avi");
-++    {
-++        VideoWriter writer(filename, CAP_OPENCV_MJPEG, VideoWriter::fourcc('M', 'J', 'P', 'G'), 25.0, frame.size(), false);
-++        ASSERT_TRUE(writer.isOpened());
-++        ASSERT_TRUE(writer.set(VIDEOWRITER_PROP_QUALITY, GetParam()));
-++        ASSERT_NO_THROW(writer.write(frame));
-++    }
-++
-++    Mat decoded;
-++    {
-++        VideoCapture cap(filename, CAP_OPENCV_MJPEG);
-++        ASSERT_TRUE(cap.isOpened());
-++        ASSERT_TRUE(cap.read(decoded));
-++    }
-++    remove(filename.c_str());
-++
-++    ASSERT_EQ(frame.size(), decoded.size());
-++    if (decoded.channels() == 3)
-++        cvtColor(decoded, decoded, COLOR_BGR2GRAY);
-++    EXPECT_LE(cvtest::norm(frame, decoded, NORM_INF), 16.0);
+++    // a line that starts with '-' but is not '---' after the first document
+++    const std::string content = "%YAML:1.0\n---\na: 1\n...\n- 2\n";
+++    EXPECT_THROW(FileStorage(content, FileStorage::READ | FileStorage::MEMORY), cv::Exception);
 ++}
 ++
-++INSTANTIATE_TEST_CASE_P(/**/, Videoio_MJPEG_Gray, testing::Values(75, 90, 100));
-++
-+ } // namespace
-diff --git a/meta-oe/recipes-support/opencv/opencv_5.1.0.bb b/meta-oe/recipes-support/opencv/opencv_5.1.0.bb
-index dd7761d932..5f49e34bee 100644
---- a/meta-oe/recipes-support/opencv/opencv_5.1.0.bb
-+++ b/meta-oe/recipes-support/opencv/opencv_5.1.0.bb
-@@ -36,6 +36,7 @@ SRC_URI = "git://github.com/opencv/opencv.git;name=opencv;branch=5.x;protocol=ht
++ TEST(Core_InputOutput, FileStorage_write_to_sequence)
++ {
++     const std::vector<std::string> formatExts = { ".yml", ".json", ".xml" };
+diff --git a/meta-oe/recipes-support/opencv/opencv4_4.14.0.bb b/meta-oe/recipes-support/opencv/opencv4_4.14.0.bb
+index 82c5279ab4..5cf9e92133 100644
+--- a/meta-oe/recipes-support/opencv/opencv4_4.14.0.bb
++++ b/meta-oe/recipes-support/opencv/opencv4_4.14.0.bb
+@@ -40,6 +40,7 @@ SRC_URI = "git://github.com/opencv/opencv.git;name=opencv;branch=4.x;protocol=ht
             file://0001-Make-ts-module-external.patch \
             file://0008-Do-not-embed-build-directory-in-binaries.patch \
-            file://CVE-2026-135290.patch \
-+           file://CVE-2026-137083.patch \
+            file://29533.patch \
++           file://CVE-2026-135290.patch \
             "
- UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
- 
+ SRC_URI:append:riscv64 = " file://0001-Use-Os-to-compile-tinyxml2.cpp.patch;patchdir=contrib"
+ SRC_URI:append:aarch64 = " git://gitlab.arm.com/kleidi/kleidicv;branch=main;tag=26.03;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/3rdparty/kleidicv;name=kleidicv;protocol=https"
 
 -- 
 2.53.0
