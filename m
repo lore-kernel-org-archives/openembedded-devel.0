@@ -1,69 +1,69 @@
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.251.1797958865616245748
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.261.1797958865680252086
  for <openembedded-devel@lists.openembedded.org>;
  Tue, 22 Dec 2026 09:01:05 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=MmEbNAQq;
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=Un+xwIuW;
  spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+thomas.roosesweb.de@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D75EE62336;
-	Tue, 22 Dec 2026 16:54:34 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 3FF8B62354;
+	Tue, 22 Dec 2026 16:54:35 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797958474;
-	b=kwxMLu/YJE5eYsIXYuqyR/m/GyhJklyzfwm9iiJFvKadBsLRC/XvUB6VQvRjgy4ymYz3
-	 u86+R21y0zHCtV4dtBIy5g1rhV/38m6dh160By2wL5Fh4gMOagibPTBS+RCxomM5N7iJ4
-	 m8/upiUZr3UaBEm2XV3EdeACCi/9V0Nr0tCJNjmS1y0Ft/a9tPxPalp7zdxEXWhuzXhuy
-	 DH7wpzVdXUyO6/LiVsPpzt/KMLRcOCaTjC0OZ5YY9lkOZDPYsFqRXNR0pE4dtVdi3XL0E
-	 7lCKccSyKMhg4GE9tob6cp9GuymATixc8i0GTOIi1sq9CB72fXgrzoAkm+PBbCkp8cg==
+	t=1797958475;
+	b=lRHDwkmuHrZJ0zVIegN8h1VbfE8RN8n9B6xoDYb83RTz5Kf/ts3Xz3x/aDcYAPFEV4U7
+	 umnXTAfllwivizvKPnvBKe0KNQEeUVuyPCJlKQRLFWtuKZSrGIzmZPUS3tJLF5bWb1JWM
+	 79ygdzReZll5O6MTMI1i0Ma5/vE1aETStkQuxufNlPY3697x2mGeBPAeEkRs9RoSOQEi+
+	 DayHx+RJ6VoSnImxjj6OT87I8Djn4iksQYtvpOSUbn24KFxBocTu2QAW9j2xGEBEk8kgF
+	 Kp522MvgTvpe2oUR+MI6jeapIxKYUFid6NyUlOcxmnPL/BA5Qb7RjY5fdKXsZIhxRLg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797958474;
+	c=relaxed/relaxed; t=1797958475;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VkcyhN9ziu687TdalDLlyREdR1lZ12UKjymGVKR25uQ=;
-	b=h0GV3GIM7C6cXnu6oet7biRt6AYFsS3bgjJDwFdUJJFm66X1INMFXeQQE+uv0IjLwBwf
-	 Z5+hx+yy7zxxHjO/ZP80nHurpgZ9Gj2vVP36Ti/j15439khFNgTXWxZgSNH4oGmS7qgfP
-	 WyaYxZAuKwJrAZNcRmfjcdq/GHMxNTGPOAA3S2gBy1r8kYfO0qJWmYYgfyA5gCPVEuja/
-	 yC2D+TWKS/l1HEMal16F34ZG6JwyWJPFAlFDxZ2VgvmB+pSi7vL7CXmD0PegiRr6Txz1x
-	 y0f1xt9TMtXM2BDMjXS1zDDOGFxFHLV0tUrELlnzqxEl0aRhF0efT8bngyINCJrGsyA==
+	bh=dPSENp+0a/cmspK/3ooIs7k7IYnMlInz2I8AhgH3p34=;
+	b=yvFuadvypV/Dp878u/SZM4DA9LskGnl1mvvwAJwpYnr+EfaIiP4W0wU5BCc+Aogp7Ps5
+	 P04yVp9CD+1PENHH6Dc/5g+d7GTBI40ufALxKZ2sk6c9+VvH48WuebEjiZUqkNAg6XYho
+	 U3LygbCJNlpAOc5Xc48W5oFbpxakc4Z4Yzkw1Rj5hrPdOY3o/YJdOYNIPHipjxLV3pVBR
+	 ZfBZHbMmU5RMGWLPZG176ofaL7I5Luwvgauo84zKB2YAOCGAaVOROzICNVNQqjeScQ8dm
+	 i5e9sdA1t4eOme+1c7gcCy11fCjL3/IN0cjf7SCv6Om+dNIvV+1dxXDc4GhDcyndBow==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3EF831F000D9;
+	by smtp.kernel.org (Postfix) with ESMTPS id B92711F000DB;
 	Tue, 22 Dec 2026 16:54:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797958474;
-	bh=VkcyhN9ziu687TdalDLlyREdR1lZ12UKjymGVKR25uQ=;
+	s=k20260515; t=1797958475;
+	bh=dPSENp+0a/cmspK/3ooIs7k7IYnMlInz2I8AhgH3p34=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MmEbNAQqvGB7KyE11lJc9vAa0wnSZ3SkY/Ro2C+vvIA3DWlu3RjKblzKnInzRihGT
-	 xX/zfqFChtvdoAsM+5zlRVsL3TRbeE5E1t2u7a7oVcN8riNtt332Ui1drt+RvyoebC
-	 1t8PtYIWRGRqRvU74MLTKY7MISnRQYi3lTt9byg1y8cov+meaWK0VZdhTq2pyR5HmB
-	 PzcfAAsf4g4IRUSaEwQB66N6sGvtLVTOaCPR01kzPMYo5VrwsfwEkrTapAl4d6MQ4U
-	 6Y+neb2hBu7WHVnXJfzAFJla0e1v7dhr1mYkKSQO0QZINi2s/iDU+zX+cS3sxbk/F8
-	 W4S+ugmG8Tokg==
+	b=Un+xwIuWfkai2nIf9kzlaTrs1KfJO6yf+nVgoyDfKM+eNqB2x6NWUSzDudge8+jF/
+	 SuwUSnTcfSeQELYNa/hFCUC+CJ3mABDFM4dHYscr2Jwhs04kU3qZeFjwza9pwFDe3Z
+	 HyPL2sfLt+ae4NgpLrTdOPlW2ic7poVLFISGTs1UM8dBSpdbSobbC8STJ0qvn9YJC8
+	 v6kvQxGZNYy1xa5u/XhZmmviSLVJdYQLKFOLmzZOHmvvw7o9t/GGN5HmmN7AE5hqar
+	 EWo+eLj+aEmGX8P7P7WviSULBy4KR1oTTwlyhZ2cgOhe8PLyr6MYJp25kiHn76nZiq
+	 ePmaovFkB0kKg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C08C85698C;
-	Tue, 22 Dec 2026 16:54:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 420EA56996;
+	Tue, 22 Dec 2026 16:54:32 +0000 (UTC)
 From: Thomas Roos via B4 Relay <devnull+thomas.roosesweb.de@kernel.org>
-Date: Tue, 22 Dec 2026 17:54:32 +0100
-Subject: [meta-python][PATCH 03/12] python3-meteorjson: add recipe
+Date: Tue, 22 Dec 2026 17:54:34 +0100
+Subject: [meta-python][PATCH 05/12] python3-sqlalchemy: upgrade 2.0.54 -> 2.1.10
 MIME-Version: 1.0
-Message-Id: <20261222-to-meta-python-v1-3-c8dba9241292@roosesweb.de>
+Message-Id: <20261222-to-meta-python-v1-5-c8dba9241292@roosesweb.de>
 References: <20261222-to-meta-python-v1-0-c8dba9241292@roosesweb.de>
 In-Reply-To: <20261222-to-meta-python-v1-0-c8dba9241292@roosesweb.de>
 To: openembedded-devel@lists.openembedded.org
 Cc: Thomas Roos <thomas@roosesweb.de>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797958469; l=19194;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797958469; l=3222;
  i=thomas@roosesweb.de; s=20261222; h=from:subject:message-id;
- bh=OlCqMd1tK342ygVY+irlUSYMOzHlTDowcNQJ+GH2aWY=;
- b=OAkDxyPNAGbP6KIqPg/XQEHELpSrglXEmzLHMrZ+FGFflODYpUHBnqaTmKVX6IY5CnWe57ULJ
- 0tOcXH2S3k8CId1wwqQrrUZJZLofcplxeG+OPFM1A7wf/FHhdzl2W+S
+ bh=2AAhJSdVOQtIIDr9iofs3R8LwVdhJLxjrirwTDUQlx0=;
+ b=xZOvPSiYmvSc1xBy8gwMc0pbA4ouQrKHzf1FXK33EuYwbQ6/rcl4Wvp/PXXs8KDQWP8xYF7pC
+ 1KXnC9XpeTIDP/UqVb+XDW0tkFknA1VJ18lP97yP/21CFXA4OvK3+Hs
 X-Developer-Key: i=thomas@roosesweb.de; a=ed25519;
  pk=GZwKL/Qvq2KBmk/P/CZ47Z5bSM9Exb7p633PoRhVb8E=
 X-Endpoint-Received: by B4 Relay for thomas@roosesweb.de/20261222 with
@@ -74,416 +74,80 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 17:12:31 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134877
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134878
 
 From: Thomas Roos <thomas@roosesweb.de>
 
-JSON library that replaces orjson in aioshelly, aiocomelit and deebot-client.
-The patches fix the build for architectures other than x86.
+Add a patch to build with Cython 3.2, openembedded-core does not have 3.3 yet.
 
 AI-Generated: Claude Code
 Signed-off-by: Thomas Roos <thomas@roosesweb.de>
 ---
- .../include/ptest-packagelists-meta-python.inc     |   1 +
- .../python/python3-meteorjson-crates.inc           |  62 ++++++++
- ...1-Guard-avx512-module-with-x86-target-cfg.patch |  37 +++++
- ...eature-detection-macro-in-pystrref-object.patch |  34 +++++
- ...ep-loads-in-a-64-KiB-worker-thread-after-.patch | 159 +++++++++++++++++++++
- .../python/python3-meteorjson_3.13.0.bb            |  58 ++++++++
- 6 files changed, 351 insertions(+)
+ .../0001-pyproject.toml-accept-Cython-3.2.patch    | 32 ++++++++++++++++++++++
+ ...hemy_2.0.54.bb => python3-sqlalchemy_2.1.10.bb} |  6 +++-
+ 2 files changed, 37 insertions(+), 1 deletion(-)
 
-diff --git a/meta-python/conf/include/ptest-packagelists-meta-python.inc b/meta-python/conf/include/ptest-packagelists-meta-python.inc
-index 4ff27c74ac..3bca840e07 100644
---- a/meta-python/conf/include/ptest-packagelists-meta-python.inc
-+++ b/meta-python/conf/include/ptest-packagelists-meta-python.inc
-@@ -143,6 +143,7 @@ PTESTS_SLOW_META_PYTHON = "\
-     python3-google-auth \
-     python3-lz4 \
-     python3-marshmallow \
-+    python3-meteorjson \
-     python3-orjson \
-     python3-pillow \
-     python3-pint \
-diff --git a/meta-python/recipes-devtools/python/python3-meteorjson-crates.inc b/meta-python/recipes-devtools/python/python3-meteorjson-crates.inc
+diff --git a/meta-python/recipes-devtools/python/python3-sqlalchemy/0001-pyproject.toml-accept-Cython-3.2.patch b/meta-python/recipes-devtools/python/python3-sqlalchemy/0001-pyproject.toml-accept-Cython-3.2.patch
 new file mode 100644
-index 0000000000..b1cdef8b61
+index 0000000000..045b7d7340
 --- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-meteorjson-crates.inc
-@@ -0,0 +1,62 @@
-+# Autogenerated with 'bitbake -c update_crates python3-meteorjson'
++++ b/meta-python/recipes-devtools/python/python3-sqlalchemy/0001-pyproject.toml-accept-Cython-3.2.patch
+@@ -0,0 +1,32 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Thomas Roos <thomas@roosesweb.de>
++Date: Sun, 20 Dec 2026 14:31:32 +0100
++Subject: [PATCH] pyproject.toml: accept Cython 3.2
 +
-+# from Cargo.lock
-+SRC_URI += " \
-+    crate://crates.io/associative-cache/3.0.1 \
-+    crate://crates.io/bytecount/0.6.9 \
-+    crate://crates.io/cc/1.11.2 \
-+    crate://crates.io/cfg-if/1.0.4 \
-+    crate://crates.io/core_detect/1.0.0 \
-+    crate://crates.io/encoding_rs/0.8.44 \
-+    crate://crates.io/find-msvc-tools/0.1.15 \
-+    crate://crates.io/gimli/0.34.0 \
-+    crate://crates.io/itoap/1.0.1 \
-+    crate://crates.io/jiff-core/1.0.1 \
-+    crate://crates.io/libc/0.2.189 \
-+    crate://crates.io/multiversion_no_op/1.0.0 \
-+    crate://crates.io/no-panic/0.1.37 \
-+    crate://crates.io/once_cell/1.21.4 \
-+    crate://crates.io/proc-macro2/1.0.107 \
-+    crate://crates.io/pyo3-build-config/0.30.1 \
-+    crate://crates.io/pyo3-ffi/0.30.1 \
-+    crate://crates.io/quote/1.0.47 \
-+    crate://crates.io/rustversion/1.0.23 \
-+    crate://crates.io/scopeguard/1.2.0 \
-+    crate://crates.io/shlex/2.0.1 \
-+    crate://crates.io/simdutf8/0.1.5 \
-+    crate://crates.io/syn/3.0.3 \
-+    crate://crates.io/target-lexicon/0.13.5 \
-+    crate://crates.io/unicode-ident/1.0.24 \
-+    crate://crates.io/unwinding/0.2.11 \
-+    crate://crates.io/xxhash-rust/0.8.21 \
-+    crate://crates.io/zmij/1.0.23 \
-+"
++oe-core still ships Cython 3.2.9; the 3.3 upgrade is held back by a
++reproducibility bug (https://github.com/cython/cython/issues/8136).
 +
-+SRC_URI[associative-cache-3.0.1.sha256sum] = "138b4febdc7d0135523c55358c97361fd45089bc65fe859ef21a58d0892deb00"
-+SRC_URI[bytecount-0.6.9.sha256sum] = "175812e0be2bccb6abe50bb8d566126198344f707e304f45c648fd8f2cc0365e"
-+SRC_URI[cc-1.11.2.sha256sum] = "33ef9e3e8154a45c7a95cff4c1299702106ad94062d7bb85fdc5d3a5afd91d45"
-+SRC_URI[cfg-if-1.0.4.sha256sum] = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
-+SRC_URI[core_detect-1.0.0.sha256sum] = "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
-+SRC_URI[encoding_rs-0.8.44.sha256sum] = "89253175e704ab869b04f9db224d38630e0211a53841a79181deae0889e169f5"
-+SRC_URI[find-msvc-tools-0.1.15.sha256sum] = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
-+SRC_URI[gimli-0.34.0.sha256sum] = "1033caf0b349c518623b5396bfb2cf0bddf44f0306d543a250e5743297aafd10"
-+SRC_URI[itoap-1.0.1.sha256sum] = "9028f49264629065d057f340a86acb84867925865f73bbf8d47b4d149a7e88b8"
-+SRC_URI[jiff-core-1.0.1.sha256sum] = "b6b46a105a9874634dd96231021526bf24ca04955a5998c59a9c7666e634b7b8"
-+SRC_URI[libc-0.2.189.sha256sum] = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
-+SRC_URI[multiversion_no_op-1.0.0.sha256sum] = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
-+SRC_URI[no-panic-0.1.37.sha256sum] = "fc80370b4544f28ffa317e3c3474ee3ecbfe269196c01ae657d9f837a7d944a1"
-+SRC_URI[once_cell-1.21.4.sha256sum] = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
-+SRC_URI[proc-macro2-1.0.107.sha256sum] = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
-+SRC_URI[pyo3-build-config-0.30.1.sha256sum] = "70130e2b6dd1ee589a8788026a429561ca5c40fa7a2fa7914c2282eddae24700"
-+SRC_URI[pyo3-ffi-0.30.1.sha256sum] = "5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4"
-+SRC_URI[quote-1.0.47.sha256sum] = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
-+SRC_URI[rustversion-1.0.23.sha256sum] = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
-+SRC_URI[scopeguard-1.2.0.sha256sum] = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
-+SRC_URI[shlex-2.0.1.sha256sum] = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
-+SRC_URI[simdutf8-0.1.5.sha256sum] = "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
-+SRC_URI[syn-3.0.3.sha256sum] = "53e9bae58849f64dfa4f5d5ae372c8341f7305f82a3868709269343628b659a3"
-+SRC_URI[target-lexicon-0.13.5.sha256sum] = "adb6935a6f5c20170eeceb1a3835a49e12e19d792f6dd344ccc76a985ca5a6ca"
-+SRC_URI[unicode-ident-1.0.24.sha256sum] = "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
-+SRC_URI[unwinding-0.2.11.sha256sum] = "1e0dce4e27cc4259aa7b80bd2fbf724c383ff46d054a165ba453fce1ead3f6ba"
-+SRC_URI[xxhash-rust-0.8.21.sha256sum] = "40de123dbb523ebcc00d61ec01840ad192578afc378d859f3429caa38308fad5"
-+SRC_URI[zmij-1.0.23.sha256sum] = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
-diff --git a/meta-python/recipes-devtools/python/python3-meteorjson/0001-Guard-avx512-module-with-x86-target-cfg.patch b/meta-python/recipes-devtools/python/python3-meteorjson/0001-Guard-avx512-module-with-x86-target-cfg.patch
-new file mode 100644
-index 0000000000..880961288b
---- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-meteorjson/0001-Guard-avx512-module-with-x86-target-cfg.patch
-@@ -0,0 +1,37 @@
-+From a2acfc8ab636148cc9a2ba81ee03698703154ff0 Mon Sep 17 00:00:00 2001
-+From: Tim Orling <tim.orling@konsulko.com>
-+Date: Thu, 29 Jan 2026 09:59:55 -0800
-+Subject: [PATCH] Guard avx512 module with x86 target cfg
++SQLAlchemy 2.1 builds with Cython 3.2.9: built with 3.2.9 and with
++3.3.2, the C extensions load and test/base, test/sql, test/engine and
++test/orm/test_query.py give the same result (11389 passed; one failure
++in both, from running the tests against the installed package).
 +
-+The avx512.rs module contains x86_64-specific intrinsics and target
-+features that are not valid on non-x86 architectures like RISC-V.
-+
-+Taken from python3-orjson; orjson rejected it
-+(https://github.com/ijl/orjson/pull/609), meteorjson has not seen it yet.
-+
-+Upstream-Status: Pending
-+
-+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
-+---
-+ src/ffi/pystrref/avx512.rs | 2 ++
-+ 1 file changed, 2 insertions(+)
-+
-+diff --git a/src/ffi/pystrref/avx512.rs b/src/ffi/pystrref/avx512.rs
-+index e4c7697..46450ac 100644
-+--- a/src/ffi/pystrref/avx512.rs
-++++ b/src/ffi/pystrref/avx512.rs
-+@@ -3,12 +3,14 @@
-+ 
-+ use super::pyunicode_new::*;
-+ 
-++#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-+ use core::arch::x86_64::{
-+     _mm512_and_si512, _mm512_cmpgt_epu8_mask, _mm512_cmpneq_epi8_mask, _mm512_loadu_epi8,
-+     _mm512_mask_cmpneq_epi8_mask, _mm512_maskz_loadu_epi8, _mm512_max_epu8, _mm512_set1_epi8,
-+ };
-+ 
-+ #[inline(never)]
-++#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-+ #[target_feature(enable = "avx512f,avx512bw,avx512vl,bmi2")]
-+ pub(crate) unsafe fn create_str_impl_avx512vl(buf: &str) -> *mut crate::ffi::PyObject {
-+     unsafe {
-diff --git a/meta-python/recipes-devtools/python/python3-meteorjson/0002-Guard-x86-feature-detection-macro-in-pystrref-object.patch b/meta-python/recipes-devtools/python/python3-meteorjson/0002-Guard-x86-feature-detection-macro-in-pystrref-object.patch
-new file mode 100644
-index 0000000000..da7f006fdc
---- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-meteorjson/0002-Guard-x86-feature-detection-macro-in-pystrref-object.patch
-@@ -0,0 +1,34 @@
-+From 00ea35a6fa570e449f3023322f112b3e1f700fea Mon Sep 17 00:00:00 2001
-+From: Tim Orling <tim.orling@konsulko.com>
-+Date: Thu, 29 Jan 2026 10:22:31 -0800
-+Subject: [PATCH] Guard x86 feature detection macro in pystrref/object.rs
-+
-+The std::is_x86_feature_detected! macro only works on x86/x86_64
-+targets. This patch wraps the feature detection and AVX-512 code path
-+with cfg guards to allow compilation on non-x86 architectures.
-+
-+On non-x86 targets, the code will fall through to the generic
-+implementation instead of attempting AVX-512 optimizations.
-+
-+Taken from python3-orjson; orjson rejected it
-+(https://github.com/ijl/orjson/pull/609), meteorjson has not seen it yet.
-+
-+Upstream-Status: Pending
-+
-+Signed-off-by: Tim Orling <tim.orling@konsulko.com>
-+---
-+ src/ffi/pystrref/object.rs | 1 +
-+ 1 file changed, 1 insertion(+)
-+
-+diff --git a/src/ffi/pystrref/object.rs b/src/ffi/pystrref/object.rs
-+index 69069fa..ba0bbe1 100644
-+--- a/src/ffi/pystrref/object.rs
-++++ b/src/ffi/pystrref/object.rs
-+@@ -32,6 +32,7 @@ static mut STR_CREATE_FN: StrDeserializer = super::scalar::str_impl_kind_scalar;
-+ 
-+ pub fn set_str_create_fn() {
-+     unsafe {
-++        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
-+         #[cfg(all(CPython, feature = "avx512"))]
-+         if std::is_x86_feature_detected!("avx512vl") {
-+             STR_CREATE_FN = super::avx512::create_str_impl_avx512vl;
-diff --git a/meta-python/recipes-devtools/python/python3-meteorjson/0003-test-run-deep-loads-in-a-64-KiB-worker-thread-after-.patch b/meta-python/recipes-devtools/python/python3-meteorjson/0003-test-run-deep-loads-in-a-64-KiB-worker-thread-after-.patch
-new file mode 100644
-index 0000000000..33e737d75e
---- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-meteorjson/0003-test-run-deep-loads-in-a-64-KiB-worker-thread-after-.patch
-@@ -0,0 +1,159 @@
-+From e518cd1d969ba6342292f09eb4b9157a4d71b5e0 Mon Sep 17 00:00:00 2001
-+From: Martin Pluskal <martin@pluskal.org>
-+Date: Thu, 17 Dec 2026 10:30:03 +0100
-+Subject: [PATCH] test: run deep loads() in a 64 KiB worker thread after import
-+ (#116)
-+
-+* test: run deep loads() in a 64 KiB worker thread after import
-+
-+The ulimit -s 96 subprocess no longer fits a whole CPython 3.14.11+
-+interpreter (gh-159652 reserves a 64 KiB margin for the import lock),
-+so the test segfaults before reaching loads(). Import up front on the
-+main thread and exercise only the parser recursion in the worker,
-+which is what issue #19 was about.
-+
-+Signed-off-by: Martin Pluskal <martin@pluskal.org>
-+
-+* test: run deep loads() in a 64 KiB worker thread after import
-+
-+The ulimit -s 96 subprocess no longer fits a whole CPython 3.14.11+
-+interpreter (gh-159652 reserves a 64 KiB margin for the import lock),
-+so the test segfaults before reaching loads(). Import up front on the
-+main thread and exercise only the parser recursion in the worker,
-+which is what issue #19 was about. Where threading refuses a 64 KiB
-+stack outright (ppc64le glibc needs at least 128 KiB), use the
-+smallest size threading accepts.
-+
-+Signed-off-by: Martin Pluskal <martin@pluskal.org>
-+
-+* test: run deep loads() in a 64 KiB worker thread after import
-+
-+The ulimit -s 96 subprocess no longer fits a whole CPython 3.14.11+
-+interpreter (gh-159652 reserves a 64 KiB margin for the import lock),
-+so the test segfaults before reaching loads(). Import up front on the
-+main thread and exercise only the parser recursion in the worker,
-+which is what issue #19 was about. Where threading refuses a 64 KiB
-+stack outright (ppc64le/aarch64 glibc need at least 128 KiB), use the
-+smallest size threading accepts.
-+
-+Signed-off-by: Martin Pluskal <martin@pluskal.org>
-+
-+* test: address review nits - subprocess isolation, candidate value
-+
-+- Re-exec the check in a subprocess (METEORJSON_ISSUE19_SUBPROCESS)
-+  so a native crash fails this test instead of killing the suite.
-+- Report the actually-tried size in the no-acceptable-stack assertion.
-+
-+* test: use --child subprocess pattern like test_numpy_array_interface.py
-+
-+Drop the dedicated METEORJSON_ISSUE19_SUBPROCESS variable: move the
-+check into _run_regression() and dispatch on sys.argv --child,
-+exactly the shape of the numpy array-interface test.
-+
-+* test: fix issue19 worker lint errors
-+
-+---------
-+
-+Signed-off-by: Martin Pluskal <martin@pluskal.org>
-+Co-authored-by: Alexis <alexis.challande@trailofbits.com>
-+
-+Upstream-Status: Backport [https://github.com/trailofbits/meteorjson/commit/e518cd1d969ba6342292f09eb4b9157a4d71b5e0]
++Upstream-Status: Inappropriate [oe-core specific: drop once oe-core has Cython >= 3.3]
 +Signed-off-by: Thomas Roos <thomas@roosesweb.de>
 +---
-+ test/test_issue19.py | 77 +++++++++++++++++++++++++++++++++++---------
-+ 1 file changed, 61 insertions(+), 16 deletions(-)
++ pyproject.toml | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
 +
-+diff --git a/test/test_issue19.py b/test/test_issue19.py
-+index 77a6588..5c38956 100644
-+--- a/test/test_issue19.py
-++++ b/test/test_issue19.py
-+@@ -2,28 +2,73 @@
-+ 
-+ import subprocess
-+ import sys
-++import threading
-++
-++import meteorjson
-++
-++
-++def _run_regression():
-++    # meteorjson is imported up front on the main thread with the full
-++    # stack; each worker thread below exercises only the parser recursion
-++    # from trailofbits/meteorjson#19. Capping the whole interpreter with
-++    # `ulimit -s 96` is no longer viable: CPython 3.14.11/3.15.3 reserve a
-++    # 64 KiB margin below the stack pointer for the import lock
-++    # (gh-159652), so the interpreter itself no longer fits (boo#1295761).
-++    # Some platforms refuse a 64 KiB thread stack outright (ppc64le and
-++    # aarch64 glibc need at least 128 KiB): use the smallest size
-++    # threading accepts.
-++    for candidate in (64 * 1024, 128 * 1024, 256 * 1024):
-++        try:
-++            threading.stack_size(candidate)
-++        except (ValueError, RuntimeError):
-++            continue
-++        break
-++    else:
-++        raise AssertionError(f"threading accepts no stack size up to {candidate}")
-++    try:
-++        for opening, closing in ((b"[", b"]"), (b'{"a":', b"}")):
-++            payload = opening * 1024 + b"0" + closing * 1024
-++            outcome: dict[str, object] = {}
-++
-++            def target(data, result):
-++                try:
-++                    value = meteorjson.loads(data)
-++                    for _ in range(1024):
-++                        value = value[0] if isinstance(value, list) else value["a"]
-++                    result["value"] = value
-++                except BaseException as exc:
-++                    result["error"] = exc
-++
-++            thread = threading.Thread(
-++                target=target, kwargs={"data": payload, "result": outcome}
-++            )
-++            thread.start()
-++            thread.join()
-++            assert "error" not in outcome, outcome.get("error")
-++            assert outcome.get("value") == 0
-++    finally:
-++        threading.stack_size(0)
++diff --git a/pyproject.toml b/pyproject.toml
++index a1bf2e8..a7e3b47 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -2,7 +2,7 @@
++ build-backend = "setuptools.build_meta"
++ requires = [
++     "setuptools>=77.0.3",
++-    "cython>=3.3; platform_python_implementation == 'CPython'", # Skip cython when using pypy
+++    "cython>=3.2; platform_python_implementation == 'CPython'", # Skip cython when using pypy
++ ]
 + 
 + 
-+ def test_deep_loads_with_small_stack():
-+     if sys.platform != "linux":
-+         return
-+ 
-+-    for opening, closing in ((b"[", b"]"), (b'{"a":', b"}")):
-+-        payload = opening * 1024 + b"0" + closing * 1024
-+-        code = (
-+-            "import meteorjson\n"
-+-            f"value = meteorjson.loads({payload!r})\n"
-+-            "for _ in range(1024):\n"
-+-            "    value = value[0] if isinstance(value, list) else value['a']\n"
-+-            "assert value == 0\n"
-+-        )
-+-        result = subprocess.run(
-+-            ["sh", "-c", 'ulimit -s 96; exec "$1" -c "$2"', "sh", sys.executable, code],
-+-            check=False,
-+-            capture_output=True,
-+-        )
-+-        assert result.returncode == 0, (result.returncode, result.stderr)
-++    # A regression here is a native crash: the C parser overflowing its
-++    # stack segfaults instead of raising. Run the real check in a
-++    # subprocess so it fails this test instead of killing the whole
-++    # suite (as the ulimit variant did).
-++    result = subprocess.run(
-++        [sys.executable, __file__, "--child"],
-++        check=False,
-++        capture_output=True,
-++        text=True,
-++    )
-++    assert result.returncode == 0, result.stdout + result.stderr
-+ 
-+ 
-+ if __name__ == "__main__":
-+-    test_deep_loads_with_small_stack()
-++    if len(sys.argv) > 1 and sys.argv[1] == "--child":
-++        _run_regression()
-++    else:
-++        test_deep_loads_with_small_stack()
-diff --git a/meta-python/recipes-devtools/python/python3-meteorjson_3.13.0.bb b/meta-python/recipes-devtools/python/python3-meteorjson_3.13.0.bb
-new file mode 100644
-index 0000000000..d2f93b8a81
---- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-meteorjson_3.13.0.bb
-@@ -0,0 +1,58 @@
-+SUMMARY = "Fast JSON library for Python, a patched fork of orjson"
-+DESCRIPTION = "meteorjson is a fork of orjson by Trail of Bits with fixes \
-+for orjson vulnerabilities that have no fixed orjson release. It has the \
-+orjson API under the meteorjson module name; python3-meteorjson-orjson \
-+makes 'import orjson' use it."
-+HOMEPAGE = "https://github.com/trailofbits/meteorjson"
-+LICENSE = "MPL-2.0 AND (Apache-2.0 OR MIT)"
-+LIC_FILES_CHKSUM = " \
-+    file://LICENSE-APACHE;md5=1836efb2eb779966696f473ee8540542 \
-+    file://LICENSE-MIT;md5=b377b220f43d747efdec40d69fcaa69d \
-+    file://LICENSE-MPL-2.0;md5=48a3fe23ed1353e0995dadfda05ffdb6 \
-+"
+diff --git a/meta-python/recipes-devtools/python/python3-sqlalchemy_2.0.54.bb b/meta-python/recipes-devtools/python/python3-sqlalchemy_2.1.10.bb
+similarity index 72%
+rename from meta-python/recipes-devtools/python/python3-sqlalchemy_2.0.54.bb
+rename to meta-python/recipes-devtools/python/python3-sqlalchemy_2.1.10.bb
+index ce9553f02c..31661e6e82 100644
+--- a/meta-python/recipes-devtools/python/python3-sqlalchemy_2.0.54.bb
++++ b/meta-python/recipes-devtools/python/python3-sqlalchemy_2.1.10.bb
+@@ -4,10 +4,14 @@ HOMEPAGE = "https://www.sqlalchemy.org/"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=53a9111717b305b0fae0d704a24925c3"
+ 
+-SRC_URI[sha256sum] = "baa8521e8ee9f24e75dfc7aaabc08020e551ef0d48d7c3e3536f5cddf277586b"
++SRC_URI += "file://0001-pyproject.toml-accept-Cython-3.2.patch"
++SRC_URI[sha256sum] = "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182"
+ 
+ inherit pypi python_setuptools_build_meta cython
+ 
++# Fail instead of silently building the pure Python fallback
++export REQUIRE_SQLALCHEMY_CEXT = "1"
 +
-+SRCREV = "bdfa9aea7d3fc5b83f776465f6f19f447631c641"
-+PYPI_SRC_URI = "git://github.com/trailofbits/meteorjson;protocol=https;branch=main;tag=v${PV};destsuffix=meteorjson-${PV}"
-+
-+CVE_PRODUCT = "meteorjson"
-+
-+require ${BPN}-crates.inc
-+
-+inherit pypi python_maturin cargo-update-recipe-crates ptest-python-pytest
-+
-+SRC_URI += "\
-+    file://0001-Guard-avx512-module-with-x86-target-cfg.patch \
-+    file://0002-Guard-x86-feature-detection-macro-in-pystrref-object.patch \
-+    file://0003-test-run-deep-loads-in-a-64-KiB-worker-thread-after-.patch \
-+"
-+DEPENDS += "python3-maturin-native"
-+
-+do_compile:prepend() {
-+    sed -i "/panic = \"abort\"/d" ${S}/Cargo.toml
-+}
-+
-+do_install_ptest:append() {
-+    install -d ${D}${PTEST_PATH}/data
-+    cp -R --no-dereference --preserve=mode,links ${S}/data/* ${D}${PTEST_PATH}/data/
-+    install -d ${D}${PTEST_PATH}/test
-+    cp -R --no-dereference --preserve=mode,links ${S}/test/* ${D}${PTEST_PATH}/test/
-+    # Same exclusions as python3-orjson: test_dict_empty needs ~900MB of
-+    # RAM and test_fake.py loads Faker with 9 locales, too much for the
-+    # qemu ptest target.
-+    sed -i \
-+        -e "/--automake/ s/$/ --ignore=test\/test_fake.py -k 'not test_dict_empty'/" \
-+        ${D}${PTEST_PATH}/run-ptest
-+}
-+
-+RDEPENDS:${PN}-ptest += "\
-+    python3-dateutil \
-+    python3-dateutil-zoneinfo \
-+    python3-faker \
-+    python3-numpy \
-+    python3-pendulum \
-+    python3-psutil \
-+    python3-pytz \
-+    python3-tzdata \
-+"
-+
-+BBCLASSEXTEND = "native nativesdk"
+ RDEPENDS:${PN} += " \
+     python3-asyncio \
+     python3-compression \
 
 -- 
 2.56.1
