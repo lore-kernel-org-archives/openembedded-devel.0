@@ -1,101 +1,102 @@
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.71907.1797931747611733787
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.71908.1797931749080550491
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 22 Dec 2026 01:29:07 -0800
+ Tue, 22 Dec 2026 01:29:09 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=crKjRl7X;
- dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=j2rIiVt+;
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=mI9/4oKW;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=YNqGr3CT;
  spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.180.131, mailfrom: anuj.mittal@oss.qualcomm.com)
 Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9Bna82187653
-	for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 09:29:06 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM9BoF52187708
+	for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 09:29:08 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=9X9Crtv8E5U
-	hwmHPsl31hVQZ4Zf4Q4+Ag099Tz3QDfE=; b=crKjRl7Xv2D0QKyhIjt/jlE9gqS
-	t4FeyrMVf61CnCSQLkE1eAsiOBw+uFXB0RUedB2RhZI1EY3tHi022wdPxGMRkntq
-	TCGgs/FDmHctKs4X6dWawv18F1gr+BON25Eq1bSkmMck+L9opb5t4Jjc6KTxI1E4
-	M2kS9ReNOICeHnrDj3RYVRkJn1r7EKmSbZw8PR1en8+b7cZo2mUNkPCmrKf75PUk
-	SzX6V3RSdHdkY+eHPuWYVXvxuNoGzSjWbCOXqqTfyoMz7ClTVfiwTn5nR3Z8CugD
-	lfCZwMXOMh1Vmq+BGbiE3Ap6J5ysI0+E938L9DQ7+AHfU1aMgqACQEYJneQ==
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqpc4020g-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=6gERzoLTpaN
+	hy8qEo3mFSZa8oAgrWGoKKH6btR5V6ZE=; b=mI9/4oKW3cRRo1CMUX6+Jkz78FG
+	y09e28cj4en+cgfYVSKt38ic2wK91wTh3ghEJ276u7cdzPVv3L5UaTWZKf90DUqg
+	6ZSaWpzYgZg7Bo84TczZyebsRbwrVxCQxTwLgedTMhaWA17TuKe1ES7MiJyNy1jW
+	Wi2d8c4Fok8rEfXVY6JyISrGaWw+ptZfzt2VGKAjm1JbhDSzZC790e6cJ9QBkhMQ
+	FImmMQGdgB/+QVIqn57cyqhXQ2umiEmBmXPuyG2vnCPaPZIYQeNrqgu58jCv1c+U
+	blrgC/pXvTobdXrcI+dEXtTwaSJH7ydlVhaqlcqdqqNHS5QrbuaOUfMLryw==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqpc4020j-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 09:29:06 +0000 (GMT)
-Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-139b62317d0so1637462c88.0
-        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 01:29:06 -0800 (PST)
+	for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 09:29:07 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b6202bd000so1336376c88.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 01:29:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797931745; x=1798536545; darn=lists.openembedded.org;
+        d=oss.qualcomm.com; s=google; t=1797931747; x=1798536547; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=9X9Crtv8E5UhwmHPsl31hVQZ4Zf4Q4+Ag099Tz3QDfE=;
-        b=j2rIiVt+T8sz9lLXRPvzjDBgv0z+ywMM98V0qrl9JSGtt5EYiL4XaMXUfco5cQTTpB
-         EoZsxqwVBr0cRl8bDTFy3r4zPBAzLCFfFmlO74Hi6r/7HVGUabjg0fNXL8Q0u+tIrXWp
-         u5Mj5PE5atYiUZrOwCssKTwMUnkMEt1qwsj83sTA0VjuTKW+VfEJk5CcTcRdABBjQzcj
-         GHoNWy4p8wM30r+eqCRrK1/jyirrmFOffkv/VnUjYBjeFykpAS2n6ZCVlt2pBxLh7Rau
-         yZ9Wismt+oe1Ss6u8H4wUxqmyCRn8HPRxC9RHn3PdoAAA6gfy3nRm1AitFnSx2tSvB4W
-         Jfxg==
+        bh=6gERzoLTpaNhy8qEo3mFSZa8oAgrWGoKKH6btR5V6ZE=;
+        b=YNqGr3CTd+Eu8cVJZCweL7lhkurPeR2pG5n26xGTbsRcs59vnsRGuwqJaeMNMoZBlc
+         X4CENedkQHS5Mv2i03fGVdWnmkCzJAXlhb7+JMpcs80ZRvByK2DXMxcxeiOIbb8AEUlW
+         JSaaXBTF1RuaBlbjq5o9unk+ZJlPFONBxatN1ESY//lx+iA43C7XtYqLuFBet5fBNyG/
+         R37L5VEk2RS3dSajeyu/g2aFg3NDMptRtCHIXxDb3f7PAv6RjOEq+bREkLHFvMwYzrVL
+         xmzG+MgX/izWVjA9hAPC/hMvqkyXmZmbzNxzNH+SAINWyS6Vc2wDqiRPsgFoLSMP06si
+         +cQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797931745; x=1798536545;
+        d=1e100.net; s=20260707; t=1797931747; x=1798536547;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=9X9Crtv8E5UhwmHPsl31hVQZ4Zf4Q4+Ag099Tz3QDfE=;
-        b=SuMMznMyUQwZYk7WNZwPmBbCbv8/7hj22FRstkZi/2iNQTWiE4J7Zz9CB+HeVODFHf
-         Pxmpfi983WbYjnROkSnwMbKwW7sf2O/456g6J9vCXcOzeAk3qUbUd0ri3lLKGLc3ygfL
-         vxqS0XoMcSrzZ3DHWBXGRzzK16zIsRFrr1EXiA5dYsAsRGN3Zm4v/rrT9P745zHn3rLn
-         TvjnKD0tUTaUH32JOq+g0m6XUptvMYG1YSM34ytAHLJDfsAWPkSyiGwPBOsGkE09RFda
-         AkJq6TCkXDcY01f3iXviqBtcE1xwhMqwFDY5jNePpm20XDl1KntGdTL4EC0w9ggV9zfF
-         sjOg==
-X-Gm-Message-State: AB4q+uHtJD7es+Oyh0+Kz9fMjx+450GYwxwaGUp/yUff7H8hlO8XIZWw
-	mPK4pqnaIH/9BB+vRZzb2AkyzJzpB4xSj+RWp+KQ/0cuv4p9h+8QY/WHLXZ6Ukt5wKJycmINqHE
-	KwHVuTG3d+ZhxFJ9/46aU5RrbZuIqHIv2lpEOmJf/2MAY3MoMcXSXLBtOgYkA56vt+J+4EcSP9n
-	Yqkw4lIjrOfAjGMWul9v11wQ==
-X-Gm-Gg: AZFdTZfyz86q0e1hAu5qCmpJOMXX7CoCAZhWm9B2L923qqMCmPs5IDJSwnoJZTQ0aIv
-	VAr1bQYBAkYUMqzTAEB0iGhwavcAKLmSgLEKLoAtF5WyhsvGXILONcEm1dO/Hly2+dz9Q9Ud4zy
-	I7kKv+U1GjmSGqEZtqiuJmBNOnu39PyXVUvGJ1KSFtfq35JiXnpS50gUqoPybT2/0yuVURaDnTg
-	O/7UJA1Sz4KBsNO4OQbsLVZGUPAs4bYR4elJROSc9U5TU41wjO2gwwH9AHJtNMi1lawi2jWR6oy
-	AAw87w8UijqBWKC2r9HZUnxNd1Bl3vKq9noQjYQDuoOqj4n1GGnsAMRC4oEFjZ0fg3pLyQ8YJW8
-	eWgYDhlEcd1to4t36mCuuD9QXNIz7fQ+GYMrQq+cEq32cRkxKtAVsDT9dikwfmUr0gMMN6AppD5
-	EPHOts/MLpXFObZsY=
-X-Received: by 2002:a05:701b:465f:20b0:1ba:97e5:8d82 with SMTP id a92af1059eb24-1c9b96c8de0mr1433372c88.32.1797931745271;
-        Tue, 22 Dec 2026 01:29:05 -0800 (PST)
-X-Received: by 2002:a05:701b:465f:20b0:1ba:97e5:8d82 with SMTP id a92af1059eb24-1c9b96c8de0mr1433355c88.32.1797931744765;
-        Tue, 22 Dec 2026 01:29:04 -0800 (PST)
+        bh=6gERzoLTpaNhy8qEo3mFSZa8oAgrWGoKKH6btR5V6ZE=;
+        b=Vm3yXGAYmihfUYx2gLRm5g174Gm/0RAJ7b65QEQrycduPgeMeK7HhvpCSuZnV0Rnn9
+         bGxKDfZRHwnwO/VZQqdG72Q8pQhBhVM3ZrpZgf59qX7G3Zgu+ObXF/TBBE3Rfsqm1/g5
+         IFqbeKYGrler3Jdplr9R+DSMfclQWBBUzaBtMPpy0xxTPmTNOrWHCygsVeCAfZ8gCW1m
+         Z5Kp8bCwOjTm6Z0Zht6FleyQSa2Bk9j9+9nNn87wxPSFYJZHsVbVIjJOEm1sQCtDqSJQ
+         SqXB2RnsGLYTixl/syqHfuivP5qR8U5b1ARsT9O+njXfFfm0a030ZCyjr/PhrHhNpK1k
+         +Qiw==
+X-Gm-Message-State: AB4q+uF9AUQDpCZH6ECRWdc4C+aHdyfdfV+Xy1GItGO7ZMy07nDVDJaX
+	qNEpzs1nRJNK1QMmPr1TV2Y9pv5ALK5wo2ElaaQ3ajtHDFejEmqO7OxMWls4tPulSGfvkzzhJI2
+	9sU2M40i7JHYaD9psZRBclg3fIAfQdjhdHy7sM5krSUYEtFRvPuI9Mm6+bU5BEnIjb29pIDRmR1
+	uGotRcJilMiu8xiYKybCSLhQ==
+X-Gm-Gg: AZFdTZfZcAcwDt5k1oMCtpSRRhd6T38VifP2gG1UsZ4fIV7h97JPlm3SJxqq5khL9wh
+	QKO/HsFxtsKwVFYw6X8VT53x8VU1FUmIfEtyzDZMmUwFtGzN28rwlWiWRAo+tVTrOT+VPaPHw+i
+	kRGaCIpxsdwJX4gG6bddVk/JJon99u5BbTLDMSyiP1dv8muut0y+pQA8u7pJCAHtKPmBss4UQKG
+	5+8uwp36v2ptioUy8UBzFEpWqhcxszmp4wLqQZ0x7CHDYRERohsbTzs3aJ7shQ3wSrotHJrQbGd
+	T4h4MkbfIH5oAlTPQEOHE7vPtPN4kSWMkHBw5X841FR5vqDfxJF3/RTV7LgBrj5EgwbdpRW6hAN
+	wwUHG8nOiIsPQxBHTSxXbZGVaEQNheee9DrEeF39/MdHZT8JbshF7f9FJPhLRtaO1Pgl0NmpDp5
+	ZXn+A5DzR8uM2ef6g=
+X-Received: by 2002:a05:701a:cc01:20b0:1b3:aee5:20c5 with SMTP id a92af1059eb24-1c9b8c2a1b2mr1449295c88.22.1797931746822;
+        Tue, 22 Dec 2026 01:29:06 -0800 (PST)
+X-Received: by 2002:a05:701a:cc01:20b0:1b3:aee5:20c5 with SMTP id a92af1059eb24-1c9b8c2a1b2mr1449274c88.22.1797931746202;
+        Tue, 22 Dec 2026 01:29:06 -0800 (PST)
 Received: from hu-anujmitt-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm20938318c88.4.2026.12.22.01.29.03
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm20938318c88.4.2026.12.22.01.29.05
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 01:29:04 -0800 (PST)
+        Tue, 22 Dec 2026 01:29:05 -0800 (PST)
 From: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [wrynose][meta-oe][PATCH 06/56] gtkperf: Fix LICENSE to GPL-2.0-only
-Date: Tue, 22 Dec 2026 14:58:02 +0530
-Message-ID: <20261222092853.1254691-6-anuj.mittal@oss.qualcomm.com>
+Subject: [wrynose][meta-oe][PATCH 07/56] evemu-tools: Fix LICENSE
+Date: Tue, 22 Dec 2026 14:58:03 +0530
+Message-ID: <20261222092853.1254691-7-anuj.mittal@oss.qualcomm.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261222092853.1254691-1-anuj.mittal@oss.qualcomm.com>
 References: <20261222092853.1254691-1-anuj.mittal@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: MVfeMQyZzGJf8RKf6jB9TN4uwJ8XZ7Zl
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAyMCBTYWx0ZWRfX53N0xZi0LomV
- iWsUELVO5drRVgaFVvtNEtOdQQHVBLnp3Zn2h4AffyMzhgYPuGc4qdCV0zPrc4W76IGCo1ZLIwI
- XeS4gWzMIwgQR/uIjCVP3up5+Y5sGSTlOHp5p5S+YrsQnA0a4sOONvf5kPrTMEuJeUc4iO7D0q5
- KXxl7VGhX6p6PEzi67h7KkJYdbcR/X9/hhdzBJcaCZkCtp9Y7yHLvmSVpooU9KGdpgpnmzQ7NL8
- /+MZxjsLJjgk4Lp6gZxR63R5xLvhwhemuROKBmq4kMJroftNvpHgnnmqy+M15/yFo+IhR0fyK6R
- m42FrlTspsMDOSdo+lvROAqwjW/Zsa9THqP22LDtGQsZsQIqohB/h+r2tk03/yMN+Dz000QblAO
- JAPCzEc7buAJPAw6DZccYX6zdVgMGjNwI8JcDlFy8YwePsf1iHM0YBhspCpNrTLaVEw7Av+qLwP
- mtpMrUAODrKKtRMNK8Q==
-X-Proofpoint-ORIG-GUID: MVfeMQyZzGJf8RKf6jB9TN4uwJ8XZ7Zl
-X-Authority-Analysis: v=2.4 cv=Sd5i5fRu c=1 sm=1 tr=0 ts=6b2a42e2 cx=c_pps
- a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-GUID: tP3owMEHcl4SGxaWCczYCFNdCjGpCwtK
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAyMCBTYWx0ZWRfX+TKvlvU5sKGE
+ yfnYbUdx35XXelVX9uAthqKwlHabI5MDKMfWA0BpOLOrYwzxzfV0QIodqokMsKr7gPP3Di4dCQG
+ aGlwxAxBlowuuHV2QZ2Jwx6afb48ZG8+AWkS1WjcF4twGaZHJR47wMPyVJaqYFJJeUxnSgNtYdZ
+ dAlio2Z485C7Oa5yOFjV18CoBVtst+q4FOXdc2G5yUgrmOJr8xkasNH4CggWN1GxRDHkiwfZkq5
+ 4J1rusRLsaIComlh6JqqjetZoofAMyEi6UZEDeSoFoqfiu2XBlauEiE/ejSeeCZAZQOmiUXL6UJ
+ 8KtBuk/V2SjEbJWvFvCf39sTnib/HHo0/btNHV3xL7WgH8/QZwS6FNiFMUvmFYADzQUrUqG3aeM
+ dduHcLKdAr0lESrxJT1gvJY1Dz5qX+4T2JDZx2mZNQPUqHukxHNBP6n4n6NbhWg0GmDaLra4qdT
+ tI1zRxitf4+/0CY7kkw==
+X-Proofpoint-ORIG-GUID: tP3owMEHcl4SGxaWCczYCFNdCjGpCwtK
+X-Authority-Analysis: v=2.4 cv=Sd5i5fRu c=1 sm=1 tr=0 ts=6b2a42e3 cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=FP58Ms26AAAA:8
- a=EUspDBNiAAAA:8 a=aN4aGW6486_e4wfk6cwA:9 a=vBUdepa8ALXHeOFLBtFW:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAyMCBTYWx0ZWRfXyPReSD0gLl47
- U4bkZOs/bvJ5tG+obq8RTPo/HAki+evuQrKHLIJ5df0WwZDqv6bYqVvK0Lb3xa34T4FLe3lyq8i
- E6fNUWZol0lZpjfC1GerAr9/GS1IvSM=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=e5mUnYsNAAAA:8
+ a=EUspDBNiAAAA:8 a=DYYJBMwK4I6O0tdYw2oA:9 a=Kq8ClHjjuc5pcCNDwlU0:22
+ a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAyMCBTYWx0ZWRfXwceORkFA5fH1
+ CgCx/Cy9uznSU9EGujoAklw2+MOO/l2QP/Qc/LiDN4H70TKaUQoLw4LVOT/2VlK2wdsd1mS/bYo
+ V795V0+jTO0sOXLM3AgS4/cPovzgaqI=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_03,2026-12-18_01,2025-10-01_01
@@ -105,35 +106,40 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220020
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 09:29:14 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134802
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 09:29:15 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134803
 Content-Type: text/plain; charset="utf-8"
 
 From: Khem Raj <khem.raj@oss.qualcomm.com>
 
-COPYING is the GPL-2.0 text and the sources carry no other licensing
-notice; only the bundled gettext intl/ code is LGPL.
+The evemu library is LGPL-3.0-only (COPYING is the LGPL-3.0 text) and
+the tools are GPL-3.0-only. Add COPYING.GPL3 to LIC_FILES_CHKSUM.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit e52263e08e1dd2986f2ff0f18cc8e9161a817216)
+(cherry picked from commit ada0616c5a9ace57bfde746ccb312c74e33e6464)
+[Anuj: use & and | license operators for wrynose]
 Signed-off-by: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
 ---
- meta-oe/recipes-graphics/gtkperf/gtkperf_0.40.bb | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ meta-oe/recipes-support/evemu-tools/evemu-tools_git.bb | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/meta-oe/recipes-graphics/gtkperf/gtkperf_0.40.bb b/meta-oe/recipes-graphics/gtkperf/gtkperf_0.40.bb
-index ef9b194f9a..815c7985fa 100644
---- a/meta-oe/recipes-graphics/gtkperf/gtkperf_0.40.bb
-+++ b/meta-oe/recipes-graphics/gtkperf/gtkperf_0.40.bb
-@@ -1,6 +1,6 @@
- SUMMARY = "GTK Performance tool"
- SECTION = "libs"
--LICENSE = "LGPL-2.1-only"
-+LICENSE = "GPL-2.0-only"
- LIC_FILES_CHKSUM = "file://COPYING;md5=94d55d512a9ba36caa9b7df079bae19f"
+diff --git a/meta-oe/recipes-support/evemu-tools/evemu-tools_git.bb b/meta-oe/recipes-support/evemu-tools/evemu-tools_git.bb
+index 225d15cc7f..81903180e5 100644
+--- a/meta-oe/recipes-support/evemu-tools/evemu-tools_git.bb
++++ b/meta-oe/recipes-support/evemu-tools/evemu-tools_git.bb
+@@ -2,8 +2,9 @@ SUMMARY = "Kernel evdev device emulation"
+ DESCRIPTION = "The evemu library and tools are used to describe devices, record data, create devices and replay data from kernel evdev devices."
+ HOMEPAGE = "https://www.freedesktop.org/wiki/Evemu"
  
- SRC_URI = "http://prdownloads.sourceforge.net/${BPN}/${BPN}_${PV}.tar.gz \
+-LICENSE = "GPL-3.0-only"
+-LIC_FILES_CHKSUM = "file://COPYING;md5=e6a600fd5e1d9cbde2d983680233ad02"
++LICENSE = "GPL-3.0-only & LGPL-3.0-only"
++LIC_FILES_CHKSUM = "file://COPYING;md5=e6a600fd5e1d9cbde2d983680233ad02 \
++                    file://COPYING.GPL3;md5=f27defe1e96c2e1ecd4e0c9be8967949"
+ 
+ DEPENDS = "libevdev"
+ 
 -- 
 2.55.0
 
