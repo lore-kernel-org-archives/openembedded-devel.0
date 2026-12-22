@@ -1,204 +1,282 @@
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.6566.1797976840414376769
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.7455.1797980413802483850
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 22 Dec 2026 14:00:40 -0800
+ Tue, 22 Dec 2026 15:00:13 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=jY3DlS3l;
- spf=pass (domain: kernel.org, ip: 172.234.252.31, mailfrom: devnull+info.algorism.eu@kernel.org)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id DF84942E00;
-	Tue, 22 Dec 2026 21:55:32 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797976532;
-	b=oz5I4d4zXP9oyjHLOpP4YcRZewPZrQl6yNpDBEXgRZ/VVYkW3ErLvg+WhbMP+V1c33Jy
-	 F0Ht0FpCqamqUF+ucuCASmWjb2DjdKI2rKHCYJlzjZLSTtm9pC/gwLXTGxHmUYy5jPf0y
-	 grj/IRm5xRgu9fWEHKsK1NxrAc3H7pdvY1v1VGRECYT1bGnAnLR5QIZWfUTWIuxTnabD+
-	 hDNcEAnL9o2GP3/6AvIkhNR9BpDThsQmqGp+SgCOSi+BgiDv1j3Y5A94oPOu8sfSJTJgQ
-	 dqg3nDqPyWAhjXZCSRdNs6hV71xMiRxkYZ7R4lslSnH/r6ZHueEswAZbShwn4pTAC8A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797976532;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MCXfbunW/I+X9DqNiLREIwCZqgnmHSXz175uG2qTLPc=;
-	b=aU1uXq9aUm2Yx19Bj4B/QriuPUqSi5RO95cH8hmHH5YMNPZ8hVGAnDmUOo/gs3xEbqIP
-	 r4WtztMJup4fPOdqi1wmQYE/5ZxktVj1NdS07/crYcVGgR+Cdlpmrfq7OfsUXyOhw/pa8
-	 9HcCR0ZQ116ibs6fjp7VC8XBi/F/wdIJzX9IE39gy2t1WUx4vpN2iKf04TE58bJUsefL6
-	 Bf6mueTf4jczWRSFxvlUDat+V0xMevJupQnGrPODWfIEaCyQ79SF4VP7Wv0zgG9C2WsZ2
-	 8ghdyQB2hFRqBUtZ1PWRZL4zOaqL52aPXtcrZXwybnKn4OR1WzSVvkkBzSrWEcDwtmA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 245991F000DB;
-	Tue, 22 Dec 2026 21:55:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797976532;
-	bh=MCXfbunW/I+X9DqNiLREIwCZqgnmHSXz175uG2qTLPc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jY3DlS3lNDeemOhpatVRwY34pev5hIcS2QYo2Tes513ovK3KgV6M9AUCTZ8ufsGvv
-	 egqiz2duMjTTGiutYR2ivhhCXugS1CtjjrhrK79sPipga16mK16Y+JXmkVPWMQU7Kj
-	 KgkWMcXh63RAw5RW7CX/6krVC1W8+4u/rIzmyqixX3D9qmKuwhXHu8tLE0auBiRM4e
-	 Q3PsuSUdwXlG0o202VaVIbVmevosjWUiAb4u0keInzWC0JhATj3deTlK7Rrhy4V+dl
-	 0j6NNpWx4CwxfOuzbGbMoSxxvCSxS4O8XoNf4IXuZnzWoRrb92QGVd6waXDocs67IM
-	 YV1TcEfxy43VA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A8F4056B4B;
-	Tue, 22 Dec 2026 21:55:30 +0000 (UTC)
-From: Wais Abawi via B4 Relay <devnull+info.algorism.eu@kernel.org>
-Date: Tue, 22 Dec 2026 22:55:32 +0100
-Subject: [meta-oe][PATCH 4/4] opencv4: fix CVE-2026-137083
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=z7mqHG3H;
+ spf=pass (domain: gmail.com, ip: 74.125.224.42, mailfrom: raj.khem@gmail.com)
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-681e5bf3614so1284901d50.2
+        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 15:00:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797980413; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KseWMQDTjw1u5cDViwAjFha11JVDoaQTE4iWSPgTE0ENvKuHE9KkI7U5Ug80+D5gDZ
+         an4TGr/ta5ReaAPH4pubmakae2q3LONj7jaLxJ5GkPhVRsVRBizRxTYlc3Zn3WmVtIKU
+         RrrVkGLidqFWbX/ZG68nBo/Wc9gkYRhPQ4r6uglC/bJ/QbF/o8IGEL6vc/P43fjZt1en
+         kFVY/BB40h/VQrTn8AOdYsTE5qmvjj1AC1zHlIV9PzyxjBvfISoYzn0uV61zu8wIgc3M
+         +EJLF1XZbg/Z63JA65CE9uxoXQ1OUucYFsyX6HJvhWC2G71l50LFeMVRoU4W0Onu5ItR
+         Q8jw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=6KSQvwJcZLUQ2DohQSWGv/dRqnqb5ggGOJ+jWuutYds=;
+        fh=2GLhWM3KoFOXCnDU/RZwLCAFFY/uxUElxuaXneOhTuA=;
+        b=rxH+IqCHvH5od84rGZDFP0SEWK6Q3GbC3DWywQdCfz2A7dn494HkcR7ghokD91h0OJ
+         AqcJuseG1T5Nb0D9S2/68lYCl12lrFpuJFBdrk6+IeQpK1aunuIyqTmGHwT6HnH1vXNL
+         40AOtjD5kqh8jWkQfcy1BS0KnJnyZCyH6mE8bd0qxkaVJ3Mz5cPk4/kp5OVUbiwzjC5i
+         K9+oxtxh82Vp69ucaSXtcKMVHppp28K6MbYhFenzdmMFfwGEs3oUOkHXXQBMJer4Q4nj
+         pBL3sSSBPeDQl8EV2ifq1UHj06OxhCtxxJPaG4FQNWBazR/PdjRFanaWT3fR6LjHBfU9
+         Zjpg==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797980413; x=1798585213; darn=lists.openembedded.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6KSQvwJcZLUQ2DohQSWGv/dRqnqb5ggGOJ+jWuutYds=;
+        b=z7mqHG3Hul5rgovbF1GLTsagKQ4nF12gsrAl1Wb01MXmhFK3elV9lPUVuE7ewzqr7V
+         XJAyfGdkjIOh7leUubE9FEE5WMlOo04eNUSydmEgpL4jkNka5x+4jbHuJHfBXnXqbTtA
+         v222CTNbwklR65uWcUNQsZnIsH6ow6z1iS2+oS5K7ieghKoJyvz2We1vSZKTmtc5Q0TT
+         XW7Mm9TYXKncghyFJFvQUXv2ECEe8U/ufpPWaPo9CPduuzBhi7eOUXpybuVW3lf5mzin
+         DCGLt/GPGMZbDAyGN9EvN1131ocDSi2kNEaDziECuUJKE9e/R+VVf1O1uoEGVj6QxS70
+         Vdzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797980413; x=1798585213;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=6KSQvwJcZLUQ2DohQSWGv/dRqnqb5ggGOJ+jWuutYds=;
+        b=FEI8+Ih1ntw4kGXh8JGnnpN69vhloywSVCmH/A2fTmL5i5XkwPw+KIz0ECOO1yOw9B
+         cr/E5LoJzZ/BSttMBPd6bYPNyrbHpsCHFe+mOteaCyGmXlsI5q0H0wx38Q79WBfyoB4P
+         lh2rqOvR1mb8QmWjcVFJU1vknVSa8m0I8f9chh6p0t3CJ5r6t/kERx8lQ/9FTiUNV9Ms
+         pqpISvqPSJqliA1RDOJthIMdcvUelq08FNYMzMcjDHiJCT6sw1Xj/ZwtQRJ9TDpaf9bb
+         yNeBcoXAzdCJEy9FU8yQPJFgr/zPt+0BAFjZqubztSuiaUcJJL4CsK0PRtIfEKhjwfno
+         dEJw==
+X-Gm-Message-State: AB4q+uFHPsG8oeOkqHFq0/WUgJG0mfnYASKgWE4ctJe7Fu3Hwhoh555w
+	cSIs1wEbD+sHkaIUICaDLz3JT+tDnKkj2ks+Sam6VgmXxPwJ3EC58kU9pfEA4KmCz2YPnIkXTxm
+	bHGBv2xNtMsp/zUr9mZ9Fs0ZYWu/31vk=
+X-Gm-Gg: AZFdTZfconrYVWschxGtwIh3Y7IhSithY5Moz/pYGl7Tws0kyptZOkFjzNxB8bJpOzk
+	brEUladxwqMUxcPBkeFFW+b+nsYCMbdDyYTysc35EXWVGKq3ZgXmKqa86PZAakjcSbMKfwY5juJ
+	YOW6o2iYYsswpINTNBV6bUze0B30n1p+7I31mZORwKPHBPMU7sdfKACgz5xwiPfSCHNFvr5nl7Y
+	T/sE8Dw5QYf9zOoj3PV0C6N7eV2RS0+gJF5Og8Uzvn9RGt+hzf9bRvxQSSBR5BUP9jtsl/TkLXW
+	52c/ZiltUTJdpdilMFAZZ0FOCkRY1sn4u0Y5koyYiU/z9RhT9ZzCmCUkz5/KRTsK0/B5wwmfVkb
+	vo7HfS60bHEq6w5pEm5A3zvHt30iNbhK8NyIAijGlyf4odQwKlddW3VQQpiUp+LoJ0iXm6oUhrn
+	JIU32tcIMcUpsHANXT0SqMu6p0tFHGxPUwpyhMtPVhJtpttO8tFZV8+ohf6iLVtpvTrcyiGf0oR
+	NJRKMJ4tD0zVUVAgtjaYK7yWiBlbrkIhRAZx/8OTKUH5MwssFRwN9hFXaZ5iTTm+QUztqQELPAX
+	i5HH6Cip8NWzLv5DJjk0EkUHZiseebghNaeWTvJsRNh8qnxU6g0YxplaoKaB926yEXuoH5hf/hT
+	KjPJuis7Q
+X-Received: by 2002:a05:690e:80f:20b0:682:88f:1334 with SMTP id
+ 956f58d0204a3-6820e99ad24mr865549d50.2.1797980411670; Tue, 22 Dec 2026
+ 15:00:11 -0800 (PST)
 MIME-Version: 1.0
-Message-Id: <20261222-opencv-cve-master-b4-v1-4-e6237c264c82@algorism.eu>
-References: <20261222-opencv-cve-master-b4-v1-0-e6237c264c82@algorism.eu>
-In-Reply-To: <20261222-opencv-cve-master-b4-v1-0-e6237c264c82@algorism.eu>
-To: openembedded-devel@lists.openembedded.org
-Cc: Khem Raj <khem.raj@oss.qualcomm.com>, Wais Abawi <info@algorism.eu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797976528; l=5648;
- i=info@algorism.eu; s=20261222; h=from:subject:message-id;
- bh=ZK8tlDnEmP8l08xdivIaSrVcYRfNox640GXW+gwu6Hg=;
- b=3LuromiLGjbW0Kcf0gTNGvyrP5hIx2D1kllrqibqoxHd29CvD+dFehfDxzMX8e/4Bg4TBeYBc
- 29wr/CpfALNAYt69EtijX5fCRjxyp4xdmtFOCw0zDcK2wR7oy05q6S4
-X-Developer-Key: i=info@algorism.eu; a=ed25519;
- pk=/GXOawBxhobKhuFkVIiJsqVg3eMeboj4dpQmP4nWMfU=
-X-Endpoint-Received: by B4 Relay for info@algorism.eu/20261222 with
- auth_id=1969
-X-Original-From: Wais Abawi <info@algorism.eu>
-Reply-To: info@algorism.eu
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+References: <20261222-to-meta-python-v1-0-c8dba9241292@roosesweb.de> <20261222-to-meta-python-v1-2-c8dba9241292@roosesweb.de>
+In-Reply-To: <20261222-to-meta-python-v1-2-c8dba9241292@roosesweb.de>
+From: Khem Raj <raj.khem@gmail.com>
+Date: Wed, 23 Dec 2026 07:00:00 +0800
+X-Gm-Features: Aa3M54qSXdRN0QWIZXM2ZgQOYe9SXnFSF-DTF185M1xJan8BFUlCrE2zwcZyZMI
+Message-ID: <CAMKF1soALSSSd6zqAL3X-NbGk6Y2dppBQzqe8SRxjT4pStrZiw@mail.gmail.com>
+Subject: Re: [oe] [meta-python][PATCH 02/12] python3-pycryptodomex: add recipe
+To: devnull+thomas.roosesweb.de@kernel.org
+Cc: OpenEmbedded Devel List <openembedded-devel@lists.openembedded.org>, 
+	Thomas Roos <thomas@roosesweb.de>
+Content-Type: multipart/alternative; boundary="000000000000c0356c066340ef56"
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 22:07:31 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134885
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 23:00:21 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134892
 
-From: Wais Abawi <info@algorism.eu>
+--000000000000c0356c066340ef56
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-OpenCV 3.0.0 through 4.14.0 and 5.0.0 through 5.1.0 contains an
-out-of-bounds read in the built-in MJPEG encoder when writing grayscale
-frames, due to incorrect level shifting in convertToYUV(). Pixel content
-written as grayscale MJPEG video can trigger unchecked cat_table and
-huff_dc_tab lookups, leaking adjacent memory into the output file or
-crashing the process.
+Can you check if these recipes can be upgraded or fixed to not need it
 
-Backport the upstream fix [1] from PR #31094. It applies to 4.14.0
-without changes apart from line offsets.
+On Wed, Dec 23, 2026, 1:12=E2=80=AFAM Thomas Roos via B4 Relay via
+openembedded-devel <devnull+thomas.roosesweb.de=3D
+kernel.org@lists.openembedded.org> wrote:
 
-Reference:
-https://nvd.nist.gov/vuln/detail/CVE-2026-137083
+> From: Thomas Roos <thomas@roosesweb.de>
+>
+> openembedded-core dropped the recipe with the upgrade of pycryptodome to =
+4.
+> reolink-aio and other packages still import the Cryptodome namespace.
+>
+> AI-Generated: Claude Code
+> Signed-off-by: Thomas Roos <thomas@roosesweb.de>
+> ---
+>  .../python/python3-pycryptodomex_3.24.2.bb         | 32
+> ++++++++++++++++++++++
+>  1 file changed, 32 insertions(+)
+>
+> diff --git a/meta-python/recipes-devtools/python/
+> python3-pycryptodomex_3.24.2.bb b/meta-python/recipes-devtools/python/
+> python3-pycryptodomex_3.24.2.bb
+> new file mode 100644
+> index 0000000000..782dc47887
+> --- /dev/null
+> +++ b/meta-python/recipes-devtools/python/python3-pycryptodomex_3.24.2.bb
+> @@ -0,0 +1,32 @@
+> +SUMMARY =3D "Cryptographic library for Python (Cryptodome namespace)"
+> +DESCRIPTION =3D "PyCryptodomex is PyCryptodome installed under the
+> Cryptodome \
+> +package name, independent of the old PyCrypto library. PyCryptodome 4.x =
+\
+> +is only released as pycryptodome (Crypto namespace); the 3.x branch of \
+> +pycryptodomex still gets security fixes, and packages such as reolink-ai=
+o
+> \
+> +import Cryptodome."
+> +HOMEPAGE =3D "https://www.pycryptodome.org"
+> +LICENSE =3D "BSD-2-Clause AND Unlicense"
+> +LIC_FILES_CHKSUM =3D
+> "file://LICENSE.rst;md5=3D29242a70410a4eeff488a28164e7ab93"
+> +
+> +SRC_URI[sha256sum] =3D
+> "e4dbc29e2575365d15e272f769329106277649aea081e2119cf43d66950f8f8f"
+> +
+> +inherit pypi python_setuptools_build_meta
+> +
+> +CVE_PRODUCT =3D "pycryptodome:pycryptodome pycryptodome:pycryptodomex"
+> +
+> +RDEPENDS:${PN} +=3D "\
+> +    python3-cffi \
+> +    python3-ctypes \
+> +"
+> +
+> +PACKAGES =3D+ "${PN}-tests"
+> +
+> +FILES:${PN}-tests =3D " \
+> +    ${PYTHON_SITEPACKAGES_DIR}/Cryptodome/SelfTest/ \
+> +"
+> +
+> +RDEPENDS:${PN}-tests +=3D "\
+> +    python3-unittest \
+> +"
+> +
+> +BBCLASSEXTEND =3D "native nativesdk"
+>
+> --
+> 2.56.1
+>
+>
+>
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+> Links: You receive all messages sent to this group.
+> View/Reply Online (#134869):
+> https://lists.openembedded.org/g/openembedded-devel/message/134869
+> Mute This Topic: https://lists.openembedded.org/mt/122899548/1997914
+> Group Owner: openembedded-devel+owner@lists.openembedded.org
+> Unsubscribe: https://lists.openembedded.org/g/openembedded-devel/unsub [
+> raj.khem@gmail.com]
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+>
+>
 
-[1] https://github.com/opencv/opencv/commit/a85f8a0de94a0fbdb7d7fef51cb5132299cf35d1
+--000000000000c0356c066340ef56
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Wais Abawi <info@algorism.eu>
----
- .../opencv/opencv4/CVE-2026-137083.patch           | 80 ++++++++++++++++++++++
- meta-oe/recipes-support/opencv/opencv4_4.14.0.bb   |  1 +
- 2 files changed, 81 insertions(+)
+<div dir=3D"auto">Can you check if these recipes can be upgraded or fixed t=
+o not need it</div><br><div class=3D"gmail_quote gmail_quote_container"><di=
+v dir=3D"ltr" class=3D"gmail_attr">On Wed, Dec 23, 2026, 1:12=E2=80=AFAM Th=
+omas Roos via B4 Relay via openembedded-devel &lt;devnull+<a href=3D"http:/=
+/thomas.roosesweb.de">thomas.roosesweb.de</a>=3D<a href=3D"mailto:kernel.or=
+g@lists.openembedded.org">kernel.org@lists.openembedded.org</a>&gt; wrote:<=
+br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8e=
+x;border-left:1px solid rgb(204,204,204);padding-left:1ex">From: Thomas Roo=
+s &lt;<a href=3D"mailto:thomas@roosesweb.de" target=3D"_blank" rel=3D"noref=
+errer">thomas@roosesweb.de</a>&gt;<br>
+<br>
+openembedded-core dropped the recipe with the upgrade of pycryptodome to 4.=
+<br>
+reolink-aio and other packages still import the Cryptodome namespace.<br>
+<br>
+AI-Generated: Claude Code<br>
+Signed-off-by: Thomas Roos &lt;<a href=3D"mailto:thomas@roosesweb.de" targe=
+t=3D"_blank" rel=3D"noreferrer">thomas@roosesweb.de</a>&gt;<br>
+---<br>
+=C2=A0.../python/<a href=3D"http://python3-pycryptodomex_3.24.2.bb" rel=3D"=
+noreferrer noreferrer" target=3D"_blank">python3-pycryptodomex_3.24.2.bb</a=
+>=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0| 32 ++++++++++++++++++++++<br>
+=C2=A01 file changed, 32 insertions(+)<br>
+<br>
+diff --git a/meta-python/recipes-devtools/python/<a href=3D"http://python3-=
+pycryptodomex_3.24.2.bb" rel=3D"noreferrer noreferrer" target=3D"_blank">py=
+thon3-pycryptodomex_3.24.2.bb</a> b/meta-python/recipes-devtools/python/<a =
+href=3D"http://python3-pycryptodomex_3.24.2.bb" rel=3D"noreferrer noreferre=
+r" target=3D"_blank">python3-pycryptodomex_3.24.2.bb</a><br>
+new file mode 100644<br>
+index 0000000000..782dc47887<br>
+--- /dev/null<br>
++++ b/meta-python/recipes-devtools/python/<a href=3D"http://python3-pycrypt=
+odomex_3.24.2.bb" rel=3D"noreferrer noreferrer" target=3D"_blank">python3-p=
+ycryptodomex_3.24.2.bb</a><br>
+@@ -0,0 +1,32 @@<br>
++SUMMARY =3D &quot;Cryptographic library for Python (Cryptodome namespace)&=
+quot;<br>
++DESCRIPTION =3D &quot;PyCryptodomex is PyCryptodome installed under the Cr=
+yptodome \<br>
++package name, independent of the old PyCrypto library. PyCryptodome 4.x \<=
+br>
++is only released as pycryptodome (Crypto namespace); the 3.x branch of \<b=
+r>
++pycryptodomex still gets security fixes, and packages such as reolink-aio =
+\<br>
++import Cryptodome.&quot;<br>
++HOMEPAGE =3D &quot;<a href=3D"https://www.pycryptodome.org" rel=3D"norefer=
+rer noreferrer" target=3D"_blank">https://www.pycryptodome.org</a>&quot;<br=
+>
++LICENSE =3D &quot;BSD-2-Clause AND Unlicense&quot;<br>
++LIC_FILES_CHKSUM =3D &quot;file://LICENSE.rst;md5=3D29242a70410a4eeff488a2=
+8164e7ab93&quot;<br>
++<br>
++SRC_URI[sha256sum] =3D &quot;e4dbc29e2575365d15e272f769329106277649aea081e=
+2119cf43d66950f8f8f&quot;<br>
++<br>
++inherit pypi python_setuptools_build_meta<br>
++<br>
++CVE_PRODUCT =3D &quot;pycryptodome:pycryptodome pycryptodome:pycryptodomex=
+&quot;<br>
++<br>
++RDEPENDS:${PN} +=3D &quot;\<br>
++=C2=A0 =C2=A0 python3-cffi \<br>
++=C2=A0 =C2=A0 python3-ctypes \<br>
++&quot;<br>
++<br>
++PACKAGES =3D+ &quot;${PN}-tests&quot;<br>
++<br>
++FILES:${PN}-tests =3D &quot; \<br>
++=C2=A0 =C2=A0 ${PYTHON_SITEPACKAGES_DIR}/Cryptodome/SelfTest/ \<br>
++&quot;<br>
++<br>
++RDEPENDS:${PN}-tests +=3D &quot;\<br>
++=C2=A0 =C2=A0 python3-unittest \<br>
++&quot;<br>
++<br>
++BBCLASSEXTEND =3D &quot;native nativesdk&quot;<br>
+<br>
+-- <br>
+2.56.1<br>
+<br>
+<br>
+<br>
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
+Links: You receive all messages sent to this group.<br>
+View/Reply Online (#134869): <a href=3D"https://lists.openembedded.org/g/op=
+enembedded-devel/message/134869" rel=3D"noreferrer noreferrer" target=3D"_b=
+lank">https://lists.openembedded.org/g/openembedded-devel/message/134869</a=
+><br>
+Mute This Topic: <a href=3D"https://lists.openembedded.org/mt/122899548/199=
+7914" rel=3D"noreferrer noreferrer" target=3D"_blank">https://lists.openemb=
+edded.org/mt/122899548/1997914</a><br>
+Group Owner: <a href=3D"mailto:openembedded-devel%2Bowner@lists.openembedde=
+d.org" target=3D"_blank" rel=3D"noreferrer">openembedded-devel+owner@lists.=
+openembedded.org</a><br>
+Unsubscribe: <a href=3D"https://lists.openembedded.org/g/openembedded-devel=
+/unsub" rel=3D"noreferrer noreferrer" target=3D"_blank">https://lists.opene=
+mbedded.org/g/openembedded-devel/unsub</a> [<a href=3D"mailto:raj.khem@gmai=
+l.com" target=3D"_blank" rel=3D"noreferrer">raj.khem@gmail.com</a>]<br>
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-<br>
+<br>
+</blockquote></div>
 
-diff --git a/meta-oe/recipes-support/opencv/opencv4/CVE-2026-137083.patch b/meta-oe/recipes-support/opencv/opencv4/CVE-2026-137083.patch
-new file mode 100644
-index 0000000000..4b94b2683d
---- /dev/null
-+++ b/meta-oe/recipes-support/opencv/opencv4/CVE-2026-137083.patch
-@@ -0,0 +1,80 @@
-+From a85f8a0de94a0fbdb7d7fef51cb5132299cf35d1 Mon Sep 17 00:00:00 2001
-+From: Pu Cheng <geekpupu@gmail.com>
-+Date: Wed, 25 Nov 2026 11:48:42 +0800
-+Subject: [PATCH] videoio: fix the scale of grayscale frames in the built-in
-+ MJPEG encoder
-+
-+Merge pull request #31094 from GeekQAQ/fix-mjpeg-gray-scale
-+
-+Raised the tolerance from 10 to 16. The ARM64 difference comes from the encoder, not the decoder: the NEON DCT truncates the quantized coefficients where the scalar code rounds. For this frame the maximum error at quality 75, 90 and 100 is 11, 6 and 7 on AArch64 (under qemu) and 2 on x86. Without the fix the error is 255 at quality 75, so the test still fails on both.
-+
-+CVE: CVE-2026-137083
-+Upstream-Status: Backport [https://github.com/opencv/opencv/commit/a85f8a0de94a0fbdb7d7fef51cb5132299cf35d1]
-+
-+Signed-off-by: Wais Abawi <info@algorism.eu>
-+---
-+ modules/videoio/src/cap_mjpeg_encoder.cpp |  2 +-
-+ modules/videoio/test/test_video_io.cpp    | 39 +++++++++++++++++++++++
-+ 2 files changed, 40 insertions(+), 1 deletion(-)
-+
-+diff --git a/modules/videoio/src/cap_mjpeg_encoder.cpp b/modules/videoio/src/cap_mjpeg_encoder.cpp
-+index 387f46bbf5..c214363cde 100644
-+--- a/modules/videoio/src/cap_mjpeg_encoder.cpp
-++++ b/modules/videoio/src/cap_mjpeg_encoder.cpp
-+@@ -1137,7 +1137,7 @@ inline void convertToYUV(int colorspace, int channels, int input_channels, short
-+         for( i = 0; i < y_limit; i++, pix_data += step, Y_data += Y_step )
-+         {
-+             for( j = 0; j < x_limit; j++ )
-+-                Y_data[j] = (short)(pix_data[j]*4 - 128*4);
-++                Y_data[j] = (short)(pix_data[j] - 128);
-+         }
-+     }
-+ }
-+diff --git a/modules/videoio/test/test_video_io.cpp b/modules/videoio/test/test_video_io.cpp
-+index 0b73aabbaf..7f9b58207f 100644
-+--- a/modules/videoio/test/test_video_io.cpp
-++++ b/modules/videoio/test/test_video_io.cpp
-+@@ -1297,4 +1297,43 @@ TEST(Videoio_MJPEG, put_bits_no_heap_overflow)
-+     remove(filename.c_str());
-+ }
-+ 
-++typedef testing::TestWithParam<int> Videoio_MJPEG_Gray;
-++
-++// Grayscale frames should be read back with the values that were written.
-++TEST_P(Videoio_MJPEG_Gray, roundtrip)
-++{
-++    if (!videoio_registry::hasBackend(CAP_OPENCV_MJPEG))
-++        throw SkipTestException("CAP_OPENCV_MJPEG is not available");
-++
-++    // 8 pixel wide stripes with large and small steps between neighbour 8x8 blocks
-++    Mat frame(24, 32, CV_8UC1, Scalar::all(0));
-++    frame.colRange(8, 16).setTo(Scalar::all(255));
-++    frame.colRange(16, 24).setTo(Scalar::all(100));
-++    frame.colRange(24, 32).setTo(Scalar::all(155));
-++    frame(Rect(0, 0, 4, 4)).setTo(Scalar::all(255));
-++
-++    const std::string filename = cv::tempfile(".avi");
-++    {
-++        VideoWriter writer(filename, CAP_OPENCV_MJPEG, VideoWriter::fourcc('M', 'J', 'P', 'G'), 25.0, frame.size(), false);
-++        ASSERT_TRUE(writer.isOpened());
-++        ASSERT_TRUE(writer.set(VIDEOWRITER_PROP_QUALITY, GetParam()));
-++        ASSERT_NO_THROW(writer.write(frame));
-++    }
-++
-++    Mat decoded;
-++    {
-++        VideoCapture cap(filename, CAP_OPENCV_MJPEG);
-++        ASSERT_TRUE(cap.isOpened());
-++        ASSERT_TRUE(cap.read(decoded));
-++    }
-++    remove(filename.c_str());
-++
-++    ASSERT_EQ(frame.size(), decoded.size());
-++    if (decoded.channels() == 3)
-++        cvtColor(decoded, decoded, COLOR_BGR2GRAY);
-++    EXPECT_LE(cvtest::norm(frame, decoded, NORM_INF), 16.0);
-++}
-++
-++INSTANTIATE_TEST_CASE_P(/**/, Videoio_MJPEG_Gray, testing::Values(75, 90, 100));
-++
-+ } // namespace
-diff --git a/meta-oe/recipes-support/opencv/opencv4_4.14.0.bb b/meta-oe/recipes-support/opencv/opencv4_4.14.0.bb
-index 5cf9e92133..3199d9446f 100644
---- a/meta-oe/recipes-support/opencv/opencv4_4.14.0.bb
-+++ b/meta-oe/recipes-support/opencv/opencv4_4.14.0.bb
-@@ -41,6 +41,7 @@ SRC_URI = "git://github.com/opencv/opencv.git;name=opencv;branch=4.x;protocol=ht
-            file://0008-Do-not-embed-build-directory-in-binaries.patch \
-            file://29533.patch \
-            file://CVE-2026-135290.patch \
-+           file://CVE-2026-137083.patch \
-            "
- SRC_URI:append:riscv64 = " file://0001-Use-Os-to-compile-tinyxml2.cpp.patch;patchdir=contrib"
- SRC_URI:append:aarch64 = " git://gitlab.arm.com/kleidi/kleidicv;branch=main;tag=26.03;destsuffix=${BB_GIT_DEFAULT_DESTSUFFIX}/3rdparty/kleidicv;name=kleidicv;protocol=https"
-
--- 
-2.53.0
-
-
+--000000000000c0356c066340ef56--
