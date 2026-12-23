@@ -1,61 +1,63 @@
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3899.1797998910335759033
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3902.1797998913450528358
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 22 Dec 2026 20:08:30 -0800
+ Tue, 22 Dec 2026 20:08:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=lAEIc0k1;
- spf=pass (domain: gmail.com, ip: 209.85.214.171, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f712c0186cso9493135ad.3
-        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 20:08:30 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=MdLovvfG;
+ spf=pass (domain: gmail.com, ip: 209.85.210.180, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso965069b3a.2
+        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 20:08:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797998910; x=1798603710; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797998913; x=1798603713; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wMaX9lB23Z7VIbWaNgCkPeHrvjSjFJCFbWKuYuF/8HE=;
-        b=lAEIc0k1qMnKZ4ErduK4dBQZNpqF/nj7krtrfmywjD2TTDQL9Nfi2+toZW2zMrkn0b
-         ht704vJh94GSqPdI+YttFDj6BCgKEsuD7rQsKMlBgwBagK7ggTVwJ5d6jyR8BSrI2saP
-         IfJ+d6pac4TX53nvs8HW28yUB1dpIRTjtjiqo3ZfaZ6+BYeNBkMi6C4Ev7fCBatplxTv
-         Rb2UkfhsjX5AUjpwA/W3D0kvLw6fpUuwiVU5iLi5eAzWhbATr5VJInEFKgDWNukSuOD/
-         MwXuZlvEPmeRsatC0PSY2YTLsx4OV4nNOjbSelmEQrX9scp+UO7EqlElzzvsyGisYZXY
-         iTSQ==
+        bh=DOSmdckfFoN8hok2ZbgKKgafXVD8l+5Ff2T7BcZFWew=;
+        b=MdLovvfG9nspUmq186CiuX9otvewO01sGoRpPWoJhsuCIzdxfWrHZyw33IeVmagP3n
+         /aQh4cL0g1YQuThve+KAUtC61rfuv1ppmDbLfrDp5dqpQ628dwoCW4MoPjCdMAJXtybV
+         mrxlogVhttYFpiNdAza2ufxFjhec82H6xgM+D0f3SvlZSWSnmPD7IsyolLqm04sUBqzY
+         l2/QYWTJZdYy5lJEi46eJ4KrddCxZwOhH2rY6a9Ji51plQwAZaO25Lpz3ualr99b5WDb
+         UpJogXjehJLdfXSokjqyHaGbmyFJv43VbIFospKYk/Nkn3lCI8k2U4YHaMcr3dk2GtPd
+         ogYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797998910; x=1798603710;
+        d=1e100.net; s=20260707; t=1797998913; x=1798603713;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wMaX9lB23Z7VIbWaNgCkPeHrvjSjFJCFbWKuYuF/8HE=;
-        b=cPyvVcGh02RJQTU6dPyTkzbjQfueWNl0ehtU9FbRo67/XduSPgrsDpOR5pd4YMeN7d
-         /tudZ614dRIB8t73aNZHhra38ny5Yq9qA9bhfZS/TaImpFV20fGfFb3JyDDs5lwGFWJs
-         pXha8s9p+Q4OpqvpWRpkRd4BDqZ9WZQcX2dsKG4bqMzFksbE5An2HB2GNPgVisSZsKv8
-         E3xtSBG5X3UpjJHOGntEY6Z6L950IzfB3oYRovV1XKz/1QV/VpXHVsB/ow//AwCRULep
-         oI452YszOGr/QeqHw6Sa7MVIVdEPLSwg6RwGN/Et3IKL8H6NwwcAaIvYRO/UkuuMr3FO
-         qrHA==
-X-Gm-Message-State: AB4q+uHWdVB1Nbt75Ng1V4uZ2bCSSZPafVP+YbOTO+iT0eL+wOz8MJ8k
-	RtzlfNerq8LZfndUxW4kh7PpN5pC2J99U4byAxnTSrQxMUXWhKEwh32jGbVltQ==
-X-Gm-Gg: AZFdTZdXL7ZlxtS4moAesDLhki9F06tNX16Hn9dYWjAV032u1R6/spuoDw3JesNAan4
-	ejLIorgZJz2uICXjIQ/29TLjnsVZ4veHNYOqtak96kwM9KWfcq48d8A/7BaoEkdrQvvhAl3o6z8
-	kxRpVDwe59mpFVw/BnCtBk3u5YF50IJ3RU6yaA0EnVK0vSNdNpzjPCOKH7jxs0qWRtArwSrGsDp
-	2RNzobD0Y7m+CGB3V8kEbT/JuT2uD0HKMfys+YizYELTexZXsYzm7v2+/RyF3VGCOpz9yXKrvvG
-	De5kvYczfLnR/mDL/RzdjZirIr5ZmkWhB9uB3V7tGLLYGWBTJMYxgq8rTAA5tm6N8LIvxmQ7XdY
-	k1S+CzG8/xGO8IOaBQxGPBV2qALK1xjMOsf/3vFf70dDUwrIpuxYJWM2SnNYH0k3C5c1IvBuObo
-	XUsjy4zM6Akz9pmQjn3OFVK95gbK7BvnCQ+uLBYjBO9KG+MKk0P4DA3duqt4R1goQprZddX7O9a
-	iqA6BmUJgwJVOuHPxHf/9Jp/rcmjiHnQKHFVt4cZp0itDDKlN214nGAhsDEOaSK9tDaSnaVvGCc
-	cQwS351uThN1NraBKz7b3E7SPQi6ncOco72NQn8GVFLExJQoQYwkhSdmPvos+wPYqCa6X2kQEIb
-	hkB3kXQ2ZkKrANYSVDiHIzXh0HnWn2JcGjRWXHToTZESGkQ==
-X-Received: by 2002:a17:902:f687:b0:2e6:913:57ed with SMTP id d9443c01a7336-2f77228e312mr38177615ad.14.1797998909581;
-        Tue, 22 Dec 2026 20:08:29 -0800 (PST)
+        bh=DOSmdckfFoN8hok2ZbgKKgafXVD8l+5Ff2T7BcZFWew=;
+        b=oNpf4NYqrhxlBxxsCqOK7Y5SzQAjp0+yLKrcqFijm8V4vBfMK5rI5Rb+mgr0lYKEuk
+         M5O4MQ9xAbV2FbIV5e+3HVaa2nn0O/WxWO7QBvnDEpfyztUyL0M0Qz8XlwUSY9vbUvH+
+         dXUl5w3OaQlt6UejMTtgNnoNxsfv69BSVaJkR/EVumo8hmb+GxgDfB5LCNbaW0FPNbDM
+         CkV45yuWkxZEmTg5q9ujh3UgJTsvBqlQW+gZ+EVaspHZztWcWdu0Ktn2phGjaVgC5Cks
+         uydwrUQlI9i7JuzwRBKRlmcw5xiOFYEIWVdqDVoxUOknkUXC9ni5x41MC2rxW+HlBUpz
+         xvpQ==
+X-Gm-Message-State: AB4q+uFePXaKfcu66rUzzDPmDuVi0IFb7ZcSbm6UbJIOsb9/YTHka5f7
+	dGm7hmV3nMu8S0qfog0fL1dgthlWss8Cxq5N9sZzQOcJngnop9PQ7Soir8Kt1w==
+X-Gm-Gg: AZFdTZd5tKAzP9FHapwjH/5fDdNq+5xuZ851RL/Ndy7NGHmY+G8D+WzJF762zVvn804
+	BG/uKK3yoj9venaNxmL64SW9QaL5xOWYTRKbC2z57wELqJf9tTxxY8AoT9+bXYisYyoNvidN0oI
+	qyEtdLpHszrNFpHrv8pndaXY8GKKYWWYbFxLn5d6FUy2cNZTF7oN6qw5/QnCf5kJt7yjTSURZVh
+	qB6rdXXwTxJJpt0czbfHeiWJDnz1m2Ao3h39c9UwydhdCGxOD2t36n/7EG2ksZ6yPwqbUFD9bFt
+	pbfqf4D1Tr8cuadlhITrOxwRX54zeroLqquMQ1Oa76m4aS23C+FnQgGsNgcxDoKM+pbqyK70Qut
+	6a6gc7BuQXrjcVCyLCaxGkpVvHLSKNi8Fv/WU9i7j5rq40nXO4S4rEZak1o8MBlXaIqc40OzLUq
+	jPzfYScOdwZRSFQoJFaQ//zC8IoF7OZE0PDtlZ4qD+8UAM7R7P8JT8/OJ+hqdCNnjYBYwvvxW2x
+	XqsWeGVDUHlLbQUG5HbcLMSyHFIexUh3c/SqJXqj/g6uMC6av4fEU1W9DwJ/PHmzacp2wsxwh9l
+	uSSQc+lljsjsmxXE2+sq9Sr8QdBsK2zsqBQA9peaq9aBJIxum5BX77pmhUDP4Io5Z+ipSypOoZc
+	Qb7ldzdp11AAv3qk1gPbgXQIvQYKypxDsctUVG9IgJCDqsw==
+X-Received: by 2002:a17:903:2c5:b0:2f7:2d9d:e3d2 with SMTP id d9443c01a7336-2f772382153mr35234595ad.50.1797998912858;
+        Tue, 22 Dec 2026 20:08:32 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.217.17])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm81808485ad.52.2026.12.22.20.08.27
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm81808485ad.52.2026.12.22.20.08.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 20:08:29 -0800 (PST)
+        Tue, 22 Dec 2026 20:08:32 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-python][blacksail][PATCH 17/39] python3-google-api-core: upgrade 2.19.1 -> 2.19.2
-Date: Wed, 23 Dec 2026 17:07:11 +1300
-Message-ID: <20261223040733.814184-17-ankur.tyagi85@gmail.com>
+Cc: Leon Anavi <leon.anavi@konsulko.com>,
+	Khem Raj <khem.raj@oss.qualcomm.com>,
+	Ankur Tyagi <ankur.tyagi85@gmail.com>
+Subject: [oe][meta-python][blacksail][PATCH 18/39] python3-gmpy2: Upgrade 2.3.1 -> 2.3.2
+Date: Wed, 23 Dec 2026 17:07:12 +1300
+Message-ID: <20261223040733.814184-18-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223040733.814184-1-ankur.tyagi85@gmail.com>
 References: <20261223040733.814184-1-ankur.tyagi85@gmail.com>
@@ -63,35 +65,65 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 04:08:35 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134910
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134911
 Content-Type: text/plain; charset="utf-8"
 
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+From: Leon Anavi <leon.anavi@konsulko.com>
 
-Bug Fixes:
-* Fail gracefully if could not import rpc_status module
+Upgrade to release 2.3.2:
 
+- Fix processing defaults for e/E format types precision
+
+Signed-off-by: Leon Anavi <leon.anavi@konsulko.com>
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+(cherry picked from commit 824d5997cb1aadb269a100f029ec1605218867d3)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- ...e-api-core_2.19.1.bb => python3-google-api-core_2.19.2.bb} | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-google-api-core_2.19.1.bb => python3-google-api-core_2.19.2.bb} (80%)
+ .../0001-Avoid-do_configure-requires-check-error.patch    | 8 ++++----
+ .../{python3-gmpy2_2.3.1.bb => python3-gmpy2_2.3.2.bb}    | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+ rename meta-python/recipes-devtools/python/{python3-gmpy2_2.3.1.bb => python3-gmpy2_2.3.2.bb} (86%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-google-api-core_2.19.1.bb b/meta-python/recipes-devtools/python/python3-google-api-core_2.19.2.bb
-similarity index 80%
-rename from meta-python/recipes-devtools/python/python3-google-api-core_2.19.1.bb
-rename to meta-python/recipes-devtools/python/python3-google-api-core_2.19.2.bb
-index 84b384e8ca..1e690cf0bf 100644
---- a/meta-python/recipes-devtools/python/python3-google-api-core_2.19.1.bb
-+++ b/meta-python/recipes-devtools/python/python3-google-api-core_2.19.2.bb
-@@ -5,7 +5,9 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
+diff --git a/meta-python/recipes-devtools/python/python3-gmpy2/0001-Avoid-do_configure-requires-check-error.patch b/meta-python/recipes-devtools/python/python3-gmpy2/0001-Avoid-do_configure-requires-check-error.patch
+index 3c602cebe5..0fbbee8b43 100644
+--- a/meta-python/recipes-devtools/python/python3-gmpy2/0001-Avoid-do_configure-requires-check-error.patch
++++ b/meta-python/recipes-devtools/python/python3-gmpy2/0001-Avoid-do_configure-requires-check-error.patch
+@@ -1,3 +1,6 @@
++From b2ee22409705ee043d79550867e9002ab6e86672 Mon Sep 17 00:00:00 2001
++From: Liu Yiding <liuyd.fnst@fujitsu.com>
++Date: Sat, 28 Feb 2026 17:01:58 +0800
+ Subject: [PATCH] Avoid do_configure requires check error.
  
- inherit pypi setuptools3
+ The gmpy2-2.3.0 need setuptools < 80, but version in oe-core is 80.9.0,
+@@ -14,7 +17,7 @@ Signed-off-by: Liu Yiding <liuyd.fnst@fujitsu.com>
+  1 file changed, 1 insertion(+), 1 deletion(-)
  
--SRC_URI[sha256sum] = "f4695f1e3650b316a795108a76a1c416e6afb036199d1c1f1f110916df479ffd"
-+SRC_URI[sha256sum] = "ca07de7e8aa1c98a8bfca9321890ad2340ef7f2eb136e558cee68f24b94b0a8f"
-+
-+PYPI_PACKAGE = "google_api_core"
+ diff --git a/pyproject.toml b/pyproject.toml
+-index 1f00809..3a4f3e2 100644
++index 214d656..30d3f33 100644
+ --- a/pyproject.toml
+ +++ b/pyproject.toml
+ @@ -1,5 +1,5 @@
+@@ -24,6 +27,3 @@ index 1f00809..3a4f3e2 100644
+  build-backend = 'setuptools.build_meta'
+  
+  [project]
+--- 
+-2.43.0
+-
+diff --git a/meta-python/recipes-devtools/python/python3-gmpy2_2.3.1.bb b/meta-python/recipes-devtools/python/python3-gmpy2_2.3.2.bb
+similarity index 86%
+rename from meta-python/recipes-devtools/python/python3-gmpy2_2.3.1.bb
+rename to meta-python/recipes-devtools/python/python3-gmpy2_2.3.2.bb
+index 9bb3c96fbe..d1097801e8 100644
+--- a/meta-python/recipes-devtools/python/python3-gmpy2_2.3.1.bb
++++ b/meta-python/recipes-devtools/python/python3-gmpy2_2.3.2.bb
+@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=d32239bcb673463ab874e80d47fae504 \
  
- RDEPENDS:${PN} += "\
-     python3-asyncio \
+ DEPENDS += "gmp mpfr libmpc python3-setuptools-scm-native"
+ 
+-SRC_URI[sha256sum] = "313f35e9fe6b9ddf72759b14dac25166fe5757c970403e4bbf87a70ab2be07df"
++SRC_URI[sha256sum] = "f20b7e2f8fd16f8d6846bb5b73359c3cc5aa41ec5cf266321d362f547c8fd097"
+ 
+ SRC_URI += "file://0001-Avoid-do_configure-requires-check-error.patch"
+ 
