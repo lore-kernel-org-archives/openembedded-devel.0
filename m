@@ -1,69 +1,69 @@
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2332.1797991267503058371
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.2330.1797991267400041741
  for <openembedded-devel@lists.openembedded.org>;
  Tue, 22 Dec 2026 18:01:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=fmM/q+rL;
- spf=pass (domain: kernel.org, ip: 172.234.252.31, mailfrom: devnull+thomas.roosesweb.de@kernel.org)
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=MFo5YEtp;
+ spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+thomas.roosesweb.de@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4186844516;
-	Wed, 23 Dec 2026 02:01:07 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A63B06154C;
+	Wed, 23 Dec 2026 02:01:06 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797991267;
-	b=xtE6jITpWnV92Th2SzRU79DZW1ZF576omU5bWNyAOnLcWBk6qziEfvO/6lyaxaVqHCPT
-	 LZKR5fuzhopJTtqESXKD0vw01B+pDasCiBOdMZ113uKt1oEqtU5a5yHLGSYpYHW0/xPkC
-	 fT4jSvUx1YXZByZTpJmVf2qqWVtxfhk8CpkzlvkNYHrgRskE3QrZKd5n2bLxEOXkgcl+n
-	 ojLyXSE9PY5b8OrjACJQg0oRGcxo02ibxGrfJo/nvn3NHfebC253xiMk+veTS1CyF9qeX
-	 ZQG0EdxuVSP3X9duX50vJXbQbvunuODSsOLC1++nUzZ9uhc9w58E5kL5zZVEE+U19fQ==
+	t=1797991266;
+	b=sNptLBVu3mL89jScSB74wC36hIRzusXH6IaR1M+NtyF5atlkl85/3bA0cSQ3ehR+cV0T
+	 EyFhIoJfn+4yz6kqVCKGUt8q80XjWr+bu+gSPeqjMzbRd0wEffIDML5mI6ykSuWPEgWFA
+	 zUHmWyhHhLK+z0VwbQATKM11hGtmZPOR8J9NPU3FBvseV3J0800jeMsVfKXDx8waGK0Q6
+	 zSOMvSHMhPJ++d3HJJW1V/7WfEZZdU0btgRVv0GLk7YuMIdslDfk8gxwdbXhjlR8cEqAn
+	 kMit0JY0Yw2r2zin/pUa+3Zumar/VoSumXd04lFWIGrceBqSqfGoYpXtIKbeOE5EjIw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797991267;
+	c=relaxed/relaxed; t=1797991266;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=db/T2Q1QX9e26WcCDlZswZI8hDq4IzQ8yL4cdJdDcQM=;
-	b=acHKNRGhSROL3l+cCb/guKfoiQHbd1hdNXntdOT1zUFN8sUXDZxStDiiPeomi1dViGp7
-	 ejh67wEdktrHMbzXaA8n7Mhv3Fqz7sV04V9xAlmR5UGjPA9D0zBdfsNxPfIJsMYjy/doU
-	 zxd8nfrz1VD2Mh8nPFDttSRh1+TP1hSQq3/V7PfS/XojTCDneDyIP+I6OeySKfGfGxX+T
-	 eI7H+DzF8GngNqP6/E0DLLEOuyR4XjaU0fENfq33ZXZT7oMoM4swNvFo31UW1vYqsnvLx
-	 4YfUBDDhzDWX3A8pN00JBN20UVvW+rza5UJqGVH+6tLm+lO26dCU6kQoltPcByptYAA==
+	bh=VkcyhN9ziu687TdalDLlyREdR1lZ12UKjymGVKR25uQ=;
+	b=jIIwugL7Euw8Kw+YIAI4YsVjJW4VdnX0X9H+v004NAKmmi/nl6uZSt5J5c+sqeaPBoUe
+	 2Qj5HlP4ILwrtlxy0ovtqtFZqYn12yp0BLlIjZLYgpdk9HCairGOUslGaerjiu3zZdYyL
+	 YNYiJYlVG/gGKuRpsJ0XTGwFXvD+A1zK1nBwY0nG6Ot62ebIrr0xO1HMLZg6Qon4xALxM
+	 vYjGDneMXWjDB+BjUxlXtWF7uZpYy2Z1rj7aXjUt7/86i6IFe3bve7N9x70xsPdi4Rojz
+	 +Xi/ktUYVEHGIy+SrdsT7Wvh109pKCKfflgBfYDAD7ZS8MdYCxaZs2jwvSwKtYwCRtg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A30841F000DC;
-	Wed, 23 Dec 2026 02:01:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 458A11F000DB;
+	Wed, 23 Dec 2026 02:01:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797991267;
-	bh=db/T2Q1QX9e26WcCDlZswZI8hDq4IzQ8yL4cdJdDcQM=;
+	s=k20260515; t=1797991266;
+	bh=VkcyhN9ziu687TdalDLlyREdR1lZ12UKjymGVKR25uQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fmM/q+rL1INfx8z7J7v3FzlX7voLwyDPMU74bn7pYdTSP1R3Rv80ePgUqzTm2mjjt
-	 eXrQvFa7dJVOtnpdPyKRrSm0eto8rQSiavn2j3Nrmr2dA3D8lu8mR71xr+FQ3IkBv7
-	 u6xb7aFX8Lo9iq1gmYtnxSs+6zrqX+eck0HaN0SF8Y/QzCGD38xagRkq6vE/DiGq6F
-	 SIDskEUbyFDNXD4ujr7rtsnDdurmJbiuL8kLj7B5nvOxKC+xLK0eSokJcvfMt1lh6A
-	 RiAvOnoGbXlRgEzETe9N/eqgmjxG9buGV32D/wr1ODFzpUknuGK2xkzlaQQTKbM55Y
-	 5+AkEzTV/LILA==
+	b=MFo5YEtpcI4ViEjSaRNNDtOFxgAw+Wt1KqBHXigY6Ht1OA2hpfUF6pHnAstfSjpxi
+	 DaRWkNSO8km0LRspfevtTz1y2PYBS6i6YKQ6NX4f9xwee+Mytm8LXB8R2JbTSAREZI
+	 lobG45GmD7xH6O3u5/yydFYfblthP416VO+Rs0h8jPwINbHbBcrcY0jhaL4gWcgqrX
+	 MYBUZt7E/4KOuSxIstyL5DlI5yNoNJaGmuC3Y3aodmWel0+qWwaiBFu7TJGitJTYg3
+	 Je+S7gkyEoZD8dolBb880YhHt6VASLPt7IeMAqcNb9gaR9yGpjEvP6d7YpRvRQlkX9
+	 DkjbMZyn91IJw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 30E2556CEC;
-	Wed, 23 Dec 2026 02:01:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C727E56CD6;
+	Wed, 23 Dec 2026 02:01:03 +0000 (UTC)
 From: "Thomas Roos via B4 Relay" <thomas@roosesweb.de>
-Date: Wed, 23 Dec 2026 03:01:10 +0100
-Subject: [meta-python][PATCH v2 08/11] python3-pyzipper: add recipe
+Date: Wed, 23 Dec 2026 03:01:04 +0100
+Subject: [meta-python][PATCH v2 02/11] python3-meteorjson: add recipe
 MIME-Version: 1.0
-Message-Id: <20261223-to-meta-python-v2-8-e9ce0caf087a@roosesweb.de>
+Message-Id: <20261223-to-meta-python-v2-2-e9ce0caf087a@roosesweb.de>
 References: <20261223-to-meta-python-v2-0-e9ce0caf087a@roosesweb.de>
 In-Reply-To: <20261223-to-meta-python-v2-0-e9ce0caf087a@roosesweb.de>
 To: openembedded-devel@lists.openembedded.org
 Cc: Thomas Roos <thomas@roosesweb.de>, Khem Raj <raj.khem@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797991262; l=8736;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797991262; l=19194;
  i=thomas@roosesweb.de; s=20261222; h=from:subject:message-id;
- bh=Y7T6+wiPQSHvTcP+zcshv12xDOd85NEalylCs3RitxA=;
- b=3LLfhH0MB5u3EZfF4yzO1eM9DjON8GVauKmIK5B3kqKOx0mDPjiQx2wXetLwVg6zx/MfZpzhr
- ZZby4TciYbZCckxO6Q1TVDBNB1xRXtfTcZchTLpTVYSDdS8OPUw8cBC
+ bh=OlCqMd1tK342ygVY+irlUSYMOzHlTDowcNQJ+GH2aWY=;
+ b=DMEuTGG+T/5dRBpGbffTav4cK8zOS6TPGqOoxfJlMX/acbqxckKOe6hhJ1R9dRGa/tHiS7IEA
+ 2enMy7SVMqTDoqfAKj9DlCj7BSnRKWtjDSvRPS1G+nKDLVzy/mxHLJl
 X-Developer-Key: i=thomas@roosesweb.de; a=ed25519;
  pk=GZwKL/Qvq2KBmk/P/CZ47Z5bSM9Exb7p633PoRhVb8E=
 X-Endpoint-Received: by B4 Relay for thomas@roosesweb.de/20261222 with
@@ -73,228 +73,417 @@ Reply-To: thomas@roosesweb.de
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 08:42:05 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134961
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 08:42:06 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134962
 
 From: Thomas Roos <thomas@roosesweb.de>
 
-A new dependency of xknxproject. pyzipper still imports the Cryptodome
-namespace, which pycryptodome 4 no longer provides, so patch it to use
-pycryptodome, as done for py7zr and pyjks.
+JSON library that replaces orjson in aioshelly, aiocomelit and deebot-client.
+The patches fix the build for architectures other than x86.
 
 AI-Generated: Claude Code
 Signed-off-by: Thomas Roos <thomas@roosesweb.de>
 ---
  .../include/ptest-packagelists-meta-python.inc     |   1 +
- ...Use-pycryptodome-instead-of-pycryptodomex.patch | 106 +++++++++++++++++++++
- ...0002-pyproject.toml-only-package-pyzipper.patch |  28 ++++++
- .../python/python3-pyzipper/run-ptest              |   4 +
- .../python/python3-pyzipper_0.4.0.bb               |  29 ++++++
- 5 files changed, 168 insertions(+)
+ .../python/python3-meteorjson-crates.inc           |  62 ++++++++
+ ...1-Guard-avx512-module-with-x86-target-cfg.patch |  37 +++++
+ ...eature-detection-macro-in-pystrref-object.patch |  34 +++++
+ ...ep-loads-in-a-64-KiB-worker-thread-after-.patch | 159 +++++++++++++++++++++
+ .../python/python3-meteorjson_3.13.0.bb            |  58 ++++++++
+ 6 files changed, 351 insertions(+)
 
 diff --git a/meta-python/conf/include/ptest-packagelists-meta-python.inc b/meta-python/conf/include/ptest-packagelists-meta-python.inc
-index 8bd6fd0f67..cace1f8329 100644
+index 4ff27c74ac..3bca840e07 100644
 --- a/meta-python/conf/include/ptest-packagelists-meta-python.inc
 +++ b/meta-python/conf/include/ptest-packagelists-meta-python.inc
-@@ -95,6 +95,7 @@ PTESTS_FAST_META_PYTHON = "\
-     python3-pytz \
-     python3-pyyaml-include \
-     python3-pydbus \
-+    python3-pyzipper \
-     python3-pyzmq \
-     python3-rapidjson \
-     python3-requests-file \
-diff --git a/meta-python/recipes-devtools/python/python3-pyzipper/0001-Use-pycryptodome-instead-of-pycryptodomex.patch b/meta-python/recipes-devtools/python/python3-pyzipper/0001-Use-pycryptodome-instead-of-pycryptodomex.patch
+@@ -143,6 +143,7 @@ PTESTS_SLOW_META_PYTHON = "\
+     python3-google-auth \
+     python3-lz4 \
+     python3-marshmallow \
++    python3-meteorjson \
+     python3-orjson \
+     python3-pillow \
+     python3-pint \
+diff --git a/meta-python/recipes-devtools/python/python3-meteorjson-crates.inc b/meta-python/recipes-devtools/python/python3-meteorjson-crates.inc
 new file mode 100644
-index 0000000000..b3d6a1a520
+index 0000000000..b1cdef8b61
 --- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-pyzipper/0001-Use-pycryptodome-instead-of-pycryptodomex.patch
-@@ -0,0 +1,106 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Thomas Roos <thomas@roosesweb.de>
-+Date: Wed, 23 Dec 2026 02:36:35 +0100
-+Subject: [PATCH] Use pycryptodome instead of pycryptodomex
++++ b/meta-python/recipes-devtools/python/python3-meteorjson-crates.inc
+@@ -0,0 +1,62 @@
++# Autogenerated with 'bitbake -c update_crates python3-meteorjson'
 +
-+pycryptodome 4 is no longer released as pycryptodomex (the Cryptodome
-+namespace). Import from the Crypto namespace of pycryptodome instead.
++# from Cargo.lock
++SRC_URI += " \
++    crate://crates.io/associative-cache/3.0.1 \
++    crate://crates.io/bytecount/0.6.9 \
++    crate://crates.io/cc/1.11.2 \
++    crate://crates.io/cfg-if/1.0.4 \
++    crate://crates.io/core_detect/1.0.0 \
++    crate://crates.io/encoding_rs/0.8.44 \
++    crate://crates.io/find-msvc-tools/0.1.15 \
++    crate://crates.io/gimli/0.34.0 \
++    crate://crates.io/itoap/1.0.1 \
++    crate://crates.io/jiff-core/1.0.1 \
++    crate://crates.io/libc/0.2.189 \
++    crate://crates.io/multiversion_no_op/1.0.0 \
++    crate://crates.io/no-panic/0.1.37 \
++    crate://crates.io/once_cell/1.21.4 \
++    crate://crates.io/proc-macro2/1.0.107 \
++    crate://crates.io/pyo3-build-config/0.30.1 \
++    crate://crates.io/pyo3-ffi/0.30.1 \
++    crate://crates.io/quote/1.0.47 \
++    crate://crates.io/rustversion/1.0.23 \
++    crate://crates.io/scopeguard/1.2.0 \
++    crate://crates.io/shlex/2.0.1 \
++    crate://crates.io/simdutf8/0.1.5 \
++    crate://crates.io/syn/3.0.3 \
++    crate://crates.io/target-lexicon/0.13.5 \
++    crate://crates.io/unicode-ident/1.0.24 \
++    crate://crates.io/unwinding/0.2.11 \
++    crate://crates.io/xxhash-rust/0.8.21 \
++    crate://crates.io/zmij/1.0.23 \
++"
 +
-+pycryptodome 4 also deprecates calling PBKDF2 without a hash module, so
-+pass SHA1, which the WinZip AES format requires, explicitly.
++SRC_URI[associative-cache-3.0.1.sha256sum] = "138b4febdc7d0135523c55358c97361fd45089bc65fe859ef21a58d0892deb00"
++SRC_URI[bytecount-0.6.9.sha256sum] = "175812e0be2bccb6abe50bb8d566126198344f707e304f45c648fd8f2cc0365e"
++SRC_URI[cc-1.11.2.sha256sum] = "33ef9e3e8154a45c7a95cff4c1299702106ad94062d7bb85fdc5d3a5afd91d45"
++SRC_URI[cfg-if-1.0.4.sha256sum] = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
++SRC_URI[core_detect-1.0.0.sha256sum] = "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
++SRC_URI[encoding_rs-0.8.44.sha256sum] = "89253175e704ab869b04f9db224d38630e0211a53841a79181deae0889e169f5"
++SRC_URI[find-msvc-tools-0.1.15.sha256sum] = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
++SRC_URI[gimli-0.34.0.sha256sum] = "1033caf0b349c518623b5396bfb2cf0bddf44f0306d543a250e5743297aafd10"
++SRC_URI[itoap-1.0.1.sha256sum] = "9028f49264629065d057f340a86acb84867925865f73bbf8d47b4d149a7e88b8"
++SRC_URI[jiff-core-1.0.1.sha256sum] = "b6b46a105a9874634dd96231021526bf24ca04955a5998c59a9c7666e634b7b8"
++SRC_URI[libc-0.2.189.sha256sum] = "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2"
++SRC_URI[multiversion_no_op-1.0.0.sha256sum] = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
++SRC_URI[no-panic-0.1.37.sha256sum] = "fc80370b4544f28ffa317e3c3474ee3ecbfe269196c01ae657d9f837a7d944a1"
++SRC_URI[once_cell-1.21.4.sha256sum] = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
++SRC_URI[proc-macro2-1.0.107.sha256sum] = "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
++SRC_URI[pyo3-build-config-0.30.1.sha256sum] = "70130e2b6dd1ee589a8788026a429561ca5c40fa7a2fa7914c2282eddae24700"
++SRC_URI[pyo3-ffi-0.30.1.sha256sum] = "5e7ff73c555c286d212d4ce7e5fbda845a973c4f61bd5f160f5f2c3c2a04d1c4"
++SRC_URI[quote-1.0.47.sha256sum] = "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
++SRC_URI[rustversion-1.0.23.sha256sum] = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
++SRC_URI[scopeguard-1.2.0.sha256sum] = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
++SRC_URI[shlex-2.0.1.sha256sum] = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
++SRC_URI[simdutf8-0.1.5.sha256sum] = "e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e"
++SRC_URI[syn-3.0.3.sha256sum] = "53e9bae58849f64dfa4f5d5ae372c8341f7305f82a3868709269343628b659a3"
++SRC_URI[target-lexicon-0.13.5.sha256sum] = "adb6935a6f5c20170eeceb1a3835a49e12e19d792f6dd344ccc76a985ca5a6ca"
++SRC_URI[unicode-ident-1.0.24.sha256sum] = "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
++SRC_URI[unwinding-0.2.11.sha256sum] = "1e0dce4e27cc4259aa7b80bd2fbf724c383ff46d054a165ba453fce1ead3f6ba"
++SRC_URI[xxhash-rust-0.8.21.sha256sum] = "40de123dbb523ebcc00d61ec01840ad192578afc378d859f3429caa38308fad5"
++SRC_URI[zmij-1.0.23.sha256sum] = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+diff --git a/meta-python/recipes-devtools/python/python3-meteorjson/0001-Guard-avx512-module-with-x86-target-cfg.patch b/meta-python/recipes-devtools/python/python3-meteorjson/0001-Guard-avx512-module-with-x86-target-cfg.patch
+new file mode 100644
+index 0000000000..880961288b
+--- /dev/null
++++ b/meta-python/recipes-devtools/python/python3-meteorjson/0001-Guard-avx512-module-with-x86-target-cfg.patch
+@@ -0,0 +1,37 @@
++From a2acfc8ab636148cc9a2ba81ee03698703154ff0 Mon Sep 17 00:00:00 2001
++From: Tim Orling <tim.orling@konsulko.com>
++Date: Thu, 29 Jan 2026 09:59:55 -0800
++Subject: [PATCH] Guard avx512 module with x86 target cfg
 +
-+Upstream-Status: Submitted [https://github.com/danifus/pyzipper/pull/48]
++The avx512.rs module contains x86_64-specific intrinsics and target
++features that are not valid on non-x86 architectures like RISC-V.
++
++Taken from python3-orjson; orjson rejected it
++(https://github.com/ijl/orjson/pull/609), meteorjson has not seen it yet.
++
++Upstream-Status: Pending
++
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++---
++ src/ffi/pystrref/avx512.rs | 2 ++
++ 1 file changed, 2 insertions(+)
++
++diff --git a/src/ffi/pystrref/avx512.rs b/src/ffi/pystrref/avx512.rs
++index e4c7697..46450ac 100644
++--- a/src/ffi/pystrref/avx512.rs
+++++ b/src/ffi/pystrref/avx512.rs
++@@ -3,12 +3,14 @@
++ 
++ use super::pyunicode_new::*;
++ 
+++#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
++ use core::arch::x86_64::{
++     _mm512_and_si512, _mm512_cmpgt_epu8_mask, _mm512_cmpneq_epi8_mask, _mm512_loadu_epi8,
++     _mm512_mask_cmpneq_epi8_mask, _mm512_maskz_loadu_epi8, _mm512_max_epu8, _mm512_set1_epi8,
++ };
++ 
++ #[inline(never)]
+++#[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
++ #[target_feature(enable = "avx512f,avx512bw,avx512vl,bmi2")]
++ pub(crate) unsafe fn create_str_impl_avx512vl(buf: &str) -> *mut crate::ffi::PyObject {
++     unsafe {
+diff --git a/meta-python/recipes-devtools/python/python3-meteorjson/0002-Guard-x86-feature-detection-macro-in-pystrref-object.patch b/meta-python/recipes-devtools/python/python3-meteorjson/0002-Guard-x86-feature-detection-macro-in-pystrref-object.patch
+new file mode 100644
+index 0000000000..da7f006fdc
+--- /dev/null
++++ b/meta-python/recipes-devtools/python/python3-meteorjson/0002-Guard-x86-feature-detection-macro-in-pystrref-object.patch
+@@ -0,0 +1,34 @@
++From 00ea35a6fa570e449f3023322f112b3e1f700fea Mon Sep 17 00:00:00 2001
++From: Tim Orling <tim.orling@konsulko.com>
++Date: Thu, 29 Jan 2026 10:22:31 -0800
++Subject: [PATCH] Guard x86 feature detection macro in pystrref/object.rs
++
++The std::is_x86_feature_detected! macro only works on x86/x86_64
++targets. This patch wraps the feature detection and AVX-512 code path
++with cfg guards to allow compilation on non-x86 architectures.
++
++On non-x86 targets, the code will fall through to the generic
++implementation instead of attempting AVX-512 optimizations.
++
++Taken from python3-orjson; orjson rejected it
++(https://github.com/ijl/orjson/pull/609), meteorjson has not seen it yet.
++
++Upstream-Status: Pending
++
++Signed-off-by: Tim Orling <tim.orling@konsulko.com>
++---
++ src/ffi/pystrref/object.rs | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/src/ffi/pystrref/object.rs b/src/ffi/pystrref/object.rs
++index 69069fa..ba0bbe1 100644
++--- a/src/ffi/pystrref/object.rs
+++++ b/src/ffi/pystrref/object.rs
++@@ -32,6 +32,7 @@ static mut STR_CREATE_FN: StrDeserializer = super::scalar::str_impl_kind_scalar;
++ 
++ pub fn set_str_create_fn() {
++     unsafe {
+++        #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
++         #[cfg(all(CPython, feature = "avx512"))]
++         if std::is_x86_feature_detected!("avx512vl") {
++             STR_CREATE_FN = super::avx512::create_str_impl_avx512vl;
+diff --git a/meta-python/recipes-devtools/python/python3-meteorjson/0003-test-run-deep-loads-in-a-64-KiB-worker-thread-after-.patch b/meta-python/recipes-devtools/python/python3-meteorjson/0003-test-run-deep-loads-in-a-64-KiB-worker-thread-after-.patch
+new file mode 100644
+index 0000000000..33e737d75e
+--- /dev/null
++++ b/meta-python/recipes-devtools/python/python3-meteorjson/0003-test-run-deep-loads-in-a-64-KiB-worker-thread-after-.patch
+@@ -0,0 +1,159 @@
++From e518cd1d969ba6342292f09eb4b9157a4d71b5e0 Mon Sep 17 00:00:00 2001
++From: Martin Pluskal <martin@pluskal.org>
++Date: Thu, 17 Dec 2026 10:30:03 +0100
++Subject: [PATCH] test: run deep loads() in a 64 KiB worker thread after import
++ (#116)
++
++* test: run deep loads() in a 64 KiB worker thread after import
++
++The ulimit -s 96 subprocess no longer fits a whole CPython 3.14.11+
++interpreter (gh-159652 reserves a 64 KiB margin for the import lock),
++so the test segfaults before reaching loads(). Import up front on the
++main thread and exercise only the parser recursion in the worker,
++which is what issue #19 was about.
++
++Signed-off-by: Martin Pluskal <martin@pluskal.org>
++
++* test: run deep loads() in a 64 KiB worker thread after import
++
++The ulimit -s 96 subprocess no longer fits a whole CPython 3.14.11+
++interpreter (gh-159652 reserves a 64 KiB margin for the import lock),
++so the test segfaults before reaching loads(). Import up front on the
++main thread and exercise only the parser recursion in the worker,
++which is what issue #19 was about. Where threading refuses a 64 KiB
++stack outright (ppc64le glibc needs at least 128 KiB), use the
++smallest size threading accepts.
++
++Signed-off-by: Martin Pluskal <martin@pluskal.org>
++
++* test: run deep loads() in a 64 KiB worker thread after import
++
++The ulimit -s 96 subprocess no longer fits a whole CPython 3.14.11+
++interpreter (gh-159652 reserves a 64 KiB margin for the import lock),
++so the test segfaults before reaching loads(). Import up front on the
++main thread and exercise only the parser recursion in the worker,
++which is what issue #19 was about. Where threading refuses a 64 KiB
++stack outright (ppc64le/aarch64 glibc need at least 128 KiB), use the
++smallest size threading accepts.
++
++Signed-off-by: Martin Pluskal <martin@pluskal.org>
++
++* test: address review nits - subprocess isolation, candidate value
++
++- Re-exec the check in a subprocess (METEORJSON_ISSUE19_SUBPROCESS)
++  so a native crash fails this test instead of killing the suite.
++- Report the actually-tried size in the no-acceptable-stack assertion.
++
++* test: use --child subprocess pattern like test_numpy_array_interface.py
++
++Drop the dedicated METEORJSON_ISSUE19_SUBPROCESS variable: move the
++check into _run_regression() and dispatch on sys.argv --child,
++exactly the shape of the numpy array-interface test.
++
++* test: fix issue19 worker lint errors
++
++---------
++
++Signed-off-by: Martin Pluskal <martin@pluskal.org>
++Co-authored-by: Alexis <alexis.challande@trailofbits.com>
++
++Upstream-Status: Backport [https://github.com/trailofbits/meteorjson/commit/e518cd1d969ba6342292f09eb4b9157a4d71b5e0]
 +Signed-off-by: Thomas Roos <thomas@roosesweb.de>
 +---
-+ pyproject.toml           |  2 +-
-+ pyzipper/zipfile_aes.py  | 18 ++++++++++--------
-+ requirements_dev.txt     |  4 ++--
-+ test/test_zipfile_aes.py |  6 +++---
-+ 4 files changed, 16 insertions(+), 14 deletions(-)
++ test/test_issue19.py | 77 +++++++++++++++++++++++++++++++++++---------
++ 1 file changed, 61 insertions(+), 16 deletions(-)
 +
-+diff --git a/pyproject.toml b/pyproject.toml
-+index d26a591..44be4e1 100644
-+--- a/pyproject.toml
-++++ b/pyproject.toml
-+@@ -7,7 +7,7 @@ name = "pyzipper"
-+ dynamic = ["version"]
-+ requires-python = ">= 3.4"
-+ dependencies = [
-+-    'pycryptodomex',
-++    'pycryptodome',
-+ ]
-+ authors = [
-+   {name = "Daniel Hillier", email = "daniel.hillier@gmail.com"},
-+diff --git a/pyzipper/zipfile_aes.py b/pyzipper/zipfile_aes.py
-+index 138146d..fa45344 100644
-+--- a/pyzipper/zipfile_aes.py
-++++ b/pyzipper/zipfile_aes.py
-+@@ -1,11 +1,11 @@
-+ import struct
++diff --git a/test/test_issue19.py b/test/test_issue19.py
++index 77a6588..5c38956 100644
++--- a/test/test_issue19.py
+++++ b/test/test_issue19.py
++@@ -2,28 +2,73 @@
 + 
-+-from Cryptodome.Protocol.KDF import PBKDF2
-+-from Cryptodome.Cipher import AES
-+-from Cryptodome.Hash import HMAC
-+-from Cryptodome.Hash.SHA1 import SHA1Hash
-+-from Cryptodome.Util import Counter
-+-from Cryptodome import Random
-++from Crypto.Protocol.KDF import PBKDF2
-++from Crypto.Cipher import AES
-++from Crypto.Hash import HMAC, SHA1
-++from Crypto.Hash.SHA1 import SHA1Hash
-++from Crypto.Util import Counter
-++from Crypto import Random
-+ 
-+ from .zipfile import (
-+     ZIP_BZIP2,
-+@@ -54,7 +54,8 @@ class AESZipDecrypter(BaseZipDecrypter):
-+         pwd_verify_length = 2
-+         pwd_verify = encryption_header[salt_length:]
-+         dkLen = 2*key_length + pwd_verify_length
-+-        keymaterial = PBKDF2(pwd, salt, count=1000, dkLen=dkLen)
-++        keymaterial = PBKDF2(pwd, salt, count=1000, dkLen=dkLen,
-++                             hmac_hash_module=SHA1)
-+ 
-+         encpwdverify = keymaterial[2*key_length:]
-+         if encpwdverify != pwd_verify:
-+@@ -198,7 +199,8 @@ class AESZipEncrypter(BaseZipEncrypter):
-+         self.salt = Random.new().read(self.salt_length)
-+         pwd_verify_length = 2
-+         dkLen = 2 * key_length + pwd_verify_length
-+-        keymaterial = PBKDF2(pwd, self.salt, count=1000, dkLen=dkLen)
-++        keymaterial = PBKDF2(pwd, self.salt, count=1000, dkLen=dkLen,
-++                             hmac_hash_module=SHA1)
-+ 
-+         self.encpwdverify = keymaterial[2*key_length:]
-+ 
-+diff --git a/requirements_dev.txt b/requirements_dev.txt
-+index 72c7aff..3725355 100644
-+--- a/requirements_dev.txt
-++++ b/requirements_dev.txt
-+@@ -1,5 +1,5 @@
-+-# fixed version of pycryptodomex so pyup bot can send PR's on updates
-+-pycryptodomex==3.23.0
-++# fixed version of pycryptodome so pyup bot can send PR's on updates
-++pycryptodome==4.7.0
-+ 
-+ # testing dependencies
-+ flake8==7.3.0
-+diff --git a/test/test_zipfile_aes.py b/test/test_zipfile_aes.py
-+index 3af7bdb..790c18d 100644
-+--- a/test/test_zipfile_aes.py
-++++ b/test/test_zipfile_aes.py
-+@@ -18,11 +18,11 @@ FIXEDTEST_SIZE = 1000
-+ 
-+ 
-+ try:
-+-    import Cryptodome
-++    import Crypto
-+ except ImportError:
-+-    Cryptodome = None
-++    Crypto = None
-+ 
-+-requires_pycrypto = unittest.skipUnless(Cryptodome, 'requires pycryptodomex')
-++requires_pycrypto = unittest.skipUnless(Crypto, 'requires pycryptodome')
-+ 
-+ 
-+ @requires_pycrypto
-diff --git a/meta-python/recipes-devtools/python/python3-pyzipper/0002-pyproject.toml-only-package-pyzipper.patch b/meta-python/recipes-devtools/python/python3-pyzipper/0002-pyproject.toml-only-package-pyzipper.patch
-new file mode 100644
-index 0000000000..bac5314f35
---- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-pyzipper/0002-pyproject.toml-only-package-pyzipper.patch
-@@ -0,0 +1,28 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Thomas Roos <thomas@roosesweb.de>
-+Date: Wed, 23 Dec 2026 02:38:33 +0100
-+Subject: [PATCH] pyproject.toml: only package pyzipper
-+
-+Without an explicit list, setuptools refuses to build when the source tree
-+has another directory that looks like a package, for example the patches
-+directory of quilt.
-+
-+Upstream-Status: Submitted [https://github.com/danifus/pyzipper/pull/48]
-+Signed-off-by: Thomas Roos <thomas@roosesweb.de>
-+---
-+ pyproject.toml | 3 +++
-+ 1 file changed, 3 insertions(+)
-+
-+diff --git a/pyproject.toml b/pyproject.toml
-+index 44be4e1..e548e14 100644
-+--- a/pyproject.toml
-++++ b/pyproject.toml
-+@@ -43,5 +43,8 @@ classifiers = [
-+ [project.urls]
-+ Homepage = "https://github.com/danifus/pyzipper"
-+ 
-++[tool.setuptools]
-++packages = ["pyzipper"]
++ import subprocess
++ import sys
+++import threading
 ++
-+ [tool.setuptools.dynamic]
-+ version = {attr = "pyzipper.__version__.__version__"}
-diff --git a/meta-python/recipes-devtools/python/python3-pyzipper/run-ptest b/meta-python/recipes-devtools/python/python3-pyzipper/run-ptest
-new file mode 100755
-index 0000000000..02c1782c21
---- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-pyzipper/run-ptest
-@@ -0,0 +1,4 @@
-+#!/bin/sh
-+# test_support.py tests a copy of the CPython test helpers, not pyzipper, and
-+# test_zipfile64.py needs several GB of disk space.
-+pytest --automake test/test_zipfile.py test/test_zipfile2.py test/test_zipfile_aes.py
-diff --git a/meta-python/recipes-devtools/python/python3-pyzipper_0.4.0.bb b/meta-python/recipes-devtools/python/python3-pyzipper_0.4.0.bb
+++import meteorjson
+++
+++
+++def _run_regression():
+++    # meteorjson is imported up front on the main thread with the full
+++    # stack; each worker thread below exercises only the parser recursion
+++    # from trailofbits/meteorjson#19. Capping the whole interpreter with
+++    # `ulimit -s 96` is no longer viable: CPython 3.14.11/3.15.3 reserve a
+++    # 64 KiB margin below the stack pointer for the import lock
+++    # (gh-159652), so the interpreter itself no longer fits (boo#1295761).
+++    # Some platforms refuse a 64 KiB thread stack outright (ppc64le and
+++    # aarch64 glibc need at least 128 KiB): use the smallest size
+++    # threading accepts.
+++    for candidate in (64 * 1024, 128 * 1024, 256 * 1024):
+++        try:
+++            threading.stack_size(candidate)
+++        except (ValueError, RuntimeError):
+++            continue
+++        break
+++    else:
+++        raise AssertionError(f"threading accepts no stack size up to {candidate}")
+++    try:
+++        for opening, closing in ((b"[", b"]"), (b'{"a":', b"}")):
+++            payload = opening * 1024 + b"0" + closing * 1024
+++            outcome: dict[str, object] = {}
+++
+++            def target(data, result):
+++                try:
+++                    value = meteorjson.loads(data)
+++                    for _ in range(1024):
+++                        value = value[0] if isinstance(value, list) else value["a"]
+++                    result["value"] = value
+++                except BaseException as exc:
+++                    result["error"] = exc
+++
+++            thread = threading.Thread(
+++                target=target, kwargs={"data": payload, "result": outcome}
+++            )
+++            thread.start()
+++            thread.join()
+++            assert "error" not in outcome, outcome.get("error")
+++            assert outcome.get("value") == 0
+++    finally:
+++        threading.stack_size(0)
++ 
++ 
++ def test_deep_loads_with_small_stack():
++     if sys.platform != "linux":
++         return
++ 
++-    for opening, closing in ((b"[", b"]"), (b'{"a":', b"}")):
++-        payload = opening * 1024 + b"0" + closing * 1024
++-        code = (
++-            "import meteorjson\n"
++-            f"value = meteorjson.loads({payload!r})\n"
++-            "for _ in range(1024):\n"
++-            "    value = value[0] if isinstance(value, list) else value['a']\n"
++-            "assert value == 0\n"
++-        )
++-        result = subprocess.run(
++-            ["sh", "-c", 'ulimit -s 96; exec "$1" -c "$2"', "sh", sys.executable, code],
++-            check=False,
++-            capture_output=True,
++-        )
++-        assert result.returncode == 0, (result.returncode, result.stderr)
+++    # A regression here is a native crash: the C parser overflowing its
+++    # stack segfaults instead of raising. Run the real check in a
+++    # subprocess so it fails this test instead of killing the whole
+++    # suite (as the ulimit variant did).
+++    result = subprocess.run(
+++        [sys.executable, __file__, "--child"],
+++        check=False,
+++        capture_output=True,
+++        text=True,
+++    )
+++    assert result.returncode == 0, result.stdout + result.stderr
++ 
++ 
++ if __name__ == "__main__":
++-    test_deep_loads_with_small_stack()
+++    if len(sys.argv) > 1 and sys.argv[1] == "--child":
+++        _run_regression()
+++    else:
+++        test_deep_loads_with_small_stack()
+diff --git a/meta-python/recipes-devtools/python/python3-meteorjson_3.13.0.bb b/meta-python/recipes-devtools/python/python3-meteorjson_3.13.0.bb
 new file mode 100644
-index 0000000000..b3c43cd613
+index 0000000000..d2f93b8a81
 --- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-pyzipper_0.4.0.bb
-@@ -0,0 +1,29 @@
-+SUMMARY = "Replacement for zipfile that reads and writes AES encrypted zip files"
-+DESCRIPTION = "pyzipper is a fork of the zipfile module that can also read and write zip files with WinZip AES encryption."
-+HOMEPAGE = "https://github.com/danifus/pyzipper"
-+LICENSE = "MIT AND Python-2.0.1"
-+LIC_FILES_CHKSUM = "\
-+    file://LICENSE;md5=071d2ac98270ded0aaee727c1d18f679 \
-+    file://LICENSE.python;md5=c30da0578af74ac67958624d4efc9ad3 \
++++ b/meta-python/recipes-devtools/python/python3-meteorjson_3.13.0.bb
+@@ -0,0 +1,58 @@
++SUMMARY = "Fast JSON library for Python, a patched fork of orjson"
++DESCRIPTION = "meteorjson is a fork of orjson by Trail of Bits with fixes \
++for orjson vulnerabilities that have no fixed orjson release. It has the \
++orjson API under the meteorjson module name; python3-meteorjson-orjson \
++makes 'import orjson' use it."
++HOMEPAGE = "https://github.com/trailofbits/meteorjson"
++LICENSE = "MPL-2.0 AND (Apache-2.0 OR MIT)"
++LIC_FILES_CHKSUM = " \
++    file://LICENSE-APACHE;md5=1836efb2eb779966696f473ee8540542 \
++    file://LICENSE-MIT;md5=b377b220f43d747efdec40d69fcaa69d \
++    file://LICENSE-MPL-2.0;md5=48a3fe23ed1353e0995dadfda05ffdb6 \
 +"
 +
-+# The PyPI sdist lacks the tests.
-+SRC_URI = "\
-+    git://github.com/danifus/pyzipper.git;protocol=https;branch=master;tag=v${PV} \
-+    file://0001-Use-pycryptodome-instead-of-pycryptodomex.patch \
-+    file://0002-pyproject.toml-only-package-pyzipper.patch \
-+    file://run-ptest \
++SRCREV = "bdfa9aea7d3fc5b83f776465f6f19f447631c641"
++PYPI_SRC_URI = "git://github.com/trailofbits/meteorjson;protocol=https;branch=main;tag=v${PV};destsuffix=meteorjson-${PV}"
++
++CVE_PRODUCT = "meteorjson"
++
++require ${BPN}-crates.inc
++
++inherit pypi python_maturin cargo-update-recipe-crates ptest-python-pytest
++
++SRC_URI += "\
++    file://0001-Guard-avx512-module-with-x86-target-cfg.patch \
++    file://0002-Guard-x86-feature-detection-macro-in-pystrref-object.patch \
++    file://0003-test-run-deep-loads-in-a-64-KiB-worker-thread-after-.patch \
 +"
-+SRCREV = "a814388f5a8a7b172ee2e2ca668fc33c7516e6bc"
++DEPENDS += "python3-maturin-native"
 +
-+inherit python_setuptools_build_meta ptest-python-pytest
++do_compile:prepend() {
++    sed -i "/panic = \"abort\"/d" ${S}/Cargo.toml
++}
 +
-+PTEST_PYTEST_DIR = "test"
++do_install_ptest:append() {
++    install -d ${D}${PTEST_PATH}/data
++    cp -R --no-dereference --preserve=mode,links ${S}/data/* ${D}${PTEST_PATH}/data/
++    install -d ${D}${PTEST_PATH}/test
++    cp -R --no-dereference --preserve=mode,links ${S}/test/* ${D}${PTEST_PATH}/test/
++    # Same exclusions as python3-orjson: test_dict_empty needs ~900MB of
++    # RAM and test_fake.py loads Faker with 9 locales, too much for the
++    # qemu ptest target.
++    sed -i \
++        -e "/--automake/ s/$/ --ignore=test\/test_fake.py -k 'not test_dict_empty'/" \
++        ${D}${PTEST_PATH}/run-ptest
++}
 +
-+RDEPENDS:${PN} += "\
-+    python3-compression \
-+    python3-pycryptodome \
-+    python3-shell \
-+    python3-threading \
++RDEPENDS:${PN}-ptest += "\
++    python3-dateutil \
++    python3-dateutil-zoneinfo \
++    python3-faker \
++    python3-numpy \
++    python3-pendulum \
++    python3-psutil \
++    python3-pytz \
++    python3-tzdata \
 +"
-+RDEPENDS:${PN}-ptest += "python3-modules"
++
++BBCLASSEXTEND = "native nativesdk"
 
 -- 
 2.56.1
