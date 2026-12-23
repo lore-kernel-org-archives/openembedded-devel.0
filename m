@@ -1,69 +1,69 @@
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.2404.1797991267592675287
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2406.1797991268625871349
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 22 Dec 2026 18:01:07 -0800
+ Tue, 22 Dec 2026 18:01:08 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=jHwJWXFT;
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=S9Njzr3W;
  spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+thomas.roosesweb.de@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id ECE2061895;
-	Wed, 23 Dec 2026 02:01:06 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EC96161108;
+	Wed, 23 Dec 2026 02:01:07 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797991266;
-	b=AfjqMz5MYlUkFNMb0jxdjVHpk6MzSClPi3ePF/e3ClndVr6OwkiP4+HdjvR2lO1iEQvu
-	 jiv9XfYg0MXl+L8p2ZEozQ9hUwuo0ytETmTh9++ReNREpTZCJHBnkW42sx76jypA8rH59
-	 HCDJEGip61tcqINbjT2XW9QUbItrnH0j3tc8Qf3bz3k4WEWWoaObh6NXX0fm/kxC2UCLO
-	 /Ji6LlxMaWMSyy2tdWKHPd8b6YdYVAVKuiR07k2nYGPJWvfgH1na0b4p2ox/ofyeLF4TU
-	 RVtj1Gujc6759jPb2ZJpZze9LexF+yTlFc40kPtiYX7cUOGIGjuEjaUU8xqFynQJOUA==
+	t=1797991267;
+	b=R4KUhJKpWt3pVrotltVSuEng6tX+dwtA4w8xNDKAo2agCg7noPTHFrnMPF6xR5a2M4EV
+	 X7SYr9g45dAOSf2NLQ6akaDxyMf/P91hIMTarbkPZZILCjZ1dUDG5W4bn1GzhktZpPoCT
+	 Sbme/nQ2RzEY0ZoM8YILlJNwdt4Mclu/4Ja1xfUngVJupIJ4poC6jUXF2K3eI3IjKAlny
+	 gNTA0PsxA/no6an5R5vqDBzyupn15dErWm0WMJFDBevLxX5cr5jMW08MZ/IG/fIVZ2ro1
+	 M/Vnshw2hQ1KXr+bW9mkGYobg5NsApSmr2PCzRHtesvUg2mR27PQqAF/cR0oZhAl5zQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797991266;
+	c=relaxed/relaxed; t=1797991267;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3j3xp1R3dCG7rm9yqpwA26r2raO1bHokDff85rNx3Bg=;
-	b=yQ9mJ89bZjFZGRgGTUYPdjxDxidFu3Qk3JUzVjM5q0DugB4fo6Caqlmryq+De3Bb0w1o
-	 f60vF8+/3/KzW9tKh3BQ1+L9RDjYj1oFmhGhXU9jdM70knrkIbKPD0ZXOlAoP7J0OC8P8
-	 tsOzadeM8VsovFgsoypy3H9Rvxfm331Y3WvEmRubJEgnD5E2SmO7JixBkwefinE/GJ2oO
-	 cMl0XnY5uoJT6x6UGXcKhZEFUXEOoQ6sXcV5QyvHY1ig8jp/lsNEZFGRF5o3NKxcI8RSB
-	 +qq7euO78jIFeUraFHJpY/5z54/W9463SNPnBiu4fJG/2Dl3Ik6+dI4+0Ke4+Ht1npg==
+	bh=6S9x4zaul0i9le+WVwECu/6/m2ZthyqtN+g4vLl3b+M=;
+	b=BX2tUKKlQLViQb0/Zoir1J5yRN4klVXbHEp/w2+YpkEpd5FqCDEKKgn67s6Dbjw0IbH1
+	 PbStltryXrLD0onahPoU/xiuodVA70YYIfmoCZGorzS7jyxuZ0k+xN/Rps9+//8S/wDQO
+	 RZCQONZJsd/ODpQBHfiuDFX+eYbLUHhm++z5cKeAZo3GpvmQkUedD/Tn+2OGfJZjcIpq7
+	 GNFukj1HoTQtcJyqRttws0mkCrNpEmJC4lrgyPtP62BESAIvCfUilkCL9lJB4kY3vyFDq
+	 TeCOTp86utfNsAcnQges/QirNxuG2ikqNkyo02kHw9w30nsrdi15a5dpFFp9X4wMnpg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D8A871F000D9;
-	Wed, 23 Dec 2026 02:01:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B33051F000DD;
+	Wed, 23 Dec 2026 02:01:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797991266;
-	bh=3j3xp1R3dCG7rm9yqpwA26r2raO1bHokDff85rNx3Bg=;
+	s=k20260515; t=1797991267;
+	bh=6S9x4zaul0i9le+WVwECu/6/m2ZthyqtN+g4vLl3b+M=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jHwJWXFTFW4uJhUSxvY09oUyn9OdmPoTIv7w4AqpuWpKYVuaP13bqTm3txWhPOb5G
-	 19sQ5bRGvxylQ/IoohcgTF2KmM7s3T+vZ78/nsLYh0RhoJkORj2LF9uYxOLN3StZ+U
-	 pq3g54zZ+8XEU5U+FlI66wljCt+QJ2GWVwMWjWR49S4fDs3mkaFuGl0bBxX6CfQ2UN
-	 nEWPkfoLbxVGvCQgVNV0Qg3Z2r74Kk2XrBg1t40MzgagLVUjr964lZsq2DbnwAkVpX
-	 QfA29d4qUgTqiYaWovLlVWqNpOvZAYVM4clT3XB0nn/OU9jOVlJbsFCLy+geU/sdgG
-	 hG12c5pEQdi5Q==
+	b=S9Njzr3WlRiih4RX20fgPYulrFD9z7Ye2oiv0M9QdtOPPbFjX5YFaG8AZL4ooBuGl
+	 Hpm2wwuqL+8sqlVugHKyKAK0AxhluBVZIA3FiqDeI40Mljr5Lihw7l5oQ4n94IN6fX
+	 0qi4LTxM1EhT9hCRkWHh+6gykPb+dEws9fweskRqcrpnplZ7/tWgvouiTyxNkMsAcF
+	 8t5pBFzLbqzAM446DI5Vl/ZWjtZW+PL/+XqUU2wE1ombr1wOHuc2klnysAWyt0Y1m/
+	 /SqSTXU8VFb5U0HRjXCS+8Zm7ZMpnteBk8prcjwe5+RvPKGN4mQ5VL3C+/QgnIIqxG
+	 nKHondrO+yPTg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6BA3256CF0;
-	Wed, 23 Dec 2026 02:01:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4193756CDE;
+	Wed, 23 Dec 2026 02:01:04 +0000 (UTC)
 From: "Thomas Roos via B4 Relay" <thomas@roosesweb.de>
-Date: Wed, 23 Dec 2026 03:01:11 +0100
-Subject: [meta-python][PATCH v2 09/11] python3-striprtf: add recipe
+Date: Wed, 23 Dec 2026 03:01:06 +0100
+Subject: [meta-python][PATCH v2 04/11] python3-sqlalchemy: upgrade 2.0.54 -> 2.1.10
 MIME-Version: 1.0
-Message-Id: <20261223-to-meta-python-v2-9-e9ce0caf087a@roosesweb.de>
+Message-Id: <20261223-to-meta-python-v2-4-e9ce0caf087a@roosesweb.de>
 References: <20261223-to-meta-python-v2-0-e9ce0caf087a@roosesweb.de>
 In-Reply-To: <20261223-to-meta-python-v2-0-e9ce0caf087a@roosesweb.de>
 To: openembedded-devel@lists.openembedded.org
 Cc: Thomas Roos <thomas@roosesweb.de>, Khem Raj <raj.khem@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797991262; l=1728;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797991262; l=3227;
  i=thomas@roosesweb.de; s=20261222; h=from:subject:message-id;
- bh=6Uz+g+DnatgZKsbOT7DC7apktpkunWsLMsK182K/wrI=;
- b=fzBzI9/KT357CX/0g4UOpPs24R8MqnSHJxv/1jyS18GJdFv78Z4EAjFcLbpDb56lpqG9KEjNI
- cpP4TZ9LQOeAAO6E2R+3CbK3GeEiS03/NCT5LaJmP+vniQi7pUr8JIF
+ bh=8ZuoHhKKOFIGfjPsPmwmx+NXBlfFQAFJjWbCeqVApmc=;
+ b=zvy5SuCWn0EL47LNJKsplfO+DTZgk+G80noN3Dn2R0XBKqw0n87u5BKCQZ1w/ZDMzuZrUx+Xx
+ j/pCDtEp4OPAcaQhhi45jmedLDBtGx/mTjenDBlBX06784BuxZq+sq/
 X-Developer-Key: i=thomas@roosesweb.de; a=ed25519;
  pk=GZwKL/Qvq2KBmk/P/CZ47Z5bSM9Exb7p633PoRhVb8E=
 X-Endpoint-Received: by B4 Relay for thomas@roosesweb.de/20261222 with
@@ -74,50 +74,82 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 08:42:06 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134963
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134965
 
 From: Thomas Roos <thomas@roosesweb.de>
 
-Converts RTF to plain text, used by xknxproject.
+Add a patch to build with Cython 3.2, openembedded-core does not have 3.3 yet.
 
 AI-Generated: Claude Code
 Signed-off-by: Thomas Roos <thomas@roosesweb.de>
 ---
- meta-python/conf/include/ptest-packagelists-meta-python.inc |  1 +
- .../recipes-devtools/python/python3-striprtf_0.0.29.bb      | 13 +++++++++++++
- 2 files changed, 14 insertions(+)
+ .../0001-pyproject.toml-accept-Cython-3.2.patch    | 34 ++++++++++++++++++++++
+ ...hemy_2.0.54.bb => python3-sqlalchemy_2.1.10.bb} |  6 +++-
+ 2 files changed, 39 insertions(+), 1 deletion(-)
 
-diff --git a/meta-python/conf/include/ptest-packagelists-meta-python.inc b/meta-python/conf/include/ptest-packagelists-meta-python.inc
-index cace1f8329..213b16d686 100644
---- a/meta-python/conf/include/ptest-packagelists-meta-python.inc
-+++ b/meta-python/conf/include/ptest-packagelists-meta-python.inc
-@@ -114,6 +114,7 @@ PTESTS_FAST_META_PYTHON = "\
-     python3-soupsieve \
-     python3-sqlparse \
-     python3-starlette \
-+    python3-striprtf \
-     python3-tblib \
-     python3-tenacity \
-     python3-time-machine \
-diff --git a/meta-python/recipes-devtools/python/python3-striprtf_0.0.29.bb b/meta-python/recipes-devtools/python/python3-striprtf_0.0.29.bb
+diff --git a/meta-python/recipes-devtools/python/python3-sqlalchemy/0001-pyproject.toml-accept-Cython-3.2.patch b/meta-python/recipes-devtools/python/python3-sqlalchemy/0001-pyproject.toml-accept-Cython-3.2.patch
 new file mode 100644
-index 0000000000..04c6158443
+index 0000000000..12059c192f
 --- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-striprtf_0.0.29.bb
-@@ -0,0 +1,13 @@
-+SUMMARY = "Simple library to convert RTF to text"
-+DESCRIPTION = "striprtf converts Rich Text Format (RTF) files to plain text."
-+HOMEPAGE = "https://github.com/joshy/striprtf"
-+LICENSE = "BSD-3-Clause"
-+LIC_FILES_CHKSUM = "file://LICENSE;md5=7f34550ca55dff99b9d50c5b28f4c266"
++++ b/meta-python/recipes-devtools/python/python3-sqlalchemy/0001-pyproject.toml-accept-Cython-3.2.patch
+@@ -0,0 +1,34 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Thomas Roos <thomas@roosesweb.de>
++Date: Sun, 20 Dec 2026 14:31:32 +0100
++Subject: [PATCH] pyproject.toml: accept Cython 3.2
 +
-+# The PyPI sdist lacks the tests.
-+SRC_URI = "git://github.com/joshy/striprtf.git;protocol=https;branch=master;tag=v${PV}"
-+SRCREV = "6365066867a5d94dff6d2d534e01138d34550d45"
++oe-core still ships Cython 3.2.9; the 3.3 upgrade is held back by a
++reproducibility bug (https://github.com/cython/cython/issues/8136).
 +
-+inherit python_hatchling ptest-python-pytest
++SQLAlchemy 2.1 builds with Cython 3.2.9: built with 3.2.9 and with
++3.3.2, the C extensions load and test/base, test/sql, test/engine and
++test/orm/test_query.py give the same result (11389 passed; one failure
++in both, from running the tests against the installed package).
 +
-+DEPENDS += "python3-hatch-vcs-native"
++Drop once oe-core has Cython >= 3.3.
++
++Upstream-Status: Inappropriate [oe-core specific]
++Signed-off-by: Thomas Roos <thomas@roosesweb.de>
++---
++ pyproject.toml | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/pyproject.toml b/pyproject.toml
++index a1bf2e8..a7e3b47 100644
++--- a/pyproject.toml
+++++ b/pyproject.toml
++@@ -2,7 +2,7 @@
++ build-backend = "setuptools.build_meta"
++ requires = [
++     "setuptools>=77.0.3",
++-    "cython>=3.3; platform_python_implementation == 'CPython'", # Skip cython when using pypy
+++    "cython>=3.2; platform_python_implementation == 'CPython'", # Skip cython when using pypy
++ ]
++ 
++ 
+diff --git a/meta-python/recipes-devtools/python/python3-sqlalchemy_2.0.54.bb b/meta-python/recipes-devtools/python/python3-sqlalchemy_2.1.10.bb
+similarity index 72%
+rename from meta-python/recipes-devtools/python/python3-sqlalchemy_2.0.54.bb
+rename to meta-python/recipes-devtools/python/python3-sqlalchemy_2.1.10.bb
+index ce9553f02c..31661e6e82 100644
+--- a/meta-python/recipes-devtools/python/python3-sqlalchemy_2.0.54.bb
++++ b/meta-python/recipes-devtools/python/python3-sqlalchemy_2.1.10.bb
+@@ -4,10 +4,14 @@ HOMEPAGE = "https://www.sqlalchemy.org/"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=53a9111717b305b0fae0d704a24925c3"
+ 
+-SRC_URI[sha256sum] = "baa8521e8ee9f24e75dfc7aaabc08020e551ef0d48d7c3e3536f5cddf277586b"
++SRC_URI += "file://0001-pyproject.toml-accept-Cython-3.2.patch"
++SRC_URI[sha256sum] = "fea5643722303be9cd9a9bb18924fb451046522d3a83d9b1dea118411575b182"
+ 
+ inherit pypi python_setuptools_build_meta cython
+ 
++# Fail instead of silently building the pure Python fallback
++export REQUIRE_SQLALCHEMY_CEXT = "1"
++
+ RDEPENDS:${PN} += " \
+     python3-asyncio \
+     python3-compression \
 
 -- 
 2.56.1
