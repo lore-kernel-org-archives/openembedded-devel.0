@@ -1,71 +1,69 @@
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.2326.1797991266139399421
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.2402.1797991266171075600
  for <openembedded-devel@lists.openembedded.org>;
  Tue, 22 Dec 2026 18:01:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@kernel.org header.s=k20260515 header.b=c3MyNHf7;
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=ZKImlBwP;
  spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+thomas.roosesweb.de@kernel.org)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E976261543;
-	Wed, 23 Dec 2026 02:01:04 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 730D361874;
+	Wed, 23 Dec 2026 02:01:05 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797991264;
-	b=bQEeHFobO+nB/0gDrepH3J1kXvnWf3wdkE1dV4CjuZ1d7Q0BXPJXD1TksNn2ZOP58ya4
-	 Lvap0uOws08i0PJK0WGP4fWt6w4RMi+cVW9qJ6n1MZnyYoOR5slA1Zje5owNWfAiIAlRa
-	 NryE8JW3s5wA+SQ5AjHj6dTW1Gbcnzs0jdXFUI/CA/f5YaF6QG5OEboECT7n2qpXht6Lh
-	 MHCFrCOFRqor4byCbIFDfo5j+/17gdyyjOMIYCSP2FoKj6hsQW0QYJl+x9u6qVJaM1gdd
-	 LXPJZG0ptMYTZEAcOCSrAtbS4Jf4UC1HGIAEf75+zCuXYLYLGocG7UdfUgde/1e71EA==
+	t=1797991265;
+	b=fSwIw7s89pTEZGKzZCgzvVMBu6kPueX/MX3CSgKRg5B2cqp12n4aA8OyFGu419S/EC2z
+	 IOP7mEma3Dm+itFk6GEAuBy02KEnFycIssMDVJzjjDi6e8FOOVgiZ54rIxN4WkvBFCbrP
+	 F5/uGY19z98gWZyOU0SkDfZRCEbds76sjiT5OO5G84D6kr9K489r/Cy2b3oj8+1jl2zzv
+	 B1QfHT48qYLoWsURyJkkhQmBWbFK/snnaguoNnfcjl2GajqGrNLCc9vHwLxJxvQY905ue
+	 FeOgzL9G+5YiS4dx9+1ofSvIFBzBr0N+bl8MLs7/unYqgyM0ldwjKwHhMjauPTQuOiA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797991264;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Gr75SYCkPNOd6PlCGpTiHCxBLPzLlKVb1VR+GfEWKgM=;
-	b=vVdR5cXO+uXeUJCZzHGLOsAkwX6l6u5NwRqeNKNCWdtyD0KW9qYk53njMUBuuk6YH+lq
-	 naMxox/ubhnzCHEzlHO5qBRDPcnbW586y46CiC+/3PRPn8IBve82UMhKwkkTYVyTjnemX
-	 L6iBeAOtbpV6Q2Obz9SJelEDhVq0rOQXEcmZ2jmmc+J3SPY8I/k/XYRT74VB2TWRVNdeN
-	 KurlbFIluWbzpYvvjGDabu04DVgkBoLh+GbTU6SP9DcoURt7NSq6Mx3omPgT2IloT6HU+
-	 DR/qej0SiJ6mnY5y/6CFOvgPgV5PSroJ2wE3N+vqzB9mSkl3i3kZaJ6rP9SSX9plE0w==
+	c=relaxed/relaxed; t=1797991265;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EZbsDDtXIGgyGbQrtXzXVXitF/xEDiSxuZJMoDZ7aqo=;
+	b=2gplYVGxNADA6t1Qd1yWOzQ01v5EZU/VWwHOFzaMHW2OgNCl44SkkB5eMPFf2y9ZU8Bn
+	 yKKynmJa2GmuyLAXN/HMSOfKkGD/XI7Rp/pAEyxgIrY6O5LDjp31vcNYJehQ/dvpfncf4
+	 IIx5RVNHS/hrhekDyaDc1SZZAGkgbOy8mTt+4TKhTKmCBKCqE+iJd9rILcUAnOY2zhDOm
+	 +NI9FHeh9UG8vd+M/xQg4+t85Ds62apHUm1705b5mtDUBuYaBMjQKO+GJ5F84wv7KeSm5
+	 YVrNCgdoVpEBVLvMad0+uqsYvOxS0BSep0bIvAq1SVp3+RdLJNaJ2eAWpq3eoLGKUpQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EE1EF1F000D9;
-	Wed, 23 Dec 2026 02:01:03 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7BEFE1F000DC;
+	Wed, 23 Dec 2026 02:01:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797991264;
-	bh=Gr75SYCkPNOd6PlCGpTiHCxBLPzLlKVb1VR+GfEWKgM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=c3MyNHf7NmBvgmIqn+GnVhPF5koSEaGVNP2AW0NyzPXwCkR4GEYKLcGgkrG4gg0AL
-	 xeR90HBG82Pzy04lQb25lOSHhCEOcSaeWFD6feId8VgBbB+DzHx5VXJx5qP0qWacA7
-	 HT6niJBtmgrh7zQQBwY6x8ogqRrxFpfqOT+uXBN9QOJK2q5/hC1AvP6IGkN+j0A3Mt
-	 vGYMRtmoJo8U+bVOwT/Ttb3TFKOSovtTU3/E8AzJ8Ax5bHzJqVmBvtb/8bw5tDQbPI
-	 dYWXN6CQDxU8bBnFxdzI1AduOVIkv3C+s6MlQx/WtwSfXDPq6hjSMliHJ4HiN9ol42
-	 wGa3Nigi93F0Q==
+	s=k20260515; t=1797991265;
+	bh=EZbsDDtXIGgyGbQrtXzXVXitF/xEDiSxuZJMoDZ7aqo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZKImlBwP5P1aRj1xWos8KhK4Z1nTfxEBLcIyO/fWCrtC+yUbrD7hvywfFBdMqigez
+	 F8rTiC2vqN3EBrh+oKT3z84O4tKotrSspQb758jL6kWf8M55h2oyh5vwdOnCivj0vg
+	 53wjSWpF88C0/JrbLrRtqODkrSy4a85LXGR/vY59AjL8KzNWZSixR9kNWlVfnjIFqf
+	 PDN9SopxZ02xDtQp0gJMwDkjKygjEjzhFYP9ls3Bg25IF+LyYm3zZFddLIEIWzF7SH
+	 IWWpF2+tYpxtStcVBcH8hssXZ5ShN73uvIYx8aJf4RfjWpRBY9aGHEcpsjt8qzQ1ma
+	 dNQ40XvacLmoQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4CEE556CD2;
-	Wed, 23 Dec 2026 02:01:03 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0A39156CDA;
+	Wed, 23 Dec 2026 02:01:04 +0000 (UTC)
 From: "Thomas Roos via B4 Relay" <thomas@roosesweb.de>
-Subject: [meta-python][PATCH v2 00/11] Recipes for Home Assistant 2026.12
-Date: Wed, 23 Dec 2026 03:01:02 +0100
-Message-Id: <20261223-to-meta-python-v2-0-e9ce0caf087a@roosesweb.de>
+Date: Wed, 23 Dec 2026 03:01:05 +0100
+Subject: [meta-python][PATCH v2 03/11] python3-meteorjson-orjson: add recipe
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/03MQQrCMBBG4auEf90BndoEcpXSRRtHO4JJSVJRS
- u8u6sblW7xvQ5GsUuDNhiwPLZoivOHGIMxjvArpGd6AD2yPzEw10V3qSMurzilS51q27Dpnwwm
- NwZLlos8v2A+/Lut0k1A/Sv+3Dtj3N5+IzYd/AAAA
-X-Change-ID: 20261222-to-meta-python-5732627576c4
+Message-Id: <20261223-to-meta-python-v2-3-e9ce0caf087a@roosesweb.de>
+References: <20261223-to-meta-python-v2-0-e9ce0caf087a@roosesweb.de>
+In-Reply-To: <20261223-to-meta-python-v2-0-e9ce0caf087a@roosesweb.de>
 To: openembedded-devel@lists.openembedded.org
 Cc: Thomas Roos <thomas@roosesweb.de>, Khem Raj <raj.khem@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797991262; l=3845;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797991262; l=2785;
  i=thomas@roosesweb.de; s=20261222; h=from:subject:message-id;
- bh=xv9E57h1QtWXCUUSC/VgimCKM4d4pgus9eJ2YC3r6os=;
- b=PIVwuzvZyp2QmWyr72VbVjUG/oGf894N3XCkswycbFWyszWLMgyn3rgo7ImbuhV10IeYBcwkl
- tN9RONLCzZvAfJ4nQqcVpaA7AOGraVpJ4wFP9RWsIbutUJ+Swmk0LRV
+ bh=T9iKgwJiqLNKztpEuIlqmGf4FW4BeKZMA9yRVMmBdvk=;
+ b=DmyITJj0m+e9kKPM/tLbRDsiFG1J2tjqzzMigM9OSwR2zFw30qzBRUpHQ7fA4qzB3lE3KHU8X
+ dkaTvyQtkVHC0Qd8BrMPe/oP8+ACRNZkcuLlzNdaM5JCe1G4hU2O70J
 X-Developer-Key: i=thomas@roosesweb.de; a=ed25519;
  pk=GZwKL/Qvq2KBmk/P/CZ47Z5bSM9Exb7p633PoRhVb8E=
 X-Endpoint-Received: by B4 Relay for thomas@roosesweb.de/20261222 with
@@ -76,85 +74,80 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 08:42:04 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134954
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134955
 
-These recipes are needed for Home Assistant 2026.12.3 in meta-homeassistant
-(https://github.com/meta-homeassistant/meta-homeassistant/pull/217), but they
-are not specific to it.
+From: Thomas Roos <thomas@roosesweb.de>
 
-- tinycss2 imports webencodings, but did not depend on it.
-- pyzipper is a new dependency of xknxproject. It is patched to use pycryptodome,
-  so pycryptodomex is not needed any more.
-- meteorjson is a fork of orjson, which several packages switched to.
-  meteorjson-orjson provides the orjson module on top of it.
-- sqlalchemy 2.1 needs a small patch until openembedded-core has Cython 3.3.
-- pillow gets WebP support.
-- The other recipes are new dependencies.
+Provides the orjson module on top of meteorjson.
 
-Tested on qemux86-64: the ptests of pyzipper, dpkt, striprtf, asyncpg and
-meteorjson-orjson pass, and so do those of xknxproject, which uses pyzipper and
-striprtf. The ptests of Home Assistant, aiortsp, pyrate-limiter and meteorjson
-were run with v1 and not repeated; the last three recipes did not change.
-
+AI-Generated: Claude Code
 Signed-off-by: Thomas Roos <thomas@roosesweb.de>
 ---
-Changes in v2:
-- Drop python3-pycryptodomex, as asked by Khem. The other users of it that I know
-  are in other layers, and I have patches for them as well.
-- python3-pyzipper: use pycryptodome, update to 0.4.0, which fixes
-  CVE-2026-44722, and update the license.
-- python3-pyzipper, python3-dpkt, python3-striprtf, python3-asyncpg,
-  python3-meteorjson-orjson: add ptests.
-- python3-sqlalchemy: fix the format of the Upstream-Status in the patch.
-- Link to v1: https://lore.kernel.org/r/20261222-to-meta-python-v1-0-c8dba9241292@roosesweb.de
+ .../include/ptest-packagelists-meta-python.inc     |  1 +
+ .../python3-meteorjson-orjson/test_orjson.py       | 12 ++++++++++++
+ .../python/python3-meteorjson-orjson_0.1.0.bb      | 22 ++++++++++++++++++++++
+ 3 files changed, 35 insertions(+)
 
-To: openembedded-devel@lists.openembedded.org
-Cc: Khem Raj <raj.khem@gmail.com>
+diff --git a/meta-python/conf/include/ptest-packagelists-meta-python.inc b/meta-python/conf/include/ptest-packagelists-meta-python.inc
+index 3bca840e07..05f4e57cee 100644
+--- a/meta-python/conf/include/ptest-packagelists-meta-python.inc
++++ b/meta-python/conf/include/ptest-packagelists-meta-python.inc
+@@ -52,6 +52,7 @@ PTESTS_FAST_META_PYTHON = "\
+     python3-iso3166 \
+     python3-jdcal \
+     python3-jsmin \
++    python3-meteorjson-orjson \
+     python3-msgpack \
+     python3-multidict \
+     python3-netaddr \
+diff --git a/meta-python/recipes-devtools/python/python3-meteorjson-orjson/test_orjson.py b/meta-python/recipes-devtools/python/python3-meteorjson-orjson/test_orjson.py
+new file mode 100644
+index 0000000000..cb2ddbd1e4
+--- /dev/null
++++ b/meta-python/recipes-devtools/python/python3-meteorjson-orjson/test_orjson.py
+@@ -0,0 +1,12 @@
++import meteorjson
++import orjson
++
++
++def test_orjson_is_meteorjson():
++    assert orjson.dumps is meteorjson.dumps
++    assert orjson.loads is meteorjson.loads
++
++
++def test_roundtrip():
++    data = {"a": [1, 2.5, None, True], "b": "\u00e4"}
++    assert orjson.loads(orjson.dumps(data)) == data
+diff --git a/meta-python/recipes-devtools/python/python3-meteorjson-orjson_0.1.0.bb b/meta-python/recipes-devtools/python/python3-meteorjson-orjson_0.1.0.bb
+new file mode 100644
+index 0000000000..1068e6e8a3
+--- /dev/null
++++ b/meta-python/recipes-devtools/python/python3-meteorjson-orjson_0.1.0.bb
+@@ -0,0 +1,22 @@
++SUMMARY = "Makes 'import orjson' use meteorjson"
++DESCRIPTION = "Installs a startup (.pth) hook that redirects every import \
++of orjson to meteorjson, the patched fork of orjson, including the \
++imports inside other packages."
++HOMEPAGE = "https://pypi.org/project/meteorjson-orjson/"
++LICENSE = "MPL-2.0"
++LIC_FILES_CHKSUM = "file://_meteorjson_orjson/__init__.py;beginline=1;endline=1;md5=dac675beff0095248c84229fa957e7cd"
++
++SRC_URI += "file://test_orjson.py"
++SRC_URI[sha256sum] = "b43973a9496bf1c36de33bd3a065e1031f2fc6e3c6779024d774e8c3ba02a652"
++
++PYPI_PACKAGE = "meteorjson_orjson"
++
++inherit pypi python_uv_build ptest-python-pytest
++
++do_install_ptest:append() {
++    install -m 0644 ${UNPACKDIR}/test_orjson.py ${D}${PTEST_PATH}/
++}
++
++FILES:${PN} += "${PYTHON_SITEPACKAGES_DIR}/meteorjson_orjson_startup.*"
++
++RDEPENDS:${PN} += "python3-meteorjson"
 
----
-Thomas Roos (11):
-      python3-tinycss2: add missing runtime dependency
-      python3-meteorjson: add recipe
-      python3-meteorjson-orjson: add recipe
-      python3-sqlalchemy: upgrade 2.0.54 -> 2.1.10
-      python3-dpkt: add recipe
-      python3-aiortsp: add recipe
-      python3-pyrate-limiter: add recipe
-      python3-pyzipper: add recipe
-      python3-striprtf: add recipe
-      python3-pillow: enable WebP support
-      python3-asyncpg: add recipe
-
- .../include/ptest-packagelists-meta-python.inc     |   8 ++
- .../python/python3-aiortsp_1.4.0.bb                |  19 +++
- .../python/python3-asyncpg/run-ptest               |   4 +
- .../python/python3-asyncpg_0.32.0.bb               |  25 ++++
- .../recipes-devtools/python/python3-dpkt/run-ptest |   3 +
- .../recipes-devtools/python/python3-dpkt_1.9.8.bb  |  15 ++
- .../python/python3-meteorjson-crates.inc           |  62 ++++++++
- .../python3-meteorjson-orjson/test_orjson.py       |  12 ++
- .../python/python3-meteorjson-orjson_0.1.0.bb      |  22 +++
- ...1-Guard-avx512-module-with-x86-target-cfg.patch |  37 +++++
- ...eature-detection-macro-in-pystrref-object.patch |  34 +++++
- ...ep-loads-in-a-64-KiB-worker-thread-after-.patch | 159 +++++++++++++++++++++
- .../python/python3-meteorjson_3.13.0.bb            |  58 ++++++++
- .../python/python3-pillow_13.0.0.bb                |   4 +-
- .../python/python3-pyrate-limiter_4.5.1.bb         |  34 +++++
- ...Use-pycryptodome-instead-of-pycryptodomex.patch | 106 ++++++++++++++
- ...0002-pyproject.toml-only-package-pyzipper.patch |  28 ++++
- .../python/python3-pyzipper/run-ptest              |   4 +
- .../python/python3-pyzipper_0.4.0.bb               |  29 ++++
- .../0001-pyproject.toml-accept-Cython-3.2.patch    |  34 +++++
- ...hemy_2.0.54.bb => python3-sqlalchemy_2.1.10.bb} |   6 +-
- .../python/python3-striprtf_0.0.29.bb              |  13 ++
- .../python/python3-tinycss2_1.5.1.bb               |   2 +
- 23 files changed, 715 insertions(+), 3 deletions(-)
----
-base-commit: 27c62307166e9d74a45f23c1191cc5757fccee18
-change-id: 20261222-to-meta-python-5732627576c4
-
-Best regards,
---  
-Thomas Roos <thomas@roosesweb.de>
+-- 
+2.56.1
 
 
