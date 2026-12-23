@@ -1,104 +1,108 @@
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3861.1797998883237140616
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3863.1797998886305553527
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 22 Dec 2026 20:08:03 -0800
+ Tue, 22 Dec 2026 20:08:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=EF40C7GD;
- spf=pass (domain: gmail.com, ip: 209.85.214.174, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f554371927so10793685ad.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 20:08:03 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=JJU6K+Ie;
+ spf=pass (domain: gmail.com, ip: 209.85.214.177, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f7726a6457so7277095ad.2
+        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 20:08:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797998883; x=1798603683; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797998886; x=1798603686; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gN+1dqK4TmNDszJoIo6yLMUaTL69sAlZ9sRspqC+Jho=;
-        b=EF40C7GDN9K0DwQvaEy6bzH51cVnbbowTWf0hFV2PLbvMEyE9T0esbw3/297nt5Gw9
-         8nvK33aKN7Vk4E/1EY8aai4CD3FRra8UFKtC4hcAwOfSlsO6E851vo1toljQP/IFqhuL
-         A2nF6Gu/nuJSSPYb9j/1sdI/H/aei5jma9y6ba02XbSzlTOEodxeydnROGfedO4oNn5r
-         g0MbFww39JlEgCatfCWNWEUEt4cCZ9wHA4JH/qvGUsDqtpBJ2mlovg1ORc4iXF/sOT+Z
-         73SGCBFIeMFKZFyOno+gfTrVquL53Phtk+uzaVSAkZt60RML4xleo4L3RRHaFv2cRKHd
-         +Brg==
+        bh=Am23oz/ftjfy+kOhM98prfcihpTsWlSGhMIDJuq9J2I=;
+        b=JJU6K+IeyD5e1Dv+87Ea2O3PFAjx+eM15cYA4MwwYyPHOYxk7X4W0o4VEjHEbsy/yE
+         IJhhJPQxtOBmShDRF0jNZUXFHzLZgzpWE/uvtziK1ckCcxBwzf43BSfq/PyDsy96s6EN
+         8gHwAC81OuQmwmU/HQ2qEtBo6/3JygyyB67N+4zuV45eqK9xfz3YgGvhNi9dz4kS1dWb
+         Ft5gob2ZNqSDL8MKFNYiSLFb/V/Dbz98YS3zHU7MjXp8+NcwJTE9uiwj2fZ6w1HT60J0
+         jCu5gzByj7eq6848zml4UHRSK/1T1hKgtOuUI2qApks4sGR1jSqef52wBQiC2Gp1DeOp
+         DZMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797998883; x=1798603683;
+        d=1e100.net; s=20260707; t=1797998886; x=1798603686;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gN+1dqK4TmNDszJoIo6yLMUaTL69sAlZ9sRspqC+Jho=;
-        b=0KPDnjdJwPEvDnBsKA77NUjhpdIzEHg/3zudtsUWA9vg6pIP/MZanPETBHEap6D1gS
-         jS7g/Q1fclrCLVZHS9PNd114T/5kImj+2c/ngccOr0OAjpMgtHyY2nuoQnltwmkXbHPa
-         +JdSLdmgbH4Um9/yqWx+bpbcw2Gv3Qg5fLTbMF2v+jV3q1ykDoWber4vg0qYdm5Gca+m
-         Z2ZU5j9M4mHwKMp+1jMPP1eRR7GALHkwoKoot+oLBivpXWJfL8buJZTYGlSC8dN4uIWE
-         gN5EBE7dZsyLM7/HsqY2wXRxLi1wE+1M1Jss7akjY2NqIFoeNQVyL9qP/hkwT4ICwQpQ
-         1+Ww==
-X-Gm-Message-State: AB4q+uEa4ovj850m6ZSiaq1purtxpjuOJS7F6fKlOHOBMndMK/z57w8j
-	22J6zV/JO5Jed2rNgQBTrWn62LIQYsVySpVsOCOOMmZbFncw1nznG6JUfH/ymw==
-X-Gm-Gg: AZFdTZcVVtlKTODC9ouNhl8RBf9o38bXvtyzLV7Af7sP4EXzyJ3GFuJ7C3gp8wpQJtV
-	lT48wSJ9e5jL7KekGrDxwbYdULakAZPXJ/XmsogJ5HjIOnvFuK7Iv1iAUhOajbZXgzLqRJFqSDF
-	s3xgYdyqL58JFV1opIg5u0mx7nziUtIC6xeVMtHMYSnU66871xYKquNIkfrgAlnPJoUf23uEJOX
-	s1FHpG519laeYmGTUqpwKv+pDTbebWxP7z6S68WxDLKnIvPjhEELvx0iBy3Rg6d4fCaHmbk5t4M
-	9YSVTHFvlTViMRrqfb3TOF6vXkivE9qDui2JaVEaoTSyHgbBXN9C8TW25GSRoNSFzI7WDXuR+Mh
-	XSjt51FOjpQCeOjwrgPwLyvz1j5gbekl9wZZyQOrz4TUc5xWruljlGSC4Y2s/FN8C6yTonImWgG
-	F3NhWMAoQBePNi8VFXwKw/ZQd3sEiEZ7pmOzQdx+DYkdAZ7coOmv/tAhqNIkXwNrxxpjPspaN8/
-	K7EsIaNSO1kpQLCIviBXi+5qJQaO8k6+UR8+8SaAeBex5R2Be9txd/36D1Bkrfhq6mW+rqn4xaH
-	CfD5fjKC7VFKjMYnjHK5ChyfTeqGI9TCItQWo3QoT0TNf78xra9nJVwVZARE3nD+A1RH/t0RP9f
-	ZQ2serqoXOISyEoll30IQUCDb9C7Ylrmz178xGMxCW25Jrg==
-X-Received: by 2002:a17:903:2352:b0:2e7:67ad:8e9d with SMTP id d9443c01a7336-2f77225aedemr30229515ad.30.1797998882572;
-        Tue, 22 Dec 2026 20:08:02 -0800 (PST)
+        bh=Am23oz/ftjfy+kOhM98prfcihpTsWlSGhMIDJuq9J2I=;
+        b=vQFmwQo+WlSWPF9RO4bggs8DuNmdgEFc8rHRZscoA9ukpoksoTOEontad44Jplc2cN
+         +NW+XCMlJ1dprpfPbqX37Heqx7coVBUKBy19blhruCtXxu0jDUqE6Xj6DTMN4SZmJS4I
+         RqdnPCWY1sRxu7TUh6dzcFweXzYoAq5sgKkRXQl0SqRHT24PduNTNqixMLyq7fcUGrZv
+         IJIkOG0++dmWMzqWxkryU/YoSrhZC/uwStC92dRS9FdfYH067umWbCgm7H2chWqA0YRO
+         9ch0Hic/XJJIt6L5DKlTK7b2AQPTZ8km2PfVqUHTI63ag+inbf18+0uzn1Nxk969ulz5
+         TUTw==
+X-Gm-Message-State: AB4q+uHPjHfHfjl2eh+/eO9Br38nrkT4KnpbZGF0YRLBnMqtaJuHkN3i
+	txCe5WuuQPleRflKa32FgeLpYYuotMUfSNAvz3+IvJw50MPR9ilft5nDwol7rQ==
+X-Gm-Gg: AZFdTZeMof05Vm4SGU0bN/QUTt99kKr6XMAC5x+4/nmqeBT0lU9+6Wb2aY3vcrcar8c
+	0FVNpx8sfUn5a6XjLxhxb78aJXRHPOqhvicELTk5469Vb80LO86W5z4WZvk4TX1qjPenfd0Z2dQ
+	qWk457n8MH8HGf5n0O7hF2MOfClIyg2kyZHp4kW1pAowqwqgtlZJcr35MfSwuPnR/Fgf7Kl8kDs
+	2gi1J/CIi/CLyHiu0/ltmFaqFm1peH0U81UzXGd5oWUKCH/ZTVHdIBbliJHCN8DqPUUhStPqW0h
+	QTlVNkDx82azximHc0FpuugvPIGeRyb8kfW4KAWMbwT3fP0hbMUNBhAuOqk6mpwM4f154k0I4gX
+	zkz0ka3/uMDfYwdFagQD+hOLsM//g6HXMmvob+78uu47MKUD2QD8LrI7rUPps539bNQU0p8q8nU
+	GD9Ycv+8SHiWYPj7q0VoXon5C8kBz2bjUEFo+hD2NC0Cs3UyOim4xxcwjVFtcdPJppShOghgX1E
+	rYTZZXfkhDIxCcTEnKIOymVV4ROWjZfhZVbaps/W5EMPWeBbetO825jBgftwA1apK2bdOM1ZWzs
+	rMGdtML9LD3nW82noQWRe+Iowbrl5wek0IXK6/uBnFrn2Vj6maDQVWyIRzpY1Pj3Yg+8RLadtFt
+	LX0TByy/9BzOejHF11gjc5PcoYpUOR1BaT0SUuGOTg7EAEw==
+X-Received: by 2002:a17:902:cf09:b0:2f0:25ea:8fa8 with SMTP id d9443c01a7336-2f77228e31dmr37055565ad.19.1797998885642;
+        Tue, 22 Dec 2026 20:08:05 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.217.17])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm81808485ad.52.2026.12.22.20.08.00
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm81808485ad.52.2026.12.22.20.08.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 20:08:02 -0800 (PST)
+        Tue, 22 Dec 2026 20:08:04 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
 	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-oe][blacksail][PATCH 8/39] iperf3: Upgrade 3.22.1 -> 3.22.2
-Date: Wed, 23 Dec 2026 17:07:02 +1300
-Message-ID: <20261223040733.814184-8-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-oe][blacksail][PATCH 9/39] krb5: Upgrade 1.22.4 -> 1.22.5
+Date: Wed, 23 Dec 2026 17:07:03 +1300
+Message-ID: <20261223040733.814184-9-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223040733.814184-1-ankur.tyagi85@gmail.com>
 References: <20261223040733.814184-1-ankur.tyagi85@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 04:08:05 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134901
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 04:08:15 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134902
 Content-Type: text/plain; charset="utf-8"
 
 From: Khem Raj <khem.raj@oss.qualcomm.com>
 
-Security release: fixes an integer overflow / out-of-bounds write in the
-iperf3 server (CVE-2026-148288).
+Bug fix release following 1.22.4 because of a kadmind regression:
+- Fix an invalid free in the kpasswd server triggered by a password
+  change request (CVE-2026-155441).
+- ksu follows the normal principal-to-account authorization rules
+  (krb5_kuserok()) when there is no .k5login or .k5users file.
+- Build fix for OpenSSL without MD4, keytab short-read detection, KDC
+  and n_key_data cleanup fixes.
 
-Add UPSTREAM_CHECK_GITTAGREGEX so only release tags (no iperf-3.0a1,
-beta or branch-like tags) are considered.
+Add UPSTREAM_CHECK_URI/REGEX pointing at the MIT dist page.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit 3538e904df6b53a48e85ad28c9509a0646ea767c)
+(cherry picked from commit dbd178324442e40017baccf392f9338d969f800e)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../iperf3/{iperf3_3.22.1.bb => iperf3_3.22.2.bb}             | 4 +++-
+ .../krb5/{krb5_1.22.4.bb => krb5_1.22.5.bb}                   | 4 +++-
  1 file changed, 3 insertions(+), 1 deletion(-)
- rename meta-oe/recipes-benchmark/iperf3/{iperf3_3.22.1.bb => iperf3_3.22.2.bb} (91%)
+ rename meta-oe/recipes-connectivity/krb5/{krb5_1.22.4.bb => krb5_1.22.5.bb} (97%)
 
-diff --git a/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.1.bb b/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.2.bb
-similarity index 91%
-rename from meta-oe/recipes-benchmark/iperf3/iperf3_3.22.1.bb
-rename to meta-oe/recipes-benchmark/iperf3/iperf3_3.22.2.bb
-index 84a1bbcc09..e19f4d356c 100644
---- a/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.1.bb
-+++ b/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.2.bb
-@@ -17,7 +17,9 @@ SRC_URI = "git://github.com/esnet/iperf.git;branch=3.22.x;protocol=https;tag=${P
-            file://0001-configure.ac-check-for-CPP-prog.patch \
-           "
+diff --git a/meta-oe/recipes-connectivity/krb5/krb5_1.22.4.bb b/meta-oe/recipes-connectivity/krb5/krb5_1.22.5.bb
+similarity index 97%
+rename from meta-oe/recipes-connectivity/krb5/krb5_1.22.4.bb
+rename to meta-oe/recipes-connectivity/krb5/krb5_1.22.5.bb
+index f23a7a1194..8840b6b113 100644
+--- a/meta-oe/recipes-connectivity/krb5/krb5_1.22.4.bb
++++ b/meta-oe/recipes-connectivity/krb5/krb5_1.22.5.bb
+@@ -31,7 +31,9 @@ SRC_URI = "https://web.mit.edu/kerberos/dist/${BPN}/${SHRT_VER}/${BP}.tar.gz \
+            file://krb5-admin-server.service \
+ "
  
--SRCREV = "acc0ed500fb2c421999948a72bb6a9e05af528d8"
-+SRCREV = "ab79e91524349878e0aae209be436606a4676aa4"
-+
-+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
+-SRC_URI[sha256sum] = "f5e132ab96875c4baeadaa14073ee90c10af30da69c1be931a19410fd47cd06d"
++SRC_URI[sha256sum] = "b46a99a5e56ea8f027e9315dd0a149f37b72257d56c61d415d6293d43674f43d"
++UPSTREAM_CHECK_URI = "https://web.mit.edu/kerberos/dist/"
++UPSTREAM_CHECK_REGEX = "krb5-(?P<pver>\d+(\.\d+)+)\.tar\.gz"
  
- RDEPENDS:${PN} = "libgcc"
- 
+ CVE_PRODUCT = "kerberos"
+ CVE_VERSION = "5-${PV}"
