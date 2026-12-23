@@ -1,114 +1,166 @@
-Received: from rcdn-iport-2.cisco.com (rcdn-iport-2.cisco.com [173.37.86.73])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.6118.1798012441656414988
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.6610.1798015227316561279
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 22 Dec 2026 23:54:01 -0800
+ Wed, 23 Dec 2026 00:40:27 -0800
 Authentication-Results: mx.groups.io;
- dkim=fail reason="dkim: message contains an insecure body length tag" header.i=@cisco.com header.s=iport01 header.b=kU4Qs7l7;
- spf=pass (domain: cisco.com, ip: 173.37.86.73, mailfrom: cvirendr@cisco.com)
+ dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=Ibg9FShY;
+ dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=cg1FcHpu;
+ spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.168.131, mailfrom: anuj.mittal@oss.qualcomm.com)
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7pPGG2805074
+	for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 08:40:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	uZKyUrdvWctIukfBOjn1NL22fMbnY6ZDnRuNvsR4gKk=; b=Ibg9FShYfQv4bu09
+	woCNoOPCFuTrglQCdFiwVrd+AM/dQCOmzJwq5G3M8W2XCmqYxFyXkdUpSJimfFea
+	oFTHkXCcLF2E8rBMqPdlMbBbqBuFEBXqu2svict/JGBr6qMJMdXJk2iKAttAStQh
+	ajgmEJ7gjDWLfdUk7d6XsjbbVBkUb/o+4nMnvLhg7i/IUcFY279ptpQHFjtYQN6G
+	5D1XnNaKwe4W7JL9KbyyAl/WuLWUhDPryrUBpQti0dfGZh1ZKYBRZQWPSBMO7fmO
+	cedipdKtf+yeLPrZrpPO6rASX9kSUxXNDFuDFwCa3CXMCU/CzAzY0p3YviP+zVql
+	/2de2w==
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com [209.85.128.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr6c5s0fn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 08:40:26 +0000 (GMT)
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b8e33a8047so24829447b3.0
+        for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 00:40:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798015225; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p8dUujn6HJfTFyLL1xj7hTrRtpb+xxKG9P3C3OE0smk1DCIUtBvxw6et/4wDYHY1kj
+         5QEBgyGbdlKBGStqUHRGYYYh7/upc05uqoOFP69YDWTa9k0TvkQzot+J+SNlctWc+GNK
+         EbD0W0I6g1a5TbMLW54Wrc/3gil/H70NVc6K+EUxqcLWk5h67sW8Bi7NV3ZcZbfAHL+e
+         STtZj3hUGJBZThWcHAnOH9V6fKNoS/7iLQn4W4LglYrwXxPhzBZPlUECyCI5GEdLwyLj
+         u362D2I2DJ9za2XhgkLKZDH0TZpMtxaP7ASlUmHZsGE1VHCMr/AngbQRa9IN6yi8J1rm
+         BFxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=uZKyUrdvWctIukfBOjn1NL22fMbnY6ZDnRuNvsR4gKk=;
+        fh=B8OgNrAPKFoGu3L+LqCtF7j7FRsB/5KMJT+2dv1jVR8=;
+        b=pjGdLT5FGwTYWUI60lWNFMQbMCxBMFQyETKVXTS9uN8O/hq8yJayOc6tUWYKUW/UDK
+         l3oOEuIurecTAJ4TZs5pjwjPbd9SPfX+wFp/mqH0FMXdjVJd3FPZM0gjwc6+IRQF12vI
+         IX5JUtICuiJ+neZ1BcGM8E9afjqwosvRk9n1J8GVlgk0jXG8BCxazOiyVXVWo+nd90xl
+         UnBBshOZiW5znSlv1A9d2AQox5KfN0pqbLaB0zvI22QNrQSlaLnkNZbY02upkF2ueoPY
+         WLtlvbHJfCMPjx911RT269Nk3J9QwQeq205lnqV+EiazdKAjCgoeMm/oH+QBtfY9Dc2V
+         O2oA==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=cisco.com; i=@cisco.com; l=1726; q=dns/txt;
-  s=iport01; t=1798012441; x=1799222041;
-  h=from:to:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=98eZXSeIJUiOnGgfBabbnc5K7kutaPiT0ZjjqVLmeUQ=;
-  b=kU4Qs7l7WozoTQGp+puSzwFPHeYDeivDqEq+66GjLkIaNIaHKoCOMs5m
-   gExapGTQO7bsBiJOddP8SfyIyQtp6afgvnDgmBooR42I7mqZDHGaoqL4g
-   fwHgsP8IeSKLAyoVOmw82nODNObY4+AqzP0qy0kYx9izFZeR71LTI/yW4
-   rd145Yb+jDAa+QUIKDs0Vj8eEx+Ie3dVr713bvmlGmSmOFMqrZ8Caeiru
-   qY96ms5hJ2Qp0T+WC+wjnGxX1SLJd1nK1ntx9ax/f6oTUxKCi/OZUdY0u
-   bNXYRYntlMTxABnTeIaIYZe43N0hz8UsLSg3tOyrL11EaY0ocksPCjkKi
-   g==;
-X-CSE-ConnectionGUID: 2ExLMwf/RWavFGvefcBONQ==
-X-CSE-MsgGUID: ZWF3xwN3SMaLQf7HkKqncw==
-X-IPAS-Result: =?us-ascii?q?A0BVAgB0fStr/5X/Ja1aglmCV3VhQkmULEyBVYt5kjOBf?=
- =?us-ascii?q?gsBAQEPMBQEAQGTLwImNAkOAQIGBQEBAQEBCgEBBQEBAQIBBwWBDhOGTw2QQ?=
- =?us-ascii?q?AsBGAEmgRNEgwIBgnQCARG8XIF5M4EBgykBQ0FQ2zQBCxQBgTiNbHUBhQAnG?=
- =?us-ascii?q?32BEIR/gmEBgSghZYV5BIMumlFIgR4DWSwBVRMNCgsHBYFoAzUSKhVuMh2BI?=
- =?us-ascii?q?zsXgQcbBgWBHIEegRKBA1uBKyZeIYEGgXUCglCCAAIBRkEOB0VTCSVDEkckI?=
- =?us-ascii?q?ggSCQETGiwKgRo1PAkmPxUMZwsaBWAIAg0McTkQMBwkLwUXJjwbB4EMJxwaF?=
- =?us-ascii?q?g4CJQYTHwuBAhgFB2YHFScoIg1IESwUIxUZBD5uB5VUgjFxYS0sggMQlBSRe?=
- =?us-ascii?q?qERhC2EdocwlTwaM6pzmQiOC5YFUIRrgWg8gVlNIxWCbgEBMglKGQ+OYINEx?=
- =?us-ascii?q?30kNQIBATkBAQcCBw4DC4FokACCAAEB?=
-IronPort-Data: A9a23:ruU9i6jzBu8odxetxv15fem3X161MBEKZh0ujC45NGQN5FlHY01je
- htvWTzUM/aDazbxfd8nPdy28BsHvMKDx4BrSFdq/38zEy9jpJueD7x1DKtf0wB+jyHnZBg6h
- ynLQoCYdKjYdleF+FHwdOCn/SMhvU2xbuKUIPbePSxsThNTRi4kiBZy88Y0mYcAbeKRW2thg
- vus5ZeOULOZ82QsaDxNsfjY8EoHUMna4Vv0gHRvPZing3eG/5UlJMp3Db28KXL+Xr5VEoaSL
- 87fzKu093/u5BwkDNWoiN7TKiXmlZaLYGBiIlIPM0STqkAqSh4ai87XB9JAAatjsAhlqvgqo
- Dl7WTNcfi9yVkHEsLx1vxC1iEiSN4UekFPMCSDXXcB+UyQqflO0q8iCAn3aMqVC1/ZTJH5As
- sYnIS4jQQ6Oiemc55SCH7wEasQLdKEHPasFsX1miDWcBvE8TNWaGePB5MRT23E7gcUm8fT2P
- pVCL2EwKk6dPlsWZgZ/5JEWxI9EglH0bTxCpVSZv4I84nPYy0p6172F3N/9J4DWGJUNwR3Cz
- o7A11bGLEoKK/rE8h+M1kui2c/Mvjr9U51HQdVU8dYv2jV/3Fc7DwUbU1a+q/S1hkOyHt5SN
- UEQ0i4vtrQpskuzQ9/wWhe1rHKJslgbQdU4LgEhwBuGxqyR50OSAXIJC2cbLtcnr8QxAzct0
- zdlgu/UONCmi5XNIVr1y1tehWra1fQ9RYPaWRI5cA==
-IronPort-HdrOrdr: A9a23:2asyhKqTxw5TfO9VNvqmTVMaV5obeYIsimQD101hICG9Ffbo9f
- xG88506faZslsssRIb6LO90cu7IE80nKQdieJ6AV7IZmbbUQWTQL2KlbGD/xTQXwvj6+Vaya
- BsN4J6CNH2EBxGqPyS2njcLz7lq+P3l5xBQozlvhNQcT0=
-X-Talos-CUID: =?us-ascii?q?9a23=3AYeD62Gv8TDbw1F9v5I4DpWPh6It/X2356WjeZHW?=
- =?us-ascii?q?HAHhHZ6OYR1S634Vdxp8=3D?=
-X-Talos-MUID: 9a23:GziIzwkL52c3nc+BBQgIdnpQC+kz87uIU3somLE/tZakNg9pPTyC2WE=
-X-IronPort-Anti-Spam-Filtered: true
-X-IronPort-AV: E=Sophos;i="6.29,122,1794873600"; 
-   d="scan'208";a="544580732"
-Received: from rcdn-l-core-12.cisco.com ([173.37.255.149])
-  by rcdn-iport-2.cisco.com with ESMTP/TLS/TLS_AES_256_GCM_SHA384; 23 Dec 2026 07:54:00 +0000
-Received: from sjc-ads-22317.cisco.com (sjc-ads-22317.cisco.com [171.70.24.49])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by rcdn-l-core-12.cisco.com (Postfix) with ESMTPS id A997B180001C6
-	for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 07:54:00 +0000 (GMT)
-Received: by sjc-ads-22317.cisco.com (Postfix, from userid 1893823)
-	id 50260CC1288; Tue, 22 Dec 2026 23:54:00 -0800 (PST)
-From: Virendrasinh Chauhan <cvirendr@cisco.com>
-To: openembedded-devel@lists.openembedded.org
-Subject: [Internal Review][meta-oe][wrynose][PATCH 1/2] python3-django: upgrade 6.0.10 -> 6.0.11
-Date: Tue, 22 Dec 2026 23:53:56 -0800
-Message-ID: <20261223075358.1416750-1-cvirendr@cisco.com>
-X-Mailer: git-send-email 2.44.1
+        d=oss.qualcomm.com; s=google; t=1798015225; x=1798620025; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uZKyUrdvWctIukfBOjn1NL22fMbnY6ZDnRuNvsR4gKk=;
+        b=cg1FcHpumNAloQORJrhhctN1HtJ2RomRsb2ExlYp4NtVRRw9a7636coVbsIV7E9Y0w
+         8iXnb707c5h7KU9yweN5JhqVm/dWg14lXoJZgN0w2catRWmcGoKj+4fTrYDeHX9wOwGD
+         tnafUT9voLG5sHVCzDIVsdwe6BLgrnWbdxorx9hrRxndDAt8N0Xdfp2DxWnj3N/fAvox
+         rL5qAwNb9825fRWg0s9uRw715PtPTnIPnHfwzeMpDAAq3IlkwQGBHzLe+iFddSUKOv9a
+         6CQfRm0kb67s2Hpns5vFHnnzIzYrbjeQOMns6cCf1lZHAMiQw42N0FYJRuHjuCV1eL+L
+         7rjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798015225; x=1798620025;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uZKyUrdvWctIukfBOjn1NL22fMbnY6ZDnRuNvsR4gKk=;
+        b=oL9ynJQaHSYqelhDV2JdmJtWyijbrTmhk2GHWOADr4vJXoFer9fcGEu1TONKuNzzlK
+         N5guVRXd1SQb9NzP10P/36I+ley+sEds15POrqe4LKqqHw6RRhV60mS1+NymZOwpu/qf
+         X1TAgwQFgKlHpP6hDNXfl1v2/oSvwycno8h8aWXgR1gXeROp3TVZem84o89d4PS8Wc1G
+         e1remaRNjxlPLdJGd+hDck2H/AHI5zpy7LMY0QxCX8vy5jmkuaaMaMIFxGdkuMzI5o4r
+         ruYut7uKfHfGMKvk9msfCviXWu3vMctZ5jdUfuanMA6ig3rapt2MMicpRkTQiwm9SqIg
+         IjLQ==
+X-Gm-Message-State: AB4q+uHHRG2RkkBwXLWl1kameC2QRM3twivl6lhFG88CzNtfgjl/j/Pp
+	XRfw31RkUrXQP1lpM1acKg3AFOXVCiek35+CjY68gdth/WDAt6uziJ5NE6o8wd1fLHGoB06ttVk
+	Wut6RMGdV+XZzPcx4jXXgXtS+cVb0y31+cltdpG7hOtwUX7fQVwExt2zoc1yT+nSQsllbi+tNnK
+	XTyysWNv+TtLp+Vf/FprikefVobM+hcCJW2tDJ11DldR9frURFK/owVRizrgr5zTKMwH2uohdm
+X-Gm-Gg: AZFdTZcb8MZr2ptIzyur6CODPmVzM1unqMWs4/fQnUS2fTzBlDgMpA0lQnIki0fW7x6
+	g+ei33IS8d9o0Kbor1o3nmBxxbEsJwQ2jNn27FoAtKj/npJ1pRi8ew6tAclPOUNTjT0dQDLaLtn
+	9KgqLi6FX4HBR1cT4TNOcmOt6aiNhzbTGTYxL6cE91CqANrXdL/H/7bPA3GsQNgiCC9RBY
+X-Received: by 2002:a05:690c:c10e:b0:8b8:eff3:b3e3 with SMTP id 00721157ae682-8b91931428dmr18096047b3.50.1798015225566;
+        Wed, 23 Dec 2026 00:40:25 -0800 (PST)
+X-Received: by 2002:a05:690c:c10e:b0:8b8:eff3:b3e3 with SMTP id
+ 00721157ae682-8b91931428dmr18095947b3.50.1798015225141; Wed, 23 Dec 2026
+ 00:40:25 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Outbound-Client-TLS: ANONYMOUS;sjc-ads-22317.cisco.com [171.70.24.49];TLSv1.3;TLS_AES_256_GCM_SHA384;256
-X-Outbound-SMTP-Client: 171.70.24.49, sjc-ads-22317.cisco.com
-X-Outbound-Node: rcdn-l-core-12.cisco.com
+References: <EA3PR07MB23181319575071969DA93C0C058158A@EA3PR07MB231813.namprd07.prod.outlook.com>
+In-Reply-To: <EA3PR07MB23181319575071969DA93C0C058158A@EA3PR07MB231813.namprd07.prod.outlook.com>
+From: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
+Date: Wed, 23 Dec 2026 16:40:13 +0800
+X-Gm-Features: Aa3M54rbi_Ov9MC695xXxB2IX8dXEhnRzbiXZiI5FM-zKACkjjviVlun3zkrwJU
+Message-ID: <CA+s=J=y0a1E6J+bu0kxfNX+vM9bR6T-JA2X0EFOqLd_hEbzaCA@mail.gmail.com>
+Subject: Re: [oe] [meta-xfce][wrynose] Please backport 175d2fca (xfce4-panel
+ build race fix)
+To: eric.schikschneit@novatechautomation.com
+Cc: "openembedded-devel@lists.openembedded.org" <openembedded-devel@lists.openembedded.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzMiBTYWx0ZWRfX9JzQCaPlkYUN
+ VBot8S3Zs6Sz7XVVC76Oeq68YPxAHS+9h5QsDl/HFZE89hNPscZEKv4bwY5mVsRPExAPYSr0nsn
+ GW0Fd73W5poNDt8FgjrI6pG6Zi1jdWV6KlOwcKZdPS5OL6aqfETsEtsROoNA2JroDVC4XEVmsgH
+ tYGEhhppR9Vct6KH+ACG5pF/qUr4uTUKWSQ4U74BpEiyp10LUAj7514tNCPzRrZeeVjL8LxPu8s
+ fqB6BPimBbAt9EIPXrHW+hU+Zit4ANGKhQXs/K8TjBwI7jGaetb2g7ieFPJfwlogv3gubupHrRJ
+ hcVgnRtDX9rIBcUkfJhrYkf9pdFRDEieBGmo41Qzam/sU4U3J10jjuASwq4mlAhKMBjHlnPIulm
+ oVDT3DDjCQSGXwlp4irq1EQbpcktAdogyWdtY5oGKNcxoS+rAda9ceJMfJXOvodfblH/F9caLld
+ 1Mpk/Us1ztmtHjRC3DQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzMiBTYWx0ZWRfX6xjIuxLVTg3M
+ uSNNuRFvywyBip8/Z8wHUAaeHYmDUNQZZRCwMBBZVRKR2U8+TfWCXIWxYp1AvMTB3/n6tkPlMKA
+ gvOZOhIk+4Tfes3qjpWXwoLh9J0wpWo=
+X-Proofpoint-GUID: 1khURLqpn2pdswyh2MtG1WjA_AXyFe-z
+X-Authority-Analysis: v=2.4 cv=RbYFmFtv c=1 sm=1 tr=0 ts=6b2b88fa cx=c_pps
+ a=72HoHk1woDtn7btP4rdmlg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_K5XuSEh1TEqbUxoQ0s3:22 a=Q4-j1AaZAAAA:8 a=HDmxMx0niRB1k1rzNw8A:9
+ a=QEXdDO2ut3YA:10 a=kA6IBgd4cpdPkAWqgNAz:22 a=9H3Qd4_ONW2Ztcrla5EB:22
+X-Proofpoint-ORIG-GUID: 1khURLqpn2pdswyh2MtG1WjA_AXyFe-z
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 clxscore=1015 adultscore=0 lowpriorityscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 bulkscore=0 suspectscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230032
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 07:54:04 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134952
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 08:40:34 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134953
 
-Changes:
-- Fix CVE-2026-132092, SQL injection in range and in lookups.
-- Fix CVE-2026-132809, heap buffer overflow in OGRGeometry.wkb.
-- Fix CVE-2026-119642, admin data exposure via the pk alias.
-- Fix CVE-2026-115868, XSS in truncatechars_html.
-- Fix CVE-2026-124827, server-side file writes via RasterField.
-- Fix CVE-2026-125673, cache poisoning via request path dot segments.
-- Fix CVE-2026-127929, admin data exposure via reverse relations.
+On Wed, Dec 23, 2026 at 7:20=E2=80=AFAM Eric Schikschneit via
+openembedded-devel
+<eric.schikschneit=3Dnovatechautomation.com@lists.openembedded.org>
+wrote:
+>
+> Hi,
+>
+> Could 175d2fca5e "xfce4-panel: backport patches to fix build failure" be
+> cherry-picked from master to wrynose?
+>
+> wrynose is still on xfce4-panel 4.21.1, where parallel builds can fail
+> intermittently with:
+>
+>   libxfce4panel/libxfce4panel-enum-types.h: No such file or directory
+>
+> This is xfce4-panel issue #969. master got the fix in 175d2fca5e and
+> later moved to 4.21.2, which includes it. wrynose has neither.
+>
+> We hit the failure compiling common/panel-xfconf.c at -j 20. We were
+> carrying a local patch at the time that ordered the header for some
+> targets but not for libpanel_common. The upstream fix covers that
+> target too, so we have replaced our patch with it.
+>
+> The commit cherry-picks cleanly onto wrynose. It adds two upstream
+> backports (c259dfbb and 151fec5f), which change meson.build files and
+> turn libxfce4panel.h into a generated header.
+>
+> With the same two patches applied on wrynose, five clean xfce4-panel
+> rebuilds and a full XFCE image build passed at -j 20 (aarch64). The race
+> is intermittent, so that is not proof, but we have not seen it since.
+>
+> I can send the cherry-pick as a patch if that is easier.
 
-Changelog:
-https://docs.djangoproject.com/en/6.1/releases/6.0.11/
+Yes, please send the cherry-pick so it's not missed.
 
-Signed-off-by: Virendrasinh Chauhan <cvirendr@cisco.com>
----
- .../{python3-django_6.0.10.bb => python3-django_6.0.11.bb}      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-django_6.0.10.bb => python3-django_6.0.11.bb} (79%)
+Thanks,
 
-diff --git a/meta-python/recipes-devtools/python/python3-django_6.0.10.bb b/meta-python/recipes-devtools/python/python3-django_6.0.11.bb
-similarity index 79%
-rename from meta-python/recipes-devtools/python/python3-django_6.0.10.bb
-rename to meta-python/recipes-devtools/python/python3-django_6.0.11.bb
-index 46b02a57ef..45e0ae5c21 100644
---- a/meta-python/recipes-devtools/python/python3-django_6.0.10.bb
-+++ b/meta-python/recipes-devtools/python/python3-django_6.0.11.bb
-@@ -1,7 +1,7 @@
- require python3-django.inc
- inherit python_setuptools_build_meta
- 
--SRC_URI[sha256sum] = "6005d030df924f85088454c18bd35dcf082b058aa355ad3df520d8de9aef9f41"
-+SRC_URI[sha256sum] = "54959d52de552eca94266c7d1ca5eff780245457432b0e8c4b26d43637bbc04e"
- SRC_URI += "file://0001-Revert-Bumped-minimum-setuptools-version-to-83.patch"
- 
- # Set DEFAULT_PREFERENCE so that the LTS version of django is built by
--- 
-2.44.1
-
+Anuj
