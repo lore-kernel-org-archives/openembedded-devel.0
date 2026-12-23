@@ -1,208 +1,110 @@
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3858.1797998877840392778
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3893.1797998880379667902
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 22 Dec 2026 20:07:57 -0800
+ Tue, 22 Dec 2026 20:08:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=zII1Nlqw;
- spf=pass (domain: gmail.com, ip: 209.85.214.182, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f3f8e00920so8552225ad.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 20:07:57 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=NgJ+2YrD;
+ spf=pass (domain: gmail.com, ip: 209.85.214.179, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f71330bc20so13463065ad.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 20:08:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797998877; x=1798603677; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797998880; x=1798603680; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cPx6ptrrakP5QxJy26hmSyxsUveNiw4ixr7YDiTEbYc=;
-        b=zII1NlqwsN3snh22axJ42CmCAILDW7OO32J6uvT2reazPp76Mx+YBwNttuFKmWrn/K
-         RHCvta3USXXcqT3A8Cm9VijGRDE6SfVonMuhqUcjdD1UhelLjkKx94bC3DDc+raOeBuN
-         aJzvOl4Z4SgaTa5zdzc/qrrLOY68VnL9EPKNnT2XDBPWDJqY3vY8+tiqwXOXL/wjoaNF
-         NpH+JIEoDnQbwSJnBPvlZUnK2dGk6CPkJgeKlaVeT1W3f4zq1aRDSs1lsdMR/yZwbp6f
-         V1cW2lodIyCPBv9GoXgr0LZPTLJZOotTiDqj94CIAjVS0MOElCKpKaH3E5KqpvKFqByl
-         X4Hw==
+        bh=+k8xN+HYmrsaL21N9iyrNnjs8R7hCnGg7l/XpemjIKY=;
+        b=NgJ+2YrDzyG9z/7nneZjAW0xp0wG8ce7bvTSAknMiMrQOF6d1knqVBNCDt11b/4m37
+         ZXeseH0+idyqm5X4ZCHeNPPHMh+aUUtj4q3TLFRWEQOgqHmjMzgD/4LRb7m+hFui+d9q
+         ytsEF0oYMti9/U25CGrWeaQlInvVHYzSMbypTrfPQrRqwqI+h/uAK5sf/hYrdUY5XKhz
+         SAsK1v44PKClQoI7ibYi5cS+b8S7WK3j9jgrTiG5jZ4qYOWNZQrQGHULMWsgZp2WQtpT
+         S7CzN1XChpdi7v9cOny8dpDr7Ra7lHKOlfxTZI7tSmW62qxbP9EzZI7g4CjXgoUGjtX9
+         A43w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797998877; x=1798603677;
+        d=1e100.net; s=20260707; t=1797998880; x=1798603680;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cPx6ptrrakP5QxJy26hmSyxsUveNiw4ixr7YDiTEbYc=;
-        b=eSrVZy6vQ9HsZWnClivF3LrpCmJ+akQRav/i2zJ57bTyo/cgzHqGKq4fwY6DUXnL93
-         oD+aOPY1lu95OU4t4T8H9/Bz6i9Y69g+0ZGGk7atoIOPLv/lryncPYy1WZTTpTgloxnG
-         ebdbeMMNDPGrlZ+Y1JTMH9DApvl1jU+dn3XuyYHxTtYNaNG485T7B2q1Ut9YmVaam58X
-         uO01Be1ezfERYzwLzvpD7My6SE0gdra7RpPW8ubE7cGJJfUoc9U0mvq1O1NzM7R6carB
-         bc4wozFBeFh2oVUtMrk5G+RJWMn7NcA8fm5mkTW47nDhGzBcQ0RwON5JSHwdcMUmYH7W
-         9rcw==
-X-Gm-Message-State: AB4q+uEdRKZRNvTLVFfAQlvjeWEscDiu0Nq2/bL2buKMOrkmxOrO6rax
-	I2aUTkb9chsbKkun6gLdBmxTZdwsZkcsdOhW50klwg39Vt79Fh0JI1OR0VGBZg==
-X-Gm-Gg: AZFdTZcyVUZxbfecNKFYdriE1Te6tsAMRKui7E5xy6upv0P1jQP40+JGbUd0kOypfRY
-	jsMFwPsKJ0BDcRHqg1OaKROvNRosSkL01Bdt4qN19ymuu0xqeU85Xa4kZ9k3m+sSeI2WiPzs5Fl
-	sfAP+af6D8lAI8K/YwcqMr99Yfcel8Yi5icT+eutuMMLGigV77MFsa5act1Kh5n0k7BrixtEPyA
-	Dq9PaxbWHDjBCe4re8d8avsvGiPhXUOT9JCYvPcvdVcnmN3JzmcEP0LaVb1tcLGeYL5hDlJHulN
-	XmlgdtDjnBOyodf+XkrO0lBBkCGlo80J1lYs1Q4hKWuHQoeW0Yx99km1UFDKcQzLkAHNRXwThrj
-	ZXhPYqv7KImN7McIL2G1cQksIV13zsPdT8zWlencRuU3IX9znp9jhLX4yjJnjow7m99xlofSWSw
-	8BgsanyCEcRx9kMPwHxlTWmLuGAQ9t6TnI2TSmEvJKZ9kZlkf8NRO3e7DlAo5BW0UUtwptuAJct
-	ynShWptHvaENZPFuhF+NLeQiyX2UsJtr0Ud6C1t/W4+PHK1D2m4SrZzsghjOyddJEAXoY2rTlnj
-	t0czgvw99EJ9nboCE3Eptc6FxCoqyVNLscb0Z4WlbBTASfH9k/Eugo3HGhLBQ1pOOINluOLpX96
-	2XeG+4bnA19Ghxq46FUr43ulO+1yh0L9w3ielUmLpuJB4CA==
-X-Received: by 2002:a17:902:f64c:b0:2f3:fd5a:8c8 with SMTP id d9443c01a7336-2f77225920bmr26109705ad.26.1797998877136;
-        Tue, 22 Dec 2026 20:07:57 -0800 (PST)
+        bh=+k8xN+HYmrsaL21N9iyrNnjs8R7hCnGg7l/XpemjIKY=;
+        b=vzpNrlTbzXDIPbMP6QoivG5bHJTtV9f1tQT0r2WSWRhZAlYuU0p/OcwkrExthqMaTi
+         jjoh3ZSHZBGbydMKToQk0C9Vn1Tdx/6WPdGzTrwWpxaRX1cxX+G9/4QmowO6ZygQmEWf
+         QMwY3CVcVigmcl2EeyVs6CT8M1MV7kWku0He3svsvoLlnYtAU28aHd2ZgdjHIIimEPQK
+         IBzfmsfzcgjDDJda+ty5piGCy3oVdkA+g3GwxRzYVOKcPE79Ree6Vv+drScnMHIEpIuW
+         FRDgAC071vL+HS93j3c9H9KER2JOyLTuXuFaEPfLBLNwroePZsC2FVJk842btb87ljLJ
+         gknA==
+X-Gm-Message-State: AB4q+uGYUQ8ASj2ZjVB7wgQcsCECuyDlmNVOtwR05reUulaf9WLB7IOF
+	LpHrEmHyu5ajk81gyDy+zMQdz8jZlSuX27V2qQNSi75Ih9ykahLRJ7DeDrjAlw==
+X-Gm-Gg: AZFdTZduFrB3QwErnGnHw/3pQCKqL0txWdHZQt4Rvx2Bgi7nwHno8pLU/YtMKRu9EG8
+	WBiEQ6kj4SRHNuPqtGDN4M6eS02rZnAe/N8sroEJYOHJAlpvE7QQs0BuiljmsQSHb75dCGaPMPt
+	WHX8PhE6EwosuvOASHoTdqVNj4SvM/jEo7a/WeZKW3kal78OaWDSOXFWMi0E+HSLfde7xrAaKLF
+	1ZPJzGjezkpkYAOtuhRZthVReQxTSsmCHHW3WIkii6uHH/0ynQD+MBigyEYBvZLPDSiW0TytHYE
+	SsWU3unWHwjDQa5uyf6sodmd5EUN6bdFV8ycahaQL2PyVVZjYwbvft9MAQgCDSRzFPFoTXZJN9h
+	Wy6i0J7LMxJ6EzRlovfGF2bSuMfXckNhrME1/8pKCIq9TSIGkMnemNZhaojgiSAw3OMDxA8WgD2
+	7lDfI+11VsxlNxaWUePMP8umbSUcgRIpe0Oa9WCbpF+YpdfBhe9OuFhkA99/wSbj8mj7/QdfQ3E
+	3nJmwRsYt+vPlOxDhWYqMdAOJ5PO6q/iHNwM1XrGxkxJdGc64njZzU+WuiK2V3TObI603Kt8ynI
+	wNLOZkYLDwghSlo36uaQGB7TsSYeNLKzYJzThazKMz6Q+wEfFVx5b7LRJ/92GxcFRHhUck5Wa6E
+	ndxQWNsE8U0OE4+3b9NVZA9DwFvdKswEQ0o/U0nsXoMVWog==
+X-Received: by 2002:a17:903:b0e:b0:2f7:2f2e:4297 with SMTP id d9443c01a7336-2f7722ffbd9mr44386345ad.19.1797998879700;
+        Tue, 22 Dec 2026 20:07:59 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.217.17])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm81808485ad.52.2026.12.22.20.07.54
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm81808485ad.52.2026.12.22.20.07.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 20:07:56 -0800 (PST)
+        Tue, 22 Dec 2026 20:07:59 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-networking][blacksail][PATCH 6/39] memcached: patch CVE-2026-151645
-Date: Wed, 23 Dec 2026 17:07:00 +1300
-Message-ID: <20261223040733.814184-6-ankur.tyagi85@gmail.com>
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
+	Ankur Tyagi <ankur.tyagi85@gmail.com>
+Subject: [oe][meta-networking][blacksail][PATCH 7/39] wolfssl: Upgrade 5.9.4 -> 5.9.6
+Date: Wed, 23 Dec 2026 17:07:01 +1300
+Message-ID: <20261223040733.814184-7-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223040733.814184-1-ankur.tyagi85@gmail.com>
 References: <20261223040733.814184-1-ankur.tyagi85@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 04:08:04 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134899
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 04:08:05 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134900
 Content-Type: text/plain; charset="utf-8"
 
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+From: Khem Raj <khem.raj@oss.qualcomm.com>
 
-Details:
-https://nvd.nist.gov/vuln/detail/cve-2026-151645
+Security release with 19 CVE fixes, among them:
+- High: CVE-2026-150191 (stale temporary CA in wolfSSL_X509_verify_cert()
+  lets a forged leaf verify), CVE-2026-150192 (wolfSSL_clear() keeps the
+  previous peer public key), CVE-2026-155377 (linuxkm pkcs1 sign stack
+  overflow).
+- Medium: CVE-2026-154341, CVE-2026-118098 (AES T-table timing),
+  CVE-2026-154324 and CVE-2026-151701 (PKCS#7 detached/embedded content
+  verification), CVE-2026-154343 (session ticket state on reused
+  servers), CVE-2026-153398 (STM32 HAL length truncation).
+- Low: CVE-2026-154342, -154296, -154295, -122046, -154291, -121726,
+  -124215, -110038, -154344, -151872.
+New ports (Silicon Labs EFR32xG25 SE, NXP ELE, ELS on RW612, CSEc) and
+assorted fixes.
 
+AI-Generated: Uses Claude Code
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+(cherry picked from commit ac9bede3f2376fada05fcf65d9d230dfd4bed9c8)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../memcached/memcached/CVE-2026-151645.patch | 107 ++++++++++++++++++
- .../memcached/memcached_1.6.45.bb             |   4 +-
- 2 files changed, 110 insertions(+), 1 deletion(-)
- create mode 100644 meta-networking/recipes-support/memcached/memcached/CVE-2026-151645.patch
+ .../wolfssl/{wolfssl_5.9.4.bb => wolfssl_5.9.6.bb}              | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-networking/recipes-connectivity/wolfssl/{wolfssl_5.9.4.bb => wolfssl_5.9.6.bb} (98%)
 
-diff --git a/meta-networking/recipes-support/memcached/memcached/CVE-2026-151645.patch b/meta-networking/recipes-support/memcached/memcached/CVE-2026-151645.patch
-new file mode 100644
-index 0000000000..486648918d
---- /dev/null
-+++ b/meta-networking/recipes-support/memcached/memcached/CVE-2026-151645.patch
-@@ -0,0 +1,107 @@
-+From cff2b86d7829385301f93937d67e72aae2d23d37 Mon Sep 17 00:00:00 2001
-+From: dormando <dormando@rydia.net>
-+Date: Thu, 3 Dec 2026 12:45:28 -0800
-+Subject: [PATCH] proto: segfault on failed set with logs enabled
-+
-+If `watch mutations` is going when an mset fails the daemon may
-+segfault. How did this not get reported before? Was passing a pointer
-+instead of the command number into the logger.
-+
-+Incidentally noticed three of the four callsites to LOGGER_ITEM_STORE
-+weren't using the right number of arguments or arguments in the right
-+places at all. Fixed alongside.
-+
-+Reported by Steve Loeb (research@admiraltylabs.com)
-+
-+(cherry picked from commit 00b9fe459032593bac530db230ec34adece9619b)
-+
-+CVE: CVE-2026-151645
-+Upstream-Status: Backport [https://github.com/memcached/memcached/commit/00b9fe459032593bac530db230ec34adece9619b]
-+Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
-+---
-+ proto_bin.c    | 3 +--
-+ proto_parser.c | 8 ++++----
-+ proto_parser.h | 2 +-
-+ proto_text.c   | 2 +-
-+ 4 files changed, 7 insertions(+), 8 deletions(-)
-+
-+diff --git a/proto_bin.c b/proto_bin.c
-+index 66612f8..88e6619 100644
-+--- a/proto_bin.c
-++++ b/proto_bin.c
-+@@ -1151,8 +1151,7 @@ static void process_bin_update(conn *c, char *extbuf) {
-+         }
-+         /* FIXME: losing c->cmd since it's translated below. refactor? */
-+         LOGGER_LOG(c->thread->l, LOG_MUTATIONS, LOGGER_ITEM_STORE,
-+-                NULL, status, 0, key, nkey, req->message.body.expiration,
-+-                0, c->sfd);
-++                NULL, status, 0, key, nkey, 0, 0, 0, c->sfd);
-+ 
-+         /* Avoid stale data persisting in cache because we failed alloc.
-+          * Unacceptable for SET. Anywhere else too? */
-+diff --git a/proto_parser.c b/proto_parser.c
-+index 163cbf4..1f7ba88 100644
-+--- a/proto_parser.c
-++++ b/proto_parser.c
-+@@ -794,7 +794,7 @@ item *process_update_cmd_start(LIBEVENT_THREAD *t, mcp_parser_t *pr, mc_resp *re
-+             pthread_mutex_unlock(&t->stats.mutex);
-+         }
-+         LOGGER_LOG(t->l, LOG_MUTATIONS, LOGGER_ITEM_STORE,
-+-                NULL, status, comm, key, nkey, 0, 0, t->cur_sfd);
-++                NULL, status, comm, key, nkey, 0, 0, 0, t->cur_sfd);
-+ 
-+         /* Avoid stale data persisting in cache because we failed alloc.
-+          * Unacceptable for SET. Anywhere else too? */
-+@@ -1288,7 +1288,7 @@ error:
-+ }
-+ 
-+ item *process_mset_cmd_start(LIBEVENT_THREAD *t, mcp_parser_t *pr, mc_resp *resp,
-+-        uint64_t *cas_in, bool *has_cas_in, short *comm) {
-++        uint64_t *cas_in, bool *has_cas_in, int *comm) {
-+     char binkey[KEY_MAX_LENGTH]; // if we decode a binary key, put it here.
-+     item *it;
-+     *comm = NREAD_SET;
-+@@ -1377,7 +1377,7 @@ item *process_mset_cmd_start(LIBEVENT_THREAD *t, mcp_parser_t *pr, mc_resp *resp
-+         }
-+         // FIXME: LOGGER_LOG specific to mset, include options.
-+         LOGGER_LOG(t->l, LOG_MUTATIONS, LOGGER_ITEM_STORE,
-+-                NULL, status, comm, key, nkey, 0, t->cur_sfd);
-++                NULL, status, *comm, key, nkey, 0, 0, 0, t->cur_sfd);
-+ 
-+         /* Avoid stale data persisting in cache because we failed alloc. */
-+         // NOTE: only if SET mode?
-+@@ -1425,7 +1425,7 @@ error:
-+ void process_mset_cmd(LIBEVENT_THREAD *t, mcp_parser_t *pr, mc_resp *resp) {
-+     bool has_cas_in = false;
-+     uint64_t cas_in = 0;
-+-    short comm = 0;
-++    int comm = 0;
-+     item *it = process_mset_cmd_start(t, pr, resp, &cas_in, &has_cas_in, &comm);
-+     char *errstr = "CLIENT_ERROR bad command line format";
-+ 
-+diff --git a/proto_parser.h b/proto_parser.h
-+index b4e2c5b..cbf461c 100644
-+--- a/proto_parser.h
-++++ b/proto_parser.h
-+@@ -114,7 +114,7 @@ void process_touch_cmd(LIBEVENT_THREAD *t, mcp_parser_t *pr, mc_resp *resp);
-+ 
-+ void process_mget_cmd(LIBEVENT_THREAD *t, mcp_parser_t *pr, mc_resp *resp, parser_storage_get_cb storage_cb);
-+ item *process_mset_cmd_start(LIBEVENT_THREAD *t, mcp_parser_t *pr, mc_resp *resp,
-+-        uint64_t *cas_in, bool *has_cas_in, short *comm);
-++        uint64_t *cas_in, bool *has_cas_in, int *comm);
-+ void process_mset_cmd(LIBEVENT_THREAD *t, mcp_parser_t *pr, mc_resp *resp);
-+ void process_mdelete_cmd(LIBEVENT_THREAD *t, mcp_parser_t *pr, mc_resp *resp);
-+ void process_marithmetic_cmd(LIBEVENT_THREAD *t, mcp_parser_t *pr, mc_resp *resp);
-+diff --git a/proto_text.c b/proto_text.c
-+index 3ca81f4..23bbb9c 100644
-+--- a/proto_text.c
-++++ b/proto_text.c
-+@@ -690,7 +690,7 @@ static void process_meta_command(conn *c, mcp_parser_t *pr) {
-+ static void process_mset_command(conn *c, mcp_parser_t *pr, mc_resp *resp) {
-+     bool has_cas_in = false;
-+     uint64_t cas_in = 0;
-+-    short comm = 0;
-++    int comm = 0;
-+     item *it;
-+     char *errstr = "CLIENT_ERROR bad command line format";
-+     c->item = it = process_mset_cmd_start(c->thread, pr, resp, &cas_in, &has_cas_in, &comm);
-diff --git a/meta-networking/recipes-support/memcached/memcached_1.6.45.bb b/meta-networking/recipes-support/memcached/memcached_1.6.45.bb
-index 516b97def2..d3b9576bdc 100644
---- a/meta-networking/recipes-support/memcached/memcached_1.6.45.bb
-+++ b/meta-networking/recipes-support/memcached/memcached_1.6.45.bb
-@@ -19,7 +19,9 @@ RDEPENDS:${PN} += "perl perl-module-posix perl-module-autoloader \
-     perl-module-tie-hash bash \
-     "
+diff --git a/meta-networking/recipes-connectivity/wolfssl/wolfssl_5.9.4.bb b/meta-networking/recipes-connectivity/wolfssl/wolfssl_5.9.6.bb
+similarity index 98%
+rename from meta-networking/recipes-connectivity/wolfssl/wolfssl_5.9.4.bb
+rename to meta-networking/recipes-connectivity/wolfssl/wolfssl_5.9.6.bb
+index a2b41b2d3c..8ea03104fc 100644
+--- a/meta-networking/recipes-connectivity/wolfssl/wolfssl_5.9.4.bb
++++ b/meta-networking/recipes-connectivity/wolfssl/wolfssl_5.9.6.bb
+@@ -17,7 +17,7 @@ SRC_URI = " \
+     file://run-ptest \
+ "
  
--SRC_URI = "http://www.memcached.org/files/${BP}.tar.gz"
-+SRC_URI = "http://www.memcached.org/files/${BP}.tar.gz \
-+           file://CVE-2026-151645.patch \
-+"
- SRC_URI[sha256sum] = "d362c64e6d8d5287153501eabf7c85b4a761432fbf53f5d7b085d0bb1653c1dd"
+-SRCREV = "3c5eead44904df64e6a5a1f4ebdce377d35a849a"
++SRCREV = "e45c9bb894c69176b7c1b8c45aa04fbe258a3370"
  
- CVE_STATUS[CVE-2022-26635] = "disputed: this is a problem of applications using php-memcached inproperly"
+ 
+ inherit autotools ptest
