@@ -1,166 +1,160 @@
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.6610.1798015227316561279
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.2326.1797991266139399421
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 23 Dec 2026 00:40:27 -0800
+ Tue, 22 Dec 2026 18:01:06 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=Ibg9FShY;
- dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=cg1FcHpu;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.168.131, mailfrom: anuj.mittal@oss.qualcomm.com)
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7pPGG2805074
-	for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 08:40:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	uZKyUrdvWctIukfBOjn1NL22fMbnY6ZDnRuNvsR4gKk=; b=Ibg9FShYfQv4bu09
-	woCNoOPCFuTrglQCdFiwVrd+AM/dQCOmzJwq5G3M8W2XCmqYxFyXkdUpSJimfFea
-	oFTHkXCcLF2E8rBMqPdlMbBbqBuFEBXqu2svict/JGBr6qMJMdXJk2iKAttAStQh
-	ajgmEJ7gjDWLfdUk7d6XsjbbVBkUb/o+4nMnvLhg7i/IUcFY279ptpQHFjtYQN6G
-	5D1XnNaKwe4W7JL9KbyyAl/WuLWUhDPryrUBpQti0dfGZh1ZKYBRZQWPSBMO7fmO
-	cedipdKtf+yeLPrZrpPO6rASX9kSUxXNDFuDFwCa3CXMCU/CzAzY0p3YviP+zVql
-	/2de2w==
-Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com [209.85.128.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr6c5s0fn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 08:40:26 +0000 (GMT)
-Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b8e33a8047so24829447b3.0
-        for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 00:40:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798015225; cv=none;
-        d=google.com; s=arc-20260327;
-        b=p8dUujn6HJfTFyLL1xj7hTrRtpb+xxKG9P3C3OE0smk1DCIUtBvxw6et/4wDYHY1kj
-         5QEBgyGbdlKBGStqUHRGYYYh7/upc05uqoOFP69YDWTa9k0TvkQzot+J+SNlctWc+GNK
-         EbD0W0I6g1a5TbMLW54Wrc/3gil/H70NVc6K+EUxqcLWk5h67sW8Bi7NV3ZcZbfAHL+e
-         STtZj3hUGJBZThWcHAnOH9V6fKNoS/7iLQn4W4LglYrwXxPhzBZPlUECyCI5GEdLwyLj
-         u362D2I2DJ9za2XhgkLKZDH0TZpMtxaP7ASlUmHZsGE1VHCMr/AngbQRa9IN6yi8J1rm
-         BFxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=uZKyUrdvWctIukfBOjn1NL22fMbnY6ZDnRuNvsR4gKk=;
-        fh=B8OgNrAPKFoGu3L+LqCtF7j7FRsB/5KMJT+2dv1jVR8=;
-        b=pjGdLT5FGwTYWUI60lWNFMQbMCxBMFQyETKVXTS9uN8O/hq8yJayOc6tUWYKUW/UDK
-         l3oOEuIurecTAJ4TZs5pjwjPbd9SPfX+wFp/mqH0FMXdjVJd3FPZM0gjwc6+IRQF12vI
-         IX5JUtICuiJ+neZ1BcGM8E9afjqwosvRk9n1J8GVlgk0jXG8BCxazOiyVXVWo+nd90xl
-         UnBBshOZiW5znSlv1A9d2AQox5KfN0pqbLaB0zvI22QNrQSlaLnkNZbY02upkF2ueoPY
-         WLtlvbHJfCMPjx911RT269Nk3J9QwQeq205lnqV+EiazdKAjCgoeMm/oH+QBtfY9Dc2V
-         O2oA==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798015225; x=1798620025; darn=lists.openembedded.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uZKyUrdvWctIukfBOjn1NL22fMbnY6ZDnRuNvsR4gKk=;
-        b=cg1FcHpumNAloQORJrhhctN1HtJ2RomRsb2ExlYp4NtVRRw9a7636coVbsIV7E9Y0w
-         8iXnb707c5h7KU9yweN5JhqVm/dWg14lXoJZgN0w2catRWmcGoKj+4fTrYDeHX9wOwGD
-         tnafUT9voLG5sHVCzDIVsdwe6BLgrnWbdxorx9hrRxndDAt8N0Xdfp2DxWnj3N/fAvox
-         rL5qAwNb9825fRWg0s9uRw715PtPTnIPnHfwzeMpDAAq3IlkwQGBHzLe+iFddSUKOv9a
-         6CQfRm0kb67s2Hpns5vFHnnzIzYrbjeQOMns6cCf1lZHAMiQw42N0FYJRuHjuCV1eL+L
-         7rjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798015225; x=1798620025;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uZKyUrdvWctIukfBOjn1NL22fMbnY6ZDnRuNvsR4gKk=;
-        b=oL9ynJQaHSYqelhDV2JdmJtWyijbrTmhk2GHWOADr4vJXoFer9fcGEu1TONKuNzzlK
-         N5guVRXd1SQb9NzP10P/36I+ley+sEds15POrqe4LKqqHw6RRhV60mS1+NymZOwpu/qf
-         X1TAgwQFgKlHpP6hDNXfl1v2/oSvwycno8h8aWXgR1gXeROp3TVZem84o89d4PS8Wc1G
-         e1remaRNjxlPLdJGd+hDck2H/AHI5zpy7LMY0QxCX8vy5jmkuaaMaMIFxGdkuMzI5o4r
-         ruYut7uKfHfGMKvk9msfCviXWu3vMctZ5jdUfuanMA6ig3rapt2MMicpRkTQiwm9SqIg
-         IjLQ==
-X-Gm-Message-State: AB4q+uHHRG2RkkBwXLWl1kameC2QRM3twivl6lhFG88CzNtfgjl/j/Pp
-	XRfw31RkUrXQP1lpM1acKg3AFOXVCiek35+CjY68gdth/WDAt6uziJ5NE6o8wd1fLHGoB06ttVk
-	Wut6RMGdV+XZzPcx4jXXgXtS+cVb0y31+cltdpG7hOtwUX7fQVwExt2zoc1yT+nSQsllbi+tNnK
-	XTyysWNv+TtLp+Vf/FprikefVobM+hcCJW2tDJ11DldR9frURFK/owVRizrgr5zTKMwH2uohdm
-X-Gm-Gg: AZFdTZcb8MZr2ptIzyur6CODPmVzM1unqMWs4/fQnUS2fTzBlDgMpA0lQnIki0fW7x6
-	g+ei33IS8d9o0Kbor1o3nmBxxbEsJwQ2jNn27FoAtKj/npJ1pRi8ew6tAclPOUNTjT0dQDLaLtn
-	9KgqLi6FX4HBR1cT4TNOcmOt6aiNhzbTGTYxL6cE91CqANrXdL/H/7bPA3GsQNgiCC9RBY
-X-Received: by 2002:a05:690c:c10e:b0:8b8:eff3:b3e3 with SMTP id 00721157ae682-8b91931428dmr18096047b3.50.1798015225566;
-        Wed, 23 Dec 2026 00:40:25 -0800 (PST)
-X-Received: by 2002:a05:690c:c10e:b0:8b8:eff3:b3e3 with SMTP id
- 00721157ae682-8b91931428dmr18095947b3.50.1798015225141; Wed, 23 Dec 2026
- 00:40:25 -0800 (PST)
+ dkim=pass header.i=@kernel.org header.s=k20260515 header.b=c3MyNHf7;
+ spf=pass (domain: kernel.org, ip: 172.105.4.254, mailfrom: devnull+thomas.roosesweb.de@kernel.org)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E976261543;
+	Wed, 23 Dec 2026 02:01:04 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797991264;
+	b=bQEeHFobO+nB/0gDrepH3J1kXvnWf3wdkE1dV4CjuZ1d7Q0BXPJXD1TksNn2ZOP58ya4
+	 Lvap0uOws08i0PJK0WGP4fWt6w4RMi+cVW9qJ6n1MZnyYoOR5slA1Zje5owNWfAiIAlRa
+	 NryE8JW3s5wA+SQ5AjHj6dTW1Gbcnzs0jdXFUI/CA/f5YaF6QG5OEboECT7n2qpXht6Lh
+	 MHCFrCOFRqor4byCbIFDfo5j+/17gdyyjOMIYCSP2FoKj6hsQW0QYJl+x9u6qVJaM1gdd
+	 LXPJZG0ptMYTZEAcOCSrAtbS4Jf4UC1HGIAEf75+zCuXYLYLGocG7UdfUgde/1e71EA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797991264;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=Gr75SYCkPNOd6PlCGpTiHCxBLPzLlKVb1VR+GfEWKgM=;
+	b=vVdR5cXO+uXeUJCZzHGLOsAkwX6l6u5NwRqeNKNCWdtyD0KW9qYk53njMUBuuk6YH+lq
+	 naMxox/ubhnzCHEzlHO5qBRDPcnbW586y46CiC+/3PRPn8IBve82UMhKwkkTYVyTjnemX
+	 L6iBeAOtbpV6Q2Obz9SJelEDhVq0rOQXEcmZ2jmmc+J3SPY8I/k/XYRT74VB2TWRVNdeN
+	 KurlbFIluWbzpYvvjGDabu04DVgkBoLh+GbTU6SP9DcoURt7NSq6Mx3omPgT2IloT6HU+
+	 DR/qej0SiJ6mnY5y/6CFOvgPgV5PSroJ2wE3N+vqzB9mSkl3i3kZaJ6rP9SSX9plE0w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id EE1EF1F000D9;
+	Wed, 23 Dec 2026 02:01:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797991264;
+	bh=Gr75SYCkPNOd6PlCGpTiHCxBLPzLlKVb1VR+GfEWKgM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=c3MyNHf7NmBvgmIqn+GnVhPF5koSEaGVNP2AW0NyzPXwCkR4GEYKLcGgkrG4gg0AL
+	 xeR90HBG82Pzy04lQb25lOSHhCEOcSaeWFD6feId8VgBbB+DzHx5VXJx5qP0qWacA7
+	 HT6niJBtmgrh7zQQBwY6x8ogqRrxFpfqOT+uXBN9QOJK2q5/hC1AvP6IGkN+j0A3Mt
+	 vGYMRtmoJo8U+bVOwT/Ttb3TFKOSovtTU3/E8AzJ8Ax5bHzJqVmBvtb/8bw5tDQbPI
+	 dYWXN6CQDxU8bBnFxdzI1AduOVIkv3C+s6MlQx/WtwSfXDPq6hjSMliHJ4HiN9ol42
+	 wGa3Nigi93F0Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4CEE556CD2;
+	Wed, 23 Dec 2026 02:01:03 +0000 (UTC)
+From: "Thomas Roos via B4 Relay" <thomas@roosesweb.de>
+Subject: [meta-python][PATCH v2 00/11] Recipes for Home Assistant 2026.12
+Date: Wed, 23 Dec 2026 03:01:02 +0100
+Message-Id: <20261223-to-meta-python-v2-0-e9ce0caf087a@roosesweb.de>
 MIME-Version: 1.0
-References: <EA3PR07MB23181319575071969DA93C0C058158A@EA3PR07MB231813.namprd07.prod.outlook.com>
-In-Reply-To: <EA3PR07MB23181319575071969DA93C0C058158A@EA3PR07MB231813.namprd07.prod.outlook.com>
-From: Anuj Mittal <anuj.mittal@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 16:40:13 +0800
-X-Gm-Features: Aa3M54rbi_Ov9MC695xXxB2IX8dXEhnRzbiXZiI5FM-zKACkjjviVlun3zkrwJU
-Message-ID: <CA+s=J=y0a1E6J+bu0kxfNX+vM9bR6T-JA2X0EFOqLd_hEbzaCA@mail.gmail.com>
-Subject: Re: [oe] [meta-xfce][wrynose] Please backport 175d2fca (xfce4-panel
- build race fix)
-To: eric.schikschneit@novatechautomation.com
-Cc: "openembedded-devel@lists.openembedded.org" <openembedded-devel@lists.openembedded.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzMiBTYWx0ZWRfX9JzQCaPlkYUN
- VBot8S3Zs6Sz7XVVC76Oeq68YPxAHS+9h5QsDl/HFZE89hNPscZEKv4bwY5mVsRPExAPYSr0nsn
- GW0Fd73W5poNDt8FgjrI6pG6Zi1jdWV6KlOwcKZdPS5OL6aqfETsEtsROoNA2JroDVC4XEVmsgH
- tYGEhhppR9Vct6KH+ACG5pF/qUr4uTUKWSQ4U74BpEiyp10LUAj7514tNCPzRrZeeVjL8LxPu8s
- fqB6BPimBbAt9EIPXrHW+hU+Zit4ANGKhQXs/K8TjBwI7jGaetb2g7ieFPJfwlogv3gubupHrRJ
- hcVgnRtDX9rIBcUkfJhrYkf9pdFRDEieBGmo41Qzam/sU4U3J10jjuASwq4mlAhKMBjHlnPIulm
- oVDT3DDjCQSGXwlp4irq1EQbpcktAdogyWdtY5oGKNcxoS+rAda9ceJMfJXOvodfblH/F9caLld
- 1Mpk/Us1ztmtHjRC3DQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzMiBTYWx0ZWRfX6xjIuxLVTg3M
- uSNNuRFvywyBip8/Z8wHUAaeHYmDUNQZZRCwMBBZVRKR2U8+TfWCXIWxYp1AvMTB3/n6tkPlMKA
- gvOZOhIk+4Tfes3qjpWXwoLh9J0wpWo=
-X-Proofpoint-GUID: 1khURLqpn2pdswyh2MtG1WjA_AXyFe-z
-X-Authority-Analysis: v=2.4 cv=RbYFmFtv c=1 sm=1 tr=0 ts=6b2b88fa cx=c_pps
- a=72HoHk1woDtn7btP4rdmlg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_K5XuSEh1TEqbUxoQ0s3:22 a=Q4-j1AaZAAAA:8 a=HDmxMx0niRB1k1rzNw8A:9
- a=QEXdDO2ut3YA:10 a=kA6IBgd4cpdPkAWqgNAz:22 a=9H3Qd4_ONW2Ztcrla5EB:22
-X-Proofpoint-ORIG-GUID: 1khURLqpn2pdswyh2MtG1WjA_AXyFe-z
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 clxscore=1015 adultscore=0 lowpriorityscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 bulkscore=0 suspectscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230032
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/03MQQrCMBBG4auEf90BndoEcpXSRRtHO4JJSVJRS
+ u8u6sblW7xvQ5GsUuDNhiwPLZoivOHGIMxjvArpGd6AD2yPzEw10V3qSMurzilS51q27Dpnwwm
+ NwZLlos8v2A+/Lut0k1A/Sv+3Dtj3N5+IzYd/AAAA
+X-Change-ID: 20261222-to-meta-python-5732627576c4
+To: openembedded-devel@lists.openembedded.org
+Cc: Thomas Roos <thomas@roosesweb.de>, Khem Raj <raj.khem@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797991262; l=3845;
+ i=thomas@roosesweb.de; s=20261222; h=from:subject:message-id;
+ bh=xv9E57h1QtWXCUUSC/VgimCKM4d4pgus9eJ2YC3r6os=;
+ b=PIVwuzvZyp2QmWyr72VbVjUG/oGf894N3XCkswycbFWyszWLMgyn3rgo7ImbuhV10IeYBcwkl
+ tN9RONLCzZvAfJ4nQqcVpaA7AOGraVpJ4wFP9RWsIbutUJ+Swmk0LRV
+X-Developer-Key: i=thomas@roosesweb.de; a=ed25519;
+ pk=GZwKL/Qvq2KBmk/P/CZ47Z5bSM9Exb7p633PoRhVb8E=
+X-Endpoint-Received: by B4 Relay for thomas@roosesweb.de/20261222 with
+ auth_id=1967
+X-Original-From: Thomas Roos <thomas@roosesweb.de>
+Reply-To: thomas@roosesweb.de
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 08:40:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134953
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 08:42:04 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134954
 
-On Wed, Dec 23, 2026 at 7:20=E2=80=AFAM Eric Schikschneit via
-openembedded-devel
-<eric.schikschneit=3Dnovatechautomation.com@lists.openembedded.org>
-wrote:
->
-> Hi,
->
-> Could 175d2fca5e "xfce4-panel: backport patches to fix build failure" be
-> cherry-picked from master to wrynose?
->
-> wrynose is still on xfce4-panel 4.21.1, where parallel builds can fail
-> intermittently with:
->
->   libxfce4panel/libxfce4panel-enum-types.h: No such file or directory
->
-> This is xfce4-panel issue #969. master got the fix in 175d2fca5e and
-> later moved to 4.21.2, which includes it. wrynose has neither.
->
-> We hit the failure compiling common/panel-xfconf.c at -j 20. We were
-> carrying a local patch at the time that ordered the header for some
-> targets but not for libpanel_common. The upstream fix covers that
-> target too, so we have replaced our patch with it.
->
-> The commit cherry-picks cleanly onto wrynose. It adds two upstream
-> backports (c259dfbb and 151fec5f), which change meson.build files and
-> turn libxfce4panel.h into a generated header.
->
-> With the same two patches applied on wrynose, five clean xfce4-panel
-> rebuilds and a full XFCE image build passed at -j 20 (aarch64). The race
-> is intermittent, so that is not proof, but we have not seen it since.
->
-> I can send the cherry-pick as a patch if that is easier.
+These recipes are needed for Home Assistant 2026.12.3 in meta-homeassistant
+(https://github.com/meta-homeassistant/meta-homeassistant/pull/217), but they
+are not specific to it.
 
-Yes, please send the cherry-pick so it's not missed.
+- tinycss2 imports webencodings, but did not depend on it.
+- pyzipper is a new dependency of xknxproject. It is patched to use pycryptodome,
+  so pycryptodomex is not needed any more.
+- meteorjson is a fork of orjson, which several packages switched to.
+  meteorjson-orjson provides the orjson module on top of it.
+- sqlalchemy 2.1 needs a small patch until openembedded-core has Cython 3.3.
+- pillow gets WebP support.
+- The other recipes are new dependencies.
 
-Thanks,
+Tested on qemux86-64: the ptests of pyzipper, dpkt, striprtf, asyncpg and
+meteorjson-orjson pass, and so do those of xknxproject, which uses pyzipper and
+striprtf. The ptests of Home Assistant, aiortsp, pyrate-limiter and meteorjson
+were run with v1 and not repeated; the last three recipes did not change.
 
-Anuj
+Signed-off-by: Thomas Roos <thomas@roosesweb.de>
+---
+Changes in v2:
+- Drop python3-pycryptodomex, as asked by Khem. The other users of it that I know
+  are in other layers, and I have patches for them as well.
+- python3-pyzipper: use pycryptodome, update to 0.4.0, which fixes
+  CVE-2026-44722, and update the license.
+- python3-pyzipper, python3-dpkt, python3-striprtf, python3-asyncpg,
+  python3-meteorjson-orjson: add ptests.
+- python3-sqlalchemy: fix the format of the Upstream-Status in the patch.
+- Link to v1: https://lore.kernel.org/r/20261222-to-meta-python-v1-0-c8dba9241292@roosesweb.de
+
+To: openembedded-devel@lists.openembedded.org
+Cc: Khem Raj <raj.khem@gmail.com>
+
+---
+Thomas Roos (11):
+      python3-tinycss2: add missing runtime dependency
+      python3-meteorjson: add recipe
+      python3-meteorjson-orjson: add recipe
+      python3-sqlalchemy: upgrade 2.0.54 -> 2.1.10
+      python3-dpkt: add recipe
+      python3-aiortsp: add recipe
+      python3-pyrate-limiter: add recipe
+      python3-pyzipper: add recipe
+      python3-striprtf: add recipe
+      python3-pillow: enable WebP support
+      python3-asyncpg: add recipe
+
+ .../include/ptest-packagelists-meta-python.inc     |   8 ++
+ .../python/python3-aiortsp_1.4.0.bb                |  19 +++
+ .../python/python3-asyncpg/run-ptest               |   4 +
+ .../python/python3-asyncpg_0.32.0.bb               |  25 ++++
+ .../recipes-devtools/python/python3-dpkt/run-ptest |   3 +
+ .../recipes-devtools/python/python3-dpkt_1.9.8.bb  |  15 ++
+ .../python/python3-meteorjson-crates.inc           |  62 ++++++++
+ .../python3-meteorjson-orjson/test_orjson.py       |  12 ++
+ .../python/python3-meteorjson-orjson_0.1.0.bb      |  22 +++
+ ...1-Guard-avx512-module-with-x86-target-cfg.patch |  37 +++++
+ ...eature-detection-macro-in-pystrref-object.patch |  34 +++++
+ ...ep-loads-in-a-64-KiB-worker-thread-after-.patch | 159 +++++++++++++++++++++
+ .../python/python3-meteorjson_3.13.0.bb            |  58 ++++++++
+ .../python/python3-pillow_13.0.0.bb                |   4 +-
+ .../python/python3-pyrate-limiter_4.5.1.bb         |  34 +++++
+ ...Use-pycryptodome-instead-of-pycryptodomex.patch | 106 ++++++++++++++
+ ...0002-pyproject.toml-only-package-pyzipper.patch |  28 ++++
+ .../python/python3-pyzipper/run-ptest              |   4 +
+ .../python/python3-pyzipper_0.4.0.bb               |  29 ++++
+ .../0001-pyproject.toml-accept-Cython-3.2.patch    |  34 +++++
+ ...hemy_2.0.54.bb => python3-sqlalchemy_2.1.10.bb} |   6 +-
+ .../python/python3-striprtf_0.0.29.bb              |  13 ++
+ .../python/python3-tinycss2_1.5.1.bb               |   2 +
+ 23 files changed, 715 insertions(+), 3 deletions(-)
+---
+base-commit: 27c62307166e9d74a45f23c1191cc5757fccee18
+change-id: 20261222-to-meta-python-5732627576c4
+
+Best regards,
+--  
+Thomas Roos <thomas@roosesweb.de>
+
+
