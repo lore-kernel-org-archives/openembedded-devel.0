@@ -1,209 +1,291 @@
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.4063.1797999964750388252
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4062.1797999967109422041
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 22 Dec 2026 20:26:04 -0800
+ Tue, 22 Dec 2026 20:26:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=IcNClHYy;
- spf=pass (domain: gmail.com, ip: 209.85.214.174, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f7607efdb3so12310395ad.3
-        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 20:26:04 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=OhKSYkX9;
+ spf=pass (domain: gmail.com, ip: 209.85.214.175, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f1d18fbb98so10345245ad.3
+        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 20:26:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797999964; x=1798604764; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797999966; x=1798604766; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JS9J+VecJ0/P+DaSss7Xmk2Dj/vrKN7Y15LRG0XPYRQ=;
-        b=IcNClHYyHkrUvRm+kqOF6q7UDKPZCtqobFqdyL5SFOZaLCO5EQjH8VqVKhtuiSFQKb
-         ffnek1skHVAMdTIINJvF3PzPfu11/tQXjwxz4j3emJeoaaWOw3JnAt34zUV6itpb1IEG
-         uMzdc6wxgCFiGv59zm+n9IcSMSGTe+/agAIS1GVnexVJfrSjdke5LhbecJvNrYpZTuvC
-         /SxGOMw5dhU01GT83hcWHo2+I/ypdFzGRvoSwMCMXxEWKGiSLIc8jsGepoWFmJslwx4N
-         vX6KjdzFTI7qRzEjDh6atgfkyiFm97B8b5HuFPmJukCJOIpg5zZJIR4gSnh/9Ifp4+sd
-         b6vg==
+        bh=9doT02UxHC106eCKIdbPBY/YyMzNtTS+mVG1YXr0G84=;
+        b=OhKSYkX9vBg7tTdcdzvHjZzCuyJ5qpVVi+LRzhGOmcZhQ+Pu/JwknRm53Z/8QjzOTn
+         T/gUbfMA6u2H58t9AoRPjCfRVvNWvmkS/JqOQu+qJd7Mr4GkxhQ31mkm3GshAJSRU7Pm
+         L1K00GIwo2cbw3EQ1QiRx9l3B3jLOQe5XeNXKYk6/WgC0bdPc1eIunwidBXYKaA/uzt+
+         k+6keaMuCNwtahKabS4iV1x+ATywU38H5uR2sDIo71MmP1pFNh3QPY1a/4WrwAmxEBYJ
+         lzokNWU/sINKqTNnQjKIRZ1fCjhaBNdQCuxkLaenZiSjbEAMecKQA16xP0qWODF3sd9E
+         zIYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797999964; x=1798604764;
+        d=1e100.net; s=20260707; t=1797999966; x=1798604766;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JS9J+VecJ0/P+DaSss7Xmk2Dj/vrKN7Y15LRG0XPYRQ=;
-        b=iMqspdw+M8lIrnQ00kP+/KJwtCjz3H4Jf6B3PF9eYNAi9fr8jbmgab3xWcyaDAGjZ8
-         kMTdVJhkBlrH9j6Lsp7sBgHz0MyQ2GzXtFa3TgiSBAumGTbZINw3opyEsFx0LZCh3rKK
-         PszhSsYExQZsqIfvtqFiXDKfZj1YalBqb/+Idc9a1qESZy4eL4IJDx319yYptUsiNTmj
-         i2WPYdSM1NGtVz8AQGyB+hdLlyIMip+qGUQAD7JLo3CZeCIQpeo+xO8CRtml0nm+/7+w
-         353deF2w6ulAeYOu20ST+bHMW8p2PxQt9/61IHFlsSgkhNDgONEseprPxf4QxcCBBTTK
-         +iiA==
-X-Gm-Message-State: AB4q+uFXWVXqemqT4rcmSp0ze/CcvnlxlSDqQKYiqP0ubb12F7QP3Ivb
-	MbzsC3dp7fH5RQaaepA+82/0nu/8w+WCcaQDaVtoEqj1UHFYnPE6DqYXdub8XA==
-X-Gm-Gg: AZFdTZf9AMVtORb02zf1YjyNH2/pfH96aq4XO1lFibcdX//HW3agbMYSApTQV7eNj3T
-	sd1e/PudNC+pTSY8xCUnUVYl3LA42rMrl/ME1qqUiK5SxlvORxOkL8bQ4T9KlCRQY/IIxHO6/s0
-	pX5Ahl9uulXKC66w6fCRxMxB2fiXr4U6bizifxPvLKUNv3fvQHQcWNuae1+qM8szryx4PtBUw2V
-	IsIMCq6O85ddP/ho7ryJAynIXmwfBTv2lZg5QxQrtZTAwTdN9VEagQj5qko2i0PzYt8SBqyK/pw
-	r7qB38bxYz9n9VWu0+FZBohDWa6Sbzg2wRshFzfGPsUrNdtXFtAlxjJMFCODDkQTqQxpAr6uk4j
-	1yvjWblZN9m6mkiWFoF8pLxBSfvDDCEwUjg2CMFH11vA9sz9y+GdZzKA0ZhJW7Woaw6YxU16XXK
-	Ja/cvNDXlJH4IwbeYVYs42Qykqq4b9gsO0WYKybtqG6RrUX8SH6pxxkn3F1EvJJJWGjcW6zaFYI
-	YqZs/BYEOJlW4re99fN/5sTuINoxCF48qyIfWYR2jw9GNCtuby/1IZQ1bFLSBnBLmiA56axMYde
-	F1aJn4Vex2DXd36vclWPAcZRkEOITZd6bFHnuWTOQBc1k7TghBuQZGtiLzVPvpYrysL4rqQQ7Wk
-	gzjv1Hnui+8QOhrRkXCyHEPPY/HaHJ4TmjRCQWKs1WoSXKw==
-X-Received: by 2002:a17:902:e747:b0:2f7:192f:f4df with SMTP id d9443c01a7336-2f77210bb0fmr42128955ad.1.1797999964066;
-        Tue, 22 Dec 2026 20:26:04 -0800 (PST)
+        bh=9doT02UxHC106eCKIdbPBY/YyMzNtTS+mVG1YXr0G84=;
+        b=HMWoGNBaA9xMZSHNoF33QkKOyhoxtSM+fdcGUDo7o5Am+YJMW8NkZkDMq8pJt5NLYw
+         xm2WQE6HIoAH2LRG8MQtIS7PlJgo88nRaKx5eiDuXEozmNdy/oOIoY/EzUXG9pc+gWwy
+         S2H4ItQscuSKlaMoI6qyeUeKM1VSK4Y5XF4HqacKPxGeeaeGzTc1m9PUIyo14LjiMGJD
+         dprwI7K6IAkvgFmxtx+r1ReL/Z3g3w5xCthc4FiElvUtxLrloOewoXvAGN0l9N+FpUFJ
+         GEbMmRQPaSnNp5uCE/PMuHcoBE+3DG+azR3IjRs89JVzBRpzHwTXxcJie4SMi0cFCDSq
+         jDZw==
+X-Gm-Message-State: AB4q+uHz3LGJBe0YdBgyzEQv8lCAj04c8PR2EOQVSKhKQN5X9+1FW9Ox
+	fPdP6HUvh7IXKOBefE8MbJ/O3SG6f4FrPUbOEodL26m0lH+2miW9B9aQTac8TQ==
+X-Gm-Gg: AZFdTZeRmBoIFBzshkiscBM0JOHIqumcDW8ZlVC9d04/YQ06g6j37ljM9cjLzDLkiHs
+	3VIM2lzrCsNk7U9HgRmdfVCjhW5MKSnD1IFmHCuTjeQEETeDeKuim+jjNuZsEJFDQKJGDBSAReX
+	4w5aR86a1H3X3NsR4C10HI9W9cvO+NAMCry7iLJR9LpGYkdFGFRjwrf0+P+9b5DhLxnyAsHLkk+
+	V1x9n+RN79LeKsBWwd2PMU24G3UnMpGFVhs7nfgd9y8M/e5fILlgb2BNFhjCfTZ5p3ZgHP7cNKq
+	5WwnkiAJzTB04K6YtH4GAPrQN+bzr1nyaK4ATlf7SzX+dh+TRfkwOCHEYcBHR2KAQWSkm+70HAv
+	qgGSYNPCVJ7fx+ETEWChssRauP5xYuJ+wN/emIMw2kBDKNS58aatIFqP+P0fv77VqVXWCL9pDAW
+	9oLIPEcAqrGPJFIixQmijwrGTsz68vkPVND3wR5ehIsO+X4SljreYsr6yXHro0Oz6L1Bo3pY5Qc
+	C7TfJo+ElxWOx49eFGNoF9fV0o/gnVy/df41lgL5WQaQksgFeDcMY33buQsYXXbhB5ttAHUvYCZ
+	WcGkJHZG3dp/+VYEI0iZx6wKpa7Xk1fWt2ECVWcrwG1DZ56YVX5FsauNfMxRmZe1A+SBnC1xzow
+	HP3XvAmZ/0WUzhRoikeK0Y4GTeOfAZysQBIgS/VCWbUCVGQ==
+X-Received: by 2002:a17:902:ef4f:b0:2f7:67ee:c4af with SMTP id d9443c01a7336-2f77215ffe0mr45151335ad.51.1797999966391;
+        Tue, 22 Dec 2026 20:26:06 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.217.17])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f749003e7fsm50843245ad.64.2026.12.22.20.26.01
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f749003e7fsm50843245ad.64.2026.12.22.20.26.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 20:26:03 -0800 (PST)
+        Tue, 22 Dec 2026 20:26:06 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
 Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-oe][PATCH 5/10] hostapd: patch CVE-2026-156774
-Date: Wed, 23 Dec 2026 17:25:39 +1300
-Message-ID: <20261223042544.906635-5-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-oe][PATCH 6/10] hostapd: patch CVE-2026-156776
+Date: Wed, 23 Dec 2026 17:25:40 +1300
+Message-ID: <20261223042544.906635-6-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223042544.906635-1-ankur.tyagi85@gmail.com>
 References: <20261223042544.906635-1-ankur.tyagi85@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 04:26:07 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134937
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 04:26:08 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134938
 Content-Type: text/plain; charset="utf-8"
 
 From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
 Details:
-https://nvd.nist.gov/vuln/detail/cve-2026-156774
+https://nvd.nist.gov/vuln/detail/cve-2026-156776
 
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../hostapd/hostapd/CVE-2026-156774_1.patch   | 48 +++++++++++++++++
- .../hostapd/hostapd/CVE-2026-156774_2.patch   | 54 +++++++++++++++++++
- .../hostapd/hostapd_2.12.2.bb                 |  2 +
- 3 files changed, 104 insertions(+)
- create mode 100644 meta-oe/recipes-connectivity/hostapd/hostapd/CVE-2026-156774_1.patch
- create mode 100644 meta-oe/recipes-connectivity/hostapd/hostapd/CVE-2026-156774_2.patch
+ .../hostapd/hostapd/CVE-2026-156776.patch     | 193 ++++++++++++++++++
+ .../hostapd/hostapd_2.12.2.bb                 |   1 +
+ 2 files changed, 194 insertions(+)
+ create mode 100644 meta-oe/recipes-connectivity/hostapd/hostapd/CVE-2026-156776.patch
 
-diff --git a/meta-oe/recipes-connectivity/hostapd/hostapd/CVE-2026-156774_1.patch b/meta-oe/recipes-connectivity/hostapd/hostapd/CVE-2026-156774_1.patch
+diff --git a/meta-oe/recipes-connectivity/hostapd/hostapd/CVE-2026-156776.patch b/meta-oe/recipes-connectivity/hostapd/hostapd/CVE-2026-156776.patch
 new file mode 100644
-index 0000000000..fe96596087
+index 0000000000..c53515c1d1
 --- /dev/null
-+++ b/meta-oe/recipes-connectivity/hostapd/hostapd/CVE-2026-156774_1.patch
-@@ -0,0 +1,48 @@
-+From cfb29367112d86daa580c263ac25c7c79e535a74 Mon Sep 17 00:00:00 2001
-+From: Jouni Malinen <jouni.malinen@oss.qualcomm.com>
-+Date: Sat, 19 Dec 2026 13:57:31 +0200
-+Subject: [PATCH] AP MLD: Ignore (Re)Association Request frame MLE from non-ML
-+ STAs
-+
-+hostapd_process_ml_assoc_req() already checked that the MLD MAC address
-+indicated in the (Re)Association Request frame MLE matches the one from
-+an earlier authentication, but this check is not sufficient to catch the
-+case where all zeros address is in the unused data structure. Handle
-+this corner case by explicitly checking that the STA has been marked to
-+be a non-AP MLD before accepting MLE information during association.
-+
-+This avoids unexpected behavior from cases where a STA entry that is not
-+marked as a non-AP MLD might have partial ML information stored into it
-+and might have impact to other links based on whaever information about
-+claimed partners links was parsed from the MLE.
-+
-+Fixes: 5f5db9366cde ("AP: MLO: Process Multi-Link element from (Re)Association Request frame")
-+Signed-off-by: Jouni Malinen <jouni.malinen@oss.qualcomm.com>
-+(cherry picked from commit f47c4864958cd995e33724b3017a963b0945e0d1)
-+
-+CVE: CVE-2026-156774
-+Upstream-Status: Backport [https://git.w1.fi/cgit/hostap/commit/?id=f47c4864958cd995e33724b3017a963b0945e0d1]
-+
-+Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
-+---
-+ src/ap/ieee802_11_eht.c | 7 +++++++
-+ 1 file changed, 7 insertions(+)
-+
-+diff --git a/src/ap/ieee802_11_eht.c b/src/ap/ieee802_11_eht.c
-+index 067ad4a08..91112400f 100644
-+--- a/src/ap/ieee802_11_eht.c
-++++ b/src/ap/ieee802_11_eht.c
-+@@ -1291,6 +1291,13 @@ u16 hostapd_process_ml_assoc_req(struct hostapd_data *hapd,
-+ 	const u8 *ml_end;
-+ 	u8 saved_peer_addr[ETH_ALEN];
-+ 
-++	if (!ap_sta_is_mld(hapd, sta)) {
-++		if (elems->basic_mle)
-++			wpa_printf(MSG_DEBUG,
-++				   "MLD: Ignore (Re)Association Request frame MLE from a STA that did not include MLE in authentication");
-++		return WLAN_STATUS_SUCCESS;
-++	}
-++
-+ 	mlbuf = ieee802_11_defrag(elems->basic_mle, elems->basic_mle_len, true);
-+ 	if (!mlbuf)
-+ 		return WLAN_STATUS_SUCCESS;
-diff --git a/meta-oe/recipes-connectivity/hostapd/hostapd/CVE-2026-156774_2.patch b/meta-oe/recipes-connectivity/hostapd/hostapd/CVE-2026-156774_2.patch
-new file mode 100644
-index 0000000000..921605567d
---- /dev/null
-+++ b/meta-oe/recipes-connectivity/hostapd/hostapd/CVE-2026-156774_2.patch
-@@ -0,0 +1,54 @@
-+From bca34eb164851af870a3a88c7b40070acabd6edc Mon Sep 17 00:00:00 2001
++++ b/meta-oe/recipes-connectivity/hostapd/hostapd/CVE-2026-156776.patch
+@@ -0,0 +1,193 @@
++From 4c78f380bd9b96a61bb39e6e7921ae04b53e8b76 Mon Sep 17 00:00:00 2001
 +From: Laurenz Kruty <oss-security@proofnet.de>
-+Date: Thu, 17 Dec 2026 18:41:33 +0000
-+Subject: [PATCH] AP MLD: Bind VLAN on partner links only for a non-AP MLD
++Date: Thu, 17 Dec 2026 16:33:47 +0000
++Subject: [PATCH] EAPOL auth: Fix use-after-free when a step frees the state
++ machine
 +
-+ap_sta_bind_vlan() also bound the STA entries with the same MAC address
-+on the partner links when the STA was not a non-AP MLD. Such entries
-+exist for a STA that authenticated without a Basic Multi-Link element
-+and then associated with one that had MLD MAC address
-+00:00:00:00:00:00 and a Per-STA Profile subelement for another link:
-+hostapd accepts it as a non-MLD STA, adds a STA entry on that link,
-+and that entry shares the RSN state machine of the STA.
++When the port of a STA is authorized on an AP MLD with an IEEE 802.1X
++AKM, sm_AUTH_PAE_AUTHENTICATED_Enter() calls setPortAuthorized(), which
++can reach hostapd_prune_associations() through
++ieee802_1x_set_sta_authorized(). The prune can disassociate the STA
++whose EAPOL authenticator state machine is running, e.g., a non-MLD STA
++on a link other than the first one, since the callbacks of the shared
++EAPOL authenticator get the hostapd_data of the first link.
++ap_sta_disconnect_common() then calls ieee802_1x_free_station(), which
++frees the state machine. Back in the state function, sm->reAuthCount = 0
++writes to the freed memory and the function goes on using it
++(use-after-free), including a call to sm->eapol->cb.finished() with
++pointers read from the freed block.
 +
-+Binding that entry called wpa_auth_sta_set_vlan() with the
-+authenticator of the other link. Since the state machine was not set
-+up for a non-AP MLD, it was moved to the group of that authenticator.
-+If no 4-way handshake had used that group since the link was started,
-+the start of the STA's 4-way handshake then initialized a new GMK and
-+new group keys in that group and configured them as the transmit keys
-+of the STA's own link. The STAs associated on that link could no longer
-+decrypt group-addressed frames from the AP.
++The eapol_sm_sta_entry_alive() checks in eapol_sm_step_run() do not
++catch this: they run only after the state function has returned, and
++they look up a STA entry by address in the BSS of the callback context
++instead of checking whether this state machine still exists.
 +
-+Return early for a STA that is not a non-AP MLD. This does not change
-+the acceptance of such an Association Request frame. ap_sta_set_vlan()
-+has the same loop; it changes only the VLAN assignment of the other
-+entry, not its RSN group, and is not changed.
++Defer the free in the same way as wpa_auth_sta_deinit() and
++wpa_sm_step() do for the WPA authenticator state machine. While
++eapol_sm_step_run() is running, eapol_auth_free() cancels the
++registered timeouts and only marks the free pending. The step loop
++stops at the next check, the AUTHENTICATED and FORCE_AUTH states return
++right after setPortAuthorized() so that finished() and the canned
++EAP-Success are skipped for the STA that was disassociated, and
++eapol_sm_step_run() completes the free before it returns. The port timer
++tick is not registered again after that.
 +
-+Fixes: db4908d1c5d6 ("VLAN: Group state machine data creation for partner AP MLD links")
++This does not change why the STA is disassociated.
++
 +Assisted-by: Claude:claude-mythos-5-2
 +Signed-off-by: Laurenz Kruty <oss-security@proofnet.de>
-+(cherry picked from commit dd843295459af100168309af46bfda6646f568fe)
++(cherry picked from commit c1e546930e1501bbe868929c26f3c3161e8ea64c)
 +
-+CVE: CVE-2026-156774
-+Upstream-Status: Backport [https://git.w1.fi/cgit/hostap/commit/?id=dd843295459af100168309af46bfda6646f568fe]
++CVE: CVE-2026-156776
++Upstream-Status: Backport [https://git.w1.fi/cgit/hostap/commit/?id=c1e546930e1501bbe868929c26f3c3161e8ea64c]
 +
 +Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 +---
-+ src/ap/sta_info.c | 3 +++
-+ 1 file changed, 3 insertions(+)
++ src/eapol_auth/eapol_auth_sm.c   | 57 +++++++++++++++++++++++++++-----
++ src/eapol_auth/eapol_auth_sm_i.h |  2 ++
++ 2 files changed, 51 insertions(+), 8 deletions(-)
 +
-+diff --git a/src/ap/sta_info.c b/src/ap/sta_info.c
-+index f49d1891b..782e7fc78 100644
-+--- a/src/ap/sta_info.c
-++++ b/src/ap/sta_info.c
-+@@ -1559,6 +1559,9 @@ int ap_sta_bind_vlan(struct hostapd_data *hapd, struct sta_info *sta)
-+ 	if (ret)
-+ 		return ret;
-+ #ifdef CONFIG_IEEE80211BE
-++	if (!ap_sta_is_mld(hapd, sta))
-++		return 0;
++diff --git a/src/eapol_auth/eapol_auth_sm.c b/src/eapol_auth/eapol_auth_sm.c
++index ea0c2eb88..998cae88f 100644
++--- a/src/eapol_auth/eapol_auth_sm.c
+++++ b/src/eapol_auth/eapol_auth_sm.c
++@@ -40,7 +40,7 @@ sm->eapol->cb.set_port_authorized(sm->eapol->conf.ctx, sm->sta, 0)
++ #define processKey() do { } while (0)
++ 
++ 
++-static void eapol_sm_step_run(struct eapol_state_machine *sm);
+++static int eapol_sm_step_run(struct eapol_state_machine *sm);
++ static void eapol_sm_step_cb(void *eloop_ctx, void *timeout_ctx);
++ static void eapol_auth_initialize(struct eapol_state_machine *sm);
++ static void eapol_auth_conf_free(struct eapol_auth_config *conf);
++@@ -196,7 +196,8 @@ static void eapol_port_timers_tick(void *eloop_ctx, void *timeout_ctx)
++ 		}
++ 	}
++ 
++-	eapol_sm_step_run(state);
+++	if (eapol_sm_step_run(state))
+++		return;
++ 
++ 	eloop_register_timeout(1, 0, eapol_port_timers_tick, eloop_ctx, state);
++ }
++@@ -323,6 +324,8 @@ SM_STATE(AUTH_PAE, AUTHENTICATED)
++ 
++ 	sm->authPortStatus = Authorized;
++ 	setPortAuthorized();
+++	if (sm->pending_free)
+++		return;
++ 	sm->reAuthCount = 0;
++ 	sm->reAuthenticate = false;
++ 	if (sm->flags & EAPOL_SM_PREAUTH)
++@@ -380,6 +383,8 @@ SM_STATE(AUTH_PAE, FORCE_AUTH)
++ 
++ 	sm->authPortStatus = Authorized;
++ 	setPortAuthorized();
+++	if (sm->pending_free)
+++		return;
++ 	sm->portMode = ForceAuthorized;
++ 	sm->eapolStart = false;
++ 	txCannedSuccess();
++@@ -893,6 +898,15 @@ void eapol_auth_free(struct eapol_state_machine *sm)
++ 
++ 	eloop_cancel_timeout(eapol_port_timers_tick, NULL, sm);
++ 	eloop_cancel_timeout(eapol_sm_step_cb, sm, NULL);
+++	if (sm->in_step_loop) {
+++		/* Must not free the state machine while eapol_sm_step_run() is
+++		 * running. Freeing will be completed in the end of it. */
+++		wpa_printf(MSG_DEBUG,
+++			   "EAPOL: Registering pending state machine free for "
+++			   MACSTR, MAC2STR(sm->addr));
+++		sm->pending_free = true;
+++		return;
+++	}
++ 	if (sm->eap)
++ 		eap_server_sm_deinit(sm->eap);
++ 
++@@ -909,7 +923,7 @@ static int eapol_sm_sta_entry_alive(struct eapol_authenticator *eapol,
++ }
++ 
++ 
++-static void eapol_sm_step_run(struct eapol_state_machine *sm)
+++static void eapol_sm_step_loop(struct eapol_state_machine *sm)
++ {
++ 	struct eapol_authenticator *eapol = sm->eapol;
++ 	u8 addr[ETH_ALEN];
++@@ -926,6 +940,8 @@ static void eapol_sm_step_run(struct eapol_state_machine *sm)
++ 	 * eloop callback.
++ 	 */
++ restart:
+++	if (sm->pending_free)
+++		return;
++ 	prev_auth_pae = sm->auth_pae_state;
++ 	prev_be_auth = sm->be_auth_state;
++ 	prev_reauth_timer = sm->reauth_timer_state;
++@@ -934,18 +950,25 @@ restart:
++ 	prev_ctrl_dir = sm->ctrl_dir_state;
++ 
++ 	SM_STEP_RUN(AUTH_PAE);
++-	if (sm->initializing || eapol_sm_sta_entry_alive(eapol, addr))
+++	if (!sm->pending_free &&
+++	    (sm->initializing || eapol_sm_sta_entry_alive(eapol, addr)))
++ 		SM_STEP_RUN(BE_AUTH);
++-	if (sm->initializing || eapol_sm_sta_entry_alive(eapol, addr))
+++	if (!sm->pending_free &&
+++	    (sm->initializing || eapol_sm_sta_entry_alive(eapol, addr)))
++ 		SM_STEP_RUN(REAUTH_TIMER);
++ #ifdef CONFIG_WEP
++-	if (sm->initializing || eapol_sm_sta_entry_alive(eapol, addr))
+++	if (!sm->pending_free &&
+++	    (sm->initializing || eapol_sm_sta_entry_alive(eapol, addr)))
++ 		SM_STEP_RUN(AUTH_KEY_TX);
++-	if (sm->initializing || eapol_sm_sta_entry_alive(eapol, addr))
+++	if (!sm->pending_free &&
+++	    (sm->initializing || eapol_sm_sta_entry_alive(eapol, addr)))
++ 		SM_STEP_RUN(KEY_RX);
++ #endif /* CONFIG_WEP */
++-	if (sm->initializing || eapol_sm_sta_entry_alive(eapol, addr))
+++	if (!sm->pending_free &&
+++	    (sm->initializing || eapol_sm_sta_entry_alive(eapol, addr)))
++ 		SM_STEP_RUN(CTRL_DIR);
+++	if (sm->pending_free)
+++		return;
++ 
++ 	if (prev_auth_pae != sm->auth_pae_state ||
++ 	    prev_be_auth != sm->be_auth_state ||
++@@ -990,6 +1013,24 @@ restart:
++ }
++ 
++ 
+++/* Returns 1 if the state machine was freed, 0 otherwise */
+++static int eapol_sm_step_run(struct eapol_state_machine *sm)
+++{
+++	sm->in_step_loop = true;
+++	eapol_sm_step_loop(sm);
+++	sm->in_step_loop = false;
 ++
-+ 	for (i = 0; interfaces && i < interfaces->count; i++) {
-+ 		struct sta_info *tmp_sta;
-+ 		struct hostapd_data *tmp_hapd = interfaces->iface[i]->bss[0];
+++	if (sm->pending_free) {
+++		wpa_printf(MSG_DEBUG,
+++			   "EAPOL: Completing pending state machine free for "
+++			   MACSTR, MAC2STR(sm->addr));
+++		eapol_auth_free(sm);
+++		return 1;
+++	}
+++	return 0;
+++}
+++
+++
++ static void eapol_sm_step_cb(void *eloop_ctx, void *timeout_ctx)
++ {
++ 	struct eapol_state_machine *sm = eloop_ctx;
++diff --git a/src/eapol_auth/eapol_auth_sm_i.h b/src/eapol_auth/eapol_auth_sm_i.h
++index 8913498dd..6ad0e0611 100644
++--- a/src/eapol_auth/eapol_auth_sm_i.h
+++++ b/src/eapol_auth/eapol_auth_sm_i.h
++@@ -163,6 +163,8 @@ struct eapol_state_machine {
++ 
++ 	bool initializing; /* in process of initializing state machines */
++ 	bool changed;
+++	bool in_step_loop; /* eapol_sm_step_run() is running */
+++	bool pending_free; /* free when eapol_sm_step_run() returns */
++ 
++ 	struct eapol_authenticator *eapol;
++ 
 diff --git a/meta-oe/recipes-connectivity/hostapd/hostapd_2.12.2.bb b/meta-oe/recipes-connectivity/hostapd/hostapd_2.12.2.bb
-index d94f736331..4146badb9d 100644
+index 4146badb9d..60dabcff13 100644
 --- a/meta-oe/recipes-connectivity/hostapd/hostapd_2.12.2.bb
 +++ b/meta-oe/recipes-connectivity/hostapd/hostapd_2.12.2.bb
-@@ -17,6 +17,8 @@ SRC_URI = " \
-     file://CVE-2026-156771.patch \
-     file://CVE-2026-156773_1.patch \
+@@ -19,6 +19,7 @@ SRC_URI = " \
      file://CVE-2026-156773_2.patch \
-+    file://CVE-2026-156774_1.patch \
-+    file://CVE-2026-156774_2.patch \
+     file://CVE-2026-156774_1.patch \
+     file://CVE-2026-156774_2.patch \
++    file://CVE-2026-156776.patch \
  "
  SRC_URI[sha256sum] = "f5288647328d761c618929a5b3f012ab534bbaaff597975f4f53332126e31f44"
  
