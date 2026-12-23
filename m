@@ -1,437 +1,130 @@
-Received: from box23.dnsexit.com (box23.dnsexit.com [64.182.213.8])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.11712.1798037053482687649
+Received: from v5233.v57ae4e16.euw1.send.eu.mailgun.net (v5233.v57ae4e16.euw1.send.eu.mailgun.net [161.38.204.233])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.14598.1798045328445996997
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 23 Dec 2026 06:44:13 -0800
+ Wed, 23 Dec 2026 09:02:08 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@novatechautomation.com header.s=relay header.b=Ny9Yjaps;
- spf=pass (domain: novatechautomation.com, ip: 64.182.213.8, mailfrom: eric.schikschneit@novatechautomation.com)
-Received: from box23.dnsexit.com (localhost [127.0.0.1])
-	by box23.dnsexit.com with ESMTP id 3C0C7138378BE.1798037050.6341;
-	Wed, 23 Dec 2026 09:44:12 -0500
-X-Relay-Job: 3C0C7138378BE.1798037050.6341
-X-Relay-AuthID: dean.cox
-X-Relay-Server: box23.dnsexit.com
-Received: from eric-Desktop.novatech-llc.local (unknown [149.119.235.60])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gw5.dnsexit.com (Postfix) with ESMTPSA id 3C0C7138378BE;
-	Wed, 23 Dec 2026 09:44:10 -0500 (EST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 gw5.dnsexit.com 3C0C7138378BE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=novatechautomation.com; s=relay; t=1798037050;
-	bh=eGZrN253uCeEDsj0l44scZ9LeGC+SilsCBPcqe0iVUY=;
-	h=From:To:Cc:Subject:Date:From;
-	b=Ny9YjapskMLYldVib6p8uuB4IE93iGB9MDfX1t/xBSRg8GTPl86fVmR2IkACOOyJ7
-	 4osGeNDEwPsSOwQeckz/Z4pj5SBnZn0Zmp95lZMEbpasQT8N9h64B6izsgfTG5ERY2
-	 GoB539d5nKEL+NRmC1N2BBuifgB9ASLsLQ8ZPeoo=
-From: Eric Schikschneit <eric.schikschneit@novatechautomation.com>
-To: openembedded-devel@lists.openembedded.org
-Cc: anuj.mittal@oss.qualcomm.com,
-	Wenlin Kang <wenlin.kang@windriver.com>,
-	Khem Raj <khem.raj@oss.qualcomm.com>,
-	Eric Schikschneit <eric.schikschneit@novatechautomation.com>
-Subject: [meta-xfce][wrynose][PATCH] xfce4-panel: backport patches to fix build failure
-Date: Wed, 23 Dec 2026 08:44:04 -0600
-Message-ID: <20261223144404.4179374-1-eric.schikschneit@novatechautomation.com>
-X-Mailer: git-send-email 2.53.0
+ dkim=pass header.i=@roosesweb.de header.s=email header.b=Ma7TjCEC;
+ spf=pass (domain: roosesweb.de, ip: 161.38.204.233, mailfrom: bounce+36e212.1f648a-openembedded-devel=lists.openembedded.org@roosesweb.de)
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=roosesweb.de; q=dns/txt; s=email; t=1798045326; x=1798052526;
+ h=Content-Transfer-Encoding: Content-Type: Cc: To: To: Subject: Subject: Message-ID: Date: From: From: In-Reply-To: References: MIME-Version: Sender: Sender;
+ bh=8BvyF/MWtlkBqTPLFe/FeVMTeqsDM3u4wMiVUaZhCyY=;
+ b=Ma7TjCECYkE/CnbhfvIJ9mEZkqm07xI214NAAY+JfK+xYahVmpLVpre3wZqUm5YhTTqKY7plYfNWocGPlaM+qR4vxxTnqLUF5CbC5C6Blw+Ewf41caJ3nG3sOj2Y3WC1ebhBsNgHU/UC/m7kHNjfXcuhd+JHO/2tXqoZPyoplQQ=
+X-Mailgun-Sid: WyI1MTU4NiIsIm9wZW5lbWJlZGRlZC1kZXZlbEBsaXN0cy5vcGVuZW1iZWRkZWQub3JnIiwiMWY2NDhhIl0=
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53]) by
+ 60ba89cc714494c8d5fee50497793000b9b329087cbe9648810235044f86b92a with SMTP id
+ 6b2bfe8e6bf46760f47f59d6 (version=TLS1.3, cipher=TLS_AES_128_GCM_SHA256);
+ Wed, 23 Dec 2026 17:02:06 GMT
+X-Mailgun-Sending-Ip: 161.38.204.233
+Sender: thomas@roosesweb.de
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c56c646b924so309631266b.3
+        for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 09:02:06 -0800 (PST)
+X-Gm-Message-State: AB4q+uHDDsEf7aaSjpbIWgMaE+CKek+OTQ1c53SN94+wJJptF/39b6KF
+	vLiXlq1jrhOmN5TEGz45BC34qZDOx16haFvvkYPTZVuIdh+TfoC8BKkVjn81WoK/yCVhUxvEoWa
+	MxDX3HkruTI/rOeuRuDPvBmL/Zh/Mhx4=
+X-Received: by 2002:a05:6402:c50a:20b0:6cf:673b:a588 with SMTP id
+ 4fb4d7f45d1cf-6d2ffcaca44mr1830747a12.25.1798012583159; Tue, 22 Dec 2026
+ 23:56:23 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261222-to-meta-python-v1-0-c8dba9241292@roosesweb.de>
+ <20261222-to-meta-python-v1-2-c8dba9241292@roosesweb.de> <CAMKF1soALSSSd6zqAL3X-NbGk6Y2dppBQzqe8SRxjT4pStrZiw@mail.gmail.com>
+In-Reply-To: <CAMKF1soALSSSd6zqAL3X-NbGk6Y2dppBQzqe8SRxjT4pStrZiw@mail.gmail.com>
+From: "Thomas Roos via B4 Relay" <thomas@roosesweb.de>
+Date: Wed, 23 Dec 2026 08:56:11 +0100
+X-Gmail-Original-Message-ID: <CAAVZOXvYqiahrCcu2wgs4AY=AJuLn_rME8u1U6+Lxk9mpFF3Cw@mail.gmail.com>
+X-Gm-Features: Aa3M54pUFTyQEEbOR7Mfi6jD98xMQtzkA_C7A939d4doYzU74LbkNDdnTskC2tY
+Message-ID: <CAAVZOXvYqiahrCcu2wgs4AY=AJuLn_rME8u1U6+Lxk9mpFF3Cw@mail.gmail.com>
+Subject: Re: [oe] [meta-python][PATCH 02/12] python3-pycryptodomex: add recipe
+To: Khem Raj <raj.khem@gmail.com>
+Cc: OpenEmbedded Devel List <openembedded-devel@lists.openembedded.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 18:21:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134975
-Content-Type: text/plain; charset="utf-8"
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134976
 
-From: Wenlin Kang <wenlin.kang@windriver.com>
+Yes, that works. v2 drops python3-pycryptodomex: pyzipper is patched
+to use pycryptodome, and I did the same for the packages in the other
+layers that needed it.
 
-Backport upstream patches to fix the following build error:
+https://lore.kernel.org/all/20261223-to-meta-python-v2-0-e9ce0caf087a@roose=
+sweb.de/
 
-| In file included from ../sources/xfce4-panel-4.21.1/migrate/main.c:23:
-| ../sources/xfce4-panel-4.21.1/libxfce4panel/libxfce4panel.h:27:10: fatal error: libxfce4panel/libxfce4panel-enum-types.h: No such file or directory
-|    27 | #include <libxfce4panel/libxfce4panel-enum-types.h>
-|       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-| compilation terminated.
+Thomas
 
-Reference:
-  https://gitlab.xfce.org/xfce/xfce4-panel/-/work_items/969
 
-Signed-off-by: Wenlin Kang <wenlin.kang@windriver.com>
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit 175d2fca5e5e6a188560b1fc00c896aac0d66a72)
-Signed-off-by: Eric Schikschneit <eric.schikschneit@novatechautomation.com>
----
- ...-generate-sub-headers-before-includi.patch | 311 ++++++++++++++++++
- ...uild-Install-missing-libxfce4panel.h.patch |  30 ++
- .../xfce4-panel/xfce4-panel_4.21.1.bb         |   2 +
- 3 files changed, 343 insertions(+)
- create mode 100644 meta-xfce/recipes-xfce/xfce4-panel/files/0001-build-Be-sure-to-generate-sub-headers-before-includi.patch
- create mode 100644 meta-xfce/recipes-xfce/xfce4-panel/files/0002-build-Install-missing-libxfce4panel.h.patch
-
-diff --git a/meta-xfce/recipes-xfce/xfce4-panel/files/0001-build-Be-sure-to-generate-sub-headers-before-includi.patch b/meta-xfce/recipes-xfce/xfce4-panel/files/0001-build-Be-sure-to-generate-sub-headers-before-includi.patch
-new file mode 100644
-index 0000000000..67d2b4eaa8
---- /dev/null
-+++ b/meta-xfce/recipes-xfce/xfce4-panel/files/0001-build-Be-sure-to-generate-sub-headers-before-includi.patch
-@@ -0,0 +1,311 @@
-+From c259dfbbb8e139b43af179acec9824ecf849d34d Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Ga=C3=ABl=20Bonithon?= <gael@xfce.org>
-+Date: Thu, 19 Feb 2026 11:44:35 +0100
-+Subject: [PATCH 1/2] build: Be sure to generate sub-headers before including
-+ libxfce4panel.h
-+
-+Fixes: #969
-+
-+Upstream-Status: Backport [https://gitlab.xfce.org/xfce/xfce4-panel/-/commit/c259dfbbb8e139b43af179acec9824ecf849d34d]
-+
-+Signed-off-by: Wenlin Kang <wenlin.kang@windriver.com>
-+---
-+ common/meson.build                              |  3 +++
-+ .../{libxfce4panel.h => libxfce4panel.h.in}     |  0
-+ libxfce4panel/meson.build                       | 17 +++++++++++++++--
-+ migrate/meson.build                             |  3 +++
-+ panel/meson.build                               |  1 +
-+ plugins/actions/meson.build                     |  5 ++++-
-+ plugins/applicationsmenu/meson.build            |  5 ++++-
-+ plugins/clock/meson.build                       |  5 ++++-
-+ plugins/directorymenu/meson.build               |  5 ++++-
-+ plugins/launcher/meson.build                    |  5 ++++-
-+ plugins/pager/meson.build                       |  5 ++++-
-+ plugins/separator/meson.build                   |  5 ++++-
-+ plugins/showdesktop/meson.build                 |  5 ++++-
-+ plugins/systray/meson.build                     |  5 ++++-
-+ plugins/tasklist/meson.build                    |  5 ++++-
-+ plugins/windowmenu/meson.build                  |  5 ++++-
-+ wrapper/meson.build                             |  3 +++
-+ 17 files changed, 69 insertions(+), 13 deletions(-)
-+ rename libxfce4panel/{libxfce4panel.h => libxfce4panel.h.in} (100%)
-+
-+diff --git a/common/meson.build b/common/meson.build
-+index ce7f3a98c..d880455ac 100644
-+--- a/common/meson.build
-++++ b/common/meson.build
-+@@ -8,6 +8,9 @@ libpanel_common = static_library(
-+     'panel-xfconf.c',
-+     'panel-xfconf.h',
-+   ],
-++  sources: [
-++    libxfce4panel_h,
-++  ],
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('libpanel-common'),
-+   ],
-+diff --git a/libxfce4panel/libxfce4panel.h b/libxfce4panel/libxfce4panel.h.in
-+similarity index 100%
-+rename from libxfce4panel/libxfce4panel.h
-+rename to libxfce4panel/libxfce4panel.h.in
-+diff --git a/libxfce4panel/meson.build b/libxfce4panel/meson.build
-+index bb66b1534..150319388 100644
-+--- a/libxfce4panel/meson.build
-++++ b/libxfce4panel/meson.build
-+@@ -6,7 +6,6 @@ libpanel_install_dir = get_option('prefix') / get_option('includedir') / libpane
-+ 
-+ libpanel_headers = [
-+   'libxfce4panel-enums.h',
-+-  'libxfce4panel.h',
-+   'xfce-arrow-button.h',
-+   'xfce-panel-convenience.h',
-+   'xfce-panel-image.h',
-+@@ -16,7 +15,7 @@ libpanel_headers = [
-+ 
-+ # do not add this header to GI sources, it creates unsolvable conflicts with other
-+ # libs whose identifier prefix is Xfce, e.g. libxfce4ui and libxfce4util
-+-configure_file(
-++libpanel_config_h = configure_file(
-+   configuration: configuration_data({
-+     'LIBXFCE4PANEL_VERSION': meson.project_version(),
-+     'LIBXFCE4PANEL_VERSION_MAJOR': version_parts[0],
-+@@ -84,6 +83,20 @@ libpanel_enums += gnome.mkenums(
-+   ftail: '\n#define __LIBXFCE4PANEL_ENUM_TYPES_C__\n#include "libxfce4panel-visibility.c"\n',
-+ )
-+ 
-++libxfce4panel_h = custom_target(
-++  'libxfce4panel.h',
-++  input: 'libxfce4panel.h.in',
-++  output: 'libxfce4panel.h',
-++  command: ['cp', '@INPUT@', '@OUTPUT@'],
-++  depends: [
-++    libpanel_enums,
-++  ],
-++  depend_files: [
-++    libpanel_config_h,
-++  ],
-++)
-++libpanel_sources += libxfce4panel_h
-++
-+ libpanel_deps = [
-+   glib,
-+   gmodule,
-+diff --git a/migrate/meson.build b/migrate/meson.build
-+index 8159f6336..19d95a2eb 100644
-+--- a/migrate/meson.build
-++++ b/migrate/meson.build
-+@@ -21,6 +21,9 @@ migrate_sources = [
-+ executable(
-+   'migrate',
-+   migrate_sources,
-++  sources: [
-++    libxfce4panel_h,
-++  ],
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('xfce4-panel-migrate'),
-+     '-DXDGCONFIGDIR="@0@"'.format(xdgconfdir),
-+diff --git a/panel/meson.build b/panel/meson.build
-+index 78e2d8d15..6c2fd4e1e 100644
-+--- a/panel/meson.build
-++++ b/panel/meson.build
-+@@ -73,6 +73,7 @@ executable(
-+   sources: [
-+     xfce_revision_h,
-+     xfce4_panel_resources_c,
-++    libxfce4panel_h,
-+   ],
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('xfce4-panel'),
-+diff --git a/plugins/actions/meson.build b/plugins/actions/meson.build
-+index 55dcd2e1f..c3d824d41 100644
-+--- a/plugins/actions/meson.build
-++++ b/plugins/actions/meson.build
-+@@ -8,7 +8,10 @@ plugin_install_subdir = 'xfce4' / 'panel' / 'plugins'
-+ shared_module(
-+   'actions',
-+   plugin_sources,
-+-  sources: xfce4_panel_resources_c,
-++  sources: [
-++    xfce4_panel_resources_c,
-++    libxfce4panel_h,
-++  ],
-+   gnu_symbol_visibility: 'hidden',
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('libactions'),
-+diff --git a/plugins/applicationsmenu/meson.build b/plugins/applicationsmenu/meson.build
-+index efa825f00..15e06af0f 100644
-+--- a/plugins/applicationsmenu/meson.build
-++++ b/plugins/applicationsmenu/meson.build
-+@@ -8,7 +8,10 @@ plugin_install_subdir = 'xfce4' / 'panel' / 'plugins'
-+ shared_module(
-+   'applicationsmenu',
-+   plugin_sources,
-+-  sources: xfce4_panel_resources_c,
-++  sources: [
-++    xfce4_panel_resources_c,
-++    libxfce4panel_h,
-++  ],
-+   gnu_symbol_visibility: 'hidden',
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('libapplicationsmenu'),
-+diff --git a/plugins/clock/meson.build b/plugins/clock/meson.build
-+index b08f3c39c..8e005f486 100644
-+--- a/plugins/clock/meson.build
-++++ b/plugins/clock/meson.build
-+@@ -22,7 +22,10 @@ plugin_install_subdir = 'xfce4' / 'panel' / 'plugins'
-+ shared_module(
-+   'clock',
-+   plugin_sources,
-+-  sources: xfce4_panel_resources_c,
-++  sources: [
-++    xfce4_panel_resources_c,
-++    libxfce4panel_h,
-++  ],
-+   gnu_symbol_visibility: 'hidden',
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('libclock'),
-+diff --git a/plugins/directorymenu/meson.build b/plugins/directorymenu/meson.build
-+index 43e81abf3..0bf48bae6 100644
-+--- a/plugins/directorymenu/meson.build
-++++ b/plugins/directorymenu/meson.build
-+@@ -8,7 +8,10 @@ plugin_install_subdir = 'xfce4' / 'panel' / 'plugins'
-+ shared_module(
-+   'directorymenu',
-+   plugin_sources,
-+-  sources: xfce4_panel_resources_c,
-++  sources: [
-++    xfce4_panel_resources_c,
-++    libxfce4panel_h,
-++  ],
-+   gnu_symbol_visibility: 'hidden',
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('libdirectorymenu'),
-+diff --git a/plugins/launcher/meson.build b/plugins/launcher/meson.build
-+index d228eca54..8815b5baa 100644
-+--- a/plugins/launcher/meson.build
-++++ b/plugins/launcher/meson.build
-+@@ -10,7 +10,10 @@ plugin_install_subdir = 'xfce4' / 'panel' / 'plugins'
-+ shared_module(
-+   'launcher',
-+   plugin_sources,
-+-  sources: xfce4_panel_resources_c,
-++  sources: [
-++    xfce4_panel_resources_c,
-++    libxfce4panel_h,
-++  ],
-+   gnu_symbol_visibility: 'hidden',
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('liblauncher'),
-+diff --git a/plugins/pager/meson.build b/plugins/pager/meson.build
-+index 30fcbdef6..45e34c62b 100644
-+--- a/plugins/pager/meson.build
-++++ b/plugins/pager/meson.build
-+@@ -10,7 +10,10 @@ plugin_install_subdir = 'xfce4' / 'panel' / 'plugins'
-+ shared_module(
-+   'pager',
-+   plugin_sources,
-+-  sources: xfce4_panel_resources_c,
-++  sources: [
-++    xfce4_panel_resources_c,
-++    libxfce4panel_h,
-++  ],
-+   gnu_symbol_visibility: 'hidden',
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('libpager'),
-+diff --git a/plugins/separator/meson.build b/plugins/separator/meson.build
-+index 9de0289b3..26581e90e 100644
-+--- a/plugins/separator/meson.build
-++++ b/plugins/separator/meson.build
-+@@ -8,7 +8,10 @@ plugin_install_subdir = 'xfce4' / 'panel' / 'plugins'
-+ shared_module(
-+   'separator',
-+   plugin_sources,
-+-  sources: xfce4_panel_resources_c,
-++  sources: [
-++    xfce4_panel_resources_c,
-++    libxfce4panel_h,
-++  ],
-+   gnu_symbol_visibility: 'hidden',
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('libseparator'),
-+diff --git a/plugins/showdesktop/meson.build b/plugins/showdesktop/meson.build
-+index 2e4812de4..c599138c2 100644
-+--- a/plugins/showdesktop/meson.build
-++++ b/plugins/showdesktop/meson.build
-+@@ -8,7 +8,10 @@ plugin_install_subdir = 'xfce4' / 'panel' / 'plugins'
-+ shared_module(
-+   'showdesktop',
-+   plugin_sources,
-+-  sources: xfce4_panel_resources_c,
-++  sources: [
-++    xfce4_panel_resources_c,
-++    libxfce4panel_h,
-++  ],
-+   gnu_symbol_visibility: 'hidden',
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('libshowdesktop'),
-+diff --git a/plugins/systray/meson.build b/plugins/systray/meson.build
-+index 2efa088d4..ea364ccff 100644
-+--- a/plugins/systray/meson.build
-++++ b/plugins/systray/meson.build
-+@@ -52,7 +52,10 @@ plugin_install_subdir = 'xfce4' / 'panel' / 'plugins'
-+ shared_module(
-+   'systray',
-+   plugin_sources,
-+-  sources: xfce4_panel_resources_c,
-++  sources: [
-++    xfce4_panel_resources_c,
-++    libxfce4panel_h,
-++  ],
-+   gnu_symbol_visibility: 'hidden',
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('libsystray'),
-+diff --git a/plugins/tasklist/meson.build b/plugins/tasklist/meson.build
-+index 333e91c21..61b889536 100644
-+--- a/plugins/tasklist/meson.build
-++++ b/plugins/tasklist/meson.build
-+@@ -10,7 +10,10 @@ plugin_install_subdir = 'xfce4' / 'panel' / 'plugins'
-+ shared_module(
-+   'tasklist',
-+   plugin_sources,
-+-  sources: xfce4_panel_resources_c,
-++  sources: [
-++    xfce4_panel_resources_c,
-++    libxfce4panel_h,
-++  ],
-+   gnu_symbol_visibility: 'hidden',
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('libtasklist'),
-+diff --git a/plugins/windowmenu/meson.build b/plugins/windowmenu/meson.build
-+index 71125ffc7..07a6d767a 100644
-+--- a/plugins/windowmenu/meson.build
-++++ b/plugins/windowmenu/meson.build
-+@@ -8,7 +8,10 @@ plugin_install_subdir = 'xfce4' / 'panel' / 'plugins'
-+ shared_module(
-+   'windowmenu',
-+   plugin_sources,
-+-  sources: xfce4_panel_resources_c,
-++  sources: [
-++    xfce4_panel_resources_c,
-++    libxfce4panel_h,
-++  ],
-+   gnu_symbol_visibility: 'hidden',
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('libwindowmenu'),
-+diff --git a/wrapper/meson.build b/wrapper/meson.build
-+index 4f33fd89a..e88644c1f 100644
-+--- a/wrapper/meson.build
-++++ b/wrapper/meson.build
-+@@ -31,6 +31,9 @@ wrapper_sources += gnome.gdbus_codegen(
-+ executable(
-+   'wrapper-2.0',
-+   wrapper_sources,
-++  sources: [
-++    libxfce4panel_h,
-++  ],
-+   c_args: [
-+     '-DG_LOG_DOMAIN="@0@"'.format('xfce4-panel-wrapper'),
-+   ],
-+-- 
-+2.43.0
-+
-diff --git a/meta-xfce/recipes-xfce/xfce4-panel/files/0002-build-Install-missing-libxfce4panel.h.patch b/meta-xfce/recipes-xfce/xfce4-panel/files/0002-build-Install-missing-libxfce4panel.h.patch
-new file mode 100644
-index 0000000000..ee1f48086a
---- /dev/null
-+++ b/meta-xfce/recipes-xfce/xfce4-panel/files/0002-build-Install-missing-libxfce4panel.h.patch
-@@ -0,0 +1,30 @@
-+From 151fec5f91fcb3dc5d55aee82a6d717dad77e877 Mon Sep 17 00:00:00 2001
-+From: =?UTF-8?q?Ga=C3=ABl=20Bonithon?= <gael@xfce.org>
-+Date: Sun, 22 Feb 2026 17:11:05 +0100
-+Subject: [PATCH 2/2] build: Install missing libxfce4panel.h
-+
-+Fixes: c259dfbbb8e139b43af179acec9824ecf849d34d
-+
-+Upstream-Status: Backport [https://gitlab.xfce.org/xfce/xfce4-panel/-/commit/151fec5f91fcb3dc5d55aee82a6d717dad77e877]
-+
-+Signed-off-by: Wenlin Kang <wenlin.kang@windriver.com>
-+---
-+ libxfce4panel/meson.build | 2 ++
-+ 1 file changed, 2 insertions(+)
-+
-+diff --git a/libxfce4panel/meson.build b/libxfce4panel/meson.build
-+index 150319388..38d8ad198 100644
-+--- a/libxfce4panel/meson.build
-++++ b/libxfce4panel/meson.build
-+@@ -94,6 +94,8 @@ libxfce4panel_h = custom_target(
-+   depend_files: [
-+     libpanel_config_h,
-+   ],
-++  install: true,
-++  install_dir: libpanel_install_dir,
-+ )
-+ libpanel_sources += libxfce4panel_h
-+ 
-+-- 
-+2.43.0
-+
-diff --git a/meta-xfce/recipes-xfce/xfce4-panel/xfce4-panel_4.21.1.bb b/meta-xfce/recipes-xfce/xfce4-panel/xfce4-panel_4.21.1.bb
-index 00c9352dec..350784e083 100644
---- a/meta-xfce/recipes-xfce/xfce4-panel/xfce4-panel_4.21.1.bb
-+++ b/meta-xfce/recipes-xfce/xfce4-panel/xfce4-panel_4.21.1.bb
-@@ -15,6 +15,8 @@ SRC_URI += " \
-     file://0001-windowmenu-do-not-display-desktop-icon-when-no-windo.patch \
-     file://0002-use-lxdm-to-replace-dm-tool.patch \
-     file://0001-build-Do-not-display-full-path-in-generated-headers.patch \
-+    file://0001-build-Be-sure-to-generate-sub-headers-before-includi.patch \
-+    file://0002-build-Install-missing-libxfce4panel.h.patch \
- "
- SRC_URI[sha256sum] = "c940dae515bef4af08a126011d2fd873ce99e815157ba8cef5332195bb60e51e"
- 
--- 
-2.53.0
+Am Mi., 23. Dez. 2026 um 00:00 Uhr schrieb Khem Raj <raj.khem@gmail.com>:
+>
+> Can you check if these recipes can be upgraded or fixed to not need it
+>
+> On Wed, Dec 23, 2026, 1:12=E2=80=AFAM Thomas Roos via B4 Relay via openem=
+bedded-devel <devnull+thomas.roosesweb.de=3Dkernel.org@lists.openembedded.o=
+rg> wrote:
+>>
+>> From: Thomas Roos <thomas@roosesweb.de>
+>>
+>> openembedded-core dropped the recipe with the upgrade of pycryptodome to=
+ 4.
+>> reolink-aio and other packages still import the Cryptodome namespace.
+>>
+>> AI-Generated: Claude Code
+>> Signed-off-by: Thomas Roos <thomas@roosesweb.de>
+>> ---
+>>  .../python/python3-pycryptodomex_3.24.2.bb         | 32 +++++++++++++++=
++++++++
+>>  1 file changed, 32 insertions(+)
+>>
+>> diff --git a/meta-python/recipes-devtools/python/python3-pycryptodomex_3=
+.24.2.bb b/meta-python/recipes-devtools/python/python3-pycryptodomex_3.24.2=
+.bb
+>> new file mode 100644
+>> index 0000000000..782dc47887
+>> --- /dev/null
+>> +++ b/meta-python/recipes-devtools/python/python3-pycryptodomex_3.24.2.b=
+b
+>> @@ -0,0 +1,32 @@
+>> +SUMMARY =3D "Cryptographic library for Python (Cryptodome namespace)"
+>> +DESCRIPTION =3D "PyCryptodomex is PyCryptodome installed under the Cryp=
+todome \
+>> +package name, independent of the old PyCrypto library. PyCryptodome 4.x=
+ \
+>> +is only released as pycryptodome (Crypto namespace); the 3.x branch of =
+\
+>> +pycryptodomex still gets security fixes, and packages such as reolink-a=
+io \
+>> +import Cryptodome."
+>> +HOMEPAGE =3D "https://www.pycryptodome.org"
+>> +LICENSE =3D "BSD-2-Clause AND Unlicense"
+>> +LIC_FILES_CHKSUM =3D "file://LICENSE.rst;md5=3D29242a70410a4eeff488a281=
+64e7ab93"
+>> +
+>> +SRC_URI[sha256sum] =3D "e4dbc29e2575365d15e272f769329106277649aea081e21=
+19cf43d66950f8f8f"
+>> +
+>> +inherit pypi python_setuptools_build_meta
+>> +
+>> +CVE_PRODUCT =3D "pycryptodome:pycryptodome pycryptodome:pycryptodomex"
+>> +
+>> +RDEPENDS:${PN} +=3D "\
+>> +    python3-cffi \
+>> +    python3-ctypes \
+>> +"
+>> +
+>> +PACKAGES =3D+ "${PN}-tests"
+>> +
+>> +FILES:${PN}-tests =3D " \
+>> +    ${PYTHON_SITEPACKAGES_DIR}/Cryptodome/SelfTest/ \
+>> +"
+>> +
+>> +RDEPENDS:${PN}-tests +=3D "\
+>> +    python3-unittest \
+>> +"
+>> +
+>> +BBCLASSEXTEND =3D "native nativesdk"
+>>
+>> --
+>> 2.56.1
+>>
+>>
+>>
+>>=20
+>>
