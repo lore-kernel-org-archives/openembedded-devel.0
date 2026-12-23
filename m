@@ -1,61 +1,64 @@
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.3864.1797998888891507073
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3895.1797998892281637954
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 22 Dec 2026 20:08:08 -0800
+ Tue, 22 Dec 2026 20:08:12 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=ewOlb9Sq;
- spf=pass (domain: gmail.com, ip: 209.85.210.182, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8f237ff31d0so768505b3a.3
-        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 20:08:08 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Pw1t7vqv;
+ spf=pass (domain: gmail.com, ip: 209.85.214.170, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f7656669f6so8941465ad.3
+        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 20:08:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797998888; x=1798603688; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797998892; x=1798603692; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vdzJiCrYrlq6OWfkKlLtz+fcs5WIb+TxGd9arxE+k2Y=;
-        b=ewOlb9SqGgqoPJNPjcMNgaaKMGdzrgXxxW/2iCJwrk7iRwJcX1kB0uQHf8U299dbm6
-         fmysRvmaUtmZF5KNvb9mNPoNv1IYb5mnUjKfUQpTMD4IRAvfW+wW+4ypC0hw1ofWgOCY
-         Ivp3rLdlikjwwQYl0DoFt/AY8rUYR325IGGTKyqRSXQ4/6qqWN8AFO7XItX11f9mhc+/
-         ooKL6QJleYh1qC/h1kaaDfaCJbEWZuh5UYNseWcfxLb9zFi5xQkd1XagZ4S1e3g4XlaQ
-         6DgofJMqsNBsahn42QfcxE1H7WWE2fKgA2xAZ0WtOP/iP+9wDHT1u9d8taVrDNM2eBwR
-         1T5Q==
+        bh=9yMQ4vt1pFmrckBjZZQDi24rfziz5Cj2CL85Nfmwl8A=;
+        b=Pw1t7vqvfJNSCwrpuR1JTWqlH0SZb6WsXqeau4OnMKQXxTvEvp5Amq0mzqXE+lbWLd
+         epHx72joSDl1L/tVjVzBvQhGLlTl1nX1ZjIuzejCAnHGxFaj8tsphwCZUiFAmzmmbNOO
+         Pwfs5N5GLyrp3wqkZHBwqrkch4ZhIvKKyyolkIZ7eGbsWzTR97h2OycqQbWezBCS/RMA
+         l1LB1zP39448m81r1hJt75UoDpY80Fny3SVaCKEn8LUkMW7SQ6yW2MqNqxwx2+NxKc2i
+         mrS3N87etW9mJAhhvWU97/EicyPTvsIcKxReZrS6oNWvilew820iRkiGc2tGE5NLjaLo
+         7RuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797998888; x=1798603688;
+        d=1e100.net; s=20260707; t=1797998892; x=1798603692;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vdzJiCrYrlq6OWfkKlLtz+fcs5WIb+TxGd9arxE+k2Y=;
-        b=e67A++xLYrLt3QFL1FI4DKI3L9WDDAFvGufBvhJAJC3AqezSCuG6rBrm33c0S7kWFW
-         dpDFiQAWGRDu3+KKy/rStRfe0Tr8ou5+vxQNpcnr+94kaJSdoa0YarioLRQzibpRZXs1
-         k484fCGPhQ7VSKqh5EZb80mV28WNmKXiMvg3StLZCBLbZVSYB/jZuB55YWedn+0wipd9
-         LT+I1FXT8oaxIo6TqXP0/6hvOhKZK2j4dSFdGN7+YXqEinM30dDlJP8SOSks4YpN3elF
-         zIAwRjphqUOOT0HzmOPXwtsAz4X6vTmRuVay2vuIkdKnQ5C6aKzQXfVif00n9Ys2PSA6
-         md7A==
-X-Gm-Message-State: AB4q+uHgCiasPEM/8LN9Ck3vdjoEqNKpo4STWJaYtHCe7JkwY8+NzHb4
-	kfA9T0T/xtEtCZC79iyEtly6xe1L+AgCkxWRDmd0MguNDDMIeYwE7kycpdZXDQ==
-X-Gm-Gg: AZFdTZeQHd6xi0JZipuFErDTel7j8G3VGFBRwepQLvuh2/8+wRbKb7APktN6EwemOXp
-	8S4jib+2PChGyFkANmPSFlEu/Twc0HQxCe20ucwGYyIj3PrBF9hXG4Wy0C/DkczGT8qfxVc1kNU
-	2HGSZhsEvte0F9WsfnQqPpdsnyXug4Aw3T85xhKK2/dwL8+ucfBC5U9IqwTcohoCt85kMNYptk1
-	+PMt0tFBWBkhJ+TqoTYrvLvOWFToaz4kCT8aipff6/VN2T315w3lJTkd2iTofMnnuf/zzXOpf8Q
-	L9R2Qu1V3Uvwz7cPqSxatCj3NQQHQ0fXwknsZPfOwRxZCb/ZBYl+3lLkhPw+bMQdXHpPFvicDtp
-	2rogwP5z2NrUVK5LKet4zDiVXJlzbMUcSUxX2GxVk20J5HfbTM+BQTl8Dnq6caD06JvwTxYXGAd
-	o0i87m3cxeN7CzqDq9lgBzAMtOYW93G4CwBaXz8Xpm08m5G7jNqOophGrEHWs9Xkfh+FHOGx2hP
-	9GS8v+8UGVQTgixY5nNMkNZHi9tQClrQq8QX8JX/Ab+LpgggjMLquQ1lntWbhx9i2uvDIrwNVaB
-	D7f7Ens6eFSZgqOmCcX1vDNkodYjMsG6J7Ilz6VSS298HELuffefgFXzbhRY7HWnBuVl90wzaIv
-	fbDmLRDoSTBi2N1piEjddznpFEf6WExzLhgmmope8CmI3Jg==
-X-Received: by 2002:a17:902:fc84:b0:2f1:5992:73ee with SMTP id d9443c01a7336-2f77215dc57mr33530985ad.52.1797998888241;
-        Tue, 22 Dec 2026 20:08:08 -0800 (PST)
+        bh=9yMQ4vt1pFmrckBjZZQDi24rfziz5Cj2CL85Nfmwl8A=;
+        b=DSwmbpcGNrw/qmuj8MuD0X3aSV9iKAtVNJf+tFi+1WYeMK2G0KFrDLPnWNFRRJaOyp
+         eNT+h4Lcp2owtVto8yxDTgjeH08JtLuk/IvIC4xt4+wyuGAChzWC8GiaIFzJk48MpbBW
+         maopUbS47WhLUmG+YNNoUt+gKmH3pHf2gy4ELInvR2gD3z/KWWFU1xpLQUw9hOkXOerm
+         8OiNmKIAGYpDFCP/pwL4wGyA0aDTWyDv2wDnrUpRoojoW0NIYrTr6cY9h5VRtgqrUnmt
+         8WaGtv+a2QPjm5IL/ZF8UiVxO/UtwDikgaN4qyUhpT7WuBBypjq3Wh7DYDw4LSLIWFio
+         ueww==
+X-Gm-Message-State: AB4q+uEvJiD6ZFn9lVNKuN8oZgVFlwKq/veEOFv5iF7CbEmJTBG9IQfq
+	2oSChnhT3NltnUZkQGUhvQXxBGl8JhzhxRLJhkiPzxVUwS30450ZqZ3G5qRaBA==
+X-Gm-Gg: AZFdTZd7GlQP2ePf7xFYQwKAbwiiePSmZuUyoYDW0vCsKNwF+x04UmUdLSxENu5wU8R
+	pdokICFRt1ylrPBj1+XQw52ibm5uVrZA+lvfm2fAduBbKgx+d/SRGFh8ac/wNUC0UYxK17X4MM/
+	yg5DE9t6YdqfXi8eX99VtWtl+zJ9JmtWrOb42wh+PnnP/sBUL5c1BVIQwEOnjcbXqlSPAZ4TCiy
+	lz5pHg8YwSs/2+ktp4E1dNOWZ+VvAg6tkhzAvYMXmPllId6bmBvuILLut4hsq669PiiWhiX3qYM
+	o90ThJhggEjJh2nA2/1YZmZK5oPwSZCqubmqd2w6yttsIEBPPK6A4Wdc4Z09tuJkY4AcCqu/iBt
+	lZaSAGbpDVxWGxI8lPzDw6TM6uKsCupkCbKxZiKWVp5/NJyLBq+/A93XrM4w/ORgNXJgh4/Zfd9
+	NFoMjbBnFzY8kxNoDu7fHiDJBOjdFNaCe8tc5iANGmiKU0bzCQ0ravTMLLfVILKgiUws6Q4Y4mk
+	FG3bm2K9yA62penS1o5mXUltu3mTywCqhSF9udcDQ3SaNm8xqSlmrXsclL0OYMVIZqTtdQK1teT
+	RP0zN2kPaHwgafHo8rvGhd2bkhFLKEcTGEZvpRDbvNmsehimYq7vfXh/MuN4D0ZPRkwq+fWoPxs
+	dOEB6td/24FfizsmoMHhGZDenTNUHkR8HKlrNq9kQe37H2r5y1xoqMtOeQ9vKq3Vvd5c=
+X-Received: by 2002:a17:902:f650:b0:2f0:3123:8990 with SMTP id d9443c01a7336-2f7723a532bmr33263265ad.50.1797998891619;
+        Tue, 22 Dec 2026 20:08:11 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.217.17])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm81808485ad.52.2026.12.22.20.08.06
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm81808485ad.52.2026.12.22.20.08.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 20:08:07 -0800 (PST)
+        Tue, 22 Dec 2026 20:08:11 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-webserver][blacksail][PATCH 10/39] cockpit: upgrade 366.1 -> 366.2
-Date: Wed, 23 Dec 2026 17:07:04 +1300
-Message-ID: <20261223040733.814184-10-ankur.tyagi85@gmail.com>
+Cc: Prasanth R <ragaprasanth@gmail.com>,
+	Prasanth R <prasanth.r@lineo.co.jp>,
+	Khem Raj <khem.raj@oss.qualcomm.com>,
+	Ankur Tyagi <ankur.tyagi85@gmail.com>
+Subject: [oe][meta-oe][blacksail][PATCH 11/39] exiv2: upgrade 0.28.8 -> 0.28.9
+Date: Wed, 23 Dec 2026 17:07:05 +1300
+Message-ID: <20261223040733.814184-11-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223040733.814184-1-ankur.tyagi85@gmail.com>
 References: <20261223040733.814184-1-ankur.tyagi85@gmail.com>
@@ -63,35 +66,35 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 04:08:15 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134903
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134904
 Content-Type: text/plain; charset="utf-8"
 
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+From: Prasanth R <ragaprasanth@gmail.com>
 
-Security fixes for CVE-2026-125672, CVE-2026-91150 and CVE-2026-91151
+Bug fix release.
 
-Changelog:
-https://github.com/cockpit-project/cockpit/releases/tag/366.2
-
+Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+(cherry picked from commit 81945626d2f315d9901cc93ed98612fb75154ee9)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../cockpit/{cockpit_366.1.bb => cockpit_366.2.bb}              | 2 +-
+ .../recipes-support/exiv2/{exiv2_0.28.8.bb => exiv2_0.28.9.bb}  | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-webserver/recipes-webadmin/cockpit/{cockpit_366.1.bb => cockpit_366.2.bb} (98%)
+ rename meta-oe/recipes-support/exiv2/{exiv2_0.28.8.bb => exiv2_0.28.9.bb} (96%)
 
-diff --git a/meta-webserver/recipes-webadmin/cockpit/cockpit_366.1.bb b/meta-webserver/recipes-webadmin/cockpit/cockpit_366.2.bb
-similarity index 98%
-rename from meta-webserver/recipes-webadmin/cockpit/cockpit_366.1.bb
-rename to meta-webserver/recipes-webadmin/cockpit/cockpit_366.2.bb
-index 3aa1f155e7..10d6e3107e 100644
---- a/meta-webserver/recipes-webadmin/cockpit/cockpit_366.1.bb
-+++ b/meta-webserver/recipes-webadmin/cockpit/cockpit_366.2.bb
-@@ -9,7 +9,7 @@ SRC_URI += " \
-     file://0001-Warn-not-error-if-xsltproc-is-not-found.patch \
-     file://cockpit.pam \
-     "
--SRC_URI[sha256sum] = "514723bdac652ec1fb55d0288ae775799e784708f34a5db66b9d8984c4ac4735"
-+SRC_URI[sha256sum] = "6f8346d59ed5dee3cc3757781aa6cdfd3cf8ad04f7b52aae2e5d589db5f92f63"
+diff --git a/meta-oe/recipes-support/exiv2/exiv2_0.28.8.bb b/meta-oe/recipes-support/exiv2/exiv2_0.28.9.bb
+similarity index 96%
+rename from meta-oe/recipes-support/exiv2/exiv2_0.28.8.bb
+rename to meta-oe/recipes-support/exiv2/exiv2_0.28.9.bb
+index 9369daa805..e2387eaeca 100644
+--- a/meta-oe/recipes-support/exiv2/exiv2_0.28.8.bb
++++ b/meta-oe/recipes-support/exiv2/exiv2_0.28.9.bb
+@@ -9,7 +9,7 @@ SRC_URI = "git://github.com/Exiv2/exiv2.git;protocol=https;branch=0.28.x;tag=v${
+            file://0001-Use-automake-output-for-tests.patch \
+            file://0001-Allow-test-data-path-configuration.patch \
+            "
+-SRCREV = "2cd987a731236037b6b78cbff897d08685a8ef49"
++SRCREV = "b0859fc61fea5dedfc898aece6b15893ddf4314e"
  
- UPSTREAM_CHECK_URI = "https://github.com/cockpit-project/cockpit/tags"
- UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)*)"
+ inherit cmake gettext ptest
+ 
