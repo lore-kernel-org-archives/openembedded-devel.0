@@ -1,64 +1,62 @@
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3895.1797998892281637954
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3865.1797998894954659754
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 22 Dec 2026 20:08:12 -0800
+ Tue, 22 Dec 2026 20:08:15 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Pw1t7vqv;
- spf=pass (domain: gmail.com, ip: 209.85.214.170, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f7656669f6so8941465ad.3
-        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 20:08:12 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=A0B6gRb2;
+ spf=pass (domain: gmail.com, ip: 209.85.214.179, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f7309e15a4so13076435ad.3
+        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 20:08:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797998892; x=1798603692; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797998894; x=1798603694; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9yMQ4vt1pFmrckBjZZQDi24rfziz5Cj2CL85Nfmwl8A=;
-        b=Pw1t7vqvfJNSCwrpuR1JTWqlH0SZb6WsXqeau4OnMKQXxTvEvp5Amq0mzqXE+lbWLd
-         epHx72joSDl1L/tVjVzBvQhGLlTl1nX1ZjIuzejCAnHGxFaj8tsphwCZUiFAmzmmbNOO
-         Pwfs5N5GLyrp3wqkZHBwqrkch4ZhIvKKyyolkIZ7eGbsWzTR97h2OycqQbWezBCS/RMA
-         l1LB1zP39448m81r1hJt75UoDpY80Fny3SVaCKEn8LUkMW7SQ6yW2MqNqxwx2+NxKc2i
-         mrS3N87etW9mJAhhvWU97/EicyPTvsIcKxReZrS6oNWvilew820iRkiGc2tGE5NLjaLo
-         7RuQ==
+        bh=pPta00NdNs8jAZGnUQf0CZw/YrSFhQMYNQrsTLsuOto=;
+        b=A0B6gRb2/V3eeb6P5lP4vM9wjVBFMoX9JUnzbjuGXOxHrF6eS3sYB75/AChPmIEJUc
+         TvaaXwuWaPC/QDiN/1Ab26HO+Kxen5iZJZaJc45ExYhT5l+uiCyqPIUvoFcOVDKfukiq
+         Y884UKyA5TS1/XXPWgNSC3J5PcsFhqPH6bsu+Hcm2U5B436oLP0jSzudY2mWPrfH9JMG
+         rdx3H+UxTvR6xWxgi1jR1kEQMcoQ9hVwL7nWfcG+hQ0Rgr8VnBj7jHL40+NfAUl7qj5a
+         mC92Fhu8hDZ+uZdLR/u1qyaAX4tRjH3TA2l7xcgk07Mq89/Ftt1eLcy06p+CEDbtWlSa
+         SIyQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797998892; x=1798603692;
+        d=1e100.net; s=20260707; t=1797998894; x=1798603694;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9yMQ4vt1pFmrckBjZZQDi24rfziz5Cj2CL85Nfmwl8A=;
-        b=DSwmbpcGNrw/qmuj8MuD0X3aSV9iKAtVNJf+tFi+1WYeMK2G0KFrDLPnWNFRRJaOyp
-         eNT+h4Lcp2owtVto8yxDTgjeH08JtLuk/IvIC4xt4+wyuGAChzWC8GiaIFzJk48MpbBW
-         maopUbS47WhLUmG+YNNoUt+gKmH3pHf2gy4ELInvR2gD3z/KWWFU1xpLQUw9hOkXOerm
-         8OiNmKIAGYpDFCP/pwL4wGyA0aDTWyDv2wDnrUpRoojoW0NIYrTr6cY9h5VRtgqrUnmt
-         8WaGtv+a2QPjm5IL/ZF8UiVxO/UtwDikgaN4qyUhpT7WuBBypjq3Wh7DYDw4LSLIWFio
-         ueww==
-X-Gm-Message-State: AB4q+uEvJiD6ZFn9lVNKuN8oZgVFlwKq/veEOFv5iF7CbEmJTBG9IQfq
-	2oSChnhT3NltnUZkQGUhvQXxBGl8JhzhxRLJhkiPzxVUwS30450ZqZ3G5qRaBA==
-X-Gm-Gg: AZFdTZd7GlQP2ePf7xFYQwKAbwiiePSmZuUyoYDW0vCsKNwF+x04UmUdLSxENu5wU8R
-	pdokICFRt1ylrPBj1+XQw52ibm5uVrZA+lvfm2fAduBbKgx+d/SRGFh8ac/wNUC0UYxK17X4MM/
-	yg5DE9t6YdqfXi8eX99VtWtl+zJ9JmtWrOb42wh+PnnP/sBUL5c1BVIQwEOnjcbXqlSPAZ4TCiy
-	lz5pHg8YwSs/2+ktp4E1dNOWZ+VvAg6tkhzAvYMXmPllId6bmBvuILLut4hsq669PiiWhiX3qYM
-	o90ThJhggEjJh2nA2/1YZmZK5oPwSZCqubmqd2w6yttsIEBPPK6A4Wdc4Z09tuJkY4AcCqu/iBt
-	lZaSAGbpDVxWGxI8lPzDw6TM6uKsCupkCbKxZiKWVp5/NJyLBq+/A93XrM4w/ORgNXJgh4/Zfd9
-	NFoMjbBnFzY8kxNoDu7fHiDJBOjdFNaCe8tc5iANGmiKU0bzCQ0ravTMLLfVILKgiUws6Q4Y4mk
-	FG3bm2K9yA62penS1o5mXUltu3mTywCqhSF9udcDQ3SaNm8xqSlmrXsclL0OYMVIZqTtdQK1teT
-	RP0zN2kPaHwgafHo8rvGhd2bkhFLKEcTGEZvpRDbvNmsehimYq7vfXh/MuN4D0ZPRkwq+fWoPxs
-	dOEB6td/24FfizsmoMHhGZDenTNUHkR8HKlrNq9kQe37H2r5y1xoqMtOeQ9vKq3Vvd5c=
-X-Received: by 2002:a17:902:f650:b0:2f0:3123:8990 with SMTP id d9443c01a7336-2f7723a532bmr33263265ad.50.1797998891619;
-        Tue, 22 Dec 2026 20:08:11 -0800 (PST)
+        bh=pPta00NdNs8jAZGnUQf0CZw/YrSFhQMYNQrsTLsuOto=;
+        b=ToFcM42MpXLdPG7xQr4+hS05gkYiqWdauGiYE9f6tZSXa2sO1vnIExWlS8WaJff90D
+         j8z8/1iNF8sntK5RBH5MSwD2kYa7+fdh0B+qp/NBXx/yGIv6ht0nolUIQMqaeFxHhtvV
+         zAHqMMWmiBUTp6TSbHXZBp8Wfz1iReH7yW5gUu+rabXDqw1vTwVx1PUEyYcPddleFhMz
+         Cdtu6C3LwffSG+o4tssm0lC1gyHUaM2vhUT8r6qRYGpPTEeAUs9/DFYLh3k3u9kdB0mQ
+         WCu5XCdhUmk2MlcsdN+yekWNIHz0s+AHguMRRS/AaIw8vUFXmA4h4cN7FIvqjZrfAsP2
+         nKBw==
+X-Gm-Message-State: AB4q+uEtRL+B5eGQ/QzTuOZIHb66YlEHutnAhRHfCqqoA04sga1RsTY3
+	ECOOrwXuhlqNHk23LfR3cjO8RBv82NaAg6KGJnXZ3yLnLp09H/PaAtOsn6Jd8w==
+X-Gm-Gg: AZFdTZcQFqCyt1X4GAepDGJ/w8okoumkJLIV6ItpSM20DK4pv9TmtWxtewxSLrpt804
+	HsY8IgwfiR0nNnyi5lYhLYnT8KwkPFZI2xUeXHHfXAWJKP4YbdPnIPsY2Ba8kozLnuEI50N7/rJ
+	GibCoBmgUvmpM8McXkTOvJkpEicoSesPkZhGJr10XKQpBf2+IiqL9jWlPs+uRrwd0cuhiQSm+1O
+	FkSs2uecwH+/d4vmv9sKLQ+iXGS/xj8roCLD3l+HOx16yYHt2gWVwvbAGyDgPxqZjlviNgn33ig
+	H1j4q2uHYJwcYpLVDf9tkCYsdnQZZAxkdYIPTfGfNR5Rqwe4vFQ+DH3sG2dA53ldt0AFHnpufVt
+	BaVjV6otnA/pYqXEAN5mqYA+WqJ5PVTHgkEnTFCWVhD1tXfLWKQwDOnDIvrhPRls0qcgk3fDJly
+	hyzmKWjPUaVuvJoRL07rr1A4JES1Z3BBE9G0tv34yaTe55tA6BfpnEtUzns6aFafwhiwKyY1gpk
+	oBhBZeOSSXIq2Hc+QkxJMdTlLJyvvnf05M8j+7wsPKcoBRBNEXmIOBYrqvSak5qjI6AAsmpq5WF
+	GeO7c7meqER1iaxc23Pi8ZRtXuWYy+xx1HfxM4Sk20BlNm7yz4sarF2tuAU2l77VV7EK+/jym3K
+	1uNTOz0pI3p1uhmqtr+UlIn/XzSMJbee+AILMbDrfRzlD6A==
+X-Received: by 2002:a17:902:cf42:b0:2f7:2723:667d with SMTP id d9443c01a7336-2f77237525cmr35396465ad.38.1797998894298;
+        Tue, 22 Dec 2026 20:08:14 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.217.17])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm81808485ad.52.2026.12.22.20.08.08
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm81808485ad.52.2026.12.22.20.08.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 20:08:11 -0800 (PST)
+        Tue, 22 Dec 2026 20:08:13 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
-Cc: Prasanth R <ragaprasanth@gmail.com>,
-	Prasanth R <prasanth.r@lineo.co.jp>,
-	Khem Raj <khem.raj@oss.qualcomm.com>,
+Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
 	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-oe][blacksail][PATCH 11/39] exiv2: upgrade 0.28.8 -> 0.28.9
-Date: Wed, 23 Dec 2026 17:07:05 +1300
-Message-ID: <20261223040733.814184-11-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-python][blacksail][PATCH 12/39] python3-aenum: Upgrade 3.1.17 -> 3.1.18
+Date: Wed, 23 Dec 2026 17:07:06 +1300
+Message-ID: <20261223040733.814184-12-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223040733.814184-1-ankur.tyagi85@gmail.com>
 References: <20261223040733.814184-1-ankur.tyagi85@gmail.com>
@@ -66,35 +64,35 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 04:08:15 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134904
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134905
 Content-Type: text/plain; charset="utf-8"
 
-From: Prasanth R <ragaprasanth@gmail.com>
+From: Khem Raj <khem.raj@oss.qualcomm.com>
 
 Bug fix release.
 
-Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
+AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit 81945626d2f315d9901cc93ed98612fb75154ee9)
+(cherry picked from commit 8d999f2487252216c56777b4b12842ab949a36ed)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../recipes-support/exiv2/{exiv2_0.28.8.bb => exiv2_0.28.9.bb}  | 2 +-
+ .../python/{python3-aenum_3.1.17.bb => python3-aenum_3.1.18.bb} | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-support/exiv2/{exiv2_0.28.8.bb => exiv2_0.28.9.bb} (96%)
+ rename meta-python/recipes-devtools/python/{python3-aenum_3.1.17.bb => python3-aenum_3.1.18.bb} (77%)
 
-diff --git a/meta-oe/recipes-support/exiv2/exiv2_0.28.8.bb b/meta-oe/recipes-support/exiv2/exiv2_0.28.9.bb
-similarity index 96%
-rename from meta-oe/recipes-support/exiv2/exiv2_0.28.8.bb
-rename to meta-oe/recipes-support/exiv2/exiv2_0.28.9.bb
-index 9369daa805..e2387eaeca 100644
---- a/meta-oe/recipes-support/exiv2/exiv2_0.28.8.bb
-+++ b/meta-oe/recipes-support/exiv2/exiv2_0.28.9.bb
-@@ -9,7 +9,7 @@ SRC_URI = "git://github.com/Exiv2/exiv2.git;protocol=https;branch=0.28.x;tag=v${
-            file://0001-Use-automake-output-for-tests.patch \
-            file://0001-Allow-test-data-path-configuration.patch \
-            "
--SRCREV = "2cd987a731236037b6b78cbff897d08685a8ef49"
-+SRCREV = "b0859fc61fea5dedfc898aece6b15893ddf4314e"
+diff --git a/meta-python/recipes-devtools/python/python3-aenum_3.1.17.bb b/meta-python/recipes-devtools/python/python3-aenum_3.1.18.bb
+similarity index 77%
+rename from meta-python/recipes-devtools/python/python3-aenum_3.1.17.bb
+rename to meta-python/recipes-devtools/python/python3-aenum_3.1.18.bb
+index b6c292c268..b6fd9c4204 100644
+--- a/meta-python/recipes-devtools/python/python3-aenum_3.1.17.bb
++++ b/meta-python/recipes-devtools/python/python3-aenum_3.1.18.bb
+@@ -3,7 +3,7 @@ HOMEPAGE = "https://pypi.org/project/aenum/"
+ LICENSE = "BSD-3-Clause"
+ LIC_FILES_CHKSUM = "file://aenum/LICENSE;md5=c6a85477543f8b8591b9c1f82abebbe9"
  
- inherit cmake gettext ptest
+-SRC_URI[sha256sum] = "a969a4516b194895de72c875ece355f17c0d272146f7fda346ef74f93cf4d5ba"
++SRC_URI[sha256sum] = "e02e12ea6606b5ff0a92a872933f4c22e9c0f51a43c436e97ae0eca3ee51c2c5"
+ 
+ inherit pypi setuptools3
  
