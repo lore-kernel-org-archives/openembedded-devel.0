@@ -1,62 +1,62 @@
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3893.1797998880379667902
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.3861.1797998883237140616
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 22 Dec 2026 20:08:00 -0800
+ Tue, 22 Dec 2026 20:08:03 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=NgJ+2YrD;
- spf=pass (domain: gmail.com, ip: 209.85.214.179, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f71330bc20so13463065ad.0
-        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 20:08:00 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=EF40C7GD;
+ spf=pass (domain: gmail.com, ip: 209.85.214.174, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f554371927so10793685ad.1
+        for <openembedded-devel@lists.openembedded.org>; Tue, 22 Dec 2026 20:08:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797998880; x=1798603680; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1797998883; x=1798603683; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+k8xN+HYmrsaL21N9iyrNnjs8R7hCnGg7l/XpemjIKY=;
-        b=NgJ+2YrDzyG9z/7nneZjAW0xp0wG8ce7bvTSAknMiMrQOF6d1knqVBNCDt11b/4m37
-         ZXeseH0+idyqm5X4ZCHeNPPHMh+aUUtj4q3TLFRWEQOgqHmjMzgD/4LRb7m+hFui+d9q
-         ytsEF0oYMti9/U25CGrWeaQlInvVHYzSMbypTrfPQrRqwqI+h/uAK5sf/hYrdUY5XKhz
-         SAsK1v44PKClQoI7ibYi5cS+b8S7WK3j9jgrTiG5jZ4qYOWNZQrQGHULMWsgZp2WQtpT
-         S7CzN1XChpdi7v9cOny8dpDr7Ra7lHKOlfxTZI7tSmW62qxbP9EzZI7g4CjXgoUGjtX9
-         A43w==
+        bh=gN+1dqK4TmNDszJoIo6yLMUaTL69sAlZ9sRspqC+Jho=;
+        b=EF40C7GDN9K0DwQvaEy6bzH51cVnbbowTWf0hFV2PLbvMEyE9T0esbw3/297nt5Gw9
+         8nvK33aKN7Vk4E/1EY8aai4CD3FRra8UFKtC4hcAwOfSlsO6E851vo1toljQP/IFqhuL
+         A2nF6Gu/nuJSSPYb9j/1sdI/H/aei5jma9y6ba02XbSzlTOEodxeydnROGfedO4oNn5r
+         g0MbFww39JlEgCatfCWNWEUEt4cCZ9wHA4JH/qvGUsDqtpBJ2mlovg1ORc4iXF/sOT+Z
+         73SGCBFIeMFKZFyOno+gfTrVquL53Phtk+uzaVSAkZt60RML4xleo4L3RRHaFv2cRKHd
+         +Brg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797998880; x=1798603680;
+        d=1e100.net; s=20260707; t=1797998883; x=1798603683;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+k8xN+HYmrsaL21N9iyrNnjs8R7hCnGg7l/XpemjIKY=;
-        b=vzpNrlTbzXDIPbMP6QoivG5bHJTtV9f1tQT0r2WSWRhZAlYuU0p/OcwkrExthqMaTi
-         jjoh3ZSHZBGbydMKToQk0C9Vn1Tdx/6WPdGzTrwWpxaRX1cxX+G9/4QmowO6ZygQmEWf
-         QMwY3CVcVigmcl2EeyVs6CT8M1MV7kWku0He3svsvoLlnYtAU28aHd2ZgdjHIIimEPQK
-         IBzfmsfzcgjDDJda+ty5piGCy3oVdkA+g3GwxRzYVOKcPE79Ree6Vv+drScnMHIEpIuW
-         FRDgAC071vL+HS93j3c9H9KER2JOyLTuXuFaEPfLBLNwroePZsC2FVJk842btb87ljLJ
-         gknA==
-X-Gm-Message-State: AB4q+uGYUQ8ASj2ZjVB7wgQcsCECuyDlmNVOtwR05reUulaf9WLB7IOF
-	LpHrEmHyu5ajk81gyDy+zMQdz8jZlSuX27V2qQNSi75Ih9ykahLRJ7DeDrjAlw==
-X-Gm-Gg: AZFdTZduFrB3QwErnGnHw/3pQCKqL0txWdHZQt4Rvx2Bgi7nwHno8pLU/YtMKRu9EG8
-	WBiEQ6kj4SRHNuPqtGDN4M6eS02rZnAe/N8sroEJYOHJAlpvE7QQs0BuiljmsQSHb75dCGaPMPt
-	WHX8PhE6EwosuvOASHoTdqVNj4SvM/jEo7a/WeZKW3kal78OaWDSOXFWMi0E+HSLfde7xrAaKLF
-	1ZPJzGjezkpkYAOtuhRZthVReQxTSsmCHHW3WIkii6uHH/0ynQD+MBigyEYBvZLPDSiW0TytHYE
-	SsWU3unWHwjDQa5uyf6sodmd5EUN6bdFV8ycahaQL2PyVVZjYwbvft9MAQgCDSRzFPFoTXZJN9h
-	Wy6i0J7LMxJ6EzRlovfGF2bSuMfXckNhrME1/8pKCIq9TSIGkMnemNZhaojgiSAw3OMDxA8WgD2
-	7lDfI+11VsxlNxaWUePMP8umbSUcgRIpe0Oa9WCbpF+YpdfBhe9OuFhkA99/wSbj8mj7/QdfQ3E
-	3nJmwRsYt+vPlOxDhWYqMdAOJ5PO6q/iHNwM1XrGxkxJdGc64njZzU+WuiK2V3TObI603Kt8ynI
-	wNLOZkYLDwghSlo36uaQGB7TsSYeNLKzYJzThazKMz6Q+wEfFVx5b7LRJ/92GxcFRHhUck5Wa6E
-	ndxQWNsE8U0OE4+3b9NVZA9DwFvdKswEQ0o/U0nsXoMVWog==
-X-Received: by 2002:a17:903:b0e:b0:2f7:2f2e:4297 with SMTP id d9443c01a7336-2f7722ffbd9mr44386345ad.19.1797998879700;
-        Tue, 22 Dec 2026 20:07:59 -0800 (PST)
+        bh=gN+1dqK4TmNDszJoIo6yLMUaTL69sAlZ9sRspqC+Jho=;
+        b=0KPDnjdJwPEvDnBsKA77NUjhpdIzEHg/3zudtsUWA9vg6pIP/MZanPETBHEap6D1gS
+         jS7g/Q1fclrCLVZHS9PNd114T/5kImj+2c/ngccOr0OAjpMgtHyY2nuoQnltwmkXbHPa
+         +JdSLdmgbH4Um9/yqWx+bpbcw2Gv3Qg5fLTbMF2v+jV3q1ykDoWber4vg0qYdm5Gca+m
+         Z2ZU5j9M4mHwKMp+1jMPP1eRR7GALHkwoKoot+oLBivpXWJfL8buJZTYGlSC8dN4uIWE
+         gN5EBE7dZsyLM7/HsqY2wXRxLi1wE+1M1Jss7akjY2NqIFoeNQVyL9qP/hkwT4ICwQpQ
+         1+Ww==
+X-Gm-Message-State: AB4q+uEa4ovj850m6ZSiaq1purtxpjuOJS7F6fKlOHOBMndMK/z57w8j
+	22J6zV/JO5Jed2rNgQBTrWn62LIQYsVySpVsOCOOMmZbFncw1nznG6JUfH/ymw==
+X-Gm-Gg: AZFdTZcVVtlKTODC9ouNhl8RBf9o38bXvtyzLV7Af7sP4EXzyJ3GFuJ7C3gp8wpQJtV
+	lT48wSJ9e5jL7KekGrDxwbYdULakAZPXJ/XmsogJ5HjIOnvFuK7Iv1iAUhOajbZXgzLqRJFqSDF
+	s3xgYdyqL58JFV1opIg5u0mx7nziUtIC6xeVMtHMYSnU66871xYKquNIkfrgAlnPJoUf23uEJOX
+	s1FHpG519laeYmGTUqpwKv+pDTbebWxP7z6S68WxDLKnIvPjhEELvx0iBy3Rg6d4fCaHmbk5t4M
+	9YSVTHFvlTViMRrqfb3TOF6vXkivE9qDui2JaVEaoTSyHgbBXN9C8TW25GSRoNSFzI7WDXuR+Mh
+	XSjt51FOjpQCeOjwrgPwLyvz1j5gbekl9wZZyQOrz4TUc5xWruljlGSC4Y2s/FN8C6yTonImWgG
+	F3NhWMAoQBePNi8VFXwKw/ZQd3sEiEZ7pmOzQdx+DYkdAZ7coOmv/tAhqNIkXwNrxxpjPspaN8/
+	K7EsIaNSO1kpQLCIviBXi+5qJQaO8k6+UR8+8SaAeBex5R2Be9txd/36D1Bkrfhq6mW+rqn4xaH
+	CfD5fjKC7VFKjMYnjHK5ChyfTeqGI9TCItQWo3QoT0TNf78xra9nJVwVZARE3nD+A1RH/t0RP9f
+	ZQ2serqoXOISyEoll30IQUCDb9C7Ylrmz178xGMxCW25Jrg==
+X-Received: by 2002:a17:903:2352:b0:2e7:67ad:8e9d with SMTP id d9443c01a7336-2f77225aedemr30229515ad.30.1797998882572;
+        Tue, 22 Dec 2026 20:08:02 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.217.17])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm81808485ad.52.2026.12.22.20.07.57
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50fcf3sm81808485ad.52.2026.12.22.20.08.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 20:07:59 -0800 (PST)
+        Tue, 22 Dec 2026 20:08:02 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
 Cc: Khem Raj <khem.raj@oss.qualcomm.com>,
 	Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-networking][blacksail][PATCH 7/39] wolfssl: Upgrade 5.9.4 -> 5.9.6
-Date: Wed, 23 Dec 2026 17:07:01 +1300
-Message-ID: <20261223040733.814184-7-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-oe][blacksail][PATCH 8/39] iperf3: Upgrade 3.22.1 -> 3.22.2
+Date: Wed, 23 Dec 2026 17:07:02 +1300
+Message-ID: <20261223040733.814184-8-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223040733.814184-1-ankur.tyagi85@gmail.com>
 References: <20261223040733.814184-1-ankur.tyagi85@gmail.com>
@@ -64,47 +64,41 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 04:08:05 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134900
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134901
 Content-Type: text/plain; charset="utf-8"
 
 From: Khem Raj <khem.raj@oss.qualcomm.com>
 
-Security release with 19 CVE fixes, among them:
-- High: CVE-2026-150191 (stale temporary CA in wolfSSL_X509_verify_cert()
-  lets a forged leaf verify), CVE-2026-150192 (wolfSSL_clear() keeps the
-  previous peer public key), CVE-2026-155377 (linuxkm pkcs1 sign stack
-  overflow).
-- Medium: CVE-2026-154341, CVE-2026-118098 (AES T-table timing),
-  CVE-2026-154324 and CVE-2026-151701 (PKCS#7 detached/embedded content
-  verification), CVE-2026-154343 (session ticket state on reused
-  servers), CVE-2026-153398 (STM32 HAL length truncation).
-- Low: CVE-2026-154342, -154296, -154295, -122046, -154291, -121726,
-  -124215, -110038, -154344, -151872.
-New ports (Silicon Labs EFR32xG25 SE, NXP ELE, ELS on RW612, CSEc) and
-assorted fixes.
+Security release: fixes an integer overflow / out-of-bounds write in the
+iperf3 server (CVE-2026-148288).
+
+Add UPSTREAM_CHECK_GITTAGREGEX so only release tags (no iperf-3.0a1,
+beta or branch-like tags) are considered.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-(cherry picked from commit ac9bede3f2376fada05fcf65d9d230dfd4bed9c8)
+(cherry picked from commit 3538e904df6b53a48e85ad28c9509a0646ea767c)
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../wolfssl/{wolfssl_5.9.4.bb => wolfssl_5.9.6.bb}              | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-networking/recipes-connectivity/wolfssl/{wolfssl_5.9.4.bb => wolfssl_5.9.6.bb} (98%)
+ .../iperf3/{iperf3_3.22.1.bb => iperf3_3.22.2.bb}             | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+ rename meta-oe/recipes-benchmark/iperf3/{iperf3_3.22.1.bb => iperf3_3.22.2.bb} (91%)
 
-diff --git a/meta-networking/recipes-connectivity/wolfssl/wolfssl_5.9.4.bb b/meta-networking/recipes-connectivity/wolfssl/wolfssl_5.9.6.bb
-similarity index 98%
-rename from meta-networking/recipes-connectivity/wolfssl/wolfssl_5.9.4.bb
-rename to meta-networking/recipes-connectivity/wolfssl/wolfssl_5.9.6.bb
-index a2b41b2d3c..8ea03104fc 100644
---- a/meta-networking/recipes-connectivity/wolfssl/wolfssl_5.9.4.bb
-+++ b/meta-networking/recipes-connectivity/wolfssl/wolfssl_5.9.6.bb
-@@ -17,7 +17,7 @@ SRC_URI = " \
-     file://run-ptest \
- "
+diff --git a/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.1.bb b/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.2.bb
+similarity index 91%
+rename from meta-oe/recipes-benchmark/iperf3/iperf3_3.22.1.bb
+rename to meta-oe/recipes-benchmark/iperf3/iperf3_3.22.2.bb
+index 84a1bbcc09..e19f4d356c 100644
+--- a/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.1.bb
++++ b/meta-oe/recipes-benchmark/iperf3/iperf3_3.22.2.bb
+@@ -17,7 +17,9 @@ SRC_URI = "git://github.com/esnet/iperf.git;branch=3.22.x;protocol=https;tag=${P
+            file://0001-configure.ac-check-for-CPP-prog.patch \
+           "
  
--SRCREV = "3c5eead44904df64e6a5a1f4ebdce377d35a849a"
-+SRCREV = "e45c9bb894c69176b7c1b8c45aa04fbe258a3370"
+-SRCREV = "acc0ed500fb2c421999948a72bb6a9e05af528d8"
++SRCREV = "ab79e91524349878e0aae209be436606a4676aa4"
++
++UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
  
+ RDEPENDS:${PN} = "libgcc"
  
- inherit autotools ptest
