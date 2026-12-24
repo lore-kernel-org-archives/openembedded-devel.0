@@ -1,65 +1,65 @@
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.4814.1798097504126280426
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4813.1798097503257562933
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 23 Dec 2026 23:31:44 -0800
+ Wed, 23 Dec 2026 23:31:43 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=jx637w6F;
- spf=pass (domain: gmail.com, ip: 74.125.82.41, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a2761c69fbso4673822c88.0
-        for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 23:31:44 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=mlpR93tH;
+ spf=pass (domain: gmail.com, ip: 74.125.82.45, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1cd844d8719so488334c88.1
+        for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 23:31:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798097503; x=1798702303; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=SpWv4dnVGUiKU8+3AbMZit2194Ah7q1wQf9JA6y+H9c=;
-        b=jx637w6F0/0c0ElQlEtXjzn3wvB2rz+Y8A9q2vcplyRpIk3mokDBdZsH7VBRKXswG0
-         mCTgavx2+i+AkV6FA0riRqklx9CiORFiEseX7I2VcliQeamPLv4krogy+Yt7Bsa4AVJ4
-         y+Ns4sm/sERbs6mlicbaXhhkttH0b+p6bGGOuutP8Ko9FVu97OaV0d81uEH27iClAgMb
-         UeZLjv6VZmYbmBQtw8Heqf1S3aGyD3OeuDS9VDUioEq0AX0zp6Ptxpz1NUFAaZXI/M3W
-         QnhdmUb8T3eaKaxoCdevZPp3C9lOet/8zerhugvCZ7uD768N5duliSqY5TcFVNV1JlOq
-         hyiA==
+        bh=YD2mZNnjfr+K8Lj5p4P9wIT5Tbx1PRPFYFJ7tHekkiM=;
+        b=mlpR93tH0//woSLxvivd74Ypt2WFb0W6q8N0xE6jbEd38oK57Wn3x8sR6IHocSU7c6
+         CptATeoYdumtnvAydgphyCV7l2aEpaZxMGwRigb/WaTe0w9hT/X8mijYjeMHvIA3imHr
+         IueE2CyP94oVLM67bpZ6gy1jQFzYVAkrs5Ia1qi4Q8VoUc61SrxwmD1EF93HBStr4zRB
+         z4ZKI2t7cUz8YSB0cZBBDD2cyPRIeHYwmW+VGJTgRZDHswKKmaP/qWOpPGNfVvN644WR
+         pC4HivuC2lWpXF/d/kYHAMdXoGxvkEl+y2Ie15j4lid+TBmJGejimSjXX54iEhrgibjD
+         cY3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798097503; x=1798702303;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=SpWv4dnVGUiKU8+3AbMZit2194Ah7q1wQf9JA6y+H9c=;
-        b=D//lS9q7ygg8h9ujs02lqV7EjgxdnOCWCCP+Ylcek4t2J2PQTjUr5OBaEEInQhDVth
-         bTa6FhG7Mkcrqs//2OxMS6G8mi8xjPShrLbwwcbWY9RqnjfzzkppHbNyKTJcP5ZpYh9P
-         gOvXheKznljfqs1K14djDNT3w59EiorGVrojpLK3CXjTVWw/sVbGz0owx2pWie8qLDOf
-         4M6twoH1aR3PwavEjtne+x4IrnS65Gh/6aRLAZuTciRNtcCnLoMkGl0GQE27VrEMf2nD
-         TsX3C+jhYbx3f1U3EgmVGzOjws9RDDZUf0zBIydYFEW2RZP/vemEUKU5ZurW0dtkMUN6
-         E+rg==
-X-Gm-Message-State: AB4q+uFVB4HEdOfqmwGLaZsx3KAWlQMPqXw9YnnUX3hST3/9Wg/nm/rP
-	fL6N+3k+aImzUfl4h7ae0GQN+URSONOXxyhJU19HRqqEEzPfBUlAT5+Ou0BWQDfhszhcOv7I
-X-Gm-Gg: AZFdTZe5yl+YJcu6wDYrW1JIR3jzl1Ra3vssSzc80shDeNRcAzwVQDKi70t0iHbrlgw
-	H0nx+7pKYbuIQjJXckfxpz/NAcBEBONl5nTnXQsftaJ2mWWsThT5U0RlEwqaAZqQ6ttzUkLcmcW
-	EIaU1mSHgxPqvv/a5a0to6cz6ZkyrCAK8bfYSERGfI3R+eLqqcWVSdpLcWVuvsA47+KCYHat5J3
-	uK/whTGjdRdbew//c6JdgspIJ/uk8MeRBbx6bL4QJB/wfiQVdk8Z6e+7skk3F6uRfMQ5WRrTySQ
-	Og5FreFCU4pCgEXRPVg2Rkd06A0TpgVJBOHsQpBbE/VSKW/Fblyf0F9LEvAS3NP04MajxkD7kOo
-	EOSM6q5StrkmLadfVyCnSQYnzZjyXh8iIEavSbE3xG1qKZFr21gxVk8Us7mlhMcz0Ko3GnptE16
-	dcUQo36jIqfNsKfuhTG/HiYLFdkVKVb3lkv8+wV2pHqrCKbu965Pr+DhkwjhPkTMQRSSNylp7YQ
-	mSMKVLuVCjNXJWlwLlKtt7rKY65cDhAFHCLp2lyWdyUFoJjCHU5u14Uv9YWKj/SKJU/Qf1zoNc/
-	/DfN1qAsAVA6amCcK861QbUOZQlInXZSkINOU5NfohuYhX8IMqNPtL5imuzXSygfEl8mgapkrUP
-	0Q0p/9uLu02Ck2oDPgHatzP2UGRS7PVM/XoRdyD9lzSmJ1U612gWlAnNllpG5UICWsyLUDdXRRk
-	5F/59W7E/sq+hMujBKIi/ufwVl7GeyfIQOhuq2Yp1qJskaR+Vy8+eqsUPoH78vYTdzgnwkB5gtF
-	Wg6nhjYmDe4SJowAR+meL2cZpBuWNp0wpaZG8m6ZlrwX77vym+2zB6h4OeI/w+soTdlcxVZAUUq
-	EEoZZa0/bf9Pq/3tvJwCXYwOVw==
-X-Received: by 2002:a05:7023:a56:10b0:1c6:e976:ed8e with SMTP id a92af1059eb24-1c9b7132dd1mr7127582c88.13.1798097503454;
-        Wed, 23 Dec 2026 23:31:43 -0800 (PST)
+        bh=YD2mZNnjfr+K8Lj5p4P9wIT5Tbx1PRPFYFJ7tHekkiM=;
+        b=fGNGT/cZT+OjS3KbSU38DFFtSS+0xvMLgLzN6JyewSnAS2IL7AXfTkbWOHgWvqYJIk
+         c+TZhvZ7CQWkpQE5rRWU1d9aG5kqKDiraJIo/WyRDO/MKO1c4kcqexpsqRBoMW9XtVRQ
+         Lw5Pwf7p7d0kP+E6iNt/DFPgPJD0TuTIdexfZR3yjw8G5dn+NzWwTbmv3ul5mzXXAaHJ
+         HK0tTSVoX8ZIWORxO0q+XTE6bKlAgUUsUgLM2rUXjjvDZkWmkbD4BZhaYck4/8fMYOWW
+         SdDuDItKgYtn8/MsS7NIoGpVktn188R/rO4vO8rUqhhMBHQx/3AkE1eee24kFRaZC+wz
+         HAyg==
+X-Gm-Message-State: AB4q+uFIMV64rculEz4N+c02yYVvN8+twFQFqILs/HGJagNOanSvXbRu
+	lHSPcoshVkqXS7AjTIHiGzFPIuxd5EQz1wiS2BMtJ2Au7kVi5Kxn06AmTHlP2gJFk++dqBW3
+X-Gm-Gg: AZFdTZd/p2qkGpnqZ0xG4z9NfDMLmEmF4xrlvUFbIBcceRYjU9QGAlgFQo/Unzmnlfe
+	9wah8Lp6/zDnU6GlVG2/COvesuMeAbChzhsQLnCTSYfKfaora/InrfykBogUyI1P0TA6RuxBN+K
+	L9BEV0ZHSezL9bMSe4V2iAw6giIWDqUK37JZbIL9d/JEOAJR7vIfuXMKx15cFA8LCDBtAulai68
+	+7VzJltzNkUx8W9RZq2JiYRlP4Dd1w0xhoR75IWIuCxF/MIVnn20sJtd9VqH30ioAlYTmE7xygj
+	oBMOxy7vt2199xmmB9DQpyyCBSkdpSLndF81j5jPubce1YHUspuFhJ/jPqkMde6fdjhifseY8k+
+	TrdaO9YfUi193QPKRc6xCb6PCAvz1bUGWxEFsXyvWTRWlW2BJzbs6dMpa63dueGQ54kjKweDIWE
+	+/+B+wTY92NlJyVNDzrqVxQOsjKq3jno76CqrPq7pAEp6pVm8lS4hQQNCtvLl2TjgEV3JpRn5JD
+	0s46huBi+fyeDf1vwenqAcKTVWdk9voaudvnZLOuzzq04gk8WOqxhr6ZxBs9erf23zy4Z6/lHPi
+	MQ9WGFew/150ykySKObN1qJzMZlHFh4W465ltLR/rW3mPLKXLw/9VPSrotK6ho8HXoCsiQvZWe7
+	mTYuyLwFiyAoSOblOV8FzRmCQ8B471puMghvS4Z2A7m3H7zRkhhHJWggUeOK8qJ/8R+vLi5XGqX
+	hJvKxaNRNncd1NqF7ZUaQiFUl1gMAdenOvxq48diLWCPB5H9VYx9hPX0vhMiiMrOCsAbwYWYpo9
+	yLowj2M78n3DCSw2gQRfQ5YhXeIm1RysqDyA1OrSAUGSHb2lGCvII9BC9+2PH0F1Zx689i+Bhz/
+	xe9PVeYbQBn0hgVi1kf4b7wjkA==
+X-Received: by 2002:a05:7022:798:b0:1c4:a969:1554 with SMTP id a92af1059eb24-1c9b7db106dmr10417378c88.30.1798097502586;
+        Wed, 23 Dec 2026 23:31:42 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm52540166c88.8.2026.12.23.23.31.42
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm52540166c88.8.2026.12.23.23.31.41
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 23 Dec 2026 23:31:42 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 12/17] opencl-icd-loader: Upgrade 2026.05.29 -> 2026.12.21
-Date: Wed, 23 Dec 2026 23:31:17 -0800
-Message-ID: <20261224073122.706848-13-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 11/17] opencl-clhpp: Upgrade 2026.05.29 -> 2026.12.21
+Date: Wed, 23 Dec 2026 23:31:16 -0800
+Message-ID: <20261224073122.706848-12-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261224073122.706848-1-khem.raj@oss.qualcomm.com>
 References: <20261224073122.706848-1-khem.raj@oss.qualcomm.com>
@@ -67,39 +67,40 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 24 Dec 2026 07:31:45 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135013
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135012
 Content-Type: text/plain; charset="utf-8"
 
-- use the _icd2_tag dispatch fields from the headers, cl_khr_icd2.h is no
-  longer needed
-- fix transposed calloc arguments in khrIcdLayerAdd
-- cllayerinfo reports when no layers are loaded
+- support cl_arm_memory_controls 0.2
+- fix the bindings for OpenCL 1.0 and 1.1
+- fix the type of CL_DEVICE_SUPPORTED_REGISTER_ALLOCATIONS_ARM and
+  zero-as-null-pointer-constant warnings
 
-Matches the opencl-headers release. Add UPSTREAM_CHECK_GITTAGREGEX to
-match release tags only.
+Add the release tag to SRC_URI and UPSTREAM_CHECK_GITTAGREGEX.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...cd-loader_2026.05.29.bb => opencl-icd-loader_2026.12.21.bb} | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
- rename meta-oe/recipes-core/opencl/{opencl-icd-loader_2026.05.29.bb => opencl-icd-loader_2026.12.21.bb} (93%)
+ ...opencl-clhpp_2026.05.29.bb => opencl-clhpp_2026.12.21.bb} | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+ rename meta-oe/recipes-core/opencl/{opencl-clhpp_2026.05.29.bb => opencl-clhpp_2026.12.21.bb} (79%)
 
-diff --git a/meta-oe/recipes-core/opencl/opencl-icd-loader_2026.05.29.bb b/meta-oe/recipes-core/opencl/opencl-icd-loader_2026.12.21.bb
-similarity index 93%
-rename from meta-oe/recipes-core/opencl/opencl-icd-loader_2026.05.29.bb
-rename to meta-oe/recipes-core/opencl/opencl-icd-loader_2026.12.21.bb
-index 46f7774222..14ec0f7476 100644
---- a/meta-oe/recipes-core/opencl/opencl-icd-loader_2026.05.29.bb
-+++ b/meta-oe/recipes-core/opencl/opencl-icd-loader_2026.12.21.bb
-@@ -12,8 +12,9 @@ DEPENDS += "opencl-headers"
+diff --git a/meta-oe/recipes-core/opencl/opencl-clhpp_2026.05.29.bb b/meta-oe/recipes-core/opencl/opencl-clhpp_2026.12.21.bb
+similarity index 79%
+rename from meta-oe/recipes-core/opencl/opencl-clhpp_2026.05.29.bb
+rename to meta-oe/recipes-core/opencl/opencl-clhpp_2026.12.21.bb
+index 299cb30e48..bac13e7cb1 100644
+--- a/meta-oe/recipes-core/opencl/opencl-clhpp_2026.05.29.bb
++++ b/meta-oe/recipes-core/opencl/opencl-clhpp_2026.12.21.bb
+@@ -6,9 +6,10 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=3b83ef96387f14655fc854ddc3c6bd57"
  
- PROVIDES = "virtual/libopencl1"
+ DEPENDS = "opencl-headers"
  
--SRCREV = "b7bd2803acc779c03d96588e9ca9e9568a18698a"
-+SRCREV = "0681b9e7c4dca4ce378cf09dbf299de28ff545ac"
- SRC_URI = "git://github.com/KhronosGroup/OpenCL-ICD-Loader.git;branch=main;protocol=https;tag=v${PV}"
+-SRCREV = "5661a0efc215b1e05d3b90315c64f670101fdbde"
++SRCREV = "fc7924e93c2e6e0673c1cb4e49fadd29e47c2a8b"
+ 
+-SRC_URI = "git://github.com/KhronosGroup/OpenCL-CLHPP.git;protocol=https;branch=main"
++SRC_URI = "git://github.com/KhronosGroup/OpenCL-CLHPP.git;protocol=https;branch=main;tag=v${PV}"
 +UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
  
- EXTRA_OECMAKE:append = " \
-     -DOPENCL_ICD_LOADER_HEADERS_DIR=${STAGING_INCDIR} \
+ 
+ inherit cmake
