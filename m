@@ -1,342 +1,272 @@
-Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.345.1798072614592245261
+Received: from cetc.com.cn (cetc.com.cn [220.181.39.39])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1019.1798075656922568411
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 23 Dec 2026 16:36:54 -0800
+ Wed, 23 Dec 2026 17:27:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=GUAUNJuk;
- spf=pass (domain: gmail.com, ip: 209.85.160.51, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-483a66818edso1219675fac.0
-        for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 16:36:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798072614; cv=none;
-        d=google.com; s=arc-20260327;
-        b=shAr8fltFEv4fPa9vZao787ozZf6tc2L/jSCh8jbSoQy0m1GzJGgrydOmaU8NuGR1V
-         B2M5/sAPGQkcosl5cSPTydpBMrnKbECM9sW2EJasbfED91MjxsBBLJYbK0GXju88pz8A
-         axtIBzqy+pmTAe/WWOoQnyo4qqv9sCynyqAK8bMKJ3CU7zlSSzoD4oGTckvzuJrhaW8/
-         LNTX3h/uAooZX1+KHy/w6JO9RJrEMwW9GJG9tlehIYqpnogmwp79jShShACjgUNXCoqw
-         VqrlA9v1u56aS1UhB+649bKywcg5HCvf0FP+dlevA2Jzm0+rFETUW4avTM7/ETZIV7px
-         sdlg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=DY2IMy9ZizAK3QzKx9EaquLqach/4Y6GU3MjRRzpmJM=;
-        fh=mbBPLglVmDhs8C3kt6Ae8H9ZzbiW1Xsll4e5itlX4sk=;
-        b=ReMoHK6/26xHYkj5hA/w3JljJqT2nhh/gF+llRvg6IxBuKfHyRrJNcZRa+5YW0wPL/
-         Nd4CEU90l3xp2++d+HzX9OSGQvyK+EPCCZkFEoisl3blUHuojeSCJgafRITkiiKNvYEs
-         P7nm7s2OAvnS/6IBAmRNO+5PQsFoerzHjpV8Nd5YQJXcU4xKuIDQRnMGMHb8h93cUX93
-         Tq+KH3ccLKWK+2nZATuhmyNrqhbRpk1GRHgKQTkylAbf/gpqne2NW15+hglE+wzE2Fwu
-         IU9SK5R5m20ds0WGQfSDXQOnZZEusYP4TMr5BuNpQB3skBIgnLQLyYPdZPLhZUXLDslQ
-         fhhQ==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798072614; x=1798677414; darn=lists.openembedded.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DY2IMy9ZizAK3QzKx9EaquLqach/4Y6GU3MjRRzpmJM=;
-        b=GUAUNJukHEl6pmHUBohxr7i10Ven/Njn06724KRO6gUC/0rPXvVme6z6Ir+l6zm//z
-         Yx8Sw8GffQnfmMhOhQmWta2xm8+8Ru0ckPkqD/oy2MVB19Uw0pTM2VBPR8J9rumCkaGR
-         3XJ3LX2YwwjMXkEUoGX/Qbpoug5ARJVTBQxzXpJifbfB3z4HuJRCpnxZods1fKbbqTTj
-         5JkdR74PPSDOkoIgHuJcD05TP7y62KR5iQoB3v9EHCeWvPXzisoE/YIuxvuYoXpMYezk
-         G9nfM1eFUr7ardG8JmvxmycenB6Z1YYM624ssLUkXVwWC/WFWY0+DcUimuMaHBoshLLD
-         VJpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798072614; x=1798677414;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DY2IMy9ZizAK3QzKx9EaquLqach/4Y6GU3MjRRzpmJM=;
-        b=Ta9eJ+5ALn4Tp44AracIcYWdzvL/spTiqjk1HQxNMMOOxlsqBdzZCROeYt0+Bk9LBw
-         EjyEBZy+XZoBiN5tdwksdJxD/ff4E3eUVJpamkUmZhx+g+IljoMkpBDmlDdjBn9oX29z
-         WqfbMURW0ElF6VWhIVGLHR5CrD0XsXckkbhNz9FfDp18vG721vv2x9JbkSbt2NDSzVhL
-         lvKO9XESi9VuJzA8WkIqSBrl7LEVKSxmk4bGhldoDN4ht+6qtJsBGuihGcDfN3zNd5F0
-         TsAS/+PkKhlAVPSWrM9xz0bSpALKMbN9gty30yKPoM1WUwvuJujOwQavLcQgYeam5SQa
-         oU7Q==
-X-Gm-Message-State: AB4q+uEkalBWkUdP4841VmHId5tvIwgnYjJMTqqACkINoXt6VPoxlaIK
-	yEbhwPqRb7A7G+b036FvRDRBXWPTB3+RjA+h6kMzoSnuOHsbsmkvCSBaeTCFmb/+D1myEjtkIL+
-	LvVkHFaxZXuKmhRIoiBdLH42YNMF3/x+JYQ0y
-X-Gm-Gg: AZFdTZfHb68YwpZ3CIZwIlJbIp3TbJzCXURsog/8sqg3eeltI4/C9teurQEcFF2Xn2S
-	uvBqXa4ygmgp8pNFu46mercTwO8qhWa0tyaOZUnaAA0MeYG4K4gdLHFY/JjggQrHDLTnXSxOUQB
-	aTeohUAXTK9/NOrzqk/fwOqgQ8P3KtVeX0kPFpIIgHn3YD1t6MdW6YTXGJPbmTqfD0mzVd8Lck2
-	ltmgd97wbtVO5K9aVNd37u2DoWEJP4NzmXQops9rSfbX509wqvKbriFHdbWTlB/Q+azx/iovMth
-	JEuQxZyXmSpcifze04BOzB+aABPPDifpvqvgNsskVp96ItXgsip1RFI9KIWSonqenkKupim40bu
-	J7O6ks2wtKKQZ2AqqOmrIrH1ralKo3V/vbKZdlnfyFI+9EAgCnC5uuBXqPVh7bxn9Kqej3BZc0I
-	oMuRzhLseX5aFYqmNcD+K4FKENBflcF+xze2SdOV9OOQ==
-X-Received: by 2002:a05:6870:de0d:b0:507:af8d:942f with SMTP id
- 586e51a60fabf-51a7703326bmr6714901fac.31.1798072613694; Wed, 23 Dec 2026
- 16:36:53 -0800 (PST)
+ dkim=none (message not signed); spf=pass (domain: cetc.com.cn, ip: 220.181.39.39, mailfrom: chenqi_hycx@cetc.com.cn)
+Received: from mail.cetc.com.cn (unknown [36.113.117.31])
+	by mtasvr (Coremail) with SMTP id _____wC30PhWdCxrQawDAA--.15633S3;
+	Thu, 24 Dec 2026 09:24:39 +0800 (CST)
+Received: from [192.168.0.6] (unknown [36.113.117.31])
+	by front01 (Coremail) with SMTP id C6CowAAH3N0BdSxrW0IEAA--.17109S2;
+	Thu, 24 Dec 2026 09:27:30 +0800 (CST)
+Message-ID: <bdabbfda-2d01-4f57-9bd5-cf5502a2bcd2@cetc.com.cn>
+Date: Thu, 24 Dec 2026 09:27:21 +0800
 MIME-Version: 1.0
-References: <20261216184339.1169110-2-peter.tatrai.ext@siemens.com>
-In-Reply-To: <20261216184339.1169110-2-peter.tatrai.ext@siemens.com>
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Date: Thu, 24 Dec 2026 13:36:42 +1300
-X-Gm-Features: Aa3M54omexEpLcZ-iCRTkW5R5izUMPlfWbTkLP0zaTy75FUZswdXuZCV5cOY-GY
-Message-ID: <CADySD0ER_4DgfsSKUWMJ7MQqBMdgM9aWOXuu_gTxcMOO+E-yRA@mail.gmail.com>
-Subject: Re: [oe] [meta-networking][blacksail][PATCH] dnsmasq: fix CVE-2026-149676
-To: peter.tatrai.ext@siemens.com
-Cc: openembedded-devel@lists.openembedded.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [oe][meta-oe][PATCH] audit: fix auditd startup with SELinux and
+ volatile /var/log
+To: openembedded-devel@lists.openembedded.org
+Cc: khem.raj@oss.qualcomm.com, chen_q07@163.com
+References: <20261217054643.23812-1-chenqi_hycx@cetc.com.cn>
+Content-Language: en-US
+From: Chen Qi <chenqi_hycx@cetc.com.cn>
+In-Reply-To: <20261217054643.23812-1-chenqi_hycx@cetc.com.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID: C6CowAAH3N0BdSxrW0IEAA--.17109S2
+X-CM-SenderInfo: xfkh015lbk5un06fv33fof0zgofq/1tbiAgYLCmsryhEDdAADsq
+X-CM-DELIVERINFO: =?B?Afcvj6c9tbm9bwt5VqgwP2Pu2dSP9LtrOQxHOAXUJl/eWtrOBydmTZkAAV6p44o2Ir
+	PoONyJppz01RY+hyxLKDryEEiaIvpptVX8dnyIwGp5sDuhyNvKGnUPQYLzyJhXhk6E92mK
+	IMC38pNh6ZnYhl5szeuitGUFFBj0/bkaxB73MMTp+hVUIpIG9I07gSLGfFYDSA==
+X-Coremail-Antispam: 1Uk129KBj93XoW3Gr4UJr15WF4UAr43Ar4xuFX_yoWfKrWUpr
+	s5WFW3tr1UJF17Xrna9FyjqFWYgryrG3y5Wryaka1UArs8CryDWa1IyF4YqF1Fyrn0qw1I
+	qan0q3y7Jw1DKagCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3qc02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE14v_KbIjqfuFe4nv
+	WSU5nxnvy29KBjDU0xBIdaVrnRJUUUkCb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20V
+	C2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2
+	F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xIIjx
+	v20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vE
+	x4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07
+	AIYIkI8VC2zVCFFI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWU
+	JVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI4
+	8JMxkIecxEwVAFwVWkMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I
+	3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxV
+	WUXVWUAwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8I
+	cVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aV
+	AFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuY
+	vjxUzv38DUUUU
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 24 Dec 2026 00:36:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134977
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 24 Dec 2026 01:27:47 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134978
 
-Sorry I missed this and sent similar patch
-https://lists.openembedded.org/g/openembedded-devel/message/134753
+ping
 
-I'll drop mine and accept yours, thanks for your contribution.
+Regards,
+Qi
 
-cheers
-Ankur
-
-On Thu, Dec 17, 2026 at 7:44=E2=80=AFAM Tatrai, Peter via openembedded-deve=
-l
-<peter.tatrai.ext=3Dsiemens.com@lists.openembedded.org> wrote:
+On 12/17/26 13:46, chenqi_hycx@cetc.com.cn wrote:
+> From: Chen Qi <chenqi_hycx@cetc.com.cn>
 >
-> From: Peter Tatrai <peter.tatrai.ext@siemens.com>
+> audit 4.2.2 hardened audit log path validation and auditd now fails
+> to start with:
 >
-> Backport the upstream fix for a SIGALRM race that can interleave
-> messages on the TCP child-to-parent pipe, causing memory corruption
-> or cache poisoning during DNSSEC validation.
+>    Unsafe audit log directory for /var/log/audit/audit.log
 >
-> Upstream fix:
-> https://thekelleys.org.uk/gitweb-noai/?p=3Ddnsmasq.git;a=3Dcommit;h=3D295=
-d5467055ecdbad118748fde788c13d2966887
+> The change came from 3a0f32a8 ("Harden audit log permission repair"):
+> https://github.com/linux-audit/audit-userspace/commit/3a0f32a827d9bbec0561851fea935b60e8de3ab1
 >
-> CVE reference:
-> https://security-tracker.debian.org/tracker/CVE-2026-149676
+> It opens every path component with O_RDONLY, so auditd_t needs read
+> access on the var_t directory, which refpolicy denies.  The check
+> also rejects symlinked directories, while OE gives /var/log as a
+> symlink to /var/volatile/log by default.
 >
-> Signed-off-by: Peter Tatrai <peter.tatrai.ext@siemens.com>
+> Backport upstream commit 798b4a16 ("Avoid directory read checks while
+> traversing audit log paths") to only require search access on the
+> ancestor directories:
+> https://github.com/linux-audit/audit-userspace/commit/798b4a16bcd592c8822aa88122b0e5aaef504292
+>
+> For the volatile /var/log symlink, point log_file at the resolved
+> path when files/fs-perms-volatile-log.txt is enabled.
+>
+> AI-Generated: Uses Deepseek Flash
+> Signed-off-by: Chen Qi <chenqi_hycx@cetc.com.cn>
 > ---
->  .../recipes-support/dnsmasq/dnsmasq_2.93.bb   |   1 +
->  .../dnsmasq/files/CVE-2026-149676.patch       | 164 ++++++++++++++++++
->  2 files changed, 165 insertions(+)
->  create mode 100644 meta-networking/recipes-support/dnsmasq/files/CVE-202=
-6-149676.patch
+>   ...read-checks-while-traversing-audit-l.patch | 150 ++++++++++++++++++
+>   meta-oe/recipes-security/audit/audit_4.2.2.bb |   8 +
+>   2 files changed, 158 insertions(+)
+>   create mode 100644 meta-oe/recipes-security/audit/audit/0002-Avoid-directory-read-checks-while-traversing-audit-l.patch
 >
-> diff --git a/meta-networking/recipes-support/dnsmasq/dnsmasq_2.93.bb b/me=
-ta-networking/recipes-support/dnsmasq/dnsmasq_2.93.bb
-> index 551b3884..7cea585f 100644
-> --- a/meta-networking/recipes-support/dnsmasq/dnsmasq_2.93.bb
-> +++ b/meta-networking/recipes-support/dnsmasq/dnsmasq_2.93.bb
-> @@ -15,6 +15,7 @@ SRC_URI =3D "http://www.thekelleys.org.uk/dnsmasq/${@['=
-archive/', ''][float(d.getV
->             file://dnsmasq-resolvconf.service \
->             file://dnsmasq-noresolvconf.service \
->             file://dnsmasq-resolved.conf \
-> +           file://CVE-2026-149676.patch \
->  "
->  SRC_URI[sha256sum] =3D "cc967771abdafeb43d10db18932d6b59fd4bed2c69c22acf=
-8cb96aff6920d55f"
->
-> diff --git a/meta-networking/recipes-support/dnsmasq/files/CVE-2026-14967=
-6.patch b/meta-networking/recipes-support/dnsmasq/files/CVE-2026-149676.pat=
-ch
+> diff --git a/meta-oe/recipes-security/audit/audit/0002-Avoid-directory-read-checks-while-traversing-audit-l.patch b/meta-oe/recipes-security/audit/audit/0002-Avoid-directory-read-checks-while-traversing-audit-l.patch
 > new file mode 100644
-> index 00000000..bd27d5fe
+> index 0000000000..cc9d9bf761
 > --- /dev/null
-> +++ b/meta-networking/recipes-support/dnsmasq/files/CVE-2026-149676.patch
-> @@ -0,0 +1,164 @@
-> +From 295d5467055ecdbad118748fde788c13d2966887 Mon Sep 17 00:00:00 2001
-> +From: Simon Kelley <simon@thekelleys.org.uk>
-> +Date: Mon, 23 Nov 2026 16:29:17 +0000
-> +Subject: [PATCH] Fix race in TCP-process to parent pipe.
+> +++ b/meta-oe/recipes-security/audit/audit/0002-Avoid-directory-read-checks-while-traversing-audit-l.patch
+> @@ -0,0 +1,150 @@
+> +From 798b4a16bcd592c8822aa88122b0e5aaef504292 Mon Sep 17 00:00:00 2001
+> +From: Steve Grubb <ausearch.1@gmail.com>
+> +Date: Thu, 3 Dec 2026 15:51:55 -0500
+> +Subject: [PATCH] Avoid directory read checks while traversing audit log paths
 > +
-> +The pipe from a TCP handler process to the main dnsmasq process
-> +is used to return information back to the main process, normally
-> +RRsets for caching, but other messages too. This all normally happens
-> +synchronously, but there's one situation where this is not true.
+> +The 4.2.2 log-path hardening opened every directory with O_RDONLY. Fedora SELinux permits auditd_t to search and inspect /var but denies directory read access to var_t, so startup failed with an AVC and an unsafe-log-directory error on an otherwise valid installation.
 > +
-> +If the TCP handler process last for too long, it is reaped by ALARM
-> +signal, and if the TCP handler process is working on DNSSEC
-> +validation which started in UDP mode, but got promoted to TCP,
-> +then a report of that fact gets sent to the main process so that
-> +the blocked UDP query can be released to fail. By it's nature this
-> +happens asynchronously and if the alarm signal interrupts whilst
-> +another message is being send down the pipe, the two messages get
-> +interleaved and garbage results. If this happens by accident
-> +the usual result to a crash, but it could be manipulated by an
-> +attacker to poison the cache or overwrite random memory.
+> +Pin and validate directory components with O_PATH, including the system root. Reopen only the pinned final log directory with O_RDONLY so permission repair can still use fchmod and fchown. Keep the no-symlink, ownership, and writable-ancestor checks.
 > +
-> +The fix is to block the alarm signals whilst other processes
-> +are sending messages down the pipe.
+> +Add a searchable-but-unreadable ancestor regression that drops effective root privileges when necessary. It fails before the fix and passes afterward.
+> +Upstream-Status: Backport [https://github.com/linux-audit/audit-userspace/commit/798b4a16bcd592c8822aa88122b0e5aaef504292]
 > +
-> +Thanks to Daniel Wade for finding and analysing this problem.
-> +
-> +CVE: CVE-2026-149676
-> +Upstream-Status: Backport [https://thekelleys.org.uk/gitweb-noai/?p=3Ddn=
-smasq.git;a=3Dcommit;h=3D295d5467055ecdbad118748fde788c13d2966887]
-> +Signed-off-by: Peter Tatrai <peter.tatrai.ext@siemens.com>
 > +---
-> + src/cache.c   |  2 ++
-> + src/dnsmasq.c | 23 +++++++++++++++++++++--
-> + src/dnsmasq.h |  1 +
-> + src/rfc1035.c | 12 ++++++++++--
-> + 4 files changed, 34 insertions(+), 4 deletions(-)
+> + src/auditd-log.c           | 19 ++++++++++------
+> + src/test/auditd_log_test.c | 46 ++++++++++++++++++++++++++++++++++++++
+> + 2 files changed, 58 insertions(+), 7 deletions(-)
 > +
-> +diff --git a/src/cache.c b/src/cache.c
-> +index 6bcb1b2..ad243de 100644
-> +--- a/src/cache.c
-> ++++ b/src/cache.c
-> +@@ -872,6 +872,7 @@ void cache_end_insert(void)
-> +   if (daemon->pipe_to_parent !=3D -1)
-> +     {
-> +       unsigned char op =3D PIPE_OP_INSERT;
-> ++      pipe_hold_alarm(1);
-> +       read_write(daemon->pipe_to_parent, &op, sizeof(op), RW_WRITE);
-> +     }
+> +diff --git a/src/auditd-log.c b/src/auditd-log.c
+> +index 55539961..762d992b 100644
+> +--- a/src/auditd-log.c
+> ++++ b/src/auditd-log.c
+> +@@ -53,15 +53,16 @@ static int validate_directory(int dir_fd,
+> +  * @name: component name to open
+> +  * @policy: ownership policy for the audit log hierarchy
+> +  *
+> +- * Returns an owned directory descriptor on success and -1 on failure.
+> ++ * Returns an owned O_PATH directory descriptor on success and -1 on failure.
+> +  */
+> + static int open_directory(int dir_fd, const char *name,
+> + 		const struct auditd_log_policy *policy)
+> + {
+> + 	int fd;
 > +
-> +@@ -935,6 +936,7 @@ void cache_end_insert(void)
-> +     {
-> +       ssize_t m =3D -1;
-> +       read_write(daemon->pipe_to_parent, (unsigned char *)&m, sizeof(m)=
-, RW_WRITE);
-> ++      pipe_hold_alarm(0);
-> +     }
+> ++	/* Ancestors need search/getattr access, not SELinux directory read. */
+> + 	fd = openat(dir_fd, name,
+> +-		O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
+> ++		O_PATH|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
+> + 	if (fd < 0)
+> + 		return -1;
+> + 	if (validate_directory(fd, policy, NULL) < 0) {
+> +@@ -86,7 +87,7 @@ static int open_trusted_directory(int root_fd, const char *directory,
+> + 		const struct auditd_log_policy *policy)
+> + {
+> + 	char *component, *copy, *saveptr;
+> +-	int dir_fd;
+> ++	int dir_fd, fd;
+> +
+> + 	dir_fd = fcntl(root_fd, F_DUPFD_CLOEXEC, 0);
+> + 	if (dir_fd < 0)
+> +@@ -99,8 +100,6 @@ static int open_trusted_directory(int root_fd, const char *directory,
+> + 		goto bad_dir;
+> + 	component = strtok_r(copy, "/", &saveptr);
+> + 	while (component) {
+> +-		int fd;
+> +-
+> + 		/* Dot components make the configured path needlessly ambiguous. */
+> + 		if (strcmp(component, ".") == 0 ||
+> + 				strcmp(component, "..") == 0) {
+> +@@ -114,8 +113,14 @@ static int open_trusted_directory(int root_fd, const char *directory,
+> + 		dir_fd = fd;
+> + 		component = strtok_r(NULL, "/", &saveptr);
+> + 	}
+> ++	/* Permission repair needs a normal descriptor for fchmod/fchown. */
+> ++	fd = openat(dir_fd, ".",
+> ++		O_RDONLY|O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC);
+> ++	if (fd < 0)
+> ++		goto bad_copy;
+> ++	close(dir_fd);
+> + 	free(copy);
+> +-	return dir_fd;
+> ++	return fd;
+> +
+> + bad_copy:
+> + 	{
+> +@@ -202,7 +207,7 @@ int auditd_log_path_open(struct auditd_log_path *path, const char *file,
+> + {
+> + 	int root_fd, rc, saved_errno;
+> +
+> +-	root_fd = open("/", O_RDONLY|O_DIRECTORY|O_CLOEXEC);
+> ++	root_fd = open("/", O_PATH|O_DIRECTORY|O_CLOEXEC);
+> + 	if (root_fd < 0)
+> + 		return -1;
+> + 	rc = auditd_log_path_openat(path, root_fd, file, policy);
+> +diff --git a/src/test/auditd_log_test.c b/src/test/auditd_log_test.c
+> +index 3871deb6..7046ecc5 100644
+> +--- a/src/test/auditd_log_test.c
+> ++++ b/src/test/auditd_log_test.c
+> +@@ -237,6 +237,51 @@ static int test_root_group_preserves_directory(const char *root, int root_fd,
+> + 	return rc == 0 && mode == 0755 && object_group(directory) == group;
 > + }
 > +
-> +diff --git a/src/dnsmasq.c b/src/dnsmasq.c
-> +index 2023cfb..1fa4ea1 100644
-> +--- a/src/dnsmasq.c
-> ++++ b/src/dnsmasq.c
-> +@@ -1368,7 +1368,7 @@ static void sig_handler(int sig)
-> +         else
-> +           {
-> +             /* udp_to_tcp transfer.
-> +-               If daemon->header_to_tcp is NULL the waiting is over and
-> ++               If daemon->header_to_tcp is NULL we're in debug mode and
-> +                we can let things take their course, otherwise, send a f=
-ailure
-> +                return down the pipe to unblock the UDP transaction and =
-kill
-> +                the process. */
-> +@@ -1437,6 +1437,17 @@ void send_alarm(time_t event, time_t now)
-> +     }
-> + }
-> +
-> ++
-> ++/* Don't let the alarm handler interleave messages on the parent pipe. =
-*/
-> ++void pipe_hold_alarm(int hold)
+> ++/*
+> ++ * test_search_only_ancestor - traverse a parent without directory read access
+> ++ * @root: disposable test-root pathname
+> ++ * @root_fd: descriptor treated as the test resolution root
+> ++ * @policy: ownership policy for the test
+> ++ *
+> ++ * Returns: None. The test aborts on failure.
+> ++ */
+> ++static void test_search_only_ancestor(const char *root, int root_fd,
+> ++		const struct auditd_log_policy *policy)
 > ++{
-> ++  sigset_t set;
+> ++	struct auditd_log_policy root_policy = *policy;
+> ++	struct auditd_log_path log_path;
+> ++	char ancestor[PATH_MAX], directory[PATH_MAX];
+> ++	uid_t uid = geteuid();
 > ++
-> ++  sigemptyset(&set);
-> ++  sigaddset(&set, SIGALRM);
-> ++  sigprocmask(hold ? SIG_BLOCK : SIG_UNBLOCK, &set, NULL);
+> ++	root_policy.group = 0;
+> ++	root_policy.num_logs = 1;
+> ++	make_path(ancestor, sizeof(ancestor), root, "search-only");
+> ++	make_directory(ancestor, 0700);
+> ++	make_path(directory, sizeof(directory), root, "search-only/log-dir");
+> ++	make_directory(directory, 0755);
+> ++	assert(chmod(ancestor, 0111) == 0);
+> ++	if (uid == 0) {
+> ++		/* Root-run CI must not bypass the missing read permission. */
+> ++		assert(chmod(root, 0711) == 0);
+> ++		assert(seteuid(65534) == 0);
+> ++	}
+> ++	errno = 0;
+> ++	assert(openat(root_fd, "search-only",
+> ++		O_RDONLY|O_DIRECTORY|O_CLOEXEC) == -1);
+> ++	assert(errno == EACCES);
+> ++	assert(auditd_log_path_openat(&log_path, root_fd,
+> ++		"/search-only/log-dir/audit.log", &root_policy) == 0);
+> ++	assert(auditd_log_repair_permissions(&log_path, &root_policy) == 0);
+> ++	auditd_log_path_close(&log_path);
+> ++	if (uid == 0) {
+> ++		assert(seteuid(0) == 0);
+> ++		assert(chmod(root, 0700) == 0);
+> ++	}
+> ++	assert(chmod(ancestor, 0700) == 0);
+> ++	assert(rmdir(directory) == 0);
+> ++	assert(rmdir(ancestor) == 0);
 > ++}
 > ++
-> + void queue_event(int event)
-> + {
-> +   send_event(pipewrite, event, 0, NULL);
-> +@@ -2252,7 +2263,9 @@ static void do_tcp_connection(struct listener *lis=
-tener, time_t now, int slot)
-> +   if (!option_bool(OPT_DEBUG))
-> +     {
-> + #ifdef HAVE_DNSSEC
-> ++       pipe_hold_alarm(1);
-> +        cache_update_hwm(); /* Sneak out possibly updated crypto HWM val=
-ues. */
-> ++       pipe_hold_alarm(0);
-> + #endif
-> +
-> +       close(daemon->pipe_to_parent);
-> +@@ -2387,6 +2400,8 @@ int swap_to_tcp(struct frec *forward, time_t now, =
-int status, struct dns_header
-> +      {
-> +        unsigned char op =3D PIPE_OP_RESULT;
-> +
-> ++       pipe_hold_alarm(1); /* Released below, once the pipe is closed. =
-*/
-> ++
-> +        /* tell our parent we're done, and what the result was then exit=
-. */
-> +        read_write(daemon->pipe_to_parent, &op, sizeof(op), RW_WRITE);
-> +        read_write(daemon->pipe_to_parent, (unsigned char *)&status, siz=
-eof(status), RW_WRITE);
-> +@@ -2402,7 +2417,11 @@ int swap_to_tcp(struct frec *forward, time_t now,=
- int status, struct dns_header
-> +        cache_update_hwm(); /* Sneak out possibly updated crypto HWM val=
-ues. */
-> +
-> +        close(daemon->pipe_to_parent);
-> +-
-> ++       /* Nothing more goes up the pipe. Let the alarm in again, so a l=
-og
-> ++        socket that never drains can't hold us in flush_log() for ever.
-> ++        With forward_to_tcp clear, the handler just exits. */
-> ++       daemon->forward_to_tcp =3D NULL;
-> ++       pipe_hold_alarm(0);
-> +        flush_log();
-> +        _exit(0);
-> +      }
-> +diff --git a/src/dnsmasq.h b/src/dnsmasq.h
-> +index 5a1527a..967f315 100644
-> +--- a/src/dnsmasq.h
-> ++++ b/src/dnsmasq.h
-> +@@ -1384,6 +1384,7 @@ void cache_end_insert(void);
-> + void cache_start_insert(void);
-> + unsigned int cache_remove_uid(const unsigned int uid);
-> + int cache_recv_insert(time_t now, int fd);
-> ++void pipe_hold_alarm(int hold);
-> + #ifdef HAVE_DNSSEC
-> + void cache_update_hwm(void);
-> + #endif
-> +diff --git a/src/rfc1035.c b/src/rfc1035.c
-> +index d697896..015add1 100644
-> +--- a/src/rfc1035.c
-> ++++ b/src/rfc1035.c
-> +@@ -1007,7 +1007,11 @@ int extract_addresses(struct dns_header *header, =
-size_t qlen, char *name, time_t
-> +                     if (ipsets)
-> +                       {
-> +                         if (daemon->pipe_to_parent !=3D -1)
-> +-                          cache_send_ipset(PIPE_OP_IPSET, ipsets, flags=
-, &addr);
-> ++                          {
-> ++                            pipe_hold_alarm(1);
-> ++                            cache_send_ipset(PIPE_OP_IPSET, ipsets, fla=
-gs, &addr);
-> ++                            pipe_hold_alarm(0);
-> ++                          }
-> +                         else
-> +                           for (ipsets_cur =3D ipsets->sets; *ipsets_cur=
-; ipsets_cur++)
-> +                             if (add_to_ipset(*ipsets_cur, &addr, flags,=
- 0) =3D=3D 0)
-> +@@ -1018,7 +1022,11 @@ int extract_addresses(struct dns_header *header, =
-size_t qlen, char *name, time_t
-> +                     if (nftsets)
-> +                       {
-> +                         if (daemon->pipe_to_parent !=3D -1)
-> +-                          cache_send_ipset(PIPE_OP_NFTSET, nftsets, fla=
-gs, &addr);
-> ++                          {
-> ++                            pipe_hold_alarm(1);
-> ++                            cache_send_ipset(PIPE_OP_NFTSET, nftsets, f=
-lags, &addr);
-> ++                            pipe_hold_alarm(0);
-> ++                          }
-> +                         else
-> +                           for (nftsets_cur =3D nftsets->sets; *nftsets_=
-cur; nftsets_cur++)
-> +                             if (add_to_nftset(*nftsets_cur, &addr, flag=
-s, 0) =3D=3D 0)
+> + /*
+> +  * cleanup_tree - remove every disposable test fixture
+> +  * @root: disposable test-root pathname
+> +@@ -296,6 +341,7 @@ int main(void)
+> + 	root_fd = open(root, O_RDONLY|O_DIRECTORY|O_CLOEXEC);
+> + 	assert(root_fd >= 0);
+> + 	setup_tree(root);
+> ++	test_search_only_ancestor(root, root_fd, &policy);
+> + 	test_untrusted_components_are_rejected(root, root_fd, &policy);
+> + 	root_group_preserved = test_root_group_preserves_directory(root,
+> + 		root_fd, &policy);
 > +--
-> +2.39.5
+> +2.43.0
 > +
-> --
-> 2.39.5
->
->
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#134525): https://lists.openembedded.org/g/openembedde=
-d-devel/message/134525
-> Mute This Topic: https://lists.openembedded.org/mt/122796386/3619737
-> Group Owner: openembedded-devel+owner@lists.openembedded.org
-> Unsubscribe: https://lists.openembedded.org/g/openembedded-devel/unsub [a=
-nkur.tyagi85@gmail.com]
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->
+> diff --git a/meta-oe/recipes-security/audit/audit_4.2.2.bb b/meta-oe/recipes-security/audit/audit_4.2.2.bb
+> index c7bf65ddd5..86931a5feb 100644
+> --- a/meta-oe/recipes-security/audit/audit_4.2.2.bb
+> +++ b/meta-oe/recipes-security/audit/audit_4.2.2.bb
+> @@ -9,6 +9,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=94d55d512a9ba36caa9b7df079bae19f"
+>   
+>   SRC_URI = "git://github.com/linux-audit/${BPN}-userspace.git;branch=master;protocol=https;tag=v${PV} \
+>              file://0001-Fixed-swig-host-contamination-issue.patch \
+> +           file://0002-Avoid-directory-read-checks-while-traversing-audit-l.patch \
+>              file://auditd \
+>             "
+>   
+> @@ -102,6 +103,13 @@ do_install:append() {
+>   
+>       # Create /var/spool/audit directory for audisp-remote
+>       install -d -m 0700 ${D}${localstatedir}/spool/audit
+> +
+> +    if ${@bb.utils.contains('FILESYSTEM_PERMS_TABLES', 'files/fs-perms-volatile-log.txt', 'true', 'false', d)}; then
+> +        # /var/log is a symlink to /var/volatile/log, and auditd 4.2.2
+> +        # refuses symlinks in the log path.  Use the resolved path.
+> +        sed -i -e 's|^log_file = /var/log/audit/audit.log$|log_file = /var/volatile/log/audit/audit.log|' \
+> +            ${D}${sysconfdir}/audit/auditd.conf
+> +    fi
+>   }
+>   
+>   CVE_PRODUCT = "linux:audit"
+
