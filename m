@@ -1,102 +1,109 @@
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.4824.1798097489949389045
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.4825.1798097490222358741
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 23 Dec 2026 23:31:29 -0800
+ Wed, 23 Dec 2026 23:31:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=WiS1dWsq;
- spf=pass (domain: gmail.com, ip: 74.125.82.170, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386bd881d39so2481681eec.1
-        for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 23:31:29 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=tWpTFJ44;
+ spf=pass (domain: gmail.com, ip: 74.125.82.52, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso1581419c88.0
+        for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 23:31:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798097489; x=1798702289; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798097490; x=1798702290; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=qz/Gf0MeCIKnG8XlZHdNegi1IRl4sbl9+DQkaXvLOR8=;
-        b=WiS1dWsqcPMTEh9aaO2rdaZgVF2dvu4StPcZUrvT/shJzGKwmFH+wa2vf9ahrSiSxJ
-         A72rxpDP0QZcy1SYll6MmzcUZeefAAhQzEf6OWJxavb+AruGPY7OjHAIB7bEU8rCwanK
-         Jxd5NmDjhgKlMzxFk7vyee/XkanXa7CfcXKV926+14fUm7DV2pqkdcx/eKh2GqjpSgGc
-         kTtU1DzJVh4tf3NyR1t9NfYNQQkWPIVsTgnWKINQgwBHJAHZ/5JyFgFCb/36PTmuJurd
-         HdUIb7VBG+sh/RTB4hfp5FFg47QC0XpnvRdpEvPIlWXiqm2nPv8Jwau7rTEcoz13MJu0
-         NPdQ==
+        bh=mRrSjjbbeXrTYfYaSRGXraOGySnox5GiXrV1tjq3fHU=;
+        b=tWpTFJ44PoZZEq6aaXjM54S0fH69IDx24KrPDn1E3UNna4dQ9SCr3oDJ0aR6tfEOCY
+         JzT3M06LO1vz0ocsIVHs7A0Qxf1k5Y9y6bLZjDTMAiX9GEPPMnMdWcePGr5wv7hoc+6N
+         8ssCZv4vHGVmlW2HT1SC12KRD9OAhkFU87ntb/KWx/PgUEujcPe83lrazwARbm2M2H5a
+         wGmxdTsKFCAx/EW5JliI6FPHk8MnSgXpxERtFTBAV/cPfC2e5crnzmtowPqGOakjGZ9A
+         WHEfTgLMg15Tr02//op+nWtM6XTM9hTzthpH7C6xSxVUH6UA7KW5Ls6fOnxrZhx973am
+         Zt9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798097489; x=1798702289;
+        d=1e100.net; s=20260707; t=1798097490; x=1798702290;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=qz/Gf0MeCIKnG8XlZHdNegi1IRl4sbl9+DQkaXvLOR8=;
-        b=a/YpauTUe9is7wqfd5bxXin4rKKbSAAXNR+ZnKJE8hD+Mh7e2YaVtPpGcjYK4yiExJ
-         bDQvJhvWE5NKI8WPFqhToTwEJh8julm79LmZt12EkC2KdB27Z9CqsvFDmPgzW2U53U+O
-         fABCARJ+XcOagkA/4+fCJQ5vZX4szI7ZOIqfnXBSiTcDSc+2qIEfkOflZbwP9p4OsF9G
-         +Qb71rzlownhdU5Si041TdfVDXc3gdLnHwYYUGNX1iZl4lfe9juq8QCfErgtRSwd0wCD
-         rmzLEura8HL2cO/6klCeoZeat5pSnuEMYxVbg7mjaY3I98AN4FKf0DUNVt1esEJReq7q
-         weiA==
-X-Gm-Message-State: AB4q+uEbJfup9VJO6Lu2Tc8HbTV4bQ9RxGn6py5Yb64YARrNrECzxepc
-	FaRB3vZ9pQSZjEiS7/9XrXcNEQhFYMV1YlYra7q3sY46ibNZWEKHzcGq9NOhljt13YO65Bqm
-X-Gm-Gg: AZFdTZeBwSAQrnWpcv0jaxZESGO9CgvughBP5keod6tPLjXyqWTFlD7jwhaJABykCPD
-	UVQcZbuZ8PhPNer7IcCcjeKgHmiu4aaz9CKJUAQXn3vibX30rcGDiu1uQA7xAmZ3WnskzdYZDsQ
-	aq8WGYQnx/sjmwkQw/qtF2/02Dv3gp9Z9/s29dwg7N3DIAp7QnWF6/qAbeR8BCZ4vvgwZvuMeRm
-	XO7DSma4lILVRfOirY2pLyOIYCCeGy+R+eKrygcH4ZxTfWcMy8Awh8wkkPj4yzfK4G9U/VuH7Yr
-	wnutiuko/V4ciPd0/wYWNRKx9NE27F7eLTC/uI1jdVX73JMHzCTfICF66NK+tqRLxRYYzkQMoqO
-	NCU9wO+L3QM7z8GyQuH0qMmA40NKxxCSYaDmPT0xufQ2JIUhxRtGj4KI3VbHn3etf2Fr/zXLXyb
-	WSDqdV1YLRy8EEaVjA/jsKwoEMRlxkAp89SOwVQ8XozxocC20jHc8UBikHFSOdLCzIDWt6wPxAV
-	qHEPOtLDjAkiOqpjm3HhfqSE7SI29sdbpPgMi7yhCHF7LpIDfleiyVbiaZsolR+v0GdIDeNq5kP
-	y7R1VatZQUFe167HqNd7NreeJAI6sseBn9pbepuivyOCf+9yzT+mSeQ3uBz+CoaLRKl9PVMy0Xs
-	YpQi8Cs1WkdtaCO8MkMqaVFJTuL/gj//AyOjZQN35CYk2mLoGm4FyJsuVkpnfW3wlA2/69FC3e2
-	0xqKiXYws17stKMy1u+38+1N0SB8vahB6jDv8AddlPPYC/e06MebvGZ5dY+shSuz0GEZ5oRWZLI
-	zZXn/A2gkwxrQj5Jwh0KeGe3HtuxRANoqRVlrlUJmx542GMTJ+ovyQHu8bsgNiCP5HDE6TKkFWw
-	Dz95ePxZsMPgbNjYvow7k7M0cA==
-X-Received: by 2002:a05:693c:2d91:b0:38a:3dcd:159e with SMTP id 5a478bee46e88-38b2795c505mr11729355eec.31.1798097489181;
+        bh=mRrSjjbbeXrTYfYaSRGXraOGySnox5GiXrV1tjq3fHU=;
+        b=prNu4Yokc868mc/8UUz1U+rfJpga4iIqDgClAaXNfyNFtlsPnjnIeBE7QIEl88ytNe
+         nQ6p0vwW8LpdwBkvEPbbC0a0vEV/O5UvzZ0wQK3PBgWBXOPgO+4XcDuiOIOVBeq4L9Mv
+         H+d3SBkQvEKFt7lxRfFXIqJpv5zjJR/9TleDjgqjFOa5kG+57QInvMxN5MU742n7Byk7
+         o+wmyQ3XG86sh0JrqRfTfRNgSYPqjGKNeB+is33RxAr0tObVpdOjZ93vJnWCdXm+uNpP
+         3+W605xI4fbonuL4mMVQYAYX59b4vMVsF7xutLcjybynthvEXD356D+KiAibT85KjfZX
+         YCDg==
+X-Gm-Message-State: AB4q+uGEbhf5zvROU/t3QQ0Gi6thG5dGvbBDkiwYepL2x75yY3XT0QF8
+	C+9Z52rbV6XbYIBUr8Y7iSqF7DczT6f34Y5jZKs673usZHfGKZVDUhYaF8w5rR1vtWsZlQ89
+X-Gm-Gg: AZFdTZfY2i5cs2D2+V+DAIf4T2H/zRpJj8rbNrWYKEgEwM6suJP9fNKMDLlce/ocMBO
+	T5SI3AhTxz5nIO52d8eHMC/zumGf83uzdzXk3Zp2Gn2u7ZWDlmGZM1X/vpbSwc5InYUYVR4HQk1
+	Y0mSOKHQW/xa3pK7tV2jTfBaUP1kFR4YiSBystXICus3k0yZ24wtNCu+5JMqneBJJrNWc+0uyjH
+	FyNRepr8wE03Snzr4GGMSN5BsSM+xEIaD3r4ZsnHeHgRWZ03L2W/DhabgLdpFf/nuibrVeURz9o
+	3k3FZmLPom6IYN1z3PVCGm3B01LudEKyPljwJH2mc/toVZmrxAlpeD7Kvwmr76ehMn/CIBSENTB
+	exoUSrQ4+Ds0zSpZtH5U6WG1N7KOPBK/NdR8fTpFJs/E2WMpSlptZnQ2JlqXqJGLwE1203MGrWO
+	QTU3HZHUsx7ICGIpFT6TPL2PcR6O5OmwCIqR5EF73qzQ8XKtTvlzYug+j39cRK9ALjcsB61/KfU
+	64fm5BM4tQ3zd+ic4bn8UCKU1QUHtyJhVOQ1PMHqlojSFdtMW42i31buLhZfIi+9pjjUL2kSFuw
+	/WpyRlktd1/TapSFddxgiAyR+2hK1y+aIhXteJVq3mJsmymLVuZO5YFVvO3uvcOqUqAqE8O05VQ
+	E2A8OEfEHJ8sy1G8yf3SzMOGQCTe/uaKM3r341b9Qd1ypj7FwcHqRXDfakgvIHea+NBXxl/UZqI
+	6zBuoNj+wB3cee4XblDZCCK+6F9Uhi869WUMWekzZHUF/9TBmyiVuZgSGn7FEQQf8rpQFi7gA4n
+	W+XQAo3Edg75+bQyHouDY6H7GimUQ5HhuKJMj2v1mQRD2YZnLRkjfNETMP0LYec56rOTxF2ZAqu
+	CMgBnG3fTwdCOKYim/XGSPavlw==
+X-Received: by 2002:a05:701b:450c:20b0:1b7:79d2:99d9 with SMTP id a92af1059eb24-1c9b818888fmr7751210c88.18.1798097489570;
         Wed, 23 Dec 2026 23:31:29 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm24235196eec.15.2026.12.23.23.31.26
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm47076871c88.14.2026.12.23.23.31.27
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 23 Dec 2026 23:31:28 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-python][PATCH 02/10] python3-python-sbom-backend: Upgrade 0.1.1 -> 0.1.2
-Date: Wed, 23 Dec 2026 23:31:14 -0800
-Message-ID: <20261224073122.706846-3-khem.raj@oss.qualcomm.com>
+Subject: [meta-networking][PATCH 2/4] wireshark: upgrade 4.6.10 -> 4.6.11
+Date: Wed, 23 Dec 2026 23:31:20 -0800
+Message-ID: <20261224073122.706847-3-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261224073122.706846-1-khem.raj@oss.qualcomm.com>
-References: <20261224073122.706846-1-khem.raj@oss.qualcomm.com>
+In-Reply-To: <20261224073122.706847-1-khem.raj@oss.qualcomm.com>
+References: <20261224073122.706847-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 24 Dec 2026 07:31:32 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134991
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/134992
 Content-Type: text/plain; charset="utf-8"
 
-Packaging-only release: the build backend moved from uv_build to
-flit_core, so inherit python_flit_core. The backend code is unchanged;
-tests are now shipped in the sdist.
+Security fix release: fixes 17 vulnerabilities (wnpa-sec-2026-150 to
+wnpa-sec-2026-166, CVE-2026-152830..CVE-2026-152845 and
+CVE-2026-153957):
+- crashes, infinite loops and memory leaks in many protocol dissectors
+  (XMPP, TCPCL, ESP, SPDY, IMF, SMPP, ...)
+- memory exhaustion in the TTL file parser
+- code execution through the Export Objects dialog "Preview" feature
+- NTLM credential leak in the Capture File Properties dialog on Windows
+
+No new protocols or features.
+
+Release notes:
+https://www.wireshark.org/docs/relnotes/wireshark-4.6.11.html
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...-backend_0.1.1.bb => python3-python-sbom-backend_0.1.2.bb} | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
- rename meta-python/recipes-devtools/python/{python3-python-sbom-backend_0.1.1.bb => python3-python-sbom-backend_0.1.2.bb} (83%)
+ .../wireshark/{wireshark_4.6.10.bb => wireshark_4.6.11.bb}      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-networking/recipes-support/wireshark/{wireshark_4.6.10.bb => wireshark_4.6.11.bb} (98%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-python-sbom-backend_0.1.1.bb b/meta-python/recipes-devtools/python/python3-python-sbom-backend_0.1.2.bb
-similarity index 83%
-rename from meta-python/recipes-devtools/python/python3-python-sbom-backend_0.1.1.bb
-rename to meta-python/recipes-devtools/python/python3-python-sbom-backend_0.1.2.bb
-index 5fffa16425..09165ad1be 100644
---- a/meta-python/recipes-devtools/python/python3-python-sbom-backend_0.1.1.bb
-+++ b/meta-python/recipes-devtools/python/python3-python-sbom-backend_0.1.2.bb
-@@ -6,9 +6,9 @@ HOMEPAGE = "https://github.com/tox-dev/python-sbom"
- LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=11610a9d8fd95649cf8159be12b98cb7"
+diff --git a/meta-networking/recipes-support/wireshark/wireshark_4.6.10.bb b/meta-networking/recipes-support/wireshark/wireshark_4.6.11.bb
+similarity index 98%
+rename from meta-networking/recipes-support/wireshark/wireshark_4.6.10.bb
+rename to meta-networking/recipes-support/wireshark/wireshark_4.6.11.bb
+index 5dd610a45d..8ddc4eee1e 100644
+--- a/meta-networking/recipes-support/wireshark/wireshark_4.6.10.bb
++++ b/meta-networking/recipes-support/wireshark/wireshark_4.6.11.bb
+@@ -31,7 +31,7 @@ SRC_URI:append:class-native = " file://0001-don-t-look-for-iconv.h-for-native-bu
  
--SRC_URI[sha256sum] = "d25108fe223a90102d039c10712698ce768edda94432db2d1dbf0f4e140bec49"
-+SRC_URI[sha256sum] = "2c84213b403651550fe36053b90ef825346d20d69f93f56e835950b824bf13e4"
+ UPSTREAM_CHECK_URI = "https://1.as.dl.wireshark.org/src/all-versions"
  
--inherit pypi python_uv_build
-+inherit pypi python_flit_core
+-SRC_URI[sha256sum] = "268f41bdf8acee561b670217cf6ea74cf9e779477543e59f92f1cd00294a03dd"
++SRC_URI[sha256sum] = "e6a0bc60dea54c49454b2b9eba3098410f5a36885660a93a6eecbc9296223cca"
  
- # The wrapped build_wheel/build_sdist hooks import python_sbom.backend
- RDEPENDS:${PN} += " \
+ PE = "1"
+ 
