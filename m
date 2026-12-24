@@ -1,105 +1,100 @@
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.4807.1798097496573019946
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4808.1798097497378576092
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 23 Dec 2026 23:31:36 -0800
+ Wed, 23 Dec 2026 23:31:37 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Bo59actC;
- spf=pass (domain: gmail.com, ip: 74.125.82.44, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so1668811c88.0
-        for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 23:31:36 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=T12wCwee;
+ spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386bd881d39so2481856eec.1
+        for <openembedded-devel@lists.openembedded.org>; Wed, 23 Dec 2026 23:31:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798097496; x=1798702296; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798097497; x=1798702297; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=0Omo5MKTRgbcQudllRmNC20nqjyk5TQk9PgqMmkmogk=;
-        b=Bo59actCdR6xUddp9UVenrZ65S80QisePLHaUbVOPjjLegXLMH91pzQsnm8zT3aPrj
-         OyuA5ej+PxDDysb8wQXQse/FSjDvZ6GDQhMMKa97aO78y4+Ie6LV9pdhlfo2Pr1fkF5s
-         LsoEzxhcmG3w5KaT4hi4cbJRlgz3BXGuDDop5XZN+vCAPxK0BGVSjHQ6w6Rd/nrrPiZk
-         FSKx5t2qdcshOf5ZOXOzRbA7VbX6EWiOQvVI25ty7bsaP6194BjoqJvqlBlasMHokMTB
-         QsE9obIjAAfc8h/MwipHV2VyXsWmuH5dPF1f3j8TRKVVqe84i7peUOp7mk1mOi/qAtJu
-         dM/g==
+        bh=C3q5uM6FpCkVGTtdlKXkUZqSa1PqQn6QlYpfms8sg/I=;
+        b=T12wCwee58pX878OqI7/EW8wN06ZEKYkU9/43KJL1AxzZlBPk27izPtMiuNs6qbAR1
+         5AOv6PManRiG5OvA5lNHzPoaV0s7s9qcYczEIBH/2Uh3YDX5nmi8wDlxtpKVQNpMXPzR
+         tXQLsUI1k2P3XF9GYzFjARg//MCzIKtcPdE50F96bsixgAZ4vAyprsZEKKRcjHbycUHT
+         cWyZ+UdQ0eOwAQ++CQOpNvlPbyCUo6Nn7edPCFoRu4hpm16a7XxuPpnpYxNERc5T34zR
+         wPtGi08RDJ0Bef7RqyGgj4oBuQ9BgnydsH4rBM2cEsukflM20Pz8n0knMD6lAOhebum7
+         yPeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798097496; x=1798702296;
+        d=1e100.net; s=20260707; t=1798097497; x=1798702297;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=0Omo5MKTRgbcQudllRmNC20nqjyk5TQk9PgqMmkmogk=;
-        b=dHsNP88HiA78BLVNyy7XA66uXikO8KLbXlJpL/4onNhtRVuARlLNLxjTAxYKt2phAu
-         NXitLdze3uv4wixiGO2RgrZLEwp7daPSYQ3O0Et4n1zm9D36QOqWcSPPElu9aqeBAL+r
-         Vx5CO1RQUCLlpTNmJDWvQ3Rhp2dK6Y/acCp3nS7z2kpIi7snnxpaOJfZsRWLfJUV0Pat
-         X6pbSkgvpJPz37P4h+Cpmq0xxk4MGsHl/EfS2fuhdLyyyHG+MqtTugycqU650EQLNHlK
-         M8b72NtTAiqQ4SBZG+x8/j0Fftx9gANVBQWsj1fHuZKOSyGQKodqENz6aq9OVGDI14Ao
-         YSgg==
-X-Gm-Message-State: AB4q+uEuk904gnGa9pktxvf6zVJGH24IXmcSgwj1+458go6llzpV1CoU
-	SHCa0LGje94Buvvb4ZjoGfGTjR3wDhX34Hv2t5CyrL6OcuWfYsiNDUR0CrmUqNXFjnakXcQk
-X-Gm-Gg: AZFdTZfkJI3PWesmKuozQVL2GPmV5yrTz+INBgepGfacOHOX5PiZqOC4FG1c8ezR7M9
-	+jqqGbBVdzZ/qkwrzF1x6kUoq4t0PvE6oY6ceApbfZFqqUV7mW000A8GFOUVQanp0KuTFIuG8MF
-	EzNq2WYk4RudRMTDOtn/gRv3wEldK5g4js9EuFN1Pb5ywqMgI/kyMnuWXqbpj6cR9QYLXlREJ3S
-	uBv3ah3KA4qO7d3p/hmMdSvlmaRcuhEKPanj0lQ/BjMCted/QHhUOIfKJKLoOrOpsVpWm6chPqx
-	CQX58BygLFzFKAS6QkKL/nv4JTK/YM0SitYq9ZE8N763lGdIUyXAVHvrjVOhtcK+4xdlk6kD2UH
-	92ETEGoUwSVPw5i9IBm3w5o7AlCsL2VpYAJdsM9T5+tzZ5Mp0E0sVOUiaODZSW2tEygSCcYtaRH
-	AYEr4UrPRAll3uazZ1rh0kDgCGhPwxw7PnYSscVxVhCaCMTZd83hCzN1bXUvOtXX9V2rs10XNzo
-	Dp7MH3Zb0j1rGvyuXJ4AfzPYi4JEwz8RShpFsdXBHdb2/0VH7Qw8qym+jk8Vk9EMUJ0Hxfq4RKd
-	lJWRQtkFqO5sBRboRku9yT2jSaYCjLOYwrIg692DayphxFXfUToydFpsf9UNaLEaFB8oMsyR2Il
-	umm31fpFau4samxFYBzqRz+2hmWGyRKayJmzGqBzFBcBLKTIfiAOh8GqMIy2i0XSVSfj/4GpXDF
-	1nBHxjBhYzUszOFJXzLWDHAANhLWeCDboFi+P1CBeYNu2uG3VqWcZGkUUgmzWtmP5eCU1QX7wva
-	UuXxZzoIquHNl1EBuy2RdKtcTfRbrd71pysc5QYvTiQNn4a3gK9JKJLw5AFSb6DZkI+ZaJU2uth
-	y79aK1MNlWnAor9fpO6PtVijRQ==
-X-Received: by 2002:a05:7022:b147:20b0:179:a1d0:be39 with SMTP id a92af1059eb24-1c9b96cc5e1mr6494344c88.29.1798097495897;
-        Wed, 23 Dec 2026 23:31:35 -0800 (PST)
+        bh=C3q5uM6FpCkVGTtdlKXkUZqSa1PqQn6QlYpfms8sg/I=;
+        b=mgzlFL2BDyuH7iJ2kjftAs1o9BEqbMcmz9J2XRcA78MZFDNF4IUccwbx9Wb11cZFg6
+         xCJR634gMDerMz9LXrRyrbBmerXUF+TaZNdjMbZ+TrAgDYsbdMFxOIV5uSUcf+GGce2N
+         EIBQunQ8d07zEsYHZdYDbSFLiKsCT5m3Id0WbnaOWeE4AHCSEy1kdLvCej70JkxZhbGy
+         0FOeV1DggV7EPV5J4nAK/DsxK+H3ZoA+QdYfBSufyC12TrFXzQINi34/w47guVzRvXIo
+         BNgyxoD+U9F21snqTJ/cnW4z6qZdT/SasJA+CdvnQZ5VAWy7fnth4xeqeZLZpB+9Kphk
+         ppKg==
+X-Gm-Message-State: AB4q+uGqRrlxLnGERssT0l1kWvfcCtF+noRkQxp9xo49caz6j4crm/Bv
+	fNGRGdVGEvZRnc/RbwplYycRlbxkfLlKY2zRAKc6OSZIP15dzDEV1Wr/lKe+UKOOSintKbU8
+X-Gm-Gg: AZFdTZeXMV7NWQi4X1pm29CPELXU9C8vobvd4dbebHnGsPxzlAiBCWZojWFqVs2umMg
+	G/CV7VfzOtOPTkYd1ESWtiD/LZo2wC4xY6pAo+3bYwqbTQX82nrB/zMCrEPZBGDBvMJkmEifFdm
+	ek55ZjeV+u2aXvElBGc/c2MVDFACZA82jklcXNdN75jBvh0PO2yhmZrdeU4r/Gw7PzAfki3mVju
+	vU8uK7Z3QrAMvXqDe26imBrKRpg5Cj39IZpFY61I5CqxNCNrCCSVOv7+X+M631xUEoH1LD1mvQM
+	6OMiGoqIyuhF95dUUkv8ssrJxYLjmXRNpdWnCalNt2x0SL7nQjgkwlPkngAKvYqHhRgketRmAGX
+	n4LZ9C1exoNZcIe2JrQrfuQxVhn+ZppEStcCntWxjR4pP+veVAIEE5dR9vPCGHpBe2iIAg4cIY+
+	t5H6YwZaVfkjCieDvbdYZFbAhbRUONGtFvtx1KdxmwfR6tJxK2l0c17750rV02XLxEWdUxRvEfY
+	tC5BCe/g3hZyFTebnJ+5EST7K+ztmNH6LSn97eniwKcQi1c0si5waPNb6KxsrVMdkdwZoS40kh4
+	1Ln41oRrIK5P1yTRUJq4BJEcL+uYamk5cr0I/juwR5BM38JV5wsSCScuPOwUP1X8tzq3j1DRqPu
+	73pzfPkiKuMVpAV8F0YskDbzrpergTK5IYL/5ZWFuSlEGN39w9f7FJ9I0tcMI/cHWdc8mfNZWKl
+	Q5Cvc8OggwhYu+oeMAwvb1weIvyw+j9sYN3LePwJ1NcO2sTUGBzDJCQjaSX0x/E1S69RJ93sVov
+	w5x5tzgduVNbA9e97QhN3sTFh2nwCGP+sM6INtnZHxCvCBINNltcBic6QJviZwrpPy4eJN9rFaw
+	bULVZWJwhIT1752lT/M9Bg1lWw==
+X-Received: by 2002:a05:7300:8c2c:b0:38a:44df:5d21 with SMTP id 5a478bee46e88-38b27905219mr10755831eec.25.1798097496691;
+        Wed, 23 Dec 2026 23:31:36 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm52540166c88.8.2026.12.23.23.31.34
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm24235196eec.15.2026.12.23.23.31.35
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 23 Dec 2026 23:31:35 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 06/17] zabbix: Upgrade 8.0.0 -> 8.0.1
-Date: Wed, 23 Dec 2026 23:31:11 -0800
-Message-ID: <20261224073122.706848-7-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 06/10] python3-pikepdf: Upgrade 10.18.5 -> 10.18.6
+Date: Wed, 23 Dec 2026 23:31:18 -0800
+Message-ID: <20261224073122.706846-7-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261224073122.706848-1-khem.raj@oss.qualcomm.com>
-References: <20261224073122.706848-1-khem.raj@oss.qualcomm.com>
+In-Reply-To: <20261224073122.706846-1-khem.raj@oss.qualcomm.com>
+References: <20261224073122.706846-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 24 Dec 2026 07:31:43 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135002
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135003
 Content-Type: text/plain; charset="utf-8"
 
-Bug fix release, notable changes:
-- Fix server crash and hosts monitored by the wrong proxy after moving
-  a host between proxy groups (ZBX-28376)
-- Fix server/proxy hangs at shutdown when the database is unreachable
-  (ZBX-28115)
-- Fix Vault secrets on nested mounts with URL-encoded '/' (ZBX-28501)
-- Fix building in a separate directory (ZBX-27178)
-- New StartInternalPollers option; PostgreSQL 19, MariaDB 13.0 and
-  TimescaleDB 2.32 supported
+Security fixes in pikepdf.sanitize: scripts in /Rendition actions,
+actions of page navigation nodes and content of hidden template pages
+were not removed. Harmless actions chained behind a removed one are now
+kept.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../zabbix/{zabbix_8.0.0.bb => zabbix_8.0.1.bb}                 | 2 +-
+ .../{python3-pikepdf_10.18.5.bb => python3-pikepdf_10.18.6.bb}  | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-connectivity/zabbix/{zabbix_8.0.0.bb => zabbix_8.0.1.bb} (97%)
+ rename meta-python/recipes-devtools/python/{python3-pikepdf_10.18.5.bb => python3-pikepdf_10.18.6.bb} (96%)
 
-diff --git a/meta-oe/recipes-connectivity/zabbix/zabbix_8.0.0.bb b/meta-oe/recipes-connectivity/zabbix/zabbix_8.0.1.bb
-similarity index 97%
-rename from meta-oe/recipes-connectivity/zabbix/zabbix_8.0.0.bb
-rename to meta-oe/recipes-connectivity/zabbix/zabbix_8.0.1.bb
-index b66967b71d..0ac2ce0d73 100644
---- a/meta-oe/recipes-connectivity/zabbix/zabbix_8.0.0.bb
-+++ b/meta-oe/recipes-connectivity/zabbix/zabbix_8.0.1.bb
-@@ -27,7 +27,7 @@ SRC_URI = "https://cdn.zabbix.com/zabbix/sources/stable/${@oe.utils.trim_version
-     file://0001-Fix-configure.ac.patch \
-     file://zabbix-agent.service \
- "
--SRC_URI[sha256sum] = "55469ac599fd1443370ecf4288655d4d62109ad3a686711c4f3e0d428338ca77"
-+SRC_URI[sha256sum] = "0e4f5255ea8b7a46898e066d4eb0b4b8c32709de6ac4d60584085b748e953d23"
+diff --git a/meta-python/recipes-devtools/python/python3-pikepdf_10.18.5.bb b/meta-python/recipes-devtools/python/python3-pikepdf_10.18.6.bb
+similarity index 96%
+rename from meta-python/recipes-devtools/python/python3-pikepdf_10.18.5.bb
+rename to meta-python/recipes-devtools/python/python3-pikepdf_10.18.6.bb
+index 21fe094465..0fb43dd826 100644
+--- a/meta-python/recipes-devtools/python/python3-pikepdf_10.18.5.bb
++++ b/meta-python/recipes-devtools/python/python3-pikepdf_10.18.6.bb
+@@ -4,7 +4,7 @@ HOMEPAGE = "https://github.com/pikepdf/pikepdf"
+ LICENSE = "MPL-2.0"
+ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=9741c346eef56131163e13b9db1241b3"
  
- UPSTREAM_CHECK_URI = "https://github.com/zabbix/zabbix/tags"
- UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+)$"
+-SRC_URI[sha256sum] = "748c9371412034c9b1c3f4306014c7e2b95582b724d2f8ff05a0e2c848d05681"
++SRC_URI[sha256sum] = "e7a26433b81d78918864da525d5fada8d53f3dc564cdfa0f39b3acafa42fd821"
+ 
+ SRC_URI += "file://0001-pyproject.toml-Do-not-strip.patch"
+ 
