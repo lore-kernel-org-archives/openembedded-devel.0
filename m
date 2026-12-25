@@ -1,122 +1,104 @@
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.33399.1798233546521842740
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.33080.1798233554107088808
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 25 Dec 2026 13:19:06 -0800
+ Fri, 25 Dec 2026 13:19:14 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=T6lF83EM;
- spf=pass (domain: gmail.com, ip: 74.125.82.180, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38acbc73b74so3714328eec.0
-        for <openembedded-devel@lists.openembedded.org>; Fri, 25 Dec 2026 13:19:06 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=ewJFMQm1;
+ spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38a2a394335so4972835eec.1
+        for <openembedded-devel@lists.openembedded.org>; Fri, 25 Dec 2026 13:19:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798233546; x=1798838346; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ne+KwZKEaevuvjcbguUaLv36/t489ZZdwsXD3tEV5Ec=;
-        b=T6lF83EMntWeco/mUKfO/1Kbr+ZOZPrzAQdBtyk4Qiodr1GGzklzAVQnnYj08bf0Oq
-         eLAjjpvNm/mVTjtD6TADsTgQlXp9vYq4KceG/6Khy07lulzIpJPXkd7kT9syeywRJ8Mq
-         Xkv/gInud8CZJ/tcoIWYzR90W5Ij1/ECwXIRS9Cf/jhUg3w+Ys/OnMpKUGlmDXCSzBLq
-         3sdnbSQ5mRfGkY2lwfqvdpVv6Pjj7KHZ/6eQcNUNWVzjxKWPE/K9WZ74/sD73GqyHpEL
-         6s42lLE0ADyVchuNHFvETiCoSRKvkd2w8XVEmyUZZM++dKHx0kcS3RD1SZjrlSoMOjiP
-         0DGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798233546; x=1798838346;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1798233553; x=1798838353; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=ne+KwZKEaevuvjcbguUaLv36/t489ZZdwsXD3tEV5Ec=;
-        b=XaQxqx1TYgWEbysuiqd7KXbRAKOC1pAPUpJ62Ms7i3qZWMmm5zyENRSQpC9iw/S89Q
-         zAh5zI9obpzTms/sBvTN1kiIPBeAzFMuFTChgdrAiZuAa/X1BjNbRQtqJQxB4uddVdfJ
-         Oi/9PG+MmGVG1+/b1PDA6fgTZMgWIiNrBGoeKVJx4W3OfJQ/ngTOZXWQ6wfKZKST3IAr
-         12UuCqVrBBvf2T+xJivpi/4l7RIbImY0EWe7hfjrQN0UNUi6EAbPgZ5axeYKxO1xh+6k
-         huRf0f1dVTDj+l0WziiS0u51gD1XdDeQJ1kmzpAo0d6X7i8qxPgvD8f/U22ORBA5qXkB
-         LjSQ==
-X-Gm-Message-State: AB4q+uFAaP9Kw2zJzDoxmOibkffiLI5EerwuHuBWSi1ic2jeQfmmooJY
-	J8Z9T0CFpCUj7WvPEddpp4UFKayBVENToUgwpx9Z7FJI6SjH0JPe9gFAlZj4TX7JRyQ=
-X-Gm-Gg: AZFdTZdEGCAvMon/6ywLKpxBbEGf7sPQ0BfRoKSoHGIgihESD7ciI+EZVs3p7tV1Ayc
-	osurF+6c49kxNWnTvbOtV/TvzykQ8EMZZjXfRe6CoS7TtbhQKH+RRT5zMCELXevMOmJx/qQ8x0Q
-	kPdxEFxQSNExT2SmY0JXn4NzhtbkcfubAytWpx3aAuN0PsscxbRiQPgceeQEey6wC4i0wZX6bUa
-	Ys8mPlo01ktAYGH5TEAQ3DvjAAlJ3ldJYoRVlDMl8458KdHAYv3/iweWz0dhb11VYfn927c6NNm
-	nIM8ShtQzqwQAGDyfyzu/fJceNQXO8SL8u1Jpj7x+AfvrVMspa3zqIZ7x42e8xQkGyoonYV6QsM
-	RR85QpyWSwRtidf/0qirbv5AAFocTYz4Nu/sPlSFUWk9Zgpb7HQ5N5KdCun7sw609Kifz7Nf+JO
-	rKdQVXOgAxpLmmHwEWiLBw31etaHAwyFPuBCfcrNUfs/ap+7KR4myc0EvNkl4hprAcV8Z8oKmRW
-	heq7OEIh4IGEuJs/D74VDrFc3nDt1JSuN/sJHL85lH+vilpTaUtHeRo2gAQTwNVWGLBNabZt5FU
-	jTaAFrrca/ZFJF0NRg4INVLc/FU3fJhO0/ed/kL1y4hvICV8+ppHetDCGmgM2CRtDlBNKc+eO9t
-	2Q4qwc/D3Z5qzB2zOuSCAkEsjSYunJtwo8C6SYbHUF8yCE7dkYblRHybUhwXFixxK+rbvdnzFBf
-	Gfld99F+qtWgbDJbHR6RVUbRlKygyAGd354xVK41n++fD5nx1YcEphiNOw5cSgOjhOf5nm48Iln
-	QBuEp/U6blLYEJvsjcH6yMxqqg4hzjnyTGrXdkANa1mqoVhTK7TwKQXmPmhyL6pwBSZyJ2b/Ias
-	PBN4rzTslnXzJhPNVCdPG0qxNA==
-X-Received: by 2002:a05:7300:dc05:b0:389:9ebd:5538 with SMTP id 5a478bee46e88-38b145b4eacmr18832755eec.0.1798233545717;
-        Fri, 25 Dec 2026 13:19:05 -0800 (PST)
+        bh=2736hdfNQNVEz7nGXNyJmd9ppG/hIGlqW798p66wA7w=;
+        b=ewJFMQm1o5uYBcQrMCgACT3bKjN1tqjOqo4xYVEs9ZO2GMSKw89rUm35xFnfgavJCn
+         jkf94SJfAMIRYFeJNQAw4h6RKlg4mmTIeJHIOVrZz4v2q05ojhiee3jGo5VkWSJy+3+Q
+         v47iKwhAnu2vEMIOWZkYcZHJC7tZKVWy/929Q/5d8SelPgifBWZmMC8jwWwGHap3Awn5
+         tDRBGBIkj+ulf1zahavUL9wqG47a3kOOhSFa8RR/Ml3iqbhQ34OACbJxiqIRUIpm6+t/
+         Ikg6bNVh9XnbGVvmkiXM5Kgoy7TeAl0Z3mg9Diid2O08b2aCpIBLq6hSCozrLAxEIgus
+         wSsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798233553; x=1798838353;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=2736hdfNQNVEz7nGXNyJmd9ppG/hIGlqW798p66wA7w=;
+        b=ZDsiKaoE3ZKjWEERWdtu+iwGCqeNN7NXpv2zbK5B8X2dt+IiO3ptheMQUhuHQK+abD
+         BocuirC6njxK2yrBxGQdSgW0IIeQalrC83A4dX10mOLdLrQa0TPNoQjAUdDKEvCQkCyg
+         HB1vzXERX+8t8FHsPC1rnNbPdrbohhH2SbCQ+NHzNGV9JFdohLNcJs+FHvxQoWGf/wm1
+         VOZLgqEE0Gak7Fo/4xjGVWFxRt3r6mg5EeKX/YRVzjZEDOgOv21UoyvOAP/8yL9e/d61
+         B8mQgZcRH0KGQMb5WXK9pi/bBpXEc9Hgo91kVAciGmRVjmFGOD2qB08byyazGleBaS5T
+         Ggjw==
+X-Gm-Message-State: AB4q+uHUcMRk6wjPgRcx4SXkfgOgrxOy5gTclbnD2ufxn0BhVB0bAikh
+	J/9/FP9tR+oemwBrBOjJzReHrf0CDoGj4wWaR5BPiwwe3+fScid7YQQin8qyl+LPL98=
+X-Gm-Gg: AZFdTZfwB70fGf6br/N4TxwJRb/G7dswTgX0dgjMCUyBk/kzddSsuk/DDJh18HFrsR0
+	bpqaT7BpTnsjMImI4Dc1EE3FRlW+LBNOB+Dq2coaHN3fEgzsQRPgy1tQ8PSFz85nXZ/mM70lFHs
+	6MK0oXVksnk1LWWJ4a6DfoxSkMqBMQAXx//eqU/xGp5teI+zqDIg3m9SJhKPV/6rdeuCQp+wHnj
+	fsp5Y8WdxQgruzR7t3Q4Mds6aC6qVdeIpNTtn8Hx3a8EMRIV73Y/YjnAj0K1CIdVKJgLrOJhw3z
+	cna9B0WfRhpURE8+0QW9szumxKZat0rmIW9RjhD793Boj97sSaJHnBZuPrJatgQxRKuctPoTZf0
+	dPEPz9w/1Cx3GL2J5XV+plcUCOHX3xYuW5+P02lgf/nl3Qya4ml18ltKZAyL0eLX6dNkqQgKG3y
+	xSub+2tLRVVBY9veUh5UlD9Lz6X5Kgt3LlqRObcAiCWCbgjR3xuX7017xnM2SrRvXyzwMnVurU2
+	WyHUQDnJhzhBgfR160AigstxbloqWuFvTr6Ho/BEmGKYe3lyD/3BWw3o+e3wW2YLykUn5ZDKq9N
+	ZlVAnKwUwYdenXsyl+ghoh9HUOLxjZka1VRgjd9Tyv4Kuq2iGnQgZFLWV/TPgZzahu37hRNUuAX
+	FWTEjGv1AsGo2cOSKGYLadV2O/XImvNlPdUdewKI17aWUN4ie5+ZeUWLSWhKXbORJlir/CMTo3V
+	Sd6BW1Of2YARboIHd5p6YNHZh/BcSf+35h7uZX4Q+34ZA7INcyIrHKNmRRrrjBpjRYFIhopZeOg
+	kP4ctrccDarxHm73r5BgXk8HW6Fjuyfz6uhfbaQHdGRYVgvPaJh6U5qeJQsxR6eWeEoRAlvRpQC
+	uxHGCsrW57ZrdrMlcDllfuKRUg==
+X-Received: by 2002:a05:7300:d507:b0:38a:7bfd:91 with SMTP id 5a478bee46e88-38b182a904amr18481393eec.13.1798233553450;
+        Fri, 25 Dec 2026 13:19:13 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm15696699eec.11.2026.12.25.13.19.04
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm15696699eec.11.2026.12.25.13.19.12
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 13:19:05 -0800 (PST)
+        Fri, 25 Dec 2026 13:19:12 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 0/9] meta-oe: Recipe upgrades
-Date: Fri, 25 Dec 2026 13:18:54 -0800
-Message-ID: <20261225211904.3868210-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 8/9] webkitgtk3: Upgrade 2.54.5 -> 2.54.6
+Date: Fri, 25 Dec 2026 13:19:02 -0800
+Message-ID: <20261225211904.3868210-9-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261225211904.3868210-1-khem.raj@oss.qualcomm.com>
+References: <20261225211904.3868210-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 25 Dec 2026 21:19:15 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135036
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135044
 Content-Type: text/plain; charset="utf-8"
 
-Upgrades from the daily upgrade-status pass, and a ptest fix.
+- look up hyphenation dictionaries in the XDG data directories
+- webkit_authentication_request_get_port() returns the default port for
+  URLs which do not specify one
+- fix touch-drag not producing change events
+- fix the reproducibility of the JavaScriptCore build
+- fix the build with newer libc++ versions and with USE_GSTREAMER_GL or
+  USE_GSTREAMER_MPEGTS disabled
+- fix several crashes and rendering issues
 
-Security related:
-- hdf5 2.3.1 fixes ten CVEs. The soname does not change.
-- psqlodbc 18.00.0010 fixes CVE-2026-159032 to CVE-2026-159039. Its ptest
-  now tests the Unicode driver.
-- ostree 2026.8 hardens the handling of untrusted metadata, deltas and
-  ref names.
-
-Others to note:
-- simpleiot 0.37.0 plays audio with mpv instead of alsa-utils.
-- edit is fetched from the main branch instead of with nobranch=1.
-- sdbus-c++: fix timeout tests that fail on a loaded machine.
-
-Built in Yoe CI (glibc and musl world builds, ptest runs).
-The series applies on master d092ea3f63.
-
-Khem Raj (9):
-  edit: Upgrade 2.0.0 -> 2.1.0
-  exiftool: Upgrade 13.70 -> 13.71
-  hdf5: Upgrade 2.3.0 -> 2.3.1
-  inotify-tools: Upgrade 4.26.302 -> 4.26.310
-  ostree: Upgrade 2026.7 -> 2026.8
-  psqlodbc: Upgrade 18.00.0009 -> 18.00.0010
-  simpleiot: Upgrade 0.36.9 -> 0.37.0
-  webkitgtk3: Upgrade 2.54.5 -> 2.54.6
-  sdbus-c++: Fix timeout ptests failing under load
-
- ...s-to-the-operations-that-must-time-o.patch |  54 ++++
- .../recipes-core/sdbus-c++/sdbus-c++_2.4.0.bb |   1 +
- .../psqlodbc-fix-for-ptest-support.patch      |   2 +-
- ...c_18.00.0009.bb => psqlodbc_18.00.0010.bb} |   4 +-
- .../{exiftool_13.70.bb => exiftool_13.71.bb}  |   3 +-
- meta-oe/recipes-extended/edit/edit-crates.inc | 287 ++++++++++--------
- .../edit/{edit_2.0.0.bb => edit_2.1.0.bb}     |   5 +-
- .../{ostree_2026.7.bb => ostree_2026.8.bb}    |   4 +-
- .../simpleiot/simpleiot-go-mods.inc           |  29 +-
- .../simpleiot/simpleiot-licenses.inc          |  32 +-
- ...impleiot_0.36.9.bb => simpleiot_0.37.0.bb} |   2 +-
- .../hdf5/{hdf5_2.3.0.bb => hdf5_2.3.1.bb}     |   2 +-
- ..._4.26.302.bb => inotify-tools_4.26.310.bb} |   2 +-
- ...kitgtk3_2.54.5.bb => webkitgtk3_2.54.6.bb} |   2 +-
- 14 files changed, 264 insertions(+), 165 deletions(-)
- create mode 100644 meta-oe/recipes-core/sdbus-c++/sdbus-c++/0005-test-pass-1000-ms-to-the-operations-that-must-time-o.patch
- rename meta-oe/recipes-dbs/psqlodbc/{psqlodbc_18.00.0009.bb => psqlodbc_18.00.0010.bb} (94%)
- rename meta-oe/recipes-devtools/perl/{exiftool_13.70.bb => exiftool_13.71.bb} (89%)
- rename meta-oe/recipes-extended/edit/{edit_2.0.0.bb => edit_2.1.0.bb} (84%)
- rename meta-oe/recipes-extended/ostree/{ostree_2026.7.bb => ostree_2026.8.bb} (97%)
- rename meta-oe/recipes-extended/simpleiot/{simpleiot_0.36.9.bb => simpleiot_0.37.0.bb} (98%)
- rename meta-oe/recipes-support/hdf5/{hdf5_2.3.0.bb => hdf5_2.3.1.bb} (96%)
- rename meta-oe/recipes-support/inotify-tools/{inotify-tools_4.26.302.bb => inotify-tools_4.26.310.bb} (94%)
+AI-Generated: Uses Claude Code
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ .../webkitgtk/{webkitgtk3_2.54.5.bb => webkitgtk3_2.54.6.bb}    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
  rename meta-oe/recipes-support/webkitgtk/{webkitgtk3_2.54.5.bb => webkitgtk3_2.54.6.bb} (99%)
 
+diff --git a/meta-oe/recipes-support/webkitgtk/webkitgtk3_2.54.5.bb b/meta-oe/recipes-support/webkitgtk/webkitgtk3_2.54.6.bb
+similarity index 99%
+rename from meta-oe/recipes-support/webkitgtk/webkitgtk3_2.54.5.bb
+rename to meta-oe/recipes-support/webkitgtk/webkitgtk3_2.54.6.bb
+index 779d0af2cc..974a198918 100644
+--- a/meta-oe/recipes-support/webkitgtk/webkitgtk3_2.54.5.bb
++++ b/meta-oe/recipes-support/webkitgtk/webkitgtk3_2.54.6.bb
+@@ -25,7 +25,7 @@ SRC_URI = "https://www.webkitgtk.org/releases/webkitgtk-${PV}.tar.xz \
+            file://0001-libpas-Do-not-include-stdatomic.h-from-C-translation.patch \
+            file://0001-CMake-Order-WebKit-process-subtargets-after-generate.patch \
+            "
+-SRC_URI[sha256sum] = "006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1"
++SRC_URI[sha256sum] = "805aa90870a94c22832cf2630acb92af3e9ef7fc8992bc70134c443483d1ca1b"
+ 
+ inherit cmake pkgconfig gobject-introspection perlnative features_check upstream-version-is-even gi-docgen
+ 
