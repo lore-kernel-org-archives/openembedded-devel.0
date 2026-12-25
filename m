@@ -1,65 +1,65 @@
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.33084.1798233558559487416
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.33406.1798233561841788888
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 25 Dec 2026 13:19:18 -0800
+ Fri, 25 Dec 2026 13:19:21 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=UtQs/Ndk;
- spf=pass (domain: gmail.com, ip: 74.125.82.181, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38ab58f2d41so8563001eec.0
-        for <openembedded-devel@lists.openembedded.org>; Fri, 25 Dec 2026 13:19:18 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=mIJcqPnJ;
+ spf=pass (domain: gmail.com, ip: 74.125.82.173, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a3a7cb097so7217568eec.0
+        for <openembedded-devel@lists.openembedded.org>; Fri, 25 Dec 2026 13:19:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798233558; x=1798838358; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798233561; x=1798838361; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=1CABBuL+8mrWsbKeFzp45AP+AA7Z/0G9sNJikFDsRuM=;
-        b=UtQs/NdkoNxgRoBTDULeqtbgp7Jbj8Os5lE3XUyh9qJJahNtnCRmDLTAEshGq7+xA0
-         lY2GIAWtLgyiAjEDr/+n222hcMD0E3hGwD8k7Ue7DEDOKwHwvUokxG4mTEt2wfwQYLYh
-         JE9262orW71+bWmMpSX2gAckJ7KXvbQlu0BGO7ckzXniCGD2/UFWWOD+DnNMoR996aBS
-         lVAft+ORsdzYTp3jtH6U6VNxFuJRv0JXZ7Uthbvqbld1fEGD42Np9X0ETzw84K7zq9g4
-         P1FcttEa8o3nQJv+QaCW/+JnWy6niaZqjAuUgdyGJR+b25GpUBFA1x6RVk9oIthfj6X5
-         k/WA==
+        bh=fxSmNhjYVYpykdqBQXZdL2v9t2GAQnKUsledL7u4OL4=;
+        b=mIJcqPnJJxPVluQzckFk0pccz1R9fRklUyQCqxlUSguwnkoC8HRfogNX3DaCUvrhV8
+         VaBfvW5dHGqCEwiFoy8sxAl5liKz1U4WK+ZmzJ0TJCU1lqmK0GM7zoKBm3TP4DpRvn7A
+         /fH21HLXfqZO/v84KHuG5bKGMl0p1mHwMiNwFI+6FGcmLBxhUK3k8Tdg6Z47LelTFfoV
+         I7ttutECxckSFMYjj+Hu6r3U8ZO/IAOGNa498PeeW5XmRmm7lMsDfj5qFIY9OJ5kFub8
+         59nDKWtpzfHzoDqQXzOfLS+1ev6T7EJt1nY+3SgDwK9ug5Si3nzNZ/ed+ywS92O+kalI
+         vtNg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798233558; x=1798838358;
+        d=1e100.net; s=20260707; t=1798233561; x=1798838361;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=1CABBuL+8mrWsbKeFzp45AP+AA7Z/0G9sNJikFDsRuM=;
-        b=VgO8Kx73NcGFUyKgAowlGAMn7chfDcsnRtBHLuxbbehL23i6cncA1JMOeWbAN4WtRa
-         ygkMrtB4Tr6rz+fBxVq0WL5Qv9ff5yBPpPW//XDIjQJ4MtMgFT16tPuHYX8TmOLwwv3H
-         IHLVB4jkOuTsS/o2ekwtwv7F6hIKSD6y7HpX1IZko6/drPB4b5u7bTf7tCMz1WJU93um
-         XrCAdoDcVehGGr2Er1swk2YPHJ89dawEu/ICiMzhaYz0ubD5ari3RmkYncBMayzvfkdf
-         ZYdiDi3OONNQxju8Rl9JXZwUtN0zedl65hm2yXTvl2Wcxt/i+ZqGRzanniCeELzS1IFw
-         C74w==
-X-Gm-Message-State: AB4q+uFMPNvwYe/7MisqnNlw1eCPL9strZrL8Aqdz1VqyyMGQGC3fiBi
-	trCG6uKOzrytWWKB1oVB2i0kATvMA7KmjyipQLskhyNccKWShaBCaqpSoXYtDQes5bM=
-X-Gm-Gg: AZFdTZeGOv7rqYQeyc2HQIqmPJLZ9mYN7ipPF8/Kuy9exof52fLNuS8iR19qahHROxO
-	aqNdlMXzXwe05tSei3+z5HyLUgBSxWR0Sg03Atkk5oDtC6YP0gn1B2jq6wCMboFYZKvM8AcePl4
-	6uOaB6/qs2dndFMCyrJh2m1QSHhr3hWrlNGV5DIJ6Ng1/iuCV1XYWrMXUZujVjhLufrF2/sIgWI
-	ha9jPZY0OEOwjuHOmf4KKwUR0d9xrJN2BdAwkRDwGOlfYGGM3bizTdQ2E5mHas7x9hTMU69haya
-	22+ctmMbaxFnBmNB/YErlGrSTBs0cNcU9MHT2WfzCH5tdHJdsuP95kBICoDShFkZI9akEyLYt0U
-	OdtBopliDIQK247Ijmg+i2gTR1aQSbynNdDuTCtDHrVqHQf3/GRO6VSUatmNF8rT6/jH7Fc6znp
-	K7t2CpBqzflK9gjRnSle/x3zFmT1LjOh3+QARfMO69g2mtPPmt8v3FeXMTuZkbRlbNLbYlKwNLK
-	0VTOsjm5Y4qjpJTj/ZsrbWQyBrUBgfzmsUS7qLTKlytkx0/OmFjkkvPmLRBya9unDxz3JWS9cQO
-	6Az1+mZk2iplMSyw6csExjak/ANNpT9r+45/upnR6t3Vo23+1tBnFWAK/48zZnW+I6l5kGc6QRj
-	5b8C/W+QsxG8mJMxtxSvCas8El0prk3+LY66Bm7AD5dEpqgy21l5tSnik8ITMMWRQVhiugtCgNZ
-	agyFp5vcpk3BRvAoEesHlswhoAwCVRSjddUzws7Oetjtqi3YCLWj788jVPiIvSMt6E9yNxx/v7d
-	7Tv4pXIEq814mRE8Zmp7twFdtemJr2QtTlOvbLYkbZy51wFybEEfS0PPFZ4rHFuDAHgJUGK4xYE
-	mbQcmp6SZbzyabrQzTy173o+60IxJmCoqoHWQUNKQ9rovbs=
-X-Received: by 2002:a05:7300:dc05:b0:385:5b47:8aad with SMTP id 5a478bee46e88-38b2790945emr15782772eec.19.1798233557889;
-        Fri, 25 Dec 2026 13:19:17 -0800 (PST)
+        bh=fxSmNhjYVYpykdqBQXZdL2v9t2GAQnKUsledL7u4OL4=;
+        b=zONZt6dA/dG7HY+5Sa5xErXY2SX0uUlLL9v+ahZHl9cq/W8KMvuXBf0kO1DhlGdAKE
+         6Qh2iTYrEnZ5x1z9FJT7NJ5oZeOa4mAYuoMYzVEk9NdQ2tcDYP8ofKXup0fU79bh9XQK
+         qKJYNHzzVrriDHn5bmLlVWhkEl83m2ST5SwHuJuXUQAhStiyf1KfzPpYaV0aEVHh9FpI
+         8/zbra4enCOAWAWjZFCvXOIKfJuySeqsK6a4Qic0wO7CZWn3ngX6aL5GMK8wZNgzs7je
+         rpIpVmC1ucXoC8pk3gOAZRog5dSt2HqqgzTrqgMBxBnJCMfzcSKN43Y+eX344EXWcgUp
+         +rvA==
+X-Gm-Message-State: AB4q+uF4dTxZmXNxI1B8K1DrtDObPLUaYvWqYcDmQMvQHGpRkQhVilHC
+	2cgykexs+775SAz5dcrrGW0SiTkAzZE0rCqAL159QVxmhL1OU1DCYDBtSBddTHPPuKg=
+X-Gm-Gg: AZFdTZeZWjoKS7yRMHU8e0UgYhD/ctdf3QP46OgxGx0hXunEQRwuo936lqQZdHIe9Jw
+	hjFmNu1/aeUalAh48J/OGaIFIDFlFytJPePXkJePy7ScKKMxctAWC7gHtd/XZy2lTkr8fRfD22x
+	vAmccqmY1izqFF3doKXno49kDnh180wPcuP952ufIhNZYlctX227EeLj8p1PYEawTRs5hP5j4DQ
+	mCyR3+SopEmw/AC8jJX4BtynqBjVIV+oTVuD+V8Wum9uklyjH8Xvod2FcPXofLhfD0CenGyoh6t
+	CqG1S97utkhTnH6xKXHD6Zroxr+14kJ6rdgSU2nJrbndlV8S3gGpA9t3aA03Lb96JV49HzVpdOm
+	CXhrK0kYbV4iuZUZbXohThGxyy6TLMjxEy29bMH0QX4qXOv6nwNQ//mximBd3irN9QOXRHfqD+m
+	v2T6xiE7tiKDnf9KqxhlCdMz2IfD0x1TSXkfYgk/UB4XdHOSwPECVhyi9ssG3Vr3w4+W4svqOwm
+	giOMiPbf+AnsEXavFl7xHz97YO01+Nxa+haYY1FOSyvBLMrZ25lmvgvhOu3qUyy7VQyqPl6LXAG
+	832LjMZw9uN06+AJDgxbAjEk7tYjr0APysXDW6RLcUm+rlVAs122SdlzRR85oefeRAGYUEWae6I
+	55Zlp4b2Z2eI6cUiXZGUD76MuUGh9CwVM45kkCZZ9IGl5bi2uf9yvyaiRkFsN8+o5dEymjHbffO
+	LAmgFK732qgtpWWrAdsxwwe5QfENx5HZsBovPhHuoHvzqNehrsxV3B4hKrA+WD6XBL1ZCsfdFue
+	xFSa9ghXnW21jJR5HOeQBfQpZB3vY7g2i1xJJmveQ5bGyJQ0Ymp0klu9ahTq9yQOfcsLUhueO9c
+	lD5k/jY2dkfE5grUjzFLqwyZbw==
+X-Received: by 2002:a05:7300:1825:b0:38d:d54:5cea with SMTP id 5a478bee46e88-38d0d545ebfmr12676354eec.29.1798233561104;
+        Fri, 25 Dec 2026 13:19:21 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm18896281eec.20.2026.12.25.13.19.16
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm18896281eec.20.2026.12.25.13.19.20
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 13:19:16 -0800 (PST)
+        Fri, 25 Dec 2026 13:19:20 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-python][PATCH 1/7] python3-aiohue: Upgrade 4.9.3 -> 4.9.5
-Date: Fri, 25 Dec 2026 13:19:08 -0800
-Message-ID: <20261225211914.3868265-2-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 4/7] python3-puremagic: Upgrade 2.3.0 -> 2.3.1
+Date: Fri, 25 Dec 2026 13:19:11 -0800
+Message-ID: <20261225211914.3868265-5-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261225211914.3868265-1-khem.raj@oss.qualcomm.com>
 References: <20261225211914.3868265-1-khem.raj@oss.qualcomm.com>
@@ -67,34 +67,36 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 25 Dec 2026 21:19:26 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135047
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135050
 Content-Type: text/plain; charset="utf-8"
 
-- do not report the event stream as connected when the bridge answers with
-  an error status, and do not emit repeated disconnect events
-- fix the handling of resources deleted while disconnected
-- do not emit false state events for bell buttons after a reconnect
+- HEIF, Adobe F4V, iTunes M4P and MPEG-DASH files are no longer
+  identified as Macintosh SNDR
+- JSON files with a UTF-8 byte order mark are identified as .json
+- magic_string() accepts text as well as bytes
+- .f4b lookups return audio/mp4 instead of audio/x-m4b
+- fix a crash of the verbose command-line output for directories
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../python/{python3-aiohue_4.9.3.bb => python3-aiohue_4.9.5.bb} | 2 +-
+ .../{python3-puremagic_2.3.0.bb => python3-puremagic_2.3.1.bb}  | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-aiohue_4.9.3.bb => python3-aiohue_4.9.5.bb} (81%)
+ rename meta-python/recipes-devtools/python/{python3-puremagic_2.3.0.bb => python3-puremagic_2.3.1.bb} (86%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-aiohue_4.9.3.bb b/meta-python/recipes-devtools/python/python3-aiohue_4.9.5.bb
-similarity index 81%
-rename from meta-python/recipes-devtools/python/python3-aiohue_4.9.3.bb
-rename to meta-python/recipes-devtools/python/python3-aiohue_4.9.5.bb
-index edaea9b3e3..b2973f4d3e 100644
---- a/meta-python/recipes-devtools/python/python3-aiohue_4.9.3.bb
-+++ b/meta-python/recipes-devtools/python/python3-aiohue_4.9.5.bb
-@@ -4,7 +4,7 @@ SECTION = "devel/python"
- LICENSE = "Apache-2.0"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=dab31a1d28183826937f4b152143a33f"
+diff --git a/meta-python/recipes-devtools/python/python3-puremagic_2.3.0.bb b/meta-python/recipes-devtools/python/python3-puremagic_2.3.1.bb
+similarity index 86%
+rename from meta-python/recipes-devtools/python/python3-puremagic_2.3.0.bb
+rename to meta-python/recipes-devtools/python/python3-puremagic_2.3.1.bb
+index dfe7abe0ad..cf29771a5a 100644
+--- a/meta-python/recipes-devtools/python/python3-puremagic_2.3.0.bb
++++ b/meta-python/recipes-devtools/python/python3-puremagic_2.3.1.bb
+@@ -5,7 +5,7 @@ HOMEPAGE = "https://github.com/cdgriffith/puremagic"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=ac85ec1f210835a5806bc00df0be30d7"
  
--SRC_URI[sha256sum] = "f85f136702321e24c8f467c2d5623b82b22cc422a59ba15dfe45fe9d44830efa"
-+SRC_URI[sha256sum] = "0a59883182653d37fda1eccea7dda9bc6e582cfdcad2cad809cc2d058be39e41"
+-SRC_URI[sha256sum] = "b54e4a69dd37c50bacc879380f132382ab4e9a935529628c8975abcc73e10640"
++SRC_URI[sha256sum] = "9952f4aaba65e90f6fda5c99badc0c4c20dce475591ba2c7eefea616cc950915"
  
  inherit pypi python_setuptools_build_meta
  
