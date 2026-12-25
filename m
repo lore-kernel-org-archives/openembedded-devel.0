@@ -1,61 +1,61 @@
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.24500.1798190937046858973
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.24502.1798190942074847240
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 25 Dec 2026 01:28:57 -0800
+ Fri, 25 Dec 2026 01:29:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=LjCieRho;
- spf=pass (domain: gmail.com, ip: 209.85.210.172, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e1602a5d15so1630118b3a.2
-        for <openembedded-devel@lists.openembedded.org>; Fri, 25 Dec 2026 01:28:56 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=ffWxV2NL;
+ spf=pass (domain: gmail.com, ip: 209.85.210.179, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so2241686b3a.0
+        for <openembedded-devel@lists.openembedded.org>; Fri, 25 Dec 2026 01:29:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798190936; x=1798795736; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798190941; x=1798795741; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dCY9iUdxAi+vOjTRtUSUkgjAcK2RaG5FUxDTbNIsaVc=;
-        b=LjCieRhoxWX6RHXvsgjNoGAZTns8ZNLxdO6maeWTA3Zs4SzmOOwOT38OYNVEPGnKMn
-         1ijKhuqO3IXVOs+35uvQpYPa1ziUOLRsJj6bjIBl2I/J2jGI4L+Ro8iHt24sgOqEn/ZW
-         S1VXdrQM1aTtL7keNg8uJgDqVvdi/z5RJ22PC5rpsES7yfBfydtKcduiGxVaSzF4DWnf
-         wIyCPplDnPqhUd5DEGXJH2tHSeKiwoxcJHeXvTwuuOheCb9yHlDTmPNOVCyZOx48qBJY
-         Ddz3DM5e640bX8vm1DwmZc9YcBxw4nJbqAnxi457FA0w6pj4Urp3yaVTu3RDjflEVroR
-         sRFQ==
+        bh=7+TAVwWFNFfS0OUjcPBsFrsWCKnoYNbgNL+FGfvlFR4=;
+        b=ffWxV2NLxxVzwtHWFr8QDYIbo/60lc4h0HqaXPvyloIr9W5EwFL9SAbpY9SZBGZ+uE
+         uvAd+qI9WxfYeL5LtXpWdbttd3avWRFjRk7M0/akHb0s/8hi+pQNZFrPYxYW/llVWbkA
+         2n7uODlh8D83xczoLbEHgITVctPynPy0wTvtQf8QJxMuNFir56FJaxKvAS5A8xIzRLbL
+         f4j2Dlr4x68ihJ/vi4k8ZG3XxIiCCRhUIy5DQGDsEnKrwlyafYn5ezn9joaHw5f7K7rB
+         upz405BWv2P8Uwa5CYeReOJU7ErxfZq+1LMR6Ozgu0lX4GbIURuqCCGmpQ1MoR/QRPHc
+         bw8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798190936; x=1798795736;
+        d=1e100.net; s=20260707; t=1798190941; x=1798795741;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dCY9iUdxAi+vOjTRtUSUkgjAcK2RaG5FUxDTbNIsaVc=;
-        b=PQfNuiiLwe7Sjz2hrLmDfjEW/KuvYOz8BQHm79ML5vX6wr57oB1v+f8ANW2gfVSe/u
-         8fai+ItKVzJqn6T8PrqeAnFqLB2nXXAKkB7TZbeEovw6snnYtUg/usnK8o2HYKIhY04f
-         uwi2QKdmuOBL6aTBDLUXHHQJ+giFhmQMAO+6TosXf4mVSSo9fp9ooo1aEFSR0y4XdAz7
-         E5/qRmRg4ShuLXFv1uljqubYe4E/rbOCqOhzRJ6gBSP6cm5gT82GyIQ65oOA+LBAwUNF
-         Z//KIufCooM5dNZUDIdG2qEQxBK6UrfENzm/wv1K8W/19WBbZG+Jaio/d/wf56zJlqmC
-         zkEA==
-X-Gm-Message-State: AB4q+uHCqVteR0YYvTA/eqVVOs0UTqPULOPQWCmRKlhJ8eJnYeHJw3xb
-	1OurRqDRAYQtRis9SENn17b45rxv09tspuMB3DHhyeN+DXAo7lrde+3JejtvMw==
-X-Gm-Gg: AZFdTZcjrpxG0ajx6P8mAdKb7TSEX++wSalcIHC416XFfrW1rQtoo/rtixRXNoRKjLY
-	ZE1f91jf+MBPelTpwohuJPJN5iTdDsZOve/jgQUNrjq3PjjzHpHy/qC0KV7SbJiDZ49dKPNJLL6
-	9z9ANMQcOv61TDfaPLDyLamWu1EseplsQFwcqgPPfbane5oYr0QZ3MIxZmmWbiXicLZZji1vv7y
-	ZhAlk4ZgjbE54x6eYHd0MiQhtRpe2ZrQ/rps33Uc36oxKglycnZ0i0NO9Ha8y9gnvSJ8eCzdX4i
-	CN9cf3UJIiVqKyAxH4adyD6HQ/tt5kpGrRKlWEDiWrvh0tQdQMaAornG0Wg0kOb5KZA8ntMp2wP
-	MCTghZoR9UwrVdJ5wuGI+aZ2452IqBKLgbpC31niXkgsXv9RqzxGiQRfRLVtbSpDzbxkrmuD1q5
-	sHV94CXsezPbAg3UXRIVWtphLJlHQF+pLZt0HQusJgA+ydlfoTzIkGJvL08dzQ0Le1bZ3CyzEfQ
-	WOHR+EJypeHYxZYBDmVGIEpTMjWEPos46uOwn/OnSMF+Fzm+xDE6ysjQgAUqJ5vXSuvsujNEW5l
-	fk0rbljwtupfv5M9e3Vs86HAZ25h7MOgepfpS/njXWIhQJDig0rTbVw9y/lVeou8qFG+wVdSEkR
-	wPasL0qFDQbaMoVo6Sqhtl0JpnxcOMoDvCMOn+reRXUeU
-X-Received: by 2002:a05:6a00:2c86:b0:8e0:a101:9fe5 with SMTP id d2e1a72fcca58-8f274d9ea0amr9099852b3a.14.1798190936332;
-        Fri, 25 Dec 2026 01:28:56 -0800 (PST)
+        bh=7+TAVwWFNFfS0OUjcPBsFrsWCKnoYNbgNL+FGfvlFR4=;
+        b=xhdhqOMBTUOLQWInnG/oU67Mvt6Y0D3pTBzkOPK5/Xg+XAMFnys9zWEJE56TaNioaD
+         lEqbnFM5M3AMd9T2VUrrmj1vJ04MX9UAbai+0LiqyAP21MI1mrLp0pz5LUhJfO7EgSne
+         L7PjbEnmd3RoafcPdjub+5mti5CNorEyVmzR7uWmET5FvYn6p53Y/HmKPY6KuETxwmfN
+         7evo9nMgDlPNR/NdVVXKYOBdoaUYjdhzsGvPhwoY4p+dDIuu1iwXVjGpPLQHaZoa7y5b
+         jWMb30ZqIqzKxk0SKwx2vifW2bfPoEcVjGrZ3K1u2YaFgMbeK6teqpbrq/hajz1MN+lR
+         TV2A==
+X-Gm-Message-State: AB4q+uFBewCw6Vk4Yg/T67vDB35EMUGvLSrBTo2wrGDE0EHx807CIl3E
+	UyuAZ0dY2ybrcsAv/X9cLdvN8XyzdfyhaFpryq9canze2YrsrbJahdFDCji8GA==
+X-Gm-Gg: AZFdTZf9/Up+2WvuVEnxWA+ig1P5wSaow1NvGBlE4WvhywF5hR5eXg+GnmuA2+OHqC4
+	e8Wqwwmn1lDsBu70LCjh9ZimUvcuWSH0uXjMTo14gZfKnCmi8hZB1L6w8pJso7UwDDytSrbOIAw
+	HgCVbx+E/gIXyLe7+rfWlJ/E2EGDQRH3Ujh8nmAHKnJTgfqw8arc5WEitxUVFklJ+4tbf/BE+9m
+	a9etsiRQroHxQMp8IqI/Y1+uAnda1gE2K1tiLDn91A/0mtIyfC6+xVK1Uq2iqdYJgNKiv1amT6x
+	wEzbOI35ILwq6eCimzJfNgCjOfzHh1M9wLmrFmjGFcWL+pnXiCG6t+295trylBFhYp7X9cKt5vD
+	XQ+OFq9/sMwkr//+IZZL9Hd7brDbiasfBsMAjzoipq83+FViR/3LuJT1tnvybbnp4+ZsgVBCe+6
+	GRLSBS5hBsFWrY8vDLq4mEc8cf1cm8nelhqtDVKfH/wzuLGsnmsCXYchyh/g9INwLMcrT4//lyo
+	RseHimBSmrfkikbvbTHXxTJGwvudOHp7lXVc8feUl1R/oIL3HgkpepfpBUbR9MAWeoD+JoQyg0l
+	s4t6u4upfbM9fyXibRGfOUH1estYoU2+OIlvyd5t8X9t5EBt8RRiHdwF2OFlLN2bx+a/VAhoCnq
+	kBIh/jp7dJSa7tXNiA48Y4rrqjecXO7hR9pKcw03y3XLFJJl93xsHPe2y+qaFf/cUnoS6
+X-Received: by 2002:a05:6a00:1823:b0:8e0:f7a5:887a with SMTP id d2e1a72fcca58-8f274e264bamr9246371b3a.34.1798190941387;
+        Fri, 25 Dec 2026 01:29:01 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.217.9])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fc32sm14563927b3a.49.2026.12.25.01.28.54
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fc32sm14563927b3a.49.2026.12.25.01.28.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 01:28:55 -0800 (PST)
+        Fri, 25 Dec 2026 01:29:01 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
 Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-networking][blacksail][PATCH 3/12] ettercap: patch CVE-2026-129432
-Date: Fri, 25 Dec 2026 22:28:33 +1300
-Message-ID: <20261225092842.1485070-3-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-networking][blacksail][PATCH 5/12] ettercap: patch CVE-2026-131854
+Date: Fri, 25 Dec 2026 22:28:35 +1300
+Message-ID: <20261225092842.1485070-5-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261225092842.1485070-1-ankur.tyagi85@gmail.com>
 References: <20261225092842.1485070-1-ankur.tyagi85@gmail.com>
@@ -63,149 +63,118 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 25 Dec 2026 09:29:05 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135025
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135027
 Content-Type: text/plain; charset="utf-8"
 
 From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
 Details:
-https://nvd.nist.gov/vuln/detail/cve-2026-129432
+https://nvd.nist.gov/vuln/detail/cve-2026-131854
 
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- .../ettercap/ettercap_0.8.4.1.bb              |   1 +
- .../ettercap/files/CVE-2026-129432.patch      | 113 ++++++++++++++++++
- 2 files changed, 114 insertions(+)
- create mode 100644 meta-networking/recipes-support/ettercap/files/CVE-2026-129432.patch
+ .../ettercap/ettercap_0.8.4.1.bb              |  1 +
+ .../ettercap/files/CVE-2026-131854.patch      | 82 +++++++++++++++++++
+ 2 files changed, 83 insertions(+)
+ create mode 100644 meta-networking/recipes-support/ettercap/files/CVE-2026-131854.patch
 
 diff --git a/meta-networking/recipes-support/ettercap/ettercap_0.8.4.1.bb b/meta-networking/recipes-support/ettercap/ettercap_0.8.4.1.bb
-index c25ab1a69c..7890914d74 100644
+index 1585db3e14..d3406d2551 100644
 --- a/meta-networking/recipes-support/ettercap/ettercap_0.8.4.1.bb
 +++ b/meta-networking/recipes-support/ettercap/ettercap_0.8.4.1.bb
-@@ -28,6 +28,7 @@ SRC_URI = "gitsm://github.com/Ettercap/ettercap;branch=master;protocol=https;tag
-            file://CVE-2026-125400-06_3.patch \
-            file://CVE-2026-125400-06_4.patch \
+@@ -30,6 +30,7 @@ SRC_URI = "gitsm://github.com/Ettercap/ettercap;branch=master;protocol=https;tag
             file://CVE-2026-129431.patch \
-+           file://CVE-2026-129432.patch \
+            file://CVE-2026-129432.patch \
+            file://CVE-2026-131853.patch \
++           file://CVE-2026-131854.patch \
             "
  
  SRCREV = "0dc8409779f3a09cbfff4434b9a4d7b33480d88d"
-diff --git a/meta-networking/recipes-support/ettercap/files/CVE-2026-129432.patch b/meta-networking/recipes-support/ettercap/files/CVE-2026-129432.patch
+diff --git a/meta-networking/recipes-support/ettercap/files/CVE-2026-131854.patch b/meta-networking/recipes-support/ettercap/files/CVE-2026-131854.patch
 new file mode 100644
-index 0000000000..83c13908b9
+index 0000000000..88ace6a523
 --- /dev/null
-+++ b/meta-networking/recipes-support/ettercap/files/CVE-2026-129432.patch
-@@ -0,0 +1,113 @@
-+From 0fd1fab12c5e38025fad9ac3204895f6e1124c4d Mon Sep 17 00:00:00 2001
-+From: Emilio Escobar <eescobar@gmail.com>
-+Date: Fri, 13 Nov 2026 02:10:44 +0000
-+Subject: [PATCH] Bound every read in the mountd dissector against the packet
++++ b/meta-networking/recipes-support/ettercap/files/CVE-2026-131854.patch
+@@ -0,0 +1,82 @@
++From 989e54699960fe36b42d31db3ae1105cfb0322a7 Mon Sep 17 00:00:00 2001
++From: "Emilio A. Escobar" <eescobar@gmail.com>
++Date: Fri, 13 Nov 2026 12:36:24 -0800
++Subject: [PATCH] Fix heap over-reads in the MySQL dissector
++ (GHSA-r2hv-j478-3cfg)
 +
-+cred and flen were each checked on their own but never against the
-+payload, so a CALL with 72 bytes, cred=24 and flen=100 made the
-+remote-directory memcpy() read ~100 bytes past the exact-size
-+disp_data allocation, and the leaked heap bytes were printed with the
-+handle when the reply arrived.
++The v5 banner path copies 8 + 12 seed bytes from offsets computed from
++attacker-controlled fields without checking them against the remaining
++packet, and the client login branch advances ptr 36 bytes and copies a
++20-byte password bounded only by a trailing ptr < end. A short banner
++reads ~30 bytes past the disp_data allocation and a short login ~19;
++both are hex-encoded into the credentials ettercap prints and logs.
 +
-+Restore the discarded end pointer and check every fixed-offset read,
-+the flen load and the cred/flen pair against the bytes left after the
-+TCP record mark. Clamp the reply's handle dump to the reply length.
-+
-+Confirmed with an AddressSanitizer build reading crafted pcaps: the
-+memcpy, the v3 handle dump and the short-packet header reads all fire
-+before the fix and are clean after, and a legitimate MOUNT call/reply
-+dissects identically.
++Bound both seed copies by what remains after the version string, and
++gate the +36 stride and the 20-byte copy on end - ptr. Also free the
++not-yet-stored session and ident on the new bail paths and the
++existing malloc-failure path.
 +
 +Co-Authored-By: Devin AI <158243242+devin-ai-integration[bot]@users.noreply.github.com>
-+(cherry picked from commit 3d14d7458a596cb05c3cf71837706bed90ea534f)
++(cherry picked from commit 56101d9ebae0179a53fea6778759ed60c970dbed)
 +
-+CVE: CVE-2026-129432
-+Upstream-Status: Backport [https://github.com/Ettercap/ettercap/commit/3d14d7458a596cb05c3cf71837706bed90ea534f]
-+
-+Dropped changes to the CHANGELOG file during backport.
-+
++CVE: CVE-2026-131854
++Upstream-Status: Backport [https://github.com/Ettercap/ettercap/commit/56101d9ebae0179a53fea6778759ed60c970dbed]
 +Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 +---
-+ src/dissectors/ec_mountd.c | 23 +++++++++++++++++++----
-+ 1 file changed, 19 insertions(+), 4 deletions(-)
++ src/dissectors/ec_mysql.c | 21 ++++++++++++++++++++-
++ 1 file changed, 20 insertions(+), 1 deletion(-)
 +
-+diff --git a/src/dissectors/ec_mountd.c b/src/dissectors/ec_mountd.c
-+index 65acd116..c06544bc 100644
-+--- a/src/dissectors/ec_mountd.c
-++++ b/src/dissectors/ec_mountd.c
-+@@ -52,13 +52,13 @@ FUNC_DECODER(dissector_mountd)
-+ {
-+    DECLARE_DISP_PTR_END(ptr, end);
-+    u_int32 type, xid, proc, program, version, flen, cred, offs, i;
-++   size_t left;
-+    mountd_session *pe;
-+    struct ec_session *s = NULL;
-+    void *ident = NULL;
-+    char tmp[MAX_ASCII_ADDR_LEN];
-+ 
-+    /* don't complain about unused var */
-+-   (void)end;
-+    (void) DECODE_DATA; 
-+    (void) DECODE_DATALEN;
-+    (void) DECODED_LEN;
-+@@ -73,12 +73,22 @@ FUNC_DECODER(dissector_mountd)
-+    if (PACKET->L4.proto == NL_TYPE_TCP)
-+       ptr += 4;
-+ 
-++   /*
-++    * Every offset and length below comes from the packet, so each read is
-++    * checked against the bytes left after the TCP record mark.
-++    */
-++   left = (size_t)(end - ptr);
-++
-+    xid  = pntol(ptr);
-+    type = pntol(ptr + 4);
-+ 
-+    /* CALL */
-+    if (FROM_CLIENT("mountd", PACKET)) {
-+ 
-++      /* fixed header, credential and verifier headers, dirpath length */
-++      if (left < 44)
-++         return NULL;
-++
-+       program = pntol(ptr + 12);
-+       version = pntol(ptr + 16);
-+       proc    = pntol(ptr + 20);
-+@@ -88,10 +98,10 @@ FUNC_DECODER(dissector_mountd)
-+ 
-+       /* Take remote dir (with some checks) */	
-+       cred = pntol(ptr + 28);
-+-      if (cred > PACKET->DATA.len)
-++      if (cred > left - 44)
-+          return NULL;
-+       flen  = pntol(ptr + 40 + cred);
-+-      if (flen > 100)
-++      if (flen > 100 || flen > left - 44 - cred)
-+          return NULL;
-+ 	 
-+       dissect_create_session(&s, PACKET, DISSECT_CODE(dissector_mountd));
-+@@ -119,11 +129,13 @@ FUNC_DECODER(dissector_mountd)
-+    PACKET->DISSECTOR.banner = strdup("mountd");
-+ 
-+    /* Unsuccess or not a reply */
-+-   if (!pe || !(pe->rem_dir) || pe->xid != xid || pntol(ptr + 24) != 0 || type != 1) 
-++   if (!pe || !(pe->rem_dir) || pe->xid != xid || left < 28 || pntol(ptr + 24) != 0 || type != 1) 
-+       return NULL;
-+ 
-+    /* Take the handle */
-+    if (pe->ver == 3) {
-++      if (left < 32)
-++         return NULL;
-+       flen = pntol(ptr + 28);
-+       if (flen > 64) 
-+          flen = 64;
-+@@ -133,6 +145,9 @@ FUNC_DECODER(dissector_mountd)
-+       offs = 28;
-+    }
-+ 
-++   if (flen > left - offs)
-++      flen = left - offs;
-++
-+    DISSECT_MSG("mountd : Server:%s Handle %s: [ ",
-+          ip_addr_ntoa(&PACKET->L3.src, tmp), pe->rem_dir);
-+ 
++diff --git a/src/dissectors/ec_mysql.c b/src/dissectors/ec_mysql.c
++index edeb97dc..48c2383c 100644
++--- a/src/dissectors/ec_mysql.c
+++++ b/src/dissectors/ec_mysql.c
++@@ -134,9 +134,19 @@ FUNC_DECODER(dissector_mysql)
++             ptr += 5; /* skip over Packet Length +  Packet Number + protocol_version*/
++             length = strlen((const char*)ptr);
++             ptr += (length +  1 + 4); /* skip over Version + Thread ID */
+++            /* GHSA-r2hv-j478-3cfg: both seed copies have to fit in
+++             * what is left of the packet.
+++             */
+++            if (end - ptr < 8 + 1 + 2 + 1 + 2 + 13 + 12) {
+++               SAFE_FREE(ident);
+++               SAFE_FREE(s);
+++               return NULL;
+++            }
++             s->data = malloc(41);
++            if (s->data == NULL) { /* oops, couldn't get memory */
++                DEBUG_MSG("\tUnable to allocate memory in Dissector...");
+++               SAFE_FREE(ident);
+++               SAFE_FREE(s);
++                return NULL;
++            }
++             memcpy(seed, ptr, 8);
++@@ -154,12 +164,20 @@ FUNC_DECODER(dissector_mysql)
++       if (session_get(&s, ident, DISSECT_IDENT_LEN) == E_SUCCESS) {
++          if(!s->flag) {
++             DEBUG_MSG("\tDissector_mysq DUMP ENCRYPTED");
+++            /* GHSA-r2hv-j478-3cfg: the user and the encrypted password
+++             * both have to fit in what is left of the packet.
+++             */
+++            if (end - ptr < 36) {
+++               PACKET->DISSECTOR.user = strdup("");
+++               PACKET->DISSECTOR.pass = strdup("No Password!!!");
+++            }
+++            else {
++             /* Reach and save the username */
++             ptr += 36;
++             PACKET->DISSECTOR.user = strdup((const char*)ptr);
++             /* Reach the encrypted password */
++             ptr += (strlen(PACKET->DISSECTOR.user) + 1 + 1);
++-            if(ptr < end) {
+++            if(end - ptr >= 20) {
++                memcpy(input, ptr, 20);
++                hex_encode(input, 20, output);
++                output[40] = 0;
++@@ -171,6 +189,7 @@ FUNC_DECODER(dissector_mysql)
++             else {
++                PACKET->DISSECTOR.pass = strdup("No Password!!!");
++             }
+++            }
++             DISSECT_MSG("MYSQL : %s:%d -> USER:%s %s\n", ip_addr_ntoa(&PACKET->L3.dst, tmp),
++                             ntohs(PACKET->L4.dst),
++                             PACKET->DISSECTOR.user,
