@@ -1,86 +1,86 @@
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.3702.1798321608493248658
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.3761.1798321878292927716
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 26 Dec 2026 13:46:48 -0800
+ Sat, 26 Dec 2026 13:51:18 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=RcpIJqfQ;
- spf=pass (domain: gmail.com, ip: 74.125.82.171, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a3a7cb097so8141528eec.0
-        for <openembedded-devel@lists.openembedded.org>; Sat, 26 Dec 2026 13:46:48 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=OcLByaZx;
+ spf=pass (domain: gmail.com, ip: 74.125.82.50, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1d46385cc95so1057111c88.0
+        for <openembedded-devel@lists.openembedded.org>; Sat, 26 Dec 2026 13:51:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798321608; x=1798926408; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798321878; x=1798926678; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vcxOOMRXgQCk6gPmwRl7kySQMfJnrZVRlsU3bDwQ1EQ=;
-        b=RcpIJqfQj6O/fFirlubI4XSGgf+BcLaB7FBa1rjVs09ZCe2skYCSeTddA/tmzTuMor
-         r2ZSqrkqxR67yu6LW3z79+8Ma6PhIJwxWivaYlIPZj2CYu2r7kfxw1lSgYfjrmQkqxj4
-         l0br9o9a2S69ACUJl5S8PIhygKjpJiqp1p1fxUR8MLj2Ym4U82gMLxrhXIuAHTQxXqBp
-         aUD73PyziA0xGT9RdZ2dP5BTyDGF/hsNjbUTWloCCW3NAd7hJxZHhWe1PqgLSrLJd6Tx
-         Flk4uNwbWpMMYhIG29HCgWUD90jtYOmI/Csq2Cu1s16UvWQFHxYfRTBoI/y9csQzeZMZ
-         q93w==
+        bh=GeXnP+sHVLerk5haQR05DOJetwfabpOQOyALI5IwJZg=;
+        b=OcLByaZxPnnPM5llMjvoQ/o9wlDe8Rct+c8c9e1QiVhGCSsk6Vsm3TwoMnpKKUZPA+
+         jXwOM7rzhQZTLIUI5oE7Lp+0xY3rIuNbIF7pl58DRi73+zeBFnQN2JVPyHeu7XimXc3Y
+         M7mStpNJQbxYipP4q5zgRmPupIIHaSDIPVdfokPbccooR4/sFy+rshNIw2dWiwfR3kTb
+         fw7i8fGhpr1t4nLjVU9WPozhbZIYpf/3RUacZKDBQapc8zowM6n6KWeDAszPt/y2oyKG
+         RrN4lCdUhcUrKq0QySHsubjEXOaOLc/1bHn3Jl/N+iiBCxMMdDp3fBCv7JbjT0xsYI6m
+         MWrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798321608; x=1798926408;
+        d=1e100.net; s=20260707; t=1798321878; x=1798926678;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vcxOOMRXgQCk6gPmwRl7kySQMfJnrZVRlsU3bDwQ1EQ=;
-        b=LxHrUSZFghtGG3rz0H8aJHWS6WfDG+NRMO55vdnIQTG30Tk/JnrOPcoJvYbFE4RcGV
-         Ejs0FFUj3EMpgwH59oRL5oHhfLxhOWThJaXfK1zMW4+jVw6wyUJ8b+aaYbZJEHEuNBS3
-         vjlTlHQ4MqkPwT/38qArqN9uhkS9Op/fK+5tpcGueoKyvRVdnoN629i8mKd6TppPttTF
-         ghaZCYyAUnOkx/cNodP9+Gzr12H0UVvdRo9aOFbAXRyWFrNCfp9k6OG7qWesTzzn/IoY
-         Nn1ZZ3Q8asVB8dC/x7FabE/384Ml33H5LHec9cah1U2qKSA9r/TOijYa8olrh0XC5KSc
-         6PSg==
-X-Gm-Message-State: AB4q+uFSjiOA+j2uK6agcCXg+0vF2OPDUyjk3oVlSg3cWPh9mdAuZVnB
-	LFb10hoMK3ixvVsbm5CoPryYlayv9pxx8b1C/dQMuhtgzM0Rc13swf5S
-X-Gm-Gg: AZFdTZclfHP86g8UT9JeY8RqSsIbi20VD24mpgqW9GYu0jRB1cXxOv+5rLX1W/sRd0G
-	c4Z6F2rLm2TJJEy9/kZAf5NlrxVCdgncpSz45cPFdJBSGZZaRxUcK1y7WL89MpyP5tMUuC9VrP4
-	hc85NApNlUmTAmAN4bzXUy+BE/isqcwrCn02dKnHAuv03oqLEDnjhYsUgMivLaIVTbht+4dIBiM
-	zMmNwwNo4IqC8m12SPBkzHoDEAjYWnaX0aruFo2vUIz0eaoYI1H0EcKOfVRrWFbKGsSFiECi3Di
-	GbKD7+SWEfZgnM3w4VKsIcQ7ZQWyaj7/ZVqBbCCRxuIAR9PvuDLuwzlqCePbn37rHzedrCsdO3q
-	vTkaGyQDrgIb49jWpq/H2xv2RWwsX5FfzQyXFpkaDTZ2O/xSTOTTaIM6mxum7hKsNBSnY3WaBNl
-	IjDilp/N2Gmvut43mNv27DA6vn/r/hPkZsSshVtUKWAwaNc/ssIDn3stcMRerHkO5CXx4hZVU7O
-	UIpWaHdaaENSGH8ZYr8u343TPZTSrmA6QYCVf08CGIg1DYFXvx68yziTcHpkkdK4Zscdk62TbTe
-	1CM10iwC37XexJadB4CDDbD2FTGtjkOTwBkWGIQez6cit1MZUPsewONoWb529057S1K3d924mVS
-	+qvpzGUk+K9rBf4XYNA4yuNhUTfiZzuscG8+8nIn26XLbvtv/eFFo4ZtrT0S3Nx04LLUjVuQT+z
-	0GDot3UIHI8noVHS5NDbuz4GvgV3SkxTQj4q2lFYUqCFwGoZQ0f6PA2kwnxKOqmNcUemqFBuoT2
-	4T2GoVdtkORcj4I4us2a9gNngrCUmXo42jPI2SsB5BD69zATOVLGL9I3qHZa0mzh+B/9sO+IJUs
-	VAaxxwtL2a6Y+QaU
-X-Received: by 2002:a05:693c:a8cb:10b0:38d:2baa:fd58 with SMTP id 5a478bee46e88-38d2baaff7emr6377786eec.26.1798321607638;
-        Sat, 26 Dec 2026 13:46:47 -0800 (PST)
+        bh=GeXnP+sHVLerk5haQR05DOJetwfabpOQOyALI5IwJZg=;
+        b=coO7ITpUqzYYJmzuatiX62pPm6pl19RTsYC/WCjc9kg1rBEtIsC0njME3vI6AUIwwP
+         6mk3w39rvy/jNyIJG8jwaGa1gn6DTQUrLfehLJsqC/V16iQEsjSqiGKKXhfYNHgECanv
+         1sOAqj/10pdEv6qpfeYn0YohISFIZW3XiC86Oi0DexNRceBrJcrt0vHZ1STjVHC4E8Pd
+         lFoXbHd/6eqIPUMFK013W+djYx6vnN4yi81Ac3gmLHnPBRkKZ60+4lG8MC9NGCSX1Ulg
+         b+q719SJqHbjKIeIdVb/d+YMRDkzJqtyp54HOn7EY7s7PXpuY14lTTbHSINnoBTKICaM
+         7L8w==
+X-Gm-Message-State: AB4q+uFIWy9pSY0rcq9PsKSkdN8IkEdnP5By7jh9/j+0l0LngtM1CT0h
+	oa/V55INnMkL9hhwtb1k4cyj/IobJRMP3plvzeN9nWUeNNbD1uLxt7E/
+X-Gm-Gg: AZFdTZd22l1cJy2yjXDQwFhnPRk+lcl/LyQPTOWSyzNvRpZdSeoPIvYe7Vl1UyrVVZx
+	2mMjskGQS5t6J66h3Lwhpjg4mav8qVkAeiaKgyIkM/4LcR736TV/ZT7J6D6at7pjTNAdteNR8NC
+	sAQW9wEtRxTT+hjdtvjnvLJJfwRfyZftuegAHhoKS0luI7AKFvfUWbBbAL12w+IfgO+fMLbyKFa
+	GhrB3980KbQTqXJmam2as21eVr3FoAoxUCAal3Sy8B/UQ77rlQYRN7/Luz0Me7SJNeX32/PotMn
+	scImbJKs24mArb+tqrYkKNaOnS4DlWkxWuk0MORGhTE1uJUEQ0Y5hCz9uxzn1Xm10r5Ws1OR9IG
+	pBxmMJX0XeGN7RqbKBAx3ImynUzYY8gyQvJLuLsAzHpKV6AvGovcTXk7oruyhDR3xSfVV+KDDmf
+	aAAVOGVQ+5XdKiEPB9U6d+Qxcc+t4Xer/9YIeLsvgVq33+gy43qgyVWjD7f0w/epHZoqYQv+5u3
+	91iHVz01L52qGXfcG5208O+1DFNv0q5wnxUC1s7pmzwq9Z9ZZJsU5AhwogRnNTXEaC9bBxaR6NJ
+	Qjip85Ix7WPDzMyDQtN16hPL3YvI9/21dmUDrUBm6HLXF6UiKOOoaD6oPKJqXgAL1ifQSwHI3pM
+	HamYEw087AjbsK1mKFvSF0dVkAEVBu7j3iXmJmzXZhARfVO6quwhB/A3ipRi0QtWxbZcbT1CQB4
+	+2BS8IG/lgLrZpHqlm+Owml5YO1edZJ3x+u8dEDKtAlvINPD4QjEJ23NZozDKJRGueWg5tWSfoH
+	QDE6UvWniyoXxsKPKKyHWGH+l+imVIKF1+XGhBPL+/FARlBW21oJSRHhYucACEq8ZCZHlwzqdrl
+	LYdojaQ7qvwzQA5o
+X-Received: by 2002:a05:7022:b1a2:20b0:1b7:5df6:a606 with SMTP id a92af1059eb24-1c9b80913b4mr14439498c88.13.1798321877560;
+        Sat, 26 Dec 2026 13:51:17 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm9736907eec.19.2026.12.26.13.46.46
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm80093144c88.11.2026.12.26.13.51.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 13:46:46 -0800 (PST)
+        Sat, 26 Dec 2026 13:51:17 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
-To: Leon Anavi <leon.anavi@konsulko.com>
+To: Jason Schonberg <schonm@gmail.com>
 Cc: openembedded-devel@lists.openembedded.org
-Subject: Re: [meta-networking][PATCH 3/3] wireshark: Upgrade 4.6.10 -> 5.0.1
-Date: Sat, 26 Dec 2026 13:46:45 -0800
-Message-ID: <20261226214645.2298894-1-raj.khem@gmail.com>
+Subject: Re: [meta-xfce][PATCH] xfce4-session: upgrade 4.21.2 -> 4.21.3
+Date: Sat, 26 Dec 2026 13:51:15 -0800
+Message-ID: <20261226215115.2369430-1-raj.khem@gmail.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261222203822.1885633-3-leon.anavi@konsulko.com>
-References: <20261222203822.1885633-3-leon.anavi@konsulko.com>
+In-Reply-To: <20261226193943.222179-1-schonm@gmail.com>
+References: <20261226193943.222179-1-schonm@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 26 Dec 2026 21:46:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135081
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 26 Dec 2026 21:51:26 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135082
 Content-Type: text/plain; charset="utf-8"
 
-Hi Leon,
+Hi Jason,
 
-Thanks for the patch. Master has 4.6.11 now, which fixes the same
-17 vulnerabilities (wnpa-sec-2026-150 to 166) and stays on the 4.6
-series:
+Thanks for the patch. This release drops Wayland support for
+compositors other than xfwl4. 'startxfce4 --wayland', the
+wayland-sessions desktop file and the labwc config files are gone, and
+we do not have a recipe for xfwl4.
 
-https://git.openembedded.org/meta-openembedded/commit/?id=36f493a2ac
+Could you send a v2 which mentions this in the commit message, and
+removes the wayland-sessions and labwc entries from FILES, since these
+files are no longer installed?
 
-I would like to hold off on the move to 5.0 for now since it is a new
-major release, so I have marked this one as rejected in patchwork. It
-was shown as accepted for a while, that was a mistake on my side, sorry
-for the confusion.
+Did you try to start an X11 session with it?
 
 Thanks,
 -Khem
