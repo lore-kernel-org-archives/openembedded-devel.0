@@ -1,65 +1,65 @@
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.39001.1798270079202833204
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.39002.1798270080055436281
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 25 Dec 2026 23:27:59 -0800
+ Fri, 25 Dec 2026 23:28:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=wolQ4bqp;
- spf=pass (domain: gmail.com, ip: 74.125.82.174, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38af265f23cso8305520eec.1
-        for <openembedded-devel@lists.openembedded.org>; Fri, 25 Dec 2026 23:27:59 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=wohbItAd;
+ spf=pass (domain: gmail.com, ip: 74.125.82.170, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386bd881d39so5541855eec.1
+        for <openembedded-devel@lists.openembedded.org>; Fri, 25 Dec 2026 23:28:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798270078; x=1798874878; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798270079; x=1798874879; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=P0Hh+z5LgWtnMjD0NhoOeQ5j9X9PRYysp3UYzO+J6Zk=;
-        b=wolQ4bqpD0GLxNraK6F4W/Kwtu+NPwdILmli9hnp0W4w0rMChxRkliBAsAvLeqgQfm
-         6aMN3xRQdfSnXq9ZCP8c67lB8s/db2pGw9UVkgR8bf+kxB5Nm4mdyG8D9EbEE8PQn4vV
-         TsQujQDIESag9JlkgbOfELHgBUYryNjiIOvgh7A+lrhwl7u9r6M7KlP2PnDaBYTHxDen
-         kH3MvJOOQW0EzOmWzpr/iEdeErna+w5P+DBwTSj2r/3o0+2uwQGHc4lT8X7TJB8XWuN8
-         zjIyfkDcPTggjYWwhMS2I9vQXNRPgpFanlf+b0slaAxQpS5Ex7enAa9TuWDxPm+S2J4t
-         zdfw==
+        bh=6iy0EmQa2G274QgMpKXvkv1TSlSGfrPxm5ReYUvfUwA=;
+        b=wohbItAdxeNDfLb3B6hMmNTu7wawytWW1Mh9BUWqbVQ2lLN0ha2JrvSVS75g9hyq81
+         +hG/ncxi8s/boZ66IC8WiSJyp5q5X7La1vVq7g5ar99b2Zma7S0SmSR0mdf15Qq0ONFK
+         CqVT5m7JBOy1QD2RDmSWr/LJZ7SztfdkBU8ri79GAQOLCKGJdsSvOhoeOUr6wmDD5tn+
+         Mh8dbYLZfBPfrhtI886KXNNGGApTerzhTuBkm3q02ti3POjWw+KIykrwTonFqjuYtwSN
+         j7nkuy5vlk54diox3cq+Gvtj8AM6ZKqP7yVT1rXRJ3r6tB83p93THb+oNdnXSbFNR3wg
+         gYnA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798270078; x=1798874878;
+        d=1e100.net; s=20260707; t=1798270079; x=1798874879;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=P0Hh+z5LgWtnMjD0NhoOeQ5j9X9PRYysp3UYzO+J6Zk=;
-        b=XyPCDsdFZ1d39us8mAPYe06g3geOGiDgY9Nw6V2a+zXEWG9/Vn1PNAt2lxn6NI20An
-         fdiQiKH3Ck7Nn+ZGc24vviOhv/U7OSSTm85Z35e8NhkRtnPpjEMD8xp9fzdsP4EQski4
-         P4KtZdSiBtyCKUpwbi1Bgqk2cgtYQsKerkjB2nLIQ/e3Smbv7yVdVRNC1G5/isLOicli
-         /PZ7e+vHlFXcBA717oRhgnQ58NJBnnHKxHOGZfzvt5gBG6pCTUmt0/POovYhAsQDy6AG
-         ho9Uz+gPQtC2ntyRklK2IKM9X9WdW6TybUzdfwht7aAigT4E+3W06pzXqK7DG2PaDkRv
-         ldYg==
-X-Gm-Message-State: AB4q+uH80Lv8rVsaui7ahUQXQLcmcnF4TK+vfXQUE1Vw2xWgho1QqUNt
-	a6i9z9EV7Mcvy3sog69Vj3KR7hIPmkFvmxl4oAcqdAQwATwaWWVL6sVT8EEnV2LVvbM=
-X-Gm-Gg: AZFdTZdM1ki1loMloHzKKsUYltxueUTxOOBLMeTWyzLiIOuJ3zgXKQiir+QsD8D7lcA
-	TXoguOcI0MBT6TwrF4tO6X7TUYS8AH6C1MZYW5W8gUfufbBl6vJ1zx9zCqcE1G7EdPztbbh+oyb
-	gjUV3N/M6++Qp73DLUQR1w2cpOY2QcisC1k3y8FKDh9dWg6HcJ33BQ4bopco6KQ8+eN5eKo5X32
-	Qz50G46hA6mEEorRa8r1ueCZxcfh1qSKl1J03mKjVpMmh3McvcMD6nernP0lwZ+vCasEYTMw1NE
-	q1zTPsQGvyhPWo7Gf042WCBL9gtnjAPPfLn6FyCn8MscZgKPsAoeT44SOOQYiInS8Ul+fFmFsYF
-	q09Vl3Nr1GkfZ5e28SpNV4+2k7mZajtpgVMwKgfiFT5a+zN6BnQ57m5JkepuFEeC2C4O3FjHPPM
-	ZtH2PhGXELZGEXX7Vc4uMBy2qTypMS3oL0eDkRKzY5dCEu2egKemRmqS7Cni9lMfniizAg1AORK
-	0TbAbB11ZEMu/lTHckCtiH0Kpj7gzG8Yya9kV2IGBGvtpCjcidq0Mzm0xLrIbA6p0+LemOKRznm
-	hLNkY0wx/TQTQ6dtZVT3l7pHukEp19S2g05uw2iKhiq6uFqs08vQuze9OojmLOE2QuHnOw+APar
-	wLDjulF+jzJy6SwWTyvWsol+nusNrdhsrW03kMc9x1xrC1XgqHvhfvC6EOc1yDmeFI5C0k5/sR0
-	2o1su4O8rNmiAkJEf6QfLpqAg3tRgV0G+wo7dmnzpCroV/6hFd7503jrQMyHLFdaa9/Mo9QLmXk
-	w/RoPbKG1qUhVDUnA/aRX9FtyadBzeao0Yfr7h6J61E+0frulEHOCd57u70zfiAIqII6y9n5hUq
-	TpqGM1Qj6e/LBp617bo2tQqI6A==
-X-Received: by 2002:a05:7300:80d6:b0:387:474a:c46c with SMTP id 5a478bee46e88-38b1834725fmr19798337eec.12.1798270078429;
-        Fri, 25 Dec 2026 23:27:58 -0800 (PST)
+        bh=6iy0EmQa2G274QgMpKXvkv1TSlSGfrPxm5ReYUvfUwA=;
+        b=eZGJGHrwzwPfzIRajrSuFSkgXUS7xBmhjTu3m8dI7a6ckn+jhppWkXMVWgpUuJYPHg
+         aBVm3Jr3boMp0T4UBo841iFcfL8ZgXZasgA6gorM3E0d8qKqv26MZp1m049DnCACno2O
+         ZXGrl0xDyXzduaKRRoK4A3aLlqEL1N7kjNS0QbmiNdQXPBViU7xQDtOqwcbQkVI31ycm
+         Rj2T5r+GuU4VN2r7KCQIcLR6xfI9MRWUCNusp8rfgfcpOLG7d4QVV45Gwc3CvLpshIsU
+         mU/wkNrorXqZrGO3IeiOoKfqJK1Cft0aTB7MeMCoBAJGbt4jJPusZ2xC77iywU7r4pAb
+         noMA==
+X-Gm-Message-State: AB4q+uGTz2hgNd0pd0GeU5HPeLuDskG3iZRFNyJ15PHApEEblzV009XM
+	HhQ/0tLH1N5ezcez9chfSH+BJqW41ohEg6MTw4as1YVEq3/8V4RwOeT07U9g1yFgcm4=
+X-Gm-Gg: AZFdTZdXaDKJvWxKoJMeR2c83Ih7oTXC8JoT8UAjSlik/2TZgvJRZ18K8J0JpCn0OnP
+	RgNhPizU6G9MwIDgvmNzYHAUECGIluxunzvYmKpZPSrkM0Du7WVZEC2hOpn531s7Mz/ewMW0mLu
+	61MWT4Z+pD7QHLAoypk4kNIwLvxtofJQCCtPpogV6ev37h2L7cslwkZoqVLm2KwC4pVF0n+ej29
+	GRGX+T5pqa/d8GC7RkoNNE+VdlIans0IxHsnAGjWNkv7lrQ3KaWjV5smJU03+oKO524I8je62g5
+	B0o6zyMQcJyDhHN549Pu04Dx9VF4enQjbFeWRh/BIMjbxGjS+COjuwj+YK11He8Gw0vy6+AleQ2
+	+/P4EVuv5QAl6BG356E4Oy7X1tjqPEcXEfwERMFmvnBN72jr7ORMg2x7QRy/BfSVB8l+qFqu08x
+	OKc09pPH0pyjPTsIsBmj2YJEgehIefH0Hi8tmBkpl2oPWx8OlQ3/1XUzZtqJEI9ZNW2n0lTgBF0
+	zuYgij4zKV+gA3oWHKWrCn7G6onr7XUpyPth0P9X/9kNqBLbblO9rgVFuUaxCrrJ4W/skWQzZtg
+	WRe7c29A/revTe+w73arl7mGPRy+sNaPe5tfwK7vAAvdMS87RbaR3a9qSzx81nvwKxxu/zDh/F3
+	8uj1375fdL4dWnlT0iiOvVXXh0yGOJfe7/ClyJMnXu8bhIxvwqsDBlzhLt2J+NUftmZ5JImxUdK
+	z4DUNO91PzeLfu102M7iZFbevavdant6N28UjvjlF3367g1A+9XPOuaQ/AOOm3oUnmhiwKNnCWj
+	b0M/3b+7JNYms0ImLGtH1doD4TT9EL3wNnGUAYOYPuP0k7kXSIzVjGnF4YaB+ZAmmfOPYgPtUQZ
+	CvExGec08ltZS4r5kdjKg5meiA==
+X-Received: by 2002:a05:7301:1e48:b0:389:9cff:a14 with SMTP id 5a478bee46e88-38b145b4d1bmr21646859eec.0.1798270079367;
+        Fri, 25 Dec 2026 23:27:59 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm22058866eec.27.2026.12.25.23.27.57
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm22058866eec.27.2026.12.25.23.27.58
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 23:27:57 -0800 (PST)
+        Fri, 25 Dec 2026 23:27:58 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 1/2] libgpiod: Fix edge-event ptests failing under load
-Date: Fri, 25 Dec 2026 23:27:54 -0800
-Message-ID: <20261226072755.648024-2-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 2/2] simpleiot: Upgrade 0.37.0 -> 0.38.0
+Date: Fri, 25 Dec 2026 23:27:55 -0800
+Message-ID: <20261226072755.648024-3-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261226072755.648024-1-khem.raj@oss.qualcomm.com>
 References: <20261226072755.648024-1-khem.raj@oss.qualcomm.com>
@@ -67,254 +67,48 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 26 Dec 2026 07:28:09 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135055
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135056
 Content-Type: text/plain; charset="utf-8"
 
-glib/edge-event/read_both_events fails now and then on busy builders with
-"timeout while waiting for edge events". The test pulls the line up and
-1 ms later down again. The kernel derives the event type from the line
-level in the interrupt thread, so when that thread runs late the rising
-edge is reported as a falling one. Pull the line down only after the
-rising edge event was read, in the C and C++ tests too.
+Incompatible changes:
+- history is kept by age, one year by default: after the upgrade older
+  history is deleted. Set SIOT_STORE_MAX_AGE (or --storeMaxAge) to
+  "unlimited" or a longer age before the first start to keep it. Current
+  values are always kept
+- --storeMaxMsgsPerSubject and SIOT_STORE_MAX_MSGS_PER_SUBJECT are
+  removed, and siot does not start when the old flag is given
+
+Other changes:
+- current values are kept in their own streams, so a start no longer
+  reads the whole history; the first start copies them once
+- a store short of disk space shortens its history in small steps
+- "siot store trim" removes old history while siot is stopped
+- only one siot can use a data directory at a time
+- a large store no longer stops siot at start-up
+
+go.mod and go.sum are unchanged, so the generated go-mods and licenses
+includes stay valid.
 
 AI-Generated: Uses Claude Code
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...-wait-for-the-rising-event-before-th.patch | 215 ++++++++++++++++++
- .../libgpiod/libgpiod_2.3.2.bb                |   1 +
- 2 files changed, 216 insertions(+)
- create mode 100644 meta-oe/recipes-support/libgpiod/libgpiod-2.x/0005-tests-edge-event-wait-for-the-rising-event-before-th.patch
+ .../simpleiot/{simpleiot_0.37.0.bb => simpleiot_0.38.0.bb}      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-extended/simpleiot/{simpleiot_0.37.0.bb => simpleiot_0.38.0.bb} (98%)
 
-diff --git a/meta-oe/recipes-support/libgpiod/libgpiod-2.x/0005-tests-edge-event-wait-for-the-rising-event-before-th.patch b/meta-oe/recipes-support/libgpiod/libgpiod-2.x/0005-tests-edge-event-wait-for-the-rising-event-before-th.patch
-new file mode 100644
-index 0000000000..d27755edce
---- /dev/null
-+++ b/meta-oe/recipes-support/libgpiod/libgpiod-2.x/0005-tests-edge-event-wait-for-the-rising-event-before-th.patch
-@@ -0,0 +1,215 @@
-+From ae8e6fb752201bc8e138de2f53158e74d22089cb Mon Sep 17 00:00:00 2001
-+From: Khem Raj <khem.raj@oss.qualcomm.com>
-+Date: Fri, 25 Dec 2026 13:43:56 -0800
-+Subject: [PATCH] tests: edge-event: wait for the rising event before the
-+ falling edge
-+
-+The tests reading both edges of a line pull it up and, 1 ms later (30 ms
-+in the C++ tests), down again, whether or not the first event was read.
-+On a loaded QEMU guest the GLib test failed now and then:
-+
-+  timeout while waiting for edge events
-+
-+With both edges enabled the kernel takes the timestamp in the hard
-+interrupt handler, but derives the event type from the line level it reads
-+in the interrupt thread (edge_irq_thread()). If the thread only runs once
-+the line is low again, the rising edge is reported as a falling one. The
-+GLib test then never sees a rising edge event and the C and C++ tests find
-+a falling edge event first.
-+
-+Pull the line down only after the rising edge event was read. Keep using a
-+thread in the C tests as they check that waiting for and reading an event
-+blocks until it arrives.
-+
-+Upstream-Status: Pending
-+
-+AI-Generated: Uses Claude Code
-+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-+---
-+ bindings/cxx/tests/tests-edge-event.cpp | 12 +++++--
-+ bindings/glib/tests/tests-edge-event.c  | 34 ++++++++-----------
-+ tests/tests-edge-event.c                | 43 ++++++++++++++++++++++---
-+ 3 files changed, 61 insertions(+), 28 deletions(-)
-+
-+diff --git a/bindings/cxx/tests/tests-edge-event.cpp b/bindings/cxx/tests/tests-edge-event.cpp
-+index db387be..961da63 100644
-+--- a/bindings/cxx/tests/tests-edge-event.cpp
-++++ b/bindings/cxx/tests/tests-edge-event.cpp
-+@@ -111,7 +111,13 @@ TEST_CASE("waiting for and reading edge events works", "[edge-event]")
-+ 
-+ 		::std::uint64_t ts_rising, ts_falling;
-+ 
-+-		::std::thread thread(trigger_falling_and_rising_edge, ::std::ref(sim), 2);
-++		/*
-++		 * With both edges enabled the kernel derives the event type
-++		 * from the line level read in the interrupt thread. Only pull
-++		 * the line down once the rising edge event was read or it may
-++		 * be reported as a falling edge.
-++		 */
-++		sim.set_pull(2, pull::PULL_UP);
-+ 
-+ 		REQUIRE(request.wait_edge_events(::std::chrono::seconds(1)));
-+ 		REQUIRE(request.read_edge_events(buffer, 1) == 1);
-+@@ -121,6 +127,8 @@ TEST_CASE("waiting for and reading edge events works", "[edge-event]")
-+ 		REQUIRE(event.line_offset() == 2);
-+ 		ts_rising = event.timestamp_ns();
-+ 
-++		sim.set_pull(2, pull::PULL_DOWN);
-++
-+ 		REQUIRE(request.wait_edge_events(::std::chrono::seconds(1)));
-+ 		REQUIRE(request.read_edge_events(buffer, 1) == 1);
-+ 		REQUIRE(buffer.num_events() == 1);
-+@@ -131,8 +139,6 @@ TEST_CASE("waiting for and reading edge events works", "[edge-event]")
-+ 
-+ 		REQUIRE_FALSE(request.wait_edge_events(::std::chrono::milliseconds(100)));
-+ 
-+-		thread.join();
-+-
-+ 		REQUIRE(ts_falling > ts_rising);
-+ 	}
-+ 
-+diff --git a/bindings/glib/tests/tests-edge-event.c b/bindings/glib/tests/tests-edge-event.c
-+index 27b976d..92a0d3d 100644
-+--- a/bindings/glib/tests/tests-edge-event.c
-++++ b/bindings/glib/tests/tests-edge-event.c
-+@@ -10,21 +10,6 @@
-+ 
-+ #define GPIOD_TEST_GROUP "glib/edge-event"
-+ 
-+-static gpointer falling_and_rising_edge_events(gpointer data)
-+-{
-+-	GPIOSimChip *sim = data;
-+-
-+-	g_usleep(1000);
-+-
-+-	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_UP);
-+-
-+-	g_usleep(1000);
-+-
-+-	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_DOWN);
-+-
-+-	return NULL;
-+-}
-+-
-+ typedef struct {
-+ 	gboolean rising;
-+ 	gboolean falling;
-+@@ -76,7 +61,6 @@ GPIOD_TEST_CASE(read_both_events)
-+ 	g_autoptr(GpiodglibLineConfig) config = NULL;
-+ 	g_autoptr(GpiodglibLineRequest) request = NULL;
-+ 	g_autoptr(GArray) offsets = NULL;
-+-	g_autoptr(GThread) thread = NULL;
-+ 	EdgeEventCallbackData cb_data = { };
-+ 	guint timeout_id;
-+ 
-+@@ -97,15 +81,23 @@ GPIOD_TEST_CASE(read_both_events)
-+ 			 G_CALLBACK(on_edge_event), &cb_data);
-+ 	timeout_id = g_timeout_add_seconds(5, on_timeout, &cb_data);
-+ 
-+-	thread = g_thread_new("rising-falling-edge-events",
-+-			      falling_and_rising_edge_events, sim);
-+-	g_thread_ref(thread);
-++	/*
-++	 * With both edges enabled the kernel derives the event type from the
-++	 * line level read in the interrupt thread. Only pull the line down once
-++	 * the rising edge event was read or it may be reported as a falling
-++	 * edge.
-++	 */
-++	g_gpiosim_chip_set_pull(sim, offset, G_GPIOSIM_PULL_UP);
-+ 
-+-	while (!cb_data.failed && (!cb_data.falling || !cb_data.rising))
-++	while (!cb_data.failed && !cb_data.rising)
-++		g_main_context_iteration(NULL, TRUE);
-++
-++	g_gpiosim_chip_set_pull(sim, offset, G_GPIOSIM_PULL_DOWN);
-++
-++	while (!cb_data.failed && !cb_data.falling)
-+ 		g_main_context_iteration(NULL, TRUE);
-+ 
-+ 	g_source_remove(timeout_id);
-+-	g_thread_join(thread);
-+ 
-+ 	g_assert_cmpuint(cb_data.falling_ts, >, cb_data.rising_ts);
-+ 	g_assert_cmpuint(cb_data.falling_offset, ==, offset);
-+diff --git a/tests/tests-edge-event.c b/tests/tests-edge-event.c
-+index f1221e2..965444c 100644
-+--- a/tests/tests-edge-event.c
-++++ b/tests/tests-edge-event.c
-+@@ -97,6 +97,33 @@ static gpointer falling_and_rising_edge_events(gpointer data)
-+ 	return NULL;
-+ }
-+ 
-++static gpointer rising_edge_event(gpointer data)
-++{
-++	GPIOSimChip *sim = data;
-++
-++	g_usleep(1000);
-++
-++	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_UP);
-++
-++	return NULL;
-++}
-++
-++static gpointer falling_edge_event(gpointer data)
-++{
-++	GPIOSimChip *sim = data;
-++
-++	g_usleep(1000);
-++
-++	g_gpiosim_chip_set_pull(sim, 2, G_GPIOSIM_PULL_DOWN);
-++
-++	return NULL;
-++}
-++
-++/*
-++ * With both edges enabled the kernel derives the event type from the line
-++ * level read in the interrupt thread. Only pull the line down once the rising
-++ * edge event was read or it may be reported as a falling edge.
-++ */
-+ GPIOD_TEST_CASE(read_both_events)
-+ {
-+ 	static const guint offset = 2;
-+@@ -125,8 +152,7 @@ GPIOD_TEST_CASE(read_both_events)
-+ 
-+ 	request = gpiod_test_chip_request_lines_or_fail(chip, NULL, line_cfg);
-+ 
-+-	thread = g_thread_new("request-release",
-+-			      falling_and_rising_edge_events, sim);
-++	thread = g_thread_new("rising-edge", rising_edge_event, sim);
-+ 	g_thread_ref(thread);
-+ 
-+ 	/* First event. */
-+@@ -151,6 +177,11 @@ GPIOD_TEST_CASE(read_both_events)
-+ 
-+ 	/* Second event. */
-+ 
-++	g_thread_join(thread);
-++	g_thread_unref(thread);
-++	thread = g_thread_new("falling-edge", falling_edge_event, sim);
-++	g_thread_ref(thread);
-++
-+ 	ret = gpiod_line_request_wait_edge_events(request, 1000000000);
-+ 	g_assert_cmpint(ret, >, 0);
-+ 	gpiod_test_join_thread_and_return_if_failed(thread);
-+@@ -394,8 +425,7 @@ GPIOD_TEST_CASE(read_both_events_blocking)
-+ 
-+ 	request = gpiod_test_chip_request_lines_or_fail(chip, NULL, line_cfg);
-+ 
-+-	thread = g_thread_new("request-release",
-+-			      falling_and_rising_edge_events, sim);
-++	thread = g_thread_new("rising-edge", rising_edge_event, sim);
-+ 	g_thread_ref(thread);
-+ 
-+ 	/* First event. */
-+@@ -415,6 +445,11 @@ GPIOD_TEST_CASE(read_both_events_blocking)
-+ 
-+ 	/* Second event. */
-+ 
-++	g_thread_join(thread);
-++	g_thread_unref(thread);
-++	thread = g_thread_new("falling-edge", falling_edge_event, sim);
-++	g_thread_ref(thread);
-++
-+ 	ret = gpiod_line_request_read_edge_events(request, buffer, 1);
-+ 	g_assert_cmpint(ret, ==, 1);
-+ 	gpiod_test_join_thread_and_return_if_failed(thread);
-diff --git a/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb b/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
-index 1e5398fe58..5783363d6f 100644
---- a/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
-+++ b/meta-oe/recipes-support/libgpiod/libgpiod_2.3.2.bb
-@@ -29,6 +29,7 @@ SRC_URI += " \
-     file://0002-tests-edge-event-fix-races-when-reading-more-events-.patch \
-     file://0003-tests-edge-event-don-t-depend-on-event-order-in-the-.patch \
-     file://0004-tests-edge-event-wait-for-all-events-in-the-index-ou.patch \
-+    file://0005-tests-edge-event-wait-for-the-rising-event-before-th.patch \
- "
+diff --git a/meta-oe/recipes-extended/simpleiot/simpleiot_0.37.0.bb b/meta-oe/recipes-extended/simpleiot/simpleiot_0.38.0.bb
+similarity index 98%
+rename from meta-oe/recipes-extended/simpleiot/simpleiot_0.37.0.bb
+rename to meta-oe/recipes-extended/simpleiot/simpleiot_0.38.0.bb
+index 8cd7a24f51..9537945c5e 100644
+--- a/meta-oe/recipes-extended/simpleiot/simpleiot_0.37.0.bb
++++ b/meta-oe/recipes-extended/simpleiot/simpleiot_0.38.0.bb
+@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://src/${GO_IMPORT}/LICENSE;md5=3b83ef96387f14655fc854dd
  
- SRC_URI[sha256sum] = "dc48fb87cd72019745acb201599caf559556b5d913844df0ed011067d19e9a6b"
+ SRC_URI = "git://${GO_IMPORT};protocol=https;branch=master;tag=v${PV};destsuffix=${GO_SRCURI_DESTSUFFIX}"
+ 
+-SRCREV = "e4f80e9dccff7aaee85a03b80fead7f9a3685139"
++SRCREV = "f6aadc99e20b1285d88263972458c485c0ca9c47"
+ # v1.0.912 is a stray 2020 tag, not a release
+ UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>(?!1\.0\.912$)\d+(\.\d+)+)$"
+ 
