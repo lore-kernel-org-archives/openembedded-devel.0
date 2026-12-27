@@ -1,166 +1,133 @@
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.11762.1798370631834660495
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (DB3PR0202CU003.outbound.protection.outlook.com [52.101.84.65])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.14824.1798386656383003078
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 27 Dec 2026 03:23:51 -0800
+ Sun, 27 Dec 2026 07:50:56 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=aL6fQ/HN;
- dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=grUW1LzO;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.168.131, mailfrom: dmitry.baryshkov@oss.qualcomm.com)
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BRAQRL3783424
-	for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 11:23:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=o30Z6TI1BYRHeF0iDrlQMvzv6gQDq/VeCxV
-	y0GOX73M=; b=aL6fQ/HNpvZwpLo1DYxh8vo3Zcu46vdKnrS94HtSYeZz/rgVyx5
-	x6wYHRqo5WLFvT27UiBLRNnGzp5hnwY4I3da0euW+xer33WIBK0a7J4RzjWRVPay
-	rC7AmpSw4NJkNSCfrlZCvF58/xb5ajTlAKxl0ffol6XTA+jKkabp/kC0yJ8fYFjE
-	iZN53c+5N2iIId5beOPM5TMfkd4ru7mOC0muXFTRF0cj92GFMEszXyjaEc8A/ri7
-	PkKLmTzN3VbduQfEOWanq8BzGgJHQC5AYXSdIBUAYQ6ak9F5EBSDWtLPghL/Y/Oe
-	RpvRgGmE+LzKWOp0KG4/Y9qnp++v2qFbvhQ==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jt39fafw4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 11:23:50 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-9531089004bso921692985a.0
-        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 03:23:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798370630; x=1798975430; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o30Z6TI1BYRHeF0iDrlQMvzv6gQDq/VeCxVy0GOX73M=;
-        b=grUW1LzOvcAyR7uOMRP1uSJ+s7ucNILfM4MUTQZCYZpbTZZDUgLmsll/+DPZLx9yZY
-         Kw57NcKmEwSLXJxUYkry54VErvu/j/jZv5uHCbQj/ffMIYp/mNt47c8Yr7Dmg3e08GMq
-         QiTwehb2oWVyRYnhRkfpzYGwi8Pn4fSLdP2f8f+v7ObWP5Jl0s8OC3UcVBnkR5f+9dND
-         FyMIqsJ0N/I3scOshV+G/lUt+LIoxSNJXMmZy9tOX5AUsUC4xhouZIZLYZuHwAE+7cwo
-         2O/R4lELE4ZD2r0qoDzHAcUuPusuz0FmJTsUZB8gqQ8DrtnNoA4jXHXui8U3E4AFvBL4
-         v2/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798370630; x=1798975430;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=o30Z6TI1BYRHeF0iDrlQMvzv6gQDq/VeCxVy0GOX73M=;
-        b=wzyVkJAxZDC6PovHJW6MNnDZezbBS3C/B2u2CwDJ7ty8mfVnbmdKskKwymHDh3bVrE
-         Qm6J8EVzyDWjlqEWWRZKVRDT0Hm/IjL1sawyfRSXJpbKx5kP1zLLXxdH/2/SMVtRrgQE
-         hUtO8EEsH23qI1ogeERf/aRcRxacIgTaK+kQzHb25dfU+PusYOh7pUNpr5F3ma+0tiLw
-         9nJlCtcgQN7tpDj84RHSFeI0tQe78H8G/T7Z7vJTp1W+kVberMEXu1aQbtUCBVnnEjUy
-         Oypg72M57JyePrN/w243qFaYpw3unXC84Ds2aFP1mR5v1/ti5rdviyf+SD1Bz8rDH26l
-         g0rQ==
-X-Gm-Message-State: AB4q+uHIzqKz+ArGuli+xleso/0WYhVQb10DPdu/oj+WakuhlJetKHIO
-	8HRwiJy0fLiTfgDepprQ2PpMH8zEMaImUeKdUCsum55fu2HyxzZ/OwfOCKSevEUKhLq8BDcPaBX
-	2PYRzwRLJjFwO/u6fPh4Ma+VPj18T5d4b4HJx5q+oseexIaVOwP1tCYElUE26xxERN0BfnWElDE
-	5zWhEDD8FoK2gEmTPTYbE=
-X-Gm-Gg: AZFdTZdQpx5dunCiOrZ+SVNC5bUSS5WqgRvYo3Zn9MBeet1+FG70PP6BaA7DjW6orwq
-	Wr+6/3nwrj9t9GExBt/3acW33hFKGJCB6ymWWCIVjf5eiCbNjXMVms9H66SpAe1E93COFzFcic2
-	yt10GVQWoUcAlaH6nxYRfOX7nQ5oarM7tycFVs14IAZUf55jE/5xgctLUDjb4LUwnIzQyfm0mAN
-	HZY5e0sQnB6zZu4b/Fm5gDTJx5wAotlLz1vfpMymBH7EaeF/SzM+eUrV6ZAhAqyzRIDIc/ran3R
-	BhfZWnG2ZM2g0kDVyoPYQ4YxQy70un/z+B/tJrQeQSmQWPdBjB9t7eqExxeiNXvT7TkcJPa/FS3
-	XC261b9iQWyzGsxiFLN6iOAbO+QndvyQdhiuDYBUzePSSoOxc1IIok6eTCXjyjg10q2AMdUuMxr
-	EqQaOKGoglpATpxsVTpgyTbnrpqTyn39MC6jxy1YteA6cDqczRgBQuR+YOOyCU8FWS2KxCSNOd
-X-Received: by 2002:a05:620a:2a05:b0:949:f8bf:b6e9 with SMTP id af79cd13be357-955a225818emr3042806685a.25.1798370629831;
-        Sun, 27 Dec 2026 03:23:49 -0800 (PST)
-X-Received: by 2002:a05:620a:2a05:b0:949:f8bf:b6e9 with SMTP id af79cd13be357-955a225818emr3042804885a.25.1798370629266;
-        Sun, 27 Dec 2026 03:23:49 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5bf512517sm2859210e87.80.2026.12.27.03.23.45
-        for <openembedded-devel@lists.openembedded.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 03:23:46 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH] iio-sensor-proxy: add recipe
-Date: Sun, 27 Dec 2026 13:23:44 +0200
-Message-ID: <20261227112345.3846844-1-dmitry.baryshkov@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
+ dkim=pass header.i=@axis.com header.s=selector1 header.b=jznVhgAI;
+ spf=pass (domain: axis.com, ip: 52.101.84.65, mailfrom: peter.kjellerstedt@axis.com)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=sLLxlwqO7lq6CdbLEGiSkzRKBFXRD55dD3DwTq++mYp0/DHqJircFoWXLqCNxLqy9LYzUmF8w4yHXTOYRb+MR7KalYUnbMeg72GguyRoYiGrvAy+SATyVVryg2pWwlX6lyBR8HJWK/S22/jVmGEcU+T4NOnBZHcK51PQaSKzV7/xA8SPXWJ4Nkj40g0wiUYbAUI4HP+Gb7fgs6qYaYHvKcqoqLzNcigYLkfRiF2Wr6zTHebG4JHD2IFnhIyS1DnhLpi70O9iJGBMvDMCcA7ADgST/CIqNyK6wMxzHTbkXc0pafKaX0nRoohFTWdJeOWAaxhahFksvf5Ciil9bPBEbQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ph1sJfizXHptdm6VmPaLRxTIIn6mqKQ1ob1QUYi0Sd8=;
+ b=YQC93JeARHJ56xCP5PrdVglpRQZu9Zt8PGP3GvlgMI5HnEbJoulgCTddtX0SnMw6ZNo1ARRl8gjiRNoSQ9pDNRGWZftnEKXQxXweMIK+PBefzu/wsSRvFuFnDWfpsgmdh/6O3Kkk2OsJbEYrul8jRrgO/W4eSBvUJ5zX8iPu5zy3Tq8Xo3A62ZiBa/Oi/2aEHBpxEIfobDdjQbSj+//ESA4bFqn5xKlqwyCGyXjCjBFBx8DTSFpzmEoq7WlwlkNd0dtDpB2v3iM6DQP6O2CXBcdIga8sFJDixwQp37HkAyOfz9jAMaocAz+K8kbrf19utbVvp6hYjV1uM2Vn8zdwvw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 195.60.68.100) smtp.rcpttodomain=lists.openembedded.org
+ smtp.mailfrom=axis.com; dmarc=pass (p=none sp=none pct=100) action=none
+ header.from=axis.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ph1sJfizXHptdm6VmPaLRxTIIn6mqKQ1ob1QUYi0Sd8=;
+ b=jznVhgAI+fP55R7MuwNxvBCBd1UK8eJHSZ3vKQqwq7KAMZvW/UTrD5zx3uCF62kHQ+ZZHjmV+a+AYQ4vVs74sF2dPn2yGzszEFdlcIDeOjpFaIznVM+X6tl4pE6BNlBLAJScSV3TJlUk8IUa+VYDnHBKRp4nSf9HXF6jfIAOgQM=
+Received: from VIVP296CA0134.AUTP296.PROD.OUTLOOK.COM (2603:10a6:800:359::14)
+ by DBAPR02MB6295.eurprd02.prod.outlook.com (2603:10a6:10:195::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Sun, 27 Dec
+ 2026 15:50:52 +0000
+Received: from MI3PEPF00008499.eurprd03.prod.outlook.com
+ (2603:10a6:800:359:cafe::51) by VIVP296CA0134.outlook.office365.com
+ (2603:10a6:800:359::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Sun,
+ 27 Dec 2026 15:50:52 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=axis.com;
+Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
+ 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
+ client-ip=195.60.68.100; helo=mail.axis.com; pr=C
+Received: from mail.axis.com (195.60.68.100) by
+ MI3PEPF00008499.mail.protection.outlook.com (10.167.240.184) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.12 via Frontend Transport; Sun, 27 Dec 2026 15:50:51 +0000
+Received: from SE-MAILARCH01W.axis.com (10.20.40.15) by se-mail10w.axis.com
+ (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.1748.39; Sun, 27 Dec
+ 2026 16:50:51 +0100
+Received: from se-mail10w.axis.com (10.20.40.10) by SE-MAILARCH01W.axis.com
+ (10.20.40.15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.61; Sun, 27 Dec
+ 2026 16:50:51 +0100
+Received: from se-intmail02x.se.axis.com (10.4.3.243) by se-mail10w.axis.com
+ (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
+ Transport; Sun, 27 Dec 2026 16:50:51 +0100
+Received: from pc56063-2339.se.axis.com (pc56063-2339.se.axis.com [10.92.3.2])
+	by se-intmail02x.se.axis.com (Postfix) with ESMTP id 6A0C9DE9
+	for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 16:50:51 +0100 (CET)
+Received: by pc56063-2339.se.axis.com (Postfix, from userid 14323)
+	id 63B1E12B302; Sun, 27 Dec 2026 16:50:51 +0100 (CET)
+From: Peter Kjellerstedt <pkj@axis.com>
+To: <openembedded-devel@lists.openembedded.org>
+Subject: [PATCH 1/1] AGENTS.md: Make the AI-Generated example follow the documentation
+Date: Sun, 27 Dec 2026 16:50:43 +0100
+Message-ID: <20261227155044.3380647-1-pkj@axis.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: Lgu6UQywWhPOCv0ENvJEdpyYeRpe88c1
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI3MDA0NSBTYWx0ZWRfX+14mTQiDQQde
- 72a/GAlfSDxupSZBFxkpGAqU4pfEDeqNVHWs6i8Ys/BAlkFcC9BggstdR4ZIrqq8sIDL/8JEU0W
- Z9l51cP+dnwOXXcvdsG88/VcCtNGf7xDiH6FyhocV7HROIHE8qlkc8SxiIWa8cKDgj/s4Fyv1To
- m2KsKelUqjQC/6gUMNIF8WQDlsAkGQrN/nIVdYP7SH/m9H0ShOR0kmyipmP7cBs8tKV3/0mLIjJ
- jsX9duux/tKQGlpbsahNELNLmddFYbh2w8vPXpUqcVPjVzfecgh/pcaY9q8/4KvRoYROsBnt+IL
- TM8dT1AL81fbubf2Ppdp/502gOdZ3XKT132wgRYH6JzPzHzXtYRDSbsF6T2suwhVzK8bpr4H6KX
- ZLGit9tt9sT6ZPQaZV9ANSTVe04o2PQdKZirEzpgahK9gaelrBO/PK+q1TmIy98dK+8dEg+xxBO
- 6sJdb7CNrH22c63lvEw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI3MDA0NSBTYWx0ZWRfXwTdYz9kMejLc
- mkt+teGP7qR6tfvpo6OfAa9JJfdxQugnaOjwwU51QhB6hZarkEi6FE5a07M9FgaYaPgcp7EQmzC
- zOgq527dwjtO+syS1rfw0nFvWmPRN6s=
-X-Proofpoint-ORIG-GUID: Lgu6UQywWhPOCv0ENvJEdpyYeRpe88c1
-X-Authority-Analysis: v=2.4 cv=G/OJgNk5 c=1 sm=1 tr=0 ts=6b30f547 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=eoimf2acIAo5FJnRuUoq:22 a=e5mUnYsNAAAA:8 a=EUspDBNiAAAA:8
- a=TPzwWkJThXUG14lAvhAA:9 a=NFOGd7dJGGMPyQGDc5-O:22 a=Vxmtnl_E_bksehYqCbjh:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-27_03,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 impostorscore=0 spamscore=0 adultscore=0 clxscore=1011
- lowpriorityscore=0 suspectscore=0 phishscore=0 bulkscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612270045
+Return-Path: peter.kjellerstedt@axis.com
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PEPF00008499:EE_|DBAPR02MB6295:EE_
+X-MS-Office365-Filtering-Correlation-Id: f86c4c4a-61e2-4aa8-6adf-08df64312f56
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|1800799024|261223233116899003|23010399003|82310400026|376014|18002099003|10067099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003|261009223027099003|261102123227099003|261026140227099003|261028144727099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: 5JV2/BYJUlX6ipCm5aldfVyRwHmyYGzT+gURuDT7LlnCV7IF063CA1ax2l+cvp1uSh6Mgu1j6OpBk7qyFAmAVO0qbkQRAhtPMuPMPyKeqUUnAWNja7tYEkgK0Zk8uq9SgaQaP5qeStcpZol82efLJSDKB8d+c8HjRjwV//sxNIBY+1UVCH3lsSJWcwE/65luL6khFsohU8HfqK8qBDuRpknGMKiP++sTy4BXKuMr8zfKR57Zg4Seg4nPTOwvjsYzaHL1p9w6EwuPI8hrnmN9tjz9MhVm8ag+g+SfpiIByRijuwTBpZ+trYWWSqnfkj+DukosOsRQqtmr2unIFnon5eM0y+z1Cx4sCYzAuMFwqVXCoE/YZeM6i3YhQliAwJTCxAv75yZ6gncBQGPJwCbNMOCo2rSxDUnl+/jtQllkmrY5xUims9Mi/S7B+3XqD8Qnr0Pe7OaCfgsixWJqATKjlRry3L37DqzRDLjxZugqxgmV+/HnArEm5kR1vz9//z7iTKcBj8HaYSmf1hupxUiHCgxk20/RpZozXAHSxVVk8T9cHgwdcQvUhF+bPVlzCbGZBGi+qzsHzvDi+CUEcbV2LRLAES/qZHZvFCm1NPR/cypZU0G2UlNlDGTvVA0sPg15TvnuXiCXEB+E73uAFxQOWg==
+X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(261223233116899003)(23010399003)(82310400026)(376014)(18002099003)(10067099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261028144727099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: 1nQKVYftnGZziXIaIBW3hCwo0F9sM71Y5j381alqAkIXgyYWC5b5oZFtlFn1NrCxp3nO3NfTamtQQ1a2XoEdt15d2zjqX7ZhVEsUFJrYXiXpbHxBRNdwq4oB8ptVH/PcTLCb49QQ3ZWVRIemwvlgrO5LEfkq12vDB0KHD1tiN1Z0hyIRiT66eCeGSktHFasrBKY9PxN54e6mwTEYVlUwuEbK3OtjHyxxHbts5RMFfsrJxx2dIJEbEoxpx61eM9nZ6gnuWvvYJidRamPAoORNL143tUWfVz8DbRvqpOeE+rPf1jk61YL4RYW4vW0Qs2lG5E1EFqIWoF/5eZLxMe+aY4biXc0f1OQLlDgb1Hzr37Lad3TuRB7mn6GVwQX4SsInjCB/2nuKaDh/D7DIZGm8d51Afw3g6Ahf0yhgo8huOLdB8QMvvdfKmHwFg1wmNxE8
+X-OriginatorOrg: axis.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Dec 2026 15:50:51.9657
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: f86c4c4a-61e2-4aa8-6adf-08df64312f56
+X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
+X-MS-Exchange-CrossTenant-AuthSource: MI3PEPF00008499.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBAPR02MB6295
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 11:23:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135083
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 15:50:57 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135084
 Content-Type: text/plain; charset="utf-8"
 
-GNOME's mutter, gnome-settings-daemon and gnome-control-center and
-geoclue already talk to net.hadess.SensorProxy for automatic screen
-rotation, automatic backlight brightness and the compass heading, but
-nothing provides the service. Add iio-sensor-proxy, which exports the
-accelerometer, light, compass and proximity sensors over D-Bus.
+The documentation for the AI-Generated tag [1] specifies that is shall
+"identifying the AI tool or framework and the specific AI model used".
+Update the example to match the documentation so that AI agents include
+the expected information.
 
-The ssc PACKAGECONFIG adds the sensors behind the Qualcomm DSPs through
-libssc, which is provided by meta-qcom, so it is off by default.
+[1] https://docs.yoctoproject.org/dev/contributor-guide/ai-assisted-contribution-policy.html#in-patches-and-commits
 
-AI-Generated: Uses Claude Code
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Signed-off-by: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
 ---
- .../iio-sensor-proxy/iio-sensor-proxy_3.9.bb  | 33 +++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 meta-oe/recipes-support/iio-sensor-proxy/iio-sensor-proxy_3.9.bb
+ AGENTS.md | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/meta-oe/recipes-support/iio-sensor-proxy/iio-sensor-proxy_3.9.bb b/meta-oe/recipes-support/iio-sensor-proxy/iio-sensor-proxy_3.9.bb
-new file mode 100644
-index 000000000000..2bc880302246
---- /dev/null
-+++ b/meta-oe/recipes-support/iio-sensor-proxy/iio-sensor-proxy_3.9.bb
-@@ -0,0 +1,33 @@
-+SUMMARY = "IIO sensors to D-Bus proxy"
-+DESCRIPTION = "iio-sensor-proxy exports accelerometers, ambient light sensors, \
-+compasses and proximity sensors over D-Bus. Desktop components use it for \
-+automatic screen rotation, automatic backlight brightness and compass heading."
-+HOMEPAGE = "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy"
-+BUGTRACKER = "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy/-/issues"
-+SECTION = "base"
-+LICENSE = "GPL-3.0-only"
-+LIC_FILES_CHKSUM = "file://COPYING;md5=d32239bcb673463ab874e80d47fae504"
-+
-+DEPENDS = "glib-2.0 glib-2.0-native libgudev polkit"
-+
-+SRC_URI = "git://gitlab.freedesktop.org/hadess/iio-sensor-proxy.git;protocol=https;branch=master;tag=${PV}"
-+SRCREV = "0085ddf8ecb173a1c5fcf2344aa40e561125354f"
-+
-+inherit meson pkgconfig features_check
-+
-+REQUIRED_DISTRO_FEATURES = "systemd polkit"
-+
-+PACKAGECONFIG ??= ""
-+PACKAGECONFIG[ssc] = "-Dssc-support=enabled,-Dssc-support=disabled,libssc"
-+
-+EXTRA_OEMESON = " \
-+    -Dudevrulesdir=${nonarch_base_libdir}/udev/rules.d \
-+    -Dsystemdsystemunitdir=${systemd_system_unitdir} \
-+"
-+
-+FILES:${PN} += " \
-+    ${datadir}/dbus-1/system.d \
-+    ${datadir}/polkit-1/actions \
-+    ${nonarch_base_libdir}/udev/rules.d \
-+    ${systemd_system_unitdir} \
-+"
--- 
-2.47.3
-
+diff --git a/AGENTS.md b/AGENTS.md
+index 860dea93ff..1a84d554b4 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -4,7 +4,7 @@
+ 
+ ## Making changes
+ 
+-- No web PR workflow. The project use **patches on mailing lists**
++- No web PR workflow. The project uses **patches on mailing lists**
+   (openembedded-devel@lists.openembedded.org) tracked via patchwork
+   (https://patchwork.yoctoproject.org/project/oe/list/). Don't assume GitHub PR
+   conventions apply.
+@@ -46,12 +46,12 @@ ### AI-generated code
+ 
+ - **Mandatory**: any AI-generated code/commit must add an `AI-Generated:` tag
+   line in the commit message, placed _before_ `Signed-off-by` (if present),
+-  naming the tool used, e.g.:
++  naming the AI tool or framework and the specific AI model used, e.g.:
+ 
+     ```
+     python3-posix-ipc: fix feature probing instead of forcing -lrt
+ 
+-    AI-Generated: Uses Claude Code
++    AI-Generated: Copilot, GPT-5.5
+     Signed-off-by: Contributor Name <contributor@example.com>
+     ```
+ 
