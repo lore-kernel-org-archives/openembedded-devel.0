@@ -1,133 +1,112 @@
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (DB3PR0202CU003.outbound.protection.outlook.com [52.101.84.65])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.14824.1798386656383003078
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.16623.1798394589867200251
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 27 Dec 2026 07:50:56 -0800
+ Sun, 27 Dec 2026 10:03:10 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@axis.com header.s=selector1 header.b=jznVhgAI;
- spf=pass (domain: axis.com, ip: 52.101.84.65, mailfrom: peter.kjellerstedt@axis.com)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sLLxlwqO7lq6CdbLEGiSkzRKBFXRD55dD3DwTq++mYp0/DHqJircFoWXLqCNxLqy9LYzUmF8w4yHXTOYRb+MR7KalYUnbMeg72GguyRoYiGrvAy+SATyVVryg2pWwlX6lyBR8HJWK/S22/jVmGEcU+T4NOnBZHcK51PQaSKzV7/xA8SPXWJ4Nkj40g0wiUYbAUI4HP+Gb7fgs6qYaYHvKcqoqLzNcigYLkfRiF2Wr6zTHebG4JHD2IFnhIyS1DnhLpi70O9iJGBMvDMCcA7ADgST/CIqNyK6wMxzHTbkXc0pafKaX0nRoohFTWdJeOWAaxhahFksvf5Ciil9bPBEbQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ph1sJfizXHptdm6VmPaLRxTIIn6mqKQ1ob1QUYi0Sd8=;
- b=YQC93JeARHJ56xCP5PrdVglpRQZu9Zt8PGP3GvlgMI5HnEbJoulgCTddtX0SnMw6ZNo1ARRl8gjiRNoSQ9pDNRGWZftnEKXQxXweMIK+PBefzu/wsSRvFuFnDWfpsgmdh/6O3Kkk2OsJbEYrul8jRrgO/W4eSBvUJ5zX8iPu5zy3Tq8Xo3A62ZiBa/Oi/2aEHBpxEIfobDdjQbSj+//ESA4bFqn5xKlqwyCGyXjCjBFBx8DTSFpzmEoq7WlwlkNd0dtDpB2v3iM6DQP6O2CXBcdIga8sFJDixwQp37HkAyOfz9jAMaocAz+K8kbrf19utbVvp6hYjV1uM2Vn8zdwvw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 195.60.68.100) smtp.rcpttodomain=lists.openembedded.org
- smtp.mailfrom=axis.com; dmarc=pass (p=none sp=none pct=100) action=none
- header.from=axis.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axis.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ph1sJfizXHptdm6VmPaLRxTIIn6mqKQ1ob1QUYi0Sd8=;
- b=jznVhgAI+fP55R7MuwNxvBCBd1UK8eJHSZ3vKQqwq7KAMZvW/UTrD5zx3uCF62kHQ+ZZHjmV+a+AYQ4vVs74sF2dPn2yGzszEFdlcIDeOjpFaIznVM+X6tl4pE6BNlBLAJScSV3TJlUk8IUa+VYDnHBKRp4nSf9HXF6jfIAOgQM=
-Received: from VIVP296CA0134.AUTP296.PROD.OUTLOOK.COM (2603:10a6:800:359::14)
- by DBAPR02MB6295.eurprd02.prod.outlook.com (2603:10a6:10:195::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Sun, 27 Dec
- 2026 15:50:52 +0000
-Received: from MI3PEPF00008499.eurprd03.prod.outlook.com
- (2603:10a6:800:359:cafe::51) by VIVP296CA0134.outlook.office365.com
- (2603:10a6:800:359::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.14 via Frontend Transport; Sun,
- 27 Dec 2026 15:50:52 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 195.60.68.100) smtp.mailfrom=axis.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=axis.com;
-Received-SPF: Pass (protection.outlook.com: domain of axis.com designates
- 195.60.68.100 as permitted sender) receiver=protection.outlook.com;
- client-ip=195.60.68.100; helo=mail.axis.com; pr=C
-Received: from mail.axis.com (195.60.68.100) by
- MI3PEPF00008499.mail.protection.outlook.com (10.167.240.184) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.12 via Frontend Transport; Sun, 27 Dec 2026 15:50:51 +0000
-Received: from SE-MAILARCH01W.axis.com (10.20.40.15) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.1748.39; Sun, 27 Dec
- 2026 16:50:51 +0100
-Received: from se-mail10w.axis.com (10.20.40.10) by SE-MAILARCH01W.axis.com
- (10.20.40.15) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.61; Sun, 27 Dec
- 2026 16:50:51 +0100
-Received: from se-intmail02x.se.axis.com (10.4.3.243) by se-mail10w.axis.com
- (10.20.40.10) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Sun, 27 Dec 2026 16:50:51 +0100
-Received: from pc56063-2339.se.axis.com (pc56063-2339.se.axis.com [10.92.3.2])
-	by se-intmail02x.se.axis.com (Postfix) with ESMTP id 6A0C9DE9
-	for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 16:50:51 +0100 (CET)
-Received: by pc56063-2339.se.axis.com (Postfix, from userid 14323)
-	id 63B1E12B302; Sun, 27 Dec 2026 16:50:51 +0100 (CET)
-From: Peter Kjellerstedt <pkj@axis.com>
-To: <openembedded-devel@lists.openembedded.org>
-Subject: [PATCH 1/1] AGENTS.md: Make the AI-Generated example follow the documentation
-Date: Sun, 27 Dec 2026 16:50:43 +0100
-Message-ID: <20261227155044.3380647-1-pkj@axis.com>
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=EazL+rU5;
+ spf=pass (domain: gmail.com, ip: 74.125.224.46, mailfrom: schonm@gmail.com)
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-68215b119ddso3416823d50.1
+        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 10:03:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798394589; x=1798999389; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K81GZRS2nufUok3fV/dh0za4VOwH0m+gddfRoRXkO5Q=;
+        b=EazL+rU5zyyBdzvZBCYjG2abvRAGphkt/7GAopBkl9v46y9NqQO6KcbxJ1q4ds2s53
+         Z0sFLdYVthQAJ6PlW3AXEI8hx7efp/loFgCnLyZE/crKpNwdnnf4o9vSpjfHTrIj7/Bc
+         dZxyP1KBv/Nm00zaC6jHYYYJ5QW4M5Yx7GEjG3b2EmW1bMDDIPNPsuXcuJqRLIFKWfxj
+         65PrcU6fchkhRdh3Ae6NDd1kFkb414JZ8dz1jM7PrEDBCNZ/26rcWW7dlh46B2bHSSYZ
+         cxDNbBO0xlurOsg+piXX6Ek4DiD0wzIC5bSKy4JJftjv1HuSzZ4Cygwz2nCpTXELLrSL
+         U8Og==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798394589; x=1798999389;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K81GZRS2nufUok3fV/dh0za4VOwH0m+gddfRoRXkO5Q=;
+        b=ne82m8VZqcnPwz+Sso2YZEc5V+RQOVMkuD8X1qVTo6ptDFHaqyeMaq+atLeNYJ0Mad
+         rT4D8lEmYJJzOYpTkeUKcip09ytO0hSgKrFmgSv7WdJfAPcOTXIyHB9TNplTmukUQBVH
+         VEuKXYZwseMEeBgw7Zyh056v8Pfb/NRA/j+IqhvAPSo9wvs/YB464TMAdDJf8lI4Yi1X
+         WLMF8O8vpTfCVGJPzbL2v3Ga232wHHaUmO9Cb31laGgD4HXvDgp/DBwfETWZMClfpoAA
+         t9yl6izCNf+XlAK1SsF6d2aNprzThcONU8dTGKv5JlgU+RxBa8SV/P1kg2hVDOKoh0uM
+         +jzg==
+X-Gm-Message-State: AB4q+uGOvbyruwd2WI82nFRB2/kUQqt3Bgm6LetVK3+LcOXjdZ1JFNX8
+	zJgZiZAzOFT/sNDNujAFrNnLZrXW/LpaVHIQdeYQ2L6nlUFLaRgGMko7s0UHFdPd
+X-Gm-Gg: AZFdTZdwBOKsPCqA/hMgayuwMIUzaLOr2/1q+mFDkEBVmCcHuGee/ec6QsEdQg9pEqi
+	DsHEpdId9Hn1JTPq/uwjRBR38KiEawA/ndOF+/2zZxDkLcENQNodcc01eqbqYnvO31PItuyXESu
+	Hr3uWOULU3jiaj0dEs3MLeUvrnM6P5lPMXa1FnO+EQxCugiMe0dhPbDg/ogqAcPI2j8j3rCxAcz
+	mK+7h+iVvdF8nX6a5TjMY/51Loid5hmaQFW8bSJmdEZ/hQCENGOuuz7cIOfYG5rkEFnCI1+FjXJ
+	7FGY8Nvn4NdLjH/V1pnemE+3XKcyxP/ApjKPf2jOQ9E/EyyJ2BKf0sc3NsCtsQUeytUHo1s8Jvy
+	c9UpMJY56XEY/EY6roYBSG8XGC08cVhGDhf8xF5frFUlkSjt1K0IFJS83dTtiPiwtV0PKHhCRk/
+	x7pW7FoXCEhA59CVmMBFcL0Orjlu6eQctxfyrLH9eEn3AgeTdTAv3N1OFvX70WrJL56o/tJAaln
+	NseFej5KejtzzYmEtSuJH4/mAn8oWGBHK2PfLYrWy8JNYUb1kdWwwnUoVHU+nMrZxVPSdQanrnq
+	ETXzbqc8WgSZw+SZp04+SPHK0QSonr1xYhNJYE+P7wcubKsLVeK9pKz0j+114otoKdv41Uo+Bn+
+	DmCXBXWeRAujxqYXtW6mDpJcuZ20w668k9GYArnfY2HpWq6lXbFcbAncjvZY9L/Ej6Vq22I4=
+X-Received: by 2002:a05:690e:1209:b0:680:b486:e980 with SMTP id 956f58d0204a3-6820eb52172mr5253265d50.74.1798394588861;
+        Sun, 27 Dec 2026 10:03:08 -0800 (PST)
+Return-Path: <schonm@gmail.com>
+Received: from localhost.localdomain ([67.7.74.75])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94e62f0sm11233766d50.20.2026.12.27.10.03.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 10:03:08 -0800 (PST)
+From: Jason Schonberg <schonm@gmail.com>
+To: openembedded-devel@lists.openembedded.org
+Cc: Jason Schonberg <schonm@gmail.com>
+Subject: [meta-xfce][PATCH v2] xfce4-session: upgrade 4.21.2 -> 4.21.3
+Date: Sun, 27 Dec 2026 13:02:56 -0500
+Message-ID: <20261227180256.32255-1-schonm@gmail.com>
 X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Return-Path: peter.kjellerstedt@axis.com
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PEPF00008499:EE_|DBAPR02MB6295:EE_
-X-MS-Office365-Filtering-Correlation-Id: f86c4c4a-61e2-4aa8-6adf-08df64312f56
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|1800799024|261223233116899003|23010399003|82310400026|376014|18002099003|10067099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003|261009223027099003|261102123227099003|261026140227099003|261028144727099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: 5JV2/BYJUlX6ipCm5aldfVyRwHmyYGzT+gURuDT7LlnCV7IF063CA1ax2l+cvp1uSh6Mgu1j6OpBk7qyFAmAVO0qbkQRAhtPMuPMPyKeqUUnAWNja7tYEkgK0Zk8uq9SgaQaP5qeStcpZol82efLJSDKB8d+c8HjRjwV//sxNIBY+1UVCH3lsSJWcwE/65luL6khFsohU8HfqK8qBDuRpknGMKiP++sTy4BXKuMr8zfKR57Zg4Seg4nPTOwvjsYzaHL1p9w6EwuPI8hrnmN9tjz9MhVm8ag+g+SfpiIByRijuwTBpZ+trYWWSqnfkj+DukosOsRQqtmr2unIFnon5eM0y+z1Cx4sCYzAuMFwqVXCoE/YZeM6i3YhQliAwJTCxAv75yZ6gncBQGPJwCbNMOCo2rSxDUnl+/jtQllkmrY5xUims9Mi/S7B+3XqD8Qnr0Pe7OaCfgsixWJqATKjlRry3L37DqzRDLjxZugqxgmV+/HnArEm5kR1vz9//z7iTKcBj8HaYSmf1hupxUiHCgxk20/RpZozXAHSxVVk8T9cHgwdcQvUhF+bPVlzCbGZBGi+qzsHzvDi+CUEcbV2LRLAES/qZHZvFCm1NPR/cypZU0G2UlNlDGTvVA0sPg15TvnuXiCXEB+E73uAFxQOWg==
-X-Forefront-Antispam-Report: CIP:195.60.68.100;CTRY:SE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.axis.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(261223233116899003)(23010399003)(82310400026)(376014)(18002099003)(10067099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003)(261009223027099003)(261102123227099003)(261026140227099003)(261028144727099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 1nQKVYftnGZziXIaIBW3hCwo0F9sM71Y5j381alqAkIXgyYWC5b5oZFtlFn1NrCxp3nO3NfTamtQQ1a2XoEdt15d2zjqX7ZhVEsUFJrYXiXpbHxBRNdwq4oB8ptVH/PcTLCb49QQ3ZWVRIemwvlgrO5LEfkq12vDB0KHD1tiN1Z0hyIRiT66eCeGSktHFasrBKY9PxN54e6mwTEYVlUwuEbK3OtjHyxxHbts5RMFfsrJxx2dIJEbEoxpx61eM9nZ6gnuWvvYJidRamPAoORNL143tUWfVz8DbRvqpOeE+rPf1jk61YL4RYW4vW0Qs2lG5E1EFqIWoF/5eZLxMe+aY4biXc0f1OQLlDgb1Hzr37Lad3TuRB7mn6GVwQX4SsInjCB/2nuKaDh/D7DIZGm8d51Afw3g6Ahf0yhgo8huOLdB8QMvvdfKmHwFg1wmNxE8
-X-OriginatorOrg: axis.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Dec 2026 15:50:51.9657
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f86c4c4a-61e2-4aa8-6adf-08df64312f56
-X-MS-Exchange-CrossTenant-Id: 78703d3c-b907-432f-b066-88f7af9ca3af
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=78703d3c-b907-432f-b066-88f7af9ca3af;Ip=[195.60.68.100];Helo=[mail.axis.com]
-X-MS-Exchange-CrossTenant-AuthSource: MI3PEPF00008499.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBAPR02MB6295
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 15:50:57 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135084
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 18:03:18 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135085
 Content-Type: text/plain; charset="utf-8"
 
-The documentation for the AI-Generated tag [1] specifies that is shall
-"identifying the AI tool or framework and the specific AI model used".
-Update the example to match the documentation so that AI agents include
-the expected information.
+This release drops Wayland support for compositors other than xfwl4.
+'startxfce4 --wayland', the wayland-sessions desktop file and the labwc config files are gone,
+and we do not have a recipe for xfwl4.
 
-[1] https://docs.yoctoproject.org/dev/contributor-guide/ai-assisted-contribution-policy.html#in-patches-and-commits
+Changelog: https://github.com/xfce-mirror/xfce4-session/releases/tag/xfce4-session-4.21.3
 
-Signed-off-by: Peter Kjellerstedt <peter.kjellerstedt@axis.com>
+Signed-off-by: Jason Schonberg <schonm@gmail.com>
 ---
- AGENTS.md | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../{xfce4-session_4.21.2.bb => xfce4-session_4.21.3.bb}    | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
+ rename meta-xfce/recipes-xfce/xfce4-session/{xfce4-session_4.21.2.bb => xfce4-session_4.21.3.bb} (84%)
 
-diff --git a/AGENTS.md b/AGENTS.md
-index 860dea93ff..1a84d554b4 100644
---- a/AGENTS.md
-+++ b/AGENTS.md
-@@ -4,7 +4,7 @@
+diff --git a/meta-xfce/recipes-xfce/xfce4-session/xfce4-session_4.21.2.bb b/meta-xfce/recipes-xfce/xfce4-session/xfce4-session_4.21.3.bb
+similarity index 84%
+rename from meta-xfce/recipes-xfce/xfce4-session/xfce4-session_4.21.2.bb
+rename to meta-xfce/recipes-xfce/xfce4-session/xfce4-session_4.21.3.bb
+index 6052d8a283..6c0f57e970 100644
+--- a/meta-xfce/recipes-xfce/xfce4-session/xfce4-session_4.21.2.bb
++++ b/meta-xfce/recipes-xfce/xfce4-session/xfce4-session_4.21.3.bb
+@@ -14,7 +14,7 @@ inherit xfce update-alternatives features_check gobject-introspection
+ SRC_URI += "file://0001-meson.build-hard-code-path-to-iceauth.patch \
+             file://0001-meson.build-Make-gdk-pixbuf-csource-available.patch \
+ "
+-SRC_URI[sha256sum] = "1809216cb1c658cba50c56b70bcdc1bd073bd357980a4dc335d442eb559bf18a"
++SRC_URI[sha256sum] = "8ef048da84c44692f7d36fb13f3205c0419f1e6f8d752e0f0b92485b76771f4d"
  
- ## Making changes
+ REQUIRED_DISTRO_FEATURES = "x11"
  
--- No web PR workflow. The project use **patches on mailing lists**
-+- No web PR workflow. The project uses **patches on mailing lists**
-   (openembedded-devel@lists.openembedded.org) tracked via patchwork
-   (https://patchwork.yoctoproject.org/project/oe/list/). Don't assume GitHub PR
-   conventions apply.
-@@ -46,12 +46,12 @@ ### AI-generated code
+@@ -28,15 +28,11 @@ ALTERNATIVE_PRIORITY_${PN} = "150"
+ FILES:${PN} += " \
+     ${libdir}/xfce4/*/*/*.so \
+     ${libdir}/xfce4/session/*-*-* \
+-    ${datadir}/wayland-sessions \
+     ${datadir}/xsessions \
+     ${datadir}/themes/Default/balou/* \
+     ${datadir}/polkit-1 \
+     ${datadir}/xdg-desktop-portal/xfce-portals.conf \
+     ${datadir}/xfce4 \
+-    ${datadir}/xfce4/labwc \
+-    ${datadir}/xfce4/labwc/labwc-environment \
+-    ${datadir}/xfce4/labwc/labwc-rc.xml \
+ "
  
- - **Mandatory**: any AI-generated code/commit must add an `AI-Generated:` tag
-   line in the commit message, placed _before_ `Signed-off-by` (if present),
--  naming the tool used, e.g.:
-+  naming the AI tool or framework and the specific AI model used, e.g.:
- 
-     ```
-     python3-posix-ipc: fix feature probing instead of forcing -lrt
- 
--    AI-Generated: Uses Claude Code
-+    AI-Generated: Copilot, GPT-5.5
-     Signed-off-by: Contributor Name <contributor@example.com>
-     ```
- 
+ RDEPENDS:${PN} = " \
+-- 
+2.43.0
+
