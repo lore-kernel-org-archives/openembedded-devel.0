@@ -1,141 +1,115 @@
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.25713.1798440291242158924
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.25719.1798440301442064761
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 27 Dec 2026 22:44:51 -0800
+ Sun, 27 Dec 2026 22:45:01 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=SMhyp7fB;
- spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38ab327ff1bso3290516eec.0
-        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 22:44:51 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=LnTfPKrz;
+ spf=pass (domain: gmail.com, ip: 74.125.82.182, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-387486ad5abso9379766eec.0
+        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 22:45:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798440291; x=1799045091; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g7YZQoX2Fa7yNN099qqptmYcJ2epmX4ADs/curc2BHI=;
-        b=SMhyp7fBLXQl0yrnwspsZAxHRfJy25sw13umL3Wa4jOHt1X9JbbOigbjYcmxvHVAMQ
-         KoaAvYfQvoMWWmdh91hHF0OkvtR+aIpvQDtCo1jlZjPpNS6TjU9lMoE7UM7uodXaE/h+
-         4dG/RxmFpC1Ip7E7rwOu1BJjHkmogs0QtPs4NjTxSs1eOPMNsxP5p7SSPvCdFriHnx8O
-         P0dcPezNOY7lGtN9xg59CXV/qLUDM2ZgsOQXRgAFKbf0OpW5eWZlWiMhGv6JYGz/1Cdd
-         xfuBfrOoV4N+LelUtlrjKZy78zGsoYswtTEmBzRQzP2HmShNkSh7l05Dpf4X/xhcFrzF
-         1V5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798440291; x=1799045091;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1798440301; x=1799045101; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=g7YZQoX2Fa7yNN099qqptmYcJ2epmX4ADs/curc2BHI=;
-        b=Mr57bqy7MClBDR1MWCyx1fFlx7S6/Oq6+AEsC2PSFK+mUStaoltVKsOtu49jVi62mN
-         xD/c8VW0kPtUk1gJQmJFlz4/5v9u6ilzhyttnONBfPbRBI7NMQlxGL6z7x1Zg8bJ5qwu
-         75zx6VkYWYnxmmZk+4Pnz0DEkpHSGVGONhz4WyNzg+9E9TTnoEc4gY+vro9Pc8M6D+pc
-         8jVvXoVmcfKohEw+XmQ0VZiiPePIELkLpG9ATia8JvnfdFzUNb9s0ZBIR+/AxzgXa6SN
-         71DmRiX6BuNuU//rxH2JuRcqDhwQtoKazDKltK8kcydEOYWfkUh62bIAVYLwX/mEAW8f
-         aO+w==
-X-Gm-Message-State: AB4q+uEs4u9MTcL/495l62sEzS7NU3375BRbEfe35oYjaNyZ1lhlH9PM
-	D+FrFVSBpeXKQ7kNY95Jqelqahl/A65NlX+Q3z3C5QdG2lDK1SSg3o4/n3wmc2EzxPw=
-X-Gm-Gg: AZFdTZemrttsZaBbFzM8WiXQVFU9F/2QtQSABEODxIGiSdcOZmZFAHojGhWZGDDgIQG
-	0I7ZDK8wqbet+t7SH7t3Rw1XKTDNzo6bGEzTdPRYkcm7bcVDoYkqncqysNywIJvEylPvmmk2v9q
-	pl/hQjKfD5635f/JhB+XCN1gvbXhodvmZ6ag9WapGiW14yrv8NDNyJn4yRvFPzMxFqDLiGU5lvT
-	qs1iGPpw5o/JzVR2DT0Hki6CpRPeCfgRnQPetyXQ4JQb5BQdNo6juOr114GsvwEjNn4m79mU6Gp
-	zS8wf7YCi1sNRdC28f9k41IBaMZKBovigg/OllODTKwXXdACRcEblhvTEAezqO1r9KgJITbE4fK
-	Fs2JWaRVBJS8WLev9cvuF9VHjOhPBgRHgh1/HZkeTV11KXLho85dwEKVssRF+mW5TtWZLHmLnT2
-	oPrKvlYSUMMe8epvKSTjSMLUwvxKH5QpWnjKSDZ0oE4B84HLdsKz7+DZ+hpEeNOoFjruxN0z4ks
-	+d7rOp5Obbi5rRyzAZzO0q1cXMIFEjQi8rwblB6VL9VBew3lrg4sEwPBpS/+hQZUAhbvp9jFO/B
-	I08dnrQuVtV2aiL9/hN0NuQWrEUOMY7KKJy+JNQmW38A/sZr4vaTOp8dtWGTuQEYsjVI+VwGZSL
-	2868TNZa0OXrNsBRahhLJ5LuffBPut8mOxFgoXWZxKoSaIiv6RC5Kf8LKnlGnQH5q9NGjtJ/RjF
-	wjbdpHoFFAiAmgpjWq1HtitjLNJHlHDBynu0TJx8toT/gmWMB4LBkpZFavNipxzPIUSGBSomjXa
-	tfgBqqA/9P21CybIEq7gVHOaWG51StZUEhUWKP42sHlbKgaR/SHd0r5QbUNIbudWXgu+TW75Blm
-	OMnRjZf2/g1F6BAsRae0K+AZjA==
-X-Received: by 2002:a05:7300:4305:b0:38a:a118:b2bb with SMTP id 5a478bee46e88-38b278ad987mr29684298eec.5.1798440290516;
-        Sun, 27 Dec 2026 22:44:50 -0800 (PST)
+        bh=X7WGPSj5CWO1jWZZE76S0ZN/MFKmlTyBbA4x1ZumaxU=;
+        b=LnTfPKrzZ3oult/v1hWtNV29yPNiZEICBM2vp51wqkXvtS7Jbxgsl5+D4VcrJCj3o8
+         /VYvVDmk6wwxgPG/mf/8k/wYJW4NSuye6Rvacsb1CPhom6iF1TOZryPqzJ6YQq8f22Uv
+         yTAICP2sJjEzT74e3i16KjR764SI+ALDMOqITIHkOYULJIoG82TFzL3MBo8kZ+p7RJ9E
+         0IWLT10c7n8nwCabvUm3cSWUZJAD85cv0kh6IODh9ImXfOIioGFKMb/xsinSY0gHqg39
+         RJ40UrHa8Yx4yV7EEk5JFFCjuhuwXCH8ELbiRWsXmkHMjul7JRLv+wypvYD31V+YLSF7
+         MeWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798440301; x=1799045101;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=X7WGPSj5CWO1jWZZE76S0ZN/MFKmlTyBbA4x1ZumaxU=;
+        b=ArR97iBYJwzV2NKTkHeXU1kZ198e5R6E+yuxDraIARSvG95AvNPWdLi8s4agyln0r6
+         ajUN5WvMrDRU662wXoKdPbRgZ8UYvrSB64lZ3GIK5Oib98VTaEC2CI+pa+maOYuHkDfW
+         h721UYT1M2nDP/J3jQwk2hZd+9jVMYJw7u45gQ1KEOj1i+Ib1PfOW4TFvCTZYCDdwrt5
+         MqIuoBkbMdiaGdZg0/MUeUVkKi+tUnNFdpKG8G0Nw542HMSNbjWATIpmD0m+4Q0/9MGZ
+         QJsZ5pnzgONuCsB7mSE1GaopI3fy9evPA/g8F234qijwfLuljkmqLFig9hIvqc7w//Ac
+         QuKA==
+X-Gm-Message-State: AB4q+uGE2k2wXz03bcbKNlyCJlsjOT3XcVw0LdN6RHCghm8ddGycZeZ+
+	XCJ91YRCpgvRq9aLICVrvmXev6vpbHHFmKn4R4QOyf6ugOZ211OSzVVuAerSJQ19opI=
+X-Gm-Gg: AZFdTZftVd/UZi1gM63jI+OIaFGlwNSstMLIjLGg8/1XjGcdsCH/HGqichPgIfyO2yZ
+	5m77sByC7KeDj67SiSsuikxHH0NlQJwW2nWCDP8Ty4JfAk0fz1suT0Cu/z4Icn3mM0zSPmaaCvX
+	S02pVruV+lcQteTpp6R2AOKLC6Hddzp9i7ONF7nXfpmBXZp0HX+WsDrtSeCBFv3z8SymzaN9pTr
+	I79YSJjTo/04Ygf2b++dvXMb+eo3nxHq3Rr7IQckV+PYX4C+qP9nnyiO7orLcm1TGRTBus2/VvK
+	Zo03qaCb6XixTQW3CdmPprGjADUjZdvwZPp3KAEMvqg0/AaWwEr8h3KfesBL9gqkgDLqF10TpDA
+	e2JyLbA8FpkxCFwV0ynpkZ31Z+LMM9MKyrqD/EroQvHwxWTLUOqmOERweg7uv1EorHFlbD5NBPl
+	6oPtSEKJjXVcJpL3SBk2FG5yrDKMz0/xxu7b5ChBR1Fd6rK4RkSry/JmbVYeGmO3WmI3D5djop+
+	kP3ergDv9MFFh2uUX76MN+wISR1wHruO90+tz1NSEiZq8wndjUyKHjqAsjb8KRuO0QYJSco/wNp
+	ft8xEL3jGfFwQ9asfNREoeleYTDAIFwE0yqEA9FnAXL1wGB66BpUY/CkXJqHg5VyvzVCemd9u3N
+	ZDXSfScHFaNIaMOPZCzapJ6JI0eeJjdQwJ+8Q6PjnStwXyqEhv5JfFyjb1fPCMHYmLqDbhwwHBm
+	VnZaolnumRhRqKcvJgOykA6guQMQqV4sANemzlSKJrxz64NhDuWzxMN+e8Xl2bjEe2e7N9mgIDJ
+	d/M6fJk6NRthuhDlOKNFaqZhe8aocau1q33CH9Zv1yzJ4MyINufOG2HIDTqfp/xdiz5msYU8ijR
+	dxzavo4/rIkBqMx6o+UT2SaQefrfxF/nC5KTp/tOUK31/UQ=
+X-Received: by 2002:a05:7301:1983:b0:389:ebb6:7d48 with SMTP id 5a478bee46e88-38b27833b89mr29829786eec.22.1798440300747;
+        Sun, 27 Dec 2026 22:45:00 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm41934468eec.11.2026.12.27.22.44.49
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm41934468eec.11.2026.12.27.22.45.00
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 22:44:50 -0800 (PST)
+        Sun, 27 Dec 2026 22:45:00 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 00/19] meta-oe: ptest fixes and recipe upgrades
-Date: Sun, 27 Dec 2026 22:44:29 -0800
-Message-ID: <20261228064448.1120267-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 11/19] kernel-selftest: print the output of failing tests
+Date: Sun, 27 Dec 2026 22:44:40 -0800
+Message-ID: <20261228064448.1120267-12-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261228064448.1120267-1-khem.raj@oss.qualcomm.com>
+References: <20261228064448.1120267-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 28 Dec 2026 06:45:02 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135091
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135102
 Content-Type: text/plain; charset="utf-8"
 
-Patches 1 to 13 fix ptests that ran nothing, printed no results or were
-disabled, and add them to the ptest lists. Patch 14 removes a do_package
-warning.
+run_kselftest.sh -s writes the output of the tests only to output.log
+inside the VM, so the ptest log shows that a test failed but not why.
+seccomp:seccomp_benchmark fails now and then in CI, and the timings it
+measured are lost each time.
 
-The upgrades are patches 15 to 18:
-- conserver 8.4.3 fixes two problems that a client could cause without
-  logging in. The conserver-convert package and the dmalloc option are
-  gone, upstream removed both.
-- libplist 2.9.1 fixes quadratic run time with crafted input.
+When a test fails, print its part of output.log to the ptest log.
 
-Patch 19 fixes an intermittent failure in the ptest added by patch 1.
+AI-Generated: Claude Code, Opus 5.6
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ .../kernel-selftest/kernel-selftest/run-ptest       | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Built in Yoe CI (glibc and musl world builds, ptest runs).
-The series applies on master c8b2b4cce8.
-
-Khem Raj (19):
-  canopenterm: run the upstream unit tests as ptest
-  canvenient: add a ptest
-  double-conversion: print the ptest results
-  hiredis: give every ptest result its own name
-  ptest-packagelists-meta-oe: add five passing ptests
-  bitwise: print the ptest result and enable it in CI
-  lapack: fix the ptest with busybox sed
-  bit7z: fix the ptest when run as root
-  protobuf: fix the ptest and enable it again
-  xmlsec1: fix the ptest and enable it again
-  kernel-selftest: print the output of failing tests
-  kernel-selftest: skip seccomp_benchmark
-  function2: add a ptest
-  libsdl3: ignore the desktop OpenGL dlopen dependency without x11 and
-    glvnd
-  conserver: Upgrade 8.4.2 -> 8.4.3
-  ctags: Upgrade 6.2.20261220.0 -> 6.2.20261227.0
-  inotify-tools: Upgrade 4.26.312 -> 4.26.318
-  libplist: Upgrade 2.9.0 -> 2.9.1
-  canopenterm: fix a race with time synchronization in the delay ptest
-
- .../include/ptest-packagelists-meta-oe.inc    |  12 ++
- ...-test-Use-head-n-1-instead-of-head-1.patch | 119 ----------------
- ...{conserver_8.4.2.bb => conserver_8.4.3.bb} |   9 +-
- .../canvenient/canvenient_1.02.bb             |  13 ++
- .../canvenient/files/run-ptest                |  11 ++
- .../canvenient/files/test-canvenient.c        | 129 ++++++++++++++++++
- ....20261220.0.bb => ctags_6.2.20261227.0.bb} |   2 +-
- .../recipes-devtools/lapack/lapack/run-ptest  |   2 +-
- .../protobuf/protobuf/run-ptest               |  67 ++++-----
- .../protobuf/protobuf_7.36.2.bb               |  13 +-
- meta-oe/recipes-extended/7zip/bit7z/run-ptest |  14 +-
- .../recipes-extended/bitwise/files/run-ptest  |   3 +-
- .../canopenterm/canopenterm/run-ptest         |  14 ++
- .../canopenterm/canopenterm_2.04.bb           |  33 ++++-
- .../hiredis/hiredis/run-ptest                 |  32 ++---
- .../{libplist_2.9.0.bb => libplist_2.9.1.bb}  |   4 +-
- .../libsdl3/libsdl3_3.4.22.bb                 |   2 +
- .../kernel-selftest/kernel-selftest/run-ptest |  17 +++
- meta-oe/recipes-support/dc/files/run-ptest    |   5 +-
- .../recipes-support/function2/files/run-ptest |  21 +++
- .../function2/function2_4.2.5.bb              |  17 ++-
- ..._4.26.312.bb => inotify-tools_4.26.318.bb} |   2 +-
- .../recipes-support/xmlsec1/xmlsec1/run-ptest |  38 ++++--
- .../recipes-support/xmlsec1/xmlsec1_1.3.13.bb |   6 +-
- 24 files changed, 371 insertions(+), 214 deletions(-)
- delete mode 100644 meta-oe/recipes-connectivity/conserver/conserver/0001-test-Use-head-n-1-instead-of-head-1.patch
- rename meta-oe/recipes-connectivity/conserver/{conserver_8.4.2.bb => conserver_8.4.3.bb} (91%)
- create mode 100755 meta-oe/recipes-devtools/canvenient/files/run-ptest
- create mode 100644 meta-oe/recipes-devtools/canvenient/files/test-canvenient.c
- rename meta-oe/recipes-devtools/ctags/{ctags_6.2.20261220.0.bb => ctags_6.2.20261227.0.bb} (96%)
- create mode 100755 meta-oe/recipes-extended/canopenterm/canopenterm/run-ptest
- rename meta-oe/recipes-extended/libimobiledevice/{libplist_2.9.0.bb => libplist_2.9.1.bb} (96%)
- create mode 100755 meta-oe/recipes-support/function2/files/run-ptest
- rename meta-oe/recipes-support/inotify-tools/{inotify-tools_4.26.312.bb => inotify-tools_4.26.318.bb} (94%)
-
+diff --git a/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest/run-ptest b/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest/run-ptest
+index 3c4b4993c1..99bf3f50a7 100755
+--- a/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest/run-ptest
++++ b/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest/run-ptest
+@@ -107,6 +107,8 @@ fi
+ # Turn the runner's per-test TAP lines ("ok 3 selftests: cgroup: test_core",
+ # "not ok 4 ... # exit=1", "ok 5 ... # SKIP") into PASS:/FAIL:/SKIP: lines
+ # that ptest log parsers understand, keeping the original output too.
++# With -s the output of the tests only goes to output.log, where the Nth
++# "timeout set to" line starts test N: print that part when a test fails.
+ /usr/kernel-selftest/run_kselftest.sh -s $SKIP 2>&1 | awk '
+ { print; fflush() }
+ /^(not )?ok [0-9]+ selftests: / {
+@@ -120,5 +122,16 @@ fi
+     sub(/ *#.*$/, "", name)
+     sub(/: /, ":", name)
+     print res ": " name
++    if (res == "FAIL") {
++        log_file = "/usr/kernel-selftest/output.log"
++        n = 0
++        while ((getline line < log_file) > 0) {
++            if (line ~ /^# timeout set to /)
++                n++
++            if (n == $3)
++                print line
++        }
++        close(log_file)
++    }
+     fflush()
+ }'
