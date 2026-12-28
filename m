@@ -1,65 +1,65 @@
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.25849.1798440309241383290
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.25845.1798440306963899859
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 27 Dec 2026 22:45:09 -0800
+ Sun, 27 Dec 2026 22:45:07 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Lgv1hvTV;
- spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38adaf3b69aso5306734eec.0
-        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 22:45:09 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=BvItblMk;
+ spf=pass (domain: gmail.com, ip: 74.125.82.170, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386bd881d39so7812981eec.1
+        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 22:45:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798440309; x=1799045109; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798440306; x=1799045106; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=ngtvJIqRCngzvZCGpUhGh7bQiKjkjAum6Mzp8R4l+kw=;
-        b=Lgv1hvTV9jcWdPwnlbWgfzQPwZzVmdKxkZ7bmTXXYqKD7e8kjQqCWobJB5nvCw/n/N
-         tWPE5Nltg41D5D8ibkLi/ImVhnUMkzfsYCOTBaYkJ/r1hyl1NnO2QJTTGhplTrXoYJY8
-         oy1c7lxjogjHF8egHHrQi84oLKQgYcy9oxmo2uZ+C23hjmPTnx7FqQBtchx+opzmw2HK
-         aT2rSrhMhjLWZCu5ji8IzHzMj2qqWya+Ith/1c2mSUMaR9WCcrhC0bmzcFtwobp4LczZ
-         odVsI9Gno4L5iFpgYDyMVKkoll+yGuJk7l2pmqfMd6mOckp1tyaahQworTowcv6wsmya
-         +7Kg==
+        bh=euhFtkF1w6w/3DiNs11rHMIK5waNDjHZNVZuDd4ZVH0=;
+        b=BvItblMkP8T2moasusQL0E1JVWkrlTO+kuKMeK+NRtHVGZUWplNAAP5fxeHhQc31OK
+         J83F3yCWdoUBTcdWGPCYx+nTuPS22gb2in4/k5J0OTvuX+uBZ3V4m2eXOXtD9M8s44GM
+         mmzTFLTpIVxDEuyyauUBddVJYOrwZ3OYqmunrgkLzbt4/0sxIrgXGutXEZUblY7dq+Rw
+         ghRXZhdYRzktQzj7nxgwrrwuh56j2XbMbXhNMocg7ueZHBHavrZvUy+y+oC173ePMKby
+         31hCWYGAVw08EediuDIegxdeWUvp50fs/rG2QU+0kGFJuHOtZAxcuqLYxNB9ha5kMNds
+         2W2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798440309; x=1799045109;
+        d=1e100.net; s=20260707; t=1798440306; x=1799045106;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=ngtvJIqRCngzvZCGpUhGh7bQiKjkjAum6Mzp8R4l+kw=;
-        b=qNDyeP3mIuOl1KLAsTxYvQ9XOmywiS84Jl/TT/5N91I8btpMlHfDDDQKRp2ws1cVtI
-         30keXkNzFdULKWEM35ACFUiRQ/I8osTQJCsToDbWotGGxkmS6kseUJmH8aFYjQ+vnB03
-         EkE64vLiCRUGSe+W6IQtvijrJruegoj99qVKF/xtkeeP/u0FiQFNbN8Pql4gw3WsgklT
-         nE8OmgMS6AdEcbwbOTAOwT0miDSDAcuNqbZ2+j0dpNg1DdobjBxAeIi5mLfSBEOlblnE
-         Ooh7+vcHCBprgZ6I5q+m4cPsiuiuNyNuPYgPFUjOVGqhK7PyiUPezpf/xH0thgjr9/2/
-         d2Dw==
-X-Gm-Message-State: AB4q+uGM4XPmASOAdwxieQuvxemQyjYSn0hDdK0CEhaDm/7CBrOd0LAM
-	ckO/C/a35IkNwCJAKH/zkk+Jba1v3+1BCKKW3+F1/lVdQUoVJDH7JX2df6BJcJ8yit0=
-X-Gm-Gg: AZFdTZcXk/Z5VmS1pu6PLSK4bMFUHE5LpChvS77+cqBHaWyvnCx/CIovvwXH8J72Qbz
-	3nstcjYtcWgSwJGVHrRSEqzCFWfwrs/sWR+gxPjNU0VrkDTx76Tm8BH0RtoWl0hqojUUBDJFr3W
-	Edn5IMtP87Pov4/JHuCFsXQxa/3Cf4nek4yVEpYmJhvceGhjm6b0vK9FeQwxDraL/V7U95Gld3s
-	YBqsjP6pu9NcqdyIN++fWbgBhZmAxUTwaK+wRORfDT8zTNWIMvGzUhxuf8/N9c1ZMKuczuKvk+8
-	wEiNOV8UYm4wX2bG5PUCkV/6aMybLztPr3/zVCIhQmp6rUank9gPUhFecM21oj3nFfl4OwMBVp2
-	L3NWvFrLaWNmWxje2UVIkXclm75ldXS4jq1G0q1Y5TjrIT9K53LQy1CIekxuESSzn0t/mRG655Z
-	CkfA/Bd+T3VPOxsA6lzJNBNEe5iT/WG7oPKqQCNhw7/jIkdT3e3lv8KzbsV+NDA89OSBYLwaiDQ
-	+1fLgtUmR+y28mWfL10vz+lDFpGiJQRiJAOGUGxJPI7PnW6tGO4E1OwSyVq6WldAK3caDHPfUnl
-	gvzP4y6IvQmfrndCFL1Ax1QmYU2B4u1NmYw9B6iES2EeLWCXJVV5ZRGFYUyBWXaMmfir0PdcJR2
-	Q92QGAmoGH4rFmgNDgPYOfoXEDrkg2F3FHOHAKOLvnixt/Op1Q1BkFoKC7gmny4OqeEbLiO/GfU
-	XLt6mGGoyNKtY+DxmDuPoSRI9fszHHZbX3GhF3XNWIIH8qF+FucrZ0M/xBuOKwTU/CHVEXRSRrw
-	t3YHeNk3yle+8j+4dvMrQy2noc4PqE3oe27D7m2Z1FrSDm2dnCGPZd60SAmvo889WgCHpNOvuEt
-	APR9IU2I/6m7+TM3kD2joSuQ+DbJ8dpk+fwHx9rdh1hZAWw=
-X-Received: by 2002:a05:7300:3241:b0:386:c960:278 with SMTP id 5a478bee46e88-38b182ab6e1mr29622333eec.17.1798440308587;
-        Sun, 27 Dec 2026 22:45:08 -0800 (PST)
+        bh=euhFtkF1w6w/3DiNs11rHMIK5waNDjHZNVZuDd4ZVH0=;
+        b=AhfDHmooxHLN83MamNJFPuBgOxuZbnIRkOJaTrm50VhC89EC1cF9BcS+XwFVaUUX9q
+         WD7yRK5uvEh2hg5FEU1UwqRGAqILgVEQec8C61yqGinvvcMTc3jGhumAQs0YK3DyuiZh
+         CGvBDDZNs4F0A+H8wZVLDnPaTLeGdM252UgHXhwxP+gx5Mk9SnmJ9wagC0KvWYuwFngj
+         IUC1O4YSlWnaZ0J6fJtaFMp7JhkORjcbgbhGE0gHrjlke0r4nrh9KeiRA2RY1pPbQaXK
+         03Es5y3+xwU2MPx3eLBMTVYYo9bQb1VqSjgyztkDhDCnGJEPpcDyXLcsVzlWkErSzyYI
+         Ly4A==
+X-Gm-Message-State: AB4q+uFsqRQcE2M8VqwT4xepRmZIlNJOixu5FlzKt8SuOn0XBTi5FqvK
+	nWUPJtCzndHCxnHWVi4YJ79w2wif4szgO8xrosScRseKCa4FXR1xZgebw8RGknKywNY=
+X-Gm-Gg: AZFdTZd8i7XZ7yuoEA6mqOHIJFvQ6TjiLuSm5ftzeef3ysQrK449gH9fMBki273dOB4
+	ZKR5x5iCqk6Qc4M13TYPRL8FX+0Ggf2ri8s2gXT+o3xrHjOX/vh+R9V8JfzWu4QUEwkSpKpBEV2
+	w7F/K2NPn6xAuaVGIgDWbCF/mW7R1JcxxD/BoRO7sEkL3RzChfJmEshrLruteKUJvrsw0p5Y+js
+	kPHbdaoFmsStOE1e4iM4jTmIi91upeGvNl+c6Tdq9fAaXOr9nmgqXWi1VkUo/ubyks9ikPZ2R7R
+	WypbPFRoN5wLsE96hwH9lGwtHlp01s81DMUTUm5Ai/ZlIFXbaA21MBFXKc9CO6uLFhg3dKOkP5A
+	ZgbnvQ3krP+m8DgaeuNtcxwfpg6btTWVtdax0zeFa6dy2opmhZgW3G4wquAC8JMMRNQ7igmrBWZ
+	a9Eax1W7BBFvnb42etWal8FKyLJk9QhiWL9hBcFcsRtF2aYckhMmT/1ZvwUe3LyojC/yo/+XPpH
+	Dv6/xkQ4FGyKMdYR01ZFZgYhM/uULkJbyIu8wxbUnty79JH0eTvi5RazJEyBN123WZOlHhFekjV
+	K2z9vtQV/RXJvj/x+/Y7zfM2YtphllhPJrDrAKpASxOYhaPQIsWk6RMGRd0cf63Bt0OGK12IwIc
+	+L6VCJfh6iFT/wNcO4b6W4OIXXdGGWbbp9PP/I7cDJzTg97KUdgTlqZlWhXqEyPdfF1LbP0CI5H
+	qIkDt3zg9P6qZtQ2q75SbgRTwm3QEOkUFXKh/PN1vlYMJ9SAz6xZ2L9nSjCX08uCZmp4LNgQUi9
+	5Orw8wsY8EuD6H5vPeIlHomYL5vZcZ3mioTZyljOd1QnFRg819KPcyr5e9kgUAmhQm+lxexVJ5h
+	jhpyCuvTR3szAgEo7Q0nrm7h8aP4enuUUQs1+jnKLixBzRA=
+X-Received: by 2002:a05:693c:8809:20b0:38d:1c2:d943 with SMTP id 5a478bee46e88-38d01c2daf6mr17909871eec.29.1798440306319;
+        Sun, 27 Dec 2026 22:45:06 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm41934468eec.11.2026.12.27.22.45.07
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm41934468eec.11.2026.12.27.22.45.05
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 22:45:07 -0800 (PST)
+        Sun, 27 Dec 2026 22:45:05 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 19/19] canopenterm: fix a race with time synchronization in the delay ptest
-Date: Sun, 27 Dec 2026 22:44:48 -0800
-Message-ID: <20261228064448.1120267-20-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 17/19] inotify-tools: Upgrade 4.26.312 -> 4.26.318
+Date: Sun, 27 Dec 2026 22:44:46 -0800
+Message-ID: <20261228064448.1120267-18-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228064448.1120267-1-khem.raj@oss.qualcomm.com>
 References: <20261228064448.1120267-1-khem.raj@oss.qualcomm.com>
@@ -67,39 +67,33 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 28 Dec 2026 06:45:12 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135110
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135108
 Content-Type: text/plain; charset="utf-8"
 
-test_os_delay sometimes fails when it runs soon after boot:
-
-  elapsed >= 100000000ull is not true
-  src/tests/test_os.c:103: error: Failure!
-
-SDL measures the time with CLOCK_MONOTONIC_RAW but sleeps with
-nanosleep(), which uses CLOCK_MONOTONIC. While the kernel slews the
-clock after systemd-timesyncd has set an offset, CLOCK_MONOTONIC runs
-faster than CLOCK_MONOTONIC_RAW, and a sleep of 100 ms was measured as
-96.5 ms. It is never short when timesyncd is off.
-
-The kernel slews by offset / 8 per second here and limits the offset to
-500 ms, so a sleep is at most about 6% short. Accept 90 ms.
+With --fanotify, relative @<path> exclusions now also apply to
+directories that are deleted and created again. The other changes are
+tests. The crates are unchanged.
 
 AI-Generated: Claude Code, Opus 5.6
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- meta-oe/recipes-extended/canopenterm/canopenterm_2.04.bb | 2 ++
- 1 file changed, 2 insertions(+)
+ .../{inotify-tools_4.26.312.bb => inotify-tools_4.26.318.bb}    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-support/inotify-tools/{inotify-tools_4.26.312.bb => inotify-tools_4.26.318.bb} (94%)
 
-diff --git a/meta-oe/recipes-extended/canopenterm/canopenterm_2.04.bb b/meta-oe/recipes-extended/canopenterm/canopenterm_2.04.bb
-index 2c40e3454f..26c88e9d3d 100644
---- a/meta-oe/recipes-extended/canopenterm/canopenterm_2.04.bb
-+++ b/meta-oe/recipes-extended/canopenterm/canopenterm_2.04.bb
-@@ -32,6 +32,8 @@ do_compile_ptest() {
-     # These two test pocketpy 2.2.0 features that pocketpy 2.2.1 removed
-     sed -i -e '/cmocka_unit_test(test_python_920_picoterm)/d' \
-         -e '/cmocka_unit_test(test_python_990_extras)/d' ${S}/src/tests/run_unit_tests.c
-+    # SDL's clock ignores NTP slewing but nanosleep() does not, so 100 ms can read up to 6% short
-+    sed -i -e 's/elapsed >= 100000000ull/elapsed >= 90000000ull/' ${S}/src/tests/test_os.c
-     # test_dict_lookup() has 100000 lines and takes clang 18 minutes: split it
-     awk '/^    assert_string_equal\(dict_lookup\(/ && ++c % 200 == 0 {
-             f = "test_dict_lookup_" c / 200
+diff --git a/meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.312.bb b/meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.318.bb
+similarity index 94%
+rename from meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.312.bb
+rename to meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.318.bb
+index aeccd86379..905272c4ef 100644
+--- a/meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.312.bb
++++ b/meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.318.bb
+@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=ac6c26e52aea428ee7f56dc2c56424c6"
+ SRC_URI = "https://github.com/${BPN}/${BPN}/releases/download/${PV}/${BP}.tar.gz \
+            file://run-ptest \
+            "
+-SRC_URI[sha256sum] = "7dce1e195348c0cd465c23e986ad314d87171db08e227efb37fa221842d9a150"
++SRC_URI[sha256sum] = "73d10616ed8c9a635d3d7fe7bab9bde81083d545c8a945157e7c3aa184c750de"
+ 
+ UPSTREAM_CHECK_URI = "https://github.com/${BPN}/${BPN}/releases"
+ UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+)"
