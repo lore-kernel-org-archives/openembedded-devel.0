@@ -1,108 +1,218 @@
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.25831.1798440284209454260
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.25839.1798440300559745015
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 27 Dec 2026 22:44:44 -0800
+ Sun, 27 Dec 2026 22:45:00 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=zk9j1VVm;
- spf=pass (domain: gmail.com, ip: 74.125.82.41, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso6709910c88.0
-        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 22:44:44 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=FwcEfBMt;
+ spf=pass (domain: gmail.com, ip: 74.125.82.179, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38ab327ff1bso3290599eec.0
+        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 22:45:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798440283; x=1799045083; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LmizVphR8N5e5HNGtz5ICn2YAwVrZ+xay3N7xc+WvBY=;
-        b=zk9j1VVm9Z9zafc5rJ9TZVkovcbln4PFy8VTlZxlsU4FUx6le0jYt0uoiovxZqoJnQ
-         PCRueqFAB24CmgEMEcOvWBItTJjD7RonNvpR0o0gru40LTqPpbgv1XHzAwgEueJdvPZ2
-         wNFez1oSJZMDg51pxypuHax5KAp8jNP3kYQ6J+u8tmG+C7szICAWgxrQAprGasg3Of93
-         fjcwu9fT3ticSmPDuQFMjLoZi6Mm24lRV9onhzK+OImROgOMT2zT0Oe+IP17R8y12IqT
-         T4sAZ0IOe7CwdShoZnyELTH/+R2AFNVLKnjCkPzZnWcynwSMZ2OV8FGw+mCf7u7vo4iC
-         m2Xw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798440283; x=1799045083;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1798440300; x=1799045100; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=LmizVphR8N5e5HNGtz5ICn2YAwVrZ+xay3N7xc+WvBY=;
-        b=KHG64LEroxkCC9J2MP/ZT2hYtjZDhHboRzXqW1T2WcqR1EdmKguj2HvhAxSYiVUAqC
-         8FV4bNpd/Q0WbbOpzUupLFmESl+li6knAycWvIlR3PLxWWYSnq+wEM5YGYA3c+t50F/d
-         WqP2M9Q1ONC4koHeGhA1sfpxWYrmHXr41/h2lXIsIyYGwW6GrU/Ub63WP8pKIylS0daa
-         otsRKZ/EamOFhGVdyBfm55mYNyshrrPUwdZDSU/M3rvnH7KWHe+u2Orb3P6xh6F9Zy1M
-         FlRd9S6EHil3oz0TD/9hYeIKAZ768RlBsN1bGPw0LIdxBERb6P4GW79sa7KCjw5vMHhg
-         lzvQ==
-X-Gm-Message-State: AB4q+uGf8t3F7qY/vv8PUst/l1Uw/q81LckGl/GcRYVsEsK67WzJk9jv
-	zhnmaLL+M2uo2KZsy3sZk7p8tHXS4Yphgr/qrf9lW5AOvUIkAFZWw/oN+vJszTt/6gE=
-X-Gm-Gg: AZFdTZfhKQHjoIwd9QqP4ujZQZcl6z5xCp6LXdPYb9kixp5HzJ32Y4CeVborN0JAkWR
-	LSJw4pvbJ5aPEEQnyeRpIG9gPd6rjuuc+Z80qTp3SKH7OCYWPFGSgORgPXuGiG/E8eX/LXs8nle
-	zn0yEoL2uaDJSpX2yQDBBVHlzdkkTiumDvUD/JMC4AQhyULNO5GJiTolFHbZfXy83MBT7Y90NiG
-	UuJW9kbUMWIqgzoirQcRDwiIOHqHDBXQpOrk3Nj7ad7pC/lGksnsxuYSnKa6ZtdRFlq1HBDp0dR
-	eX372OFhodR8IqDPvDP/IrsYMBReoR8R89FQEgdYdpx8qYn0KzfIhE7m/yFlseuwqlGnyyEfm4E
-	V0PuarG/EY19+VLp3Ab/t4fIo1bN01n+/ZIHdOZkV8clPxlDHlB1gv8b8gt+DzkqGDqJ5QJGV/7
-	EnefD/R0phCCt/muPjHdNRUU1i3tTpPKYz/a9CALOyMe80Xc/Thh8Cs+rWYG9QOqbzRD4aDse+9
-	H5Xb3oMYOuUTZSHMbxY7aD7ulFg/jgqQYGWbzy3o6eXFHuE+EtOP0slPmz+dgKNxDvNNv+ADwYU
-	h3tqRzdZJXFQx+X7TMVXU6Q2YaqYU/PGDL69kWKwAP04EuRjM1ZLIOcdstb33o8MCeph7SpOIcP
-	O55fWA4PhjQOSL66pjei/4eN50/T8SjUzNnRXD1MNsjgKJuyyxb0P6OkGJgO3sHenFT5s6YtizI
-	OeY7jarTCOgKexkkmUMlo0ifH7KBVP8Yy509joTuhdX59qIwJY5hJFJuKB2yoF4Ed9Fwb1C6s64
-	TGA2wiVY8UCNMTBwDq6YLEIY0ZxJmhBWBb/xlWL6npesQesE85PDuxhxejf5P1fsDbUL8UbniJ+
-	k8oJOq88JgkkIyws3tZIJnA7mQ==
-X-Received: by 2002:a05:701a:cc83:20b0:1bb:cd1b:cee with SMTP id a92af1059eb24-1c9b81887edmr17778271c88.16.1798440283339;
-        Sun, 27 Dec 2026 22:44:43 -0800 (PST)
+        bh=t4Lc+x42UQzWl4wV1nUQelbi5jiCSl6wObZbR62fCY8=;
+        b=FwcEfBMt5/NBrZqhvA0goy41JY3FmgopVCtUe24wu9XuptK7NLAuHJV6AGch2NTMOd
+         zy5SceWpUmrKsK+aCXeXNCLA6/D9RUhfIKwyLyCEmDSIIql5cPicsKvFE5Dk0Ww+HI0X
+         tVEQpMjbeXvKz/zZFuvYt3SQQf4PGKOBkRiXOEXt1k7aiVN1ZsRTwA1W0T6TJGAmqEMf
+         l8srcdzTS2rgxb17WTCmLMPOVtxs3WlvHv9HciIGWbSNlZqEcMMTX1XFrscfraeaO8XY
+         0YDw+SXWH+8jVuaKD+NoIdxMK7Rz+76bGte02oyL/tYiKnQpA2KaS07+3/sx0Bv14UqJ
+         3z8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798440300; x=1799045100;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=t4Lc+x42UQzWl4wV1nUQelbi5jiCSl6wObZbR62fCY8=;
+        b=apJZ6zgTif0iUMGf3uEFG85bZLGSKo0eSzTW/sL7tqiM600+5BZpTEy+J3p6qWu19c
+         TOarRNuoGufPmdAnUyzIr2Fat6xGeyHJm2kAgLI+aVHwQ4LwqLoh/1PfD5+OqzatLEAB
+         5gvX+hAGYfX+tqp4Bx5bxwb2AM3RKZ6jSxl6ARfUwDQQGQSu0nC6pzIZgjvFs6ckes0N
+         H+YILjXEJmVbG7SlNDHyUGI06pQTxd0jPvQxVQZviAnz0dincrVCEvrvOhYe3wtbABOD
+         xHmoRSjT9A1vMOy6KH5m/JBqqYEKXK0NvDOy5CYjUt7zDjhY98py2DRjXFLjn2/nNBBW
+         135Q==
+X-Gm-Message-State: AB4q+uErApEbJ8GRujG8JCJ8KD+wUbtV+921gqrtmbFyEy9pZFSxTidE
+	cIVD/kCgJOEfOXLdZWUd+HhmHaLHmSvNWLfQvvJRcIS2llYNIHZf7XNml0khJV/zUYM=
+X-Gm-Gg: AZFdTZckDzMzCdXazIzyo2arHMAs9VxbqBZy+QGUVz9ZpYscRp+J8YD2kO3y54J67w3
+	NOMydLg7MY942DFu5idJ06YKfHCwZ9eXpw5HaaGEM4ghqJCvUkqk7XruiCHlGl8z7kygFm9g5W7
+	Bh4MXmJ/izAHcFj63e/F2zFXFK5EydapeJn+I6rLI8YRJYcxkoPWrlaOJPLFse+AI/oKokp7m88
+	s8frWOPySNEZj3+PI7D/x/vo41hBKRwtISh5h+PkUtZcSI2BwqYv4NKm57VKn5NedZZrae2etas
+	42wbtU/GxrkQg8nRVKaLh7eb6JlVOKRkFgriXS+esW2C/j7GmQRtE6aI1UBu2bLFEToZVT8DFet
+	dvetTaVunuRWXgHJRszDW6gIFDjMgjDICBTppD8WEo41KUMjRU5K1M4E5uCvbq8Qj7A6esffHBY
+	1782L/75xNoO8uVxwRnfX7hTLT+MgLnUZ4IAWa+FmHZbzlPEDm7R8HQ4q/MD+U3ZslFXb/7qG7a
+	+/hbXN14DoKEjrw23HSG+Gxgm/g4eouc8rZLGNFVrjK8XCnV/IyrmQZBWIOG/81YTK+0pjQnWH7
+	5ex9VBsKnQKK6ZuyEECrLTKqy4F1Yxpop2y8IACfiFvCmi+i8fslZKDT1IrGqeYXX8fTCG9R182
+	Lf6+UmQGTMUgY23WkE2hLaHbPXDHPiziK72dCGqrTzkPzoHFLQtB01YrmbxFRlTe5vWFU20qJEs
+	CzK0k2caaRbqv99rbWGUbegcfWeOa6rPqHzsdf5DZChjQRtvAkmMZLpasBNuD7v9puQ3Cl+a8qf
+	b5aSkkRjnkDTq1Dy7x5DnO2guAZVhZawzBUogMI53CxHbeCsKdEvjRwQN1PmbE5r1zUCesjquP9
+	tk2TlTLL82ptPoCp+JG7EU+Hiw==
+X-Received: by 2002:a05:7301:1484:b0:38a:4653:4fd5 with SMTP id 5a478bee46e88-38b27ad3efamr32536881eec.14.1798440299846;
+        Sun, 27 Dec 2026 22:44:59 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm80552488c88.1.2026.12.27.22.44.42
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm41934468eec.11.2026.12.27.22.44.59
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 22:44:42 -0800 (PST)
+        Sun, 27 Dec 2026 22:44:59 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-multimedia][PATCH] libupnp: Upgrade 22.4.1 -> 22.5.0
-Date: Sun, 27 Dec 2026 22:44:40 -0800
-Message-ID: <20261228064440.1119981-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 10/19] xmlsec1: fix the ptest and enable it again
+Date: Sun, 27 Dec 2026 22:44:39 -0800
+Message-ID: <20261228064448.1120267-11-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261228064448.1120267-1-khem.raj@oss.qualcomm.com>
+References: <20261228064448.1120267-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 28 Dec 2026 06:44:51 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135087
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 28 Dec 2026 06:45:01 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135101
 Content-Type: text/plain; charset="utf-8"
 
-Security fixes:
-- GHSA-7qwx-x94j-m432: a full send thread pool stopped the events of
-  other subscriptions for good
-- GHSA-wv22-4rqj-m9xr: M-SEARCH was answered from any address, so a
-  device could be used to flood a third party
-- GHSA-4rq8-p546-hqx2: variable values were not escaped in GENA events
-- GHSA-r59f-p25m-x9jx: an overlong host and port in a URL was cut off
+It was disabled in 23debff58a because it did not build with pkgconf. The
+examples ask pkg-config for an installed xmlsec1, which does not exist
+yet at this point. Point pkg-config to the .pc files in the build tree.
 
-Also tightens the HTTP and XML parsers and adds UpnpInit3(), which can
-run without the internal web server.
+run-ptest still called the examples the way older releases expected.
+Pass the key names as in upstream's "make check", and skip the
+encryption tests when DES support is off, which is the default: all of
+them use DES keys. Give the last three tests names of their own.
 
-Behaviour changes: searches are only answered from the local network,
-applications must no longer escape values given to UpnpNotify() and
-UpnpAcceptSubscription(), and callers of the synchronous
-UpnpSendAction() must free RespNode after a SOAP error too.
+Add the ptest to the fast list.
 
 AI-Generated: Claude Code, Opus 5.6
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../libupnp/{libupnp_22.4.1.bb => libupnp_22.5.0.bb}            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-multimedia/recipes-connectivity/libupnp/{libupnp_22.4.1.bb => libupnp_22.5.0.bb} (98%)
+ .../include/ptest-packagelists-meta-oe.inc    |  1 +
+ .../recipes-support/xmlsec1/xmlsec1/run-ptest | 38 +++++++++++++------
+ .../recipes-support/xmlsec1/xmlsec1_1.3.13.bb |  6 +--
+ 3 files changed, 30 insertions(+), 15 deletions(-)
 
-diff --git a/meta-multimedia/recipes-connectivity/libupnp/libupnp_22.4.1.bb b/meta-multimedia/recipes-connectivity/libupnp/libupnp_22.5.0.bb
-similarity index 98%
-rename from meta-multimedia/recipes-connectivity/libupnp/libupnp_22.4.1.bb
-rename to meta-multimedia/recipes-connectivity/libupnp/libupnp_22.5.0.bb
-index 8876006a67..030869ae8c 100644
---- a/meta-multimedia/recipes-connectivity/libupnp/libupnp_22.4.1.bb
-+++ b/meta-multimedia/recipes-connectivity/libupnp/libupnp_22.5.0.bb
-@@ -8,7 +8,7 @@ HOMEPAGE = "http://pupnp.sourceforge.net/"
- LICENSE = "BSD-3-Clause"
- LIC_FILES_CHKSUM = "file://COPYING;md5=394a0f17b97f33426275571e15920434"
+diff --git a/meta-oe/conf/include/ptest-packagelists-meta-oe.inc b/meta-oe/conf/include/ptest-packagelists-meta-oe.inc
+index c05ed0f8f2..ea6bfb995a 100644
+--- a/meta-oe/conf/include/ptest-packagelists-meta-oe.inc
++++ b/meta-oe/conf/include/ptest-packagelists-meta-oe.inc
+@@ -77,6 +77,7 @@ PTESTS_FAST_META_OE = "\
+     utf8proc \
+     uthash \
+     xdg-dbus-proxy \
++    xmlsec1 \
+     ${@bb.utils.contains('DISTRO_FEATURES', 'pam x11', 'xrdp', '', d)} \
+     zeromq \
+ "
+diff --git a/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest b/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest
+index edb5f7a4b9..3c837db093 100755
+--- a/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest
++++ b/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest
+@@ -10,17 +10,19 @@ check_return() {
  
--SRCREV = "31e62dc880c77ee0aa481e124d436a28419d9ba7"
-+SRCREV = "991f753dd77d3aae750bd8df87dc95586aaf4f54"
- SRC_URI = "git://github.com/pupnp/pupnp.git;protocol=https;branch=main;tag=release-${PV} \
-            file://run-ptest \
-           "
+ echo "-----------------------------------------------------------------------------------------------"
+ echo "Signing a template file..."
+-./sign1 sign1-tmpl.xml rsakey.pem > sign1-res.xml
++./sign1 sign1-tmpl.xml rsakey.pem test-key-name > sign1-res.xml
+ check_return sign-tmpl
+ 
+ echo "-----------------------------------------------------------------------------------------------"
+ echo "Signing a template file with xmlsec1..."
+-xmlsec1 sign --privkey:rsakey.pem rsakey.pem --output sign1-res-xmlsec1.xml sign1-tmpl.xml
++# xmlsec1 looks up the key by the name in the template, which is empty
++sed 's|<KeyName></KeyName>|<KeyName>test-key-name</KeyName>|' sign1-tmpl.xml > sign1-tmpl-xmlsec1.xml
++xmlsec1 sign --privkey:test-key-name rsakey.pem --output sign1-res-xmlsec1.xml sign1-tmpl-xmlsec1.xml
+ check_return sign-tmpl-xmlsec1
+ 
+ echo "-----------------------------------------------------------------------------------------------"
+ echo "Signing a dynamicaly created template..."
+-./sign2 sign2-doc.xml rsakey.pem > sign2-res.xml
++./sign2 sign2-doc.xml rsakey.pem test-key-name > sign2-res.xml
+ check_return sign-dynamic-templ
+ 
+ echo "-----------------------------------------------------------------------------------------------"
+@@ -35,23 +37,23 @@ check_return sign-file-node-dynamic-templ-x509
+ 
+ echo "-----------------------------------------------------------------------------------------------"
+ echo "Verifying a signature with a single key..."
+-./verify1 sign1-res.xml rsapub.pem
++./verify1 sign1-res.xml rsapub.pem test-key-name
+ check_return verify-single-key-1
+-./verify1 sign2-res.xml rsapub.pem
++./verify1 sign2-res.xml rsapub.pem test-key-name
+ check_return verify-single-key-2
+ 
+ echo "-----------------------------------------------------------------------------------------------"
+ echo "Verifying a signature with keys manager..."
+-./verify2 sign1-res.xml rsakey.pem
++./verify2 sign1-res.xml rsapub.pem test-key-name
+ check_return verify-keys-1-manager
+-./verify2 sign2-res.xml rsakey.pem
++./verify2 sign2-res.xml rsapub.pem test-key-name
+ check_return verify-keys-2-manager
+ 
+ echo "-----------------------------------------------------------------------------------------------"
+ echo "Verifying a signature with xmlsec1..."
+-xmlsec1 verify --pubkey:rsakey.pem rsapub.pem sign1-res-xmlsec1.xml
++xmlsec1 verify --pubkey:test-key-name rsapub.pem sign1-res-xmlsec1.xml
+ check_return verify-keys-1-xmlsec1
+-xmlsec1 verify --pubkey:rsakey.pem rsapub.pem sign2-res.xml
++xmlsec1 verify --pubkey:test-key-name rsapub.pem sign2-res.xml
+ check_return verify-keys-2-xmlsec1
+ 
+ echo "-----------------------------------------------------------------------------------------------"
+@@ -84,6 +86,18 @@ echo "Verifying a simple SAML response using X509 certificate with xmlsec1..."
+ xmlsec1 verify --trusted ca2cert.pem --trusted cacert.pem verify-saml-res.xml
+ check_return verify-sampl-x509-xmlsec1
+ 
++# All of the encryption examples use DES keys, and DES is off by default
++if ! xmlsec1 list-key-data 2>/dev/null | grep -qw des; then
++    for t in encrypt-tmpl encrypt-tmpl-xmlsec1 encrypt-dynamic-tmpl \
++             encrypt-session-key decrypt-single-key-1 decrypt-single-key-2 \
++             decrypt-keys-1-manager decrypt-keys-2-manager \
++             decrypt-key-1-xmlsec1 decrypt-key-2-xmlsec1 decrypt-key-3-xmlsec1 \
++             decrypt-keys-1-custom decrypt-keys-2-custom decrypt-keys-3-custom; do
++        echo "SKIP: $t"
++    done
++    exit 0
++fi
++
+ echo "-----------------------------------------------------------------------------------------------"
+ echo "Encrypting data with a template file..."
+ ./encrypt1 encrypt1-tmpl.xml deskey.bin > encrypt1-res.xml
+@@ -130,8 +144,8 @@ check_return decrypt-key-3-xmlsec1
+ echo "-----------------------------------------------------------------------------------------------"
+ echo "Decrypting using custom keys manager..."
+ ./decrypt3 encrypt1-res.xml
+-check_return decrypt-keys-1-manager
++check_return decrypt-keys-1-custom
+ ./decrypt3 encrypt2-res.xml
+-check_return decrypt-keys-2-manager
++check_return decrypt-keys-2-custom
+ ./decrypt3 encrypt3-res.xml
+-check_return decrypt-keys-3-manager
++check_return decrypt-keys-3-custom
+diff --git a/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb b/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb
+index 8f2758bf48..937da24cc1 100644
+--- a/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb
++++ b/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb
+@@ -51,12 +51,11 @@ FILES:${PN}-dbg += "${PTEST_PATH}/.debug/*"
+ RDEPENDS:${PN}-ptest += "${PN}-dev"
+ INSANE_SKIP:${PN}-ptest += "dev-deps"
+ 
+-# The ptests are not buildable now that pkgconf is being used, disable until fixed.
+-PTEST_ENABLED = False
+-
+ PTEST_EXTRA_ARGS = "top_srcdir=${S} top_builddir=${B}"
+ 
+ do_compile_ptest () {
++    # The examples look for an installed xmlsec1, point them to the build tree
++    export PKG_CONFIG_PATH="${B}"
+     oe_runmake -C ${S}/examples ${PTEST_EXTRA_ARGS} all
+ }
+ 
+@@ -71,6 +70,7 @@ do_install:append() {
+ }
+ 
+ do_install_ptest () {
++    export PKG_CONFIG_PATH="${B}"
+     oe_runmake -C ${S}/examples DESTDIR=${D}${PTEST_PATH} ${PTEST_EXTRA_ARGS} install-ptest
+ }
+ 
