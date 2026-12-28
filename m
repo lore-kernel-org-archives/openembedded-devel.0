@@ -1,65 +1,65 @@
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.25863.1798440329836296273
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.25734.1798440328797747645
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 27 Dec 2026 22:45:29 -0800
+ Sun, 27 Dec 2026 22:45:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=f8/zCoXp;
- spf=pass (domain: gmail.com, ip: 74.125.82.174, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso8815016eec.0
-        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 22:45:29 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=VjSULL9S;
+ spf=pass (domain: gmail.com, ip: 74.125.82.181, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38d1f92f073so2266315eec.1
+        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 22:45:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798440329; x=1799045129; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798440328; x=1799045128; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=HVhOJShwiprRzt+pjcIy/GWnCFBCrd6Ru1qKAfhlkfQ=;
-        b=f8/zCoXpEIXLmIARqDnu6qDQfOZnCFrF8C6djkidQ8tBYmk57G6WojhtgDqXGC/1ML
-         NQDsBIx/w4qK7yatecCGOERpslrlrpT2WSodfvRO+do6pGjdhfmwZGRhtm2gPF+Vz1ci
-         kPAYDebL3s3H3hZ9Yulb+NRGVlGmcEk7txt6FPWpw/K5KJLRTieuJn8wVD3Oyq/ln8+X
-         o2ZEZshr2nkjcpnJtonPkfo15ECH4Hil/UeSYsLnWgsRi+03P3zRIR4Wbeo0PSLsSq56
-         WX8X7NZHt/aSanscnycNmZRhW/PY6u3LZyPqF4Sb9/1C6vO+i/bW+KEl2POlsLOSjRJ8
-         LJMg==
+        bh=OYu5U/giNOnyfVqThXgYbiRdyKlh0gfnohjKCH2IS/0=;
+        b=VjSULL9SEdTWq8uDkekRibHDTBYtvmIE6mpkc9voAHc+9cR5pLIYnBcR5HIWKGnic+
+         0dveS9lv9DOytePEuYQLATcFBt9abx1cVDmfkcDoHYjjQcznZKVTf47uWKZA4cL58aAI
+         FKHBIkPGbAPe/P2slkxnCEeq3XN0gqNwxAOQzO4Ei/2sXQby//JM3bxrerHv0lH2RSKT
+         aPynEWYNC6paXrGFrqZXpWhr90/JwTLX/5HfGMjztcdxtPiUnqjlnM0Ke5+t2ZpjVLjV
+         OcumLi0xR/O5DeT1JeRTKnMxnt/syuBzR+46n6v1bOMSVGjKtZylHGoK/omlZF78Az+x
+         tODA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798440329; x=1799045129;
+        d=1e100.net; s=20260707; t=1798440328; x=1799045128;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=HVhOJShwiprRzt+pjcIy/GWnCFBCrd6Ru1qKAfhlkfQ=;
-        b=cIayopgeCYz9e8Prb9SWPQXI7Icen5d17/lKgepHAZzwfd6ndmjhN8WfA8PWJN3fOC
-         gV1TssAJIhebxKjF9Qr+mnz1XJ//o5Dy9pDZZDljThbJ2zIdcOun1vJeNGipExqIBxhD
-         w1KDl9lg22xb7s6swjRVUy+ZHgdyIOGZmTASuk33YxzT6zDuqTlSSmHPoiqU1DeeGB9G
-         IhdtaB6Ujpc2OGrj1zYZkMj1PdL2V638/rqPc+1o7R078/p6+hsvlUefsfIBZ6YNDrn0
-         sP2T1scmsttm5Dn6DGUFO39ruIu7kYEcMztGQHuumov8Ju5SaaMzun8lEwDcMWH85t3M
-         P2dA==
-X-Gm-Message-State: AB4q+uEBHPlbLdH9xVbEntbmhxjrTiCZN3cTUAbJjSNrLCp+G0EjQ/R1
-	v+DBu+NRHFaKW3N3bGTTG/WCRLJzQp4vPzbUk9IDdC88MtOTjax+x+WZYmBaxs/UM7Q=
-X-Gm-Gg: AZFdTZdk7Nt2MJ3xCDpkk5ps9wb7wmUjsvxBh9ILEOfQlRJVnnvZDHqaqRgzYxOEjXu
-	Xi0alUV2k62hXuL6Wd75MpCElTJSGyoVsRn3n3mlsqYnPn2x9S5ndC0ffAL4PnDqcoWT1iKosG7
-	bO/EEEFTqNfN0ds2MlxdQXuBlQufK941L7AiEOeI/tGrtHItsSRhC2pJXvHVx/iQEPsQa4+pnj2
-	2Aftdl+vM+dN2XLaGb6X3lO7YDADCZdMHkYG/Ea2rNnvy/0aTBlqXHNf6QpZpHCsc1MND5TNCQ2
-	V6V/fsPsJP4OINZ3/mcLiLZNnnwLWQi+oGmFhVqfJgpZgVyfIo6t/aJuqQcoea9DsYVR7clighh
-	IqYFj0g1NbZMmflk9GDQJOWdzAbVA3auNQRiXtR7MPi/6LHF0XzGqndXi4it3XXJsf9akdAQ1pD
-	j/70xTF+Q223b+D8J385B0tQyIl8LfNSRWqkuHf24C16/yrp7rAgl/XtEVkCDCENnvOeUt2BoPu
-	HmVXZpiYDrSwsw/VPqsEZ++k0ElrXxc69UJr+CI4vtrOlGdBgVnduVCvQ8E0rjDInWBEkgeWj8V
-	RL2nmmabinQeLueJstfse/feZ6+k0VPuWvyKiygaVldOOswQ33hvqiR1RlB/TWUkBVnClQ4wSCR
-	1LBasG00iOK9LJv2+GKVtyVi1Nbn7yNCdLvykYkg1JZ41J12k+e78RjHeKH1JKNrcHGgwSq1MSB
-	3T02zcVC3FAEcqM0FM7F4djUxSmWvoIHRdd7YSJPqY7ACHcJxEKYeoohGMz8z21edIrR0N7iKlT
-	kyuks+ypggIhWRTcKsK0BjULMnya4DsAamL+w4okG/VbDm5+RJr3NPHYSaS/r35TH07nnVLGqyx
-	S1O5BTMWWUJUBV5IVZqKWLc+aQ==
-X-Received: by 2002:a05:7300:8c2c:b0:38a:44df:5d21 with SMTP id 5a478bee46e88-38b27905219mr28192388eec.25.1798440329106;
-        Sun, 27 Dec 2026 22:45:29 -0800 (PST)
+        bh=OYu5U/giNOnyfVqThXgYbiRdyKlh0gfnohjKCH2IS/0=;
+        b=tUY6aAdq/UC/Xycl2BA21u5AAVd2q4lYFwwW/EQrGpVxOzfUlX5XAri3VcWm047B+Z
+         /AkcSvWe+8QaIwhqisjZvF+oJzB2PaHF9z4/dN8O6SVGwPSKmYWQufF1RQ727PXIB+MT
+         lnh8lRvdhDdOfNQfwCV7dnZPF0Xp2z3c3pZEtarcvvRbLLsk6yZYHPIQdoPxrOViONDg
+         gAef8QyexKe4L0qTmI7Bp/dxGdJS0u0ZE/k0y4u8LV1ogFBjrESyK7xE64vgrF4GoG2E
+         4woItASc/E4+IoxG6LLdfu61Pe2wHqhYYH9lGMTPU/pW0L+57G+G30K4du+O51tmrLLZ
+         WzIw==
+X-Gm-Message-State: AB4q+uFDwxK1qgpXdcOJrDMPkyXwWDzVwFuscOKHqWUcXz0JzzJgYFjA
+	6wR4FlKD5hymEZYokTNr4Q3mZOqNQLERI6ewH3wbEXKEsYEl8/2jbUdaega4AFJssOg=
+X-Gm-Gg: AZFdTZey71reJUaPeyHuQzb94rxVP5R/jImsmDXaQ7NRNRHFfuZqJ//uRgT9eUySZQV
+	YiY/KnX9mH4yA8/nth6952pyTkEZX8kl08PwL1TVLiuvzI8KDiGfYl2kXGHjlMcth6ASEt81TUB
+	gA77N5nXansTCZODFRNA2+riXqlvmUqwnzknfEOYSZtyxSyc9dfzjQ0qr7bPPClaG0nu/bwmKHG
+	ggzr1CQNr3ZPFrYxTCmkuNj4NcDVYuLJyOnKysa/Chl35Ib7JBuaPS9aRo8e2cVFPujO4Hg73ti
+	RmTZg8jIto+3S0BkU+++r0y7TYjqdt2FQwSMkwOoDPomNkG5fdgKFMQij/gk/DuCkrUiB3J274B
+	QEpPeat9emDlGaf3qNaXP+oD0vgmiOiAMMdyhqDE6nNWsWGnS49zYE45aItNEKPQv7rjqdYE16t
+	1uhDS2DNS15UcCtXmlbdKl1//b8AzOgrwQGj/gXdy4SFMKJR8tCaaf1rH6MJi5P/bd7rcAGXJel
+	AiIWCBzKU5lmpthZrlp7W7If2v6wLMP8g0oW3lIotyUNzPpFwC7x/kb9DQpah3i7x58zk40FtxX
+	CbLNzdyDpwWGbXOyL417/ZnDxZkLpPo8SzkEFug6eA7dITS+XmMmY8QdtElHm3OZJjWZk6NXlol
+	Xw4fhMjaO+7or1LJE9Pw8REJTUPRJC/cTclH0f2Mw9mVKLs/yhlV7qu/FguXz1ghh0lxMCKKggA
+	2UK8SGtFVlewbDSVqKYNjUj142t8FbuQSU3SpR//PH89MO4SJs5vmVq+7FJl+uXpoh3rSmDeaDz
+	ktyPWyicap1YuLZGSb3fdQg56RZgNxzxfJK2vVmedA941Yue14MwcBvzjfToPTvFQ3A8tK+HluJ
+	CYEAIA0zQJDH/XjgUrUgLokkhdYiXPHXypKSiGPer6pW/Y0=
+X-Received: by 2002:a05:693c:8604:b0:38d:289d:b304 with SMTP id 5a478bee46e88-38d289dba0dmr13504511eec.1.1798440328178;
+        Sun, 27 Dec 2026 22:45:28 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm57961661eec.16.2026.12.27.22.45.28
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm57961661eec.16.2026.12.27.22.45.27
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 22:45:28 -0800 (PST)
+        Sun, 27 Dec 2026 22:45:27 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-python][PATCH 5/5] python3-striprtf: Upgrade 0.0.29 -> 0.0.35
-Date: Sun, 27 Dec 2026 22:45:22 -0800
-Message-ID: <20261228064522.1121585-6-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 4/5] python3-pyrate-limiter: Upgrade 4.5.1 -> 4.6.0
+Date: Sun, 27 Dec 2026 22:45:21 -0800
+Message-ID: <20261228064522.1121585-5-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228064522.1121585-1-khem.raj@oss.qualcomm.com>
 References: <20261228064522.1121585-1-khem.raj@oss.qualcomm.com>
@@ -67,81 +67,34 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 28 Dec 2026 06:45:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135127
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135126
 Content-Type: text/plain; charset="utf-8"
 
-Restores the active font when a group closes, no longer applies the slow
-font table regex to the whole document, and adds py.typed. Data after
-the closing brace of the document is now discarded, so only the first of
-several concatenated documents is converted.
-
-Add UPSTREAM_CHECK_GITTAGREGEX: the old "0.1" tag was reported as the
-newest version and hid the v0.0.x releases.
-
-Add a patch to drop the upper limit on hatchling, OE-Core has a newer one.
+Adds Limiter.limited_iter() and limited_async_iter() to rate limit
+iterators. Fixes a race between closing a limiter and its leak worker,
+stale timestamps after waiting in the sync limiter, and the leak worker
+stopping after one bucket raised an error. No public API is removed.
 
 AI-Generated: Claude Code, Opus 5.6
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...ml-Drop-the-upper-limit-on-hatchling.patch | 28 +++++++++++++++++++
- ...f_0.0.29.bb => python3-striprtf_0.0.35.bb} |  8 ++++--
- 2 files changed, 34 insertions(+), 2 deletions(-)
- create mode 100644 meta-python/recipes-devtools/python/python3-striprtf/0001-pyproject.toml-Drop-the-upper-limit-on-hatchling.patch
- rename meta-python/recipes-devtools/python/{python3-striprtf_0.0.29.bb => python3-striprtf_0.0.35.bb} (63%)
+ ...-pyrate-limiter_4.5.1.bb => python3-pyrate-limiter_4.6.0.bb} | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-python/recipes-devtools/python/{python3-pyrate-limiter_4.5.1.bb => python3-pyrate-limiter_4.6.0.bb} (92%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-striprtf/0001-pyproject.toml-Drop-the-upper-limit-on-hatchling.patch b/meta-python/recipes-devtools/python/python3-striprtf/0001-pyproject.toml-Drop-the-upper-limit-on-hatchling.patch
-new file mode 100644
-index 0000000000..c91248c20f
---- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-striprtf/0001-pyproject.toml-Drop-the-upper-limit-on-hatchling.patch
-@@ -0,0 +1,28 @@
-+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-+From: Khem Raj <khem.raj@oss.qualcomm.com>
-+Date: Sun, 27 Dec 2026 07:08:03 -0800
-+Subject: [PATCH] pyproject.toml: Drop the upper limit on hatchling
-+
-+Upstream limits hatchling to versions before 1.32, because PyPI does not
-+accept uploads with the metadata version that newer ones write. Building
-+and installing the wheel works, and OE-Core has a newer hatchling.
-+
-+Upstream-Status: Inappropriate [oe-core specific]
-+AI-Generated: Claude Code, Opus 5.6
-+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-+---
-+ pyproject.toml | 3 +--
-+ 1 file changed, 1 insertion(+), 2 deletions(-)
-+
-+diff --git a/pyproject.toml b/pyproject.toml
-+index 8859de4..015996b 100644
-+--- a/pyproject.toml
-++++ b/pyproject.toml
-+@@ -1,6 +1,5 @@
-+ [build-system]
-+-# hatchling 1.32+ emits Metadata-Version 2.5, which twine/PyPI reject (2.4 is the max accepted)
-+-requires = ["hatchling>=1.21.0,<1.32"]
-++requires = ["hatchling>=1.21.0"]
-+ build-backend = "hatchling.build"
-+ 
-+ [project]
-diff --git a/meta-python/recipes-devtools/python/python3-striprtf_0.0.29.bb b/meta-python/recipes-devtools/python/python3-striprtf_0.0.35.bb
-similarity index 63%
-rename from meta-python/recipes-devtools/python/python3-striprtf_0.0.29.bb
-rename to meta-python/recipes-devtools/python/python3-striprtf_0.0.35.bb
-index b0529b3a1d..8710973079 100644
---- a/meta-python/recipes-devtools/python/python3-striprtf_0.0.29.bb
-+++ b/meta-python/recipes-devtools/python/python3-striprtf_0.0.35.bb
-@@ -5,8 +5,12 @@ LICENSE = "BSD-3-Clause"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=7f34550ca55dff99b9d50c5b28f4c266"
+diff --git a/meta-python/recipes-devtools/python/python3-pyrate-limiter_4.5.1.bb b/meta-python/recipes-devtools/python/python3-pyrate-limiter_4.6.0.bb
+similarity index 92%
+rename from meta-python/recipes-devtools/python/python3-pyrate-limiter_4.5.1.bb
+rename to meta-python/recipes-devtools/python/python3-pyrate-limiter_4.6.0.bb
+index 9395da8324..0f674b9ddf 100644
+--- a/meta-python/recipes-devtools/python/python3-pyrate-limiter_4.5.1.bb
++++ b/meta-python/recipes-devtools/python/python3-pyrate-limiter_4.6.0.bb
+@@ -4,7 +4,7 @@ HOMEPAGE = "https://github.com/vutran1710/PyrateLimiter"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=70f2270b882e7ad0d2faf8c30a4fab4f"
  
- # The PyPI sdist lacks the tests.
--SRC_URI = "git://github.com/joshy/striprtf.git;protocol=https;branch=master;tag=v${PV}"
--SRCREV = "6365066867a5d94dff6d2d534e01138d34550d45"
-+SRC_URI = "git://github.com/joshy/striprtf.git;protocol=https;branch=master;tag=v${PV} \
-+           file://0001-pyproject.toml-Drop-the-upper-limit-on-hatchling.patch \
-+           "
-+SRCREV = "3bf7d94328f54381b68ca38fe8a296e496d27232"
-+# Skips the stray "0.1" tag from before the v0.0.x releases.
-+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
+-SRC_URI[sha256sum] = "7f03c6a9235b00a4ba3c7b1e8cb6b23fbacc9d40b09f326220917a12ef22cc09"
++SRC_URI[sha256sum] = "9530258e021193e776ff348a95106c88569e033fa43248e5fc484959ae9d4b40"
  
- inherit python_hatchling ptest-python-pytest
+ PYPI_PACKAGE = "pyrate_limiter"
  
