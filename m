@@ -1,65 +1,65 @@
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.25852.1798440315413378709
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.25727.1798440314507759563
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 27 Dec 2026 22:45:15 -0800
+ Sun, 27 Dec 2026 22:45:14 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=MUQnvuFu;
- spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33fb4680717so8907178eec.1
-        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 22:45:15 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=TwHmO+mY;
+ spf=pass (domain: gmail.com, ip: 74.125.82.178, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a3a7cb097so9497993eec.0
+        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 22:45:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798440315; x=1799045115; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798440314; x=1799045114; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=v1AjyNpnje01Um2pKW4h4zAbk5KCPBCTcG0eO0nttZU=;
-        b=MUQnvuFuM4TZQJEhOid7XeWNaPJADiWKWsOHRTc+/KaS5m7W7qrL9skhaSGBpy8RBi
-         9oVFolhEKR05pNFehwXflqhW0lofw8kyNqaIOMb8Sot5YN0bNjlTAXtCC4bvycSX2Kgr
-         voz57IE+ZyC4nzOrm3+4ykBGYvbEGjoNQxjxid6MOz3AtyUJDZ3Bh43N+RRy3LALA/s+
-         8tZTLdp7Pgjzh27FbLbs/W608t9H+/lHtm9DUdD0P/7BYY479RhN73cYiw9KHHulNZYq
-         VOTZ42ocwZlAftimGRE4meyj5pf1XIvNeQlfJkOV81qTA3CrLEb6TEBYuJg71Gn+VjXP
-         QfDw==
+        bh=9VH4WQ6LuyuO8JhjBPkAzzwQ7g99sSI0PCrrdJKPeOA=;
+        b=TwHmO+mY2a0xAkY27iV0BAs5gig7j+Q+saGD4diYHo55PLDXY9o229bIS1f2qmArj5
+         AzQKrJyhQSQHor31XOKLgh8C7ttLLY+XhcnGfsCoaIeCakj/lVLt3w45MOVjFccwhpbw
+         HymWeefe1Emr5GNgPVdJBSEK6LKucah+q77B6XncnBlxLVKoruOjH+gSielg/UKdtRpx
+         G34mipTR4HaiS7goOPC93axIj0zDmsbBlwgM3mVFlppAWN0Muxlqb6YzlKSphDQY/pXe
+         uMSCJzrmxli/ZSu7sCmdgyuevsxCLEcvW5uoLRY+YzylTnTLrrXtA+d88XDMkA//upop
+         2buQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798440315; x=1799045115;
+        d=1e100.net; s=20260707; t=1798440314; x=1799045114;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=v1AjyNpnje01Um2pKW4h4zAbk5KCPBCTcG0eO0nttZU=;
-        b=Gc1iURySqtAoyBFjYLiZejaP82/+zThmXF3ZI7zrlxmqvdZBUfVPHK+38nS83KwKu6
-         EuWSfN7o6fRIX08qcoBwhZsVvR678sIN9zecnSTu1k7Nrg1KWeN7LjrJi2gcYDsoNzTl
-         kSsbfkhb++4DiFNqC4hiLo2QNdbLTuw2/Ey2rSZCZZz85tDLDSR1fCnZGbc6TxL+BzFK
-         aAFGISWQ4XGB2tctJMWlDaGWAjybF1pn5H8rJssHT1MO8ytzKhDfsYTH9SbaCERzZZ57
-         xU6SrQ+AOJtHv4Yftu4uNFLUYnVDasaUkZmqmWIC36U3Jbj3bQGvQqnXkuePw4yrz1n/
-         z+ug==
-X-Gm-Message-State: AB4q+uEle86Og65QzGICaR96Rm/ERk2VJuw1kliLNVQdchUtWr5OEzld
-	T9DMLJP1dm+/CE9lHCUi0AgxNxk9cA1NhxOG5hD/ely5HKYdPqLyyoOwtmdQv3paGik=
-X-Gm-Gg: AZFdTZdsHPlS0Ih9B2eNdkJX14n8GQ229Zpjj7sTACyPe4Lus7mkr8hfdRK1daouEYn
-	QsuMX9Wyatzpq+MoQyR85EB6X3OTfYIbEAKSG3tN1PW7HbEaiYHf2pJbZ/vg3tp/880+0N8FOMP
-	bNysRML4viCURi6cIJTxbSfDgaW6/RTWtGYE1t4D+Ot+2/yWFkx32lRkx2jLWUu1QT8OFE4qpy6
-	juJa1lYpYUEECDeAR8xL5Yi/egYj2rHmfW0QQDibsLYiB+vMe9VPTQ53UNu1fKZtFj2nWAVKfgr
-	TMXJTiaL9QlmGX4GVagMPMtE++CeqSlw1RNozZcfdYgkxTXSXRoKUvcOenztkAApi/oYhlzAp0S
-	sSFHCHMINXVgJIHafgI+ks8NGOyjGkStmc6Jg9OR6HvfdHgj6j4c4zLrW+jjhEClfkt9KllVHCR
-	wq9Ol+SJQPlsdmh6lYKUEQr7Ssa6Z7Zxn8tLYrDqZSRO+p9i5WuoEY/Pf3cwXlbTSql2okCr/bY
-	Y+Kr36nLOsjdd/dMsHJvJ1tNT4l/tqOlh0wJICc/7PGLvWnIX8FEUPUo4bWSMa5lyMZe7PCb0b5
-	31YYzQmlP2i13Ubdn5/1Mfg1lDT5ESQFOcjQDKLinS3I35/M/tAR+uiN8fsrA2NGH2Gm3ev4R3p
-	W8sfUmle3h8qP2oavUo+Y7CuwpN6BsPC5x21f9RSI8seHrVAqPvsvaQK2sjoTlnJ+gGuSWNCKHt
-	ORu0aD7gXzdjWSpseEPEywLF0e4a4Yts43X+g/unMNU2z2s1QsidSvhkRVZDvLXCFuxX//RM7ML
-	dfpV6JAevBbt2e7jWvA++JLBfaDidihu8UiQdvLzgpvf7Ooe1lIaN0IERmTMCILw4P1hnas5b2L
-	yvQWkA1PuFrnWOJk6dyzWvqqKw==
-X-Received: by 2002:a05:7300:214b:b0:38a:4c47:feca with SMTP id 5a478bee46e88-38b2790fdcemr29754776eec.16.1798440314723;
-        Sun, 27 Dec 2026 22:45:14 -0800 (PST)
+        bh=9VH4WQ6LuyuO8JhjBPkAzzwQ7g99sSI0PCrrdJKPeOA=;
+        b=JY6bgo+XU1Uo8I9Zs/6pi8fBBoVGa3HLyNAE/cV95Sf+LFspPTPab8+3QEgG0FPako
+         +GWw6kPeiUZEQH9KlJYiZP9RujWne/TUI++E3wzi27xpQd/0UFn1uEyM5YeN3104Iht5
+         kH2/Wt/lq7qPPvAENfLrJfjGaK9EaqPvmSEYjqiyAjjEtlWlE4IXqOp/xQbRUb4ccI5N
+         N81jNGZVXKQ1cQuAG5mVFc5dz0DTU5cWkyFp+yJax3o14IKR1P63w3MO8rAhiKaskdUS
+         IxKU7sMqOZB9yVf8VGaf+WzN8c/XaxASxPgd9xa/LV72RuaYcB20pi9ln1Kgg5puZP9U
+         3xLQ==
+X-Gm-Message-State: AB4q+uFOuaHoIPOiyL7CxpN+vvHYJmW+owyKCbDyuUxZJkLXMoly0/f2
+	vMXDkXDahKYUdaANI0LZJ92HEuiOM7XhvXlLOm7i7Di9W8BvOugcAmR2vEaAIysUlF8=
+X-Gm-Gg: AZFdTZcfp8i4lSYHf24IL4TeJizMFhpjm5SSzepiDQDuNwTY4QKkR9IjIjAgtDQaDkt
+	ZrV8hjcNChtM4z++DyItqbhm02clMty8G+BTWZlXGZZXQIpBM06MahoQsrF9nMHxnRsUmlyxBrJ
+	yPxTHregYN7aPZwcsp2sh58Nct24o/yFW60ivsQ6MOwmUOnxwqI6rTM2Jso1fAwHxgW7lV8fUG3
+	6MNKT6Q4Gn4MOkp0E8g/wueAP6gafHFOBLIUC1LTUgUvUAlSPrXkQ5MmG7swtIJNQdW3fLfNeCo
+	5/bHLkplta+sw7RjUW93HixSJUU/9j0WaRtbnf9egAiqEhgIbFsVQUOElD8Hf5qYY5BIftaBVKD
+	At8o4JWf+Wu2eGvv1Be4NP/d5yg/xLIwtPfRuZSIoM6iOvNozcV8mm/gAqMuvi8SPCxXn54Pc0D
+	v7jSC+5juBgU9ajRdyiRG3Mbxt7C/Dm1Nn6esZzAl8eJOTEz78l29uDVxKweR/MnmAEy9H4PyTx
+	jMavUrxOE/E07ONUBjVRzz6fHJYevaLHgbBcDcGVPC3P52g2RbGvOteCBEWdGt6kp0zCqX+mT1a
+	dtd+BuUvznpHnYOX3VWvUNKkq5Xz1+MUN2nVNrVYu7bLzT+qxAcQnqPPgsIj4Zio4eUdqtlFcOm
+	bgEqelb2j2cJquaMPAEdNG+jNGNSn7BDghLnYvEaBMzQ71SQFsSxxEDeaV1YunEl7YG6OpE592c
+	QZaaD+/Aahdo23DmOZHs6o3VzXduB1om9lYSiIB5DewprmN4YrWxoTfH03fNEGGexogCkmZI24Z
+	yJOwGcf+bK5EtlEnn6o1LsC+VCf9Ys68FitFT19b/snWuGB7E9hP8uOHP49E5V8Bb/GvAmhHGNo
+	apAVDx7FaONVDY0tNKT9oXSzgPoMb379dcvISXXg+lTPGsQ=
+X-Received: by 2002:a05:7300:2149:b0:386:b070:6f1c with SMTP id 5a478bee46e88-38b278e4026mr31142264eec.21.1798440313790;
+        Sun, 27 Dec 2026 22:45:13 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
         by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm27869186eec.26.2026.12.27.22.45.13
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 22:45:14 -0800 (PST)
+        Sun, 27 Dec 2026 22:45:13 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-python][PATCH 2/6] python3-contourpy: add recipe
-Date: Sun, 27 Dec 2026 22:45:07 -0800
-Message-ID: <20261228064511.1121146-3-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 1/6] python3-matplotlib: disable the pybind11 debug checks
+Date: Sun, 27 Dec 2026 22:45:06 -0800
+Message-ID: <20261228064511.1121146-2-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228064511.1121146-1-khem.raj@oss.qualcomm.com>
 References: <20261228064511.1121146-1-khem.raj@oss.qualcomm.com>
@@ -67,97 +67,36 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 28 Dec 2026 06:45:24 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135114
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135113
 Content-Type: text/plain; charset="utf-8"
 
-ContourPy calculates contours of 2D quadrilateral grids. Matplotlib needs
-it for its contour plots.
+The meson buildtype is plain, so NDEBUG is not set and pybind11 enables
+its GIL checks. The extension modules hold static python objects which
+are released after the interpreter is gone, and the check then aborts:
 
-The ptest takes several minutes, so it goes to the list of slow ptests.
-Two tests need the wurlitzer module, for which there is no recipe, and
-are deselected.
+  pybind11::handle::dec_ref() PyGILState_Check() failure.
+  Aborted (core dumped)
+
+Set b_ndebug, the upstream release wheels are built without these checks
+too.
 
 AI-Generated: Claude Code, Opus 5.6
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../ptest-packagelists-meta-python.inc        |  1 +
- .../packagegroups/packagegroup-meta-python.bb |  1 +
- .../python/python3-contourpy/run-ptest        |  4 +++
- .../python/python3-contourpy_1.4.0.bb         | 33 +++++++++++++++++++
- 4 files changed, 39 insertions(+)
- create mode 100755 meta-python/recipes-devtools/python/python3-contourpy/run-ptest
- create mode 100644 meta-python/recipes-devtools/python/python3-contourpy_1.4.0.bb
+ .../recipes-devtools/python/python3-matplotlib_3.11.2.bb       | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/meta-python/conf/include/ptest-packagelists-meta-python.inc b/meta-python/conf/include/ptest-packagelists-meta-python.inc
-index 5fd5362fca..c7a210ba49 100644
---- a/meta-python/conf/include/ptest-packagelists-meta-python.inc
-+++ b/meta-python/conf/include/ptest-packagelists-meta-python.inc
-@@ -164,6 +164,7 @@ PTESTS_SLOW_META_PYTHON = "\
-     python3-arrow \
-     python3-asyncpg \
-     python3-bumble \
-+    python3-contourpy \
-     python3-discovery \
-     python3-django \
-     python3-ecdsa \
-diff --git a/meta-python/recipes-core/packagegroups/packagegroup-meta-python.bb b/meta-python/recipes-core/packagegroups/packagegroup-meta-python.bb
-index 65e07c19aa..9deba6c48a 100644
---- a/meta-python/recipes-core/packagegroups/packagegroup-meta-python.bb
-+++ b/meta-python/recipes-core/packagegroups/packagegroup-meta-python.bb
-@@ -79,6 +79,7 @@ RDEPENDS:packagegroup-meta-python3 = "\
-     python3-configshell-fb \
-     python3-constantly \
-     python3-contextlib2 \
-+    python3-contourpy \
-     python3-coverage \
-     python3-cppy \
-     python3-cramjam \
-diff --git a/meta-python/recipes-devtools/python/python3-contourpy/run-ptest b/meta-python/recipes-devtools/python/python3-contourpy/run-ptest
-new file mode 100755
-index 0000000000..677d56af64
---- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-contourpy/run-ptest
-@@ -0,0 +1,4 @@
-+#!/bin/sh
+diff --git a/meta-python/recipes-devtools/python/python3-matplotlib_3.11.2.bb b/meta-python/recipes-devtools/python/python3-matplotlib_3.11.2.bb
+index d6f92ddf08..b3159a00e6 100644
+--- a/meta-python/recipes-devtools/python/python3-matplotlib_3.11.2.bb
++++ b/meta-python/recipes-devtools/python/python3-matplotlib_3.11.2.bb
+@@ -28,6 +28,9 @@ inherit pypi pkgconfig python3targetconfig meson ptest-python-pytest
+ 
+ EXTRA_OEMESON += "-Dsystem-freetype=true -Dsystem-libraqm=true -Dsystem-qhull=true"
+ 
++# As in the release wheels: the pybind11 debug checks abort python at exit
++EXTRA_OEMESON += "-Db_ndebug=true"
 +
-+# test_write_cache needs the wurlitzer module, for which there is no recipe
-+pytest --automake --deselect tests/test_internal.py::test_write_cache
-diff --git a/meta-python/recipes-devtools/python/python3-contourpy_1.4.0.bb b/meta-python/recipes-devtools/python/python3-contourpy_1.4.0.bb
-new file mode 100644
-index 0000000000..fde4f6cacf
---- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-contourpy_1.4.0.bb
-@@ -0,0 +1,33 @@
-+SUMMARY = "Python library for calculating contours of 2D quadrilateral grids"
-+DESCRIPTION = "ContourPy calculates the contour lines and filled contours of \
-+2D quadrilateral grids. It is written in C++ and wrapped using pybind11, and \
-+is the contouring library used by Matplotlib."
-+HOMEPAGE = "https://github.com/contourpy/contourpy"
-+SECTION = "devel/python"
-+LICENSE = "BSD-3-Clause"
-+LIC_FILES_CHKSUM = "file://LICENSE;md5=0ecd4c4fa2e4bef30376208d357f2cf9"
-+
-+SRC_URI += "file://run-ptest"
-+SRC_URI[sha256sum] = "20156f5a1ac4f8ce02656e39a61e82164a3d359796dc8026f75b062783d500e1"
-+
-+inherit pkgconfig pypi python_mesonpy ptest-python-pytest
-+
-+DEPENDS += "python3-pybind11 python3-pybind11-native"
-+
-+EXTRA_OEMESON += "-Dwerror=false"
-+
-+do_configure:append() {
-+    # Do not record the paths of the build machine in the package
-+    sed -i -E 's#@(python_path|build_dir|source_dir|build_options|compile_command)@#unknown#' \
-+        ${S}/lib/contourpy/util/_build_config.py.in
-+}
-+
-+RDEPENDS:${PN} += "python3-numpy"
-+
-+RDEPENDS:${PN}-ptest += "\
-+    python3-matplotlib \
-+    python3-packaging \
-+    python3-pillow \
-+"
-+
-+BBCLASSEXTEND = "native nativesdk"
+ # LTO with clang needs lld
+ LDFLAGS:append:toolchain-clang = " -fuse-ld=lld"
+ 
