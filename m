@@ -1,65 +1,65 @@
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.25839.1798440300559745015
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.25718.1798440299634833484
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 27 Dec 2026 22:45:00 -0800
+ Sun, 27 Dec 2026 22:44:59 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=FwcEfBMt;
- spf=pass (domain: gmail.com, ip: 74.125.82.179, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38ab327ff1bso3290599eec.0
-        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 22:45:00 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=PrctZ6Z9;
+ spf=pass (domain: gmail.com, ip: 74.125.82.173, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a2a394335so6630849eec.1
+        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 22:44:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798440300; x=1799045100; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798440299; x=1799045099; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=t4Lc+x42UQzWl4wV1nUQelbi5jiCSl6wObZbR62fCY8=;
-        b=FwcEfBMt5/NBrZqhvA0goy41JY3FmgopVCtUe24wu9XuptK7NLAuHJV6AGch2NTMOd
-         zy5SceWpUmrKsK+aCXeXNCLA6/D9RUhfIKwyLyCEmDSIIql5cPicsKvFE5Dk0Ww+HI0X
-         tVEQpMjbeXvKz/zZFuvYt3SQQf4PGKOBkRiXOEXt1k7aiVN1ZsRTwA1W0T6TJGAmqEMf
-         l8srcdzTS2rgxb17WTCmLMPOVtxs3WlvHv9HciIGWbSNlZqEcMMTX1XFrscfraeaO8XY
-         0YDw+SXWH+8jVuaKD+NoIdxMK7Rz+76bGte02oyL/tYiKnQpA2KaS07+3/sx0Bv14UqJ
-         3z8A==
+        bh=w+HggQt0kDu1JonSTW794I/RWoaFQwtePjIpuMFSFug=;
+        b=PrctZ6Z9ZI4kzwzuGV81PYy4l7E+Y+6caP9rDQ2g4KLInYX3lBAE25bu2fUpss45n8
+         rLLEJWEfnnTOJ+GT+MdxnAtkYR7v38ZxrZC8HiFUF9wCig/D/ZpeksjWxjoZ286UbU4G
+         hDnNBuOp7v7pOATQ1ga6oDXbEueveeXyjDSA4a//aUBqHIyDBr97YHX4nE1b+qSDtpP3
+         zfurUyCLt/WXhPVaoJd2r7OwmLhAYUuAWeuo5URLj4fWxNsHRPRYVUER/GIjeBwYPSQs
+         ZRrDP2gHKNnmVLzJNMu3JzSspBPq9ESlA9wWb+esDgvjHHyrbzzIE2lh/HX/cTuDagJ7
+         1tbg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798440300; x=1799045100;
+        d=1e100.net; s=20260707; t=1798440299; x=1799045099;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=t4Lc+x42UQzWl4wV1nUQelbi5jiCSl6wObZbR62fCY8=;
-        b=apJZ6zgTif0iUMGf3uEFG85bZLGSKo0eSzTW/sL7tqiM600+5BZpTEy+J3p6qWu19c
-         TOarRNuoGufPmdAnUyzIr2Fat6xGeyHJm2kAgLI+aVHwQ4LwqLoh/1PfD5+OqzatLEAB
-         5gvX+hAGYfX+tqp4Bx5bxwb2AM3RKZ6jSxl6ARfUwDQQGQSu0nC6pzIZgjvFs6ckes0N
-         H+YILjXEJmVbG7SlNDHyUGI06pQTxd0jPvQxVQZviAnz0dincrVCEvrvOhYe3wtbABOD
-         xHmoRSjT9A1vMOy6KH5m/JBqqYEKXK0NvDOy5CYjUt7zDjhY98py2DRjXFLjn2/nNBBW
-         135Q==
-X-Gm-Message-State: AB4q+uErApEbJ8GRujG8JCJ8KD+wUbtV+921gqrtmbFyEy9pZFSxTidE
-	cIVD/kCgJOEfOXLdZWUd+HhmHaLHmSvNWLfQvvJRcIS2llYNIHZf7XNml0khJV/zUYM=
-X-Gm-Gg: AZFdTZckDzMzCdXazIzyo2arHMAs9VxbqBZy+QGUVz9ZpYscRp+J8YD2kO3y54J67w3
-	NOMydLg7MY942DFu5idJ06YKfHCwZ9eXpw5HaaGEM4ghqJCvUkqk7XruiCHlGl8z7kygFm9g5W7
-	Bh4MXmJ/izAHcFj63e/F2zFXFK5EydapeJn+I6rLI8YRJYcxkoPWrlaOJPLFse+AI/oKokp7m88
-	s8frWOPySNEZj3+PI7D/x/vo41hBKRwtISh5h+PkUtZcSI2BwqYv4NKm57VKn5NedZZrae2etas
-	42wbtU/GxrkQg8nRVKaLh7eb6JlVOKRkFgriXS+esW2C/j7GmQRtE6aI1UBu2bLFEToZVT8DFet
-	dvetTaVunuRWXgHJRszDW6gIFDjMgjDICBTppD8WEo41KUMjRU5K1M4E5uCvbq8Qj7A6esffHBY
-	1782L/75xNoO8uVxwRnfX7hTLT+MgLnUZ4IAWa+FmHZbzlPEDm7R8HQ4q/MD+U3ZslFXb/7qG7a
-	+/hbXN14DoKEjrw23HSG+Gxgm/g4eouc8rZLGNFVrjK8XCnV/IyrmQZBWIOG/81YTK+0pjQnWH7
-	5ex9VBsKnQKK6ZuyEECrLTKqy4F1Yxpop2y8IACfiFvCmi+i8fslZKDT1IrGqeYXX8fTCG9R182
-	Lf6+UmQGTMUgY23WkE2hLaHbPXDHPiziK72dCGqrTzkPzoHFLQtB01YrmbxFRlTe5vWFU20qJEs
-	CzK0k2caaRbqv99rbWGUbegcfWeOa6rPqHzsdf5DZChjQRtvAkmMZLpasBNuD7v9puQ3Cl+a8qf
-	b5aSkkRjnkDTq1Dy7x5DnO2guAZVhZawzBUogMI53CxHbeCsKdEvjRwQN1PmbE5r1zUCesjquP9
-	tk2TlTLL82ptPoCp+JG7EU+Hiw==
-X-Received: by 2002:a05:7301:1484:b0:38a:4653:4fd5 with SMTP id 5a478bee46e88-38b27ad3efamr32536881eec.14.1798440299846;
-        Sun, 27 Dec 2026 22:44:59 -0800 (PST)
+        bh=w+HggQt0kDu1JonSTW794I/RWoaFQwtePjIpuMFSFug=;
+        b=EabgmxbpOhhRSGzHMCeOu/CFhrjEypxEGHS2yEMCwQB6ArTrfPdCaFTklxQwe7TI9L
+         po9KjRaIgXpDmatcJg+0PmWYFMKnda2x3QFuo9+TAuwHYxK5ssgSe5t5Q4nId2KsE2o0
+         AyyRO9WXEdDimq45fGKLMmVXAJ/zCNV/L6wekFuAq6r/5t0OLV0d7LiKOV9VBLEsZ0Kf
+         dNX+MpvRelvEqD0I1pMJ4Se82cysG9Il9Cqu8c6de5SeqQKcY1jBf0p1i9YMg4ASs8vW
+         hhDsjD242c3T9Wh3KChLQoWLNy3kGRzPROoRLTdTz3RVIh/cHvTF092VfnO3fT1n6YeR
+         cPdg==
+X-Gm-Message-State: AB4q+uEGJBNZVKrN8FdcI+q4lJWcJPzJxEW1rLWmtOs6EeGcvHm/IkgD
+	JVHI5ZKNxXHlHZY/1ox1RwlvfxnKHsjXdd3VYrwr5f7jF0ynv8nfBOa9zduWPUtoDAE=
+X-Gm-Gg: AZFdTZfgAMxACxmE12pKRgazyWsTKDe7mSp/kQrK64uZuRrI9der2Wf7dutQrHeKpbU
+	8QisvVEbaEU6i53Q6ZAqkJdbqSNCIfTeoHgq4+ZrrYqOhV8GGsQL9wb7+V0KSjXeF9cH5YzqI8g
+	tfk4P9mnyUqciGh7TfSLAbHwczj4VbGQp3dn5t1orIWW3kW1jH8SAELx2VNy2tcHVAM8neWlag6
+	6oUDQhpZG7W4qIiUE2PCmzMCQ1bCVh3w0EWgUpre+PR1pn287AmUZpx7L03HP+O4gZB9O8uRD09
+	qy/VQW0jJ5eBexj5MQz9rutBFOEU78JLNWNQmOy8X3kAC715GJesyR3rcVoL3VZPSmfRUrPLTAH
+	IBl6YeWr6xShBHfIxWpvH5RG2KTgXWWeg56fqxGJUKhGysC4eQYfOMfRimc3t9u/ujXORTbaVxf
+	HPpc1Zt0JzEnXPPfBddkvKQdSAdSws5eliWHhLfqZ0HSrTnkPhc8mWgLKUIPBMsiEaddCV4SRx9
+	5x7LMbyghWAUDbvS74yBJtdeQsxZYGlLnnygeK9CErA2DthB2TSh0XKpS5+FfsbzM4X6Todb4Hh
+	Yku55xlTrh1MuPR7UsaZp+30cqx8j4TnaORZAy3py9Vq6vqMiYmzs2C4Qncp53ws7uK9GEjb1rF
+	Va5iICMrQQrkCX+9R68dJ69lilMedO3Oub8k5Doi+kPeZlG70mkgn+cIPncBeqBYUvXtM6gfdsX
+	ttJ3IqByb4od5j8gCbi3QpZ+zW7M1SGWgvOamjznzBj5s/cviJBsFs4Wcjy4FdRm9RLvHYMuigY
+	6+0UySQXvXMZf0koeL+MxlBB3FSSeAeVaO05/Xd9DQwkEGY4H4urL3j0GjIvTwkgm3S6Ycy1aVV
+	L/bV1+4JL2rlFng6L/wkpmru2g==
+X-Received: by 2002:a05:693c:2d82:b0:38d:5ce7:e0a1 with SMTP id 5a478bee46e88-38d5ce804cemr934461eec.1.1798440298831;
+        Sun, 27 Dec 2026 22:44:58 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm41934468eec.11.2026.12.27.22.44.59
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm41934468eec.11.2026.12.27.22.44.57
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 22:44:59 -0800 (PST)
+        Sun, 27 Dec 2026 22:44:58 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 10/19] xmlsec1: fix the ptest and enable it again
-Date: Sun, 27 Dec 2026 22:44:39 -0800
-Message-ID: <20261228064448.1120267-11-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 09/19] protobuf: fix the ptest and enable it again
+Date: Sun, 27 Dec 2026 22:44:38 -0800
+Message-ID: <20261228064448.1120267-10-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228064448.1120267-1-khem.raj@oss.qualcomm.com>
 References: <20261228064448.1120267-1-khem.raj@oss.qualcomm.com>
@@ -67,17 +67,20 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 28 Dec 2026 06:45:01 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135101
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135100
 Content-Type: text/plain; charset="utf-8"
 
-It was disabled in 23debff58a because it did not build with pkgconf. The
-examples ask pkg-config for an installed xmlsec1, which does not exist
-yet at this point. Point pkg-config to the .pc files in the build tree.
+It was disabled in 77ea4610d8 because it did not build with pkgconf. It
+builds now, but never tested anything: do_install_ptest looked for the
+programs in ${S}, while they are built in ${B}, and run-ptest printed
+PASS when it found none. Install them from ${B}, and rewrite run-ptest
+to fail without programs, to check the data that is read back, and to
+print a result for every combination.
 
-run-ptest still called the examples the way older releases expected.
-Pass the key names as in upstream's "make check", and skip the
-encryption tests when DES support is off, which is the default: all of
-them use DES keys. Give the last three tests names of their own.
+The ptest is compiled with an empty pkg-config sysroot, so -I/usr/include
+and -L/usr/lib of the build host ended up in the compiler flags. With
+glibc that went unnoticed, with musl the host headers broke the build.
+Declare them system directories, which pkg-config leaves out.
 
 Add the ptest to the fast list.
 
@@ -85,134 +88,147 @@ AI-Generated: Claude Code, Opus 5.6
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
  .../include/ptest-packagelists-meta-oe.inc    |  1 +
- .../recipes-support/xmlsec1/xmlsec1/run-ptest | 38 +++++++++++++------
- .../recipes-support/xmlsec1/xmlsec1_1.3.13.bb |  6 +--
- 3 files changed, 30 insertions(+), 15 deletions(-)
+ .../protobuf/protobuf/run-ptest               | 67 ++++++++++---------
+ .../protobuf/protobuf_7.36.2.bb               | 13 ++--
+ 3 files changed, 40 insertions(+), 41 deletions(-)
 
 diff --git a/meta-oe/conf/include/ptest-packagelists-meta-oe.inc b/meta-oe/conf/include/ptest-packagelists-meta-oe.inc
-index c05ed0f8f2..ea6bfb995a 100644
+index d0df360472..c05ed0f8f2 100644
 --- a/meta-oe/conf/include/ptest-packagelists-meta-oe.inc
 +++ b/meta-oe/conf/include/ptest-packagelists-meta-oe.inc
-@@ -77,6 +77,7 @@ PTESTS_FAST_META_OE = "\
-     utf8proc \
-     uthash \
-     xdg-dbus-proxy \
-+    xmlsec1 \
-     ${@bb.utils.contains('DISTRO_FEATURES', 'pam x11', 'xrdp', '', d)} \
-     zeromq \
- "
-diff --git a/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest b/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest
-index edb5f7a4b9..3c837db093 100755
---- a/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest
-+++ b/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest
-@@ -10,17 +10,19 @@ check_return() {
+@@ -69,6 +69,7 @@ PTESTS_FAST_META_OE = "\
+     pg-ivm \
+     pg-wait-sampling \
+     plpgsql-check \
++    protobuf \
+     pv \
+     sdbus-c++ \
+     tomlplusplus \
+diff --git a/meta-oe/recipes-devtools/protobuf/protobuf/run-ptest b/meta-oe/recipes-devtools/protobuf/protobuf/run-ptest
+index b3b2278c47..824029348b 100644
+--- a/meta-oe/recipes-devtools/protobuf/protobuf/run-ptest
++++ b/meta-oe/recipes-devtools/protobuf/protobuf/run-ptest
+@@ -1,38 +1,39 @@
+-#!/bin/bash
+-DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+-TEST_FILE="/tmp/test.data"
++#!/bin/sh
  
- echo "-----------------------------------------------------------------------------------------------"
- echo "Signing a template file..."
--./sign1 sign1-tmpl.xml rsakey.pem > sign1-res.xml
-+./sign1 sign1-tmpl.xml rsakey.pem test-key-name > sign1-res.xml
- check_return sign-tmpl
+-RETVAL=0
+-# Test every writing test application
+-for write_exe_full_path in ${DIR}/add_person_*; do
+-	if [ -x "${write_exe_full_path}" ]; then
+-		write_exe=`basename ${write_exe_full_path}`
+-		echo "Generating new test file using ${write_exe}..."
+-    printf "1234\nname\nname@example.com\n" | ${write_exe_full_path} "${TEST_FILE}"
+-		RETVAL=$?
+-		[ $RETVAL -eq 0 ] || exit $RETVAL
++cd "$(dirname "$0")" || exit 1
++data=$(mktemp)
++ret=0
  
- echo "-----------------------------------------------------------------------------------------------"
- echo "Signing a template file with xmlsec1..."
--xmlsec1 sign --privkey:rsakey.pem rsakey.pem --output sign1-res-xmlsec1.xml sign1-tmpl.xml
-+# xmlsec1 looks up the key by the name in the template, which is empty
-+sed 's|<KeyName></KeyName>|<KeyName>test-key-name</KeyName>|' sign1-tmpl.xml > sign1-tmpl-xmlsec1.xml
-+xmlsec1 sign --privkey:test-key-name rsakey.pem --output sign1-res-xmlsec1.xml sign1-tmpl-xmlsec1.xml
- check_return sign-tmpl-xmlsec1
+-		# Test every reading test application
+-		for read_exe_full_path in ${DIR}/list_people_*; do
+-			read_exe=`basename ${read_exe_full_path}`
+-			echo "Test: Write with ${write_exe}; Read with ${read_exe}..."
+-			if [ -x "${read_exe_full_path}" ]; then
+-				${read_exe_full_path} "${TEST_FILE}"
+-				RETVAL=$?
+-				[ $RETVAL -eq 0 ] || exit $RETVAL
+-			fi
+-		done
++result() {
++    if [ "$1" -eq 0 ]; then
++        echo "PASS: $2"
++    else
++        echo "FAIL: $2"
++        ret=1
++    fi
++}
  
- echo "-----------------------------------------------------------------------------------------------"
- echo "Signing a dynamicaly created template..."
--./sign2 sign2-doc.xml rsakey.pem > sign2-res.xml
-+./sign2 sign2-doc.xml rsakey.pem test-key-name > sign2-res.xml
- check_return sign-dynamic-templ
+-		# Cleanup...
+-		if [ -e "${TEST_FILE}" ]; then
+-			rm "${TEST_FILE}"
+-		fi
+-	fi
+-done
++# Write an address book with each program, and read it with each program
++for write in add_person_*; do
++    if [ ! -x "$write" ]; then
++        echo "FAIL: no add_person programs installed"
++        exit 1
++    fi
++    rm -f "$data"
++    printf '1234\nname\nname@example.com\n\n' | "./$write" "$data"
++    status=$?
++    # The program ends with a prompt and no newline
++    echo
++    result $status "$write"
  
- echo "-----------------------------------------------------------------------------------------------"
-@@ -35,23 +37,23 @@ check_return sign-file-node-dynamic-templ-x509
- 
- echo "-----------------------------------------------------------------------------------------------"
- echo "Verifying a signature with a single key..."
--./verify1 sign1-res.xml rsapub.pem
-+./verify1 sign1-res.xml rsapub.pem test-key-name
- check_return verify-single-key-1
--./verify1 sign2-res.xml rsapub.pem
-+./verify1 sign2-res.xml rsapub.pem test-key-name
- check_return verify-single-key-2
- 
- echo "-----------------------------------------------------------------------------------------------"
- echo "Verifying a signature with keys manager..."
--./verify2 sign1-res.xml rsakey.pem
-+./verify2 sign1-res.xml rsapub.pem test-key-name
- check_return verify-keys-1-manager
--./verify2 sign2-res.xml rsakey.pem
-+./verify2 sign2-res.xml rsapub.pem test-key-name
- check_return verify-keys-2-manager
- 
- echo "-----------------------------------------------------------------------------------------------"
- echo "Verifying a signature with xmlsec1..."
--xmlsec1 verify --pubkey:rsakey.pem rsapub.pem sign1-res-xmlsec1.xml
-+xmlsec1 verify --pubkey:test-key-name rsapub.pem sign1-res-xmlsec1.xml
- check_return verify-keys-1-xmlsec1
--xmlsec1 verify --pubkey:rsakey.pem rsapub.pem sign2-res.xml
-+xmlsec1 verify --pubkey:test-key-name rsapub.pem sign2-res.xml
- check_return verify-keys-2-xmlsec1
- 
- echo "-----------------------------------------------------------------------------------------------"
-@@ -84,6 +86,18 @@ echo "Verifying a simple SAML response using X509 certificate with xmlsec1..."
- xmlsec1 verify --trusted ca2cert.pem --trusted cacert.pem verify-saml-res.xml
- check_return verify-sampl-x509-xmlsec1
- 
-+# All of the encryption examples use DES keys, and DES is off by default
-+if ! xmlsec1 list-key-data 2>/dev/null | grep -qw des; then
-+    for t in encrypt-tmpl encrypt-tmpl-xmlsec1 encrypt-dynamic-tmpl \
-+             encrypt-session-key decrypt-single-key-1 decrypt-single-key-2 \
-+             decrypt-keys-1-manager decrypt-keys-2-manager \
-+             decrypt-key-1-xmlsec1 decrypt-key-2-xmlsec1 decrypt-key-3-xmlsec1 \
-+             decrypt-keys-1-custom decrypt-keys-2-custom decrypt-keys-3-custom; do
-+        echo "SKIP: $t"
+-if [ $RETVAL -eq 0 ] ; then
+-    echo "PASS: protobuf"
+-else
+-    echo "FAIL: protobuf"
+-fi
++    for read in list_people_*; do
++        "./$read" "$data" > "$data.out"
++        status=$?
++        cat "$data.out"
++        grep -q 'name@example.com' "$data.out" || status=1
++        result $status "$write-$read"
 +    done
-+    exit 0
-+fi
-+
- echo "-----------------------------------------------------------------------------------------------"
- echo "Encrypting data with a template file..."
- ./encrypt1 encrypt1-tmpl.xml deskey.bin > encrypt1-res.xml
-@@ -130,8 +144,8 @@ check_return decrypt-key-3-xmlsec1
- echo "-----------------------------------------------------------------------------------------------"
- echo "Decrypting using custom keys manager..."
- ./decrypt3 encrypt1-res.xml
--check_return decrypt-keys-1-manager
-+check_return decrypt-keys-1-custom
- ./decrypt3 encrypt2-res.xml
--check_return decrypt-keys-2-manager
-+check_return decrypt-keys-2-custom
- ./decrypt3 encrypt3-res.xml
--check_return decrypt-keys-3-manager
-+check_return decrypt-keys-3-custom
-diff --git a/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb b/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb
-index 8f2758bf48..937da24cc1 100644
---- a/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb
-+++ b/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb
-@@ -51,12 +51,11 @@ FILES:${PN}-dbg += "${PTEST_PATH}/.debug/*"
- RDEPENDS:${PN}-ptest += "${PN}-dev"
- INSANE_SKIP:${PN}-ptest += "dev-deps"
++done
+ 
++rm -f "$data" "$data.out"
++exit $ret
+diff --git a/meta-oe/recipes-devtools/protobuf/protobuf_7.36.2.bb b/meta-oe/recipes-devtools/protobuf/protobuf_7.36.2.bb
+index 4b878f6664..ceab09f5f2 100644
+--- a/meta-oe/recipes-devtools/protobuf/protobuf_7.36.2.bb
++++ b/meta-oe/recipes-devtools/protobuf/protobuf_7.36.2.bb
+@@ -56,8 +56,6 @@ LANG_SUPPORT = "cpp ${@bb.utils.contains('PACKAGECONFIG', 'python', 'python', ''
+ CXXFLAGS:append:mipsarcho32 = " -latomic"
+ CXXFLAGS:append:riscv32 = " -latomic"
  
 -# The ptests are not buildable now that pkgconf is being used, disable until fixed.
 -PTEST_ENABLED = False
+ 
+ do_compile_ptest() {
+ 	mkdir -p "${B}/${TEST_SRC_DIR}"
+@@ -92,6 +90,9 @@ do_compile_ptest() {
+ 	# system yet.  So the absolute paths were specified above.
+ 	save_pkg_config_sysroot_dir=$PKG_CONFIG_SYSROOT_DIR
+ 	export PKG_CONFIG_SYSROOT_DIR=
++	# Without the sysroot these are the directories of the build host
++	export PKG_CONFIG_SYSTEM_INCLUDE_PATH=${includedir}
++	export PKG_CONFIG_SYSTEM_LIBRARY_PATH=${libdir}
+ 
+ 	# Compile the tests
+ 	for lang in ${LANG_SUPPORT}; do
+@@ -103,17 +104,13 @@ do_compile_ptest() {
+ }
+ 
+ do_install_ptest() {
+-	local olddir=`pwd`
 -
- PTEST_EXTRA_ARGS = "top_srcdir=${S} top_builddir=${B}"
- 
- do_compile_ptest () {
-+    # The examples look for an installed xmlsec1, point them to the build tree
-+    export PKG_CONFIG_PATH="${B}"
-     oe_runmake -C ${S}/examples ${PTEST_EXTRA_ARGS} all
+-	cd "${S}/${TEST_SRC_DIR}"
+ 	install -d "${D}/${PTEST_PATH}"
+-	for i in add_person* list_people*; do
++	for i in "${B}/${TEST_SRC_DIR}"/add_person* "${B}/${TEST_SRC_DIR}"/list_people*; do
+ 		if [ -x "$i" ]; then
+ 			install "$i" "${D}/${PTEST_PATH}"
+ 		fi
+ 	done
+ 	cp "${B}/${TEST_SRC_DIR}/addressbook_pb2.py" "${D}/${PTEST_PATH}"
+-	cd "$olddir"
  }
  
-@@ -71,6 +70,7 @@ do_install:append() {
- }
+ PACKAGE_BEFORE_PN = "${PN}-compiler ${PN}-lite"
+@@ -126,7 +123,7 @@ SYSROOT_DIRS += "${bindir}"
  
- do_install_ptest () {
-+    export PKG_CONFIG_PATH="${B}"
-     oe_runmake -C ${S}/examples DESTDIR=${D}${PTEST_PATH} ${PTEST_EXTRA_ARGS} install-ptest
- }
+ RDEPENDS:${PN}-compiler = "${PN}"
+ RDEPENDS:${PN}-dev += "${@bb.utils.contains('PACKAGECONFIG', 'compiler', '${PN}-compiler', '', d)}"
+-RDEPENDS:${PN}-ptest = "bash ${@bb.utils.contains('PACKAGECONFIG', 'python', 'python3-protobuf', '', d)}"
++RDEPENDS:${PN}-ptest = "${@bb.utils.contains('PACKAGECONFIG', 'python', 'python3-protobuf', '', d)}"
+ 
+ MIPS_INSTRUCTION_SET = "mips"
  
