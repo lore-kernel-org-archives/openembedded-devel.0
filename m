@@ -1,65 +1,65 @@
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.25853.1798440317086032820
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.25728.1798440316119719997
  for <openembedded-devel@lists.openembedded.org>;
- Sun, 27 Dec 2026 22:45:17 -0800
+ Sun, 27 Dec 2026 22:45:16 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=F4IZF8vo;
- spf=pass (domain: gmail.com, ip: 74.125.82.181, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38aa699ce1cso8430695eec.1
-        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 22:45:17 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Zbbvd3la;
+ spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38d03109f4cso1706316eec.0
+        for <openembedded-devel@lists.openembedded.org>; Sun, 27 Dec 2026 22:45:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798440316; x=1799045116; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798440315; x=1799045115; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=YYhSF/ql95kpmohvjvD9lIHSaWPPHIFPMK90diWBKTI=;
-        b=F4IZF8vo/BKpHM1zOTZ9qItf0eqCw55QEJ9G5xXrkypEMcTxhBmEHswUFSRor1FAXz
-         HbKRkzDnTuuVHyKjOfxEdUeTxCo9txyEogZZqei3+suyZkRWW7qgx4HNhQ7lsr1YLOW1
-         HnrLQLuXdMNW7Tbpth+2Q6i+E3ZQZM/0OR0rIESDnlGWNshT2bY8kG07zzv6seQUvvOb
-         mR3nRIApeXAllCUHwnD9cuRJQocjGDaZI+BiXlAfMltu9S+DyvAchzcgSpwrin5An/zS
-         sPhGXVLJLRJE+5zhgqtZnkSu5hyqgUk/uOXWSSj3BspM7y7v7OCCOtVvI6TTXeMYsbDh
-         yf9w==
+        bh=QlEaH52ghds5MEdPEO3f1WndoCsglRX4FKFXxlg8qQI=;
+        b=Zbbvd3lamfwUJTYYPvnNFgkK55A2jaJy/rlutjZ3NUJvYJPScoyIB0upwNrOHgqhur
+         WYkH2bjQJ5kEmrmeIlXHN3MoCw2i6b8yLk06WsPaFw6h7nboyUvbcZE2bhTWsSUYWT5d
+         QC1qgCR4cJ8rUJpfmvqGyUZKgvujdFppXnaZzL/kczxuPIUnLBeydEOYXszGwy6l8xOF
+         0JEjVo8/3bFawY5B58ze76OmBVQxFWSeV8MHziPOlLD9aTjYgmSv57GBrC+9T+SGofrU
+         XFKfkPJpSWUuo0b28IvPpge3TzN7hStoNi0RsjyRovAcePFoMqH/R3jodofv0wk5v/lD
+         I4Xg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798440316; x=1799045116;
+        d=1e100.net; s=20260707; t=1798440315; x=1799045115;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=YYhSF/ql95kpmohvjvD9lIHSaWPPHIFPMK90diWBKTI=;
-        b=TyBh29IypMrqgxC44YV/9IM8EH90Y4dGLwdvYhRBxhOcUjZfR2R3oYHJekvuS+JlKf
-         mTZAu95AYBa+fIumVrgsOcwX/vcd6cQWnb/OMHURrJ8BnQUW+8Jbp3HuoSzVgsgA5WsS
-         QVtcfQJL8CBDmjR8k5rceSPgab20rgrbEGn51LUjwUWbkmLPNhHItF5z2il3R0CQFDuW
-         8gOSuYApdH1SJ39X5ocNZxaJ2FBMRDd26183hYKSoC+7QdXg1B61mOeB9cItRxGm+FKf
-         3R5B+DI8fs9W9NxoBFV80w14oYcThWmIqjxFcjx2Yalhrl0L4A2w8dmz0OMgjAgPkCNV
-         f+Lw==
-X-Gm-Message-State: AB4q+uEhP21o/hCPSJvwuzLfm5/llXxt7rj8pABX770se8TlhJ7pXUj9
-	coHnUNrUb+acZByPN/r0zGbtQvtWEHbOeXDDg2lZRAfJZ89S3ITSfzoorN7bbTLoSvM=
-X-Gm-Gg: AZFdTZfVwr7EqG7c6GaP/AqxF5hKrMN4C943vNqd5MN45sbdY5MPq/vbsDCNhaRUU9l
-	t2wSbNrGe1V1v2vn5hQiqkXUv71oHlVQMDhuKDgYy1zTqWFAtGa/E2jh3hdu8gLtsfWYSVzGwam
-	vqtvwW37C8Po6aAokU2laVuwZmUJhQ8SmEzOptWaFSsBqVq2GCr+M/yBgNQ4B9tnaJQDnUVJtaO
-	8+krtAXmxdB5VTQVGvoObHDDzcC8kt5uovqJ7hxUMppUT4VSd9jptpxuEhAWz1q4Ar9uVjOk/Zs
-	e+xp9UpIwXSf+0a6LDTBmwr7M9P/TfqORZBYbxh/EVq5t9LXxKBCXfS7IXNu89Ftn1pZR07xGwl
-	e6zVC77eKxM6cfd6BcE2Bzyd8LhUandG4EbeMSpjmotUklI2+YEyw32V6QwkPkbiWN8z08giQBb
-	Vg3NHUj0uwcqtQLYwrZBqDoN3hfxq5X7k6qq+PpHxbuNeecqUsCJVPWj+oFy2OXGvNDk9Fu2oy1
-	bQkfbZrpjaMPIkMYH/t7OU0lZKpo+8cgaa5nakParaOAIazruoTDIoGEiKPL7FAuCWD/UrxRL0F
-	k7og0N0OiwxomORlULRxHxk8Qd7/JZ2ky5E6Ycq0UW7XKQZCfTf/48SyanxQe08HO/fKdYLp8P+
-	f72ThttbxGMD4xucfj4LpF9Oj564/vQtXfFG98Y8AG78rBohIuBAWhAR7Z+t8ltI9PnEFzDp0OY
-	1Ferj1MHIs9huXIe7N10Y6aj/41yEDZlJ88gZBqX8lw+njeVRRXu9QO6D6YyZbdoDXVJKFkn7h+
-	HTi1bkx1VUG+u9740tuGwhptXGYfvx3jVpD8e0JgXlkyMEBXKjSlzaAOsGHZvhevk3E+NXXkv3A
-	C3oagDt0oPOB5umQ9IEG6Pww+Q==
-X-Received: by 2002:a05:7300:dc11:b0:38a:3cd6:10f7 with SMTP id 5a478bee46e88-38b181e6befmr24610788eec.4.1798440316456;
-        Sun, 27 Dec 2026 22:45:16 -0800 (PST)
+        bh=QlEaH52ghds5MEdPEO3f1WndoCsglRX4FKFXxlg8qQI=;
+        b=BmUy8uOFEoPtsL1yNfBPvhQ1Qu3p4N5XwzzKFePbw1xjLBp4vEuEhO0Kmqaf8VpTbu
+         /j3mtuD8Mk1QhHHGMOslVwx04+q3OsF7Y2b3UKLXyTgiO/CxZGtPp7rojUmghyfgbkJl
+         /FmfyKAf7nIWv9brzP/VxjjhbhGM0pdu0lyRnZYMir53Roc+pBvP1Czk/WAWTB6alD4e
+         Bi4AX9IVekkNQL0f4zD9DHCihwoxXKGoeGgZK7Kw+1UgnFsnhUrF0X+h4u8NoM3y28uU
+         Q8bR+F2w5+1OwkpZPj+kaVZUvwkiUecq9/FfIGaaheP3spZUS0txgcEUf5p/X87BkN3z
+         Nrrw==
+X-Gm-Message-State: AB4q+uGYT+qiOBlUtEhpD4mR9ioteHJYMH9UW72zsI+KkIo2Lz67So/m
+	ETYgoeunzi+fGAvDlIT0f1o7F2t+IQGpuK9AUiUM8nzY4L1D0SV7XB2+UCG6nQqxi+w=
+X-Gm-Gg: AZFdTZcPVRdBcfRncvwITwEgFYywcjqXSM5BRAdB+uFPpmSCFjTWB03xvDLYx21X7tE
+	4tm8e6m/ilaYSaZQd+qd55WoDV343uj9E9VONUwOtneWTU919IxFhvT8FF6Wy7skILZaB/HpfyW
+	c4zbEP+PBkNrR0+FUlj9FWPTly+OHY8ngi0nh7t9ZVfITs4VkFXWSTYOrfHJbIV9VJd5Wb1cgNP
+	m8PShSPElRYRia5tiYSBq5MiGV3dA+gMDGPkFMVWdJ1UTeLGDOmiIq/3rMNG6n/I5LbvwiKq/YQ
+	rvdqLEry7mzMNcLMLWAMEoafgYiB0HSVLKiuv+EfEZ/8stKMfT4gZRLaKOIq0kvKIfcCCa0ktrO
+	mXhVTwp1OMT+qxqwDZ5mvMMe+wx6CxShA4DxcyHhD1Eto9AXsIoIc6MzbHr3LYo8tcRsbMznNpP
+	L7CHAezWWFTOY1mL/My9UTo0zqKSzxQPtWbNQ+mMZfEJ4vU7zZ9ZPaM+tcTmSAqP8veKq5f7nN1
+	mkdhLjWimttuLy1ksq95ej3ZwOheGw2UTIAnq/VOeJBMuHFgxO183HeXeW9iZK40ZgWgh+AdHzP
+	qija7SGATFZhAVebGzXxjiCTF2e0+vsDdCSI5tY09o263OIWLjmB3xYVqZ45FMEI4He202OiUdF
+	1QOZheV/M0hjforIiabpGX9bn3XRZNoQqk07fyrSHFlKaXFQgT0WiuUs0GRhvGbBW/dmciBCs6m
+	1q4ksk5D6EPD9LSpjHkPrkxaKTYzQ2vyRWwgsYOpAc43ernMXGz/Nu4ssPLCIRd7n+/jy10dLHC
+	FHgkOCPxomEP9UBSy3CFIqyZH+IvRRA62dY4N7lgt0YshkRo6xyHQmY0nHw2vdI82qJ9jrovKrQ
+	mOWN2MalNMP0Kth9wceaxRHC9BxdMRKae4efm0PzrumSMbg=
+X-Received: by 2002:a05:7300:d505:b0:38a:9316:a3c7 with SMTP id 5a478bee46e88-38b18309a11mr27949440eec.21.1798440315575;
+        Sun, 27 Dec 2026 22:45:15 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm27869186eec.26.2026.12.27.22.45.15
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm27869186eec.26.2026.12.27.22.45.14
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Sun, 27 Dec 2026 22:45:15 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-python][PATCH 4/6] python3-cmake: Upgrade 4.5.1 -> 4.5.2
-Date: Sun, 27 Dec 2026 22:45:09 -0800
-Message-ID: <20261228064511.1121146-5-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 3/6] python3-matplotlib: add missing python3-contourpy dependency
+Date: Sun, 27 Dec 2026 22:45:08 -0800
+Message-ID: <20261228064511.1121146-4-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228064511.1121146-1-khem.raj@oss.qualcomm.com>
 References: <20261228064511.1121146-1-khem.raj@oss.qualcomm.com>
@@ -67,32 +67,27 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Mon, 28 Dec 2026 06:45:24 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135116
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135115
 Content-Type: text/plain; charset="utf-8"
 
-The package now provides CMake 4.5.2, but the recipe uses the CMake from
-OE-Core instead. The other changes are for the upstream wheel builds.
+contourpy is a required dependency upstream, the contour plot functions
+do not work without it.
 
 AI-Generated: Claude Code, Opus 5.6
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../python/{python3-cmake_4.5.1.bb => python3-cmake_4.5.2.bb}   | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-cmake_4.5.1.bb => python3-cmake_4.5.2.bb} (91%)
+ meta-python/recipes-devtools/python/python3-matplotlib_3.11.2.bb | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/meta-python/recipes-devtools/python/python3-cmake_4.5.1.bb b/meta-python/recipes-devtools/python/python3-cmake_4.5.2.bb
-similarity index 91%
-rename from meta-python/recipes-devtools/python/python3-cmake_4.5.1.bb
-rename to meta-python/recipes-devtools/python/python3-cmake_4.5.2.bb
-index 320c16efeb..4717c6338d 100644
---- a/meta-python/recipes-devtools/python/python3-cmake_4.5.1.bb
-+++ b/meta-python/recipes-devtools/python/python3-cmake_4.5.2.bb
-@@ -10,7 +10,7 @@ DEPENDS = "ninja-native cmake-native python3-scikit-build-native python3-scikit-
- PYPI_ARCHIVE_NAME_PREFIX = "pypi-"
- 
- inherit pypi python_setuptools_build_meta
--SRC_URI[sha256sum] = "a6183dc25bcdf2a686caf49e81a7ec2edc92ba408070f1549a3e927a6e8fb5c7"
-+SRC_URI[sha256sum] = "6b4515cbc8b51d587a55470c84b2780c91ea4026bdaf6d60cb9e52af767f7de7"
- 
- SRC_URI += " \
- 	file://CMakeLists.txt \
+diff --git a/meta-python/recipes-devtools/python/python3-matplotlib_3.11.2.bb b/meta-python/recipes-devtools/python/python3-matplotlib_3.11.2.bb
+index b3159a00e6..f38e3712c3 100644
+--- a/meta-python/recipes-devtools/python/python3-matplotlib_3.11.2.bb
++++ b/meta-python/recipes-devtools/python/python3-matplotlib_3.11.2.bb
+@@ -40,6 +40,7 @@ FILES:${PN} += "${PYTHON_SITEPACKAGES_DIR}/"
+ RDEPENDS:${PN} = "\
+     freetype \
+     libpng \
++    python3-contourpy \
+     python3-numpy \
+     python3-pyparsing \
+     python3-cycler \
