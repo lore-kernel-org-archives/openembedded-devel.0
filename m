@@ -1,100 +1,97 @@
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.644.1798569903751063993
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.633.1798569902078079968
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 29 Dec 2026 10:45:03 -0800
+ Tue, 29 Dec 2026 10:45:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=qtlTfUbx;
- spf=pass (domain: gmail.com, ip: 74.125.82.178, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a2a394335so8562304eec.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 10:45:03 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=a//RnqEA;
+ spf=pass (domain: gmail.com, ip: 74.125.82.180, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38ab8092b33so9992509eec.1
+        for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 10:45:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798569903; x=1799174703; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798569901; x=1799174701; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=YbuoRM/C40g7TXozyycS0EvNMCFLbkYspIH42We3FvU=;
-        b=qtlTfUbxygNjcKVUFJad2zDljzJ1tf0TJ20zuTybcp9w5pas+Geh8zlxipH9ef1b5J
-         o64d5jp23bYOb2l73b9V205ggP3qVScdL9pU74sDuski1u2/nliRmJFBzpbX+b61o636
-         byA7tsB6Ll7lJKvWozrxiY8+MOGGWe0Cys6Dr2q7ETJzjksKbNONOD/Fz4JA5OuhSQfz
-         XhnXwkdceIqwlcGhY+Lb77oxN3/VjutgeMNgp1eFIQezZkrXkRcE1QBgX2z5Rg/NMAtp
-         phe8BO1xx/1esqxFsBRVcBlqrsolVdFvo6YSMHE+rYd6igvn9YMTTDjKYNLJGcMw7aJ1
-         K/hA==
+        bh=WJf1LeLzRJcXwd6uGDfa5n3+20NPli+o+OyN19dmYa4=;
+        b=a//RnqEASltcpYI1e7hRtKe1oX9QxISgwio61e4h1RD9Khp47K7lNMO7CfqEyMujwE
+         4Kl8R56Q9CKRVDYmoNr5uSapdugKwjLV7ZdOgLEZXtvAVG42f9dVe4Qvx5Pc3TTKGbeR
+         aDz4wIUDR6xFkEXeBh7jccLAxi8Y4ruacDrvBgjv1o16SRzo3cDre9cIQ/UBW3VsRej5
+         rcD54DViw0cOl9ty5epN6sE1S7JFMTtpsanq0YfTSA+Gt0xRzo5MBDfrUIWO3HNkaz+Y
+         bcGa3p9RtldypZvu8fAAvGOUrb7wSzhKsTFFXVfLX9ore2g646tnpKqJQffBNC8PbZ1q
+         cntg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798569903; x=1799174703;
+        d=1e100.net; s=20260707; t=1798569901; x=1799174701;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=YbuoRM/C40g7TXozyycS0EvNMCFLbkYspIH42We3FvU=;
-        b=obQXYeNw22nmZ88MY6l3JbKWv6ouYu1P7tzlUr/PzY4NCJRh6snjDpVgaGqR2WUNv3
-         9vQhfnCShW6P+81X6vXHJHTrq5BmWsepSho6Ub+Xbo6huzWP+hYBeqVVKyFhOI2Ydyqy
-         Gq4u6U/0XZB4xcfVvpaMpHVUqj+Kx4XoaKkfcYPVj97GWa5X2FIedX/e+U0WS08h6Ool
-         KbCFNk1L+77RwDlAF1yvpG+NPtfzuWK4wGJQVbdJfHM+o4nN4puHMxrLUlHt29vlO4Wa
-         +NM3xYGZagRogqgRUS+OfXf7Si171W6oDcgOFo9kMnOfRFoW9ULk9RWEJdzj2v1eIs1R
-         zq8A==
-X-Gm-Message-State: AB4q+uEaxBkBfODmGNl3dy3Y7JXAF23fLDb5bhC88ntCY6VLDgOTnMUI
-	CgHzsH4GmEoOF8mR9E5Z56CoTB6caQoT9QVuavcwzei7/NoDMQ57MMr2mnBIaJFhFYg=
-X-Gm-Gg: AZFdTZffXtevoDw7sFc7Ug8CeTYV8gd0Cu05Vs5kj/9CPyRgBqg/5iblQHdQSinW8nN
-	+1aXDYP1KvUi6OhyaMpJHDFuzcaDdma1Dcz76tI6Of9wtR2UlS0M/s1uo0v/2FpqMfqO2IZ44QJ
-	JihHOUowv2U5DAXo23aWr1yIt3UlbxntfqMHGChV8P8hPPeOdKP2Z9hyTm+GLocKtkmdYdxo4ak
-	VaS6dwoy3ty5wO1mfeld7Y8iJXQg57IbcbMQc6d8AGyb48y0LsgAtem0dlb2yot3odGZN7rsFCH
-	LnqzJUc6qIjHf4PNsbPrloGUmV84iGX1JZ3s0lEwcHbVbj63hlBLsSFB9Pg4U06qKDg1gYye/Ng
-	8cAkOKPCHWWBG8jk+a91oYJ+gVKAiBdIOjnQtxxM1sUvixuoYlv6RZgK/++WTsLSEdxfOaqhfAQ
-	17jchu6fFXd5JWihbNyL3NKRA4QaqQWRLMrgn4KsOpiP1rZM5xmXRJmkooJ7uHXSTHrnx10CYUH
-	KAvV9stoTHrUXTDX+yhT/jvJVuMtYU01N82lDZWudlEELTp3iRdj2PkkvWfv6zKTMyuJULk3wyL
-	4BkBwekNAdGgdD2DI8SkTIsHkBoseHmjlWhJlDboLT8A8qg+u/mvZR0VC+EInJOeaToHZ+ARQ03
-	BTuV7YhlOk2yN73RjrkA4KsaBVLmdKnuwXvFGJptRJtXkcZZdJcTX5ow8CZYwD13XpRm+/nr1dF
-	zfGkiteaSmqJ+iRirsJpUyatRCoHZX97M20cIIIdfJRE6JZ5250iFULHJC9EA+yld1tVWLz43sH
-	RE6DmxxxiVB+vqz6N9GhEVUAPHga1ViEtbrdo43PXee+x17o8DbPf4x8X6j0dtPC/wvGoUfTr7O
-	zi7HobqxGDajVd3d3dLvRXDyo/rDU3a07/L810k=
-X-Received: by 2002:a05:7300:3241:b0:386:c960:278 with SMTP id 5a478bee46e88-38b182ab6e1mr36730550eec.17.1798569903029;
-        Tue, 29 Dec 2026 10:45:03 -0800 (PST)
+        bh=WJf1LeLzRJcXwd6uGDfa5n3+20NPli+o+OyN19dmYa4=;
+        b=lrEPAOZHTGpLuRFjPfS9RnOB4BSd+GjvmMo5l3ky2cy/vh7s8avPETwLlqzwxQ3DNb
+         +89vY1z856lMu7T3TGt1cTGHGZDs+4xROVZdlfUCKVuMfINlmrnR3O19r4u5v0Rc2wta
+         ZichNLlJxxiAnehSQEw/+0REkcpu4Jfxb3xtQ8AF2Bzvvbg21KEItmhhjNoiEGXNAzBw
+         bclJktu/trZJKmJGbj2D3B+35kG+wxm7dPrYbJPe/CA96cHwp2bd/uEshubh9Pr67Vz6
+         nq53Y8LN8yrSNfZGXiLsQL9H16ajiRJudUrF93aoR+W09BDnsSFK/bgLSH4AT6b6zhmu
+         OdxQ==
+X-Gm-Message-State: AB4q+uEnHlNzHIMMcAB2/bfIIiY99WVQVr3whkiVv7BEjPjMx45iCK/s
+	TTqCe4vDOyo0SJb66glgfrYudlC1h41KtcFnF1ZHr4MwfqHrVdNtYfe1YpmvPTZe5zw=
+X-Gm-Gg: AZFdTZeJU3q67pnVmPjR/k1D6SnZw7ujIO20w1+rySGktINTGZNafNqk9WG40wFvgHn
+	pu40ANoBrnEEpjcrhLwpr4nlQ5o6y/R0EhH2xTgXX+NsCp+qizhTGcYNt196qxvcLvvJvRzFTiu
+	NwQCDFQgvzZ0klJ8gWS1dpg0NB7BT7TwfrKXceIhgDUF8IuReaxJHAYa71tiFnX4RpaSu+4NgC1
+	6+H+DKwo82nnI4SvDSvd+aLGzyk5x9XbJ1oT9yMi18VTxllRjSQzyIOGKxPjxKM+hG6qC2EOZSG
+	XJGyjd6n3oyR6nn9WdD7JBhMZ4FExZuXyGdvVZAVewjuPNbxSEuMwQCbCOOTe+IXycUKPlrjZVb
+	WLSCCEl4p05oi6gFVzmftCv/RwgpxW95MdV6rq9eGcBYYN51vwWzqj+5SmgZrjkGBffmG8fAjBt
+	575kFEkgifztyqCWBBjimeLZnQ6px10SlAnQiRNqAPhim+vkYzzGRgcihYZXAj64ZoAo4z1QQT9
+	1Ag43jgMTjuTX3Tkxanj309+XvSf3jercGsC0+ROK5iFM9VgyiRojJtE2WBcw0rQXExhXBe60Ar
+	bigiZIQfosokPbQJMFSYcelpvJF3BIbWBab+aiwnuwUOyv57UvrtJVVa0EI7sPbUwshlMPDPDUf
+	5PADkKsRdilDTYiNzquhXQmzoPvUPDF6YRbER1mvIrkOuYZy+yJ2AmXI9Vn+BSwmhKTJmz5pZUB
+	IrLcuRYpCVTSi2ixPyJtw1oLwmZ7NfvmV1T5nUjy72xWbCZbzAEZZw/SQLNWXXrIK/WITjt48S9
+	19QKIrfbKdVH06hCB+/IqJz3Opn8LOdDZvVzu6YXCUUTEPQ8cwbU14df7VMubPYSDOv/MujGRra
+	TPKnIVY/rvEF5cTTRHVoQIKOnS9xalgpGs6dCeg=
+X-Received: by 2002:a05:7301:1691:b0:38a:a854:b6fb with SMTP id 5a478bee46e88-38b2787ec1bmr35622250eec.10.1798569901351;
+        Tue, 29 Dec 2026 10:45:01 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.localdomain ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm60529011eec.11.2026.12.29.10.45.02
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm60529011eec.11.2026.12.29.10.45.00
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 10:45:02 -0800 (PST)
+        Tue, 29 Dec 2026 10:45:00 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 05/11] inotify-tools: Upgrade 4.26.318 -> 4.26.330
-Date: Tue, 29 Dec 2026 10:44:50 -0800
-Message-ID: <20261229184456.3644234-6-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 03/11] castxml: Upgrade 0.9.0 -> 0.9.1
+Date: Tue, 29 Dec 2026 10:44:48 -0800
+Message-ID: <20261229184456.3644234-4-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229184456.3644234-1-khem.raj@oss.qualcomm.com>
 References: <20261229184456.3644234-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 18:45:07 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135134
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 18:45:08 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135132
 Content-Type: text/plain; charset="utf-8"
 
-Keeps scanning when a file disappears while recursive watches are set up,
-flushes the --filesystem and --mount output after each event and no
-longer prints [fid=...] lines for events caused by the tool itself.
-inotifywatch refuses to sort by move and close with -d, too.
+Only updates the expected test results for Clang 19.
 
 AI-Generated: Claude Code, Opus 5.6
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../{inotify-tools_4.26.318.bb => inotify-tools_4.26.330.bb}    | 2 +-
+ .../castxml/{castxml_0.9.0.bb => castxml_0.9.1.bb}              | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-support/inotify-tools/{inotify-tools_4.26.318.bb => inotify-tools_4.26.330.bb} (94%)
+ rename meta-oe/recipes-devtools/castxml/{castxml_0.9.0.bb => castxml_0.9.1.bb} (88%)
 
-diff --git a/meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.318.bb b/meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.330.bb
-similarity index 94%
-rename from meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.318.bb
-rename to meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.330.bb
-index 905272c4ef..478542354b 100644
---- a/meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.318.bb
-+++ b/meta-oe/recipes-support/inotify-tools/inotify-tools_4.26.330.bb
-@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=ac6c26e52aea428ee7f56dc2c56424c6"
- SRC_URI = "https://github.com/${BPN}/${BPN}/releases/download/${PV}/${BP}.tar.gz \
-            file://run-ptest \
-            "
--SRC_URI[sha256sum] = "73d10616ed8c9a635d3d7fe7bab9bde81083d545c8a945157e7c3aa184c750de"
-+SRC_URI[sha256sum] = "fb5b2b6d50c8753be107b0b37fbb4a4a428af33491fbc6e740feea0e01a53afa"
+diff --git a/meta-oe/recipes-devtools/castxml/castxml_0.9.0.bb b/meta-oe/recipes-devtools/castxml/castxml_0.9.1.bb
+similarity index 88%
+rename from meta-oe/recipes-devtools/castxml/castxml_0.9.0.bb
+rename to meta-oe/recipes-devtools/castxml/castxml_0.9.1.bb
+index 19a9cd32bd..f1a7cf3c8b 100644
+--- a/meta-oe/recipes-devtools/castxml/castxml_0.9.0.bb
++++ b/meta-oe/recipes-devtools/castxml/castxml_0.9.1.bb
+@@ -2,7 +2,7 @@ SUMMARY = "C-family abstract syntax tree XML output tool."
+ LICENSE = "Apache-2.0"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
  
- UPSTREAM_CHECK_URI = "https://github.com/${BPN}/${BPN}/releases"
- UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+)"
+-SRCREV = "ca6e65192e6cdc729b1614c872d454a213cb8652"
++SRCREV = "2e35b16067d3d44b4e2ccda5240ba85d274f0839"
+ SRC_URI = "git://github.com/CastXML/CastXML;protocol=https;branch=master;tag=v${PV}"
+ UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
+ 
