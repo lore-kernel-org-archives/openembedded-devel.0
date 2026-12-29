@@ -1,312 +1,102 @@
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.642.1798569909341427491
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.651.1798569917063136492
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 29 Dec 2026 10:45:09 -0800
+ Tue, 29 Dec 2026 10:45:17 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=GhV2makW;
- spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3282db206d3so10861765eec.0
-        for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 10:45:09 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=an4BhQKa;
+ spf=pass (domain: gmail.com, ip: 74.125.82.50, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1dc305320baso1385761c88.1
+        for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 10:45:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798569909; x=1799174709; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798569916; x=1799174716; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=/3MY0GhqeO1t+YHzV+cc6s6WHO97GZw8x4bUkd0xNuk=;
-        b=GhV2makWrknUOsUpPJp6PBlXG/usKfXB/g6ITA3TF3zHdjzESjY/fei7Udxohr5i9w
-         Yx0CoGV7BAr94t47z6KdSnMHJWH5KCXuGSJHv9H1STz8V2GrWn6uFT3v2NnhLVCB1/yg
-         1NSMMlZSr6HImXBJV/BTzkXGu324rR2MvwvRbaGXOwLftrpbutxkI4oJKJc90bx4Mfjl
-         L8pYBUECv7I4Bew8V+GuONsAv4UONd1YTRaTAoNLW5aRUoRWEQmy1upHGIhnarYqtBBn
-         M5UtNJGI7I05jBFmHx3mPsxzqlf9mix9mwqCBhIU+56VykeE8fxlzhbq9ihycmnE5+NY
-         GIyQ==
+        bh=clFHs3E4vqEejp9/tOkuqOOcphkW00kTjnnLP/jSJDs=;
+        b=an4BhQKaVXbx388XiwQx7CjjUAOfZtGcN+lxIoJO3BJqxOdKp+TeF6MGQrYU6HJuFT
+         K7p5Iukjc5tvMxOlqUUcyD4kHYy5sN+rRxt8If7WHtCR32Uc662Pw5cFJZwx1YjtwmKi
+         a05pKTRiCfZulcjdLKJ07PD6GkY+z6DvLXt09yVAHyMdPsImgEL+loP24x2t/tlddhTF
+         2tK5Tkr/2RHhxBmxD7mRWmQ15YWhJDnD9yq95o/RGCmJSu1VXFTAlNo9r7vk/rAuq0B8
+         RPZHVneV8VFKl6CS3IkCGgeUKAxSE9iZTQItwLyfm4iYX9z6uoR3WugwtcJ/kVgLeuS1
+         +MhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798569909; x=1799174709;
+        d=1e100.net; s=20260707; t=1798569916; x=1799174716;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=/3MY0GhqeO1t+YHzV+cc6s6WHO97GZw8x4bUkd0xNuk=;
-        b=MZQXd5ZZjEZMUQ7UDmxk57bi7TKKI/Kc2+XumT0BlFmfYEgGU+HPTaVJFgOes7g1iU
-         cLYS3105oQqR5STMwipQrwdd5m+JvI+/4yvdsPuuk4yRipBTgmSAniuj1nzTENI/IHf8
-         1a35LOAaOegKlC6GccnY6Gq6B7vOAtXyBdpykX7mFNUrN85K9bPJ1Z3xxgqIKG1Fi0xv
-         LTM274jecgkAoFxcUfEgU0zkV+CMNQu9UGZVo3UNZ9hpanuSGn2x0Addw2enfA+fCB9n
-         oXybgtoXjCJmjyNAKpMLLVazEIsfAE0X5hIUZAeG+OoBEp+ANKHfQO5vvg0nRldYSMt/
-         cH+A==
-X-Gm-Message-State: AB4q+uFzzjpnAd4bEMX/4YHa8UHk5qoTXQ++IxIZudTRYVdBBw1Cj1F3
-	473i41BdEQr1VbxWGtwF40/+42oN285s+tmT8YWrcJhLEqWI1v8JC8IWg7oh4oJsDOU=
-X-Gm-Gg: AZFdTZfnaxYhspNxjykWoBbypkdGQWzGLIJ3mxZpHgDsseeSD4iHz51N81vCvn2FpSQ
-	klrTrJCNOzkPbkwOrk2+enGSb8S+WuhF1jLxBoiORE/0MM34F8I6OoMkg3FwF7jj9uXrqQPPi4z
-	AVO6qmtdQGm4ZlB31htjCWAdQbflSZwTD1noWEWIHagEIHyDHjpVJTw58JR/eI5Tk/EIkyUd/oX
-	szx2JIVfeUICiSzjycC+HGsOXRgcnfB1bn31yZUJUhjfxBgeNvEwVfXJoBbEs0H6xV9rnJfCXbV
-	dKpXjGAiAzr7hh4raWL5uNdAdjgL46KRzgrUEJRLJk6l+Re+oaC7AeZVOKPBpsHpcymJA7+fsyy
-	Xp3DadDO2thw4OIHuniYCbSgJhFJmMitd/HzW23uydvtIPc+erNZUkzZS5RIL1UfwlgMdhMR/Bx
-	F88lkJRLVHGQni8mqV6rDOrUSBgsDWBXyW5oERdbtqj9BzRJDasl/CHjc93x8+sVr5WDUxOCEEx
-	6at4Ve84b21rvQiXU2uAebKs0/zij5iQcF93u7pBAkw7e98A2RyFI4RbLwaLpMR/cio3ViRjf1q
-	+DK6H5DgZiHbYfCtEwskaebNAMc26QMIbEzyhLWOk5zXBTPW83BdQ6cLCaFv43kXOYjmIw/vfie
-	Q58t3UP7d7YTfWABx2ghjW1xRLMi5eWi+WT6Ic/V5ZaCZGgHnG73sQ2RCLI2AbLMs3X6SqyNoIp
-	RcNeuBs9fzMynUf5I7tRNuTUOk3oov4P9ZEUUJ+7igY50FvUzS0LNiiTu0oSL6mSViUzlBKcVka
-	FjFipZJaSA5lVCfV2+W/Jmy3th22svDiDEdFWLQiwBxJoLBk3KY9j/DwuDfQm9ccuxba/fm+aoX
-	MOubQaEF49gmmnj5/Q==
-X-Received: by 2002:a05:7301:2c89:b0:38d:7823:3aaa with SMTP id 5a478bee46e88-38d78233cdbmr627059eec.26.1798569908472;
-        Tue, 29 Dec 2026 10:45:08 -0800 (PST)
+        bh=clFHs3E4vqEejp9/tOkuqOOcphkW00kTjnnLP/jSJDs=;
+        b=OAXD4ktTKo4EOlrvlBEuGnuRzqtRvFnD+O3Sufvba8dHw2CZvXiTWh09YUTDOxYu59
+         gnQA2U/GDy11UuCrptFIQGZdG98v7QXkQJ3nsF6TwL7AB2AOJOLu5uWtBXHrXZ3skchF
+         hV6DQrAJo6F9UV1342Ukp2NEP4+boVbCM3E3+gkru+NSMlhLYN5mEhjtxIH7j4vROT6W
+         g4uWDV8qMqu2vD3bwLZEmbFSHRWXjMVLAHjCrP9QvvM6AcI/+Pcgzuxr61NS5o5D9Y4m
+         +h15SQHe268nnJTyeeZQU8CT6x/rJy7XZS0QyqYGdAXnsKoDWQy5aOPBn+f0TYEUgAh4
+         g/hQ==
+X-Gm-Message-State: AB4q+uED1s+n3rmaQDv3O3pvPTFlIH+xfwP752cQ+7frYTL8eEGZ1CuQ
+	5+syU6t+DnJeedwnNzHMZEJiTzcXG2w7nkXwTr59oesPwk113o3C0JjhPlIzabpJVyY=
+X-Gm-Gg: AZFdTZclWrW+6HX2vpYhVlBdFN5MdVDD65c92HYs9mK7A55jiLwKyfp90p+2sDdkIfj
+	D+/PUrAqzsJ63a4SdYrKcL6hh3LFEF0M4d0Bgg9B0a1i9wzLNbmEg99ESb32/SzunOUoRJvqx0h
+	HJ5KPrI38xxSHgStVVNvnA5UTWiGOwv7Qy+BS24tfqwel7yFSCE9l+Pjou5rZ84AXOyV1CWVvX8
+	tMlZ6wrc9GF4SXEie3JE+wORtZAaA7NGgkdyTFmxDBpkvmNPZMMazu5ooGdRuyTc0VJVk+R3Epq
+	VxyOqYt1ftP7G/xiLIuYsxTLmrR0Bk1VFtA5TF04xyPYEr1+2hvxIEP0s3I/CMD/m2qDY1yNeSG
+	D4fNDgm9hFKojIOjQgvByj2fbfczA/bxNoclVBj+memTz8or9AmDG89GbTjTVygXnRjjncYukuB
+	hb2nokcVHsFrD2UFlc/2sO9XU1B+SHzi4sd6+4Sc/cS+JJEnnojoT0iRB2wAe2tSK09p8FZNPV7
+	ft/2Gl0hXOWSOXHJRug2ArojnX8nlZ3GD877IYwFdjyY4HcfTanHRLNeBr46DQ9fts/INbzWT+Y
+	UweWa2OfMu9SfiwPhZaZSVF2kEcv0aT4gNgX/+xQ04FosXjF0zJIMeIK2JsrCZItjHUyYX9ThCn
+	ziPyrfBDeBVV9wIlRUHJSQt6R+rri/9lKIG7+hzIg2O+VZaKbEjX9V22UwIMSIAIcNLAEtMIKWh
+	MwuHnzH2ppQlDhwY73/LGgTwklX6MGCmR0/IayA6iyYwBqE4gdt5MOkpJBExCsG9Mg7Xf7Cb8l7
+	2kloLovRdz4QS40nXwLcUFN7qEoKmQ83IajWqv2q1POggA/JlT75Il248+itiTT9nHPdMi6EM71
+	VVwBO7WZiJOU9b5ktg==
+X-Received: by 2002:a05:7022:b053:10b0:1b7:8073:c15e with SMTP id a92af1059eb24-1c9b6d54b05mr25536165c88.17.1798569916389;
+        Tue, 29 Dec 2026 10:45:16 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.localdomain ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm60529011eec.11.2026.12.29.10.45.07
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm82637946c88.4.2026.12.29.10.45.15
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 10:45:07 -0800 (PST)
+        Tue, 29 Dec 2026 10:45:15 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 11/11] xmlsec1: Upgrade 1.3.13 -> 1.3.14
-Date: Tue, 29 Dec 2026 10:44:56 -0800
-Message-ID: <20261229184456.3644234-12-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 4/9] python3-huey: Upgrade 3.5.5 -> 3.6.0
+Date: Tue, 29 Dec 2026 10:45:05 -0800
+Message-ID: <20261229184510.3644310-5-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261229184456.3644234-1-khem.raj@oss.qualcomm.com>
-References: <20261229184456.3644234-1-khem.raj@oss.qualcomm.com>
+In-Reply-To: <20261229184510.3644310-1-khem.raj@oss.qualcomm.com>
+References: <20261229184510.3644310-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 18:45:18 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135140
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135146
 Content-Type: text/plain; charset="utf-8"
 
-Large hardening release: stricter CRL and certificate chain checks, input
-validation and overflow fixes in the core and in all crypto backends.
-Changes that can break users, per upstream:
-- Digest and signature transforms reject empty input by default.
-- At most 10 KeyInfo and X509Data children, transforms and references
-  are processed by default, and XPath operations are limited.
-- ML-KEM, ML-DSA and SLH-DSA are enabled by default.
-- DES is off by default at build time, so PACKAGECONFIG[des] now passes
-  --enable-des. The recipe already disabled it.
-
-The oss-fuzz patches are upstream. The encryption examples use AES keys
-now, so the ptest runs them instead of skipping them.
+Adds JSONSerializer and SignedJSONSerializer as alternatives to pickle. A
+task whose return value cannot be serialized now counts as failed and is
+retried. Fixes rate_limit() allowing too many invocations with several
+workers, lost revocations of running tasks and notify_result waits cut
+short by the redis-py socket timeout. A timeout of 0 now means no timeout
+in Result.get().
 
 AI-Generated: Claude Code, Opus 5.6
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...kip-the-DES-key-when-DES-is-disabled.patch | 40 ------------
- ...ass-crypto-cflags-to-fuzzer-programs.patch | 64 -------------------
- .../recipes-support/xmlsec1/xmlsec1/run-ptest | 30 +++------
- .../{xmlsec1_1.3.13.bb => xmlsec1_1.3.14.bb}  |  6 +-
- 4 files changed, 11 insertions(+), 129 deletions(-)
- delete mode 100644 meta-oe/recipes-support/xmlsec1/xmlsec1/0009-oss-fuzz-enc-Skip-the-DES-key-when-DES-is-disabled.patch
- delete mode 100644 meta-oe/recipes-support/xmlsec1/xmlsec1/0010-xmlsec-build-correctly-pass-crypto-cflags-to-fuzzer-programs.patch
- rename meta-oe/recipes-support/xmlsec1/{xmlsec1_1.3.13.bb => xmlsec1_1.3.14.bb} (89%)
+ .../python/{python3-huey_3.5.5.bb => python3-huey_3.6.0.bb}     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-python/recipes-devtools/python/{python3-huey_3.5.5.bb => python3-huey_3.6.0.bb} (79%)
 
-diff --git a/meta-oe/recipes-support/xmlsec1/xmlsec1/0009-oss-fuzz-enc-Skip-the-DES-key-when-DES-is-disabled.patch b/meta-oe/recipes-support/xmlsec1/xmlsec1/0009-oss-fuzz-enc-Skip-the-DES-key-when-DES-is-disabled.patch
-deleted file mode 100644
-index 7be1bc922e..0000000000
---- a/meta-oe/recipes-support/xmlsec1/xmlsec1/0009-oss-fuzz-enc-Skip-the-DES-key-when-DES-is-disabled.patch
-+++ /dev/null
-@@ -1,40 +0,0 @@
--From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
--From: Khem Raj <khem.raj@oss.qualcomm.com>
--Date: Thu, 12 Nov 2026 00:00:00 -0800
--Subject: [PATCH] oss-fuzz: enc: Skip the DES key when DES is disabled
--
--The encryption fuzzer refers to xmlSecOpenSSLKeyDataDesId
--unconditionally, so it fails to build with --disable-des:
--
--  oss-fuzz/xmlsec_enc_target.c:108:13: error: use of undeclared identifier 'xmlSecOpenSSLKeyDataDesId'
--
--Guard it with XMLSEC_NO_DES like the rest of the apps.
--
--Upstream-Status: Pending
--Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-----
----- a/apps/oss-fuzz/xmlsec_enc_target.c
--+++ b/apps/oss-fuzz/xmlsec_enc_target.c
--@@ -104,10 +104,20 @@
--     int i;
-- 
--     for (i = 0; i < G_SYM_NKEYS; ++i) {
---        xmlSecKeyDataId id = g_sym_keys[i].is_des ?
--+        xmlSecKeyDataId id;
--+        xmlSecKeyPtr key;
--+
--+#ifndef XMLSEC_NO_DES
--+        id = g_sym_keys[i].is_des ?
--             xmlSecOpenSSLKeyDataDesId :
--             xmlSecOpenSSLKeyDataAesId;
---        xmlSecKeyPtr key = xmlSecKeyReadMemory(id,
--+#else /* XMLSEC_NO_DES */
--+        if (g_sym_keys[i].is_des) {
--+            continue;
--+        }
--+        id = xmlSecOpenSSLKeyDataAesId;
--+#endif /* XMLSEC_NO_DES */
--+        key = xmlSecKeyReadMemory(id,
--             (const xmlSecByte*)g_sym_keys[i].material,
--             g_sym_keys[i].size);
-- 
-diff --git a/meta-oe/recipes-support/xmlsec1/xmlsec1/0010-xmlsec-build-correctly-pass-crypto-cflags-to-fuzzer-programs.patch b/meta-oe/recipes-support/xmlsec1/xmlsec1/0010-xmlsec-build-correctly-pass-crypto-cflags-to-fuzzer-programs.patch
-deleted file mode 100644
-index 89b280f086..0000000000
---- a/meta-oe/recipes-support/xmlsec1/xmlsec1/0010-xmlsec-build-correctly-pass-crypto-cflags-to-fuzzer-programs.patch
-+++ /dev/null
-@@ -1,64 +0,0 @@
--From cf60007b5b35ba81d148f20bebd8a0f1d847f5ed Mon Sep 17 00:00:00 2001
--From: =?UTF-8?q?Alexis=20Lothor=C3=A9?= <alexis.lothore@gmail.com>
--Date: Mon, 2 Nov 2026 15:50:24 +0100
--Subject: [PATCH] (xmlsec-build) correctly pass crypto cflags to fuzzer
-- programs (#1443)
--
--Upstream-Status: Backport [https://github.com/lsh123/xmlsec/commit/cf60007b5b35ba81d148f20bebd8a0f1d847f5ed]
--Signed-off-by: Khem Raj <raj.khem@gmail.com>
-----
-- apps/Makefile.am | 13 +++++++++----
-- 1 file changed, 9 insertions(+), 4 deletions(-)
--
--diff --git a/apps/Makefile.am b/apps/Makefile.am
--index 8b3fda22f..a3f3086ae 100644
----- a/apps/Makefile.am
--+++ b/apps/Makefile.am
--@@ -140,6 +140,7 @@ xmlsec_fuzzer_CFLAGS = \
-- 	-I../include \
-- 	-I$(top_srcdir)/include \
-- 	$(XMLSEC_DEFINES) \
--+	$(XMLSEC_CRYPTO_CFLAGS) \
-- 	$(LIBXML_CFLAGS) \
-- 	$(NULL)
-- 
--@@ -205,7 +206,8 @@ xmlsec_dsig_verify_fuzzer_CFLAGS = \
-- 	-I../include \
-- 	-I$(top_srcdir)/include \
-- 	$(XMLSEC_DEFINES) \
---	$(XMLSEC_OPENSSL_CFLAGS) \
--+	$(XMLSEC_CRYPTO_CFLAGS) \
--+	$(CRYPTO_INCLUDES) \
-- 	$(LIBXML_CFLAGS) \
-- 	$(NULL)
-- 
--@@ -240,7 +242,8 @@ xmlsec_keyinfo_fuzzer_CFLAGS = \
-- 	-I../include \
-- 	-I$(top_srcdir)/include \
-- 	$(XMLSEC_DEFINES) \
---	$(XMLSEC_OPENSSL_CFLAGS) \
--+	$(XMLSEC_CRYPTO_CFLAGS) \
--+	$(CRYPTO_INCLUDES) \
-- 	$(LIBXML_CFLAGS) \
-- 	$(NULL)
-- 
--@@ -275,7 +278,8 @@ xmlsec_keyload_fuzzer_CFLAGS = \
-- 	-I../include \
-- 	-I$(top_srcdir)/include \
-- 	$(XMLSEC_DEFINES) \
---	$(XMLSEC_OPENSSL_CFLAGS) \
--+	$(XMLSEC_CRYPTO_CFLAGS) \
--+	$(CRYPTO_INCLUDES) \
-- 	$(LIBXML_CFLAGS) \
-- 	$(NULL)
-- 
--@@ -310,7 +314,8 @@ xmlsec_enc_fuzzer_CFLAGS = \
-- 	-I../include \
-- 	-I$(top_srcdir)/include \
-- 	$(XMLSEC_DEFINES) \
---	$(XMLSEC_OPENSSL_CFLAGS) \
--+	$(XMLSEC_CRYPTO_CFLAGS) \
--+	$(CRYPTO_INCLUDES) \
-- 	$(LIBXML_CFLAGS) \
-- 	$(NULL)
-- 
-diff --git a/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest b/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest
-index 3c837db093..0ba6cd49f8 100755
---- a/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest
-+++ b/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest
-@@ -86,31 +86,19 @@ echo "Verifying a simple SAML response using X509 certificate with xmlsec1..."
- xmlsec1 verify --trusted ca2cert.pem --trusted cacert.pem verify-saml-res.xml
- check_return verify-sampl-x509-xmlsec1
+diff --git a/meta-python/recipes-devtools/python/python3-huey_3.5.5.bb b/meta-python/recipes-devtools/python/python3-huey_3.6.0.bb
+similarity index 79%
+rename from meta-python/recipes-devtools/python/python3-huey_3.5.5.bb
+rename to meta-python/recipes-devtools/python/python3-huey_3.6.0.bb
+index 566f8223c7..c710db35bd 100644
+--- a/meta-python/recipes-devtools/python/python3-huey_3.5.5.bb
++++ b/meta-python/recipes-devtools/python/python3-huey_3.6.0.bb
+@@ -4,7 +4,7 @@ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=5cac039fcc82f01141cc170b48f315d4"
  
--# All of the encryption examples use DES keys, and DES is off by default
--if ! xmlsec1 list-key-data 2>/dev/null | grep -qw des; then
--    for t in encrypt-tmpl encrypt-tmpl-xmlsec1 encrypt-dynamic-tmpl \
--             encrypt-session-key decrypt-single-key-1 decrypt-single-key-2 \
--             decrypt-keys-1-manager decrypt-keys-2-manager \
--             decrypt-key-1-xmlsec1 decrypt-key-2-xmlsec1 decrypt-key-3-xmlsec1 \
--             decrypt-keys-1-custom decrypt-keys-2-custom decrypt-keys-3-custom; do
--        echo "SKIP: $t"
--    done
--    exit 0
--fi
--
- echo "-----------------------------------------------------------------------------------------------"
- echo "Encrypting data with a template file..."
--./encrypt1 encrypt1-tmpl.xml deskey.bin > encrypt1-res.xml
-+./encrypt1 encrypt1-tmpl.xml aeskey.bin > encrypt1-res.xml
- check_return encrypt-tmpl
  
- echo "-----------------------------------------------------------------------------------------------"
- echo "Encrypting data with a template file with xmlsec1..."
--xmlsec1 encrypt --deskey:deskey.bin deskey.bin  --binary-data binary.dat --output encrypt1-res-xmlsec1.xml encrypt1-tmpl.xml
-+xmlsec1 encrypt --aes-key:aeskey.bin aeskey.bin --binary-data binary.dat --output encrypt1-res-xmlsec1.xml encrypt1-tmpl.xml
- check_return encrypt-tmpl-xmlsec1
+-SRC_URI[sha256sum] = "27ad6ea17379603f3f6e97e71771f94ffbf74484dd5b73b9472c9f2bab8d884e"
++SRC_URI[sha256sum] = "31b73f4df43d647cced5a6e566240b01e9d76361064f51523730af92a4c4a171"
  
- echo "-----------------------------------------------------------------------------------------------"
- echo "Encrypting data with a dynamicaly created template..."
--./encrypt2 encrypt2-doc.xml deskey.bin > encrypt2-res.xml
-+./encrypt2 encrypt2-doc.xml aeskey.bin > encrypt2-res.xml
- check_return encrypt-dynamic-tmpl
- 
- echo "-----------------------------------------------------------------------------------------------"
-@@ -120,23 +108,23 @@ check_return encrypt-session-key
- 
- echo "-----------------------------------------------------------------------------------------------"
- echo "Decrypting data with a single key..."
--./decrypt1 encrypt1-res.xml deskey.bin
-+./decrypt1 encrypt1-res.xml aeskey.bin
- check_return decrypt-single-key-1
--./decrypt1 encrypt2-res.xml deskey.bin
-+./decrypt1 encrypt2-res.xml aeskey.bin
- check_return decrypt-single-key-2
- 
- echo "-----------------------------------------------------------------------------------------------"
- echo "Decrypting data with keys manager..."
--./decrypt2 encrypt1-res.xml deskey.bin
-+./decrypt2 encrypt1-res.xml aeskey.bin
- check_return decrypt-keys-1-manager
--./decrypt2 encrypt2-res.xml deskey.bin
-+./decrypt2 encrypt2-res.xml aeskey.bin
- check_return decrypt-keys-2-manager
- 
- echo "-----------------------------------------------------------------------------------------------"
- echo "Decrypting data with xmlsec1..."
--xmlsec1 decrypt --deskey:deskey.bin deskey.bin encrypt1-res-xmlsec1.xml
-+xmlsec1 decrypt --aes-key:aeskey.bin aeskey.bin encrypt1-res-xmlsec1.xml
- check_return decrypt-key-1-xmlsec1
--xmlsec1 decrypt --deskey:deskey.bin deskey.bin encrypt2-res.xml
-+xmlsec1 decrypt --aes-key:aeskey.bin aeskey.bin encrypt2-res.xml
- check_return decrypt-key-2-xmlsec1
- xmlsec1 decrypt --privkey:rsakey.pem rsakey.pem encrypt3-res.xml
- check_return decrypt-key-3-xmlsec1
-diff --git a/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb b/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.14.bb
-similarity index 89%
-rename from meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb
-rename to meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.14.bb
-index 937da24cc1..1c2b58b8c1 100644
---- a/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb
-+++ b/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.14.bb
-@@ -18,12 +18,10 @@ SRC_URI = "https://github.com/lsh123/xmlsec/releases/download/${PV}/${BP}.tar.gz
-            file://0003-xmlsec1-add-new-recipe.patch \
-            file://0005-nss-nspr-fix-for-multilib.patch \
-            file://0006-xmlsec1-Fix-configure-QA-error-caused-by-host-lookup.patch \
--           file://0009-oss-fuzz-enc-Skip-the-DES-key-when-DES-is-disabled.patch \
--           file://0010-xmlsec-build-correctly-pass-crypto-cflags-to-fuzzer-programs.patch \
-            file://run-ptest \
-            "
- 
--SRC_URI[sha256sum] = "7e500061eed734c55d74c786998e7562e55b1aaa72a2dff8ce3130b4c5b832d5"
-+SRC_URI[sha256sum] = "ba4c9c1271ba746582a5b823bdaca31d423a4200489fc452acfd52f3d5073612"
- 
- UPSTREAM_CHECK_URI = "https://github.com/lsh123/xmlsec/releases"
- UPSTREAM_CHECK_REGEX = 'releases/tag/(?P<pver>\d+(\.\d+)+)"'
-@@ -38,7 +36,7 @@ PACKAGECONFIG[gnutls] = ",,gnutls"
- PACKAGECONFIG[libgcrypt] = ",,libgcrypt"
- PACKAGECONFIG[nss] = "--with-nss=${STAGING_DIR_HOST} --with-nspr=${STAGING_DIR_HOST},--with-nss=no --with-nspr=no,nss nspr"
- PACKAGECONFIG[openssl] = ",,openssl"
--PACKAGECONFIG[des] = ",--disable-des,,"
-+PACKAGECONFIG[des] = "--enable-des,--disable-des"
- 
- # these can be dynamically loaded with xmlSecCryptoDLLoadLibrary()
- FILES_SOLIBSDEV = "${libdir}/libxmlsec1.so"
+ RDEPENDS:${PN} += " \
+ 	python3-datetime \
