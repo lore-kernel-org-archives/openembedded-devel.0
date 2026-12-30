@@ -1,65 +1,65 @@
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.8701.1798599038522651218
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.8702.1798599039488132058
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 29 Dec 2026 18:50:38 -0800
+ Tue, 29 Dec 2026 18:50:39 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=uSg+JS6/;
- spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38aa699ce1cso11413798eec.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 18:50:38 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=ICdVb3Qf;
+ spf=pass (domain: gmail.com, ip: 74.125.82.182, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3282db206d3so11463957eec.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 18:50:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798599038; x=1799203838; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798599039; x=1799203839; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=t1sa012yJX3W+1eqSmMsmS/fhdWruFU036kcsGZBS+o=;
-        b=uSg+JS6/8XskOnkry3h4/5rT4IEiWDNIiMzkQm6CehHOh5CA+gHqVPf/0UIhvgSHCc
-         aHef6ASIuPQP4DBOVJUXpYu+FtWNPQFXx1GzEKrbOXH0f1lACGoNLBvfe6bU+1WXQBWc
-         uFSzsvkjZIQnYn317jkqeHxqcTwaC5ec3VU3FOB1ezvA8kejCm9KJY7YjDOeI04Ztk9D
-         XbdQ6HyS4cwENHSZIaRqwjYEC0Q+DprM7aq0Cg/JjJKdRUiHDEOCpHWlS8NzCJVEbz2Z
-         UAM2t16aRffZq0+qYH0HudQGqwNzAkz0YjQk5FuACDaZeTU6UDvuCSjlJnHVMFUGuYyX
-         msmg==
+        bh=7xzuv/m9Em9I41tYZG7hs3GmS3EtGJ2ft2Aw4tuMyC4=;
+        b=ICdVb3QfEEOZMLgc36fBPBWX22qkQqQuwXSEw7/Qwao5EzqrT0OwGeqn6/oH3Xq1ig
+         dwsvJ/OArgs/JTd39NoP/Ay4OM5DSVkkIeAxEsTW3Pg2zwSvvZhesztgHOoBQR3RzHmH
+         Td0FNAUNYaSc1fpUiybSB89DKKncRQ4sUi6Tqp0PG2q2NXbsCRgG++VWPQ3xbwQ3COUo
+         PeUb0w1pfUzp/o6ZHGJv7oSmtG0Z86CHSK9KAazhvOXVcgwFXc6JaRaWsQP407UHFmNw
+         2jYjbSMryNGRjFB501BJbaYE4w9h+iEA+ljx7xzh5DZX3dYmyi58UUDgL5G9Aw1AFR0h
+         AEVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798599038; x=1799203838;
+        d=1e100.net; s=20260707; t=1798599039; x=1799203839;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=t1sa012yJX3W+1eqSmMsmS/fhdWruFU036kcsGZBS+o=;
-        b=YtdO2AgOzSaoJqhmNOePBxRhO0ONwjpUGqL0uCWpthz2f6rKEouAiu+9J072FKckqq
-         9bmA+uLIVNsrGIenGpuPtl6mCmolBsZZzyN3GyW8y/PEdldjwMfjX2CiuBpTkHkn7lSj
-         gTJ/w1k6RyEy5VUO8uiattd9RD2hLtM49dt+/nou/WZhMFGlfkev8j4lPhndnpaQ0EVV
-         ZgBUCKBzLfRxHVz1f2B9sJsjkAzikwO33+IR0PjAvUKmHW8mzyEeCxbBcYGncpo11xGP
-         Fee826IqvDe4k+atzxQEPg7tiDUlhdOjtHgVjRG7b9YiMweNvsEM3NdJ0QL1V0m+UxS3
-         y+yg==
-X-Gm-Message-State: AB4q+uHuruxltkFcfL7N5i5ZILT4HfPQQigSwQd5Vdn+e+xvvkq5QP5G
-	f7EEi7lmA21IPl1uAYHMn3kVjOOk0DfzXGn52Z4jihJRVXATGoVFJgeJDzDk/wMPcc0=
-X-Gm-Gg: AZFdTZfnMBCK0cJwVXFPTg31rvSa3atLfW4aYk1pc+rRbCbosqOIy1HcxE8X97iqJY3
-	d9fUuH07slvmMjsRlorrDGI+SMj3zB3e6h8x7KKbccNNsB5o7mA8TLQHseKgeS/qeD94l4+xEWr
-	93bkYgInCap2XCrvu3tmq28aEvCAsM5uUWoHDQMUKKtGNHKi+xSXLHILY6cEGc6gWGi/iHP7hNa
-	naNhzAvrw+xG+8Dy7etGl7intb4Tvr7I2oVTLlar7H4vUAmmX3hf73G2DPEQQLCDDTqwuQcTRT4
-	gz+QqHhiqG7aut1ZR9cc9PwsVvsGtzBpZC0d0lTC0YUV+AE0rnpP74/uk447gayA1wBYGXX+nyG
-	XfhLBls2R2vGsOp0LsMW+4kMKaPXE1Qc417TyIyNl/BND+Zpg8n99emusF/J9gRI8kBUoxqHxjz
-	RWbQimTGli0//JPOB8hggY6UkNEYfY/4SccKBDq3C/ZxPgEfT4g2ZlWF2IxFLZsP2fWIoE2wCnP
-	sZoooraxYs8BhcXkg0iALwexeHsw0f3bw0zY9+egnaqhqfVbvtr85ps9r3037ASaK3JFWZK0UiW
-	pLCFoJLXsZux67YJ2x93I0kmlDOthLBGExMbtJ/pPHASeI7vj5r/9IHp44FTIdXMfkAQKJrF29M
-	ENbShHvCWAO+kcfhgbcfn50irFjf8FpUYVgVoHJimR6DZ+zmmENOff4kQH5S0JiK7uO1/TSwMSC
-	DF3fYaDtNIzP9Sh2m898AX6z6nNMkQrA7Pt8R0wCsR2y8YF5DL5QeF/cfUyDJBfs85oqxjHrRZW
-	RAzPewbuE2cjAFsF3AnjddvlsfZTAhXl88Y4p+QJkC7oSbRy0cFbKFiZIsAHRvyAAeppj+ksWqh
-	QasVTjJWYO/EgM3VFA==
-X-Received: by 2002:a05:7300:dc11:b0:376:13e5:e8fe with SMTP id 5a478bee46e88-38b181e7552mr35116741eec.3.1798599037832;
-        Tue, 29 Dec 2026 18:50:37 -0800 (PST)
+        bh=7xzuv/m9Em9I41tYZG7hs3GmS3EtGJ2ft2Aw4tuMyC4=;
+        b=xknv+BuTADrzOjG1DM6sR+WlASfrEb1Twts5qCmiJ7juvgXs40ewdgm+OG5snmGY/f
+         Iwe178HuxRDRCxnTX7v0RIJkbmnMASNgQO9mZV98voW4N8bWDbkUAb8JsBDBBw+tsNjh
+         /EYFD3SKwihTqPalUrYCB+BgswYD0VvTGx7VR2dT/bJ6EcC1Xri/iqbJKZO+UfcxVupr
+         PmQfAwPwAxlmfC3lR2TEGBcX/VXSSUp5VizVQMcF+wLZaFTvne5SbRiCVbzh72yMmOKj
+         2KgUPhZad7ZCHDDBlT9Z4WM+pO7XfVcLvx1dxZ9nSEO1k/oACK34xTZSjxfbq6bIFVwP
+         uPFw==
+X-Gm-Message-State: AB4q+uH49hWM8folVbVATnxfGAAmL9RGqEx8HjAz9xb6+MWrzVWrNs8h
+	UEwjqfdsm4prvx7VL83pbGpixGk4r15q9fmCr/eumSmjyvmE69KeiOzbBashw22k8hw=
+X-Gm-Gg: AZFdTZemKRFD9F6/FKpIOwG+Xhg6vUdU7nWl23oYwK2mY54IDkRv6I81UEHoWK5u1tL
+	G4r1N2e0c8c9eyvMxWHpDQ9oWsIkbhorYsQcMbFerDD8e02X8n/j/5+aXibwgXQ27KqTFb7NwYr
+	TQiHNWG1wsMizfjgu9fR169NQukot+OupuZzNrxcQJUou5jL3xvWF2Wc4LpospoqvXBUUAq6qqm
+	rbusITNAuoW5Rm6jy3WzrCGCH6iEKz3CDeVGSSxB4fkSDylmWaoQikIaVMdcJO4GF/xy/JdgO5D
+	/rw8DgjfSQhng2bTybLJls96g9J0XVAXNMO+sIVqN/AU9rAJ7kKTti6LulxFApAWOgbyiu1aZaW
+	ZD7DXQk/6x3+hHCmLqyJY0KBjyt/oZ+8n/3PDXSXbQIwQVXzQpFsv5D9FN/GLE5BRW1BjMTXqUx
+	uQ2OKzOqtnZX66n/0a+cLATksqRToF+nOhPLrQaa6Sqww5u6kCR0FIBN919rMRK0yAS/e/nExze
+	4pLfMO7H8me6hMygw0raUy5GQRt0RLMODm4JKcrgteaJghPdGcQhuuCc1+hyQhQm0C+58ZKu+hT
+	pzwv1F/JLfP+Pp11BMU+zpE8SXLxjTlkOSV9T6gD9XkJEUdnAiAuOxk1k74jQxD4ZYKn/SjLupk
+	Fifg7lJRwdaSA5bX0vKbXB3p1iAHZZKCJLQcO9rpw9K0OmaK1M00uz70aq1KTcuyJLPEwxOivG9
+	ZVAlG//XxE8OaAlle6Rw5URyFFMf0b0hREksC7pkdNGUsutkJ2aWIOdYJABCH5G1zzY4l/ENn4T
+	nYTeBdFgst/qlC/JQ5ZuToe40iF7TB6CFop4SQYIvjm3mgIMqKxY6zYSLw+7ukleLcWV9PCq1tV
+	TMQOARcMmZjh8IvwUVE=
+X-Received: by 2002:a05:7300:434b:b0:38a:7059:7c67 with SMTP id 5a478bee46e88-38b2790a7efmr35892991eec.12.1798599038805;
+        Tue, 29 Dec 2026 18:50:38 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.localdomain ([147.160.63.35])
         by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm101795977eec.4.2026.12.29.18.50.37
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 18:50:37 -0800 (PST)
+        Tue, 29 Dec 2026 18:50:38 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-python][PATCH 1/5] python3-coloredlogs: Upgrade 15.0.1 -> 15.0.2
-Date: Tue, 29 Dec 2026 18:50:31 -0800
-Message-ID: <20261230025035.67221-2-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 2/5] python3-fastapi: Upgrade 0.170.1 -> 0.170.2
+Date: Tue, 29 Dec 2026 18:50:32 -0800
+Message-ID: <20261230025035.67221-3-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261230025035.67221-1-khem.raj@oss.qualcomm.com>
 References: <20261230025035.67221-1-khem.raj@oss.qualcomm.com>
@@ -67,33 +67,32 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 02:50:40 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135162
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135163
 Content-Type: text/plain; charset="utf-8"
 
-Replaces the pipes module, which Python 3.13 removed, so that the
-coloredlogs command and coloredlogs.converter work again. Needs
-humanfriendly 10.1.
+Recognizes bare stream types like Iterator without an item type as the
+return annotation of streaming endpoints.
 
 AI-Generated: Claude Code, Opus 5.6
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...hon3-coloredlogs_15.0.1.bb => python3-coloredlogs_15.0.2.bb} | 2 +-
+ .../{python3-fastapi_0.170.1.bb => python3-fastapi_0.170.2.bb}  | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-coloredlogs_15.0.1.bb => python3-coloredlogs_15.0.2.bb} (81%)
+ rename meta-python/recipes-devtools/python/{python3-fastapi_0.170.1.bb => python3-fastapi_0.170.2.bb} (95%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-coloredlogs_15.0.1.bb b/meta-python/recipes-devtools/python/python3-coloredlogs_15.0.2.bb
-similarity index 81%
-rename from meta-python/recipes-devtools/python/python3-coloredlogs_15.0.1.bb
-rename to meta-python/recipes-devtools/python/python3-coloredlogs_15.0.2.bb
-index 31f75eef62..78591cb8d6 100644
---- a/meta-python/recipes-devtools/python/python3-coloredlogs_15.0.1.bb
-+++ b/meta-python/recipes-devtools/python/python3-coloredlogs_15.0.2.bb
-@@ -4,7 +4,7 @@ SECTION = "devel/python"
+diff --git a/meta-python/recipes-devtools/python/python3-fastapi_0.170.1.bb b/meta-python/recipes-devtools/python/python3-fastapi_0.170.2.bb
+similarity index 95%
+rename from meta-python/recipes-devtools/python/python3-fastapi_0.170.1.bb
+rename to meta-python/recipes-devtools/python/python3-fastapi_0.170.2.bb
+index e6cc1e9a01..b5b3c3248f 100644
+--- a/meta-python/recipes-devtools/python/python3-fastapi_0.170.1.bb
++++ b/meta-python/recipes-devtools/python/python3-fastapi_0.170.2.bb
+@@ -4,7 +4,7 @@ HOMEPAGE = "https://fastapi.tiangolo.com/"
  LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=764e737b117a38d773609885e8d04f0b"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=95792ff3fe8e11aa49ceb247e66e4810"
  
--SRC_URI[sha256sum] = "7c991aa71a4577af2f82600d8f8f3a89f936baeaf9b50a9c197da014e5bf16b0"
-+SRC_URI[sha256sum] = "c84a74f0db021a6af3a22bd99f545b1123cd9a8c35f04935c2eae2c7d5d4f4f8"
+-SRC_URI[sha256sum] = "b193cbcdd04fb9ceaab462039042ac651277c4bd9d03f9ad60b909f9c56607c9"
++SRC_URI[sha256sum] = "fc899877963fd03556655e6cd7b470f232911b9d156c00c4cfed686858d58efa"
  
- inherit pypi setuptools3
+ SRC_URI += "file://run-ptest"
  
