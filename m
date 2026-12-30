@@ -1,98 +1,104 @@
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.8697.1798599033810754092
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8641.1798599029956320343
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 29 Dec 2026 18:50:33 -0800
+ Tue, 29 Dec 2026 18:50:29 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=gWqG2HJe;
- spf=pass (domain: gmail.com, ip: 74.125.82.175, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38acbc73b74so6577714eec.0
-        for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 18:50:33 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=PmRo/e3W;
+ spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38d03109f4cso2086316eec.0
+        for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 18:50:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798599033; x=1799203833; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=4y2U1sG/Q1kQBYcO+JwG3UFPhQxGnSTQcQ50fbuWLuM=;
-        b=gWqG2HJeYzJEHX69BVKlP9mnvdUNA/Pnh5TLS9sASHtNhXE0/AxlbK7tFz7ouoVl39
-         yiLOz9i2RJ9kkPoaOO0wqHpmCJe7paiN0Ek3SfcSpopOSICA7wuM6vxDOGmJ9nI4YPuk
-         tAhYoUQ0PXvftyXf4jtdGvpM3dkfr6nuoFh0I9t6Gim03CsnGI5rxQZ+nhVdkWMJnFX7
-         sjBsHA1a1X8KeKhjpnyRGDcX17iysmhtzWmdsNJ1XsYoCOZzAbfXBPoaFj9sUp8kk8Lp
-         BwOSE8MrIj2cocvL3jMoI0GlNZzrIwj0b/5kc28GLyXGVQRA/GiWQlW7zBYBDE1bXWa2
-         nBwg==
+        d=gmail.com; s=20260707; t=1798599029; x=1799203829; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uh24a8QxwYmzsK3bYEOnZVu+59xVqu2rHDj7Vn3c5Rk=;
+        b=PmRo/e3WSpYh4iOMSMrU9rDFApQArD1aSvpfOBZ8z/KCJKdLFjeqcfwkFbizHee/Qc
+         fdvAc4L5Kz3NlRMkOwn8JJH5CWPn+gnNbHNk52psNffLGR8p/OG4Pn4YM6XLyIfBZzZQ
+         XkQsdWE6pHjxzKc9okBBfghajQsaIYNa4b+DY1xK0JghKcGtF5f8ScgYiQ+qghiIHW/L
+         MZhKDOUSZwA91phWuxybLvYD74bUrk6rNzdjyG8FIE67x3TzXDokTMsXMbJbiKr6fxnv
+         dPVsm9id0U1alXLlPPDUSM/IfE3ycR5q7qoJrQ02uTO3gOe5lmewSViWzO/73BUz0LSK
+         3zuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798599033; x=1799203833;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=4y2U1sG/Q1kQBYcO+JwG3UFPhQxGnSTQcQ50fbuWLuM=;
-        b=U0A6tIBt1PqyuDfbOrmt5+0tS7nTwkm4b/oEu2TkWZK9tjC6fN/5kibzqPJIrjUqo7
-         5eHXLJXTOgyyo44Rtw7xVNY5dIKZ79kLrPbSGX2pyG6k4uZ6vixE2i6QaBvQ4D/WwHDl
-         q7nze9taeAa7xLP3GUzoe7eIBtr058APhafPaEXCRAvEaRGm0Lhy4QigJQFVNQ3mJj5C
-         F0/miK2hon2m8ChgEwvA9COJhRyxtIGHPrr3b6/BpzxnTvIRxtYeHQKRLyFD2p+O6gKJ
-         jg8L/Ej6JsIG3A2bdoun847lsEB0zheGnZsgJIH+GQr46+BEDB60C/HY6NZttQPdNUda
-         VxFg==
-X-Gm-Message-State: AB4q+uEasizl/XXry+cQREQBhTQ6ceyKpLI8dMLzhbSIPr83+4b6GElO
-	9fMcKCnV+J//bhZhcGWmMJeldCSGg0c4J2glKQwqi3EKUaGGpy8Xf+NV6K08/UVLHXo=
-X-Gm-Gg: AZFdTZfiM+4ylcKGbAVmqgCbJ6yHOmIEM+lDIMW539ECnV2dl5FMK9Sx0b5GBhH16je
-	rvMOlKpBSUac/JYqpC6rjvxgAtdXh5+Q9Z24bLBYCFi4c/APgipVQraj3IdKxo2P5xhjE0my9NS
-	FWrIkEk3wuOJrTQFkk90fOvvlecOjAWgDH5L0FhedmVd0QJC8rxM+/j/vUak6FuI4OUuEezRGc/
-	PStqKWA+Q+MNzL2WRJloQg2ROP7P/QQNa/GWByvTByI5bJ5HT5GnBPuIGzzI7t2pNLGJRSEg+o9
-	rnXUyGW8t10az4FTGEvQqp5YNOKSXrg/zTeJQzs+Jcfhkv1wGIjwx39+7vSvd8ibyvrOgZFTJHm
-	9tv9HYzgpzQlc+fxpXXEUeTPPwQXhTQB2fy6xZAzUL1OCYXnVOCj9sUNBVhyf61DlODIimz33GY
-	Jvc6vZGNU/pLVkSIZNiq3k8JvUlZ3JeBBxVEv5Xc3pZqROe8fWQwou94/bkv5BIPanqR4xCwFXd
-	TiYBMqbQ+VryOmw25P5PvOJGn4wDdsBgQpqPdHdYYGqWjxJk5pi2DVA/19SFtdyh5e9y+XTkaM5
-	QtiURj9CuIrGSB3Bw0lAuOx6KVNoeQbBhJCPZ0V+O0KAUJUV+3yH5gMPVKIfza/BYucMdbpR31f
-	VOVmHVv8HfbTTQUIM/76cwzREsfWIbTS7kwYdl4yLMsG6NhtW5xcLifUfNWf/+YPWLX3WVxLP1R
-	AlKaBhFG2MzPV/L/EiicdsbzGXT+S7P4F+6jVKM1t1kKlD5q3DYVzf0cc12ZYwW1K3mHrHsGjLm
-	pepQAe29SRuzY8JD/ntYvsLNSx6TvaoeeAq1vjTeOTQmyCTaLws8IUIcXe+2zO02f52rIP1Gz13
-	MD3dv4i8bk/JCi6gAzu8/PxwE5pzrO4559tJd/Q=
-X-Received: by 2002:a05:7301:22a8:b0:381:761b:f335 with SMTP id 5a478bee46e88-38b278dc188mr40620233eec.6.1798599033064;
-        Tue, 29 Dec 2026 18:50:33 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798599029; x=1799203829;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=uh24a8QxwYmzsK3bYEOnZVu+59xVqu2rHDj7Vn3c5Rk=;
+        b=KF4W96SgFzVbe9J5mb25weC+C/rKVjITasU40VynE4hoqsaRZTqUulrQLVg2/APRoD
+         /ou70p+JCxGNMV+EUom8gL9JxmvJBLcAbdqDywvIdSbOVdd1y/SZTbpysZ5rBfOGbDjh
+         YtoytH48UAxP1PsmjDu+Y2no5d2eLEbFPx8syqyIGQcIDm+B7vxH5xXPuifJ6fZttI6+
+         wz8W+Hyq3XOadNVQEvY38eAdOZdhpTSRWravZO2RK0LOLb6M0H8emvLHGfpTkuk3sNCH
+         oxrTACNyT9kRMFW36zkGXNfXUe19BDpSu9YecatXv8PNbHQh4pXOnVJ0ud1k/LXkkRaE
+         S/oA==
+X-Gm-Message-State: AB4q+uFHVLaSgogIwdx1Xm8J9UILru1Jt8VOOg6Ep9fOL83kIkvAcWaw
+	NYQz9N6sGco8A3hls6Wou/F8uY6I14pff6bQN/2Y5+g+VZoi3qvtAMs5YvozOYH8BbU=
+X-Gm-Gg: AZFdTZfpSHrkft8OorjPJM62D0MjLunygQJHdgwnFP75n/yTd7yjMQQFChs6oDfZ21h
+	Su4ui+8Jkige1BbywLD93NDRJ115gkOP3Wfuwz47xlgx1TgslwPxVr/vG7QgjmiSURdqccBiBqO
+	WYvyRqTWRkBAVpDKjtbq2DFbsyrLp8t4l8kKd6Yx4TK4XRTCexcPBibKkgbXfKvABTNlh6NCH4r
+	x9OfgLlE4CFL5VOFZVubFBZay9Crv+v+YewaXizl3MbW373vpHFcZxCTOCCR3Z6QituXFPfYrSk
+	samBWn+Z2X105LPu2JY4TTJ2lmRYkbqedoEK36QZYrd1W0LWlSqh5CXSlOw2XuhKNnEGAfOlayu
+	35QIco8mOuCysJ8ZoKzJF9NFI0kSXcOCnhhIv893sQB/4Nzs2H2sbkg8ri7Hu/yY55sGmXhbHfj
+	4WxKhX5mX40AjNjhNFtpL1UGm04P+iTIQEijak+un6FeONBRGFSUZnVMwmxsl5Hw47MR+3R1sQV
+	LJyYlpWQyEdpAer1sCEEQowBITmTZLzryWFJop++V/VwXi6uMwZpkXOfQZIee4rWgyHk3h6ZrcV
+	ypu/myuneaylPSsK28B2LWB9o8SMVov7phWilwDBjOB0+QcTOvd0O4d4zC5YkwIL66OcY25Qb7o
+	JgQ5w8hcnHBkVbueJrqjTdv9WD+pbB9XLbp5z7IflXOfnYWwUdO4fC2aoHoDy6vF/nR2zT4BzOG
+	oL7x0Lt5OJKu427UZ6OYMmTTfGvE6kabKDkWRwkR/i7fEiZWJ705M9AwAxLIrzOxsC3jxhDLoPY
+	cjGrq9H0uRauLlBhgV5Gq+9IWBPf/kEUkJWpstEQys/QR4J1TAZRhsPnpi0B1umykSrYHMiW4Mp
+	atjK1DtiyP3O6gQ98r8hLCt/WtVjnDPwz5yCWpQ=
+X-Received: by 2002:a05:7300:d709:b0:386:b089:3520 with SMTP id 5a478bee46e88-38b182e03c7mr34184578eec.19.1798599029311;
+        Tue, 29 Dec 2026 18:50:29 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.localdomain ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm36914816eec.19.2026.12.29.18.50.32
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm36914816eec.19.2026.12.29.18.50.28
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 18:50:32 -0800 (PST)
+        Tue, 29 Dec 2026 18:50:28 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 4/6] rtorrent: Upgrade 0.16.32 -> 0.16.33
-Date: Tue, 29 Dec 2026 18:50:25 -0800
-Message-ID: <20261230025027.67153-5-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 0/6] ledmon, gensio, rtorrent and other upgrades
+Date: Tue, 29 Dec 2026 18:50:21 -0800
+Message-ID: <20261230025027.67153-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261230025027.67153-1-khem.raj@oss.qualcomm.com>
-References: <20261230025027.67153-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 02:50:39 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135158
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135154
 Content-Type: text/plain; charset="utf-8"
 
-Restores large sessions faster, because views are no longer sorted and
-scanned for each torrent. Needs libtorrent 0.16.33.
+Six point upgrades. Worth a look:
 
-AI-Generated: Claude Code, Opus 5.6
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- .../rtorrent/{rtorrent_0.16.32.bb => rtorrent_0.16.33.bb}       | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- gensio 3.0.6 fixes many security problems. The certauth protocol version
+  changes: it still works with older versions, but upstream says only
+  connections with 3.0.6 on both sides are safe.
+- ledmon moved to github.com/md-raid-utilities.
+- libtorrent and rtorrent have to be upgraded together.
+
+Built for qemux86-64, qemuarm64 and qemuriscv64 with glibc and musl
+(ledmon only for qemux86-64 with glibc, which is all the recipe supports).
+
+Khem Raj (6):
+  ledmon: Upgrade 1.1.0 -> 1.2.0
+  gensio: Upgrade 3.0.5 -> 3.0.6
+  libtorrent: Upgrade 0.16.32 -> 0.16.33
+  rtorrent: Upgrade 0.16.32 -> 0.16.33
+  tree-sitter-cmake: Upgrade 0.7.6 -> 0.7.7
+  inotify-tools: Upgrade 4.26.330 -> 4.26.334
+
+ ...include-sys-select.h-and-sys-types.h.patch | 34 -------------------
+ .../{ledmon_1.1.0.bb => ledmon_1.2.0.bb}      | 11 +++---
+ .../{gensio_3.0.5.bb => gensio_3.0.6.bb}      |  2 +-
+ ...rrent_0.16.32.bb => libtorrent_0.16.33.bb} |  2 +-
+ ...torrent_0.16.32.bb => rtorrent_0.16.33.bb} |  2 +-
+ ...ke_0.7.6.bb => tree-sitter-cmake_0.7.7.bb} |  2 +-
+ ..._4.26.330.bb => inotify-tools_4.26.334.bb} |  2 +-
+ 7 files changed, 11 insertions(+), 44 deletions(-)
+ delete mode 100644 meta-oe/recipes-bsp/ledmon/ledmon/0001-include-sys-select.h-and-sys-types.h.patch
+ rename meta-oe/recipes-bsp/ledmon/{ledmon_1.1.0.bb => ledmon_1.2.0.bb} (75%)
+ rename meta-oe/recipes-connectivity/gensio/{gensio_3.0.5.bb => gensio_3.0.6.bb} (94%)
+ rename meta-oe/recipes-connectivity/libtorrent/{libtorrent_0.16.32.bb => libtorrent_0.16.33.bb} (93%)
  rename meta-oe/recipes-connectivity/rtorrent/{rtorrent_0.16.32.bb => rtorrent_0.16.33.bb} (90%)
+ rename meta-oe/recipes-devtools/tree-sitter/{tree-sitter-cmake_0.7.6.bb => tree-sitter-cmake_0.7.7.bb} (80%)
+ rename meta-oe/recipes-support/inotify-tools/{inotify-tools_4.26.330.bb => inotify-tools_4.26.334.bb} (94%)
 
-diff --git a/meta-oe/recipes-connectivity/rtorrent/rtorrent_0.16.32.bb b/meta-oe/recipes-connectivity/rtorrent/rtorrent_0.16.33.bb
-similarity index 90%
-rename from meta-oe/recipes-connectivity/rtorrent/rtorrent_0.16.32.bb
-rename to meta-oe/recipes-connectivity/rtorrent/rtorrent_0.16.33.bb
-index bfa8b5f5e7..e7649d7587 100644
---- a/meta-oe/recipes-connectivity/rtorrent/rtorrent_0.16.32.bb
-+++ b/meta-oe/recipes-connectivity/rtorrent/rtorrent_0.16.33.bb
-@@ -8,7 +8,7 @@ DEPENDS = "autoconf-archive libsigc++-2.0 curl cppunit libtool libtorrent ncurse
- SRC_URI = "git://github.com/rakshasa/rtorrent;branch=master;protocol=https;tag=v${PV} \
-            "
- 
--SRCREV = "e622107c094cc00a77f3910a92b40fa72dfe5a5a"
-+SRCREV = "adcc91711545bcdabb8a38663fecfe4ded05426e"
- 
- UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
- 
