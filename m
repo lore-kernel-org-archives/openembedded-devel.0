@@ -1,99 +1,93 @@
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.652.1798569920581964016
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8639.1798599028223562739
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 29 Dec 2026 10:45:20 -0800
+ Tue, 29 Dec 2026 18:50:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=rOxgggVc;
- spf=pass (domain: gmail.com, ip: 74.125.82.51, mailfrom: raj.khem@gmail.com)
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a3c08d6928so7544499c88.0
-        for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 10:45:20 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=k9pWKAfJ;
+ spf=pass (domain: gmail.com, ip: 74.125.82.180, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33fb4680717so13119226eec.1
+        for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 18:50:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798569920; x=1799174720; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vDq0MWxuwFPXaCA+v/plV4804yjOlb9vZNcJOo1WmqE=;
-        b=rOxgggVc8CTSF9ccCpRWfuFLBR2/gQTLhnZ0CYHlEHQODh55PyuvHJSXJRyKe8wLNk
-         gPTSyhylLRpZPPrFGTLhKz/4VJjK0jyPDX7GMTjVdUCwK2HDzfqTvxmKlIVdX2kzR8KI
-         C0Fkyepf8wJdorF2Yo8VDkRfFrMFqJIv8KPohSaAILw1xuiwBbrjhJu6Fy/kO1SrkWO7
-         PA3SCwF3BWgMomRmirILCz2OWyie0zSGV0+n0EskJHSH3Y7s2geml/LeQs+XWNEH/bsI
-         Qi82JMdhaJNaCL99o9vEozoZ4H3KNYRBWsBv9KdMJVSUWdcHuWjMbHQfCaroHgnL5hGL
-         vzLw==
+        d=gmail.com; s=20260707; t=1798599027; x=1799203827; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/7qUSDTQ7uYA5uk8GQYaVJ9GlgqSqfWubFQ/ij9x4sY=;
+        b=k9pWKAfJBtEuftTn7w98YOiYFyJLoCC6638JC2IckinOdXh54H34EA+WQRJvwHrSBB
+         Ms+i4cX2Z9ETqkmwqL5RWyuO1SYb2L2fCQPPRIzhDpNT7auPfTo0QnYEw0KHw3coLQ2m
+         +6DPdJsTty+6Dvez27qvYaBZz0oyOhpJ1k0F6C3NB4ceA8+QWvM3AFoszcZ1v8/+SMmQ
+         hu9AdRy4HOAFWLhJSUd9jctfDlNUxnyqdsgSLRHxiyz0ac46QT734lvnKEZbnW2QLU87
+         3K8IASDRtE9W+EWFLJ6pbS2wy8FI2Y+EwDi6hllWv2hfjmOo4njfAF+etzmXvPcBjvtO
+         YuyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798569920; x=1799174720;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=vDq0MWxuwFPXaCA+v/plV4804yjOlb9vZNcJOo1WmqE=;
-        b=XHIXQHgADJivF3iTCS82FR8gd+Gpa7lwGPqMQNsnV9+D2ruJ0wrGb3sKZZP8ePXc8X
-         pUR2omUeDM562GrrAJnQ8YAaeEvpS40HNkeyXt6MZOewYR1OmCIgOx4NtVf2qBoXIQ05
-         fG81uRyUwOWcM0p1wm7H3gxeLg37X4pzWjX7SUQ1i8+NQm51XBZI+5UQRmimXnDIsGVk
-         /M6u0ApJJ1Nj6pXrSQ8PoaWQtneY5cRwCZz6nNtMFPradD2pdfLmhxnDxBenevMEL8QQ
-         OPSKUADMsD1V5War3JznewFQ2TO5+jxt9HoPYA+SaadlA8LPFkutORzWs+Mmyto3UEMh
-         iRvQ==
-X-Gm-Message-State: AB4q+uGyITa1EGvjLd+2282KIamaKZQ7X8UZGcighKan76K57I8bjSHz
-	7i+OoJuG9EVPaCNpsvoBU9za42cfDk9bauecTxkCpDMzpjzWopAH43BSlbo7qmJtEI0=
-X-Gm-Gg: AZFdTZdEt+PR+W4JwiyW+SDywSxYkhLy7PbjqU1I60SdQWLt0Em2SU5Ir0uBHcAgFuG
-	vXPwwMxPtyJ1m/Na2XFBgelIMrfq3nYbJOjh8k5e7+zaDtNqlBrogROMLNd8jfevc42TwXzsljy
-	TdnKiaQVv4yYXyuL6jPzE+JTuecbCIdLqAUwW1o8tihE40MXFGvAyJxpHu/hKYAJxduCXLSzHFZ
-	cDtrP/dsdoaK5fKOS6GiZSCb/fISIDvfeu9EWBBh6ODg55b0oI8gwn+P11s7fd/Y0B2WaSfv3wS
-	PMssFGs33Af8X2qiw2Qs+6mRIUFzeuxfPTTQBNk4TZP8eHPcYHME2ZbZH7ozjuwDKv+SrS3kiiG
-	KySkQXJxFjE9w4FxhzZ/wJV32XmbwRCO6DPS/UslemY5qRbdmXdghIg45m0gN6pO/7puM4TyQ0N
-	/QLsUwl8n9lglJCsWMCUsOZ6cYya0Z3thth1qzc/mLAxdIB8FgIrLWwhZ6K2KbNjSWHI6K+05in
-	zrZXwDzVAQTEO+9/uJHf5t0v/IuNp1s+jX7nO+VqWEDLHNek5AlcolZHO4qPvDJ0MxiCuHNwZJn
-	/myx4CbHp3U8DQQMesdognuOdZIci+6B3Kkv6/LIzlNPPPcqj6M4IUa3LuEn5ci5AWgwTdI2z3f
-	GLJR73haeLzSGQUGJKFiUMxCQ8TOTiElle49XQRZ+HQtondXgq7JctioliV/fJTNft25ubXHTih
-	uHp27QMgFw0dwCZCAQMMQwy63iu9waXbsEB31E5/5k7a22407J1E4hTmxCR+6tCnb4nAnvgmkqa
-	4AT3hu8c2/iNJIxqS/eImvwDlPO9ICS/5aj4++7nIPRVxJpkBQRqcnm9n9aH7vpgTmlydRImvhI
-	akBj7ZZg8vs75UXphQ==
-X-Received: by 2002:a05:701a:694e:20b0:1bb:1c51:64d9 with SMTP id a92af1059eb24-1c9b731b751mr23120026c88.20.1798569919914;
-        Tue, 29 Dec 2026 10:45:19 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798599027; x=1799203827;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/7qUSDTQ7uYA5uk8GQYaVJ9GlgqSqfWubFQ/ij9x4sY=;
+        b=Y1YbKKK39jD4dGTRlNgkKP0oFvmcnef7YOFG47ZjFP71qwsrrGPTwjEO2rxL4/J3AK
+         /oYRX0biP5VU/AePe/i11sC7pXKZa0rJ4I/6lGMFtZgNZ7q7r4oBbEzsMdft/AA7AVkn
+         25Zk22ni495cBc8Ao8P1JS4jSjTVRXx5o5NKhgTu0Vhm3qJpZ9dCZ9YaURFN87hcShar
+         juQS2+HBFucR7xiNRelEuViif23K2bD3xOxOtoBJMqm19HcjZEj/hpa0B7zFL2CkA6nj
+         pvzWIxyj9RjZqY9X9KY6A7ViXf73jzakj6zEt18cB8/pPTFmdWvc2bbSzTwL3RcgV2ad
+         YxPA==
+X-Gm-Message-State: AB4q+uGUS7bWibYdgz6Lek+/snUrgb+TAockFbqCzacwjJ0Oa/wUAo8F
+	ysG6GiasJMw58Uy2y5zvnt9y9ZoMaLWxvT66CkKyb4Kd022bkMEZlDTtCVP/At5jn1A=
+X-Gm-Gg: AZFdTZePH4yJh/swZXU/0C9Gfwuy+Fr2K6mqH+0EcQP9XEGkzLzEuYn+gkSodmHQGIh
+	NE6PtxL+qLZ0lx1cKMaS269J1pHuE7b9wQLjOSc7zXhGu54yQeIVb8wr5HWb6bn8agRxJVlxDp6
+	9CuXxpA2MyAXUq9ePLkL56bWni/WP8rhugD7Xue5wqBqGwNbDbHOInUI3fQSsU3K0cMSKLD4Bdj
+	6OWAJp2bFVTtTgKDlX1MOc34uPGwUezEono/BAiIhuOe6ISmL86i6rx9DliQZhcmBBG+C5muf2t
+	PQDR1jBlWFBFPZK4vnFeVPyi4hx2SPJVroUCvPv5qdrLr65/t3uROtn2BpfVhFCn8CcHuCxEktd
+	9evHKPasKz4dHQddW/EpsopDYYfUvVuUjLmhBkaQKktLItif43CAog6LTvauxrWDDPJgG89OXKE
+	o2wefEwNYUK3F4hH6pv/azwDhtSATe8Xa44YJmTc6thnQIgOjZf7LPgEDRyhYDBX9Yhjdfeqds+
+	WPBlRTZRAN34kXGyQxpKXs5rvObsGHXCobFS2miLLj/j+x2/nezPCBVQDw3pNe01PV1qv6xGInI
+	q7nXTHw2MhVXD/CfKLjapE6Lgh0PuWDhicOjCceiPDp9cO9lXNwJ7ahQTulipTd4He9c6EO2HoW
+	Ro7O6DN0XPwTjcgo7BtwfRt1czGwqzdE5kb0UrikcoCOeHg94Dc6ekUNlKumevbeNewZ8Vmpr7L
+	YkJt9aJKTPyrsjVGFfNmpwiow+dN8A3frgUTQXqvISIw1kKbbD4lXWenO4Dmb62/z57NLeMFhAU
+	fSZg3QD0k8KLRQQp5/ylQnyvFFUPgq1rialFvWb1azmrYznDVi+ks3BDq+R9VYgCakMC4gG5246
+	4LxSm643DdlnPOdcQw==
+X-Received: by 2002:a05:693c:88c2:20b0:38d:539e:c21b with SMTP id 5a478bee46e88-38d539eca03mr9849327eec.7.1798599027210;
+        Tue, 29 Dec 2026 18:50:27 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.localdomain ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm82637946c88.4.2026.12.29.10.45.19
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm78368277eec.0.2026.12.29.18.50.26
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 10:45:19 -0800 (PST)
+        Tue, 29 Dec 2026 18:50:26 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-python][PATCH 8/9] python3-typer: Upgrade 0.30.1 -> 0.30.3
-Date: Tue, 29 Dec 2026 10:45:09 -0800
-Message-ID: <20261229184510.3644310-9-khem.raj@oss.qualcomm.com>
+Subject: [meta-gnome][PATCH] gimp: Depend on openjpeg for the jpeg2000 PACKAGECONFIG
+Date: Tue, 29 Dec 2026 18:50:25 -0800
+Message-ID: <20261230025025.66713-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261229184510.3644310-1-khem.raj@oss.qualcomm.com>
-References: <20261229184510.3644310-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 18:45:30 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135150
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 02:50:38 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135153
 Content-Type: text/plain; charset="utf-8"
 
-Fixes ignored Pydantic constraints on Decimal parameters and ignored
-parsers and validators on file parameters. Files opened for parameters are
-closed when parsing fails.
+GIMP 3 reads and writes JPEG 2000 files with OpenJPEG: meson.build looks
+for libopenjp2 and does not use jasper at all. The jpeg2000 option still
+listed jasper, so configure only succeeded because another dependency
+happened to bring openjpeg into the sysroot.
 
 AI-Generated: Claude Code, Opus 5.6
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../python/{python3-typer_0.30.1.bb => python3-typer_0.30.3.bb} | 2 +-
+ meta-gnome/recipes-gimp/gimp/gimp_3.2.8.bb | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-typer_0.30.1.bb => python3-typer_0.30.3.bb} (94%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-typer_0.30.1.bb b/meta-python/recipes-devtools/python/python3-typer_0.30.3.bb
-similarity index 94%
-rename from meta-python/recipes-devtools/python/python3-typer_0.30.1.bb
-rename to meta-python/recipes-devtools/python/python3-typer_0.30.3.bb
-index ac5c86e727..a189ff5450 100644
---- a/meta-python/recipes-devtools/python/python3-typer_0.30.1.bb
-+++ b/meta-python/recipes-devtools/python/python3-typer_0.30.3.bb
-@@ -7,7 +7,7 @@ HOMEPAGE = "https://github.com/fastapi/typer"
- LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=173d405eb704b1499218013178722617"
- 
--SRC_URI[sha256sum] = "bd3dc915be19531d07f0414cef6b93353168238b323a310b48175d1c11aaedb0"
-+SRC_URI[sha256sum] = "fff2bdd2c6e32764c61227ce9c3a631a94af0d049e8a4f01fef528ab5314b9b4"
- 
- inherit pypi python_pdm ptest
- 
+diff --git a/meta-gnome/recipes-gimp/gimp/gimp_3.2.8.bb b/meta-gnome/recipes-gimp/gimp/gimp_3.2.8.bb
+index abc0583778..1dbb8d7ba5 100644
+--- a/meta-gnome/recipes-gimp/gimp/gimp_3.2.8.bb
++++ b/meta-gnome/recipes-gimp/gimp/gimp_3.2.8.bb
+@@ -77,7 +77,7 @@ PACKAGECONFIG[ghostscript] = "-Dghostscript=enabled,-Dghostscript=disabled,ghost
+ PACKAGECONFIG[gudev] = "-Dgudev=enabled,-Dgudev=disabled,libgudev"
+ PACKAGECONFIG[heif] = "-Dheif=enabled,-Dheif=disabled,libheif"
+ PACKAGECONFIG[javascript] = "-Djavascript=enabled,-Djavascript=disabled,,gjs"
+-PACKAGECONFIG[jpeg2000] = "-Djpeg2000=enabled,-Djpeg2000=disabled,jasper"
++PACKAGECONFIG[jpeg2000] = "-Djpeg2000=enabled,-Djpeg2000=disabled,openjpeg"
+ PACKAGECONFIG[jpeg-xl] = "-Djpeg-xl=enabled,-Djpeg-xl=disabled,libjxl"
+ PACKAGECONFIG[libunwind] = "-Dlibunwind=true,-Dlibunwind=false,libunwind"
+ PACKAGECONFIG[libbacktrace] = "-Dlibbacktrace=true,-Dlibbacktrace=false,libbacktrace"
