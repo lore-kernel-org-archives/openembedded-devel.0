@@ -1,98 +1,196 @@
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.16010.1798641177045535298
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.20410.1798655133181364319
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 30 Dec 2026 06:32:57 -0800
+ Wed, 30 Dec 2026 10:25:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=LC1L9xFI;
- spf=pass (domain: gmail.com, ip: 209.85.208.51, mailfrom: t.f.g.geelen@gmail.com)
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6d695597f12so5319064a12.2
-        for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 06:32:56 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=EFoJsiIR;
+ spf=pass (domain: gmail.com, ip: 209.85.221.48, mailfrom: alex.kiernan@gmail.com)
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f1579078b9so3945641f8f.1
+        for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 10:25:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798641175; x=1799245975; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798655131; x=1799259931; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0fbqP7BJRPrhL8yRoxVfKOgqB5sEjYG/rLYt+2mPFLU=;
-        b=LC1L9xFI1+/TEjknP7GEBzeYAod3UE67xKhdB2UP0cJZeKMZNZEk8Uk/Xai0xZdVF9
-         bNoiwSeJZMomcnw8c6Mp/JQsughjmjXOAXOXS0IPHWgVzPRj7yV5IqEysxUs2lzmCaSR
-         FskT8wluan0km8idy2JWERleHSEitUgakaLNWKhrTn2KQLAigP3zYc7VLLt8OAaKKw3X
-         A3pIE8QYnmJVUwOiq1cKJxEfkCN7Wy4xppXxrlXRqRYnS+fd+TZYvFLKWImXKggq3iPP
-         UhpU/2/iH7iU8idZU7SVHZ+VTJeEnOYoB33oCItQM3U8SpPSnkX6DC7TcdoXmhInME/l
-         HRJQ==
+        bh=qriys1WrsLsGOERefC45WYotkX8D1Nekj+8h3lI2xog=;
+        b=EFoJsiIRQTPPloUEySqGZ+GfW9teMm4w5wtDE1ME91Z4PmUjTgIS9GRaBJshA0KNK3
+         c1VP7GswpZcOetgX9r+6bs8ZJ64Zg7NgzMLzPaKQ5YGA1XK1OL1+2OWvxsxBHa3X+SB+
+         TptNpB8apHt5O5gBxLMgweMmPhWoWu8yp4eL/FgUUXaQmPa4i24iwvCO2RWG3s38yHrP
+         Z9BShYYZj+YJ22DBXdjuFgp61CrTwO3TOp0+sXQPFRMyOWYX2aKq5I3Yl8g/NzXKCN3v
+         xPk7ndJHU54Ep1nhAhe6CTNvwtapZUSnuIFkJLRhfRwNbubE0lOgm9WkMisRAXwKdhPX
+         /YpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798641175; x=1799245975;
+        d=1e100.net; s=20260707; t=1798655131; x=1799259931;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0fbqP7BJRPrhL8yRoxVfKOgqB5sEjYG/rLYt+2mPFLU=;
-        b=DSMoHuHEAgRSLARE8WeiikLSt0DPQOySt5fpB5YHTn+In4NGpyXS1lXSe/OiAvyKp2
-         r5dRR8R/80hfDBtyVHuBnMvlswhtX+Nz6y9jtIjjZEDrFgpFqWBByIhd6B0DC6e6E8CZ
-         XSJ4A6bfLzQZCSDpH0peDaeA/R8Az2QNjFerQbLQO2V+4NbfrnQDyKpL2H09M8KYTLuU
-         QkvC4eMRAAGXOswOUi7p+FPd6qsXcmeh7WrJz3gISRYqyr9nNG/GUHatDSiOQ3eAUbjg
-         LTYzFDTPXa+djC/7HM1FTiMgxo/cHlo2q7w2XsLmDn1g1riU8PPchKLgd/sMCPBbl7B8
-         TwiQ==
-X-Gm-Message-State: AB4q+uEIHDakPRmgk/6MHTDngq4D9xYjLudpI2ezpA65T2PHk1G6vniO
-	OVOO3bPBgp2A1dPsV5FQApSwaAmxZveScRZNw2baJTCtRiZ8KL/Ni9ObK08adA==
-X-Gm-Gg: AZFdTZd9QnMIKiw/GEVLU9Z31obDbUwrkats0ISz4yTS7qq8/Ibsu65+7qCzN72M2NY
-	+54/AyMGHrYQIp1bpuLyV7jbiZfqwmdAbS+BLyDX30e/a5WuXKYU75TWEVXP0b+7q1/MspBU28k
-	3DOOzR1amUKHkPxpwYxVlSWRc+bPJQ009uuqqYxQ0NYyLeGPmbf9GMSjhZeTPKRgw74DVPRUvgY
-	ezswIMIiRTpjzbvRM+h9rbGEYNf2uNkEJpOxl2k+ka2BQdwKl9GonBlnDMIB2w556APzogn2khk
-	zgsmFsyKzosLsD1v82h7bwUkic2EBIsU2aYXeu/yX/h1Tsqz4kB4+ovjh4p26aoxTMYeE53xjpw
-	DeDzDwaAuy1+yVZ7b50ckK0i4X0ZoJdS56v7r/GGgSY3auc5qmA+4rr+Pc5ftPDsL2bZ8wCMom7
-	Gdr1hRVoovVXcgzj28Z+fJTdPsLO0PrUHQq+rIUfNDbT9+OZ2soGOODNS6ze0lLHrhcdRVTacwN
-	7gd+mWpqueEnS0oNUjzhz9eUdFVwAtJTFmswEjLnAp927ceUh7+gCv11gV/NNk7F7h19sEx4ax5
-	SnNMBQDp25jlGnguefZ1CmTThVhV0W/ys4REZCfPN4dHVGLhAkBRxOnkG9ZonCpuA2YXc1V+3y/
-	wKfTDXAdtg633KhWxBseBM1w48TTkKyqz9vJ+FWgDoMMUtYA=
-X-Received: by 2002:a05:6402:c4d5:20b0:6d2:bbaa:a75e with SMTP id 4fb4d7f45d1cf-6d2fef259c9mr9369763a12.13.1798641175167;
-        Wed, 30 Dec 2026 06:32:55 -0800 (PST)
-Return-Path: <t.f.g.geelen@gmail.com>
-Received: from control-center (21-174-98-95.ftth.glasoperator.nl. [95.98.174.21])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6dfc85045f2sm1451233a12.16.2026.12.30.06.32.54
+        bh=qriys1WrsLsGOERefC45WYotkX8D1Nekj+8h3lI2xog=;
+        b=ZPCR0Eld9LP3VDcESLvjRVMhY6sCGG9BWwc4Q8T1zVJmtIboLqNkfOophMMRtNNZjg
+         P7Q9nNvHDgG7PdycLORXebUSAGvVmhCE0uqrKIvK+1VaW/g+q50j8L7kvKA3BJ3RJwy1
+         wS6mXZJq6tdvHeKjkh2VED5S1EYmuMeW1ZDzrUeQFyPHyncda2iAP15xuNnEFWE/8P93
+         q9eehRfKf7TLjY2qRFbEc6XO+L0mpWfYP1bxpdrSVNOJ0XdjAUU7uQQGecTx+MBknkrv
+         ZZxvzmQltMMNQDb+MrGzl9sp2AJ0YvR9M/piv6zBzlArMP9iWT1G0WrJV5SWIoT0yoWb
+         vOLw==
+X-Gm-Message-State: AB4q+uGIQWj1b8lqqzQz7Vy9HgYKUkfU0AWmrcRkWqKgj+wTWIyTA5QH
+	hMPd4zicYIp71VtcjIRowaGb9XWI3sajmZrmsWBvWIKKkvvK0l6tPs8pOYWqcw==
+X-Gm-Gg: AZFdTZcW3fq1eajOjAmrb9AmWCvHYh6Jq9CycMm8SXurc+GCcSEPP4ncVZyZZGeVIhb
+	ijmr4hJHs2fG2TMG2/g+Epln/fZxDkEFV01JOqvw+1DdpSbUMqXgOSPSSwn5kpsthd+xPYYbfQT
+	5R64N+on5a+aqJdykdoHiA9auWW36cUAB/9kZ6QjI3wip3YTsDU9AFoNNWtG5Pk7muZEqdmMbLP
+	+E/2iZ+4Ji2xX1900ge/z2wwVNxOjKpjce1RPddm3KA+jkyGaF0b9P1Fjrxh4srk3VAuutrGcHN
+	jJrXl7GDIm6qzUJcTTSNyuhJAoOCt/i0Q2DwIEL6w4feknOiahEGmojpMIEALvGNp5nUFO8yzTP
+	wUdWyJpeOnd47GG5cK6Ck7mo7KwGU1ZEx52TZLytsV65BePAQDMu8yOfXUXD0qsSk9LLr8/CxWj
+	Izbe+vDQB0YFt3CXMsgWfieicysCM7q5N67nTr6c6dAkWPm2c7f4rEaaLbYyhC/o+yG2Cmh361X
+	Q1YxB/o+tOp8vGa/zo//G0Jqz/UyBm7CerOlbS4YSBnd/MaoVIF2K1l3u9idt/yTfSMCuISuZ3a
+	HHbn8pyv4AvNLQjwfcM/2QbXQAr2mBPh6D4mW6AFPQujhcQF1wb+pWBRIdp9H5mvzIOoTMn26tK
+	uviq+wMG0nGv44/u/SueuOOSiOZfmqkA1NQ==
+X-Received: by 2002:a05:6000:2c11:b0:4f1:4b35:5406 with SMTP id ffacd0b85a97d-4f14b355502mr38070239f8f.32.1798655131328;
+        Wed, 30 Dec 2026 10:25:31 -0800 (PST)
+Return-Path: <alex.kiernan@gmail.com>
+Received: from localhost.localdomain (cust18-dsl93-89-130.idnet.net. [93.89.130.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f01653ea71sm55581092f8f.13.2026.12.30.10.25.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 06:32:54 -0800 (PST)
-From: Tom Geelen <t.f.g.geelen@gmail.com>
+        Wed, 30 Dec 2026 10:25:30 -0800 (PST)
+From: Alex Kiernan <alex.kiernan@gmail.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Tom Geelen <t.f.g.geelen@gmail.com>
-Subject: [meta-python][PATCH] python3-isodate: add ptest support
-Date: Wed, 30 Dec 2026 15:32:36 +0100
-Message-ID: <20261230143235.3446795-2-t.f.g.geelen@gmail.com>
-X-Mailer: git-send-email 2.53.0
+Cc: Alex Kiernan <alex.kiernan@gmail.com>
+Subject: [meta-filesystems][PATCH] mount-archive: rename from fuse-archive, upgrade 1.24 -> 1.26
+Date: Wed, 30 Dec 2026 18:25:15 +0000
+Message-ID: <20261230182515.663640-2-alex.kiernan@gmail.com>
+X-Mailer: git-send-email 2.43.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 14:32:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135171
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 18:25:34 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135172
 Content-Type: text/plain; charset="utf-8"
 
-Signed-off-by: Tom Geelen <t.f.g.geelen@gmail.com>
+Google has archived fuse-archive. Its maintainer continues it as
+mount-archive, with the same history; the program is still called
+fuse-archive.
+
+Drop the libarchive RPM patch, 1.26 has the same fix.
+
+Changelog:
+https://github.com/fdegros/mount-archive/releases/tag/v1.26
+
+AI-Generated: Claude Code (Claude Opus 5.6)
+Signed-off-by: Alex Kiernan <alex.kiernan@gmail.com>
 ---
- meta-python/conf/include/ptest-packagelists-meta-python.inc  | 1 +
- meta-python/recipes-devtools/python/python3-isodate_0.7.2.bb | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ ...ibarchive-builds-where-RPM-is-a-form.patch | 49 -------------------
+ .../fuse-archive/fuse-archive_1.24.bb         | 20 --------
+ .../mount-archive/mount-archive_1.26.bb       | 24 +++++++++
+ 3 files changed, 24 insertions(+), 69 deletions(-)
+ delete mode 100644 meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive/0001-reader-Support-libarchive-builds-where-RPM-is-a-form.patch
+ delete mode 100644 meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive_1.24.bb
+ create mode 100644 meta-filesystems/recipes-filesystems/mount-archive/mount-archive_1.26.bb
 
-diff --git a/meta-python/conf/include/ptest-packagelists-meta-python.inc b/meta-python/conf/include/ptest-packagelists-meta-python.inc
-index 8d34e31e63..7435ddd2f2 100644
---- a/meta-python/conf/include/ptest-packagelists-meta-python.inc
-+++ b/meta-python/conf/include/ptest-packagelists-meta-python.inc
-@@ -66,6 +66,7 @@ PTESTS_FAST_META_PYTHON = "\
-     python3-inotify \
-     python3-ipy \
-     python3-iso3166 \
-+    python3-isodate \
-     python3-jdcal \
-     python3-jsmin \
-     python3-meteorjson-orjson \
-diff --git a/meta-python/recipes-devtools/python/python3-isodate_0.7.2.bb b/meta-python/recipes-devtools/python/python3-isodate_0.7.2.bb
-index a87373ddd4..4ac1c433d5 100644
---- a/meta-python/recipes-devtools/python/python3-isodate_0.7.2.bb
-+++ b/meta-python/recipes-devtools/python/python3-isodate_0.7.2.bb
-@@ -6,6 +6,6 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=0f15bda312de78bcdcac1df0dc536f48"
- 
- SRC_URI[sha256sum] = "4cd1aa0f43ca76f4a6c6c0292a85f40b35ec2e43e315b59f06e6d32171a953e6"
- 
--inherit pypi python_setuptools_build_meta
-+inherit pypi python_setuptools_build_meta ptest-python-pytest
- 
- DEPENDS += "python3-setuptools-scm-native"
--- 
-2.53.0
-
+diff --git a/meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive/0001-reader-Support-libarchive-builds-where-RPM-is-a-form.patch b/meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive/0001-reader-Support-libarchive-builds-where-RPM-is-a-form.patch
+deleted file mode 100644
+index ae6d68150976..000000000000
+--- a/meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive/0001-reader-Support-libarchive-builds-where-RPM-is-a-form.patch
++++ /dev/null
+@@ -1,49 +0,0 @@
+-From 2d7f7e39af9d68360997434c7680a644d7127987 Mon Sep 17 00:00:00 2001
+-From: Khem Raj <raj.khem@gmail.com>
+-Date: Tue, 28 Jul 2026 18:00:36 -0700
+-Subject: [PATCH] reader: Support libarchive builds where RPM is a format
+-
+-libarchive is moving the RPM reader from a filter to a proper format
+-(libarchive PR #2846), which drops archive_read_support_filter_rpm()
+-from the public API in favour of archive_read_support_format_rpm().
+-Distributions carrying that change (e.g. OpenEmbedded, which needs it
+-for RPM 6 support) fail to build fuse-archive with:
+-
+-  lib/reader.cc:509:9: error: use of undeclared identifier
+-      'archive_read_support_filter_rpm'
+-
+-Pick the available API at compile time. ARCHIVE_FORMAT_RPM is defined by
+-archive.h only in versions that provide the new format entry point, so it
+-is a reliable feature test.
+-
+-The new format appends the payload decompression filter itself based on
+-the RPM PAYLOADCOMPRESSOR tag, so the remaining registrations are kept
+-unchanged and stay harmless.
+-
+-Reported upstream - https://github.com/google/fuse-archive/issues/63
+-
+-Upstream-Status: Pending
+-
+-Signed-off-by: Khem Raj <raj.khem@gmail.com>
+----
+- lib/reader.cc | 6 ++++++
+- 1 file changed, 6 insertions(+)
+-
+-diff --git a/lib/reader.cc b/lib/reader.cc
+-index f336fa0..5bc3708 100644
+---- a/lib/reader.cc
+-+++ b/lib/reader.cc
+-@@ -506,7 +506,13 @@ void Reader::SetRarFormat() {
+-
+- void Reader::SetRpmFormat() {
+-   Archive* const a = archive.get();
+-+#ifdef ARCHIVE_FORMAT_RPM
+-+  // Newer libarchive handles RPM as a format rather than as a filter, and
+-+  // appends the payload decompression filter itself.
+-+  Check(archive_read_support_format_rpm(a));
+-+#else
+-   Check(archive_read_support_filter_rpm(a));
+-+#endif
+-   Check(archive_read_support_filter_gzip(a));
+-   Check(archive_read_support_filter_lzip(a));
+-   Check(archive_read_support_filter_lzma(a));
+diff --git a/meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive_1.24.bb b/meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive_1.24.bb
+deleted file mode 100644
+index 884d59e9a7b6..000000000000
+--- a/meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive_1.24.bb
++++ /dev/null
+@@ -1,20 +0,0 @@
+-SUMMARY = "FUSE filesystem that serves archives (zip, tar, 7z, iso, ...) read-only"
+-DESCRIPTION = "Mounts an archive file (e.g. foo.zip, foo.tar, foo.7z) as a \
+-read-only FUSE file system, without extracting it to disk first."
+-HOMEPAGE = "https://github.com/google/fuse-archive"
+-SECTION = "base"
+-LICENSE = "Apache-2.0"
+-LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
+-
+-SRC_URI = "git://github.com/google/fuse-archive.git;branch=main;protocol=https;tag=v${PV} \
+-           file://0001-reader-Support-libarchive-builds-where-RPM-is-a-form.patch \
+-           "
+-SRCREV = "3e1298e581c169313db994a1a237afafa908d39f"
+-
+-DEPENDS = "boost fuse3 libarchive"
+-
+-inherit pkgconfig
+-
+-do_install() {
+-	oe_runmake install 'DESTDIR=${D}'
+-}
+diff --git a/meta-filesystems/recipes-filesystems/mount-archive/mount-archive_1.26.bb b/meta-filesystems/recipes-filesystems/mount-archive/mount-archive_1.26.bb
+new file mode 100644
+index 000000000000..856dfc603eab
+--- /dev/null
++++ b/meta-filesystems/recipes-filesystems/mount-archive/mount-archive_1.26.bb
+@@ -0,0 +1,24 @@
++SUMMARY = "FUSE filesystem that serves archives (zip, tar, 7z, iso, ...) read-only"
++DESCRIPTION = "Mounts an archive file (e.g. foo.zip, foo.tar, foo.7z) as a \
++read-only FUSE file system, without extracting it to disk first. The program \
++is still called fuse-archive."
++HOMEPAGE = "https://github.com/fdegros/mount-archive"
++SECTION = "base"
++LICENSE = "Apache-2.0"
++LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
++
++SRC_URI = "git://github.com/fdegros/mount-archive.git;branch=main;protocol=https;tag=v${PV}"
++SRCREV = "535d99bebf3b53e7f8f97111f90bf4373c3d15b3"
++
++DEPENDS = "boost fuse3 libarchive"
++
++inherit pkgconfig
++
++do_install() {
++	oe_runmake install 'DESTDIR=${D}' 'PREFIX=${prefix}'
++}
++
++# The project's name until 1.24
++RPROVIDES:${PN} = "fuse-archive"
++RCONFLICTS:${PN} = "fuse-archive"
++RREPLACES:${PN} = "fuse-archive"
