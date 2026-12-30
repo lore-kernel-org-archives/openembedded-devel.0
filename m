@@ -1,165 +1,107 @@
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.8694.1798599030946183050
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.8642.1798599032044418744
  for <openembedded-devel@lists.openembedded.org>;
- Tue, 29 Dec 2026 18:50:30 -0800
+ Tue, 29 Dec 2026 18:50:32 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=iTTViEB0;
- spf=pass (domain: gmail.com, ip: 74.125.82.176, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-33fb4680717so13119275eec.1
-        for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 18:50:30 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=yiU9y22i;
+ spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38af265f23cso14976010eec.1
+        for <openembedded-devel@lists.openembedded.org>; Tue, 29 Dec 2026 18:50:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798599030; x=1799203830; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798599031; x=1799203831; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=veap213dAU80vjKvW9Wt+dOxHhsX3AsNjlA/NA6+UEU=;
-        b=iTTViEB0ROXUbHt36s19pkDpmiidMo4Fs5apTWQ/DVSeI6rj0NDHxEJYGoOPU6iMk8
-         VNYXqmkyLwTK8PzfpHxKgWPddRSubEnKmMybDYttwGH9YfiwYsxZNb6P71dSUOWn/DsC
-         ZXQkOngsKZXqCwxX4p/9dVOnaQuA+Ko2tUgZ21MkKmabUoz/BY/c7kOphWbJ6MnTfIhF
-         WjidSoqfrrObORCuNTV93P4if2edCUkymND2Whk/GOaEr8r9+MnQMkCAuaXNFAkFhNuf
-         olmp/jZTLLxskoCaRee59ir4OZfdMk2hY9ycmM86uoR94J5Mne/ndTxMNEjvELqlgvF3
-         UA6g==
+        bh=9NDvpS9FbYyNvYdc4iDk7anThkkvA9qsLNh4KNgKQ2g=;
+        b=yiU9y22iadyalcb11yn3NAtpyj9Al/3YDOGMW3wOPVOabwfBjdhabAlfD/F5Hjh0HE
+         prrjgZ06Q1GpoaTkNXm0nrgrq36GVd6UGUj3O4B75EPF0BAC/nGYPB8ISsacoelcTvM2
+         P20mBXxN2Z3g9r0DlzVGX49OYCEKa/x7Q/6Feyw+1qOvsNXYlmBnEaSmKc3P2SRupai2
+         fNuGcvro9SaEK837VuGz5cBN9kSdtsEarsiRU+mb+dq0jpquls9uckxB0XfK/tw9/ysb
+         cgyg/JJRcZ3ZrK4HN4H5thr00aXwbCiyQVkgse0hDPJSusqgAXXVgIbUeu8dw8uWyNe+
+         +Zqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798599030; x=1799203830;
+        d=1e100.net; s=20260707; t=1798599031; x=1799203831;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=veap213dAU80vjKvW9Wt+dOxHhsX3AsNjlA/NA6+UEU=;
-        b=cS+1vwbGwy6mtgKUYyQ8qTrLISI2uUwLLDHgES4nvTspDePvvqcJYMctOvYKiA+0pJ
-         5Q/azqkyhokzx8HUGBaf5A1dwuCoM9oJEFlkge/8ITCCjNDzlGiSt7PdP4m9gWXiNS9R
-         xZztGk3ZicMeRzWAL8Y+irq1+1zQ91JCNh923jm5y+eB/VrUBQKLCCddxu9G5us0WLzD
-         coRN3bP/fwuZLz4mOyDnsnZCTq6Vo+c75pNOdaTiHU+EQiUtSGqYfYt3DcB54QjaTlcA
-         MvZpKN6sCCdBDCMVCr3ELt/znjK5vrMvgoTGy7Is9/FyZSzucCjokLJF/kBg0djl54Zx
-         eb3A==
-X-Gm-Message-State: AB4q+uHZqJRU7Wktih24DKvgFjOpuzVu2tF0bs2uTR2zhWYcsvRtDAWD
-	bNb/Y/luKo/BCLrcjB/v8KoClFd06R+y0hCzH4fvyWSu+M9ITYSGtBUmsJxE+801F8U=
-X-Gm-Gg: AZFdTZfHn1ypqAKvObV548VV6XtG4DWPoq1mWYQQAq3HBHy0kFZv3dN2yWKOJNIHJND
-	BKqlUk+yy5+G7txqC/YB3APtKkjtJE3dQkBukxVXa/WUYnpEkGKRoBZXbTJZiC1PhAssgN7uXOZ
-	xn1hcQFCkkO7SCr42dxfUZTKqn36VHEwd+FH+qbGyvhjgVV7aQm11DafCxspPoJPpzdWcuFGeZq
-	XFonX3JxTvEaM4zjiekwHxGcqrqnXECZJCppiN8j/dV7KtW7HciRYts9O7tYn1qHULK+tFhlhDv
-	SFT3AdLz42VsHD/dxIvcNfmaO+zKXAwk46hOX+JORzD3OzB8PxDI9r0jt07pL2SUota24M8brqV
-	+AzeogFXL2EqUzoxT6d3OP+8V7SkmiSDCOWscb/2Z76L8RaRYW3ZZNIKZlRhbev74Sm+iw4Bxsi
-	DtoqxMHNalW/FtipyNhJYN+FWNhlZJJjbWQgH7ft6Rqjs710pUygIaMutTLKJBL8E0qC2Oacxtd
-	0wXckeu/DPDE6SbdGXaiQbYQTjw8YVEedSZ8jDfZZMeYsCGCSHDLg8hKlx987k1xGlXgXqnKJ28
-	Q0Yq4+hadkZnv6Tf8dVgO7fMQ2OOYQFarSnegwflgZURROXXkLSTLezY3R81zmAY8Vk9YvLSdTm
-	ZagstLXGPGV+hoUtyiG/o7J4Tg3swbOjbSwlwvOVdxlD+nhxqXCgaJ+U0iDHMnHehdjGnQ+2ZlL
-	qFsjB2t1AOYGcnue3uTWrqiOq1I1MtG8sU3dR/RlR9WAkogJwP0kEK+jpPiddjgKGpZebG3RwoS
-	PbxmFcAeVgoufo9CMPZ3hSfzcivvdgXFoQHA69/mc5aHrJ/vm5BK+qRdtPtiroiQA/JDCvFdsLz
-	V3f0cd6mHnLsgLx7Sw==
-X-Received: by 2002:a05:7300:fd13:b0:38a:42e6:f9f with SMTP id 5a478bee46e88-38b27aa251fmr30649885eec.25.1798599030188;
-        Tue, 29 Dec 2026 18:50:30 -0800 (PST)
+        bh=9NDvpS9FbYyNvYdc4iDk7anThkkvA9qsLNh4KNgKQ2g=;
+        b=G1uZ/pW76nS0cToIaLTg0tpIBEOAaFuTkwXlLCpELI3YErlzw51HtHZqTVEdmWPQbe
+         wBWGMeluP9PMlG33Qd2vdtU39y4qyMAr/adN/72Ktr1IwOVOVXcaw1s40FiyK6PiinSK
+         7MzGC59V/DVU3f88NdXMvu9S3so8WEkqL4JckPJyeQ6IQAvgCFsX/y+KU7EkVEXEnwv0
+         onKJlU+DMRaJ0QGZDYw7Wqj8ycn8Xu/CVVsGSSepO44sRIWLNhM1N/maCEcyk/NyHRyZ
+         i7BbgGKGCE7brTZQSX6aztTMUqwsTNwsPCNjIcd3azHeBQOjLEt2eUkQcYueh0sEMpQ5
+         6F+w==
+X-Gm-Message-State: AB4q+uFQjqbgDXpwTcd71mr4lXG3Wgpq5Z+4LnC6PVFOzdTA98T+MtB/
+	1/gH9zwH7z92Iq860LSwRbyUn9FQRhPwnZGQRWVt+172EpXeo+W59MYQu/dmd/GMFAc=
+X-Gm-Gg: AZFdTZenpb49Jg3uDxGb5S7Z0NvbDqzx/58DV6zfvfi2SkVS4n37JZCZvACQ6DyX2Vh
+	FYwfbyUbYbx+g4/SqEywQpe9yYAEOt1jWHEEeWXh16pPJkjm1v5ASdREtacRFQDKNouMJeh5mIp
+	VkUw2lk85u0d1Kl+k/2IxyUmN/YQidBDwbaTut6GwUg5v6NOTYvYl6FTgwXKjP5iNm6UXWUu2gH
+	e0u/JGa8h/cBYdylqCBvw2WZi2z/EoRMkWjrlah0um2dHlVCAd0oLNVBfqj6eaGcLCsXUiXYzwB
+	cIYF5tnXUu7+BsKlEmr1IvTwNNJFDkUEZ0/7kfjT6tIw/v/tEtLKyAAobIuxPA42I854k8f0COZ
+	oTVurbUBPkbKZp7O7k7k+tOjKbpwUt79KJwpkKoqcnqLfTHvptOcNtKtV0M7jreWYDB4NTNGkc9
+	t8Qn8xT2uAzorfvKyKZhcOqrzpGmYsRgBWNJRKiJpSFnfPVSEU3DZbNK+6LiIf9Lh3hKCTCA7S7
+	NfXNEpM/iqkpifLACydDewO20Yv5JT7BNus9uagEUKSNzsoJWhKW0u4H2tfv+w/4bxDsTNEtzkU
+	AQ3AVdIrwefJR3ETI2VTA4yiaKCsiNmcTk2vfcRULhXziYdO2toQqwmO/sX3B5VQdsyfbN7buVS
+	HIarIZSt5enusrrvvqdaUC8ohI7L0LeUHx7lYJiz1NFCgBKi1C+HG+6fjyHsVf4D+0HRCVJO+nr
+	WSQRXYeLkWN2RKgk1AkvFftByU2asWkAz2+SZwhKNrJd7myp2U8HHqNjKn/n1bMM88mjie0vhNh
+	kY9+0Y9XuhnKkbBKEHWHw3KLd+lWIxsXfGun4OBHvBDcNteKaBBXVwHtFpJBpdtaKiiqv8wzE9B
+	Dm+hLi+r2kkBNcH1Fw==
+X-Received: by 2002:a05:7300:7312:b0:369:1401:c5c2 with SMTP id 5a478bee46e88-38b27835644mr34607124eec.26.1798599031201;
+        Tue, 29 Dec 2026 18:50:31 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.localdomain ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm36914816eec.19.2026.12.29.18.50.29
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3ca39f9asm36914816eec.19.2026.12.29.18.50.30
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 18:50:29 -0800 (PST)
+        Tue, 29 Dec 2026 18:50:30 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 1/6] ledmon: Upgrade 1.1.0 -> 1.2.0
-Date: Tue, 29 Dec 2026 18:50:22 -0800
-Message-ID: <20261230025027.67153-2-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 2/6] gensio: Upgrade 3.0.5 -> 3.0.6
+Date: Tue, 29 Dec 2026 18:50:23 -0800
+Message-ID: <20261230025027.67153-3-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261230025027.67153-1-khem.raj@oss.qualcomm.com>
 References: <20261230025027.67153-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 02:50:39 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135155
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 02:50:40 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135156
 Content-Type: text/plain; charset="utf-8"
 
-Supports the kernel NPEM driver and uses it instead of direct PCI config
-space access when the kernel has it. Adds persistent drive IDs to libled,
-AMD SGPIO slot management, newer Dell systems and more SES LED states.
-Fixes crashes with removed devices, wrong matches of slots to devices and
-failure LEDs that stay on after a drive recovered on VMD controllers.
+Fixes many security problems, upstream urges to upgrade:
+- certauth: a rogue server could impersonate its client to another server.
+  The protocol version changes; it still works with older versions, but
+  only connections with 3.0.6 on both sides are safe.
+- certauth: several ways to pass authentication with allow-authfail or
+  passwords.
+- crashes, loops and wrong lengths in the mux, telnet, relpkt, ax25, xlt
+  and ipmisol gensios.
 
-The project moved to github.com/md-raid-utilities and releases from the
-main branch. Drop the sys/select.h patch, dellssd.c does not use select()
-any more. Add a tag regex for the upstream version check.
+The release also fixes gtlsshd, but this recipe does not build it, because
+it needs PAM.
 
 AI-Generated: Claude Code, Opus 5.6
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...include-sys-select.h-and-sys-types.h.patch | 34 -------------------
- .../{ledmon_1.1.0.bb => ledmon_1.2.0.bb}      | 11 +++---
- 2 files changed, 6 insertions(+), 39 deletions(-)
- delete mode 100644 meta-oe/recipes-bsp/ledmon/ledmon/0001-include-sys-select.h-and-sys-types.h.patch
- rename meta-oe/recipes-bsp/ledmon/{ledmon_1.1.0.bb => ledmon_1.2.0.bb} (75%)
+ .../gensio/{gensio_3.0.5.bb => gensio_3.0.6.bb}                 | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-connectivity/gensio/{gensio_3.0.5.bb => gensio_3.0.6.bb} (94%)
 
-diff --git a/meta-oe/recipes-bsp/ledmon/ledmon/0001-include-sys-select.h-and-sys-types.h.patch b/meta-oe/recipes-bsp/ledmon/ledmon/0001-include-sys-select.h-and-sys-types.h.patch
-deleted file mode 100644
-index 833f38a042..0000000000
---- a/meta-oe/recipes-bsp/ledmon/ledmon/0001-include-sys-select.h-and-sys-types.h.patch
-+++ /dev/null
-@@ -1,34 +0,0 @@
--From 2ee8796db5019341b774bcb4f7d0944d89e1845b Mon Sep 17 00:00:00 2001
--From: Khem Raj <raj.khem@gmail.com>
--Date: Tue, 9 Apr 2019 21:26:55 -0700
--Subject: [PATCH 2/2] include sys/select.h and sys/types.h
--
--sys/select.h is needed to provide fd_set definition
--sys/types.h is needed for ssize_t
--
--Upstream-Status: Pending
--
--Signed-off-by: Khem Raj <raj.khem@gmail.com>
--
--Adapted to latest release - sys/types.h is already included in the project.
--
--Signed-off-by: Gyorgy Sarvari <skandigraun@gmail.com>
-----
-- src/dellssd.c | 1 +
-- 1 file changed, 1 insertion(+)
--
--diff --git a/src/lib/dellssd.c b/src/lib/dellssd.c
--index 7b8d431..e97fe45 100644
----- a/src/lib/dellssd.c
--+++ b/src/lib/dellssd.c
--@@ -13,6 +13,7 @@
-- #include <unistd.h>
-- 
-- #include <sys/ioctl.h>
--+#include <sys/select.h>
-- #include <linux/ipmi.h>
-- 
-- #if _HAVE_DMALLOC_H
---- 
--2.21.0
--
-diff --git a/meta-oe/recipes-bsp/ledmon/ledmon_1.1.0.bb b/meta-oe/recipes-bsp/ledmon/ledmon_1.2.0.bb
-similarity index 75%
-rename from meta-oe/recipes-bsp/ledmon/ledmon_1.1.0.bb
-rename to meta-oe/recipes-bsp/ledmon/ledmon_1.2.0.bb
-index a4d27eec55..4c684c041e 100644
---- a/meta-oe/recipes-bsp/ledmon/ledmon_1.1.0.bb
-+++ b/meta-oe/recipes-bsp/ledmon/ledmon_1.2.0.bb
-@@ -1,9 +1,9 @@
--SUMMARY = "Intel(R) Enclosure LED Utilities"
-+SUMMARY = "Enclosure LED Utilities"
+diff --git a/meta-oe/recipes-connectivity/gensio/gensio_3.0.5.bb b/meta-oe/recipes-connectivity/gensio/gensio_3.0.6.bb
+similarity index 94%
+rename from meta-oe/recipes-connectivity/gensio/gensio_3.0.5.bb
+rename to meta-oe/recipes-connectivity/gensio/gensio_3.0.6.bb
+index 500c0f42ae..eaf904702b 100644
+--- a/meta-oe/recipes-connectivity/gensio/gensio_3.0.5.bb
++++ b/meta-oe/recipes-connectivity/gensio/gensio_3.0.6.bb
+@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://COPYING.LIB;md5=4fbd65380cdd255951079008b364516c \
+                     file://COPYING;md5=b234ee4d69f5fce4486a80fdaf4a4263 \
+                     "
  
- DESCRIPTION = "The utilities are designed primarily to be used on storage servers \
-  utilizing MD devices (aka Linux Software RAID) for RAID arrays.\
- "
--HOMEPAGE = "https://github.com/intel/ledmon"
-+HOMEPAGE = "https://github.com/md-raid-utilities/ledmon"
+-SRCREV = "e31c1647019982862342513be3bdbdf9e0880f29"
++SRCREV = "5f3d55620600f9bbf20ccd47b70bb16bde7cf36c"
  
- LICENSE = "GPL-2.0-only AND LGPL-2.1-or-later"
- LIC_FILES_CHKSUM = "file://COPYING;md5=0636e73ff0215e8d672dc4c32c317bb3 \
-@@ -15,10 +15,11 @@ inherit autotools systemd pkgconfig
- 
- SYSTEMD_SERVICE:${PN} = "ledmon.service"
- 
--SRC_URI = "git://github.com/intel/ledmon;branch=master;protocol=https;tag=v${PV} \
--	   file://0001-include-sys-select.h-and-sys-types.h.patch"
-+SRC_URI = "git://github.com/md-raid-utilities/ledmon;branch=main;protocol=https;tag=v${PV}"
- 
--SRCREV = "f70201d255b667de00f15880e99732699df6dce0"
-+SRCREV = "e2966a1a1ea2cf6f633dda4fa38179b6a91bd2df"
-+
-+UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
- 
- COMPATIBLE_HOST = "(i.86|x86_64).*-linux"
- COMPATIBLE_HOST:libc-musl = "null"
+ SRC_URI = "git://github.com/cminyard/gensio;protocol=https;branch=master;tag=v${PV}"
+ UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
