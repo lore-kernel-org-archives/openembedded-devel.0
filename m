@@ -1,65 +1,65 @@
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.34419.1798721607586967162
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.34386.1798721613642847492
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 31 Dec 2026 04:53:27 -0800
+ Thu, 31 Dec 2026 04:53:33 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=acIroiBw;
- spf=pass (domain: gmail.com, ip: 74.125.82.177, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-387486ad5abso15342143eec.0
-        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 04:53:27 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=0yAN78Xb;
+ spf=pass (domain: gmail.com, ip: 74.125.82.171, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso14712432eec.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 04:53:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798721607; x=1799326407; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798721613; x=1799326413; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=UCQ5f5F4NbixmeHR9cPmYMHjBOZTzc7K2bmoV4Xz5oM=;
-        b=acIroiBwYEcPHkWaZ46S95gLBLnkh7a4bUiT0SnHdkty3XXW3yEeFLAkjyemFPJXqb
-         Fj13DWmVHq5YeNGa0HLKApvbGfkDjnZSwnDjC+Ivv7XUTA9td7Nr6JW+DyOKvTou1wKW
-         20HIYuXhkBH+010qJFV/YBpJJNgjmOcKAZ5fEod03NpjdC8jugjfodwZwLZxzdFkVJL0
-         Yp81eQkAnyYMFfakrc0cX6PgiZpMFkoGGP1TAr5ucYg6gtrz+9Pp8OFbVdgtI4fFHsSy
-         DQSQwWFNQSb01t6qBT7ikcG3lpwCQMPdn1EANCfXIy1rGcHiAK8ySc/Aympo5gseI5vL
-         IXlQ==
+        bh=NErcA12nx3MZqFZygOTuZ0jYZlp4CZk5rKfq7jy7bWY=;
+        b=0yAN78XbtbS0YxdCaYzW8NIffbCmJwt3DcB2QLzesgpF2xspKZFXZ4jZuQ1elNYBcR
+         CMAz0l+jWo92KmD5IxIQizzBlPjT6t8RnlVXZ3YfVCetdniTuxZ+oG6TqoObBgqN4RF5
+         AanNdyj77YCjC7AmHRkHx+syXuZv5/EiqxfR3mZ8iLFqebw2S098QUXIkebcLf5uplkl
+         WOPLU/BZb7A5j9aXBU2TLd8bl5jVBXe9JHOKiVcdwxBs0WEtq6WFHjByGOwoBFLnWMB2
+         l/pWkHrK/Mm2M1xtAnjpmVw+EoiDL/MTasEYS6XDpFS9nX7z8rN/96Rzj3NPbCrpC3MF
+         os4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798721607; x=1799326407;
+        d=1e100.net; s=20260707; t=1798721613; x=1799326413;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=UCQ5f5F4NbixmeHR9cPmYMHjBOZTzc7K2bmoV4Xz5oM=;
-        b=vMy+bg7oNvRd6Mn0DtFKEEBguL98J1ys5HSY2RngFOkMhUcqTNmlS4pIqJvqjyvTQv
-         w/Zj8hoidwPuxbNF0/IfRdYwPHkeqWklPovwpahrrqpy9746DoOYQaz0gSKm5OHW9jSB
-         kV1Qkwd8hO3fYa87ixq/6hVOQ/WG8QFfbx9F3K2GxegNbazXeqtGpCwl2Dp0MAbx6fjd
-         BX23Br1CC3qY3RftVBatcc7CHVSAgi4ahLaSqziOpEs4v/FY7lNER5kf/5RYU0ot62ro
-         0DmJLgAyGH95XjmwnJEA0t/gWaa9/2oBeTtFyfI8VJ+HWH0EIQTlfU/Qj37lEiXmsVBi
-         bycQ==
-X-Gm-Message-State: AB4q+uGhTVFZeGHM+2It5ukoPrT0WRJEUzNMo9r1GKaq+iWSYjrk3pIO
-	Rsew4Rz1wCO1ogJKMJ2326B6tguzogjXg7FQwE9qXHmS/fav5nV2rA7fgkScmDg9/6s=
-X-Gm-Gg: AZFdTZdlqr9B2Or8TiAIgvz3RAWmOayRnPN13nBmRR1EBT4J9un7ZYkxuf91ir44FsV
-	0yNe3je3dMQG7Z7Ac2vUQwR7I7HZXUvefPrvLhA2/EX4IC8LhlWXXcUPRTWUyTpUBpQhgTQnwGe
-	5dGX0yyLJUU0P4lhcty7JbhQUSHqMp4MLN1DkqZIBvLBs6geusBvaOTvaQPWVFL9qmN6OpLfSbM
-	ydOWX580XMEzwXehwdAR/pU97fse9NsHQEGsXapXGzGGnxuFyzReRnm5vNvVw84B7irFcfgBoDt
-	B2gN/Y6QQiWRUGQNHhzx8yiJv8bG6COmrHf1PJcNde/2df3yapbFcwZI/YFt2NUBqrjIiznB8Ob
-	4UfbI3RNuD36+YGLPAoSAO2R/7duS7vtLuVO3hEgIWp9R10Dp3st6Mpl2xPZGr8RQ8UprH4VHba
-	uyTFdQ1LMwN8Oc1y4+l3MS6ZRDpDQlD1uu9QK9Zz224mHv7jq7GIgXB1qlQgeY4FfnXZYmunBa6
-	hnxKUZRlN4KYLAtJL01OS0q/j2ux2H4yp5D2yfFDUNEUrOUPiqIQIdDiAynyNUB/fWNqhcnAv7m
-	ZZeV7bnXJFshBEI7R/LTobCAwa/6Mx4hAeM/yQwGoo5sq4ViPNCBBkzxrCxYPd+kCgJUYr56Z/T
-	rLOfQU+qXHX6N+wb0ElXnbQ8hlst+BlgHTmidQHZ685uqkv6/iyT4ldGlucvaxkRQF0Up2mV16/
-	qkIUrfbE3eES/lD6MWiGjDcmhEzXuUe/hdcMPahtUO+pLi0XeqofdW/zLMZEWr/IzEE5/F49/Jz
-	v3cDYqDgsIMncB9HLac8ZaT+4YlEcjlYNNrlsYcUpH58JYALFLv6dqf318h4OHJxTuoaNjKST/A
-	+FOxvO4oLI+pHVFrh3iVKCg6gA==
-X-Received: by 2002:a05:7300:6c84:b0:38d:5c0:9b0c with SMTP id 5a478bee46e88-38d05c09ba3mr40590178eec.16.1798721606861;
-        Thu, 31 Dec 2026 04:53:26 -0800 (PST)
+        bh=NErcA12nx3MZqFZygOTuZ0jYZlp4CZk5rKfq7jy7bWY=;
+        b=ZA+64hSOi0aoMVVTRJZPnZo/CmUkPZ84Xa8ey4QL+XKS6/iNvnjXMoMSw6zZSWq4Rr
+         5518zIjQlG8o85FWUHNe2uWyHvlG4xBr203pWp5lBWXyzu9/+ZX76Jhphh7FSHafKwv7
+         kvAj48goJ4o4BRlDHost9hCBU9y3Zc8MCBtqcj89QwRgTjsO56aCBOCNW07lWvefofUR
+         kQUYrnpdhp0jgP8DxLRd3/KJem06miaRdT1Vnj53daEI20aMmLovXyT7gdPUhffLiBl2
+         01ksStaxJ3u5+AWTcobinmgcOyuFNGcOx245rDvecJNaf19KReOZGB1DlGZsQxBLY1Ve
+         00gg==
+X-Gm-Message-State: AB4q+uEJQSpHVRozlMOMV3mNslHC+NvYS7dyv+n8lML23xaJgoUhBkIT
+	xw1+ldQE2x7QLgifbphphKl/rkT2cJgojdx2iSRZY5uuO/nbjPZIqG5eVGrjadDS3lc=
+X-Gm-Gg: AZFdTZfUkcdOTbYrWDbwo3pgvhR+pqNr4lgcMSIzddiglaylNtf3SGv4CEZkMHu4ydQ
+	GIMCGGWS5jcdFABDk39YwbeEivnBikTsiPn8sTeIBhb5N58qukIDeOS+7EkGVoRIcRMpHx0HLgO
+	aA57x7tU/Ji+CUnAsL/zKizA8scAG8Az20RQrh9OCsVZWAn3F6ekY8NAP2UfB1FG0JyLZmbWJLM
+	Z0q9ExYkhLTFRyo7JvaGa+6vmlRM4Ya2pGac4jMGEnIXoy47pT/c1ErKNXUmuYjxlyHw/AzckDc
+	mXrHf7IpYF9fS8DKPeGyPKCIBnnKCkFiQD912cZNyjDrYPAO34ZrAuY0kCRWAQV/4oMvmD6i+Xg
+	YWQOur8RE0QX5c361lUPOG1TjhI5WHk7xspc6mZXtMCiMWtpav9Dql5No5LR6JJPYzXwT4E9KZT
+	f1uIEFWZt0VdQ4rLU3Y1JObUtpEehqeLAPO3E7Lkb1XRcSG1sHQ9hWCW6T8hDAe81BWj9CUwqMM
+	Q59cvv2o+1iWHq8p29aqvBwYpxyq+gM1JjVQde1MVOetw/vxMCOpW67ARom9wYwzWeJNxiG9l8p
+	MK63JAjgNxGUFvVso4xNkZJopCozTYlYYeu4+g9e6qtY/5DgJXlTXF05F1wAlmI9p+SXE99UDTe
+	AM2QJpyNBCfhcfrwlsCLEbexidASMJ+kpUP0AQiVyQTIWUs8AWdKe+7R9T/5kK6CkRxncB9QonY
+	rNwnsUwCtdUqFopRaGOoe84Yi2Offr4jypzgP/OwTQgcmi7ObgH2709GgMtGApTs66ZhP0psHoU
+	+tOAsBAA/xTyczzq8T0mqI728kJ2Qy0SYlx/eQp4oey7OtNyg/XWGbpkl4LqZlPyJTVVN6IgOFm
+	DV70px4qbsLEeYrMGVRW7t5afA==
+X-Received: by 2002:a05:7301:4181:b0:38a:3d57:ad5 with SMTP id 5a478bee46e88-38b2785b111mr45952131eec.11.1798721613000;
+        Thu, 31 Dec 2026 04:53:33 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm52376129eec.10.2026.12.31.04.53.26
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm52376129eec.10.2026.12.31.04.53.32
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:53:26 -0800 (PST)
+        Thu, 31 Dec 2026 04:53:32 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 01/11] 7zip: Upgrade 26.06 -> 26.07
-Date: Thu, 31 Dec 2026 04:53:14 -0800
-Message-ID: <20261231125324.167838-2-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 08/11] tmux: Upgrade 3.8a -> 3.8b
+Date: Thu, 31 Dec 2026 04:53:21 -0800
+Message-ID: <20261231125324.167838-9-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261231125324.167838-1-khem.raj@oss.qualcomm.com>
 References: <20261231125324.167838-1-khem.raj@oss.qualcomm.com>
@@ -67,39 +67,33 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 12:53:35 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135210
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135217
 Content-Type: text/plain; charset="utf-8"
 
-Fixes some bugs and vulnerabilities, which upstream does not list one by
-one. The C decoder for 7z archives mishandled specially crafted archives,
-and the single-call xz decoder failed on streams with more than one
-block. Support for ISO, CRAMFS and CPIO archives is improved.
-
-Replace UPSTREAM_CHECK_URI, which the git fetcher does not use, with a
-tag regex.
+Bug fixes only: enforces the SIXEL image size limits while parsing, fixes
+several crashes (respawn-window -k, tree mode menu, resizing with
+display-panes, wait-for -E -v), kill-window -a killing the window it
+should keep, and mouse selection in copy mode.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../recipes-extended/7zip/{7zip_26.06.bb => 7zip_26.07.bb}    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
- rename meta-oe/recipes-extended/7zip/{7zip_26.06.bb => 7zip_26.07.bb} (95%)
+ meta-oe/recipes-extended/tmux/{tmux_3.8a.bb => tmux_3.8b.bb} | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-extended/tmux/{tmux_3.8a.bb => tmux_3.8b.bb} (90%)
 
-diff --git a/meta-oe/recipes-extended/7zip/7zip_26.06.bb b/meta-oe/recipes-extended/7zip/7zip_26.07.bb
-similarity index 95%
-rename from meta-oe/recipes-extended/7zip/7zip_26.06.bb
-rename to meta-oe/recipes-extended/7zip/7zip_26.07.bb
-index 375f55f0ef..266e375ad4 100644
---- a/meta-oe/recipes-extended/7zip/7zip_26.06.bb
-+++ b/meta-oe/recipes-extended/7zip/7zip_26.07.bb
-@@ -12,9 +12,9 @@ SRC_URI = "git://github.com/ip7z/7zip.git;protocol=https;branch=main;tag=${PV} \
-            file://0001-Remove-treating-warning-as-errors.patch \
-            file://7z_wrapper.sh \
-            "
--SRCREV = "d3296e39e1f1f92c7b41c0c3848e65640428d42d"
-+SRCREV = "c1cca6e5e2f62b5db537c5ab7c2d918e6718cc9b"
+diff --git a/meta-oe/recipes-extended/tmux/tmux_3.8a.bb b/meta-oe/recipes-extended/tmux/tmux_3.8b.bb
+similarity index 90%
+rename from meta-oe/recipes-extended/tmux/tmux_3.8a.bb
+rename to meta-oe/recipes-extended/tmux/tmux_3.8b.bb
+index ea4b21bf0b..5ec073f13f 100644
+--- a/meta-oe/recipes-extended/tmux/tmux_3.8a.bb
++++ b/meta-oe/recipes-extended/tmux/tmux_3.8b.bb
+@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://tmux.c;beginline=3;endline=17;md5=f256b76d52e7b4d02bf
+ DEPENDS = "ncurses libevent bison-native"
  
--UPSTREAM_CHECK_URI = "https://github.com/ip7z/7zip/releases/latest"
-+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
+ SRC_URI = "https://github.com/tmux/tmux/releases/download/${PV}/tmux-${PV}.tar.gz"
+-SRC_URI[sha256sum] = "fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9"
++SRC_URI[sha256sum] = "689bbbcd98b9c70fdca7b40227548ee4d55bf158899a29e9002bdbe011e10e88"
  
- EXTRA_OEMAKE += " \
-     CXXFLAGS_EXTRA='${CXXFLAGS}' \
+ UPSTREAM_CHECK_URI = "https://github.com/tmux/tmux/releases"
+ UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+[a-z]?)$"
