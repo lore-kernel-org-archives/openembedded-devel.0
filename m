@@ -1,102 +1,173 @@
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.34399.1798721632919242516
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.35493.1798725713817532054
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 31 Dec 2026 04:53:52 -0800
+ Thu, 31 Dec 2026 06:01:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=xliCy6E8;
- spf=pass (domain: gmail.com, ip: 74.125.82.171, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a456f1491so369437eec.1
-        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 04:53:52 -0800 (PST)
+ dkim=pass header.i=@mvista.com header.s=google header.b=hntsjEKo;
+ spf=pass (domain: mvista.com, ip: 74.125.82.51, mailfrom: rsangam@mvista.com)
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1cd844d8719so2023328c88.1
+        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 06:01:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798721632; x=1799326432; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vF45JI/OUqehU0Hy3m9KJcSJF74gIX5gNZH49dtNrDo=;
-        b=xliCy6E8sY43vljIx8CR2BA3YUswmXKK6zV0iyZdWVAaZnSZlgGbWEi/uR9MAAJDXA
-         TG5dmKbfhF03SBhBZ7pCYNCRNQPYQ2ZY9/INj+LJx06sSOEAHZUbId6VVdAv6aGsCP7S
-         vLNt5UpEAmQOmAHgGfjqb+gas/h24usPnOOjmbGUSYlxRiX6ANkxxwUd/cVkPwvpVtYe
-         TgB6gVcYp3LzeUvFV3ZtFzO1l41RFvsUVfnT/uiX0sjV1uHY3L4IrsmH4YZ7C4zqg6Bs
-         1E6ClaxkFAMHzpUiRblCEuwNoFrrEgSIxNAx1I/EN8rcspTcKyfi9DETpCzjWuRWDh66
-         g+rg==
+        d=mvista.com; s=google; t=1798725713; x=1799330513; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CZ+oDxBQ8MXZCmPSpvaqTk4X+VtP572oLaSmCZHzIn8=;
+        b=hntsjEKo+wZFcLGOCjzAsq00bu/3lVkvHPWBULdPPnaO/aUsWcvsQOmTiBJC7GVCfD
+         z0WUNZD2b0h6/gwoYOYYcnYPQ6950sUkwrUNwjR/Uo+EDHygqhCf3Tuu42IZur0nFY5n
+         qBqSotGoBesvcPQYfxQFrxazSvN7lT+MPFUDI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798721632; x=1799326432;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=vF45JI/OUqehU0Hy3m9KJcSJF74gIX5gNZH49dtNrDo=;
-        b=HzB0VTxm5LuidF76CNIuLTKgbtN1SRugeHyFBx03lj0sYMU+FQ0Rbo33kExlwBh/Bn
-         0LTp+c7MV1VTA4eBNs9MnlGw+57G5ceUuMgIny8I1JZJqPkgtNCFEtQHP3AzD8SiSMh+
-         C8e4zYoyoqy3kO9n54L8Ehxa5BsuZ8Wyk+HfMRPq85YU+I7pHOShLrg4CtlsUtHM0XTX
-         4bj8jOXMnXOzT5u0W675cE6TLLVfDkjdGBInwuKy18fl+rCyKFwL0zSGdR2WE8lLzfGk
-         tp37kR3/Ywq8Tzu8zz7GtgbUEqER6xBmle49jS6SkWF2dQWMVCCqKbXY7SD9zZI3iVEf
-         HMUw==
-X-Gm-Message-State: AB4q+uEvwI82ur6/ASv1tU8m9oVxB1Ks52Y9cyi42+sisMXxs75PR97w
-	/h4l1xwhwOaOnEIv46myuz87akTTtaz5RtelRRs7zq6gpuLGJXeu8RXSLTSsni2P2GY=
-X-Gm-Gg: AZFdTZflHVbre70YUk3TJE1IdnZXWhoMCaZ/aq2bmT+50fjWghmL2KNFImqqqM2/h9f
-	x/y84TdskOOFi38Om0x+kRycBQF2msVyBcvKf/z3ASMzlCtFrBuJ3i81cRTXOEtpvlkx8WXAY6V
-	h/6uwjdWWf3zJKM1n3HwYGler4C/FwW5PHOhFK+e0jfhzZnvcbiHQUWZTqen3Ns10GB106fnL5F
-	icgIY9HxhojrvGH4rfUAuCDhpOENnJ3LiT+u/xkmACDBDTqNMvlQJwDoYtLxf2XmkDyJEC8Vpj6
-	i94brXSU4SqjraK8g+OPkR7ZiKVu7b5Vf3hZxbNOhztLy94/S0t/5S1QMlJ/UkfsjsRyvp5h+3s
-	fG7WG3sQZ/3WaHBZdZKH1L02k50GjypkR7ix92s3aUi/+0yHete8fZ/41MBEP5/KKL5wlgfU20S
-	7T4LBZMX7+g8AuxxNzE3bMJUF6DWKD5NAUFR7cYk/IzLoLsgB+CzjBkChmY9FNcGlEs/KKLO6Mu
-	qhnLAArvZAYKvKANqQK9k6cbwblH8ufOLczgliOGyBGOkb4HtIKuf0VBzl+XSemVnWfh2gw7UE/
-	Skp+eWWRD4Fm+vRI3JmuTaAPb0yJfGUi45pXJ1h6mbT3lzD+H5UkbpvkVeZNi90x2OuLm5FQFPd
-	FwilpSVyjWIsmOHDrxM+D8Mw8jYEwPlCjclUS/GFtpe3i2TnrsjS6KN/OG/9GNDOgqlbORK2Yg1
-	CokzM9lw4v+S6AvqE/Olbo++hg+NBEmKcwu2L5WGNjS3nE1jdPAOvlp8gnvoYF+FFOIuWZlnr/F
-	PnxUnp9fbaebA/nOM0uR4vCtSeduEwIO2DyaVN6sUz+Q8+0cBa8whcbYzxe7q/e6sRcSUP4Uf5u
-	hw8yVKuZAa+zyLA7/cIFIG6gDDvTEtx5TCQTZ2aq3+KyCWs=
-X-Received: by 2002:a05:7300:4351:b0:389:e2ab:16e2 with SMTP id 5a478bee46e88-38b1820840emr47500023eec.11.1798721632164;
-        Thu, 31 Dec 2026 04:53:52 -0800 (PST)
-Return-Path: <raj.khem@gmail.com>
-Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm83041925eec.28.2026.12.31.04.53.51
-        for <openembedded-devel@lists.openembedded.org>
+        d=1e100.net; s=20260707; t=1798725713; x=1799330513;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CZ+oDxBQ8MXZCmPSpvaqTk4X+VtP572oLaSmCZHzIn8=;
+        b=N6nJYQJEExKPsHMTmd2dnz0IE0d8oTF9EuCnH0pF7QIi29I+2S9OIlzmPk9UqidTuW
+         wrPpBpzSpYVSToQptjKZFLPqe8Ldc2LlySHWCH/gi9QD4D7QQr5iaBbM7ncFlc53IuK3
+         au7La2APEmBFEt9sn1SxAp8lNj/Gah1E9hZkGk/hsTop1HG6SbBlGYjqn13LQiWvdfpC
+         6lgef4pwpdv98eokV5Fc+Or3VmoGJGY0fDRyLB23gKsZIf6GkLtL4SZiGSXQUiCB+SDy
+         P7Wr3QXXlxMTo86JvhBfD008CtcGi6g1NEav6LckLon9hXmRujGWQxo85wDpW/rxjQ3K
+         nZcw==
+X-Gm-Message-State: AB4q+uFKcXf9WXep4vBhgpmuuTnxm2Da+aNdnNeEWrA+l9SypSy6Olpm
+	kAb3nA1bGSLUQanNQrLdm1l+xwCfrd02rWSgkIQ8NDX+ZGEWB1MiVsUDhZQQqbZBZVsiPwPrCQe
+	W/qqO
+X-Gm-Gg: AZFdTZckyaX54FY+soVSf6IRnAq6I2nIvXGrZJhrxdNVCgC7wJfkYUxrmLr+QIt1MPu
+	bOnQXvzsCefMIulzgZrhYRmaDxSQ+gXQc4boWKb0gf7C4xZG0fFbFvwpmqEWCQKs5+87GoCCJMt
+	yiIBwYgRrdHOufRSsNyhC2WOzDJNbGoOV2dJwdNLKPKM26LdUZ3TxgVSEpc4QpRXs8KyGbq6zAJ
+	jGSle4/gc9cRkJJLAY9QpjBAXzF/RmUQpkrbOt0NPJAham4wbsFbcxV8nseJyExSV1zr4EEUeTv
+	HVn2/rRtUlod5aU4Y7rnayrHUH0SGEIMmxNBF6fpuTbpNgIup33cz0YCr6xUAc8OxS8kBbsvc6d
+	nvh5OlXe+4m38U5g+Qgf+ZBB4FUHtYZ3IyfjxTFg8vlOs5eZa80yDuT+sjG1KFhOj3r7299ditp
+	8Y7sMWRZgrRXlUu7Yq47TtISV8HFDHoR+2+RLxn9kYoiE5kY+7AW696aqrTLzFQSek+tjstaSXs
+	EbFf59i3yfrffRurDtoqX/HgpvbYAr3TIsgCgtemO2hlHAV3xG5FByQITYD5xXB/TFPFrKULCVq
+	6KnfxtsK9+lI6DyT/vIxfj+me8AnuO0G1CJco29Qtv6kuGqzsytzjciZEKAqehRPl4gUuoE8eXo
+	8mczy
+X-Received: by 2002:a05:701a:cc94:20b0:1b7:8093:dd0b with SMTP id a92af1059eb24-1c9b2109cbamr25339301c88.1.1798725713006;
+        Thu, 31 Dec 2026 06:01:53 -0800 (PST)
+Return-Path: <rsangam@mvista.com>
+Received: from MVIN00040.mvista.com ([49.207.198.232])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm107786926c88.1.2026.12.31.06.01.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:53:51 -0800 (PST)
-From: Khem Raj <raj.khem@gmail.com>
-X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+        Thu, 31 Dec 2026 06:01:52 -0800 (PST)
+From: Rohini Sangam <rsangam@mvista.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-xfce][PATCH 1/3] thunar-archive-plugin: Upgrade 0.6.0 -> 0.7.0
-Date: Thu, 31 Dec 2026 04:53:47 -0800
-Message-ID: <20261231125349.167982-2-khem.raj@oss.qualcomm.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261231125349.167982-1-khem.raj@oss.qualcomm.com>
-References: <20261231125349.167982-1-khem.raj@oss.qualcomm.com>
+Cc: Rohini Sangam <rsangam@mvista.com>
+Subject: [meta-oe][scarthgap][PATCHv2] python3-pillow: Security fix for CVE-2026-59197
+Date: Thu, 31 Dec 2026 19:31:39 +0530
+Message-Id: <20261231140139.201148-1-rsangam@mvista.com>
+X-Mailer: git-send-email 2.34.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 12:53:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135236
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 14:01:59 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135239
 Content-Type: text/plain; charset="utf-8"
 
-Adds support for the PeaZip archive manager and updates translations.
+This patch applies the upstream fix as referenced in [2],
+using the commit shown in [1].
 
-The autotools build is removed upstream, so switch to meson.
+[1] https://github.com/python-pillow/Pillow/commit/cce3bdb867c77a3420261ed1bfdb6b0787ec8fc1
+[2] https://github.com/python-pillow/Pillow/security/advisories/GHSA-xj96-63gp-2gmr
 
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+Signed-off-by: Rohini Sangam <rsangam@mvista.com>
 ---
- ...rchive-plugin_0.6.0.bb => thunar-archive-plugin_0.7.0.bb} | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
- rename meta-xfce/recipes-thunar-plugins/archive/{thunar-archive-plugin_0.6.0.bb => thunar-archive-plugin_0.7.0.bb} (68%)
+ .../python3-pillow/CVE-2026-59197.patch       | 76 +++++++++++++++++++
+ .../python/python3-pillow_10.3.0.bb           |  1 +
+ 2 files changed, 77 insertions(+)
+ create mode 100644 meta-python/recipes-devtools/python/python3-pillow/CVE-2026-59197.patch
 
-diff --git a/meta-xfce/recipes-thunar-plugins/archive/thunar-archive-plugin_0.6.0.bb b/meta-xfce/recipes-thunar-plugins/archive/thunar-archive-plugin_0.7.0.bb
-similarity index 68%
-rename from meta-xfce/recipes-thunar-plugins/archive/thunar-archive-plugin_0.6.0.bb
-rename to meta-xfce/recipes-thunar-plugins/archive/thunar-archive-plugin_0.7.0.bb
-index e38636be24..6d7af16884 100644
---- a/meta-xfce/recipes-thunar-plugins/archive/thunar-archive-plugin_0.6.0.bb
-+++ b/meta-xfce/recipes-thunar-plugins/archive/thunar-archive-plugin_0.7.0.bb
-@@ -3,9 +3,10 @@ HOMEPAGE = "https://docs.xfce.org/xfce/thunar/archive"
- LICENSE = "GPL-2.0-only"
- LIC_FILES_CHKSUM = "file://COPYING;md5=4cf66a4984120007c9881cc871cf49db"
+diff --git a/meta-python/recipes-devtools/python/python3-pillow/CVE-2026-59197.patch b/meta-python/recipes-devtools/python/python3-pillow/CVE-2026-59197.patch
+new file mode 100644
+index 0000000000..ee0ac0abc8
+--- /dev/null
++++ b/meta-python/recipes-devtools/python/python3-pillow/CVE-2026-59197.patch
+@@ -0,0 +1,76 @@
++From cce3bdb867c77a3420261ed1bfdb6b0787ec8fc1 Mon Sep 17 00:00:00 2001
++From: Andrew Murray <radarhere@users.noreply.github.com>
++Date: Sat, 20 Jun 2026 11:53:14 +1000
++Subject: [PATCH] Validate large filter sizes when initializing RankFilter
++
++CVE: CVE-2026-59197
++Upstream-Status: Backport [https://github.com/python-pillow/Pillow/commit/cce3bdb867c77a3420261ed1bfdb6b0787ec8fc1]
++
++Backport Changes:
++- Adapted the ImagingExpand check to Pillow 12.2.0's two-margin API.
++  It checks the larger margin and guards against zero before division;
++  the regression test passes both margins.
++
++(cherry picked from commit cce3bdb867c77a3420261ed1bfdb6b0787ec8fc1)
++Signed-off-by: Rohini Sangam <rsangam@mvista.com>
++---
++ Tests/test_image_filter.py | 6 ++++++
++ src/PIL/ImageFilter.py     | 3 +++
++ src/libImaging/Filter.c    | 5 +++++
++ 3 files changed, 14 insertions(+)
++
++diff --git a/Tests/test_image_filter.py b/Tests/test_image_filter.py
++index 47f9ffa3d..cb4c3108f 100644
++--- a/Tests/test_image_filter.py
+++++ b/Tests/test_image_filter.py
++@@ -132,6 +132,12 @@ def test_rankfilter_properties() -> None:
++     assert rankfilter.size == 1
++     assert rankfilter.rank == 2
++ 
+++    with pytest.raises(ValueError, match="filter size too large"):
+++        ImageFilter.RankFilter(23171, 1)
+++    im = Image.new("1", (1, 1))
+++    with pytest.raises(ValueError, match="filter size too large"):
+++        im.im.expand(23171)
+++
++ 
++ def test_builtinfilter_p() -> None:
++     builtin_filter = ImageFilter.BuiltinFilter()
++diff --git a/src/PIL/ImageFilter.py b/src/PIL/ImageFilter.py
++index b2c4950d6..9f0f04525 100644
++--- a/src/PIL/ImageFilter.py
+++++ b/src/PIL/ImageFilter.py
++@@ -77,6 +77,9 @@ class RankFilter(Filter):
++     name = "Rank"
++ 
++     def __init__(self, size, rank):
+++        if size * size * 4 > (2**31 - 1):
+++            msg = "filter size too large"
+++            raise ValueError(msg)
++         self.size = size
++         self.rank = rank
++ 
++diff --git a/src/libImaging/Filter.c b/src/libImaging/Filter.c
++index 4dcd368ca..50936d52a 100644
++--- a/src/libImaging/Filter.c
+++++ b/src/libImaging/Filter.c
++@@ -52,11 +52,16 @@ Imaging
++ ImagingExpand(Imaging imIn, int xmargin, int ymargin) {
++     Imaging imOut;
++     int x, y;
+++    int margin;
++     ImagingSectionCookie cookie;
++ 
++     if (xmargin < 0 && ymargin < 0) {
++         return (Imaging)ImagingError_ValueError("bad kernel size");
++     }
+++    margin = xmargin > ymargin ? xmargin : ymargin;
+++    if (margin > 0 && margin > (INT_MAX / (int)sizeof(FLOAT32)) / margin) {
+++        return (Imaging)ImagingError_ValueError("filter size too large");
+++    }
++ 
++     imOut = ImagingNewDirty(
++         imIn->mode, imIn->xsize + 2 * xmargin, imIn->ysize + 2 * ymargin);
++-- 
++2.44.4
++
+diff --git a/meta-python/recipes-devtools/python/python3-pillow_10.3.0.bb b/meta-python/recipes-devtools/python/python3-pillow_10.3.0.bb
+index 942b0f1af4..4bf13e7bba 100644
+--- a/meta-python/recipes-devtools/python/python3-pillow_10.3.0.bb
++++ b/meta-python/recipes-devtools/python/python3-pillow_10.3.0.bb
+@@ -19,6 +19,7 @@ SRC_URI = "git://github.com/python-pillow/Pillow.git;branch=main;protocol=https
+            file://CVE-2026-112900.patch \
+            file://CVE-2026-112400.patch \
+            file://CVE-2026-112406.patch \
++           file://CVE-2026-59197.patch \
+            "
+ SRCREV = "5c89d88eee199ba53f64581ea39b6a1bc52feb1a"
  
-+XFCEBASEBUILDCLASS = "meson"
- inherit thunar-plugin
- 
--SRC_URI[sha256sum] = "692708cd047c7a552f2f85fe2ee32f19c7d5be5bf695d0288e8cadf50289db06"
-+SRC_URI[sha256sum] = "678f3ab4f93b550ac780497a012065b6e430f7f6906f50141fe6e6bd08dfbda2"
- 
- # install tap files in ${libdir}/thunar-archive-plugin
--EXTRA_OECONF += "--libexecdir=${libdir}"
-+EXTRA_OEMESON += "--libexecdir=${libdir}"
+-- 
+2.34.1
+
