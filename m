@@ -1,196 +1,241 @@
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.20410.1798655133181364319
+Received: from mail-qt1-f181.google.com (mail-qt1-f181.google.com [209.85.160.181])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.26088.1798675622631779525
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 30 Dec 2026 10:25:33 -0800
+ Wed, 30 Dec 2026 16:07:02 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=EFoJsiIR;
- spf=pass (domain: gmail.com, ip: 209.85.221.48, mailfrom: alex.kiernan@gmail.com)
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f1579078b9so3945641f8f.1
-        for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 10:25:32 -0800 (PST)
+ dkim=pass header.i=@konsulko.com header.s=google header.b=B5GiM+x+;
+ spf=pass (domain: konsulko.com, ip: 209.85.160.181, mailfrom: scott.murray@konsulko.com)
+Received: by mail-qt1-f181.google.com with SMTP id d75a77b69052e-56076c6532dso84565051cf.0
+        for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 16:07:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798655131; x=1799259931; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qriys1WrsLsGOERefC45WYotkX8D1Nekj+8h3lI2xog=;
-        b=EFoJsiIRQTPPloUEySqGZ+GfW9teMm4w5wtDE1ME91Z4PmUjTgIS9GRaBJshA0KNK3
-         c1VP7GswpZcOetgX9r+6bs8ZJ64Zg7NgzMLzPaKQ5YGA1XK1OL1+2OWvxsxBHa3X+SB+
-         TptNpB8apHt5O5gBxLMgweMmPhWoWu8yp4eL/FgUUXaQmPa4i24iwvCO2RWG3s38yHrP
-         Z9BShYYZj+YJ22DBXdjuFgp61CrTwO3TOp0+sXQPFRMyOWYX2aKq5I3Yl8g/NzXKCN3v
-         xPk7ndJHU54Ep1nhAhe6CTNvwtapZUSnuIFkJLRhfRwNbubE0lOgm9WkMisRAXwKdhPX
-         /YpQ==
+        d=konsulko.com; s=google; t=1798675622; x=1799280422; darn=lists.openembedded.org;
+        h=content-type:mime-version:references:message-id:in-reply-to:subject
+         :cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=quvZHmjT/EsKg/oa7IkWhEIL1zhKanJhfknCc5VM2wM=;
+        b=B5GiM+x+p8zgwr1dxXK/mjEHRF/jz/G6CPiKxMC3nj59891eRtaN00nIsfWxk6gfQm
+         5Si5mwk+KFvXpqVP1y0pAcRNcBIG9W7Ty72Cq6QG8u13nB+EvIFgM6w0a+CYMZM4nWKc
+         5AunLlqO8GffurQO1pDno/OUDLdlxch7SL4qU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798655131; x=1799259931;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798675622; x=1799280422;
+        h=content-type:mime-version:references:message-id:in-reply-to:subject
+         :cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qriys1WrsLsGOERefC45WYotkX8D1Nekj+8h3lI2xog=;
-        b=ZPCR0Eld9LP3VDcESLvjRVMhY6sCGG9BWwc4Q8T1zVJmtIboLqNkfOophMMRtNNZjg
-         P7Q9nNvHDgG7PdycLORXebUSAGvVmhCE0uqrKIvK+1VaW/g+q50j8L7kvKA3BJ3RJwy1
-         wS6mXZJq6tdvHeKjkh2VED5S1EYmuMeW1ZDzrUeQFyPHyncda2iAP15xuNnEFWE/8P93
-         q9eehRfKf7TLjY2qRFbEc6XO+L0mpWfYP1bxpdrSVNOJ0XdjAUU7uQQGecTx+MBknkrv
-         ZZxvzmQltMMNQDb+MrGzl9sp2AJ0YvR9M/piv6zBzlArMP9iWT1G0WrJV5SWIoT0yoWb
-         vOLw==
-X-Gm-Message-State: AB4q+uGIQWj1b8lqqzQz7Vy9HgYKUkfU0AWmrcRkWqKgj+wTWIyTA5QH
-	hMPd4zicYIp71VtcjIRowaGb9XWI3sajmZrmsWBvWIKKkvvK0l6tPs8pOYWqcw==
-X-Gm-Gg: AZFdTZcW3fq1eajOjAmrb9AmWCvHYh6Jq9CycMm8SXurc+GCcSEPP4ncVZyZZGeVIhb
-	ijmr4hJHs2fG2TMG2/g+Epln/fZxDkEFV01JOqvw+1DdpSbUMqXgOSPSSwn5kpsthd+xPYYbfQT
-	5R64N+on5a+aqJdykdoHiA9auWW36cUAB/9kZ6QjI3wip3YTsDU9AFoNNWtG5Pk7muZEqdmMbLP
-	+E/2iZ+4Ji2xX1900ge/z2wwVNxOjKpjce1RPddm3KA+jkyGaF0b9P1Fjrxh4srk3VAuutrGcHN
-	jJrXl7GDIm6qzUJcTTSNyuhJAoOCt/i0Q2DwIEL6w4feknOiahEGmojpMIEALvGNp5nUFO8yzTP
-	wUdWyJpeOnd47GG5cK6Ck7mo7KwGU1ZEx52TZLytsV65BePAQDMu8yOfXUXD0qsSk9LLr8/CxWj
-	Izbe+vDQB0YFt3CXMsgWfieicysCM7q5N67nTr6c6dAkWPm2c7f4rEaaLbYyhC/o+yG2Cmh361X
-	Q1YxB/o+tOp8vGa/zo//G0Jqz/UyBm7CerOlbS4YSBnd/MaoVIF2K1l3u9idt/yTfSMCuISuZ3a
-	HHbn8pyv4AvNLQjwfcM/2QbXQAr2mBPh6D4mW6AFPQujhcQF1wb+pWBRIdp9H5mvzIOoTMn26tK
-	uviq+wMG0nGv44/u/SueuOOSiOZfmqkA1NQ==
-X-Received: by 2002:a05:6000:2c11:b0:4f1:4b35:5406 with SMTP id ffacd0b85a97d-4f14b355502mr38070239f8f.32.1798655131328;
-        Wed, 30 Dec 2026 10:25:31 -0800 (PST)
-Return-Path: <alex.kiernan@gmail.com>
-Received: from localhost.localdomain (cust18-dsl93-89-130.idnet.net. [93.89.130.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f01653ea71sm55581092f8f.13.2026.12.30.10.25.30
+        bh=quvZHmjT/EsKg/oa7IkWhEIL1zhKanJhfknCc5VM2wM=;
+        b=oyi7rB6XBEEJ0iXSpCC6qFITy3YsWkjbEE9GqZ/tMzQMKXuY48o6wNnjAejXSLc5pI
+         rLABAn++ETjm6tEo7A6hHoFjmcDgiCMawB9P7FnKeBvyBDs6CMUmzXfk//ISP0W4zYFw
+         NEjosBNf6R+A2uPmTxQtLw3PdXHQhpwTAryi+SqFVQ/vaZbKyAZ5/USBR3PwkBCyzPHe
+         cEoPOSIgguSkiHMcQB91T/QIPQT+tmlzUeaQtElQr6JAwjphmlGk3w3s2LlXugUnmiYc
+         nXuoVO1E3Xr7/kw1+w/9jCV5N0bwxqJX8Aoz4eicYpY/Na/c+TmPcHkOAToL/yE5s+l2
+         wMMw==
+X-Gm-Message-State: AB4q+uGcbmHZuyKe/m7fXFjzA61a0Mza+OM5ux06cNWpU7Y7lCHUlj2B
+	bvEUIyDgrBYxgKbZ56mc6kmsGLvG5AWneCowTxcWhqk6mMPcNSvn0mi3fH0yOeNKn1c=
+X-Gm-Gg: AZFdTZcpDTdYQXoCdnC/a+jYoP5Q6V2x9IfeUNu8x8D4pxS8DJEzWvFLE3QWDNVfTg7
+	2ltrFxujbESWQjHG6U1FYzFD5GX1hauULDjNi9orMIYHFJ4fpuywDApsORpa9f/k3wR8ZPFi1ch
+	JV0xcTS6l+EiDFEzJHJ0rMf56jffqse84CNT6DbQkOLS5Y9vHzsPLyHbMNnfAdaJDa6dzoJx6PF
+	b6NkT8memWCFs7bh+LpF8564QuCpfRWujV3hU0vrCmlNJ6Ac6AfhanWvinOYFxTI4/eKVuzQ+23
+	ONdVYU3e/WnvOUMPWlawW0Ti28EVEdiZw6xWmO6/k1PbG4eZN1tTsu7lFj9PEvBK5yiIoK90Kox
+	VpuxEFKD5tYQ9TWborLroN7wn7qKZA5VI/5qeRObQ+AogaKKgyR/sj+nrbtsHNoOm87qnBW38w2
+	Ljd1ACa40EazYXRz2rYCv6kgECdUoM2bxz/d6dk1T8l3vpdDZdRq9xUtdygJDJzGJClS5+czj16
+	XTQZ+K8x1E1cQ1ljQsqrIcOpetcV+V8h4eqwSRQ7APr8diiWcUDIWsKyiP1IQX7FyalA7OcIaOn
+	/2ELMiLltxgymMVwvuvgvdpwVWmWosPxOMvdbgnjv7ODxbgBUZU1ySujmpBxOSpxhgBplIMgIwO
+	i4PpY4JX/YnKrcrlNsOdYtTN6R6d/xiM/gHvoAfhZDXTabN0=
+X-Received: by 2002:ac8:5d08:0:b0:560:9db5:cf0 with SMTP id d75a77b69052e-5609db5138amr410207811cf.37.1798675621292;
+        Wed, 30 Dec 2026 16:07:01 -0800 (PST)
+Return-Path: <scott.murray@konsulko.com>
+Received: from godzilla ([207.136.105.85])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56088dd424fsm224011871cf.3.2026.12.30.16.07.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 10:25:30 -0800 (PST)
-From: Alex Kiernan <alex.kiernan@gmail.com>
-To: openembedded-devel@lists.openembedded.org
-Cc: Alex Kiernan <alex.kiernan@gmail.com>
-Subject: [meta-filesystems][PATCH] mount-archive: rename from fuse-archive, upgrade 1.24 -> 1.26
-Date: Wed, 30 Dec 2026 18:25:15 +0000
-Message-ID: <20261230182515.663640-2-alex.kiernan@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Wed, 30 Dec 2026 16:07:00 -0800 (PST)
+Date: Wed, 30 Dec 2026 19:06:55 -0500 (EST)
+From: Scott Murray <scott.murray@konsulko.com>
+To: raj.khem@gmail.com
+cc: openembedded-devel@lists.openembedded.org
+Subject: Re: [oe] [meta-oe][PATCH 10/19] xmlsec1: fix the ptest and enable
+ it again
+In-Reply-To: <20261228064448.1120267-11-khem.raj@oss.qualcomm.com>
+Message-ID: <9997e0e9-fe6a-3e60-ae0b-19563adb2c58@konsulko.com>
+References: <20261228064448.1120267-1-khem.raj@oss.qualcomm.com> <20261228064448.1120267-11-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 18:25:34 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135172
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 00:07:11 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135173
 
-Google has archived fuse-archive. Its maintainer continues it as
-mount-archive, with the same history; the program is still called
-fuse-archive.
+On Sun, 27 Dec 2026, Khem Raj via openembedded-devel wrote:
 
-Drop the libarchive RPM patch, 1.26 has the same fix.
+> It was disabled in 23debff58a because it did not build with pkgconf. The
+> examples ask pkg-config for an installed xmlsec1, which does not exist
+> yet at this point. Point pkg-config to the .pc files in the build tree.
+>
+> run-ptest still called the examples the way older releases expected.
+> Pass the key names as in upstream's "make check", and skip the
+> encryption tests when DES support is off, which is the default: all of
+> them use DES keys. Give the last three tests names of their own.
+>
+> Add the ptest to the fast list.
 
-Changelog:
-https://github.com/fdegros/mount-archive/releases/tag/v1.26
+Just a heads up, this plus the 1.3.14 upgrade are giving me the following
+failure when building with latest oe-core + poky:
 
-AI-Generated: Claude Code (Claude Opus 5.6)
-Signed-off-by: Alex Kiernan <alex.kiernan@gmail.com>
----
- ...ibarchive-builds-where-RPM-is-a-form.patch | 49 -------------------
- .../fuse-archive/fuse-archive_1.24.bb         | 20 --------
- .../mount-archive/mount-archive_1.26.bb       | 24 +++++++++
- 3 files changed, 24 insertions(+), 69 deletions(-)
- delete mode 100644 meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive/0001-reader-Support-libarchive-builds-where-RPM-is-a-form.patch
- delete mode 100644 meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive_1.24.bb
- create mode 100644 meta-filesystems/recipes-filesystems/mount-archive/mount-archive_1.26.bb
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/sign1 in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/verify4 in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/verify-saml in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/decrypt2 in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/verify2 in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/decrypt3 in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/sign4 in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/sign3 in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/encrypt3 in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/verify1 in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/verify3 in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/encrypt1 in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/decrypt1 in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/encrypt2 in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File /usr/lib/xmlsec1/ptest/sign2 in package xmlsec1-ptest doesn't have GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+ERROR: xmlsec1-1.3.14-r0 do_package_qa: Fatal QA errors were found, failing task.
 
-diff --git a/meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive/0001-reader-Support-libarchive-builds-where-RPM-is-a-form.patch b/meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive/0001-reader-Support-libarchive-builds-where-RPM-is-a-form.patch
-deleted file mode 100644
-index ae6d68150976..000000000000
---- a/meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive/0001-reader-Support-libarchive-builds-where-RPM-is-a-form.patch
-+++ /dev/null
-@@ -1,49 +0,0 @@
--From 2d7f7e39af9d68360997434c7680a644d7127987 Mon Sep 17 00:00:00 2001
--From: Khem Raj <raj.khem@gmail.com>
--Date: Tue, 28 Jul 2026 18:00:36 -0700
--Subject: [PATCH] reader: Support libarchive builds where RPM is a format
--
--libarchive is moving the RPM reader from a filter to a proper format
--(libarchive PR #2846), which drops archive_read_support_filter_rpm()
--from the public API in favour of archive_read_support_format_rpm().
--Distributions carrying that change (e.g. OpenEmbedded, which needs it
--for RPM 6 support) fail to build fuse-archive with:
--
--  lib/reader.cc:509:9: error: use of undeclared identifier
--      'archive_read_support_filter_rpm'
--
--Pick the available API at compile time. ARCHIVE_FORMAT_RPM is defined by
--archive.h only in versions that provide the new format entry point, so it
--is a reliable feature test.
--
--The new format appends the payload decompression filter itself based on
--the RPM PAYLOADCOMPRESSOR tag, so the remaining registrations are kept
--unchanged and stay harmless.
--
--Reported upstream - https://github.com/google/fuse-archive/issues/63
--
--Upstream-Status: Pending
--
--Signed-off-by: Khem Raj <raj.khem@gmail.com>
-----
-- lib/reader.cc | 6 ++++++
-- 1 file changed, 6 insertions(+)
--
--diff --git a/lib/reader.cc b/lib/reader.cc
--index f336fa0..5bc3708 100644
----- a/lib/reader.cc
--+++ b/lib/reader.cc
--@@ -506,7 +506,13 @@ void Reader::SetRarFormat() {
--
-- void Reader::SetRpmFormat() {
--   Archive* const a = archive.get();
--+#ifdef ARCHIVE_FORMAT_RPM
--+  // Newer libarchive handles RPM as a format rather than as a filter, and
--+  // appends the payload decompression filter itself.
--+  Check(archive_read_support_format_rpm(a));
--+#else
--   Check(archive_read_support_filter_rpm(a));
--+#endif
--   Check(archive_read_support_filter_gzip(a));
--   Check(archive_read_support_filter_lzip(a));
--   Check(archive_read_support_filter_lzma(a));
-diff --git a/meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive_1.24.bb b/meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive_1.24.bb
-deleted file mode 100644
-index 884d59e9a7b6..000000000000
---- a/meta-filesystems/recipes-filesystems/fuse-archive/fuse-archive_1.24.bb
-+++ /dev/null
-@@ -1,20 +0,0 @@
--SUMMARY = "FUSE filesystem that serves archives (zip, tar, 7z, iso, ...) read-only"
--DESCRIPTION = "Mounts an archive file (e.g. foo.zip, foo.tar, foo.7z) as a \
--read-only FUSE file system, without extracting it to disk first."
--HOMEPAGE = "https://github.com/google/fuse-archive"
--SECTION = "base"
--LICENSE = "Apache-2.0"
--LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
--
--SRC_URI = "git://github.com/google/fuse-archive.git;branch=main;protocol=https;tag=v${PV} \
--           file://0001-reader-Support-libarchive-builds-where-RPM-is-a-form.patch \
--           "
--SRCREV = "3e1298e581c169313db994a1a237afafa908d39f"
--
--DEPENDS = "boost fuse3 libarchive"
--
--inherit pkgconfig
--
--do_install() {
--	oe_runmake install 'DESTDIR=${D}'
--}
-diff --git a/meta-filesystems/recipes-filesystems/mount-archive/mount-archive_1.26.bb b/meta-filesystems/recipes-filesystems/mount-archive/mount-archive_1.26.bb
-new file mode 100644
-index 000000000000..856dfc603eab
---- /dev/null
-+++ b/meta-filesystems/recipes-filesystems/mount-archive/mount-archive_1.26.bb
-@@ -0,0 +1,24 @@
-+SUMMARY = "FUSE filesystem that serves archives (zip, tar, 7z, iso, ...) read-only"
-+DESCRIPTION = "Mounts an archive file (e.g. foo.zip, foo.tar, foo.7z) as a \
-+read-only FUSE file system, without extracting it to disk first. The program \
-+is still called fuse-archive."
-+HOMEPAGE = "https://github.com/fdegros/mount-archive"
-+SECTION = "base"
-+LICENSE = "Apache-2.0"
-+LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
-+
-+SRC_URI = "git://github.com/fdegros/mount-archive.git;branch=main;protocol=https;tag=v${PV}"
-+SRCREV = "535d99bebf3b53e7f8f97111f90bf4373c3d15b3"
-+
-+DEPENDS = "boost fuse3 libarchive"
-+
-+inherit pkgconfig
-+
-+do_install() {
-+	oe_runmake install 'DESTDIR=${D}' 'PREFIX=${prefix}'
-+}
-+
-+# The project's name until 1.24
-+RPROVIDES:${PN} = "fuse-archive"
-+RCONFLICTS:${PN} = "fuse-archive"
-+RREPLACES:${PN} = "fuse-archive"
+I'm not sure if you'd prefer to ignore this with INSANE_SKIP or to handle
+it by tweaking the examples Makefile to have it use LDFLAGS for these
+single source file binaries.  Please let me know if you want me to submit
+something for either approach.
+
+Scott
+
+
+> AI-Generated: Claude Code, Opus 5.6
+> Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+> ---
+>  .../include/ptest-packagelists-meta-oe.inc    |  1 +
+>  .../recipes-support/xmlsec1/xmlsec1/run-ptest | 38 +++++++++++++------
+>  .../recipes-support/xmlsec1/xmlsec1_1.3.13.bb |  6 +--
+>  3 files changed, 30 insertions(+), 15 deletions(-)
+>
+> diff --git a/meta-oe/conf/include/ptest-packagelists-meta-oe.inc b/meta-oe/conf/include/ptest-packagelists-meta-oe.inc
+> index c05ed0f8f2..ea6bfb995a 100644
+> --- a/meta-oe/conf/include/ptest-packagelists-meta-oe.inc
+> +++ b/meta-oe/conf/include/ptest-packagelists-meta-oe.inc
+> @@ -77,6 +77,7 @@ PTESTS_FAST_META_OE = "\
+>      utf8proc \
+>      uthash \
+>      xdg-dbus-proxy \
+> +    xmlsec1 \
+>      ${@bb.utils.contains('DISTRO_FEATURES', 'pam x11', 'xrdp', '', d)} \
+>      zeromq \
+>  "
+> diff --git a/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest b/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest
+> index edb5f7a4b9..3c837db093 100755
+> --- a/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest
+> +++ b/meta-oe/recipes-support/xmlsec1/xmlsec1/run-ptest
+> @@ -10,17 +10,19 @@ check_return() {
+>
+>  echo "-----------------------------------------------------------------------------------------------"
+>  echo "Signing a template file..."
+> -./sign1 sign1-tmpl.xml rsakey.pem > sign1-res.xml
+> +./sign1 sign1-tmpl.xml rsakey.pem test-key-name > sign1-res.xml
+>  check_return sign-tmpl
+>
+>  echo "-----------------------------------------------------------------------------------------------"
+>  echo "Signing a template file with xmlsec1..."
+> -xmlsec1 sign --privkey:rsakey.pem rsakey.pem --output sign1-res-xmlsec1.xml sign1-tmpl.xml
+> +# xmlsec1 looks up the key by the name in the template, which is empty
+> +sed 's|<KeyName></KeyName>|<KeyName>test-key-name</KeyName>|' sign1-tmpl.xml > sign1-tmpl-xmlsec1.xml
+> +xmlsec1 sign --privkey:test-key-name rsakey.pem --output sign1-res-xmlsec1.xml sign1-tmpl-xmlsec1.xml
+>  check_return sign-tmpl-xmlsec1
+>
+>  echo "-----------------------------------------------------------------------------------------------"
+>  echo "Signing a dynamicaly created template..."
+> -./sign2 sign2-doc.xml rsakey.pem > sign2-res.xml
+> +./sign2 sign2-doc.xml rsakey.pem test-key-name > sign2-res.xml
+>  check_return sign-dynamic-templ
+>
+>  echo "-----------------------------------------------------------------------------------------------"
+> @@ -35,23 +37,23 @@ check_return sign-file-node-dynamic-templ-x509
+>
+>  echo "-----------------------------------------------------------------------------------------------"
+>  echo "Verifying a signature with a single key..."
+> -./verify1 sign1-res.xml rsapub.pem
+> +./verify1 sign1-res.xml rsapub.pem test-key-name
+>  check_return verify-single-key-1
+> -./verify1 sign2-res.xml rsapub.pem
+> +./verify1 sign2-res.xml rsapub.pem test-key-name
+>  check_return verify-single-key-2
+>
+>  echo "-----------------------------------------------------------------------------------------------"
+>  echo "Verifying a signature with keys manager..."
+> -./verify2 sign1-res.xml rsakey.pem
+> +./verify2 sign1-res.xml rsapub.pem test-key-name
+>  check_return verify-keys-1-manager
+> -./verify2 sign2-res.xml rsakey.pem
+> +./verify2 sign2-res.xml rsapub.pem test-key-name
+>  check_return verify-keys-2-manager
+>
+>  echo "-----------------------------------------------------------------------------------------------"
+>  echo "Verifying a signature with xmlsec1..."
+> -xmlsec1 verify --pubkey:rsakey.pem rsapub.pem sign1-res-xmlsec1.xml
+> +xmlsec1 verify --pubkey:test-key-name rsapub.pem sign1-res-xmlsec1.xml
+>  check_return verify-keys-1-xmlsec1
+> -xmlsec1 verify --pubkey:rsakey.pem rsapub.pem sign2-res.xml
+> +xmlsec1 verify --pubkey:test-key-name rsapub.pem sign2-res.xml
+>  check_return verify-keys-2-xmlsec1
+>
+>  echo "-----------------------------------------------------------------------------------------------"
+> @@ -84,6 +86,18 @@ echo "Verifying a simple SAML response using X509 certificate with xmlsec1..."
+>  xmlsec1 verify --trusted ca2cert.pem --trusted cacert.pem verify-saml-res.xml
+>  check_return verify-sampl-x509-xmlsec1
+>
+> +# All of the encryption examples use DES keys, and DES is off by default
+> +if ! xmlsec1 list-key-data 2>/dev/null | grep -qw des; then
+> +    for t in encrypt-tmpl encrypt-tmpl-xmlsec1 encrypt-dynamic-tmpl \
+> +             encrypt-session-key decrypt-single-key-1 decrypt-single-key-2 \
+> +             decrypt-keys-1-manager decrypt-keys-2-manager \
+> +             decrypt-key-1-xmlsec1 decrypt-key-2-xmlsec1 decrypt-key-3-xmlsec1 \
+> +             decrypt-keys-1-custom decrypt-keys-2-custom decrypt-keys-3-custom; do
+> +        echo "SKIP: $t"
+> +    done
+> +    exit 0
+> +fi
+> +
+>  echo "-----------------------------------------------------------------------------------------------"
+>  echo "Encrypting data with a template file..."
+>  ./encrypt1 encrypt1-tmpl.xml deskey.bin > encrypt1-res.xml
+> @@ -130,8 +144,8 @@ check_return decrypt-key-3-xmlsec1
+>  echo "-----------------------------------------------------------------------------------------------"
+>  echo "Decrypting using custom keys manager..."
+>  ./decrypt3 encrypt1-res.xml
+> -check_return decrypt-keys-1-manager
+> +check_return decrypt-keys-1-custom
+>  ./decrypt3 encrypt2-res.xml
+> -check_return decrypt-keys-2-manager
+> +check_return decrypt-keys-2-custom
+>  ./decrypt3 encrypt3-res.xml
+> -check_return decrypt-keys-3-manager
+> +check_return decrypt-keys-3-custom
+> diff --git a/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb b/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb
+> index 8f2758bf48..937da24cc1 100644
+> --- a/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb
+> +++ b/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.13.bb
+> @@ -51,12 +51,11 @@ FILES:${PN}-dbg += "${PTEST_PATH}/.debug/*"
+>  RDEPENDS:${PN}-ptest += "${PN}-dev"
+>  INSANE_SKIP:${PN}-ptest += "dev-deps"
+>
+> -# The ptests are not buildable now that pkgconf is being used, disable until fixed.
+> -PTEST_ENABLED = False
+> -
+>  PTEST_EXTRA_ARGS = "top_srcdir=${S} top_builddir=${B}"
+>
+>  do_compile_ptest () {
+> +    # The examples look for an installed xmlsec1, point them to the build tree
+> +    export PKG_CONFIG_PATH="${B}"
+>      oe_runmake -C ${S}/examples ${PTEST_EXTRA_ARGS} all
+>  }
+>
+> @@ -71,6 +70,7 @@ do_install:append() {
+>  }
+>
+>  do_install_ptest () {
+> +    export PKG_CONFIG_PATH="${B}"
+>      oe_runmake -C ${S}/examples DESTDIR=${D}${PTEST_PATH} ${PTEST_EXTRA_ARGS} install-ptest
+>  }
+>
+>
