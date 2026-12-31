@@ -1,65 +1,65 @@
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.34386.1798721613642847492
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.34424.1798721611930042383
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 31 Dec 2026 04:53:33 -0800
+ Thu, 31 Dec 2026 04:53:31 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=0yAN78Xb;
- spf=pass (domain: gmail.com, ip: 74.125.82.171, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso14712432eec.0
-        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 04:53:33 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=JaQJpI/w;
+ spf=pass (domain: gmail.com, ip: 74.125.82.175, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3282db206d3so14123197eec.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 04:53:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798721613; x=1799326413; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798721611; x=1799326411; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=NErcA12nx3MZqFZygOTuZ0jYZlp4CZk5rKfq7jy7bWY=;
-        b=0yAN78XbtbS0YxdCaYzW8NIffbCmJwt3DcB2QLzesgpF2xspKZFXZ4jZuQ1elNYBcR
-         CMAz0l+jWo92KmD5IxIQizzBlPjT6t8RnlVXZ3YfVCetdniTuxZ+oG6TqoObBgqN4RF5
-         AanNdyj77YCjC7AmHRkHx+syXuZv5/EiqxfR3mZ8iLFqebw2S098QUXIkebcLf5uplkl
-         WOPLU/BZb7A5j9aXBU2TLd8bl5jVBXe9JHOKiVcdwxBs0WEtq6WFHjByGOwoBFLnWMB2
-         l/pWkHrK/Mm2M1xtAnjpmVw+EoiDL/MTasEYS6XDpFS9nX7z8rN/96Rzj3NPbCrpC3MF
-         os4g==
+        bh=ksq4ibPPIV6XYFSOd/pkICpX5+K/R436jAyVX62X7Rw=;
+        b=JaQJpI/w+SLT2Qj5YXi14S5GaULWxJNMzPqJ8aOhZUpz0kcTvO5onQy4WYCzLsIkSB
+         aepkiux3Hz5alRwXSqMiL+B3a5JfzHvW1LGIRZBfu9gLbaRWo1dOhFtp6PNV3XUZ6ojq
+         JN5bC+DZU+sUpLxFl2Tkb5XHVZNQfwVhWAzxYSjX8dUnPvfhAnzMjhmqjfYMWlVQexPf
+         nNormdNu7np7oScy1kqpkh5UaDbL+7nXZQGyHV1pEiNm0q1YHbUfhDeVdBqQ0v6phjLP
+         VsPyvrhCajcPMufoZ3axMc0fZFsr6sFlFbi+U7gcy5wtNblCMQiTHNm+iit16PPwhIfc
+         TaaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798721613; x=1799326413;
+        d=1e100.net; s=20260707; t=1798721611; x=1799326411;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=NErcA12nx3MZqFZygOTuZ0jYZlp4CZk5rKfq7jy7bWY=;
-        b=ZA+64hSOi0aoMVVTRJZPnZo/CmUkPZ84Xa8ey4QL+XKS6/iNvnjXMoMSw6zZSWq4Rr
-         5518zIjQlG8o85FWUHNe2uWyHvlG4xBr203pWp5lBWXyzu9/+ZX76Jhphh7FSHafKwv7
-         kvAj48goJ4o4BRlDHost9hCBU9y3Zc8MCBtqcj89QwRgTjsO56aCBOCNW07lWvefofUR
-         kQUYrnpdhp0jgP8DxLRd3/KJem06miaRdT1Vnj53daEI20aMmLovXyT7gdPUhffLiBl2
-         01ksStaxJ3u5+AWTcobinmgcOyuFNGcOx245rDvecJNaf19KReOZGB1DlGZsQxBLY1Ve
-         00gg==
-X-Gm-Message-State: AB4q+uEJQSpHVRozlMOMV3mNslHC+NvYS7dyv+n8lML23xaJgoUhBkIT
-	xw1+ldQE2x7QLgifbphphKl/rkT2cJgojdx2iSRZY5uuO/nbjPZIqG5eVGrjadDS3lc=
-X-Gm-Gg: AZFdTZfUkcdOTbYrWDbwo3pgvhR+pqNr4lgcMSIzddiglaylNtf3SGv4CEZkMHu4ydQ
-	GIMCGGWS5jcdFABDk39YwbeEivnBikTsiPn8sTeIBhb5N58qukIDeOS+7EkGVoRIcRMpHx0HLgO
-	aA57x7tU/Ji+CUnAsL/zKizA8scAG8Az20RQrh9OCsVZWAn3F6ekY8NAP2UfB1FG0JyLZmbWJLM
-	Z0q9ExYkhLTFRyo7JvaGa+6vmlRM4Ya2pGac4jMGEnIXoy47pT/c1ErKNXUmuYjxlyHw/AzckDc
-	mXrHf7IpYF9fS8DKPeGyPKCIBnnKCkFiQD912cZNyjDrYPAO34ZrAuY0kCRWAQV/4oMvmD6i+Xg
-	YWQOur8RE0QX5c361lUPOG1TjhI5WHk7xspc6mZXtMCiMWtpav9Dql5No5LR6JJPYzXwT4E9KZT
-	f1uIEFWZt0VdQ4rLU3Y1JObUtpEehqeLAPO3E7Lkb1XRcSG1sHQ9hWCW6T8hDAe81BWj9CUwqMM
-	Q59cvv2o+1iWHq8p29aqvBwYpxyq+gM1JjVQde1MVOetw/vxMCOpW67ARom9wYwzWeJNxiG9l8p
-	MK63JAjgNxGUFvVso4xNkZJopCozTYlYYeu4+g9e6qtY/5DgJXlTXF05F1wAlmI9p+SXE99UDTe
-	AM2QJpyNBCfhcfrwlsCLEbexidASMJ+kpUP0AQiVyQTIWUs8AWdKe+7R9T/5kK6CkRxncB9QonY
-	rNwnsUwCtdUqFopRaGOoe84Yi2Offr4jypzgP/OwTQgcmi7ObgH2709GgMtGApTs66ZhP0psHoU
-	+tOAsBAA/xTyczzq8T0mqI728kJ2Qy0SYlx/eQp4oey7OtNyg/XWGbpkl4LqZlPyJTVVN6IgOFm
-	DV70px4qbsLEeYrMGVRW7t5afA==
-X-Received: by 2002:a05:7301:4181:b0:38a:3d57:ad5 with SMTP id 5a478bee46e88-38b2785b111mr45952131eec.11.1798721613000;
-        Thu, 31 Dec 2026 04:53:33 -0800 (PST)
+        bh=ksq4ibPPIV6XYFSOd/pkICpX5+K/R436jAyVX62X7Rw=;
+        b=HPf8df9eMRnGwduV22TMWzH3whwMN3iaC4MxILpFhCiJL7BWTH86RBq2wnGf+1Cz/b
+         GxkUkYlqEznD4IdmdUHxE7cnwEK15gkB4Kos5CYTtURV5DSERgrFxB0if+iQdb7p+lC3
+         JiPoGT8I2BLx0KthVYWL3BeCHJ0KfK8lUZNAuE3GqzlrekCdqOslTyKWBw7jXD5tYamD
+         /c5mTaXuysGksHDwDmZ6czLZ8oBYNX7841R4CCRrf7cBpVOmbk47BWw/wy/7ky0cxBFQ
+         gg8/bHY/y775OF0skf7yeSF6dfbDcbfMp1VEC4np3vaQrGpKPdg+vbCdseosdvNaCOy6
+         C7hg==
+X-Gm-Message-State: AB4q+uFRtfaJDj1jlBMqwJQT5hud3K3foeVAiM8q2+ZDdrbLlajSUV2l
+	tcRfs18DA6cUildQSvq7bHaHKb5nVa8QPtOuD1Obk+fLJRuHs2mLMK6qP+YKf+qizCs=
+X-Gm-Gg: AZFdTZfz7jnnUbSRtCZzs0Zuvq4y7sbPB7Pa+F9VWAyGrK/pK+N47ztqqp3P/cYCgrz
+	FQuLto2KCDEVIRAiUN671fWT/PFEyp3jq4ydxhiy6iAgwtbXJ2JI/TyLPHqndMgarzJduwDH95y
+	S0bqRKNrp9aC/h61UgbUFM4I17ugHFUjAG0A+Sd2SCpO3oz5Cld22FzBE8mRuGsEfGt7NcS+8bg
+	4ysbUXB1nwkxjlQOT+M/SkqAYociAUS+QWFdRVdeWskr9tjKSeGuyRL0OLjS4GLHJA0K/3BkwiW
+	TKlb2jaVZfFMY419Sxdf8AbNtcuQ3mjpAXqU11kQu4snW2axqUDZl5hNuGHHxhSIOjfgjRia+9B
+	giitopkDw1rJ0C8RJ/4TOljmH0VBgy0c6QHdCYmziI6roCnDyYFdbQdyzXHj0UAaJ2MihpQOyRd
+	wQgDGO4u8US7hkTj9pZkrEF9dEAvGAn5Dtgr6JkZUzv7ERbxV3EkoAaCdvRjt3CBcnU51+rLdrX
+	QDM3YhUZiFoKCRq0rNh16xPug8YHkUHVlfoNG8EdAg4bjUm8TNGwyOq6BRQ/5wwJ/6WLDH8jvxX
+	KuDWuhDOj9+Uw93XQta9JiKOFR5e/IMWgU7+Q8jqHD0Q9FDRXzG6NKm/hsQrPDUH6rfiVUoQ19o
+	8dWoMR7jNeL1VYW6yx5BEoaPLd9hdJQCfeW7/yhpP4mDt3XDRTQk2iIXDaEGCZB4YENsizWLEJd
+	qodYNNqF3CYeVO74IvO2qqsoikjXVhyVYCUUY9YdXoCnwOSiEatnHGFWtcqDVAq9PFS171ypqCG
+	uNEX9PEj+yUe63pgEFcTDcHD7iBApAwEN2uHBfy+CzkX2md3zZRa66zqbVKK2erl/PSp76cZcYD
+	lgzLzZdSCcqz+6jEETWY1ckZEg==
+X-Received: by 2002:a05:7300:2302:b0:38a:c804:4572 with SMTP id 5a478bee46e88-38b278d06ddmr42795467eec.10.1798721611279;
+        Thu, 31 Dec 2026 04:53:31 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm52376129eec.10.2026.12.31.04.53.32
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm52376129eec.10.2026.12.31.04.53.30
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:53:32 -0800 (PST)
+        Thu, 31 Dec 2026 04:53:30 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 08/11] tmux: Upgrade 3.8a -> 3.8b
-Date: Thu, 31 Dec 2026 04:53:21 -0800
-Message-ID: <20261231125324.167838-9-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 06/11] parallel: Upgrade 20261122 -> 20261222
+Date: Thu, 31 Dec 2026 04:53:19 -0800
+Message-ID: <20261231125324.167838-7-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261231125324.167838-1-khem.raj@oss.qualcomm.com>
 References: <20261231125324.167838-1-khem.raj@oss.qualcomm.com>
@@ -67,33 +67,30 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 12:53:35 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135217
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135215
 Content-Type: text/plain; charset="utf-8"
 
-Bug fixes only: enforces the SIXEL image size limits while parsing, fixes
-several crashes (respawn-window -k, tree mode menu, resizing with
-display-panes, wait-for -E -v), kill-window -a killing the window it
-should keep, and mouse selection in copy mode.
+Bug fixes and man page updates only.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- meta-oe/recipes-extended/tmux/{tmux_3.8a.bb => tmux_3.8b.bb} | 2 +-
+ .../parallel/{parallel_20261122.bb => parallel_20261222.bb}     | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-extended/tmux/{tmux_3.8a.bb => tmux_3.8b.bb} (90%)
+ rename meta-oe/recipes-extended/parallel/{parallel_20261122.bb => parallel_20261222.bb} (94%)
 
-diff --git a/meta-oe/recipes-extended/tmux/tmux_3.8a.bb b/meta-oe/recipes-extended/tmux/tmux_3.8b.bb
-similarity index 90%
-rename from meta-oe/recipes-extended/tmux/tmux_3.8a.bb
-rename to meta-oe/recipes-extended/tmux/tmux_3.8b.bb
-index ea4b21bf0b..5ec073f13f 100644
---- a/meta-oe/recipes-extended/tmux/tmux_3.8a.bb
-+++ b/meta-oe/recipes-extended/tmux/tmux_3.8b.bb
-@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://tmux.c;beginline=3;endline=17;md5=f256b76d52e7b4d02bf
- DEPENDS = "ncurses libevent bison-native"
+diff --git a/meta-oe/recipes-extended/parallel/parallel_20261122.bb b/meta-oe/recipes-extended/parallel/parallel_20261222.bb
+similarity index 94%
+rename from meta-oe/recipes-extended/parallel/parallel_20261122.bb
+rename to meta-oe/recipes-extended/parallel/parallel_20261222.bb
+index 13e7da485a..cc10d45144 100644
+--- a/meta-oe/recipes-extended/parallel/parallel_20261122.bb
++++ b/meta-oe/recipes-extended/parallel/parallel_20261222.bb
+@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = " \
+ "
  
- SRC_URI = "https://github.com/tmux/tmux/releases/download/${PV}/tmux-${PV}.tar.gz"
--SRC_URI[sha256sum] = "fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9"
-+SRC_URI[sha256sum] = "689bbbcd98b9c70fdca7b40227548ee4d55bf158899a29e9002bdbe011e10e88"
+ SRC_URI = "${GNU_MIRROR}/${BPN}/${BP}.tar.bz2"
+-SRC_URI[sha256sum] = "95d3f68a482561c68fbc1a136b7e10098b7068493451b53380b322388403aa6f"
++SRC_URI[sha256sum] = "12fff24f1e78d0d7c8ae68897905162226098723c0e5e58faacbec060ea84d7f"
  
- UPSTREAM_CHECK_URI = "https://github.com/tmux/tmux/releases"
- UPSTREAM_CHECK_REGEX = "releases/tag/(?P<pver>\d+(\.\d+)+[a-z]?)$"
+ UPSTREAM_CHECK_URI = "https://ftp.gnu.org/gnu/parallel/"
+ UPSTREAM_CHECK_REGEX = "parallel-(?P<pver>\d{8})\.tar\.bz2"
