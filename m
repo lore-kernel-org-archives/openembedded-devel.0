@@ -1,127 +1,100 @@
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.34381.1798721602607504080
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.34388.1798721614482196011
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 31 Dec 2026 04:53:22 -0800
+ Thu, 31 Dec 2026 04:53:34 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=WsQFOA0R;
- spf=pass (domain: gmail.com, ip: 74.125.82.173, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38d03109f4cso414237eec.0
-        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 04:53:22 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=vlQQSF/j;
+ spf=pass (domain: gmail.com, ip: 74.125.82.179, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3282db206d3so14123257eec.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 04:53:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798721602; x=1799326402; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hKsAunu7vmC4YKuEtRsY79b5p2xLFhc/U0SMdSnomQU=;
-        b=WsQFOA0R793esksgpP1L2T7FcnW3xMfkFW+byqHQlzvUORaKEv9i9aaGzKmAAhpPUp
-         sfaWDuOE6SEnezKWxx0lTI3Ea/SR7y64sbBpuY97ZIF5El4/N+VIMXXcQdO1oDmfh16T
-         8UmEPE3WPRGSlT1uSwzvknnYG8wW5df6+PzS059UA6DevMJBrsYwURLfwRr06kyDQGl9
-         Geu8krQ4NkhI5R8sPt4scATPAQMcBPSU1gyONGtM4QE0fn9UztOd1mwW4Xy3plVQo9I0
-         OiDv79G0mkf4YodUdrJg5QnAJ3jJQ7g3fkCjEizjg6QlnA65OWUh1PZAtvRKPY8/o6c3
-         C1pg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798721602; x=1799326402;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1798721614; x=1799326414; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=hKsAunu7vmC4YKuEtRsY79b5p2xLFhc/U0SMdSnomQU=;
-        b=jQk6J9F3xSleeU/8wjpImPhbEegWinXKle6P3DjyIBEm7IMDgbSoxU3MgZ7EqRzApm
-         AtLU2pa+9wS7wHFEt17gEUb/JwNfRQdrBkohNmo3WGrfqbdaS+1Az6Hwr2pfYtyAhKAZ
-         Csuehk8WgW6aUCJv3+smglAF9qyAA9FyrT6/pI4dAyIyWI2k/mbrn/l4soaKYONJ1c4o
-         nJPByK4gPhX6aywdRncDIuKV7iCy5QkB+2EMNjOWmXq29k3mMeNCwomN5AEs0n3YJiuV
-         PQudHmIQq9UeOlPTGfr/YKM/Ka1sizfdMcirtxrD9pb7Jbn1TCRMYvCwmusG36QFcDMn
-         emhw==
-X-Gm-Message-State: AB4q+uE0d7EQTwrfCVj0jnND0DGXsXrc+0uKsXdla+MZarXGJShsYF5+
-	VO2ah1FKlJSYTopoLfIjDPJur+Txuqs4g/xjY+h0P45ExBXHwn2y5xjzkH6p8AMP58A=
-X-Gm-Gg: AZFdTZfB6B8DctLIxaPp26Ov5RxfCA4yoedFBbcsOu9dv6h28K0NdH6gh0DUVoqMvad
-	ix4SiBMZZSf1rj+hd9UtziZHcyUsHvUBHg/0StzQafbCB2ERt1gxEMgH9SYpoHisyRD89jNm90n
-	N7/bfH4OdS58pwQr198c+hD4DjHDEfVv60EfGSCuxJ1g+nRd7k3h9xGZKhUcNuRmAabtQqruKEC
-	fWA7vYXy1v/z8B0GEGU6duXHDxpZlaJci/utDcxi9zEDFtUBcLfL/3dVTIaWMaHSHb0/aXi9i28
-	4EABHdNliucBomK6BLkk9UFcy13L4t7Ak85lt3mnBiyPFFhcG6WGJVlPr7npSTKp7apE1KIrzXL
-	5YT1Ok8NzWLGi8B75OAso/1+ywmoIvu7aURPrRH9Mum8QcMzswzH20i+Jy/7GXVpCm1dzLGA7XX
-	nrzGEAWfvXCs2qIo8ThbBDo2NBcatgwpNPd5oIyeFQeyop2lhS9xpAtmdHsuBf1l/f+fuHOVIxs
-	HhFId9YMI6YaO09Thst5mph9mUDAkIjB/pF28IdWBPOkZiEYAP31iFwzFp9hD5TOWMOvBRyv+2K
-	jtIVVlwV/UZaN7g4x3+Xjs2yY5sMwgYI4J3dEJ+yYRmrZS8Qh9bNLMIfHpFMv6QnXKdYUCi3lzC
-	4Tnu9qIUbMsp/Vxvc7gXT0+doEhjubwc6i6gsWFYs/tGKHCfQmMbYUQAFfCiKMwLSHDi+Niztei
-	T3udgEQW5Lggb14S3pRIZBwnQWxVoV5zstLQ9UOTb/dZ73ee2FPaH80c7Zg91aj/Rgx+OMSsnpd
-	2t3VQG6c5yE/XmI+z8JJ4QJqYq7cISmONasLMn9ACLC4+QyY8oJ/vfyrH7moAWJaL6bVul2SpOQ
-	vNNtS+Sai6XatxiNKtyR68HLPZs=
-X-Received: by 2002:a05:7300:80d6:b0:386:8d2:929b with SMTP id 5a478bee46e88-38b1fc8a879mr40067067eec.23.1798721601883;
-        Thu, 31 Dec 2026 04:53:21 -0800 (PST)
+        bh=RzHGDgapwwsPuztB3kNF9ShLBhYWqd6Rt4MbojVJtHs=;
+        b=vlQQSF/ja4OFV2PFtxaw1HHj1CbfmK4qs+r+CRbnk6Rp7gEq/tHggc2LkGo9Tztj0T
+         5UlIqK/W1YSu6IAudkTI6Mhvxj0XF9fjWl8Bs6qQqh/3/gALS6QcVS8VQK0NB7C+hawr
+         +II1GFS6SB8cs+kGLqPzXoAUWX436gMTzTZ1q47SdQQbv6GvXm02SVLMqWT3+AXzmurl
+         Y6X89Ww+EVJziOy7f6IwMCjWn2OUftA1RA50QUe+tkaZ/SgXAq38ff5L73cKC3T0uqU5
+         LW+Wav2bXLLEHEJjn6ToBVpMp2NiHLYHpIClRS+JwXMAjOAJw5yDTGiNzXEbGoYByzhn
+         bQdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798721614; x=1799326414;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=RzHGDgapwwsPuztB3kNF9ShLBhYWqd6Rt4MbojVJtHs=;
+        b=mbE8TREdz+CFi9O/nSlefNBSsUiovVsg8UUqVDTG5CMDi38xtqlkA7s56FOg+6xJYm
+         /S/qMiRb0FQjdaCyGqiPBGJ+FmJ8JpWqhXOekCubEuSrqqjMG29v8oNZgrL36BHC8eFV
+         qyviLd8xfaKNiFTLkz2z+kGCWpuVJ/YCPJYsMvWBTq26ZpNtUVYY1bm5/TZgxMw4dL4B
+         yryA5scl4vvxvaLPlwp8x6sKpK5h8VvLVmFdY6Aclgj2wxdeVqxJgXGp6hf02Jepb1Tu
+         mNh81V3f1P0JRclAYRkPUckt9gB+n2Naq6v1kPyIKkJdzwQhmU/VPSPZCTDbvmOr4a3c
+         9kjw==
+X-Gm-Message-State: AB4q+uHtPmRswtoXryfu6rWbnsxj9zv2YX+XCgVi9MXI4GtGKTP6WG/v
+	3rUgq1gRbemaX+bp24RNBZHI3TKNnpjzQ9FfYwn8yurFtGAXpoPD8oJ4RO0ai44XoS8=
+X-Gm-Gg: AZFdTZf8Ue4DzhmZwPhAgN/xCm1JGn9wWDbz4vZSMVLLetnZ0gd655iPNYnJ7yrZlHY
+	0Q5Rei28qBUjNDLhcBW3NWIKxACud9E2zMMUn983xct+b4X6KoXfCFp+Js1GtiFcUbtF+6N2DzP
+	v5bdJHJMoVBCIMaGWnZT+F0hETtWn8mtfwnAaPMLGbtS3Pkfvbhvbi9YMokZQen2szFgE5pbJ4b
+	cQZEIvuik+AZCyX+AjDYG2X91PwgSEfsQPp/L6tCcXnb2/u2CHlxlzfpryOlel/TxluhE0Eypb5
+	+hIRPRyboOo3a4NYJqcxou/EjdMmqTi8O9bL84SA11p19nOZ/NMwST0kpYNGJtxiCoV0yQy4MnZ
+	yUvb6wNte54EDIW9Nz7vhOToPWKmzES68hksT/I9/1SF2hyE4t0uUNEpqxfHbDzsJSJljADAA85
+	+nz+cMFm06PgapZVrH8HrxVRmElnktHZlfgPjmW/RyCJo303xgfu/f12kCuq0m7r6YLFAj8KWXE
+	YdpfQFYqPni5h4kkaxO6Z3noyVvCPKH10Ouc6DK3tMQQ2qqi9GImQigbnHCgCWsEqDs96eE8DzJ
+	1Yb9CkynkmEIPOtvkytEGLfFO/71KvoG7FZ4TCZieHL0Tr5tqWCzibdVchkDV2oDLUCZCNZ5+7h
+	6Fsqx8LAgHx4sNP8DE2c79Ysl3MJn4zBULDX+gJsWIHRo1zWMXFOjp356F43sYE0X/V/T2GflYo
+	gP17a+qPd4r4XXdQ2a0qED+9wTBc9z5TMJiKoSEmt00iBWtNyujaMDA22R87oJEZNpexbDcQZDN
+	syvvJjj8ob7FHwjgGDt+vsk1MWAOaXVL5aEKk3fnr6pkiF6f5YUE8yTuPCO4ua2r0pz0JOObI2K
+	JxaAfMeyt8s8Db+Ao5tJamvJrQ==
+X-Received: by 2002:a05:693c:2d86:b0:38d:5509:3528 with SMTP id 5a478bee46e88-38d55093983mr18788656eec.24.1798721613822;
+        Thu, 31 Dec 2026 04:53:33 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm93820500eec.3.2026.12.31.04.53.21
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm52376129eec.10.2026.12.31.04.53.33
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:53:21 -0800 (PST)
+        Thu, 31 Dec 2026 04:53:33 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-gnome][PATCH] convey: Upgrade 51.0 -> 51.1
-Date: Thu, 31 Dec 2026 04:53:20 -0800
-Message-ID: <20261231125320.167789-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 09/11] tree-sitter-yaml: Upgrade 0.7.2 -> 0.8.0
+Date: Thu, 31 Dec 2026 04:53:22 -0800
+Message-ID: <20261231125324.167838-10-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261231125324.167838-1-khem.raj@oss.qualcomm.com>
+References: <20261231125324.167838-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 12:53:26 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135207
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 12:53:35 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135218
 Content-Type: text/plain; charset="utf-8"
 
-Notable changes:
+The grammar and the scanner are rewritten. This fixes a write past the
+serialization buffer, files with more than 32768 lines, block scalars
+after blank lines, flow keys without a value, and errors that dropped the
+rest of the file. The parser uses ABI 15 now. The node types and the
+queries did not change.
 
-- Asks before attaching files named by a mailto: link (CVE-2026-13324 in
-  Geary, from which Convey is derived).
-- Fixes a use after free when the monospace font changes, conversation
-  web views that were never freed, lost and duplicate drafts, and mail
-  stuck in the outbox.
-- Emails fit the width of the viewer and can be zoomed. Accounts from
-  GNOME Online Accounts can be added within Convey, which now needs the
-  goa-backend library, enabled by default in gnome-online-accounts.
-
-Refresh the build paths patch, and limit the upstream version check to
-release tags.
+Limit the upstream version check to release tags.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../0001-meson-do-not-store-build-paths-in-the-binary.patch   | 4 ++--
- .../convey/{convey_51.0.bb => convey_51.1.bb}                 | 3 ++-
- 2 files changed, 4 insertions(+), 3 deletions(-)
- rename meta-gnome/recipes-connectivity/convey/{convey_51.0.bb => convey_51.1.bb} (93%)
+ .../{tree-sitter-yaml_0.7.2.bb => tree-sitter-yaml_0.8.0.bb}   | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+ rename meta-oe/recipes-devtools/tree-sitter/{tree-sitter-yaml_0.7.2.bb => tree-sitter-yaml_0.8.0.bb} (68%)
 
-diff --git a/meta-gnome/recipes-connectivity/convey/convey/0001-meson-do-not-store-build-paths-in-the-binary.patch b/meta-gnome/recipes-connectivity/convey/convey/0001-meson-do-not-store-build-paths-in-the-binary.patch
-index 91e21fd0ec..c7a9e0d2d6 100644
---- a/meta-gnome/recipes-connectivity/convey/convey/0001-meson-do-not-store-build-paths-in-the-binary.patch
-+++ b/meta-gnome/recipes-connectivity/convey/convey/0001-meson-do-not-store-build-paths-in-the-binary.patch
-@@ -15,13 +15,13 @@ Upstream-Status: Inappropriate [oe-specific]
-  1 file changed, 3 insertions(+), 3 deletions(-)
+diff --git a/meta-oe/recipes-devtools/tree-sitter/tree-sitter-yaml_0.7.2.bb b/meta-oe/recipes-devtools/tree-sitter/tree-sitter-yaml_0.8.0.bb
+similarity index 68%
+rename from meta-oe/recipes-devtools/tree-sitter/tree-sitter-yaml_0.7.2.bb
+rename to meta-oe/recipes-devtools/tree-sitter/tree-sitter-yaml_0.8.0.bb
+index b23932e8e4..0d14060176 100644
+--- a/meta-oe/recipes-devtools/tree-sitter/tree-sitter-yaml_0.7.2.bb
++++ b/meta-oe/recipes-devtools/tree-sitter/tree-sitter-yaml_0.8.0.bb
+@@ -4,4 +4,5 @@ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=92d9c25147972986a42a9bdc1886746c"
  
- diff --git a/src/meson.build b/src/meson.build
--index 87690ada..ce722126 100644
-+index df9cc566..61bb70b3 100644
- --- a/src/meson.build
- +++ b/src/meson.build
- @@ -4,8 +4,8 @@ conf = configuration_data()
-  conf.set_quoted('GETTEXT_PACKAGE', meson.project_name())
-  conf.set_quoted('G_LOG_DOMAIN', meson.project_name())
-- conf.set_quoted('APP_ID', convey_id)
-+ conf.set('APP_ID', '(g_getenv("FLATPAK_ID") ?: "@0@")'.format(convey_id))
- -conf.set_quoted('BUILD_ROOT_DIR', meson.project_build_root())
- -conf.set_quoted('GSETTINGS_DIR', meson.project_build_root() / 'desktop')
- +conf.set_quoted('BUILD_ROOT_DIR', '/usr/src')
-diff --git a/meta-gnome/recipes-connectivity/convey/convey_51.0.bb b/meta-gnome/recipes-connectivity/convey/convey_51.1.bb
-similarity index 93%
-rename from meta-gnome/recipes-connectivity/convey/convey_51.0.bb
-rename to meta-gnome/recipes-connectivity/convey/convey_51.1.bb
-index 0722116b7b..fb9a1bc45f 100644
---- a/meta-gnome/recipes-connectivity/convey/convey_51.0.bb
-+++ b/meta-gnome/recipes-connectivity/convey/convey_51.1.bb
-@@ -37,7 +37,8 @@ SRC_URI = " \
-     file://0002-meson-do-not-check-for-the-iso-xml-files-and-the-C.u.patch \
-     file://0003-vala-unit-look-up-g-ir-compiler-with-find_program.patch \
- "
--SRCREV = "d24c1da859fc9cc2cfb19872b1d8e972d4dc1a20"
-+SRCREV = "b4991213f5f320d0d8a14bd19b0b16bb6053fc0f"
-+UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
- 
- REQUIRED_DISTRO_FEATURES = "gobject-introspection-data opengl"
- 
+ SRC_URI = "git://github.com/tree-sitter-grammars/tree-sitter-yaml.git;protocol=https;branch=master;tag=v${PV}"
+-SRCREV = "7708026449bed86239b1cd5bce6e3c34dbca6415"
++SRCREV = "53883504a69172b4d9e94684ebeacf0b53dc1d83"
++UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
