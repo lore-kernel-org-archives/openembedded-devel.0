@@ -1,134 +1,82 @@
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.30908.1798701100382434454
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.31063.1798701097973540923
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 30 Dec 2026 23:11:40 -0800
+ Wed, 30 Dec 2026 23:11:38 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=F71AB0nc;
- spf=pass (domain: gmail.com, ip: 74.125.82.169, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38d03109f4cso4990273eec.0
-        for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 23:11:40 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=FuqdyNat;
+ spf=pass (domain: gmail.com, ip: 74.125.82.170, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38ab8092b33so11869817eec.1
+        for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 23:11:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798701100; x=1799305900; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8lMIPp5u0mo+S0UqP9Th+kpFV/InfJLKjAG4dn1u554=;
-        b=F71AB0nc45L0ipFXtJYLhSzKd6JwGXg26y9vCL7WTp7Rg1rqVwiup2OKs9rgcKd/gO
-         PwYs8IMvjHfU57aEmOi9G36xOSsnxZq5d3wOQfRQAW6B+W6EOc3B6HLFB0wQRB9taoYn
-         A2jbIvWiAm1AIPCQgBB7FlfbTnmn+uXhEY8pZquu5f79W9GkfLfAdkIIRm0nDnPzn5ys
-         5AhiZGEF5hh+Yorda9QOair4Yj/ds6wIYJ8yjaZJXG4wohGVbl+267x+asBWgh4K7l1z
-         4bli/keqF5/JIY3a9GHVvRWps7zjWy6LdwvaqUXRIagukwiI5YYKCt82DHEEtgtrTM40
-         teVA==
+        d=gmail.com; s=20260707; t=1798701097; x=1799305897; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=piJfM9Ccvhk3pjEurr8lpr+5cwAe44W50kWakK1u6eE=;
+        b=FuqdyNatp8nN5Dm4923GAQZ2hbfi+9sX03cQx3HVQCy1OvBSD1l44pZCDgADDEr+fA
+         epanWsD7LmW7uQk6OM1pc4sMLGeaZ6nywZKYWuCx/90Nqqo8zNMaqiy22r02UhP4FP7Q
+         IoyHUUmhJRY5YwMN4DMlB8oC4Q1vu/9/GjEcQlVEk8rTdw+jqmKK8/KJxjLWg6HbD5e7
+         lEc5okU5rl4ocqGAqdGX/7NOf7RFAadmOe6MNmE8RMWNQg4v7HTaHIoq//cbb1KuLUPF
+         d5eGcxosq2DrUHH0Xr8pxbvJUXRhc7idzCHxlsLfVqpXAzX6jSpf5Qg4V5GCbGI7gOqC
+         LHaQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798701100; x=1799305900;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=8lMIPp5u0mo+S0UqP9Th+kpFV/InfJLKjAG4dn1u554=;
-        b=N+D69dmfwATB0QDOhBoamLNyA4xbOY1yOl6VB8gwzICF8P34lud7bcE4pkFWVgsh2t
-         +QPTQx/z16NTpeKxHciwhi1ErTPKiLOHre1bJuEZhgiJQbTzJj1t0vSlhQVv34r0uvc6
-         HEuUE+e0O8p5DKV5wTnj8pWH8FTIq5rN5dnirhaUJvw3O/5a/7iEpseKArskoLf0tybg
-         N5BQ+OOydYSWRi14cripkWza93z/sqDl0TUfTG7AD6WKyJMPSCrFXbzUGWO7DEaPdSAc
-         2PMBuhRlknBFwwdLhHX8ubghdZWnVGCbLnYkJFNv1f1dhNstZuFWQ5TTqgY9zxlf3BpE
-         eolg==
-X-Gm-Message-State: AB4q+uHoVAH2vsoO/goG50GSgjRGB2FvMbmNpDkLaPYGMt7Iv1V2dm6B
-	rjUJ3MSD+L8mOjXtYtrQybreogsn0es0yjMYUaUSr5hdOdUW/Q8RsjSHgXw0Uh1xTC4=
-X-Gm-Gg: AZFdTZdmcEXxpEudyV0iWPWcJOMSdaF7xt/l/uq1EDJQrXSibXhi3yR/XZf6Ups6M0K
-	s7s3Krc6zwZGrw7+qQc6jF6ERwRbwo/EFjgQCDyCaLJAfyFouMntEJ2Jm24eDeRUqm2s3oy6EHw
-	M3j298j1pG+uo1nys+s0t/X5ooa28StuLRy1ulbo/E+2JFM5rTk54bWZf5/jusBgG5GrmyIIG2X
-	qZDHhN7Q7mAxFG3JqLO8m+zAj/DWpUvn0u8RR23tF59vm2UBVbVkTn0NF1zzchGThuB0HR4UFBz
-	5MuaMfwD2rbEq8qc34JffJJTDRE2KjryW7tR4O2j3kwFi8t7BOeuVRXc2ib0ul3qBHRX49H7elC
-	DOJ52qpwyN4hv4TnmyFav5uEQG1degz08JuFpuO9d/l2iqFvp0qMEsE5Ss72Nggs9ax21it8LTZ
-	p801KzirA3cPXIbEwnbmx9ObdsGrJ3llvH0tT9/gEpC9u+OPwg2b7PmgFpWgMyfkd0DlKIOqfAu
-	hPQmx7uqkWsQ148jyYyIIhRVGMoRTL3wcyib3Av6xifCXSE+9J9mTiFZTWtYBnr9NbRFwZHJtrv
-	vQp0dk8B8G/0qTLe/iqDFUBCgo00cR0+4v4MJYXsRCVilCS2AzpCxQuTiL6s9eq+Vs2xAUhTXmt
-	W8MS4v4sWWYtdVMr6oRISqbnfjV9i7sWqFMWHd2ESb4VW5rGn4tgzyTUBCGJYH93xugTm9OiQga
-	hPUgv41kbZ/lwMqc6tbTOLAVoPPD0eg5bPrrB1dZOd7N7rLYKhCxgu48+lZik4ZEDqbB7N8QhME
-	YHfHQcIV7NUOcgfnJUke/uHq14EeIULnUZqsIhs6dNMOrEAkKqYBRc76CTelG9DKm3FW2EfrjkB
-	13giA9MYhNZkB6qTolwrTsFd+Q==
-X-Received: by 2002:a05:693c:a8cd:10b0:38d:3b1c:2c61 with SMTP id 5a478bee46e88-38d3b1c36b9mr17856044eec.32.1798701099487;
-        Wed, 30 Dec 2026 23:11:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798701097; x=1799305897;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=piJfM9Ccvhk3pjEurr8lpr+5cwAe44W50kWakK1u6eE=;
+        b=tBqKW9MOeh5111bF9cuGP0kwg2jgqzOL/wKywjUc/2r9LvHrkLRiZ7hqG8MHhNjAsG
+         OMcO/6QWfHz6WM76TMzdh6FX7C40ryJfPqZCLBDfJyWbzSicxBGjCriIezYNlFI2YUXa
+         CEew1ky0j2oWWaMkcXCvS+gvsq61LFVdvSHg3lduXhMkPJAG/AEhhDqn2jI8WHUq0i3F
+         U0Be6bpNZXCsRREjKXk6n5+6wBxR4+dhqO/kFx75Mag+/V2gWKALgaplDeZODvY8Wm+g
+         JkEU3ZBhOR7GQZxASoEJmLRKKR/FG4TQkF4UNnGIQgJt9Az6C+yGjF0McfcI96BNNDmX
+         QXfg==
+X-Gm-Message-State: AB4q+uErL+veu9xFDimSH6iDFUy/cQsNnppf41+pyp7fa0iW2R77Lsel
+	3KB2D7SzwwKV5iZololKIwNK234lVNU0MxzDMA+eX5ZnaqtkAqPgA0WV
+X-Gm-Gg: AZFdTZdeGfmYiPEN12YC0YsXEEyArA65jpB7mFEGZ/E/rQ8qgVylZy+Z277UAfzJncD
+	IA8DSzk9PaEgeMcWoH5ZwMmy2TW723C1rAY/oGWIvdq7MtbkwECAY+TD3lClM5r/8XePo0bRwJh
+	qb2+WDk/c6HxN8eWLqMt8Yl77pz+ksqhW5qsqAmbC1YJbXn6AoU085bysIAjBEsPkvwR47AUxIQ
+	/nlhGKtTtd+p1q9FSRKKoslwc79/LyVYYtG42UjZ0QB1OxJdqV3ub+eDC83qox4QK/44SAENMEP
+	1JjT9VkjEm/vdUHYH0spuVVk0QGHn9NCi0HFqkofyUlC66wW6DQfv0TcnsNqsezm7roWm81ir2Q
+	0FwZKsx8+BLywqz4g/SzTx/Oc0qyEbv7bIotvEI3orMN0UU4K0GShsRi4hhFhW6tssqonRR2LKF
+	PtAf1QS0qZTCs6Ven/QkSo2cpvv6z35TQ6wCp2NsJRzepdeU4fLlaTziQFRyI52vue8isB7H6in
+	zUbzR3YeW78Y23xtTai7DZZSD2+n217dFErwPNb6OgvpsSGrdNUs/WpmF0OlmB0tNh+C7SKfTBM
+	057b8TSq1jA6eBPbQl8txJZuF6+v/cFP8VZy+a6yEf2A2XQ8h2djpG6QhN7qFhTKwBXQRioU/fL
+	wuiUe3VigjA/TYo5Fzu88CIgJR0Z7lkSocfwc5xLr4VVpo3EBgToOcT7Q0Wp7pUU3Av5TwV5ugz
+	p/XHh3/rdKkRCCe4gvaYC48vGwRTgKxi5eGy7dXqGLnzF3/pIWxYEKnDfDu+N8S3mySDuKjnAPF
+	/gex0StJ73YzL3yT74j8iI/77QQ4qYOVe/FhI1H4xThTHfdoux5xCdSokS3j03ty2/QPCzMqrvb
+	BLAIK3d499s7nqo62qqMGR5PHw==
+X-Received: by 2002:a05:7300:1825:b0:38d:d54:5cea with SMTP id 5a478bee46e88-38d0d545ebfmr33416518eec.29.1798701097059;
+        Wed, 30 Dec 2026 23:11:37 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm71706797eec.8.2026.12.30.23.11.38
-        for <openembedded-devel@lists.openembedded.org>
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm89976966eec.0.2026.12.30.23.11.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 23:11:38 -0800 (PST)
+        Wed, 30 Dec 2026 23:11:36 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
-To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH] xmlsec1: Pass LDFLAGS when linking the ptest examples
-Date: Wed, 30 Dec 2026 23:11:37 -0800
-Message-ID: <20261231071137.2467727-1-khem.raj@oss.qualcomm.com>
+To: Scott Murray <scott.murray@konsulko.com>
+Cc: openembedded-devel@lists.openembedded.org
+Subject: Re: [oe] [meta-oe][PATCH 10/19] xmlsec1: fix the ptest and enable it again
+Date: Wed, 30 Dec 2026 23:11:35 -0800
+Message-ID: <20261231071135.2467655-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <9997e0e9-fe6a-3e60-ae0b-19563adb2c58@konsulko.com>
+References: <9997e0e9-fe6a-3e60-ae0b-19563adb2c58@konsulko.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 07:11:46 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135197
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 07:11:47 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135196
 Content-Type: text/plain; charset="utf-8"
 
-The examples Makefile does not use LDFLAGS, so with gcc the ptest
-package fails QA:
+On Wed, 30 Dec 2026, Scott Murray wrote:
+> I'm not sure if you'd prefer to ignore this with INSANE_SKIP or to handle
+> it by tweaking the examples Makefile to have it use LDFLAGS for these
+> single source file binaries.
 
-  xmlsec1-1.3.14-r0 do_package_qa: QA Issue: File
-  /usr/lib/xmlsec1/ptest/sign1 in package xmlsec1-ptest doesn't have
-  GNU_HASH (didn't pass LDFLAGS?) [ldflags]
+Thanks for the report. I can reproduce it with gcc on x86-64. The examples
+Makefile ignores LDFLAGS when linking. I only tested with clang and lld,
+which emit GNU_HASH by default, so it did not show up here.
 
-It does not show up with clang and lld, which emit GNU_HASH by default.
-
-Fixes: f06863df0f ("xmlsec1: fix the ptest and enable it again")
-Reported-by: Scott Murray <scott.murray@konsulko.com>
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- ...07-examples-Use-LDFLAGS-when-linking.patch | 29 +++++++++++++++++++
- .../recipes-support/xmlsec1/xmlsec1_1.3.14.bb |  1 +
- 2 files changed, 30 insertions(+)
- create mode 100644 meta-oe/recipes-support/xmlsec1/xmlsec1/0007-examples-Use-LDFLAGS-when-linking.patch
-
-diff --git a/meta-oe/recipes-support/xmlsec1/xmlsec1/0007-examples-Use-LDFLAGS-when-linking.patch b/meta-oe/recipes-support/xmlsec1/xmlsec1/0007-examples-Use-LDFLAGS-when-linking.patch
-new file mode 100644
-index 0000000000..63b4138087
---- /dev/null
-+++ b/meta-oe/recipes-support/xmlsec1/xmlsec1/0007-examples-Use-LDFLAGS-when-linking.patch
-@@ -0,0 +1,29 @@
-+From 89f4655cd1f19f92559b02d03d25bfa72db674fa Mon Sep 17 00:00:00 2001
-+From: Khem Raj <khem.raj@oss.qualcomm.com>
-+Date: Wed, 30 Dec 2026 22:56:51 -0800
-+Subject: [PATCH] examples: Use LDFLAGS when linking
-+
-+The rule that builds the example programs compiles and links in one step,
-+but only passes CFLAGS and LDLIBS. Linker options that the user or a
-+distribution sets in LDFLAGS are ignored. Pass LDFLAGS too, as the
-+built-in make rule does.
-+
-+Upstream-Status: Pending
-+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
-+---
-+ examples/Makefile | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/examples/Makefile b/examples/Makefile
-+index 4786b54..f24a271 100644
-+--- a/examples/Makefile
-++++ b/examples/Makefile
-+@@ -60,7 +60,7 @@ all: $(PROGRAMS)
-+ 
-+ # each example program is built from its single .c source of the same name
-+ %: %.c
-+-	$(CC) $(CFLAGS) -o $@ $< $(LDLIBS)
-++	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $< $(LDLIBS)
-+ 
-+ DESTDIR = /usr/share/xmlsec1
-+ install-ptest:
-diff --git a/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.14.bb b/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.14.bb
-index 1c2b58b8c1..18d0bd2ae3 100644
---- a/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.14.bb
-+++ b/meta-oe/recipes-support/xmlsec1/xmlsec1_1.3.14.bb
-@@ -18,6 +18,7 @@ SRC_URI = "https://github.com/lsh123/xmlsec/releases/download/${PV}/${BP}.tar.gz
-            file://0003-xmlsec1-add-new-recipe.patch \
-            file://0005-nss-nspr-fix-for-multilib.patch \
-            file://0006-xmlsec1-Fix-configure-QA-error-caused-by-host-lookup.patch \
-+           file://0007-examples-Use-LDFLAGS-when-linking.patch \
-            file://run-ptest \
-            "
- 
+I prefer fixing the Makefile over INSANE_SKIP, and will send a patch for it.
