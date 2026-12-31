@@ -1,153 +1,222 @@
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.30847.1798699614655932321
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.30702.1798699612078708143
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 30 Dec 2026 22:46:54 -0800
+ Wed, 30 Dec 2026 22:46:52 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=kBDfk3VI;
- spf=pass (domain: gmail.com, ip: 74.125.82.176, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-33fb4680717so15835843eec.1
-        for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 22:46:54 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=0vM9BZjL;
+ spf=pass (domain: gmail.com, ip: 74.125.82.47, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1dc305320baso2358910c88.1
+        for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 22:46:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798699614; x=1799304414; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798699611; x=1799304411; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:to
          :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Nb8NbY5IPpfYfsSySUDavr3dgefvAVA0f69AOGRSy2s=;
-        b=kBDfk3VIQ9fXmpN43mti9OUNZXoQ7jEqIJj4qK6rUsACrMGsAhLvCYkUCQ4JN/kHnB
-         glJnLWtEAOedyoqraVu6dqBJ5oKWlojp0R+WiEZPef+jG+2L23wHglO3qEgenea2Hbal
-         xtSC/38ZNW2uiYFjLPNGdkgjGTS4B20rsR7Kk3+n5QJDcSq+wJjI1j1HI8Uk2QNf6+fs
-         MNKFq6TArd7vc/zFn5V+Ne/JyMgKEhvLX+bTbJTS7dDEyFP7qU1vK8XXBaY8x0+3nRMK
-         8RSYooDc69Lc29npNIFmVTSqZSDbvxWIv+GGnqoE89kXXY+DQOMvKlnCc7daBGa45jq1
-         P55A==
+        bh=RMzV4hKCDnLf/P0YgVfznZQ+BOyPmyARcfGebUnLAOw=;
+        b=0vM9BZjLw10i9bgd8OpAF32drnoFPT+TR3Zh3nOByYkcUP03KnWwQqA0KxJh4DNu+H
+         OQa/iSPw6nk0wDOcHm1YdSps/Vd8MA295IcE/zPF8+qUG1dwVBq0IrbrhMQHHrwpBL+A
+         pMu3gPbezamN+9IU2tbNfgh8d7fpsdZwvEtQA3iTGuC1wbQn3m3/mEkcF/9dCtzV1d7P
+         94ejaxKi5DVsyg0S7y29wRjxV8bJQxcG/4u4dpB5O8rTQZSC0Ptrm8jxWBmj7v+7Jq/s
+         oGVRdreyJDRYiNFgvFtk+HoILWNrdkzLFKn6iDXKm3Bn/YIC9VaTQks5Kg0xUdmg0vCE
+         qtag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798699614; x=1799304414;
+        d=1e100.net; s=20260707; t=1798699611; x=1799304411;
         h=content-transfer-encoding:mime-version:message-id:date:subject:to
          :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Nb8NbY5IPpfYfsSySUDavr3dgefvAVA0f69AOGRSy2s=;
-        b=0uiBDM/YSaq5+GdtLmcSnJ2VnZGlkDpeYC+5aFRmIKFNivl3DqcRdRb5T3BdK0AGv/
-         5pfGuuQPsO+rNIkGryyTUV87mDH9u844D+253nZJHBuu0QOCGT0S2EIMgtOcQmK/OMm3
-         s060Xphfy3+s7aWAaXhVT7GBpmHrTKuvLj8Q315CHkuoNtwNM0YeVhbW0W4NTgR4y0ND
-         EQ6g8Ml9e+CYaZ2JThi4tXRdOr/2xacU8aGSyRC0wbRGYz8G4abgfDo+yF65scj3tqw5
-         S06jeUgF38/+waG1JnxhduUe6fNFqFSAq0cpMs5pbhxnwhH7n64Z1tJs5bO50luw6mYF
-         YC3A==
-X-Gm-Message-State: AB4q+uEtSeqS5MtaR9K6fIg1Mnq7BaEDkLE5pcqkD5Ds5LVY/m4hwINJ
-	xuW93Y6yU7AyE3xSycTcP6LUfN7K3ZQ6bSUReSR45IT/mRvH3GOFSjFdFR77bTrQRiw=
-X-Gm-Gg: AZFdTZdz/pYg1hQC8nemR21E7H0jnWlwmOF3Au/xizUxvRLBQJ6J5nHx9YKRMMB7BSP
-	a994FBhhddN86/QSnzRhjttioIFzym0MHfzQ+mRMlp4nqmsZmQS0SO38vjD3A7jIF4RzW47h9Au
-	dBRjUF8jmdweN6xH9HyQ4pD2QxFicAmFFOEKvdiQ8suvSlcZS2j/CgAPvcjcyWXS+dJXuzOVdGC
-	Oawl/EiT5+QMPc5J0TlFGW2h9MG+LgSxrdhiOuEypeU1Mv0u++RWYyCwDkpQ5e6EfHWZ1nNLR0l
-	6UiRrk+etiUOv54m33gdyA4Uq0KjYiqUqlMPmL1Ps5QU/Li8hx3GcLiWrDASLd4l1yDjizHOu+8
-	vj6IsqUsrcEpeq7NGUPWZwj5022bYsRWFG24BqLH/E1MhWBZZBjcjwSOnofF6SwdtAyI2FigBzz
-	dvTN5s7GemuMZ7WV2JaHiAguKZpdx8OBuWOTyaX6opNcyfDA9A9UaZEpNa/2P9rkhHRixGnt1MT
-	7YF6S/4Dd1CXzBKjsrOjjvIwKk12mESBXoFLWh0N+ia5wyxfPURClnc1brp69zKk84/5H0M3YtC
-	Eef8ar4bDve9j6TkWCckeeXHaqbM/LbWcn/61tb0NP9wi+oCEigV9wj+sLOPd+BJLw9ZWATbhVA
-	IL4A3umBn6YvdrnZTTWfEJ6k5iVUC0pbhE8Sla7fPG0MIeIcmumHRKDPcczED2SRf4KjJlI3Vmx
-	W06rbU5njHt8gwRt0fbn5vKeG4wzDzPYiYPfVXT9q0QZjKDzQ2woo/UUNugjdZwgZcUsv3N2Ses
-	yaIWtv6xjrrSrSnd2v7U9cBqb0R6n2BVvh96THzDA6d7hwagzoaIgePnopoyxPUKZ1UoyaEPSpT
-	g6bpPYYmPhrQXdduwKNqHSG+7g==
-X-Received: by 2002:a05:7300:504:b0:387:4867:8052 with SMTP id 5a478bee46e88-38b145b4ef6mr44634686eec.0.1798699613625;
-        Wed, 30 Dec 2026 22:46:53 -0800 (PST)
+        bh=RMzV4hKCDnLf/P0YgVfznZQ+BOyPmyARcfGebUnLAOw=;
+        b=zI49Z+Thz+i9dK6ubdL47cVSDWsMWunv7RuUEYwk8YZwU6l5HdgTQpuGJdaItK1RS8
+         CoaBweOXpRb6QxVyQF1L4Iq8RTzmlA5y1rPNUYF+0okbuXwaDAh48GP9Qzlgo5keUhzV
+         ISCyeGwS/cLavWmmp+5h2v1BB1dvJ/iLve3kp7SMObUd50VsUrU4CvANaHhh44+O3nqe
+         5GyDfrq5hMUNtaCmoK+ShWg8qMdwqKVfJXyRBvYvb3C5gpvT3Se6SOcbFfz6ss8JkTZS
+         4qVd1A1O26tP1VzBWnjASAlDjhDn3hO+PBSwiLvWhrU6nKtNASfJ05Vn43ML2aefFd/Y
+         z04Q==
+X-Gm-Message-State: AB4q+uF0reP8lGLEEODSrFqaoSPer9n1ap7lxTeKpHbdl5P8MPdmnd0A
+	S401XGUz33ZB8EaBgEAuUmYyGnMC/bAZe5rKAnhowACnvuGQNo9V6BmyTRUuL7M7KAs=
+X-Gm-Gg: AZFdTZfcbEVtT0FwPwLic1zBbahrJ9yTlMqBKnQ5jSdYbVSMj48URADtJTJWlFU/XWg
+	ibE6+xziRQTpgbacFHw+os5WDDjRVBgOp9UKH2OvxFtpH2H/h6xKkqbjM9W1mEsDrsV93479guc
+	7k+NmS+HFGAt3/H8ilcNAFHGb9PyHlA0fExE1YzAu9Dq45eT3zkdnkt4OAfOGZyBNXKujj7pSuq
+	FUyg6qRn+kWXXWsVZwm7jzdj4FUJdzzLJeALdBCRGhV+mkXQkzgXPmKc828Y76l07O+nd2deZ9i
+	tB3HDypKmO20ZKN0OV+/iO2Lg7STWzHnt7Qbc6te5CJXhkHhzXoSoinArvEDS7N2vMwDtLnlU/w
+	nYj0vYXMj+YFu16mIhfO7gUpiWhcqlomOs0YI1nFIituhieV/FbTOL0td5FHv654RJAF7rorV52
+	K/X/eGvk/P6hDGzYPynGuSeECPxaY5bbneF/C9Af5XwCN8zH/sisFp4jE8pqhynMlyuOzew2Uxz
+	CwHHyhKzrhvlT41VLfZD47Yo3BkOjuwM9Ngqtyp/jfOgT8OsZYyh14XFbnQZMi2lSuHwUIhmuv/
+	U5QbrjEhUqLgcHcc3b+BzP8O/8DGOZFxWiJw0VXlBO0cPlmIhL5q3uw8LgbH1JSSwIDH9wIIiBD
+	LKt1fTF4gQfXVpTKBlDSNBRw5ez6WsEt5+qh6KMQouiVAFsWkfQxbLAQpyMaP5BvLL/KF0vdpID
+	4azrEhBrqtW01GAeiEmnYBA9mRILtaXbUstUUqjp9Wmg+Jt9FUmMg/JsCOBwkAIOi6A/F0Q3gMb
+	RtjMSrh3TTdIqyNjaUHYp9HusBz/bwSkxG33BXYVKwLR0Mipz2lFqa8JkRDqzNCI2PjwYUcvoSu
+	uYigBmWX18vdaFeO3P5kfPslQQ==
+X-Received: by 2002:a05:7022:29c:20b0:1b2:366a:e7d1 with SMTP id a92af1059eb24-1c9b837494bmr27693022c88.32.1798699610989;
+        Wed, 30 Dec 2026 22:46:50 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm49597684eec.10.2026.12.30.22.46.52
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm104368848c88.7.2026.12.30.22.46.49
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 22:46:52 -0800 (PST)
+        Wed, 30 Dec 2026 22:46:50 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH] opentelemetry-cpp: Fix configure with the otlp_grpc PACKAGECONFIG
-Date: Wed, 30 Dec 2026 22:46:51 -0800
-Message-ID: <20261231064651.1753844-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-networking][PATCH] frr: Fix build with the grpc PACKAGECONFIG
+Date: Wed, 30 Dec 2026 22:46:48 -0800
+Message-ID: <20261231064648.1753825-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 06:46:56 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135195
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 06:46:57 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135194
 Content-Type: text/plain; charset="utf-8"
 
-The gRPC example looks for the gRPC::grpc_cpp_plugin target, which grpc
-does not provide when cross-compiling:
+northbound_grpc.cpp and the generated protobuf code do not compile with clang:
 
-  CMake Error at examples/grpc/CMakeLists.txt:16 (message):
-    gRPC::grpc_cpp_plugin target not found.
+  absl/strings/internal/str_format/extension.h:293:19: error: static
+  assertion expression is not an integral constant expression
+  absl/crc/crc32c.h:186:35: error: 'FormatSpecTemplate<void>' is
+  unavailable: Format specified does not match the arguments passed.
 
-Use the grpc_cpp_plugin from grpc-native that cmake/grpc.cmake has
-already found.
+The abseil and protobuf headers use offsetof and assert() in constant
+expressions, but frr replaces both with versions that do not work there
+in C++. Use the system ones instead. A failed assert() in C++ code still
+aborts, but no longer logs through zlog with a backtrace. C code keeps
+the assert() of frr, which does.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- ...Fix-cross-compiling-the-gRPC-example.patch | 47 +++++++++++++++++++
- .../opentelemetry/opentelemetry-cpp_1.30.0.bb |  4 +-
- 2 files changed, 50 insertions(+), 1 deletion(-)
- create mode 100644 meta-oe/recipes-support/opentelemetry/opentelemetry-cpp/0001-EXAMPLES-Fix-cross-compiling-the-gRPC-example.patch
+ .../0004-lib-Use-offsetof-from-stddef.h.patch | 50 +++++++++++++++++
+ .../0005-lib-Use-the-system-assert-in-C.patch | 56 +++++++++++++++++++
+ .../recipes-protocols/frr/frr_10.7.1.bb       |  2 +
+ 3 files changed, 108 insertions(+)
+ create mode 100644 meta-networking/recipes-protocols/frr/frr/0004-lib-Use-offsetof-from-stddef.h.patch
+ create mode 100644 meta-networking/recipes-protocols/frr/frr/0005-lib-Use-the-system-assert-in-C.patch
 
-diff --git a/meta-oe/recipes-support/opentelemetry/opentelemetry-cpp/0001-EXAMPLES-Fix-cross-compiling-the-gRPC-example.patch b/meta-oe/recipes-support/opentelemetry/opentelemetry-cpp/0001-EXAMPLES-Fix-cross-compiling-the-gRPC-example.patch
+diff --git a/meta-networking/recipes-protocols/frr/frr/0004-lib-Use-offsetof-from-stddef.h.patch b/meta-networking/recipes-protocols/frr/frr/0004-lib-Use-offsetof-from-stddef.h.patch
 new file mode 100644
-index 0000000000..ffb9fa582f
+index 0000000000..aa27329abd
 --- /dev/null
-+++ b/meta-oe/recipes-support/opentelemetry/opentelemetry-cpp/0001-EXAMPLES-Fix-cross-compiling-the-gRPC-example.patch
-@@ -0,0 +1,47 @@
-+From a61c58b3eec913ee1d1fa0ff998dbead230a1121 Mon Sep 17 00:00:00 2001
++++ b/meta-networking/recipes-protocols/frr/frr/0004-lib-Use-offsetof-from-stddef.h.patch
+@@ -0,0 +1,50 @@
++From 5be078c15b1d53e6bcc49862d9eb375f2f2975b4 Mon Sep 17 00:00:00 2001
 +From: Khem Raj <khem.raj@oss.qualcomm.com>
 +Date: Wed, 30 Dec 2026 03:24:31 -0800
-+Subject: [PATCH] [EXAMPLES] Fix cross-compiling the gRPC example
++Subject: [PATCH] lib: Use offsetof from stddef.h
 +
-+When cross-compiling, cmake/grpc.cmake looks up the grpc_cpp_plugin of
-+the build machine and sets gRPC_CPP_PLUGIN_EXECUTABLE, as the gRPC
-+package does not provide the gRPC::grpc_cpp_plugin target then. The
-+example still asks for the target, so configure fails:
++compiler.h defines its own offsetof if stddef.h has not been included
++yet. It casts a null pointer, which C++ does not allow in a constant
++expression, so northbound_grpc.cpp fails to build with the abseil and
++protobuf headers and clang:
 +
-+  CMake Error at examples/grpc/CMakeLists.txt:16 (message):
-+    gRPC::grpc_cpp_plugin target not found.
++  absl/strings/internal/str_format/extension.h:293:19: error: static
++  assertion expression is not an integral constant expression
++  ./lib/compiler.h:261:32: note: expanded from macro 'offsetof'
 +
-+Use gRPC_CPP_PLUGIN_EXECUTABLE, which is set in both cases.
++Include stddef.h, which always defines it, and drop the fallback.
 +
 +Upstream-Status: Pending
 +Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 +---
-+ examples/grpc/CMakeLists.txt | 6 +++---
-+ 1 file changed, 3 insertions(+), 3 deletions(-)
++ lib/compiler.h | 10 ++--------
++ 1 file changed, 2 insertions(+), 8 deletions(-)
 +
-+diff --git a/examples/grpc/CMakeLists.txt b/examples/grpc/CMakeLists.txt
-+index 78d5f78..3571351 100644
-+--- a/examples/grpc/CMakeLists.txt
-++++ b/examples/grpc/CMakeLists.txt
-+@@ -12,10 +12,10 @@ set(example_proto_hdrs "${CMAKE_CURRENT_BINARY_DIR}/messages.pb.h")
-+ set(example_grpc_srcs "${CMAKE_CURRENT_BINARY_DIR}/messages.grpc.pb.cc")
-+ set(example_grpc_hdrs "${CMAKE_CURRENT_BINARY_DIR}/messages.grpc.pb.h")
++diff --git a/lib/compiler.h b/lib/compiler.h
++index d52db13..aef66ea 100644
++--- a/lib/compiler.h
+++++ b/lib/compiler.h
++@@ -6,6 +6,8 @@
++ #ifndef _FRR_COMPILER_H
++ #define _FRR_COMPILER_H
 + 
-+-if(NOT TARGET gRPC::grpc_cpp_plugin)
-++if(NOT gRPC_CPP_PLUGIN_EXECUTABLE)
-+   message(
-+     FATAL_ERROR
-+-      "gRPC::grpc_cpp_plugin target not found. Please ensure that gRPC is installed and found with find_package."
-++      "grpc_cpp_plugin not found. Please ensure that gRPC is installed and found with find_package."
-+   )
-+ endif()
+++#include <stddef.h>
+++
++ #ifdef __cplusplus
++ extern "C" {
++ #endif
++@@ -254,14 +256,6 @@ extern "C" {
++ 		(_cmp_a < _cmp_b) ? -1 : ((_cmp_a > _cmp_b) ? 1 : 0);          \
++ 	})
 + 
-+@@ -35,7 +35,7 @@ add_custom_command(
-+   COMMAND
-+     ${PROTOBUF_PROTOC_EXECUTABLE} ARGS "--grpc_out=${CMAKE_CURRENT_BINARY_DIR}"
-+     "--cpp_out=${CMAKE_CURRENT_BINARY_DIR}" "--proto_path=${proto_file_path}"
-+-    "--plugin=protoc-gen-grpc=$<TARGET_FILE:gRPC::grpc_cpp_plugin>"
-++    "--plugin=protoc-gen-grpc=${gRPC_CPP_PLUGIN_EXECUTABLE}"
-+     "${proto_file}")
++-#ifndef offsetof
++-#ifdef __compiler_offsetof
++-#define offsetof(TYPE, MEMBER) __compiler_offsetof(TYPE,MEMBER)
++-#else
++-#define offsetof(TYPE, MEMBER) ((size_t) &((TYPE *)0)->MEMBER)
++-#endif
++-#endif
++-
++ #ifdef container_of
++ #undef container_of
++ #endif
+diff --git a/meta-networking/recipes-protocols/frr/frr/0005-lib-Use-the-system-assert-in-C.patch b/meta-networking/recipes-protocols/frr/frr/0005-lib-Use-the-system-assert-in-C.patch
+new file mode 100644
+index 0000000000..643058a42c
+--- /dev/null
++++ b/meta-networking/recipes-protocols/frr/frr/0005-lib-Use-the-system-assert-in-C.patch
+@@ -0,0 +1,56 @@
++From e0a5cf12d5f6562ffe22827fa8119951493f490b Mon Sep 17 00:00:00 2001
++From: Khem Raj <khem.raj@oss.qualcomm.com>
++Date: Wed, 30 Dec 2026 03:38:36 -0800
++Subject: [PATCH] lib: Use the system assert() in C++
++
++lib/assert/assert.h replaces the system header, and its assert() is a
++statement expression with a static variable, which is not allowed in
++constexpr functions. abseil uses assert() in the ones that check format
++strings, so everything that includes its headers fails to build with
++clang when gRPC is enabled:
++
++  absl/crc/crc32c.h:186:35: error: 'FormatSpecTemplate<void>' is
++  unavailable: Format specified does not match the arguments passed.
++
++Upstream-Status: Pending
++Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
++---
++ lib/assert/assert.h | 11 +++++++++++
++ 1 file changed, 11 insertions(+)
++
++diff --git a/lib/assert/assert.h b/lib/assert/assert.h
++index 97c7460..b1cf902 100644
++--- a/lib/assert/assert.h
+++++ b/lib/assert/assert.h
++@@ -19,6 +19,14 @@
 + 
-+ add_library(example_grpc_proto ${example_grpc_srcs} ${example_grpc_hdrs}
-diff --git a/meta-oe/recipes-support/opentelemetry/opentelemetry-cpp_1.30.0.bb b/meta-oe/recipes-support/opentelemetry/opentelemetry-cpp_1.30.0.bb
-index 5f62cae2c1..5fe0668855 100644
---- a/meta-oe/recipes-support/opentelemetry/opentelemetry-cpp_1.30.0.bb
-+++ b/meta-oe/recipes-support/opentelemetry/opentelemetry-cpp_1.30.0.bb
-@@ -7,7 +7,9 @@ LICENSE = "Apache-2.0"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
++ #include "xref.h"
++ 
+++#ifdef __cplusplus
+++/* assert() below is a statement expression with a static variable, which can't
+++ * be used in constexpr functions.  C++ library headers do that, so use the
+++ * system assert() in C++.
+++ */
+++#include_next <assert.h>
+++#endif
+++
++ #ifdef __cplusplus
++ extern "C" {
++ #endif
++@@ -47,6 +55,7 @@ extern void _zlog_assert_failed(const struct xref_assert *xref,
++  * _zlog_assert_failed() is noreturn, the while condition will never be
++  * checked.
++  */
+++#ifndef __cplusplus
++ #define assert(expr_)                                                          \
++ 	({                                                                     \
++ 		static const struct xref_assert _xref __attribute__(           \
++@@ -61,6 +70,8 @@ extern void _zlog_assert_failed(const struct xref_assert *xref,
++ 			} while (expr_);                                       \
++ 	})
++ 
+++#endif /* !__cplusplus */
+++
++ #define assertf(expr_, extra_, ...)                                            \
++ 	({                                                                     \
++ 		static const struct xref_assert _xref __attribute__(           \
+diff --git a/meta-networking/recipes-protocols/frr/frr_10.7.1.bb b/meta-networking/recipes-protocols/frr/frr_10.7.1.bb
+index a8e2f0e3ae..4f04fd27d5 100644
+--- a/meta-networking/recipes-protocols/frr/frr_10.7.1.bb
++++ b/meta-networking/recipes-protocols/frr/frr_10.7.1.bb
+@@ -15,6 +15,8 @@ SRC_URI = "git://github.com/FRRouting/frr.git;protocol=https;branch=stable/${@oe
+            file://0001-lib-Don-t-use-paths-in-bison-output-defines-directiv.patch \
+            file://0002-configure-Only-try-the-OpenBSD-libunwind-location-on.patch \
+            file://0003-lib-Support-libyang-5.x-and-6.x-API.patch \
++           file://0004-lib-Use-offsetof-from-stddef.h.patch \
++           file://0005-lib-Use-the-system-assert-in-C.patch \
+            "
+ SRCREV = "f8c0b08dcb0c78f9e42b9b86ae70b049e4e617c1"
  
- DEPENDS = "nlohmann-json"
--SRC_URI = "gitsm://github.com/open-telemetry/opentelemetry-cpp.git;protocol=https;branch=main;tag=v${PV}"
-+SRC_URI = "gitsm://github.com/open-telemetry/opentelemetry-cpp.git;protocol=https;branch=main;tag=v${PV} \
-+           file://0001-EXAMPLES-Fix-cross-compiling-the-gRPC-example.patch \
-+           "
- SRCREV = "c7b64ec660c1b6c65dff0932b3d1c3483bc6db64"
- 
- inherit cmake pkgconfig lib_package
