@@ -1,65 +1,65 @@
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.34423.1798721611079045843
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.34384.1798721608499694766
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 31 Dec 2026 04:53:31 -0800
+ Thu, 31 Dec 2026 04:53:28 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=o9KTITTq;
- spf=pass (domain: gmail.com, ip: 74.125.82.169, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38d03109f4cso414463eec.0
-        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 04:53:31 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=v6GdokC+;
+ spf=pass (domain: gmail.com, ip: 74.125.82.42, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso12629196c88.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 04:53:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798721610; x=1799326410; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798721608; x=1799326408; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=XshXYJZfKTfmZtd/VWxK15MssNapccP+GY+N7EMIq2o=;
-        b=o9KTITTqFZBevsTi+4rxYTmd4H6LFOZlzTkNMsao2P52P0uZUSGjnz/zHlpeb+ydap
-         f77tHaM2FlDtoEvI9wUd+jMJztCRvpeZHLpN3MZfTosE1TC58jmDjbfzCD0yAVQn3dqi
-         upIZaNcEJj2Mu+Wsuvbbo9OMOQqXKZR5T8yJpxW13bo7dGI8raPqTeJ2/UA2Ugk6PnvN
-         mZzbaf3VWWz5bm0fnSL+f3BnR+pOFWOVzc/A65252Ommkb2s0bvpmLkfH4b7JmMx4oFC
-         1dfDkO2tYzGvlDAN1ArCsImAFZITmaP6alCAF7iSRuId5FICIbSt6xCUd+lO3hDwv+jT
-         0qiA==
+        bh=0vp6mu4mAx3y2cr1IYUkA1fXUlePEqKmPRaDLEcvuJI=;
+        b=v6GdokC+cSOgtH8XPBiqd2MsXOa09qve36XynJKvVI85SCyZNvx8mUktvlG3wwGyMQ
+         jD1UAumMJj1GE9/1t2v6SHTCpJ3W0iIiN51asSHtl6yum/jbcC6mfxawGwAiQgvIRRyz
+         qv8d+v7LGxX/mgYH8tGjBVcPQZxuRNKv5wydnMv5Ec3iKQ5wAicqx5Qlf2r2y7qsAesA
+         XT+vy4q3KYX+Sb35E9J0BML45Edi2LYei+lfkchh/57bBMkXRy7exZur213DsIF4cPFD
+         SOKbGColWvaVL3vd30nrukBfjUL3z3asqgzUhqIgEZn8bj+6Hip+Ep1/sKRq9DR9H4BJ
+         u25A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798721610; x=1799326410;
+        d=1e100.net; s=20260707; t=1798721608; x=1799326408;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=XshXYJZfKTfmZtd/VWxK15MssNapccP+GY+N7EMIq2o=;
-        b=h0U4SYnTvdFD1w5IUZ7mAlvKKBCfIta4FDEgTCkBUZDn3jVRMNZTn8cCqAEy2Q1p9t
-         f7sxBYVO0dgz7fvsAcl+X4rkZdBJFJzOrraZumYfgTjIGkNwYgFIplI0gd8EGd7pqw2o
-         RrBZug7sd13FYEM6gbt4iryXsIlvlGWaUxRLNUIQe671yukRW1/a7wbkI79+EdKtTliU
-         XtBL6HGEt3QkBY4Krj4zfYH00+FZLYygCIjEkwhlLV+WiCmkdVLVoQz9bnuoJEmu0B5C
-         opnXkBUaH9dUABJUWQ9YGNnTNOrogaHotfy6Mv+Pz+tXy/IQmJ/rnduiifJWK0mnKIOZ
-         5amw==
-X-Gm-Message-State: AB4q+uG6KZ8nw0XSY6hC/sNNR8VZe9bEFCxsr1M3AuYwPTsXMOGiVbbE
-	qEw4IoUMTgXMG25ofbJFazSeQ+PKZisOpvVkZbHpAoK8+jlyzRaPwaxCqDY6sW6WjNM=
-X-Gm-Gg: AZFdTZdMTnWxc6HhEMChn5KZKcI1j/u3W0Tc970Mi+OaQcx8CwNZ2fWOzUQykKL28OQ
-	aIjtKTYGYEAxfUc3dVETl70LSpBs3LP/uZlORY58ISKyRLX/qFDGEDxZGhJ3j44KJb5DVJkhUdo
-	8IgTg6zm8z9+sCmxjSG8zE3PcIIIobPIk2pxTOkkcgz1qhc6tjyitouN+nYnJvMHTfb3+qnnfVO
-	PAT8wb8Ezsrdvt/7/HmrhmiUJvyGkcLWQqJvHQk2Tv5Fdk4ZkyvtGnNI6KXa4gCKpTBJhuHp/ce
-	0L+016TTgeoTJ/zaoHgf/28LKMv1wcI6iN0SId+6u/9ABl1WQw0fJQF1G8XCbytH9sTpl9W4fQq
-	kZL6h2OXpSnxuyJZwY8ka3ASFLtFc6sNMipXcivhCSfJSKPRSc0rVCS0edwo++CgtcarxId5s3k
-	9IaxkAHY3jqzSF0G7VPEyj6SJAtqfAKunV5gA1deuHSTSuMTVmIUN4lSNEaGHDkMWGTAADzI/WZ
-	zcFVUdVFy736hthc49xn9wPJF0FkBbbZcCaoSYmioNn2YOCXWwZ29J5Nr7dmKI7aeV0Gc2/G5I6
-	j23p/4NKI5GT/fi74Pfgp6adrF9Ex8WFPHfdbDO4pXMnD762FBJWK59qUi3yN4ySL/R1GDgDki0
-	/ug/sKyPdZw68rsIhYf1saxrc3yG1+oM4cvLTZyx88hx+zcvhYFo9Eb1SePpApQBoXorOHFKHMo
-	EnxWuJ0d5Ms5Bze1wBsuKztOKpVGnqn2dY3EV5DY7nm0iccqJHf8EW+NqcWxTuN1FmIaJqkL7vb
-	9tNLEA9kpGQsqfG2eXRPK3IRGVdl95UCQkzeA+WnvgH2h0bek8WdGgCTr64HdSGw43fyXvUGa1E
-	y0ynsW1YMiolMUn0Jf3sOFQe/A==
-X-Received: by 2002:a05:7301:9c81:b0:38d:3a33:7f81 with SMTP id 5a478bee46e88-38d3a3381c2mr27132129eec.12.1798721610414;
-        Thu, 31 Dec 2026 04:53:30 -0800 (PST)
+        bh=0vp6mu4mAx3y2cr1IYUkA1fXUlePEqKmPRaDLEcvuJI=;
+        b=kfDo5XX87Rw6BXk35MUMMT56kzjcrbFKSvymJotJMqpFAudXU8CraeczgAJgZMjGEm
+         tdHuHcxDWZ6Sh6CVvoyn+mOfA+P+YOjGBvgx0yD/xPeHSACWCCUYCM3mWYzgnHB9DcDP
+         DXXKkb+uqRkAGU6CNDv8Ze1QXnH7qB/5sZ0euD7xY3MCjgRV7n0TtN39DxrYS85twpJL
+         nlfOUOTPpBGLpVYrhzacjiSKP7m5Zff2+uFYPR20p3845/Jg4P+84pRp8I43NLNWNk6J
+         M9sUuQxM4meNP+y+5WWsEWVlHp6pkaIskukGV49jWp4zs7GXocdM9i0AFuZ/4UIW9WUK
+         hsDw==
+X-Gm-Message-State: AB4q+uHTQFErAJ6xeqLQMZLGAliRdJb+sbKNBNq4Ou64gg/D2dMZEX56
+	Gu99iSFxH/bu0W8hHHY/wsQ0XfGjPtXSRoYDnfYbECdg13DOa3L+1b9o79qm6m7rogY=
+X-Gm-Gg: AZFdTZfjZ2kIbpWy64YNw5WCbTFAFLsylUHBKTtBxz8U5gE0cJzs1kzYHHQGg0sXUD4
+	1NkRALFVqiNj1cz6I1bYUCpa71AURYt9TW8GM15D65YSVSVR46TnlInX1Zi/OwbML24iETmWzpp
+	AXcjNwp3x+bTX66DeXRYdImTivl8homcSQXXKJJdTdpfEU+u5OuPk/Qw2Xy+iYk9fdsXfbxI6bl
+	qs1qIgvUAKOTYfonGXbq0bnynX6YffYWMqgZ7apIjz2Q6XgYdmEkp6RnGPxYqjAfBt06WEymHrW
+	PbLtVRW2q0H4hd/qsi7Yo4jLqvsW3dXxzDSS8ibNlz/Nz7oMd5wkc3Cpe+9yE4Ydco+/NFz7pLj
+	a4LsZTq6jD19hpCttuTW91YOrfT8tSfNS4G8qQWFsEVKo4uEQd0Ij5gMbOBEFd/LICQ8PFDtyTR
+	8Fk2SuOAPDJowISHnjtue94g+XtBLgYYXt/r0hPWwalWhVjVdhq8A3t2WLo7RA0MYcN1SqnXXaU
+	bV/2z4qvN19vv7EbuY3ESj5EvBNeaZNo+3lKagNITt62TWBjmvPqiobfcOImzVDz8VSRP0se5SY
+	CrPcxRtae2f1G8y3QMVsgJfGlpkR0atvex7agBsr1kwUAhi/C+VAecBJTiwrjFdCbXLEqBUjVxD
+	VR02SOsTx6ovMbFYkbCqtqw1v5X4Fzs6fzxumwiGiw1lOxMOzrP6oDu23SESrBU3lCMDDx2Gn4E
+	jb7LJBa0qa04q0ye20A8GH1f2paPRQpg1j+mRGNzCsYrv52XysHEYi574ViXAgnsVv+WdWGIUdC
+	gUJiTrBAmG1/dAScFX2s60IbpewOmtWENTMnhwFRkEP8qOu/jZQyt/5VcOEUelNRRh9+h8NotpP
+	STNAN+7TjZdJRwWU/FNcUcT3pA==
+X-Received: by 2002:a05:7300:2149:b0:38a:d71f:103f with SMTP id 5a478bee46e88-38b181ea93dmr48166616eec.4.1798721607693;
+        Thu, 31 Dec 2026 04:53:27 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm52376129eec.10.2026.12.31.04.53.29
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm52376129eec.10.2026.12.31.04.53.27
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:53:29 -0800 (PST)
+        Thu, 31 Dec 2026 04:53:27 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 05/11] libpaper: Upgrade 2.3.0 -> 2.3.1
-Date: Thu, 31 Dec 2026 04:53:18 -0800
-Message-ID: <20261231125324.167838-6-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 02/11] exiftool: Upgrade 13.71 -> 13.72
+Date: Thu, 31 Dec 2026 04:53:15 -0800
+Message-ID: <20261231125324.167838-3-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261231125324.167838-1-khem.raj@oss.qualcomm.com>
 References: <20261231125324.167838-1-khem.raj@oss.qualcomm.com>
@@ -67,30 +67,36 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 12:53:36 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135214
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135211
 Content-Type: text/plain; charset="utf-8"
 
-Documentation of the build dependencies only, no code changes.
+exiftool now returns an error status if a file was left unchanged because
+one type of metadata could not be written, even if the file itself is
+fine. The new StrictWrite API option brings back the behaviour from
+before 13.60, which fails on such errors.
+
+Also fixes a potential hang and JXL metadata with old Perl versions, and
+decodes more Nikon tags.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../libpaper/{libpaper_2.3.0.bb => libpaper_2.3.1.bb}           | 2 +-
+ .../perl/{exiftool_13.71.bb => exiftool_13.72.bb}               | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-support/libpaper/{libpaper_2.3.0.bb => libpaper_2.3.1.bb} (81%)
+ rename meta-oe/recipes-devtools/perl/{exiftool_13.71.bb => exiftool_13.72.bb} (95%)
 
-diff --git a/meta-oe/recipes-support/libpaper/libpaper_2.3.0.bb b/meta-oe/recipes-support/libpaper/libpaper_2.3.1.bb
-similarity index 81%
-rename from meta-oe/recipes-support/libpaper/libpaper_2.3.0.bb
-rename to meta-oe/recipes-support/libpaper/libpaper_2.3.1.bb
-index ed8b64b3ee..ba26edc4a7 100644
---- a/meta-oe/recipes-support/libpaper/libpaper_2.3.0.bb
-+++ b/meta-oe/recipes-support/libpaper/libpaper_2.3.1.bb
-@@ -2,7 +2,7 @@ LICENSE = "LGPL-2.1-only"
- LIC_FILES_CHKSUM = "file://COPYING;md5=4fbd65380cdd255951079008b364516c"
+diff --git a/meta-oe/recipes-devtools/perl/exiftool_13.71.bb b/meta-oe/recipes-devtools/perl/exiftool_13.72.bb
+similarity index 95%
+rename from meta-oe/recipes-devtools/perl/exiftool_13.71.bb
+rename to meta-oe/recipes-devtools/perl/exiftool_13.72.bb
+index 908eb09810..b4608cc169 100644
+--- a/meta-oe/recipes-devtools/perl/exiftool_13.71.bb
++++ b/meta-oe/recipes-devtools/perl/exiftool_13.72.bb
+@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://perl-Image-ExifTool.spec;beginline=5;endline=5;md5=ff
  
- SRC_URI = "https://github.com/rrthomas/libpaper/releases/download/v${PV}/libpaper-${PV}.tar.gz"
--SRC_URI[sha256sum] = "882b1c7636052fc9a318caa20292b35616b588824b70e7053018262b29b1409a"
-+SRC_URI[sha256sum] = "4620df57f6c9f1c95f80da63c556cb01ffbb57a77ee123f744cf97cd65f5aa84"
+ inherit cpan
  
- UPSTREAM_CHECK_URI = "https://github.com/rrthomas/libpaper/releases"
- UPSTREAM_CHECK_REGEX = "releases/tag/v(?P<pver>\d+(\.\d+)+)"
+-SRCREV = "e326221318b6a720bc2009e9594a32975968f3da"
++SRCREV = "55518f66959d6331402f8b70cd357eb556872eb0"
+ SRC_URI = "git://github.com/exiftool/exiftool;protocol=https;branch=master;tag=${PV}"
+ UPSTREAM_CHECK_GITTAGREGEX = "^(?P<pver>\d+(\.\d+)+)$"
+ 
