@@ -1,102 +1,114 @@
 Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.34437.1798721627286435004
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.34396.1798721629108338080
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 31 Dec 2026 04:53:47 -0800
+ Thu, 31 Dec 2026 04:53:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=t1nkBtsf;
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=OylpSwkt;
  spf=pass (domain: gmail.com, ip: 74.125.82.182, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3282db206d3so14123507eec.0
-        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 04:53:47 -0800 (PST)
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38abd922fc3so12785223eec.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 04:53:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798721627; x=1799326427; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798721628; x=1799326428; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=mApo8WZJm3r8XG+a7zZyphFSTtvVkZrdFbKUqH3TeZs=;
-        b=t1nkBtsfQkkPzQKc4pUNnliEtVzE44bnNSLR6LSTNdwARAMSQdI+MvwPdv77jjwWXZ
-         PFopYQGsP8c8qFG7Os3P7IpNwWSp/jNWmjXp7goXjN77toslI9bLGAiz+DM8YcIspFGH
-         J2O7NKldVAjPQl2c7H0wRUOhlAMCxuMCOnnhqlG0VzgnEbVgQk84LfHLk8xqiLQ7rfJC
-         Lrhbpb+dXHh1ysbskbruSjfzaxjduwSAZmBIyIX9cuO9QkQE29zJUtzu8Fqouy1iysjk
-         HIxYDh/Bz5patS2vaj9hoX56lRPE+kPj6ylfR7NC02r3CWjJ3KigPv9w786tAlIx5DOA
-         Shkw==
+        bh=R0BC07WRbmxR6+EgZp5VaRwO5kn9H7NPSH9ZuVFbK0c=;
+        b=OylpSwktASC6RlhGYF7TWF884nzvnLuVkBIuPZBKYzztrqydERlSIePnLNE0RVcXCZ
+         zF14YgylsVTQttiQGFgOqxLMn3khYwl8zgsDC8KGfQ297oDTTaQV3O6GUllOSWsva6I6
+         /WmFJS11tfOmjIEBzNqpfys563m9+jXWsx8TnSCk0zbKkWKUL8CMyyt5hFruC7406SrS
+         EBPtun87tvIudG+6wmkuMcv8ehIIa0SNMYQ2sStqpAwx8Ja34P4mzD5oz9a82462osp3
+         ZIWwN88N2RaEUnmljDgt3dw23qTmSotU/LEotLkaXPbsgV7rehGUyId3qYN7x6Y1EXNe
+         nWZQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798721627; x=1799326427;
+        d=1e100.net; s=20260707; t=1798721628; x=1799326428;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=mApo8WZJm3r8XG+a7zZyphFSTtvVkZrdFbKUqH3TeZs=;
-        b=nU628pZJ73xm8PLZzUvjCAzixAFywJo+VFPjivGoM6Rbhv9VICVB7vHgrZidlW6UfV
-         HTvh30g8lHFSzs/RK6bJCA96PVS/5vZ7mycdus10ErPx+6O00ghEor0S1k2PUsuTPoJm
-         rnOzXZIC+HCqFh4ZpwynSCI4NtHJMQcfpThNOIqvMXpdt+kRevKhXQh3Nu/ddkTkvNvu
-         PLf07qh63w2aq+d6Or+5pfGtvRFooPID7mKCErG7zhHztbZxhtyGWMNWFjkNLBqCfcfA
-         tkCnwLN4VTTgerBcucKoJvNNGamROPhvFeaz9VTlRFnwujg85b9sjLU3/hdPsGzWHfvb
-         M9Gg==
-X-Gm-Message-State: AB4q+uEzCheu938fv6eVxDoPg2qo1jl5Gs9qM8voPmvdNFukV1y83+IX
-	ILG/c/JWs9tYOBEdgQ3fiwn85CsVX5Zg9dcksea3x+J72jjmW3p2MDdGYuDGUCJoqk0=
-X-Gm-Gg: AZFdTZcnMd19Joj4MkQQPWTeLgrd3TxQk0UJj+DO2sf4P4EN5GH4tHz6Y6yqsgK4XUU
-	bwezlYU7FI5VYIt/WEwySx0ASadPk5RSsnDQ3dLDpSxxyQdfF2uqUmE9PTUTBIQJT710h3IdKB4
-	b5PSUeRk8THGDnUOtX/1nVACSLiqKaAb0TJs/YpxBiUD457aYXiIx0tRwZ7NZjpUrIbxPc4Mc27
-	TsfI/7m6da4wNT6tObKMaK6HfAvsO0EG4FHthbIn1bUzbVuB4iALubEfjXLbVPqMfexqg90pm/2
-	ZlMND+5uzXJXGA19x/QWefXD7R8wi4sXxCpGmBfvl5vIZzP6jZk2Gc6e/F3FQkGqUe/UrusOgCw
-	6gydv8xiKtjxvy9tinEVUiSJA+poJQxW58KVm8C7nCBfO782yu0LYMNn4S0P79QdcGlsZa+nyHK
-	XpLpTeNAeBcqqFhkiAg4AsapYL0cmRefnh+Wt14osR0jzlGghXwonvrL8xqp6ho6GIap4KdSqc+
-	toGUa9/IJ6PCkGvRVUUbunIpX1VxnxqiMj8GiTPa5opNU9m8pq5ntaQOIsMgJ0yhEK8b8Nstqs9
-	AAuLe1zzm4B/l9mlEIb/2fYka45QgGYa0KBaDhQnBoa9DLXbDNXaaMzjkCaepYqFtCugIMaHURW
-	haksjxUwjPOUOlycJKtCDOdRHv+XswWOEqCxkMx3NqI9DbN5Pb69rAxOBPZmBO7kAQgCQYM/hM5
-	Ho11+evY6AOjO9HvxvLMVrbdWQTvo8un+IbvBgIyuRO6pp9QlMgkjUfD5WcLSgvL8hfO4cFi7pV
-	zx8EDT3h0X7f5Awre/9Od3ZxXiMqEx115V9W33VBBYNy2x0km78QJS5FidjIHEaVGFEWCfJn4dJ
-	nKaCOguT3DZCjHuTLfEFl9+Q6w==
-X-Received: by 2002:a05:7301:3c04:b0:38d:5778:aa58 with SMTP id 5a478bee46e88-38d5778b581mr16678675eec.18.1798721626603;
-        Thu, 31 Dec 2026 04:53:46 -0800 (PST)
+        bh=R0BC07WRbmxR6+EgZp5VaRwO5kn9H7NPSH9ZuVFbK0c=;
+        b=fDTO0Hgs8SBiw1IweCnWd2o/afIJEhrkLVaEF9gMNhVV/WT4Nn8+yO0XIHFFUOnyqZ
+         yYVQ32ra1/Jk+EgHbBSa6wHX4CIbT0bpLanmx1IeTnyzuYiyYraSzoSSUMxEk+XNKnoY
+         eGFcOBG6G5tOFr2mN6V6tTvnK475pRucGXZeA1q37o4D3Zed1zcgd7h0J74ikU5kDddg
+         lTfyNMzSnuOSwjOTxaiQflBsbIVEg7Ca8+ZRPV3MIHsmdLKHCD4KB2699976cgtb1di1
+         gd64VfCmVtJI3CEdgUYf2GV3QmZ5hdodnjsFXdEI6+PMCMMtaGB6GHqkqTtHwzMxt0ub
+         a62A==
+X-Gm-Message-State: AB4q+uGEZAvMnKOn0BAnP+1OZ5dRFR9NWcwsDmyF63vr4em7GZAKwBr3
+	ZFi86X24QvM2dnRWHMsGU1FW4jXwa4Ko8m669CLAVwlPaUIGw6QChtabx3TFDCG+Upw=
+X-Gm-Gg: AZFdTZddvwRrkyOgpB6vEtnuJtuxeS/N1tt9lGgbW5wZSSZU++5li0nJHEzSKLBKJjB
+	sFCbIpaQ3YSw/qCPMLc/9EwCD9XXgmLxKn7/kytl9yVSLDPAcoYOLQ+w6ALXLgPemQfT3NWvBzZ
+	c7rwm+cjJ0WXRMy1KSJCtEqvHs/hG67MBwcTj6AfSgCkyfyldLOLg67i1/CkeOJx6wyHh85QcLO
+	FYjIvX0jNbB+jWIpCbYnMDou61dbFTpH/1u9+sur1K/NR7QenNj4kVINvShTinp0Aon2Gj/flfH
+	CePT4jRh2KNQe5MtC2SkHPyM6LnSPBVQIV+l+hNZF3C5i8IfLS0ZeoaSEB+ooOptLem9GfmJs5B
+	QLrP+fdim2mGomkT6zf8B1pTTjRRTfDMYNLyUywCqJNedy6LWctPixf6D3PhRrS2KQ3es89TZ3N
+	uuRqwrGgnHmRddjRgB8QHsJbl0tAZgdT32L/ePqqUn8t9DDe0r0UBMWqY0LVW6c0z2hiKJvJa2w
+	JhrvSYfYLXBdFzuguoe8wzdEVQyjh+OChAz5vmKb7wLArSSZZf2unYUzhwMGCsl5sTESqkK6MPw
+	fHND7HgJZAFikzZoM5IEOdXfwY2gzqstsC045ENoLgPPJHji7GDLq7Ft7gQotMnZQMbpeQay/dy
+	p2CQqtil8dC3BurBU/mHeP4/JxBhPcVchLUQ69kT9XjGzivOO2V9ODK+fBfFhT6pxO+fHSDt4jM
+	GbycPSSJx2XU3JqLLY7zl4bkSI2yVQ4Rn4usy2Mou9BP0gW62kFHg3sMBD/Oy9tXgXdbUiDUJLO
+	fKndxmjtDjmuHnnsAJ4d3MTE9iCC7JlK1/o6LNHjUKeiizQhZkgHSqxdgF1vCriuzJIn91CFlZ8
+	J/cwEjPlB/6Pwxc3HBF7a7RY3A==
+X-Received: by 2002:a05:7301:1691:b0:384:3123:a0cb with SMTP id 5a478bee46e88-38b278ff3camr42444846eec.27.1798721628426;
+        Thu, 31 Dec 2026 04:53:48 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2b40ce42sm65395548eec.14.2026.12.31.04.53.45
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2b40ce42sm65395548eec.14.2026.12.31.04.53.47
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:53:46 -0800 (PST)
+        Thu, 31 Dec 2026 04:53:47 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-python][PATCH 10/13] python3-svglib: Upgrade 2.6.0 -> 2.6.1
-Date: Thu, 31 Dec 2026 04:53:33 -0800
-Message-ID: <20261231125336.167904-11-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 12/13] python3-typeguard: Upgrade 4.7.0 -> 4.8.0
+Date: Thu, 31 Dec 2026 04:53:35 -0800
+Message-ID: <20261231125336.167904-13-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261231125336.167904-1-khem.raj@oss.qualcomm.com>
 References: <20261231125336.167904-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 12:53:48 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135231
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 12:53:58 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135233
 Content-Type: text/plain; charset="utf-8"
 
-Fixes five denial of service problems with crafted files: long chains of
-gradients, text in cloned <use> targets, long runs of spaces in url(),
-large clip paths and dash arrays used by many elements, and images decoded
-once per <use>. Gradient chains are followed for 32 links at most.
+Notable changes:
 
-Also fixes a TypeError for nested <svg> elements without bounds, a
-regression in 2.6.0. Python 3.10 is no longer supported.
+- Checks more by default, so existing code can get new errors: the
+  contents of Collection, Reversible, UserDict and MappingProxyType, and
+  annotated names bound by "for" and "with".
+- New options: TYPEGUARD_DISABLE=1, warn_on_unchecked_types, and the
+  argname and return_callback_result parameters of check_type().
+- Fixes for forward references, nested classes and module-level
+  "if TYPE_CHECKING" blocks.
+
+The tests now need python3-coverage.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../python/{python3-svglib_2.6.0.bb => python3-svglib_2.6.1.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-python/recipes-devtools/python/{python3-svglib_2.6.0.bb => python3-svglib_2.6.1.bb} (87%)
+ .../{python3-typeguard_4.7.0.bb => python3-typeguard_4.8.0.bb} | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+ rename meta-python/recipes-devtools/python/{python3-typeguard_4.7.0.bb => python3-typeguard_4.8.0.bb} (85%)
 
-diff --git a/meta-python/recipes-devtools/python/python3-svglib_2.6.0.bb b/meta-python/recipes-devtools/python/python3-svglib_2.6.1.bb
-similarity index 87%
-rename from meta-python/recipes-devtools/python/python3-svglib_2.6.0.bb
-rename to meta-python/recipes-devtools/python/python3-svglib_2.6.1.bb
-index e24278ff39..01b6203a5a 100644
---- a/meta-python/recipes-devtools/python/python3-svglib_2.6.0.bb
-+++ b/meta-python/recipes-devtools/python/python3-svglib_2.6.1.bb
-@@ -8,7 +8,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=b52f2d57d10c4f7ee67a7eb9615d5d24"
+diff --git a/meta-python/recipes-devtools/python/python3-typeguard_4.7.0.bb b/meta-python/recipes-devtools/python/python3-typeguard_4.8.0.bb
+similarity index 85%
+rename from meta-python/recipes-devtools/python/python3-typeguard_4.7.0.bb
+rename to meta-python/recipes-devtools/python/python3-typeguard_4.8.0.bb
+index 39195766b4..6896b201cb 100644
+--- a/meta-python/recipes-devtools/python/python3-typeguard_4.7.0.bb
++++ b/meta-python/recipes-devtools/python/python3-typeguard_4.8.0.bb
+@@ -3,7 +3,7 @@ HOMEPAGE = "https://pypi.org/project/typeguard/"
+ LICENSE = "MIT"
+ LIC_FILES_CHKSUM = "file://LICENSE;md5=f0e423eea5c91e7aa21bdb70184b3e53"
  
- CVE_PRODUCT = "svglib"
+-SRC_URI[sha256sum] = "060e0465dd9e0429301f5f9fa6b39d53de271e9415de85461037b4631a7e6f2c"
++SRC_URI[sha256sum] = "fa8db716712f7a3857dc33179ebfe0a596d9791d0d368d90cee896c3dbb22c28"
  
--SRC_URI[sha256sum] = "5b8cb5ccde74b19eb5879dafe26e0046a71bef64571f4665618009fdf3757a29"
-+SRC_URI[sha256sum] = "dcde864e6869a965d10a1f7aac37813c0fbbcc4a46e08d8ffa8bbf5d4dbaafba"
+ inherit pypi python_setuptools_build_meta ptest-python-pytest
  
- inherit pypi python_hatchling
+@@ -16,6 +16,7 @@ RDEPENDS:${PN} += " \
+ "
  
+ RDEPENDS:${PN}-ptest += " \
++    python3-coverage \
+     python3-typing-extensions \
+     python3-unixadmin \
+     python3-mypy \
