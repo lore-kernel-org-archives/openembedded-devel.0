@@ -1,87 +1,95 @@
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.34398.1798721631966186732
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.34395.1798721628176164936
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 31 Dec 2026 04:53:52 -0800
+ Thu, 31 Dec 2026 04:53:48 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=cFuYwFaG;
- spf=pass (domain: gmail.com, ip: 74.125.82.174, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a2a394335so10708455eec.1
-        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 04:53:51 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=X8T4oTRQ;
+ spf=pass (domain: gmail.com, ip: 74.125.82.170, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38abd922fc3so12785205eec.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 04:53:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798721631; x=1799326431; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5zn8dgAvZicGXoCWb+U2pXo4upasKpyIHpPcMDjKY4I=;
-        b=cFuYwFaG06CHYl6VLsEXBn6737HpuuulW6jYce4o/BesnZZFDKqBl4skdaavNdrvOW
-         10PEvNG6Bdu4bVlEsr82JeSfYpB3CJszAhm6R4ktgVXU02iIwixHy80pZsG/DJbHC5qy
-         BdFBNxAkR8ADX1wSfu1XxPi4Yuv1kclZCG8GMMVXhM1fniLd84opggp7pNLV4CyAJW8X
-         ArCFeihsZh0nP4WcqYodYpzcmBcQXSyMKlbDtYCUvhnRGf5NnVCAWIyBZocBaWz3xrGJ
-         AUjms71MNuDv4Ut8u2Tmc3zTUD4usUSI6QjWjkD6ZYC3I4cJeOYMdBx3ReHWzq1/4ZBI
-         RiKA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798721631; x=1799326431;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+        d=gmail.com; s=20260707; t=1798721628; x=1799326428; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=5zn8dgAvZicGXoCWb+U2pXo4upasKpyIHpPcMDjKY4I=;
-        b=Y71Icht6ekwTbovQpCs/fTPBx02CnP22Eb+MwIw2iiEs1HlhwhCjYioLBNh5aySyte
-         L83snaEBi7M0sqi18rA9krj63ZEeP0XnOUbm3Cr/cKV+iYkfW7lVcjWO+DmW3Cmr2UcJ
-         GZuyEI6OYZIUQVrvAZdQEZdZBIeun8JP6xEScPPosnezXWE8RaeM7v9q9UwWnbexDMjF
-         2KDa2WjRzhh6qZx4+jsNVRCXvBQPl7QcaN9yXzZL0e4hyCYnMEC2stLYT7P5HMsTUxU2
-         QPBrOymCZh3It0jlp7cjAaOprPwzGAkwoXWbP31/fikht5ur8CjQ/+k1wiOAQPgevyP9
-         uP3Q==
-X-Gm-Message-State: AB4q+uGaqg5X4/rQJXy5cH4fTzuLZX2zb5AEn7rkFUgbdmB1YOIF4Gmy
-	JGeSs7eynPioCfC3MUjE/rKHvSHQzcCNLTjmMF3qQhH/oUE5v/MTqkfWWP8XUOgWgxo=
-X-Gm-Gg: AZFdTZeCXw+UEIEBa8lkBC8lZZXc2PZ1rCX/v0CckFTmg+lEX15vaXXvv6ANo+QYhXa
-	iFz9U9cVstvfDrSmjgw3Z9/GcmMbktOT/wkPWDKZ8Lr9cInleyjbUx2OTeXgXfaG4zDqyD1gJR/
-	GoST9xoEH2U4n+nmeuYs5m8pB76dfHJUdLnHVqRmmXWHN7z6BQaHOuPySWn2vl90fuX3Ylv92xr
-	dDXrrVZjolLbUfAOPzOMQxzdLzNOTEpkAgNFWypr7kadkB+rvAdMJg2emqG7cauoovUh7Ij8tcM
-	sUGbimHvHcmml/vWB03OzFWUEZyEK73u0hyJ9zb9ZOuOBCVOQbD2pKHnEm82BZIk0415UuZpH9d
-	bxldgXDd7F+Qqvq3qGwOJzw3cjQQcHoh6bu6uZF66rNBd28aJ/nYu2fJeZNUFzKMlrme0uLAP3n
-	wycz4n7XqEJExF2Dofjan5xCvykqLM2kd2kBuRsXdehgYDXor+rltRNUzi53yL3ON+73OhRvD6W
-	iJqA4lIAiPiMtyNwhU19TnnSnW/3DvNCH/yjKFqEKZvnuYzMoeg6UBwVFZmdTOYXrG+KRFKCcHu
-	NKAzCO+Cimh9Utp0E0oXCWT085AzcsbbRIyZkJXXGHIQ6SbcDN1s1bp6cH5Be626kDr3oqyIVPs
-	BP0fTJ12qrNCJ80xMpjR0d8b7RVGgXp6OZ/o9VsC8VDvNiQEk8WoYEPGAEBu12oUb4dB1WjvAtU
-	YGrMotqK3UbHZacFVcOCzVK4+JXfEP7RxCeu98ORONo8sj0oqP+pPXdzBgJWa1BxfvwufjDUjWM
-	BNiEx+gtg0WqjGk/8Z7WQxcXSdJTcVXalS/36wqZjDn2ky/WPpJStY9sdzPtpWeMlbyuQXW408N
-	Ug/7aPxvkIio27sbILpnnV2xC/9rMux8sLjpIGOnsYMOIkQ=
-X-Received: by 2002:a05:7301:4195:b0:386:c6e4:5732 with SMTP id 5a478bee46e88-38b148089bdmr49392007eec.3.1798721631311;
-        Thu, 31 Dec 2026 04:53:51 -0800 (PST)
+        bh=I8JSgG5Tdm0HwNr2lQipkrkqx8fZ1ZPQB6kB1jbBrDA=;
+        b=X8T4oTRQ4re9/Jb92SOsrIXQqr1SFrKtjV5w2BAjWIdlJOec0wQY9/H2aW1+1Xl7E+
+         ADv/uuCBG4uU6DO8+wsNGodyMwJ5xwMjRKk7jltRfwOePynfkAX8JcwQsm/Gr6LSmurs
+         gCyWNgLxG3UwiUQClk82rI+RyvXFWymI+vlxSn4dqnrfISC1N5Op/KqOq1Ma7zsRMpEo
+         B5HDPAW3PwVN9epGo+C69peKz4XCtMntw0+A6KyLLfcntH90odFSv1XFwKHNnWR443ve
+         Q7o5/RMArF/BGA8dQCwvKeTgiUEbIFd/H5lxGSlK5o/nbPVvGkzN83loo1Nr8ct9/G1q
+         Dn6g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798721628; x=1799326428;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=I8JSgG5Tdm0HwNr2lQipkrkqx8fZ1ZPQB6kB1jbBrDA=;
+        b=oQ8i17XSK+RHoY37ONId0tmqwb3Fh7UDcbQttqJ/rBaFpzP7j6zobsQ6AFM6GfZKDC
+         kvCJVSkD4b9PzC9PLOc7/fBvNQDkXk98stQK7HIw88Uf/cIfXNb/WpB1dGUrJHqLlOOZ
+         mNh/QX12LISv6HyJDlShBqMpuLr5R7M7B9gkA+24oJxyW2NmrzNxBcNU5gW9RPvVfd0O
+         ojW1mH8WGqdSkrFTqu7rEZhzpyYmv4dcQM5u6Nnk1AYFeUfmIENpc8qLdo1TFby5zTWz
+         UM0Q/1SH0w3RcmlHCGS549Hp0LMdELDqoq9Ag74kTw3imXYnfexB28MydKIvVn75SYft
+         prKA==
+X-Gm-Message-State: AB4q+uFezMIutXIpW16xJ7/nS5Pyq4o1XtkaOhdMgHgtRbqCbhX9GYHP
+	VD5bHXSK8t5YBVwln01ELTMDNQsE//pRk2yvPKLTrE1SAHX9X8ysXtYIRM45zeNSNDE=
+X-Gm-Gg: AZFdTZf+u5tuNBgbqgik7fD++Td3l9ZGzWbTfuOUvCD1FcyIcJ9W7pgl9Kv2YgN9ACR
+	nvpOxVtSVQ+etrP1Nl3vTt1ImWGwxpR+TC4TPaXkNNtxZ/6xKf7JuI2q8xT25EhrKpm3rSvvwq8
+	w6ljCDnVPFDabm9GzctQcO4TO5+qGaePx1naSitDAugQAzEwAVHbxUUQGHv2AZuEmMMZByTQbTE
+	7PwYKXGodAUy4CwusbNYD7tfKOKrn1SX69qkPs+YuZA7Re1jRE1IjYHB3iKkRz/v+I85RLYIPvD
+	+/tOM3eb82A66sAZWHi/DTz9yMrQBbZDH8rLZYasZ+OOnVtje5wJIckT37kq/qcw3OA63v10loi
+	zHAwTH+vQcljdU96YVFjnwzlRQ71WKEGrM6hXTLwo/2jsT3FSHyCy2/ePRFybe6qLpe7gRxgj4Q
+	unx1ITFtv+SyV0+DmGy04PctjXI/raWmHsRRJxwI4Ix8HEQece3qJfVEzhJ5GNyvpHNUHjBLjFB
+	GYT/d8s0/2oXcQLPFQ3tRIjBSTz3Wiur1Cd0/DtcpiOb1LvSg8lF2LBSEU2ChAoiHV3Rom41LMt
+	V40QwYBun2Pa3we73AlRJXfJeuqpCbnUklp7f83r1mTbSL/85dyHqeBXhI9C3URlQ0IKukw4Nmn
+	l2HwNghUMDKSinucf41nxd9H6yRI9JiPw7lKbCaKXzrZpj8/tugU5/41UZdSc18r63PqsNzt52l
+	Z/jeJrotahrZ3j3Y5JAbALmfsDrFHiXAAX4XZlsvGvl8GUitRsdMRaPcInigE+PIDQZeUIEpzF1
+	zbKiOsM6ZOPqRaQmoP+7Xoz3vBmDDDeK+mBT9SOCAE1S/FqtXwvJUTj3xQjSI4ADvtHFQqU0OW3
+	mu3GjbbV6uevIgGZiSRdqmdI2w==
+X-Received: by 2002:a05:7300:181f:b0:386:3e56:d039 with SMTP id 5a478bee46e88-38b2783ccdfmr44577713eec.9.1798721627465;
+        Thu, 31 Dec 2026 04:53:47 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d11f40658sm83041925eec.28.2026.12.31.04.53.50
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2b40ce42sm65395548eec.14.2026.12.31.04.53.46
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:53:50 -0800 (PST)
+        Thu, 31 Dec 2026 04:53:46 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-xfce][PATCH 0/3] Thunar plugin upgrades
-Date: Thu, 31 Dec 2026 04:53:46 -0800
-Message-ID: <20261231125349.167982-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 11/13] python3-texttable: Upgrade 1.7.7 -> 1.7.8
+Date: Thu, 31 Dec 2026 04:53:34 -0800
+Message-ID: <20261231125336.167904-12-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261231125336.167904-1-khem.raj@oss.qualcomm.com>
+References: <20261231125336.167904-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 12:53:58 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135235
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135232
 Content-Type: text/plain; charset="utf-8"
 
-The autotools build is removed upstream in all three, so the recipes switch
-to meson.
+Rounds Decimal and Fraction values exactly in integer columns.
 
-Built for qemux86-64, qemuarm64 and qemuriscv64 with glibc and musl.
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
+---
+ .../{python3-texttable_1.7.7.bb => python3-texttable_1.7.8.bb}  | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-python/recipes-devtools/python/{python3-texttable_1.7.7.bb => python3-texttable_1.7.8.bb} (74%)
 
-Khem Raj (3):
-  thunar-archive-plugin: Upgrade 0.6.0 -> 0.7.0
-  thunar-media-tags-plugin: Upgrade 0.6.0 -> 0.7.0
-  thunar-shares-plugin: Upgrade 0.5.0 -> 0.6.0
-
- ...rchive-plugin_0.6.0.bb => thunar-archive-plugin_0.7.0.bb} | 5 +++--
- ...ags-plugin_0.6.0.bb => thunar-media-tags-plugin_0.7.0.bb} | 3 ++-
- ...-shares-plugin_0.5.0.bb => thunar-shares-plugin_0.6.0.bb} | 3 ++-
- 3 files changed, 7 insertions(+), 4 deletions(-)
- rename meta-xfce/recipes-thunar-plugins/archive/{thunar-archive-plugin_0.6.0.bb => thunar-archive-plugin_0.7.0.bb} (68%)
- rename meta-xfce/recipes-thunar-plugins/media-tags/{thunar-media-tags-plugin_0.6.0.bb => thunar-media-tags-plugin_0.7.0.bb} (69%)
- rename meta-xfce/recipes-thunar-plugins/shares/{thunar-shares-plugin_0.5.0.bb => thunar-shares-plugin_0.6.0.bb} (76%)
-
+diff --git a/meta-python/recipes-devtools/python/python3-texttable_1.7.7.bb b/meta-python/recipes-devtools/python/python3-texttable_1.7.8.bb
+similarity index 74%
+rename from meta-python/recipes-devtools/python/python3-texttable_1.7.7.bb
+rename to meta-python/recipes-devtools/python/python3-texttable_1.7.8.bb
+index 6335bc6468..a0fb193c43 100644
+--- a/meta-python/recipes-devtools/python/python3-texttable_1.7.7.bb
++++ b/meta-python/recipes-devtools/python/python3-texttable_1.7.8.bb
+@@ -5,6 +5,6 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=7a97cdac2d9679ffdcfef3dc036d24f6"
+ 
+ inherit pypi setuptools3
+ 
+-SRC_URI[sha256sum] = "051b04e9f15b8c778189b035e9e204aaad234de04d41e09df9cc0102abcc85aa"
++SRC_URI[sha256sum] = "bfd1c41b70b793c994ac987a7b2a89628f7b3f8f1bfae5f125d8303d0e73521d"
+ 
+ BBCLASSEXTEND = "native nativesdk"
