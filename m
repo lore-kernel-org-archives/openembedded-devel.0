@@ -1,95 +1,94 @@
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.26847.1798678727713464405
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.26852.1798678733819921836
  for <openembedded-devel@lists.openembedded.org>;
- Wed, 30 Dec 2026 16:58:47 -0800
+ Wed, 30 Dec 2026 16:58:53 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=iRiIj8H0;
- spf=pass (domain: gmail.com, ip: 209.85.216.45, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3bb81a06d39so3627246a91.2
-        for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 16:58:47 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=uBjP/kU5;
+ spf=pass (domain: gmail.com, ip: 209.85.216.50, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bcb13eb3a3so1349833a91.0
+        for <openembedded-devel@lists.openembedded.org>; Wed, 30 Dec 2026 16:58:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798678727; x=1799283527; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798678733; x=1799283533; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GtmMCWIRSOW89H58I2ae3WwMTRY1FaKrfg0KOphzDJs=;
-        b=iRiIj8H0upPOI/89zmvAtiP78kvCmpb6EsrmB/d9ph1E06/MIvznAjzE8OpA4+DJMN
-         LDcTTMH7VQ2GmOyEEuRJ6Wkj3H5i868/LeorDB+wDjYyA67JzIFxw65wzN3HsGQvygjq
-         plpMkPNtOgBo7QB0OAVAgC2H9p9DV9EAsXjbOrMzjeuPE1t5hmnsSiN6rNTl4/BgVC4y
-         +cHgKVgNO3Onj/xHZhReEeVvsi6+Gqc3/JcQa7Lbkr7m+D0nLFyStsY+iebTJ/OospRo
-         jnxXQcHbmZ4Ng/8YFNxiENQmhSvv6XTbRoL+/Dxzfy9MvtoRlb70FGgjWYEa/AQWpp75
-         oNDw==
+        bh=0Q4MIFCSG4N/YPTul6upknZs+C/+S2IzqGlKBmX7x4g=;
+        b=uBjP/kU5wE5GdY6miXyTIDWNaT8Hsafo0K5LYbX5lWDgxU9pnzBtPICLjNgFXivP9z
+         xoKEycvJXjwE3k0hV4LTyv5P3hbgfBbH7t+UwIIhuteUf9rKv0V+xnaXxd+Tn9+p3GmU
+         Yq3cOdiCiuI08xHu8HMrGcH0VC4kuuiIlCos7Y/dxHfp41VqL+Pp/jBFQR5QtL/Nl9pg
+         U5DmAAFVhX48RPjNKnbwiz8tGM0jxJrcubYCXk2xBWmNvKDEBQtAX+osGBYXar/KMazv
+         0Fwb5aAWUhVBCp/fWlm8zCm5hUFgtCBfz+1pfn52pCncRPplREq3Qf7IxHue4qBnTORz
+         31JQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798678727; x=1799283527;
+        d=1e100.net; s=20260707; t=1798678733; x=1799283533;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GtmMCWIRSOW89H58I2ae3WwMTRY1FaKrfg0KOphzDJs=;
-        b=jAC6xhB4LIDW/bFumP8F8wDj8yah+0sYP1hxeX1mCsQEhR+pqspM4FBoIv5C2w7V2H
-         hNodoWHhUTGXIKNXInk88VAM/Uk87yx/zO2nt61MzW114GPaWEuXajZdTu6xuFCpaYRO
-         FS+3FQUiif9m2vV/c3mCuitkE5bNf5EkrPKWeNGYQQ61mi/LAYbV0Bb26Memq+7akWPa
-         q5Y0fgotvZGlbb+p1hyUqMf1U0InhfYPWC+Op6q1nEmS5v9wKRo6Aj4AIcAvhg4aj+Td
-         G+Ve6GWqwHkvIeFELwBTA5qY8Z7TcmRaFXFtjz1MVvx2PjV+gbb3396QIjqINMFH6znZ
-         lZRQ==
-X-Gm-Message-State: AB4q+uEewg/4KNTHFhdhOb3AaLiFCy//lS2PAFf9wdrPIXk33hbV4tbN
-	ut78c0o46J2PUl55xkM+GYKrj/+5enRotJU2o6eJfW7DXtfkfuWv2sEnOZXvyi95
-X-Gm-Gg: AZFdTZc/HoJhpAVGnnUKgUh+RVvRJuABuO3C8zyU93C3SDmpeVbiah98Us5aRdpNda9
-	f4Q4a8q4tnL9QZll11A0VF2/mL0IDYgsdHiM37jSfK8UqqeMcoJMm+QInAz+QJtVfFtfWGfPRoc
-	bq+U0rH/sqRsm5oks2WhDCQ4wZvYxpWsVeJ5YX/lxnodhaVQEFTBTBE/bRL6rgLR8oFqf8HY5Ym
-	4vaALIRrFTNAbvFldOxg8Wj+XV15AUAS6/wyk8F61jhfyDR8UlnTxyNK84IDUZn5mU/TMfbuFZ4
-	j2Eg22Ur75aRHYBWztUtP7JL0/Jf6qeXQRUSUpcPplFjm/2noArFsLALu9/5vugHM95IohAu2Of
-	teFfUZ08g0IrYeSb6oXFApt0QsEjozjF/Lzk9nVCjceeoisvqX5mX2gAlsFsb4TxZH3k/4lTYEm
-	+vzwBdUtoY+/HaBAMr2h9rwSLXNh1EiDTC6amKJQ0Gxl5hHAVoBFmeIo6ATkYtyti9QD7k9amZx
-	GEYaN32yZOBdD4mKdHttPKsRM8DOginWjSoYw0Z+44XBg1xIqmxivPePYiRm5F6Wvvd0AWzmOxO
-	mlC8b2GLgV8WBt6hd6gEoLG37BM+HP+wOQQt7aRya87IBUpTbGi/HIDIQ8COUaglPHELxIlVrBy
-	qvp5vG3FdFb3PjNwEkiKZaP7S7vfHWZmab2rGpt4/tmhB
-X-Received: by 2002:a17:90b:52d0:b0:3b9:bdb4:8164 with SMTP id 98e67ed59e1d1-3bbbbbce456mr20417145a91.64.1798678727012;
-        Wed, 30 Dec 2026 16:58:47 -0800 (PST)
+        bh=0Q4MIFCSG4N/YPTul6upknZs+C/+S2IzqGlKBmX7x4g=;
+        b=00csGhffY9AuvqKcdnN6A6Hk79/hWBmFO9bZb6hPU/vrqLVX22WoFMASvDc49Gv+gr
+         /wU7XWMWOSPyBQfG//qjgZHOmSaeGwOaCRxbI3Zsrc0JlRXXAZGR2pg89lC7dEdKS2el
+         P2oWzYFH9VMKtDAILptFmGGTyAZ58ITir+HB2RJDCxs3UAvQtQ3rs89QV1n7464Y+Ql5
+         bASyyOImSvR+OFWWbTMP8fUTA48oN6dS2mJmFWnuVknZsHxvcjM5LrFXFeL6nEFZ4mOy
+         XEDP0xY1xIjJoFgesyb6wZ/nqkSY/Gf/CkUlmX1a2ct+mpruYGHVDvJQqf8ThHCgzKuw
+         BRuw==
+X-Gm-Message-State: AB4q+uFfCAjUm957hVEjPJIwdYerudPBYwmVeRc5mG9bPUC3Hs5oDUvm
+	fVRRObK/hOyj+fs6sGNElEcESz0PXg90Tl1nQ8LLv+lBUPD0DLZA56WvFkBDU9Fi
+X-Gm-Gg: AZFdTZdwnAk9e2E391JykO0Zt8nuS+iUVa8kOFs9UNe+yarzSWpSPIxMY5gMWqhwaPb
+	HX+5X5v9KsyJWxcvi+6Ja3QdDZZoLnbkiCvOhpOpBPARo//SXnOXpXG4zzO3G666ydkfr+bup9K
+	+vUu2jdsrTQYumY4aHVTsFlTfKqQaZCEUAG97dZKoOnzQLe8qDCqfPyQyb3tGOWz1pSEmLw9t6b
+	zIyKn/k3r/NQWWa8gd0HH6Spkv5s7RjpieibiwQddDWu8IBNAuCU/JSymTZZvImhg63OJ9lRDG2
+	IcPlQh1AEQVKwTjpndeY7Bnei/Zrp4hDLmlVY8s23oWQaFQq2d+WwRhiyGtFyfdz6RPhycw3JGP
+	BxToIFqC8SKhW0H9C0Pd0h9H7aCbhicVM81/oVygarjYhhYAwzJy45JGdV++Xe51pTcv2oE7bXf
+	vVVqtHRKI+qlWtPzbJ1NEiyusO/a44PlxIFSTXJfvs3yqNyBlL9zMQLIBsDXJXKpBDo45/t3YGj
+	Sm390RbQOPqkvpOICMeBwBDqGA1lOlDUF0MJByWZEI7sOot7ViFO+fvzEefI2SVU2GwIWK1mgt3
+	pxHn3nOKhtonOrRXKGjpoleEUMnas4iq2JgO2L2aplg+gll4aYPuI/qi2MCy8q2ecO4a5HbXYG4
+	5z6+yeHOHG1+2P+xVmZyT+lQtRYQiuGhuxQru4no4or6L
+X-Received: by 2002:a17:90b:55c8:b0:3b4:a63:d57a with SMTP id 98e67ed59e1d1-3bbbaebaed5mr20669689a91.1.1798678733208;
+        Wed, 30 Dec 2026 16:58:53 -0800 (PST)
 Return-Path: <ankur.tyagi85@gmail.com>
 Received: from NVAPF55DW0D-IPD.. ([147.161.217.9])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc659bf16fsm11954337a91.4.2026.12.30.16.58.44
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc659bf16fsm11954337a91.4.2026.12.30.16.58.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 16:58:46 -0800 (PST)
+        Wed, 30 Dec 2026 16:58:52 -0800 (PST)
 From: ankur.tyagi85@gmail.com
 To: openembedded-devel@lists.openembedded.org
 Cc: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Subject: [oe][meta-oe][PATCH 9/11] ggml: upgrade 1.2.0 -> 1.3.0
-Date: Thu, 31 Dec 2026 13:58:10 +1300
-Message-ID: <20261231005812.2017834-9-ankur.tyagi85@gmail.com>
+Subject: [oe][meta-oe][PATCH 11/11] usbids: upgrade 2026.11.25 -> 2026.12.26
+Date: Thu, 31 Dec 2026 13:58:12 +1300
+Message-ID: <20261231005812.2017834-11-ankur.tyagi85@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261231005812.2017834-1-ankur.tyagi85@gmail.com>
 References: <20261231005812.2017834-1-ankur.tyagi85@gmail.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 00:58:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135182
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 00:59:02 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135184
 Content-Type: text/plain; charset="utf-8"
 
 From: Ankur Tyagi <ankur.tyagi85@gmail.com>
 
-Changelog:
-https://github.com/ggml-org/ggml/releases/tag/v1.3.0
-
 Signed-off-by: Ankur Tyagi <ankur.tyagi85@gmail.com>
 ---
- meta-oe/recipes-support/ggml/{ggml_1.2.0.bb => ggml_1.3.0.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-support/ggml/{ggml_1.2.0.bb => ggml_1.3.0.bb} (91%)
+ .../usbids/{usbids_2026.11.25.bb => usbids_2026.12.26.bb}     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+ rename meta-oe/recipes-support/usbids/{usbids_2026.11.25.bb => usbids_2026.12.26.bb} (87%)
 
-diff --git a/meta-oe/recipes-support/ggml/ggml_1.2.0.bb b/meta-oe/recipes-support/ggml/ggml_1.3.0.bb
-similarity index 91%
-rename from meta-oe/recipes-support/ggml/ggml_1.2.0.bb
-rename to meta-oe/recipes-support/ggml/ggml_1.3.0.bb
-index 731d563854..e7ce39998e 100644
---- a/meta-oe/recipes-support/ggml/ggml_1.2.0.bb
-+++ b/meta-oe/recipes-support/ggml/ggml_1.3.0.bb
-@@ -6,7 +6,7 @@ SECTION = "libs"
- LICENSE = "MIT"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=223b26b3c1143120c87e2b13111d3e99"
+diff --git a/meta-oe/recipes-support/usbids/usbids_2026.11.25.bb b/meta-oe/recipes-support/usbids/usbids_2026.12.26.bb
+similarity index 87%
+rename from meta-oe/recipes-support/usbids/usbids_2026.11.25.bb
+rename to meta-oe/recipes-support/usbids/usbids_2026.12.26.bb
+index 756f98cf5e..f69e9dca40 100644
+--- a/meta-oe/recipes-support/usbids/usbids_2026.11.25.bb
++++ b/meta-oe/recipes-support/usbids/usbids_2026.12.26.bb
+@@ -6,8 +6,8 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=84dcc94da3adb52b53ae4fa38fe49e5d"
  
--SRCREV = "4b326040f9303c302abf1ab9703261be2286b167"
-+SRCREV = "1b7fc2e968acd728a254926a97e673ce375e0942"
- SRC_URI = "git://github.com/ggml-org/ggml.git;protocol=https;branch=master;tag=v${PV}"
+ SRC_URI = "git://github.com/usbids/usbids.git;branch=master;protocol=https"
  
- inherit cmake
+-# December 13, 2025
+-SRCREV = "ccc5a57d84913b05486abf86696d36f7574ba483"
++# December 26, 2026
++SRCREV = "1db7614e9a896ff26041f2d4a1e2b0fe022e9101"
+ 
+ # The database is published as a rolling git repo with no tags or releases, so
+ # track new commits instead.
