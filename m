@@ -1,93 +1,91 @@
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.4179.1798774274988962213
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.4102.1798774277134396209
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 31 Dec 2026 19:31:15 -0800
+ Thu, 31 Dec 2026 19:31:17 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=p7n52mAT;
- spf=pass (domain: gmail.com, ip: 74.125.82.169, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38aa42d64daso14280189eec.0
-        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 19:31:14 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=L7XREKTa;
+ spf=pass (domain: gmail.com, ip: 74.125.82.179, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-387486ad5abso16225437eec.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 19:31:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798774274; x=1799379074; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798774276; x=1799379076; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:to
          :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ug77104NXGOkEC2Ssbvoy/Lx6YZHx4XIfIInyGc06k0=;
-        b=p7n52mATMq/bpnWe8i9zHHva0JV+8BFx+pC4LVD5SKAkxyqxwEb/4bm5FEC2KmXdwr
-         fE3+fR8Y1XvCDPmOWThaLtydn4nurGp5teAT6vrg+jF5uyOBj4YMdMG+mzWKcqFWZnIU
-         zIOFOtHxVs+EXtBPqkF1gPhqMcHduFs1nv26Yt9wGImVZfV2Q3I6qXRhFv5RBylSyTmQ
-         /wohA3a7yfK0nn16tnSkHDvTqEa372Wp6Ixroe7q+Htw2f+82AE3v6JjPSJ6KhEQwSVs
-         52f8rqtFvbrBFMm7+Bh6yJtJux2h/rUhFmdlaSUREGDUZWPpxzpVDYwR3KNyzkzxOm3N
-         sorg==
+        bh=y+JouJTWUl8+fi4ZmgpTFE3cFgbUOOUeqU+VDQpQVng=;
+        b=L7XREKTaszrUMbYIsyIxB2tJisV5tbyvmfHG6oBWZhy+6KSQw9WgydNQBx6RoHl+Uk
+         9V+25i/WpmD96MXuTbxkl1sKsO+9qxzrW03YLx2D6mbwm+ZkJS7MYGAyKegq6GTvz7ya
+         ydcuKoYdKxeqPMbPVHgYLwK0othTXSMblcELzEKdrEXGC78X2D0x8hvJVIBKq961//h6
+         +YjnDZINw+QkObpR522lfNg87w6BBA7nQF8D7XTy1nuZqArB0plSbyHcp4Fn/OpvANKE
+         9ND6gENx08+fcsPrhT9I7oCCsGvp1WVH9xfB8dssQIJmPAZr64U3Y4VCWTmaB82Hn1bO
+         hKSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798774274; x=1799379074;
+        d=1e100.net; s=20260707; t=1798774276; x=1799379076;
         h=content-transfer-encoding:mime-version:message-id:date:subject:to
          :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Ug77104NXGOkEC2Ssbvoy/Lx6YZHx4XIfIInyGc06k0=;
-        b=OnXKze3MkdL45lH18tsrvWxtma5TD6b165H7tMYRSqTjZ4R0z+jl5JMCXaJG3PHkO6
-         lJzFj0Xl7UVb8cV6oo+96TIqG26Q++J0BV/aS6YjwnwGJl2YvhgMAsW2Oiduyn3xAAka
-         M7XSRrYltnfaKnC2qg/31irwcKUj1cCKjM4FvR+AbiCAbTfGDBRThJ7ZPNhkK8I7IeBn
-         5PQRC7gYW8mfF/ZdKODgRsqzP3PmvH+i8aF7XHJHWPuZyEfb1Tu/h01hwiJ9Ryafcl2S
-         60wgeHSYtW7XMxNAGUqGP0JDYEwjTPlA1aoHRt6evFH6wyERSNTEn6UmoES5l5X3Ak8N
-         vMug==
-X-Gm-Message-State: AB4q+uHEYQtbp3V0o/YveB3AJnkAf0NlVpWu83Skhi24xsJoC6bW7RsX
-	I7T2/Kp87t/BxiBkA/rCt20UlTzQHWcTYQXdET0lYN+kMqo05LOwnVVffAAEcnBkiHg=
-X-Gm-Gg: AZFdTZeUfKxrF9csRAbmKJcOc1rCGIIh1Uu8HbeElE+88cLCxx+NBreEQ39iLcgXfGp
-	q3/7lp/T7zepeGRCiXUerlfRZQRQozqYAcUidiuo4YBl9b6rBJedqmQx9NtoGl3G4Z8EB9i9TxD
-	z4K91Spbmp4EpUuMDYQwBM15vobKNjeWJh+u8AaezyPNVkbAh343LJBkh8kdo4bO6r6f36r1o6J
-	/bSpCBgER2eLuUXeuVZ9Inut7HBpSl8nI3fxau5R4aE2JaC4OvttYHAv13vlxlpE9vX5UE3LrHK
-	8b5JipjBL9CHJ6lF/ZO+2UhjnmCEMy4fTW6J6QlLzEUj9HnQh3j7uOQdjd3JpZyQNl9SPjW0j1u
-	EWheZIa8UweaEyQoRD8jYT62nemktCo+G5VwP6rww9lyR2YELS67kxBAgU4nZKtZdRFV+Fp8cKf
-	vuNbelJPcbxpa5V/QY+11T3P+K8ARSnKjy8uv94T+Re0jdvCH5PdfYisIrWIUr75DKhC1lyfsIe
-	CPwih3kFrAVxVosrEpaXhszkbabY0TsUn7sh7lW+88kQCQcXQLjpiep1WqOUcmFYln3Bl7qHUzb
-	TmwicRXpT8X3xxkfMP0O0xlbhvA/eQ4eGpi9CJWBIEcid9sOzkRpfPdZ/l/8kwWKvZN5c8WS/Fk
-	PUF+I0IB+FvKJVrZi0tH7W6gHMwrXbCUaMqgX8W2xT6lZoKAqteIJqemv+x67EXnjEacY3PUeLz
-	BgNHUJE52r+qJIhndx59BO23Ns6LAEC9EZDI4ffmcA1SL0NJp589XXGj2ioACW6lP9e5syJmGi2
-	uEVgnAfJ/KXw/a4j6zn1KIgm1zSLPgJHHFCyN6mtbBV1wEe/g73dB3R3Idoo8wI1kqwH5Z02vp5
-	8agy4jP6UDhleUCLeuVG4MAqXw==
-X-Received: by 2002:a05:7300:434b:b0:387:717a:9086 with SMTP id 5a478bee46e88-38b277ec23emr43700130eec.21.1798774274297;
-        Thu, 31 Dec 2026 19:31:14 -0800 (PST)
+        bh=y+JouJTWUl8+fi4ZmgpTFE3cFgbUOOUeqU+VDQpQVng=;
+        b=AtZQwzJNKtoF02+A03xWzrQy4CchFbuXK7X1d7arbI5mc3LhFIqn5fN9OEDcL1+xxs
+         JsI2uFTshlnL1zE8/ZFVtYlTRUfiqGNh7tNtSqUD8f9ZXJGiDYhKb7oQxqm8z6rxPESx
+         jNlKrPc6txtYm/ufq8j8/UVaGJn0AD+kuTxsmWETI4gVrpCrlOdJ8hTEHExKC6T644AW
+         psT3DmK+IiRikYhmiTz42pNuIkwEiI0QfU9RqZ8iJ9wNR3KwRmBDa8K1yRTZfFMUmRfy
+         /gftLg6/HugWe3UVjnrzcdsEPfFagdsA+2aynVwkvbaR4loqTUAFwLot75cKYgP5RPZZ
+         RfTQ==
+X-Gm-Message-State: AB4q+uH9Y64tgsSgCUmLYdPwnyt9OGCvM9OA3wBaINiac6bk1pP5gjX6
+	c8LYOg0Q0PXLntQ3vNNjtS572cKmXlwFYshpMWEqV9Fd4PbvcBVroPoQ4EE2tMELJUs=
+X-Gm-Gg: AZFdTZcueADvk98GXNHO5zZ/64K/jbgNXScZnuHT8c0MXkAAiqzzS2jIkoE9VbUUpv4
+	g3U4lP9ThVn8AvkU1h/jTDJbFyv/gnfoQ/pi/uJsjitsirIp0R9EqAZw7AANmjDWd0dRtP4zlgh
+	mK96vllTq/b/SiNDPi+axURr2QPOCxn8PFY16B3znFSRMqsjMaQGa4OO1SPb//ybPwd8rAWMErQ
+	xzg80RdcRIlN2WQYbmTW9QI+R4Xo2bs7esfhBVvqeh4V7zrCGSKJXst0mVZeC+OqQgIp9jS9+Q6
+	ybXN/RUs8UPKYpz/ik4HeLuaYSy/Ktr7ACxczwSvEMKdpQnhxl840auV3t3GIqdbb8LSJAg2J/6
+	jezDVR4OX/CvH6KU4KaKTsYZgfBt7Yj2KaMwe7Atk9PJpZ0VAXaWLJOgMpHfaKAEX3g+toBI1+Q
+	kVa+lynSnxkV8AG7jSgNgRY2Tt66Qiw2B++A9cuHdTt8IFBb5o0bWVlUu5q/RFPNqBBv3FWJsCZ
+	9SMUDFFWIQwd1648mIOvGosO4w0thsWEdt1cJ7a+S4XtNDQf0Ixrc0uJdXS/JFsb35132ddJHPz
+	23Mg3aKfBGs7ZEFT5aTYAxN36U8oR/CyOAK+M2UScoOqkquvrmD7RAdDVQ4qS273iV3MAj2zoA2
+	Ph0irXDygH2vBvehzF7RazDCp9n+1uoFLFglk03psNI/6xxLhWrPZXHBmKF/DLvIlCD6FYwoT/Q
+	H1zGXpppE+xKwP0Vi02KO7SWtLrQuNgwpdh9+oW7qvlzq5EbRPfuCWzmEbzrjBPos2gNCiNIrIy
+	5u74TnlwogUqyEd5ryffR/mZLCk+9edowiCP+UbQyCtcKl9LDXosTTIQny1hDsteWdvbXjISdlI
+	STZGYU2gGjiS3SAz+QOjNoBPYw==
+X-Received: by 2002:a05:7300:434b:b0:386:b745:ac60 with SMTP id 5a478bee46e88-38b27831528mr43885984eec.18.1798774276353;
+        Thu, 31 Dec 2026 19:31:16 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d372e570esm62886432eec.21.2026.12.31.19.31.13
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm70817359eec.7.2026.12.31.19.31.15
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 19:31:13 -0800 (PST)
+        Thu, 31 Dec 2026 19:31:15 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-perl][PATCH] libmodule-build-tiny-perl: Upgrade 0.053 -> 0.054
-Date: Thu, 31 Dec 2026 19:31:12 -0800
-Message-ID: <20270101033112.501299-1-khem.raj@oss.qualcomm.com>
+Subject: [meta-python][PATCH 0/3] Upgrades for python3-canmatrix, pikepdf and xlsxwriter
+Date: Thu, 31 Dec 2026 19:31:11 -0800
+Message-ID: <20270101033114.501451-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 01 Jan 2027 03:31:19 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135242
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135243
 Content-Type: text/plain; charset="utf-8"
 
-Only scripts ending in .pod are treated as documentation now.
+Point releases. python3-canmatrix 1.4.0 fixes two regular expression
+denial of service problems in its DBC parser.
 
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- ...ld-tiny-perl_0.053.bb => libmodule-build-tiny-perl_0.054.bb} | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-perl/recipes-perl/libmodule/{libmodule-build-tiny-perl_0.053.bb => libmodule-build-tiny-perl_0.054.bb} (96%)
+The python3-pikepdf patch goes on top of "python3-pikepdf: Upgrade
+10.20.0 -> 10.20.1", which is on the list already.
 
-diff --git a/meta-perl/recipes-perl/libmodule/libmodule-build-tiny-perl_0.053.bb b/meta-perl/recipes-perl/libmodule/libmodule-build-tiny-perl_0.054.bb
-similarity index 96%
-rename from meta-perl/recipes-perl/libmodule/libmodule-build-tiny-perl_0.053.bb
-rename to meta-perl/recipes-perl/libmodule/libmodule-build-tiny-perl_0.054.bb
-index 3bdf9e5393..8ed75b4ea0 100644
---- a/meta-perl/recipes-perl/libmodule/libmodule-build-tiny-perl_0.053.bb
-+++ b/meta-perl/recipes-perl/libmodule/libmodule-build-tiny-perl_0.054.bb
-@@ -15,7 +15,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3eab9a3cd580096821fd1e657e2f31d5"
- DEPENDS = "libextutils-config-perl-native libextutils-helpers-perl-native libextutils-installpaths-perl-native"
- 
- SRC_URI = "${CPAN_MIRROR}/authors/id/L/LE/LEONT/Module-Build-Tiny-${PV}.tar.gz"
--SRC_URI[sha256sum] = "3726d622da6f655e88fdf89e4fd597709c44970b47de65082003e8d86b5e193a"
-+SRC_URI[sha256sum] = "17d5a1f1284a1bc5cb29ee168ce194249f682eae37aaad1a820821822d227775"
- 
- S = "${UNPACKDIR}/Module-Build-Tiny-${PV}"
- 
+Built for qemux86-64, qemuarm64 and qemuriscv64 with glibc and musl. The
+python3-pikepdf ptest passes on qemux86-64 with both.
+
+Khem Raj (3):
+  python3-canmatrix: Upgrade 1.3.4 -> 1.4.0
+  python3-pikepdf: Upgrade 10.20.1 -> 10.21.0
+  python3-xlsxwriter: Upgrade 3.3.7 -> 3.3.8
+
+ ...{python3-canmatrix_1.3.4.bb => python3-canmatrix_1.4.0.bb} | 2 +-
+ ...{python3-pikepdf_10.20.1.bb => python3-pikepdf_10.21.0.bb} | 2 +-
+ ...ython3-xlsxwriter_3.3.7.bb => python3-xlsxwriter_3.3.8.bb} | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
+ rename meta-python/recipes-devtools/python/{python3-canmatrix_1.3.4.bb => python3-canmatrix_1.4.0.bb} (78%)
+ rename meta-python/recipes-devtools/python/{python3-pikepdf_10.20.1.bb => python3-pikepdf_10.21.0.bb} (95%)
+ rename meta-python/recipes-devtools/python/{python3-xlsxwriter_3.3.7.bb => python3-xlsxwriter_3.3.8.bb} (67%)
+
