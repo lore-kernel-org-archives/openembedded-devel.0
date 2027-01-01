@@ -1,172 +1,103 @@
-Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.1618.1798796670710888740
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1827.1798798103227085248
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 01 Jan 2027 01:44:30 -0800
+ Fri, 01 Jan 2027 02:08:23 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=Em/e5JJ8;
- spf=pass (domain: gmail.com, ip: 209.85.160.54, mailfrom: ankur.tyagi85@gmail.com)
-Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-490d838b425so5000059fac.3
-        for <openembedded-devel@lists.openembedded.org>; Fri, 01 Jan 2027 01:44:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798796670; cv=none;
-        d=google.com; s=arc-20260327;
-        b=rBvMYY1O3wDsaQ+RNedFx0QQEIwT7lSgMCpfX8K4gbbZsj0LzHUorn0ownJD7GyxAR
-         1hEJvN+6aB5CH0mFss4ATO8FCckVSYkAhl5vFtDJdaNCsY3m/Vxo7SRoXZvR6fKF3d5y
-         TASzNbQ0d1y6+2/N19jsUegODt5MneiAQANHF/lGQ+p9sluP4mRRJ13EQd4iP8cDXgA3
-         YmFCQ1LTFVPk+fcbeluQsRj0GOo7nqaPWqGZDFHaqtyt+fhJxHcKwKFgFecF+/BUALKx
-         zMSnREOenITztx0KYiBNZliAjvCaC3dm9dJWnNDkVsHgYb5SPq/bBgIiwD2s++Zc+0Mz
-         8YmA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=BXqTlqZ2WHGRlFj30kZ2GgQRvOwL4U966H0Mm5cyuxc=;
-        fh=SwHKH4zkm4nfR3ysZj+DM5VHUrQ+yxpMEY670ytMpxA=;
-        b=CxA4E/mOs82k0znOKV+aiJbT8Yl6xgx/1qmoexuTisH0R9QiH4fHgP0Ij8H7ncumET
-         FzvQgfAIpuz0ApPmtrF0EvFKTZyndxMHpAwhm2GJgcq6nTS/PnaCbBt71QKbp73hhYmz
-         326jshF7v0MjhLAf+Uw2uQL9Vixhw5qFVmwdPsCDWzHENRyXZeVJeV5bzoJzHg9TZDo2
-         jTbc7gTZvA0GRVJj/Dlh8HJmF/2Yt5lO3zDE4pUsM+YzdvZDwV4pFA9nxO50poO67E8s
-         ucEU7Dme+JkADCpVWO8JKb1RUWxWiPSPr39AKt/0XGFexEJP/4hDft/4O2mOUsQBnoFp
-         atTQ==;
-        darn=lists.openembedded.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Dn6R5Zfg;
+ spf=pass (domain: gmail.com, ip: 74.125.82.173, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso16004056eec.0
+        for <openembedded-devel@lists.openembedded.org>; Fri, 01 Jan 2027 02:08:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798796670; x=1799401470; darn=lists.openembedded.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BXqTlqZ2WHGRlFj30kZ2GgQRvOwL4U966H0Mm5cyuxc=;
-        b=Em/e5JJ89HjcV/VLunOkCJ0pBuGgRCJDcxmeFc3tTra1E9p4Wt6SEcGkrRdfkeA7KP
-         NXEDMWW76k6jgZZqSrB6Xdhe1RMhuWVyMCqFXCCTa1Cu5NnXZQTql1+idfhDCQ8Nn8jI
-         hn7GoZrsP+B/1BofakZyGt4NB/iby1JiFnP8ADHCGSfJdAejwBrH8k9zLs+yIDg+ChF9
-         PyLYRj/7RzO2YwgDXeAjcRUbPlm9Yg8vR9O54EMtFh3bTcsp5yPQXCEtKf13KpIBWRir
-         dTt2CM6flC5PD8Up91n2k03XTRv7j0mb4Z/dcGrhq+BkoxQyP4ezQoFCCL6zvv52ltsz
-         LIIA==
+        d=gmail.com; s=20260707; t=1798798102; x=1799402902; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AB4jNbk6AuBvfulx05uY/Yyf7nMXLRQInrOiRtIf7RQ=;
+        b=Dn6R5ZfgWQFkQlbPB7wK8uSmsUJorsYsnVCsosY6Opdx4BasQ6aNKn/td6NTDGNlNw
+         uucn4RvevAdG2qEbapL+PmU3AUcEX0UI9SCcdZm86r84ulCWseDMYidH9vPrwteW8Snw
+         IsKgIM4WMhqDyKUnCoy4AE6OfIVZc0aY8LyDrMXH/YudP5jOJqDwzW7EWiUgoYZV6li0
+         O1gM3kJjHbc46+2WmxvESdtscp1OeMKw6ZpYFNfJUyIvhH82pQJyOPJ1myZQ2jZ+BT3L
+         /2UtOd7FSxt4IleRlo5X+MML0MZrZim02CjoYmzG4u2pLbYHcJHEkp0qRV0MrXLlodj3
+         +llQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798796670; x=1799401470;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BXqTlqZ2WHGRlFj30kZ2GgQRvOwL4U966H0Mm5cyuxc=;
-        b=m4oCxgyuoSQiFkcDwXiM5r1gv5w1/0K8eYWuGeeZbkncHQVWdbaGfRlvVxTDtClIC+
-         rwJ75Uesw3NTB1pgNeQxktvAI0vzvUucNhXidE7yHfsGAFI3M+INBk4SeT0eNbuMSrkB
-         +PaBps747GQheW0lhQzgGW6+Wf9uosHYcYVWrCZArTdlz+myOsL8NjIEG9nYAXirIRUV
-         59uNdmi8zQ5Moj02XSyicqreIEATCAVDd4pknnDgWzdRliwkOIYNgM0AOCPAc1swzHSa
-         ZWtmD/OrmB7v2KhO7JJOOXbK3isHVf7hnwXP/O7VW7xKflycQDNMST9aWIBHD/pWAW9A
-         HAUw==
-X-Gm-Message-State: AB4q+uH6MC0N5pyogKk60Jd78p5zf88LH916Nu8jjh/Ui7snWJ3U1yB0
-	zTlzKuqkR+R/rFN1skiK7plj3BSNhLTs9EPkzkU3NXfl5sayhHFdqo6puYrPUwXR6Ey+vg0iYIk
-	aKQiLSa2SI43BEP1K3qZoh0Qv3YM8F/c=
-X-Gm-Gg: AZFdTZd1ObvThJl19hol48Qt3KIygcy3M/lpdQaTjN1HfvXkcSoTt3NZdBH4gtro0RL
-	qkVvCkeXNnJP3F9xQt03BY/kxcg/zEylpADKl0bWNR0Ye5/KfJrRQFlJtpOMCBlPrZJ3X/3zSmi
-	E8OTRU0vPqeYdzpjm35nva+j5k2HV0X6PXG/lzhvcCAGzACmRPe+5CqhIiwN/PDLcor+iFHMle+
-	mInJfWYIzqABsJNRj0lgnItRS8q1+Mpzv9pvaB3WtlF8byOezQInpnfc2bbbO5w/yzhwhGBGRGh
-	aVS/Hu9Avot08zMfaBdKa083a1xKNRChSh5u/CWzk7Gl0p8Gqd7C0FEKfvaKnR1nEQjcRRs+5Xt
-	PryS4vDOzdtDsZkihxtVS8pTzrku1Jl229rPncvzFlvFlGi2y5Fy4LZUUfQA2FgUNw7IF1qZWZ4
-	G6WjR4inRH5dazUx/kh8fdB/MBgSgqPZVwocsprPe6qJA=
-X-Received: by 2002:a05:6871:531b:b0:4a6:f6e2:690 with SMTP id
- 586e51a60fabf-51a77bfb84amr24264123fac.22.1798796669861; Fri, 01 Jan 2027
- 01:44:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798798102; x=1799402902;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=AB4jNbk6AuBvfulx05uY/Yyf7nMXLRQInrOiRtIf7RQ=;
+        b=kOJr7NYZCtr58ISQWNtgywTn7jMAqDfNbAQ39ZtOWCVgkvn1WaBbc3FhQGBFwRPQwf
+         sn1KsBcg2/cuE1r82ujp1pjp6LfJyqNXJtJEUWq18sWG2Y3snixPq77YGyBw92xWNgC/
+         I70xW3UwRNJSDcWUhZKzd0Hdf5PbVXFZQntT+qNQB/sKgTrxmZP8rqdcn8hJIWRqc1Ha
+         fR/47pqxv5kPvBrGJP/qD40YXngfxMC/m1o0ViVJO2pNC3JJrA5mH//Op/Z/x/uyGTjV
+         n9uCRfTZZGl2Uwqv58LoOXca2CbfiU54yO6R+KC5BlFkS0YAuiVd5RDvOwLGUZp7Z71N
+         A9yA==
+X-Gm-Message-State: AB4q+uGrMF6CcI23FlufaypGakbwURv0z69LfjfsiWQ08RX4RktP+ZmQ
+	MLLSOJiT7Kif3GUSWHSP1c4El17E/anAN/L/autg6dPn2Q/uP/i4LHTlrgMJgW6zxj0=
+X-Gm-Gg: AZFdTZeIGd+2VY8t/NwTOaO9/yADOmpvBo0kPamR6mnZ9bCW8YW2rj6CDXX/uw8M/OJ
+	3n3ZcMxiFKNOaOD2Z5wslQhajTSPfUG5qvxC7qrWVDBExGU2IrZyvE43HAv5hcEzfa2qopBIffI
+	wnCist7qVdG7qNaXaDm/X1PFDZu2jhm9h1G1mNx1AqBtuNquPUr4hKPW+si7XlkO6U1wAOTfiET
+	Q0gw32599igDHMvHqODb65cMbokCZIl0I5XOj9jd1Kx6NTeLwhaQCwX2l2Qiy6Ri1xp1yDvlLpE
+	2JsjvLA33p9lwwndICumg0kiGJ5XnIhvMJdwukWQu3w2TC98bbOO2CZLcunnSP6uF1RLU0zOOvz
+	q13MlnXMAW6K0qU67ZWHbgbpBwrBm5aJ6kLiUaUFZWRVLDA6kd62PLEEuEjQCC3ScewNfndt2WM
+	cZh2eHoqd6A9DnAmS7xCDQsj+mZE8Wqt8GtU0z/wsGJBarKcqu+cFthTlqp42jws0l5I0fELdh2
+	DTLDM0oM9qWgR6W7VMQqGD3wSrHCKMs+FdiKiYX3HrInEwiWxHOzTCOcV1hWl5ee/xH1hL5UMJ0
+	F1oTjOuadhC9rvEWXFh3GjBwR4UTThRI3l3Ypgux0UYbLP5Zlr0KYR+McxoVTe6Ko3gGazgU6TJ
+	1UYExjo5prJ4bTtlkJgThHO01v8NP+q0k1i6kJaGxOoJyO/S1hwzhuFNAQurtijWeG38lhNKexl
+	uG+uW4D4aqHrzOoOJf9W6SIiICkDNVYTU36H25TdsBN1ENnP2i5RWPAQyY64PT4AF1KBqsnWgl9
+	2qIUXoUhzFBa/ohZIqwOT9T37zQRAT+yy+6sIPrLVNEPqBR+UI/h/qvzGuHekxXcECdG37BffH/
+	ppaBazxWdio4pscqKCjIy5dtoQ==
+X-Received: by 2002:a05:7300:6da7:b0:38d:539e:c212 with SMTP id 5a478bee46e88-38d539eca3cmr24056105eec.23.1798798102245;
+        Fri, 01 Jan 2027 02:08:22 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm77892916eec.20.2027.01.01.02.08.21
+        for <openembedded-devel@lists.openembedded.org>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 02:08:21 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
+To: openembedded-devel@lists.openembedded.org
+Subject: [meta-oe][PATCH 0/4] kernel-selftest: fix building with Linux 7.4 and on aarch64
+Date: Fri,  1 Jan 2027 02:08:15 -0800
+Message-ID: <20270101100819.699076-1-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.98.0
 MIME-Version: 1.0
-References: <PH0PR11MB59529C3A254DB87F111E78F3AD2FA@PH0PR11MB5952.namprd11.prod.outlook.com>
-In-Reply-To: <PH0PR11MB59529C3A254DB87F111E78F3AD2FA@PH0PR11MB5952.namprd11.prod.outlook.com>
-From: Ankur Tyagi <ankur.tyagi85@gmail.com>
-Date: Fri, 1 Jan 2027 22:44:18 +1300
-X-Gm-Features: Aa3M54q93AjYLNneOub_QFsznr9_VM3jB1eO98hWKTl00vhywpAgvpcQVpvtGzQ
-Message-ID: <CADySD0EZF_joNmYunkM5UftFfBAkgvp4KnohFnLerqXG9vfh-Q@mail.gmail.com>
-Subject: Re: [oe] [meta-oe][blacksail][RFC] TSC exception request for Nmap 7.993
-To: hthakar@cisco.com
-Cc: "openembedded-devel@lists.openembedded.org" <openembedded-devel@lists.openembedded.org>, 
-	"Deepak Rathore -X (deeratho - E INFOCHIPS PRIVATE LIMITED at Cisco)" <deeratho@cisco.com>, "Viral Chavda (vchavda)" <vchavda@cisco.com>, Khem Raj <raj.khem@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 01 Jan 2027 09:44:35 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135250
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 01 Jan 2027 10:08:25 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135251
+Content-Type: text/plain; charset="utf-8"
 
-Hi Hetvi,
+The recipe takes its sources from the kernel being built. Linux 7.4
+already has three of the fixes it applies, so do_patch fails there. The
+first patch skips the fixes that the kernel already has.
 
-Thanks for your email and analysis of the recipe changes.
+On aarch64 no net test was installed, and the kvm tests did not build on
+any machine, without do_compile failing. Patches 2 and 3 fix both and
+make the build fail when one of the test collections doesn't build.
 
-Considering the changelog between 7.99 and 7.993, it doesn't qualify
-stable branch policy for the upgrade.
+The last patch skips tests that need options the running kernel lacks.
 
-I do appreciate your arguments for the exception but that would open
-gates for similar exceptions for various other recipes as well.
-That is why policy exists :-)
+Tested with glibc and clang:
+- qemux86-64, Linux 7.2: 225 passed, 0 failed, 168 skipped, 103 of the
+  skipped tests are kvm.
+- An arm64 board with linux-qcom-next 7.4: 259 passed, 26 failed, 79
+  skipped. Before the series it was 158 passed, 147 failed, 27 skipped.
+  Of the remaining failures, 18 are net tests.
+- qemuarm64: build only.
 
-Moreover, nmap upgrade in blacksail is a straight cherry-pick from
-master (after reverting commits[1][2]), it further dilutes the
-justification for exception.
-Users who will benefit from nmap upgrade can easily do that in their
-respective projects.
+The optional mm PACKAGECONFIG, off by default, is not fixed here: its
+patch doesn't apply to Linux 7.2 or 7.4.
 
-But I am still going to seek guidance from Khem to make sure we
-considered the case well.
+Khem Raj (4):
+  kernel-selftest: Support building with Linux 7.4
+  kernel-selftest: Fix building the kvm and net tests
+  kernel-selftest: Fail when a test collection doesn't build
+  kernel-selftest: Skip more tests the running kernel can't support
 
-Regarding backports, I'd be very careful with manual adaptations
-because nothing worse than claiming a CVE patch while vulnerability
-still exists.
+ .../kernel-selftest/kernel-selftest.bb        | 33 +++++++++---
+ ...-skip-the-cpu.max-tests-without-CONF.patch | 28 +++-------
+ ...ck-fix-the-test-plan-count-in-ofdloc.patch |  2 +-
+ ...stems-idmapped_tmpfile-chown-the-lay.patch | 52 +++++++++++--------
+ .../kernel-selftest/kernel-selftest/run-ptest | 21 ++++++--
+ 5 files changed, 80 insertions(+), 56 deletions(-)
 
-cheers
-Ankur
-
-[1]https://github.com/openembedded/meta-openembedded/commit/406da4cb702d021=
-602a2088b8259bf68870691c6
-[2]https://github.com/openembedded/meta-openembedded/commit/e3266bede8539bf=
-66e3d3464c98e7b367592cb56
-
-On Fri, Jan 1, 2027 at 1:37=E2=80=AFAM Hetvi Thakar -X (hthakar - E INFOCHI=
-PS
-PRIVATE LIMITED at Cisco) via openembedded-devel
-<hthakar=3Dcisco.com@lists.openembedded.org> wrote:
->
-> Hi all,
->
-> I=E2=80=99d like to ask whether we can upgrade Nmap from 7.99 to 7.993 on=
- Blacksail as a one-time stable exception.
->
-> The reason for the upgrade is the amount of security-sensitive code we wo=
-uld otherwise maintain on 7.99. We prepared a 15-commit backport series for=
- 18 CVEs. Several fixes needed manual adaptation because the upstream chang=
-es build on a newer parallel DNS resolver and newer NSE code. During review=
-, we had to add resolver and question validation to the DNS lifetime backpo=
-rt and bring in AFP encoding changes alongside the exponent fix. Those adap=
-tations leave Blacksail responsible for maintaining and validating its own =
-versions of those paths.
->
-> Nmap 7.993 brings in the integrated upstream fixes for all 18 CVEs. It al=
-so corrects the 7.992 regression that stopped most NSE version scripts from=
- running. I reproduced six Lua errors on stock 7.992 and verified that the =
-same version-detection test passed on 7.993. The proposed series is a direc=
-t upgrade based on master commit e0bad6201345, followed by one DNS follow-u=
-p for deferred queue cleanup and a hang reproduced when all resolvers disco=
-nnect. CVE coverage =C2=B7 Nmap issue #3557
->
-> The upgrade also brings in new NSE scripts, including DICOM scripts, and =
-the recipe has no approved stable-release version pattern. That is why I=E2=
-=80=99m requesting a TSC exception for this specific upgrade. Yocto stable =
-branch policy
->
-> On Blacksail qemux86-64, the patch task, full package build, and all five=
- DNS regressions passed in both default and SSL-enabled configurations. The=
- SSL package passed NSE version detection and authenticated to a DHX2-only =
-Netatalk server in six of six trials using the OpenSSL 4.0.4 legacy provide=
-r. The additional DHCAST128 check listed shares in five of six trials.
->
-> Ankur, would you be willing to sponsor this exception for TSC considerati=
-on? I=E2=80=99d welcome feedback on whether reducing the downstream securit=
-y backport burden justifies the wider release change.
->
-> Thanks,
-> Hetvi
->
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
-> Links: You receive all messages sent to this group.
-> View/Reply Online (#135206): https://lists.openembedded.org/g/openembedde=
-d-devel/message/135206
-> Mute This Topic: https://lists.openembedded.org/mt/123006293/3619737
-> Group Owner: openembedded-devel+owner@lists.openembedded.org
-> Unsubscribe: https://lists.openembedded.org/g/openembedded-devel/unsub [a=
-nkur.tyagi85@gmail.com]
-> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
->
