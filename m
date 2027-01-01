@@ -1,65 +1,65 @@
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.1805.1798798105064936064
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1829.1798798106969772426
  for <openembedded-devel@lists.openembedded.org>;
- Fri, 01 Jan 2027 02:08:25 -0800
+ Fri, 01 Jan 2027 02:08:27 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=AP2WzKWG;
- spf=pass (domain: gmail.com, ip: 74.125.82.171, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a2a394335so11562715eec.1
-        for <openembedded-devel@lists.openembedded.org>; Fri, 01 Jan 2027 02:08:25 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=UypxBeiJ;
+ spf=pass (domain: gmail.com, ip: 74.125.82.173, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-387486ad5abso16529205eec.0
+        for <openembedded-devel@lists.openembedded.org>; Fri, 01 Jan 2027 02:08:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798798104; x=1799402904; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798798106; x=1799402906; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=iKO3Q3Iste2CJJquzUycElkSVuh59T8FmM3gN/iQVQA=;
-        b=AP2WzKWG91iV0f59L6ofkmKQVDeyint2yoOm7bHAZ04a67BA+JLBIY/7nNNBE056p2
-         od3riUHH38/9hHyQc1w75j9fiZ9aNXQpe3tx/hXpWQYnM+dxNo9ysWu/SPkCEdO0cy16
-         3j72kG5fDJ8WCNfNg/Tmd6iD51CLse+I3j7G2KpVk6srg4IM5Z6jug5S+IPqMiffmVkk
-         yVSS6WlgATYfFvGKhPwGxdTIgX1zBDOAssbC0InKFTfjqzKPfUmup+11gnYq/gYPBLey
-         oWsfqgDorMFVkUvfXCWT/Dix5/CH+Asv1gr3hkyi8WCyCFMMY9Jf9yCMqewZadgRD6ft
-         WtCA==
+        bh=hRenxPl+ec6H2vso8WVp2Hfs/gKUvhxmaOuY+dbYocE=;
+        b=UypxBeiJXv6dvtv2JX0i8rlZ675NX9WCvdzCkB1R4pnD8JRuLJ5+xp9jo8Z/CfZNxb
+         hU8DoLnBYjnRjA2W2cg0NQ6tAmaBTDxOt/ve1B+RrCvkoderINvThd32267B9dH+Au17
+         NvBdsMNbDNjncQ/cjFUIegf6zroXhLMLtpxnpvxStkMFvO39NxdVdyYwbFyMhO9OHyof
+         NNpPo/A7pWOEVWJ7WNyj0oV/vuo1Meg9Z0hbjDwWsCENkQmmto5sAuxdMxjsCGI6nBsM
+         SPRqpbk+gG/xSIVCX5u822qxsR1nkkA93AatM4kq4pjTAjNO1/Mo4MSgSgnm9GDD5ZHM
+         zbdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798798104; x=1799402904;
+        d=1e100.net; s=20260707; t=1798798106; x=1799402906;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=iKO3Q3Iste2CJJquzUycElkSVuh59T8FmM3gN/iQVQA=;
-        b=xRuboZZ5xpZvCeY0LIZu0h0UtJP4OobVdqgzh0R+4G23EMmdFO5YQw4zo6MdoQb6/v
-         du2I7c8dvfuUakqwjvf9tLBGwZL8Xd8Qn84Oh1NrO1nEaH+1+K8+xmF5X0BgOuPm0qw5
-         B7kFZCYcIeuSGqky88yzow8RKGfFP1PJJsHz8JeDJwIVPCRuNXblvbtWCwGv3a/esVSV
-         VWT/+PzxXLJ5dtTzlSaSBp/sg7UKoZLKxbetdRW5s+0avxrfN0LmOJpLhLzdy80v8b17
-         tkIhLwvtz7E4SvS1MM7+L/5VkosBfifHO2eh5j3p4ea68r0oMsBYjTWX6EaFQ+ky9pb5
-         l4cg==
-X-Gm-Message-State: AB4q+uGrB1ZpJQTJkEYbjSvDnoyMllzTMIBzEPAEVP4zSJt95Z+w0Ivd
-	qy47AUTAButGJWLyQ9w7N2LvcVMmeJfLPgzAqO+7NoNeaDVMNh93C42yHgKjL7Zy9QI=
-X-Gm-Gg: AZFdTZe/w/r9+pLHhE+hHJSB9bq4YmG7PYyHi1IufVB1E2L9vGttgckt/LFIEw4cpkm
-	M5D0N1Y9kUVhtjAjTKBj9GqXTw7SdbI6A86REKIMzlYeVlMZYSd82ghoSJ7MlNJZAC8WIhIxrd2
-	UQJA+6+yKqIeWCdVtRj1XG+R7rojaFycyFNrTWCZ23SK3VX0k7njkTvtD041dUHaM2GfynMzyaf
-	W1RX3Vh+EGDYrXXKFMSRjRvK/jzn4/7kDIW2lWE3zZgpeWgnmUhYnu+jrdePcm8vqRAlG9qc3Hk
-	8uC8njF4TYzX4/mPgfG+3Qibtp10cEbsvvv5UbUX6l/YikFFwrH4jUlecTh14clfIehvsoy0m4L
-	DRmgL/MYHfH7/SdVPS58fciE8WDFkVefkGYfoBCwhvWTlolFKpOq1H+zVRFB7/AgUUdLeYXA9SC
-	WuTjcvbtObpQfy+rm2smz0wZ3yM65OEmKuVNncVT1uwVI5i1H3VIFfmnmSj8F4kTjCJUQhCJr7l
-	DlDwtsuY88Q6kDXR6D7ukq318IyTv01Dz8nrzUC2mdjUjETAz48wiof81pgvSfKpRrEtJ+YbZEu
-	eYmHVL1hMB/2YIi8NovzUWKqFvi2MLfvIoVPMBzpyBFsCVjJuGP/QOOLue/W2tfXiXs4TjCn/O1
-	/K9AlZwvS01wcuGvlfPkbWtjst5jdljCmobWQEUdSpAqXUws2wVBM+fgGQKfEjOo2zVQfE8ApgS
-	E6OsExTIFTt2/3BxufGLMPq2/inDwewmi051UEPk/FGR4wrSEUbSiQAUKwAGJXfsRtye/eJ+MJn
-	5HsiHyUe+ajFZAEb/gmsuISLuFisH5SA/CqzwuXBNG4xvfWf6c6r8F3sQYfOAKmumh9pA1BbdTq
-	VPPbrDziMLutCaNJ+bGIDgPTfA==
-X-Received: by 2002:a05:7300:3082:b0:38d:ee1:4198 with SMTP id 5a478bee46e88-38d0ee1461bmr44385801eec.22.1798798104369;
-        Fri, 01 Jan 2027 02:08:24 -0800 (PST)
+        bh=hRenxPl+ec6H2vso8WVp2Hfs/gKUvhxmaOuY+dbYocE=;
+        b=trCEPQ2nossEAQ/U+pPOG3N1eSLD8oJ5AAitQmPvax9zOWvVffdfdIPEV0rTkuaash
+         xes3IODXGbMpImAaZvgOwRxa4nWtwl2/iZxgK1xzyqN5Qtnks+Sd1dYZV3VEAFxSuwdn
+         eeCnCxJp11T35zv0ZCZkMlcfTXt5H3irF6ubgbmsFCYQvQ4TsOu2uBcdvS63f42R/mzk
+         VzCJbsU89YL/JPVKihIf1/GCT6QqJtwUzbYoE8bR5jD7X9Gz39eJDSK3RkQyfHJjRcJP
+         FULK8coI7ZnZ6xy1AtEJfZlbJ9xWiQlvyr5hNJi8vWGp2gtbXKudZioA8x1lJbnfPYbf
+         V5fw==
+X-Gm-Message-State: AB4q+uEJTWMMMsSpo+YcjBt4Ov4WqtpJz+QfL8LEwNqG18D9W2aUZ2Y6
+	3+ZKzrjp+ieA3O1m1ySF6Dt2OsrHzdCAGqu6veCeYRE48Gz//U916zoUYtGX6LiXvQI=
+X-Gm-Gg: AZFdTZciKcn68BxK3VZn1+VA+QKczeyJGVj8Z0kLPI03LPrPTY9EzD+TOy1T08oHcdJ
+	eL0ZRzil/E/G9tFmnhswAwVueFqZumd+6Rwpk/AFhA1ybvy5hnvVO1I+kjBFZYQTbzpQhdybarj
+	I/NUS7BbGpoWW8eHa3TcFLlF1ycnhG+2g+tOu82yOIU1yjnMkg5xcesusq3PjkmEibSAvuV4KFO
+	cfeFCnb6cqB+JBRQnfEknUNI01ioKMZdO1f27jjOuoEZciR0Au9GuKbam3ZODV+xpvQWksX31X3
+	oAHvypjYUPpAGm9MrTvxG/reTOO2XO6XZqgoUG8GXMCYquYw3gYgBH6JzJ3fuGzqQ9afM2mH2Oj
+	WQw2jt6uu2PHRkoDdEAoDyQM4R0cUaUqlEkK/cMitH1WvLp1peYxJAGmAD0Dnu/sWcFCTPBjGYE
+	8lc0SUod0n3mx6eQ5DqmOAfUCNMVb+sUiO2JVOaMfgv0RIVgyUgPmCzbwWYpAPWiciSBZZpWh7g
+	eb0AjaEOuzqCAq/v3pH2P+cFTZXjoXepWKioLJFOeOztJjR6Q8g94qu0y47EEgCzoL63iJje/Aa
+	W4mBFwxggPFro3JKAQSKhx9emDdkfy9Kn+Jr2Apc6xKNmSSmlV87bbl1pWg1um99DBupQN7jHbY
+	zUJ8inNrWkuHRQsin5CwxYOwLBP6VTub6kUhNKbJrAAEZx4yZOO8kI+BABuKgKsacw3TRNX+v7c
+	qoUI4y5QYBBSGoGC2SFdLzcE9uvvY4RUkw4l4c1umLRjSz9hhl/thZm1ovJ3LyCTLc6RwA67MMw
+	zfFJiteh9+V/3hXHdX/xTdfnz08+J9W/I3ZRJ7khV5JP9Y6xzMd3lAk4MS7M5aQOvjouKkgN4DK
+	Z+ZFk2qqQpPpL9PlwRIobax9RnGKnnrVI8jiQHfp7tIHVtg=
+X-Received: by 2002:a05:7300:2d15:b0:389:a95f:28ed with SMTP id 5a478bee46e88-38b18345f18mr48577358eec.11.1798798106319;
+        Fri, 01 Jan 2027 02:08:26 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm77892916eec.20.2027.01.01.02.08.23
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm77892916eec.20.2027.01.01.02.08.25
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 02:08:23 -0800 (PST)
+        Fri, 01 Jan 2027 02:08:25 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 2/4] kernel-selftest: Fix building the kvm and net tests
-Date: Fri,  1 Jan 2027 02:08:17 -0800
-Message-ID: <20270101100819.699076-3-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 4/4] kernel-selftest: Skip more tests the running kernel can't support
+Date: Fri,  1 Jan 2027 02:08:19 -0800
+Message-ID: <20270101100819.699076-5-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20270101100819.699076-1-khem.raj@oss.qualcomm.com>
 References: <20270101100819.699076-1-khem.raj@oss.qualcomm.com>
@@ -67,65 +67,57 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 01 Jan 2027 10:08:35 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135253
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135255
 Content-Type: text/plain; charset="utf-8"
 
-kvm includes mm/gup_test.h from the kernel source, which was only copied
-with the mm PACKAGECONFIG:
+The landlock tests need SECURITY_LANDLOCK, and not only AUDIT, and
+msgque, gpio-mockup.sh and the syscall user dispatch tests fail instead
+of skipping when the kernel lacks CHECKPOINT_RESTORE, GPIO_MOCKUP or
+SYSCALL_USER_DISPATCH. The last one is not available on arm64 at all.
 
-  lib/kvm_util.c:23:10: fatal error: ../../../../../mm/gup_test.h: No such file or directory
-
-On aarch64, the multilib wrapper headers take the word size from
-bits/wordsize.h, which reports 32 bits when clang builds for the bpf
-target because __aarch64__ is not defined. No net test was installed:
-
-  asm/types.h:37:10: fatal error: 'asm/types-32.h' file not found
-
-Define __MHWORDSIZE so that the wrappers don't have to guess.
-
-Both failures went unnoticed because the selftests Makefile succeeds
-when at least one of the targets builds.
+Seen on arm64 with the linux-qcom-next kernel.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- meta-oe/recipes-kernel/kernel-selftest/kernel-selftest.bb | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../kernel-selftest/kernel-selftest/run-ptest | 21 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-diff --git a/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest.bb b/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest.bb
-index d1a1be370f..222340aba3 100644
---- a/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest.bb
-+++ b/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest.bb
-@@ -147,13 +147,15 @@ TEST_LIST = "\
-     watchdog \
-     zram \
+diff --git a/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest/run-ptest b/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest/run-ptest
+index b64d003ba1..7e752f8c82 100755
+--- a/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest/run-ptest
++++ b/meta-oe/recipes-kernel/kernel-selftest/kernel-selftest/run-ptest
+@@ -39,11 +39,19 @@ fi
+ # need (the options are in each collection's "config" file). Skip a test when
+ # the running kernel has any of its options neither built in nor as a module.
+ NEEDS_CONFIG="
+-landlock:audit_test AUDIT
+-landlock:fs_test AUDIT
+-landlock:net_test AUDIT
+-landlock:ptrace_test AUDIT
+-landlock:scoped_abstract_unix_test AUDIT
++gpio:gpio-mockup.sh GPIO_MOCKUP
++ipc:msgque CHECKPOINT_RESTORE
++landlock:audit_test SECURITY_LANDLOCK AUDIT
++landlock:base_test SECURITY_LANDLOCK
++landlock:cap_test SECURITY_LANDLOCK
++landlock:fs_test SECURITY_LANDLOCK AUDIT
++landlock:net_test SECURITY_LANDLOCK AUDIT
++landlock:ns_test SECURITY_LANDLOCK
++landlock:ptrace_test SECURITY_LANDLOCK AUDIT
++landlock:scoped_abstract_unix_test SECURITY_LANDLOCK AUDIT
++landlock:scoped_signal_test SECURITY_LANDLOCK
++landlock:scoped_test SECURITY_LANDLOCK
++landlock:tsync_test SECURITY_LANDLOCK
+ net:bridge_vlan_dump.sh BRIDGE_VLAN_FILTERING
+ net:busy_poll_test.sh NETDEVSIM
+ net:cmsg_so_mark.sh IPV6_MULTIPLE_TABLES
+@@ -83,6 +91,9 @@ net:udpgro_frglist.sh NET_CLS_BPF
+ net:vlan_bridge_binding.sh BRIDGE_VLAN_FILTERING
+ net:vrf-xfrm-tests.sh NET_VRF XFRM_INTERFACE
+ net:vrf_route_leaking.sh NET_VRF
++ptrace:get_set_sud SYSCALL_USER_DISPATCH
++syscall_user_dispatch:sud_benchmark SYSCALL_USER_DISPATCH
++syscall_user_dispatch:sud_test SYSCALL_USER_DISPATCH
  "
-+# __MHWORDSIZE: the multilib header wrappers can't detect the word size when
-+# clang builds for the bpf target.
- EXTRA_OEMAKE = '\
-     CROSS_COMPILE=${TARGET_PREFIX} \
-     ARCH=${ARCH} \
-     CC="${CC} ${DEBUG_PREFIX_MAP}" \
-     AR="${AR}" \
-     LD="${LD}" \
--    CLANG="clang -fno-stack-protector -target ${TARGET_ARCH} ${TOOLCHAIN_OPTIONS} ${DEBUG_PREFIX_MAP} -ffile-prefix-map=${KBUILD_OUTPUT}=/usr/src/kernel -isystem ${S} -D__WORDSIZE=\'64\' -Wno-error=unused-command-line-argument" \
-+    CLANG="clang -fno-stack-protector -target ${TARGET_ARCH} ${TOOLCHAIN_OPTIONS} ${DEBUG_PREFIX_MAP} -ffile-prefix-map=${KBUILD_OUTPUT}=/usr/src/kernel -isystem ${S} -D__WORDSIZE=\'64\' -D__MHWORDSIZE=${SITEINFO_BITS} -Wno-error=unused-command-line-argument" \
-     DESTDIR="${D}" \
-     V=1 \
- '
-@@ -180,7 +182,7 @@ KERNEL_SELFTEST_SRC ?= "Makefile \
-                         tools \
-                         scripts \
-                         arch \
--                        ${@bb.utils.filter('PACKAGECONFIG', 'mm', d)} \
-+                        ${@bb.utils.contains('PACKAGECONFIG', 'mm', 'mm', 'mm/gup_test.h', d)} \
-                         LICENSES \
- "
- do_compile() {
-@@ -247,6 +249,7 @@ python copy_kselftest_source_from_kernel() {
-         if os.path.isdir(src):
-             oe.path.copytree(src, dest)
-         else:
-+            bb.utils.mkdirhier(os.path.dirname(dest))
-             bb.utils.copyfile(src, dest)
- }
- 
+ if [ -r /proc/config.gz ]; then
+     KCONFIG=$(zcat /proc/config.gz)
