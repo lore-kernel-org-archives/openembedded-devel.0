@@ -1,144 +1,172 @@
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.5337.1798782769799586580
+Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.1618.1798796670710888740
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 31 Dec 2026 21:52:50 -0800
+ Fri, 01 Jan 2027 01:44:30 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@qualcomm.com header.s=qcppdkim1 header.b=foOdhWfU;
- dkim=pass header.i=@oss.qualcomm.com header.s=google header.b=Rz+YeOvT;
- spf=permerror, err=parse error for token &{10 18 %{ir}.%{v}.%{d}.spf.has.pphosted.com}: invalid domain name (domain: oss.qualcomm.com, ip: 205.220.180.131, mailfrom: viswanath.kraleti@oss.qualcomm.com)
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 70137xUP2845166
-	for <openembedded-devel@lists.openembedded.org>; Fri, 1 Jan 2027 05:52:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=mDXV2mMmzq3
-	BbUq4VP5hOfPQHHOZ9axVwqQNpeWDJ/E=; b=foOdhWfUrl5P2XgElmy2pKumvbq
-	9yVnPvkUSp1BbKPtRl3M4WLOx3g6/C81gqlZ9yL2nVf30uJenCRLoZd0CIRO2mkD
-	vmY0BC5mT3GPnwCMls8pkTIie6YZrsJh703pY9HiZbE975gie+i7YG56CboLJLcY
-	n6zCrZPET43Po/LLYQzAnGYPR17gq2TLBDc4cQm2Q26ydv+j2pv547snRzvN8dNT
-	3f4kqmcdRNR2rTSpiSLVcz6GNiaYIk9vJ4YRaBZsaGxSyugH3+wFQfjU1/JVirqS
-	gQWgvnhZJc6fe7IAV7JOvE4KdnpweHmZrEbzObloheiwqIeGRor3ULpuTEA==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jw9bxbmkq-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <openembedded-devel@lists.openembedded.org>; Fri, 01 Jan 2027 05:52:48 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce412136ba7so3629077a12.1
-        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 21:52:48 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=Em/e5JJ8;
+ spf=pass (domain: gmail.com, ip: 209.85.160.54, mailfrom: ankur.tyagi85@gmail.com)
+Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-490d838b425so5000059fac.3
+        for <openembedded-devel@lists.openembedded.org>; Fri, 01 Jan 2027 01:44:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798796670; cv=none;
+        d=google.com; s=arc-20260327;
+        b=rBvMYY1O3wDsaQ+RNedFx0QQEIwT7lSgMCpfX8K4gbbZsj0LzHUorn0ownJD7GyxAR
+         1hEJvN+6aB5CH0mFss4ATO8FCckVSYkAhl5vFtDJdaNCsY3m/Vxo7SRoXZvR6fKF3d5y
+         TASzNbQ0d1y6+2/N19jsUegODt5MneiAQANHF/lGQ+p9sluP4mRRJ13EQd4iP8cDXgA3
+         YmFCQ1LTFVPk+fcbeluQsRj0GOo7nqaPWqGZDFHaqtyt+fhJxHcKwKFgFecF+/BUALKx
+         zMSnREOenITztx0KYiBNZliAjvCaC3dm9dJWnNDkVsHgYb5SPq/bBgIiwD2s++Zc+0Mz
+         8YmA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=BXqTlqZ2WHGRlFj30kZ2GgQRvOwL4U966H0Mm5cyuxc=;
+        fh=SwHKH4zkm4nfR3ysZj+DM5VHUrQ+yxpMEY670ytMpxA=;
+        b=CxA4E/mOs82k0znOKV+aiJbT8Yl6xgx/1qmoexuTisH0R9QiH4fHgP0Ij8H7ncumET
+         FzvQgfAIpuz0ApPmtrF0EvFKTZyndxMHpAwhm2GJgcq6nTS/PnaCbBt71QKbp73hhYmz
+         326jshF7v0MjhLAf+Uw2uQL9Vixhw5qFVmwdPsCDWzHENRyXZeVJeV5bzoJzHg9TZDo2
+         jTbc7gTZvA0GRVJj/Dlh8HJmF/2Yt5lO3zDE4pUsM+YzdvZDwV4pFA9nxO50poO67E8s
+         ucEU7Dme+JkADCpVWO8JKb1RUWxWiPSPr39AKt/0XGFexEJP/4hDft/4O2mOUsQBnoFp
+         atTQ==;
+        darn=lists.openembedded.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798782768; x=1799387568; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mDXV2mMmzq3BbUq4VP5hOfPQHHOZ9axVwqQNpeWDJ/E=;
-        b=Rz+YeOvTNeH8/2q3VeLyEyEEmN1XRjeJqUxKKW5FYmhb+NsyNtb0rjLJwKaMkwzn1G
-         w8r07am4GlqlYHEMZdlnEG7hVRPkDOfF3gtBwGkwF07KZOux0oMdbKDVc9X8+neGDCGE
-         Y9fHE5G3FfKuXJF5+gYU3ZCr5XwR1nIejun9RFWSq1ls5zUIlN/6XL2uBAkOsY7+xfEH
-         28JILaXGvWyZO68bewqXh9g2nY/dRHfF8xS2bN1pPz0o8unRxDdkUjVYMa7V8rWcMK6T
-         UHtsj3Yb1h7Y5Kz3vy/3VO/udSIbOr9QRV4mTgaTT3lv+dEJyH6XEk1fnSi7w4HOKpkI
-         TF4g==
+        d=gmail.com; s=20260707; t=1798796670; x=1799401470; darn=lists.openembedded.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BXqTlqZ2WHGRlFj30kZ2GgQRvOwL4U966H0Mm5cyuxc=;
+        b=Em/e5JJ89HjcV/VLunOkCJ0pBuGgRCJDcxmeFc3tTra1E9p4Wt6SEcGkrRdfkeA7KP
+         NXEDMWW76k6jgZZqSrB6Xdhe1RMhuWVyMCqFXCCTa1Cu5NnXZQTql1+idfhDCQ8Nn8jI
+         hn7GoZrsP+B/1BofakZyGt4NB/iby1JiFnP8ADHCGSfJdAejwBrH8k9zLs+yIDg+ChF9
+         PyLYRj/7RzO2YwgDXeAjcRUbPlm9Yg8vR9O54EMtFh3bTcsp5yPQXCEtKf13KpIBWRir
+         dTt2CM6flC5PD8Up91n2k03XTRv7j0mb4Z/dcGrhq+BkoxQyP4ezQoFCCL6zvv52ltsz
+         LIIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798782768; x=1799387568;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mDXV2mMmzq3BbUq4VP5hOfPQHHOZ9axVwqQNpeWDJ/E=;
-        b=xBIKfelYg2A1CO0B8wOQvU0RhuNIvNCDwPzy4GOgLjlIU78gaTZTnF2G8bQnJttTKJ
-         tMBfOiKotcFBLi+LiLtlDZ6uSLM6FiWNwQfOfWOhHizpg47dNiba5Mtp/tYU+x9BUH8U
-         kOVeV73+gNPbOVX/k5897Z9abirHs1Pak5lGQ4/Zn09V8vUZ1+a0ibhVdlf2ZicGE/Br
-         HoiNCtoq/bffZbfUWA9xoL9dYH8CW8SBkiPoO+nNN5NwZBY6wWZXClCCco0XS40zjGrF
-         FFcE3ojZGOF5H+ILs2aDk38PnvPt5HkQcDfyhjS74m5Fr7WurNdRyIGBc7rzIgB85ctG
-         3Mrg==
-X-Gm-Message-State: AB4q+uGjDnAcKbZo2egSoi80PGBTH2CsEqeJ5FNjBbfWg2LPMLOtVLoD
-	O4LsFiwHoJD4Ul1VeH+S9c13N/HGOMjYjChQllSpQoKPeh7KBTWS7SIdRhoW+jdePtQnGUcq8p4
-	QPbEnuFqwBlRuozH/ooSNzKUFr/PJ9eQOz2LVFBQgtYkhYLaWxVbEPhXCXu/me5ZtuKO3yM8R0C
-	62AtB4PhSHwBl9ORCQ
-X-Gm-Gg: AZFdTZeNNszMWeqoHv3RMcQZEw2QYDWyW6TltoCZa2VN4LouimwZsuxZlf6JlMRzk1t
-	nUKdV414Dn4W/wbT4dH9J78RaYxfrzhqZtIMYuuV3RS54PPRRpDswba9oYPoF1p6T5L4JNEcQ5m
-	z76XvFVEHITtGKkVhy4FzuHhwLiAixmf9Q00ywJdRlT56b5jDR4nt9HCSIM4wljNkVqSWsaGZ4f
-	+1B2449T1b1IbcnlkM4c6+bXxrk1N9DXrcNCpzXbHN7823L/6uKyVB+i29aQQyw7V0IWbPDxPr1
-	p5XWOlH1G3PrnL8+ClrGgCJVxeHkmiTbIFhviHxY+6CnobLprPXTsbk+bSEztwDFHK08YiPBkK6
-	KkWi6vN8jq/wfH67gLgScpd7fF2/GrmLdxrUfJKkaB9bdm7CaJPOM7a7G8avMX8bvJpCqXhNhyj
-	2l64TrRXD5ykigrSfYME9B5Jtb7diw9CHHLb12JrVrPStVniM1HLmcQQ==
-X-Received: by 2002:a05:6a20:3d19:b0:3f9:9114:8045 with SMTP id adf61e73a8af0-430ddd081b2mr30235348637.43.1798782767597;
-        Thu, 31 Dec 2026 21:52:47 -0800 (PST)
-X-Received: by 2002:a05:6a20:3d19:b0:3f9:9114:8045 with SMTP id adf61e73a8af0-430ddd081b2mr30235333637.43.1798782767157;
-        Thu, 31 Dec 2026 21:52:47 -0800 (PST)
-Received: from hyd-e160-a52-10.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4d735c5bcsm1100743a12.29.2026.12.31.21.52.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 21:52:46 -0800 (PST)
-From: Viswanath Kraleti <viswanath.kraleti@oss.qualcomm.com>
-To: openembedded-devel@lists.openembedded.org
-Cc: Paul Barker <paul@pbarker.dev>, Bruce Ashfield <bruce.ashfield@gmail.com>,
-        Viswanath Kraleti <viswanath.kraleti@oss.qualcomm.com>
-Subject: [meta-oe][PATCH] kernel.bbclass: accept ~rc in PV for release candidates
-Date: Fri,  1 Jan 2027 11:22:02 +0530
-Message-ID: <20270101055202.2670431-2-viswanath.kraleti@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20270101055202.2670431-1-viswanath.kraleti@oss.qualcomm.com>
-References: <20270101055202.2670431-1-viswanath.kraleti@oss.qualcomm.com>
+        d=1e100.net; s=20260707; t=1798796670; x=1799401470;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BXqTlqZ2WHGRlFj30kZ2GgQRvOwL4U966H0Mm5cyuxc=;
+        b=m4oCxgyuoSQiFkcDwXiM5r1gv5w1/0K8eYWuGeeZbkncHQVWdbaGfRlvVxTDtClIC+
+         rwJ75Uesw3NTB1pgNeQxktvAI0vzvUucNhXidE7yHfsGAFI3M+INBk4SeT0eNbuMSrkB
+         +PaBps747GQheW0lhQzgGW6+Wf9uosHYcYVWrCZArTdlz+myOsL8NjIEG9nYAXirIRUV
+         59uNdmi8zQ5Moj02XSyicqreIEATCAVDd4pknnDgWzdRliwkOIYNgM0AOCPAc1swzHSa
+         ZWtmD/OrmB7v2KhO7JJOOXbK3isHVf7hnwXP/O7VW7xKflycQDNMST9aWIBHD/pWAW9A
+         HAUw==
+X-Gm-Message-State: AB4q+uH6MC0N5pyogKk60Jd78p5zf88LH916Nu8jjh/Ui7snWJ3U1yB0
+	zTlzKuqkR+R/rFN1skiK7plj3BSNhLTs9EPkzkU3NXfl5sayhHFdqo6puYrPUwXR6Ey+vg0iYIk
+	aKQiLSa2SI43BEP1K3qZoh0Qv3YM8F/c=
+X-Gm-Gg: AZFdTZd1ObvThJl19hol48Qt3KIygcy3M/lpdQaTjN1HfvXkcSoTt3NZdBH4gtro0RL
+	qkVvCkeXNnJP3F9xQt03BY/kxcg/zEylpADKl0bWNR0Ye5/KfJrRQFlJtpOMCBlPrZJ3X/3zSmi
+	E8OTRU0vPqeYdzpjm35nva+j5k2HV0X6PXG/lzhvcCAGzACmRPe+5CqhIiwN/PDLcor+iFHMle+
+	mInJfWYIzqABsJNRj0lgnItRS8q1+Mpzv9pvaB3WtlF8byOezQInpnfc2bbbO5w/yzhwhGBGRGh
+	aVS/Hu9Avot08zMfaBdKa083a1xKNRChSh5u/CWzk7Gl0p8Gqd7C0FEKfvaKnR1nEQjcRRs+5Xt
+	PryS4vDOzdtDsZkihxtVS8pTzrku1Jl229rPncvzFlvFlGi2y5Fy4LZUUfQA2FgUNw7IF1qZWZ4
+	G6WjR4inRH5dazUx/kh8fdB/MBgSgqPZVwocsprPe6qJA=
+X-Received: by 2002:a05:6871:531b:b0:4a6:f6e2:690 with SMTP id
+ 586e51a60fabf-51a77bfb84amr24264123fac.22.1798796669861; Fri, 01 Jan 2027
+ 01:44:29 -0800 (PST)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: KZKnIBurSE48cvjkSJgf7mLsnDMnWqqp
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDAyMyBTYWx0ZWRfX6R3wpW72SFtM
- SOu2bAOQ8niRRRx3zhvim8OFoPmsPcnUqJHunDfMCnjTK9g9dPmj6C+C2JuMOIzQ7MTLWjh+J0B
- rvbtjQ2DnfZ24Nc7NsrscYKetMa+sNimiFD+L1gnYgbdY5ebaqy5NZJIaTmkQkPfwvGra4Ho5it
- 567PmgThRjFyrLI1qUjVD6X54lZ1RBu8P1UVzHUAas3ysp0XvZNEk/dCRSnmvitjx17+YC1Jqu6
- EwbVXFiXYbokpYb7S95SOb3CGaORv9VDTq6ky/qV9eHmm2C2VuRU822NP431QOZW+iD1Ny8vX1u
- GsEvYu/6ki/ieEp2I6oJzfdzGPikcZLKL9acOEw7q4Z8JCHQubBx27y3cbh98u8MNs0iExAJs19
- o1IBeXvFXBxG8VwICcPSjC6mqBe2hvEJN7ihrnNcwedNIgluCA5ii9jeWGZOmebK0aEFuLMFUEe
- 4G/pIhPLLROijH7KZUQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDAyMyBTYWx0ZWRfX052DwUXerOiJ
- Jq/xBcsLvH7f+l/Xy/cSpMPTMYtvZ5MA7/kFX5Is4xXT6MKm2ZQBg2f3ALdtfOgeWkcFDsp/3Vr
- oPsYsdlVlPHehjMQV9GW63PplT7iJ5s=
-X-Proofpoint-ORIG-GUID: KZKnIBurSE48cvjkSJgf7mLsnDMnWqqp
-X-Authority-Analysis: v=2.4 cv=e9qT2qp/ c=1 sm=1 tr=0 ts=6b373f30 cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=YY_-XKmoFe4A:10 a=s4-Qcg_JpJYA:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=g4xWmOgs_2LpSWhlapUA:9 a=bFCP_H2QrGi7Okbo017w:22
- a=NWVoK91CQySWRX1oVYDe:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2027-01-01_01,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 spamscore=0 clxscore=1015 malwarescore=0
- lowpriorityscore=0 impostorscore=0 phishscore=0 priorityscore=1501
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2701010023
+References: <PH0PR11MB59529C3A254DB87F111E78F3AD2FA@PH0PR11MB5952.namprd11.prod.outlook.com>
+In-Reply-To: <PH0PR11MB59529C3A254DB87F111E78F3AD2FA@PH0PR11MB5952.namprd11.prod.outlook.com>
+From: Ankur Tyagi <ankur.tyagi85@gmail.com>
+Date: Fri, 1 Jan 2027 22:44:18 +1300
+X-Gm-Features: Aa3M54q93AjYLNneOub_QFsznr9_VM3jB1eO98hWKTl00vhywpAgvpcQVpvtGzQ
+Message-ID: <CADySD0EZF_joNmYunkM5UftFfBAkgvp4KnohFnLerqXG9vfh-Q@mail.gmail.com>
+Subject: Re: [oe] [meta-oe][blacksail][RFC] TSC exception request for Nmap 7.993
+To: hthakar@cisco.com
+Cc: "openembedded-devel@lists.openembedded.org" <openembedded-devel@lists.openembedded.org>, 
+	"Deepak Rathore -X (deeratho - E INFOCHIPS PRIVATE LIMITED at Cisco)" <deeratho@cisco.com>, "Viral Chavda (vchavda)" <vchavda@cisco.com>, Khem Raj <raj.khem@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 01 Jan 2027 05:52:54 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135249
-Content-Type: text/plain; charset="utf-8"
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 01 Jan 2027 09:44:35 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135250
 
-do_kernel_version_sanity_check requires PV to contain the version from
-the kernel Makefile, including EXTRAVERSION. For a release candidate
-that is e.g. "7.4-rc6", but bitbake orders "7.4-rc6" after "7.4", so
-moving from the last release candidate to the release looks like a
-downgrade to buildhistory and package feeds.
+Hi Hetvi,
 
-Recipes can use "7.4~rc6" instead, which sorts before "7.4", but then
-the check fails and they have to set KERNEL_VERSION_SANITY_SKIP. Accept
-"~rc" in PV wherever EXTRAVERSION starts with "-rc", so the check keeps
-working for them.
+Thanks for your email and analysis of the recipe changes.
 
-Signed-off-by: Viswanath Kraleti <viswanath.kraleti@oss.qualcomm.com>
----
- meta/classes-recipe/kernel.bbclass | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Considering the changelog between 7.99 and 7.993, it doesn't qualify
+stable branch policy for the upgrade.
 
-diff --git a/meta/classes-recipe/kernel.bbclass b/meta/classes-recipe/kernel.bbclass
-index 28a595a973..b15e6b0dde 100644
---- a/meta/classes-recipe/kernel.bbclass
-+++ b/meta/classes-recipe/kernel.bbclass
-@@ -511,7 +511,8 @@ do_kernel_version_sanity_check() {
- 		fi
- 	fi
- 	vers="${vers}${EXTRAVERSION}"
--	reg="${reg}${EXTRAVERSION}"
-+	# Accept "~rcN" in PV for "-rcN", as "~" sorts release candidates first
-+	reg="${reg}$(echo "${EXTRAVERSION}" | sed 's/^-rc/[-~]rc/')"
- 
- 	if [ -z `echo ${PV} | grep -E "${reg}"` ]; then
- 		bbfatal "Package Version (${PV}) does not match of kernel being built (${vers}). Please update the PV variable to match the kernel source or set KERNEL_VERSION_SANITY_SKIP = True in your recipe."
+I do appreciate your arguments for the exception but that would open
+gates for similar exceptions for various other recipes as well.
+That is why policy exists :-)
+
+Moreover, nmap upgrade in blacksail is a straight cherry-pick from
+master (after reverting commits[1][2]), it further dilutes the
+justification for exception.
+Users who will benefit from nmap upgrade can easily do that in their
+respective projects.
+
+But I am still going to seek guidance from Khem to make sure we
+considered the case well.
+
+Regarding backports, I'd be very careful with manual adaptations
+because nothing worse than claiming a CVE patch while vulnerability
+still exists.
+
+cheers
+Ankur
+
+[1]https://github.com/openembedded/meta-openembedded/commit/406da4cb702d021=
+602a2088b8259bf68870691c6
+[2]https://github.com/openembedded/meta-openembedded/commit/e3266bede8539bf=
+66e3d3464c98e7b367592cb56
+
+On Fri, Jan 1, 2027 at 1:37=E2=80=AFAM Hetvi Thakar -X (hthakar - E INFOCHI=
+PS
+PRIVATE LIMITED at Cisco) via openembedded-devel
+<hthakar=3Dcisco.com@lists.openembedded.org> wrote:
+>
+> Hi all,
+>
+> I=E2=80=99d like to ask whether we can upgrade Nmap from 7.99 to 7.993 on=
+ Blacksail as a one-time stable exception.
+>
+> The reason for the upgrade is the amount of security-sensitive code we wo=
+uld otherwise maintain on 7.99. We prepared a 15-commit backport series for=
+ 18 CVEs. Several fixes needed manual adaptation because the upstream chang=
+es build on a newer parallel DNS resolver and newer NSE code. During review=
+, we had to add resolver and question validation to the DNS lifetime backpo=
+rt and bring in AFP encoding changes alongside the exponent fix. Those adap=
+tations leave Blacksail responsible for maintaining and validating its own =
+versions of those paths.
+>
+> Nmap 7.993 brings in the integrated upstream fixes for all 18 CVEs. It al=
+so corrects the 7.992 regression that stopped most NSE version scripts from=
+ running. I reproduced six Lua errors on stock 7.992 and verified that the =
+same version-detection test passed on 7.993. The proposed series is a direc=
+t upgrade based on master commit e0bad6201345, followed by one DNS follow-u=
+p for deferred queue cleanup and a hang reproduced when all resolvers disco=
+nnect. CVE coverage =C2=B7 Nmap issue #3557
+>
+> The upgrade also brings in new NSE scripts, including DICOM scripts, and =
+the recipe has no approved stable-release version pattern. That is why I=E2=
+=80=99m requesting a TSC exception for this specific upgrade. Yocto stable =
+branch policy
+>
+> On Blacksail qemux86-64, the patch task, full package build, and all five=
+ DNS regressions passed in both default and SSL-enabled configurations. The=
+ SSL package passed NSE version detection and authenticated to a DHX2-only =
+Netatalk server in six of six trials using the OpenSSL 4.0.4 legacy provide=
+r. The additional DHCAST128 check listed shares in five of six trials.
+>
+> Ankur, would you be willing to sponsor this exception for TSC considerati=
+on? I=E2=80=99d welcome feedback on whether reducing the downstream securit=
+y backport burden justifies the wider release change.
+>
+> Thanks,
+> Hetvi
+>
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+> Links: You receive all messages sent to this group.
+> View/Reply Online (#135206): https://lists.openembedded.org/g/openembedde=
+d-devel/message/135206
+> Mute This Topic: https://lists.openembedded.org/mt/123006293/3619737
+> Group Owner: openembedded-devel+owner@lists.openembedded.org
+> Unsubscribe: https://lists.openembedded.org/g/openembedded-devel/unsub [a=
+nkur.tyagi85@gmail.com]
+> -=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+>
