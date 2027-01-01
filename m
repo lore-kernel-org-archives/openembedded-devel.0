@@ -1,173 +1,97 @@
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
- by mx.groups.io with SMTP id smtpd.msgproc01-g2.35493.1798725713817532054
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.4177.1798774272988169344
  for <openembedded-devel@lists.openembedded.org>;
- Thu, 31 Dec 2026 06:01:53 -0800
+ Thu, 31 Dec 2026 19:31:13 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@mvista.com header.s=google header.b=hntsjEKo;
- spf=pass (domain: mvista.com, ip: 74.125.82.51, mailfrom: rsangam@mvista.com)
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1cd844d8719so2023328c88.1
-        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 06:01:53 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=ibLhdMV0;
+ spf=pass (domain: gmail.com, ip: 74.125.82.176, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38a3a7cb097so15953495eec.0
+        for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 19:31:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=mvista.com; s=google; t=1798725713; x=1799330513; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CZ+oDxBQ8MXZCmPSpvaqTk4X+VtP572oLaSmCZHzIn8=;
-        b=hntsjEKo+wZFcLGOCjzAsq00bu/3lVkvHPWBULdPPnaO/aUsWcvsQOmTiBJC7GVCfD
-         z0WUNZD2b0h6/gwoYOYYcnYPQ6950sUkwrUNwjR/Uo+EDHygqhCf3Tuu42IZur0nFY5n
-         qBqSotGoBesvcPQYfxQFrxazSvN7lT+MPFUDI=
+        d=gmail.com; s=20260707; t=1798774272; x=1799379072; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EjrInGET3z5OUbMxxpH2JcCB4Wp7pJGgGS/q/LGC7jQ=;
+        b=ibLhdMV0hXsdIgvimXGhxJoZYyLOCXsk0VScV/GhiNe5NGJSSrw4c0+pL0IkGmRBZ4
+         TA9pJvylA0uEjZf3PuQAcGmXOyKGlIix7rnaS/opzs+u2lUeXLrWMWcfopVv1LdsAW3o
+         QX/mujgGfKiBM5i5PusbQ1jlbxilv6mVWI1okc8sxW3itzP5S2bjhu0FjqVES1GySK/9
+         6vna1yshCamw/kTkIWV9mMt2dx3AdYevZTCPOTdwxpCYEee/Bgg/WmsZ7KbKP6GoKgBN
+         mPk7ypxEJ2j6oK917g7jHJmDSdDwu/jSy+kr3Tw/oRfbT1MjQ1kg9cTvjqyq22WEgd/1
+         Vqfw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798725713; x=1799330513;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CZ+oDxBQ8MXZCmPSpvaqTk4X+VtP572oLaSmCZHzIn8=;
-        b=N6nJYQJEExKPsHMTmd2dnz0IE0d8oTF9EuCnH0pF7QIi29I+2S9OIlzmPk9UqidTuW
-         wrPpBpzSpYVSToQptjKZFLPqe8Ldc2LlySHWCH/gi9QD4D7QQr5iaBbM7ncFlc53IuK3
-         au7La2APEmBFEt9sn1SxAp8lNj/Gah1E9hZkGk/hsTop1HG6SbBlGYjqn13LQiWvdfpC
-         6lgef4pwpdv98eokV5Fc+Or3VmoGJGY0fDRyLB23gKsZIf6GkLtL4SZiGSXQUiCB+SDy
-         P7Wr3QXXlxMTo86JvhBfD008CtcGi6g1NEav6LckLon9hXmRujGWQxo85wDpW/rxjQ3K
-         nZcw==
-X-Gm-Message-State: AB4q+uFKcXf9WXep4vBhgpmuuTnxm2Da+aNdnNeEWrA+l9SypSy6Olpm
-	kAb3nA1bGSLUQanNQrLdm1l+xwCfrd02rWSgkIQ8NDX+ZGEWB1MiVsUDhZQQqbZBZVsiPwPrCQe
-	W/qqO
-X-Gm-Gg: AZFdTZckyaX54FY+soVSf6IRnAq6I2nIvXGrZJhrxdNVCgC7wJfkYUxrmLr+QIt1MPu
-	bOnQXvzsCefMIulzgZrhYRmaDxSQ+gXQc4boWKb0gf7C4xZG0fFbFvwpmqEWCQKs5+87GoCCJMt
-	yiIBwYgRrdHOufRSsNyhC2WOzDJNbGoOV2dJwdNLKPKM26LdUZ3TxgVSEpc4QpRXs8KyGbq6zAJ
-	jGSle4/gc9cRkJJLAY9QpjBAXzF/RmUQpkrbOt0NPJAham4wbsFbcxV8nseJyExSV1zr4EEUeTv
-	HVn2/rRtUlod5aU4Y7rnayrHUH0SGEIMmxNBF6fpuTbpNgIup33cz0YCr6xUAc8OxS8kBbsvc6d
-	nvh5OlXe+4m38U5g+Qgf+ZBB4FUHtYZ3IyfjxTFg8vlOs5eZa80yDuT+sjG1KFhOj3r7299ditp
-	8Y7sMWRZgrRXlUu7Yq47TtISV8HFDHoR+2+RLxn9kYoiE5kY+7AW696aqrTLzFQSek+tjstaSXs
-	EbFf59i3yfrffRurDtoqX/HgpvbYAr3TIsgCgtemO2hlHAV3xG5FByQITYD5xXB/TFPFrKULCVq
-	6KnfxtsK9+lI6DyT/vIxfj+me8AnuO0G1CJco29Qtv6kuGqzsytzjciZEKAqehRPl4gUuoE8eXo
-	8mczy
-X-Received: by 2002:a05:701a:cc94:20b0:1b7:8093:dd0b with SMTP id a92af1059eb24-1c9b2109cbamr25339301c88.1.1798725713006;
-        Thu, 31 Dec 2026 06:01:53 -0800 (PST)
-Return-Path: <rsangam@mvista.com>
-Received: from MVIN00040.mvista.com ([49.207.198.232])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm107786926c88.1.2026.12.31.06.01.50
+        d=1e100.net; s=20260707; t=1798774272; x=1799379072;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=EjrInGET3z5OUbMxxpH2JcCB4Wp7pJGgGS/q/LGC7jQ=;
+        b=0o15XIUhqpJnSGTzM9WtQqbIcddDNY02Pc2Dq2pv9z79GxKomB6uX8ZaezjYKGKJPH
+         kangnFeKEzZea3+96hn8oR88fJBCWZZbgQZ96yxYq0nsNne+G5wSCQQV7oY3/U7ff2kP
+         zfjrvoLFX/R/pIlLY0dOrlmV9MXEY72p+6Ii8aOwFbNUaN6nuDfV8l8EZclsmk/dbZSf
+         H+z+70DsNnRQHjL4cv5BirnD2kJ+0XgUHmlp8+kZ6HqkxDtjAMAeNVL8BfKEbjag5CWX
+         0Gly70aigw9UMreCZbySR+doRS2U0L4C8m82OcBNWNY/Zj3OJr1yU5F6BTpo68l+ofVe
+         FdDw==
+X-Gm-Message-State: AB4q+uFruX35odwxmededIEgK8ojDaAqNGKaYXfbKShA3tkOUKsQ7XUy
+	yW78qvaQ5lWSx3Y4kGHhid4ui2axxpQ8JG/+YkgTUXJjk10S7OIH/gcRMyLFcggCVz8=
+X-Gm-Gg: AZFdTZfSEh6cvq6z7kfiP1oV9t3KcOh9y8qn7P96rpqLLdLoR3E4xIgt73QK3HVQVTb
+	O80nCFPHhRGjq6CSPIRq1L26kTe3DjGAp2pg+dKHBoc0CkmF17+apxGByzh8DtFXTUuvnrNU8xc
+	QsJhePkLVGitSbuFJHYOy5TabF0ug9s7Cuyh7hxVqDGAxjkAzOkS8Wxfe1epMDhTPt3rZfKK6q/
+	HtwPycO+ioKEuC50A1wuuGSKGHzg5s4JOVJs7h1Lbg5X9vb2TXYBVESTRdsCXt93UjiwWpgAELj
+	SXG1FASY8zume6dec8fCjVwk5j+MphAlrwWYRddV8kvqwwmaTqguecP7d48rWicvHahwnnmksNh
+	nPt8QSsAp0GPlRpPuGZTmrDfmlkJu7Lttr7KExqzzeu6vU6oWQXwSdez32TCU+iNlF3GQnYqtgA
+	1ERN8b6UeUyoOqw4byAEI0k0rhNTNrDXOZ2+sYEyO5QOD+ZGPi1PZ/7SVVWjlhSH7m6j67lxyYE
+	qK91e3+F8G2tjO+lk+p5k5q2gY+Kp6hIKUkbryAXR/EjXVaOaBtr64Y2YQYVhXrZ0pgc24B8EkF
+	L5r6+r6DibnSiUj7lTInOCu6ML1FT19iQRsgeuJSRRxHVjLqlAMkwbiQFgKuT5QW7/snXYYw93u
+	VYRetnMYz+9TtyFDviK042zRUgiMhhdYS7Qa0o8dgQuoAGn41n1iTUH6+7PJdITUUvpbjVSy5YI
+	LwJijerZpdRozp0/yPAvry5fdcAdzMsPBLUlr7L2dhKkjcX1m3/A58XmMyTNMzxo85Zzwasu8/L
+	wtcmqdZOaVqTKIGw8BFBXmHDZuLBLvZk8sIoR5GT9nBRhCHrdLRwgOuQlH0nvpOWH/3DVFPSSWA
+	2c9ut4mfYipWdzpAclV78ShoNgDleBkbqBUmTDHohXJqVvM=
+X-Received: by 2002:a05:7300:8c15:b0:385:cbc5:7eeb with SMTP id 5a478bee46e88-38b278b26b2mr47129339eec.15.1798774272142;
+        Thu, 31 Dec 2026 19:31:12 -0800 (PST)
+Return-Path: <raj.khem@gmail.com>
+Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm80242883eec.23.2026.12.31.19.31.11
+        for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 06:01:52 -0800 (PST)
-From: Rohini Sangam <rsangam@mvista.com>
+        Thu, 31 Dec 2026 19:31:11 -0800 (PST)
+From: Khem Raj <raj.khem@gmail.com>
+X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Cc: Rohini Sangam <rsangam@mvista.com>
-Subject: [meta-oe][scarthgap][PATCHv2] python3-pillow: Security fix for CVE-2026-59197
-Date: Thu, 31 Dec 2026 19:31:39 +0530
-Message-Id: <20261231140139.201148-1-rsangam@mvista.com>
-X-Mailer: git-send-email 2.34.1
+Subject: [meta-oe][PATCH] mbpoll: Upgrade 1.5.9 -> 1.5.10
+Date: Thu, 31 Dec 2026 19:31:10 -0800
+Message-ID: <20270101033110.501280-1-khem.raj@oss.qualcomm.com>
+X-Mailer: git-send-email 2.98.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Thu, 31 Dec 2026 14:01:59 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135239
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Fri, 01 Jan 2027 03:31:19 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135241
 Content-Type: text/plain; charset="utf-8"
 
-This patch applies the upstream fix as referenced in [2],
-using the commit shown in [1].
+The only change is for Windows: the reason is now shown when a serial
+port cannot be opened.
 
-[1] https://github.com/python-pillow/Pillow/commit/cce3bdb867c77a3420261ed1bfdb6b0787ec8fc1
-[2] https://github.com/python-pillow/Pillow/security/advisories/GHSA-xj96-63gp-2gmr
-
-Signed-off-by: Rohini Sangam <rsangam@mvista.com>
+Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../python3-pillow/CVE-2026-59197.patch       | 76 +++++++++++++++++++
- .../python/python3-pillow_10.3.0.bb           |  1 +
- 2 files changed, 77 insertions(+)
- create mode 100644 meta-python/recipes-devtools/python/python3-pillow/CVE-2026-59197.patch
+Goes on top of "mbpoll: upgrade 1.5.6 -> 1.5.9" from Ankur Tyagi, which is on
+the list already.
 
-diff --git a/meta-python/recipes-devtools/python/python3-pillow/CVE-2026-59197.patch b/meta-python/recipes-devtools/python/python3-pillow/CVE-2026-59197.patch
-new file mode 100644
-index 0000000000..ee0ac0abc8
---- /dev/null
-+++ b/meta-python/recipes-devtools/python/python3-pillow/CVE-2026-59197.patch
-@@ -0,0 +1,76 @@
-+From cce3bdb867c77a3420261ed1bfdb6b0787ec8fc1 Mon Sep 17 00:00:00 2001
-+From: Andrew Murray <radarhere@users.noreply.github.com>
-+Date: Sat, 20 Jun 2026 11:53:14 +1000
-+Subject: [PATCH] Validate large filter sizes when initializing RankFilter
-+
-+CVE: CVE-2026-59197
-+Upstream-Status: Backport [https://github.com/python-pillow/Pillow/commit/cce3bdb867c77a3420261ed1bfdb6b0787ec8fc1]
-+
-+Backport Changes:
-+- Adapted the ImagingExpand check to Pillow 12.2.0's two-margin API.
-+  It checks the larger margin and guards against zero before division;
-+  the regression test passes both margins.
-+
-+(cherry picked from commit cce3bdb867c77a3420261ed1bfdb6b0787ec8fc1)
-+Signed-off-by: Rohini Sangam <rsangam@mvista.com>
-+---
-+ Tests/test_image_filter.py | 6 ++++++
-+ src/PIL/ImageFilter.py     | 3 +++
-+ src/libImaging/Filter.c    | 5 +++++
-+ 3 files changed, 14 insertions(+)
-+
-+diff --git a/Tests/test_image_filter.py b/Tests/test_image_filter.py
-+index 47f9ffa3d..cb4c3108f 100644
-+--- a/Tests/test_image_filter.py
-++++ b/Tests/test_image_filter.py
-+@@ -132,6 +132,12 @@ def test_rankfilter_properties() -> None:
-+     assert rankfilter.size == 1
-+     assert rankfilter.rank == 2
-+ 
-++    with pytest.raises(ValueError, match="filter size too large"):
-++        ImageFilter.RankFilter(23171, 1)
-++    im = Image.new("1", (1, 1))
-++    with pytest.raises(ValueError, match="filter size too large"):
-++        im.im.expand(23171)
-++
-+ 
-+ def test_builtinfilter_p() -> None:
-+     builtin_filter = ImageFilter.BuiltinFilter()
-+diff --git a/src/PIL/ImageFilter.py b/src/PIL/ImageFilter.py
-+index b2c4950d6..9f0f04525 100644
-+--- a/src/PIL/ImageFilter.py
-++++ b/src/PIL/ImageFilter.py
-+@@ -77,6 +77,9 @@ class RankFilter(Filter):
-+     name = "Rank"
-+ 
-+     def __init__(self, size, rank):
-++        if size * size * 4 > (2**31 - 1):
-++            msg = "filter size too large"
-++            raise ValueError(msg)
-+         self.size = size
-+         self.rank = rank
-+ 
-+diff --git a/src/libImaging/Filter.c b/src/libImaging/Filter.c
-+index 4dcd368ca..50936d52a 100644
-+--- a/src/libImaging/Filter.c
-++++ b/src/libImaging/Filter.c
-+@@ -52,11 +52,16 @@ Imaging
-+ ImagingExpand(Imaging imIn, int xmargin, int ymargin) {
-+     Imaging imOut;
-+     int x, y;
-++    int margin;
-+     ImagingSectionCookie cookie;
-+ 
-+     if (xmargin < 0 && ymargin < 0) {
-+         return (Imaging)ImagingError_ValueError("bad kernel size");
-+     }
-++    margin = xmargin > ymargin ? xmargin : ymargin;
-++    if (margin > 0 && margin > (INT_MAX / (int)sizeof(FLOAT32)) / margin) {
-++        return (Imaging)ImagingError_ValueError("filter size too large");
-++    }
-+ 
-+     imOut = ImagingNewDirty(
-+         imIn->mode, imIn->xsize + 2 * xmargin, imIn->ysize + 2 * ymargin);
-+-- 
-+2.44.4
-+
-diff --git a/meta-python/recipes-devtools/python/python3-pillow_10.3.0.bb b/meta-python/recipes-devtools/python/python3-pillow_10.3.0.bb
-index 942b0f1af4..4bf13e7bba 100644
---- a/meta-python/recipes-devtools/python/python3-pillow_10.3.0.bb
-+++ b/meta-python/recipes-devtools/python/python3-pillow_10.3.0.bb
-@@ -19,6 +19,7 @@ SRC_URI = "git://github.com/python-pillow/Pillow.git;branch=main;protocol=https
-            file://CVE-2026-112900.patch \
-            file://CVE-2026-112400.patch \
-            file://CVE-2026-112406.patch \
-+           file://CVE-2026-59197.patch \
-            "
- SRCREV = "5c89d88eee199ba53f64581ea39b6a1bc52feb1a"
+ .../mbpoll/{mbpoll_1.5.9.bb => mbpoll_1.5.10.bb}                | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ rename meta-oe/recipes-devtools/mbpoll/{mbpoll_1.5.9.bb => mbpoll_1.5.10.bb} (93%)
+
+diff --git a/meta-oe/recipes-devtools/mbpoll/mbpoll_1.5.9.bb b/meta-oe/recipes-devtools/mbpoll/mbpoll_1.5.10.bb
+similarity index 93%
+rename from meta-oe/recipes-devtools/mbpoll/mbpoll_1.5.9.bb
+rename to meta-oe/recipes-devtools/mbpoll/mbpoll_1.5.10.bb
+index 2450994701..20bd15cfc2 100644
+--- a/meta-oe/recipes-devtools/mbpoll/mbpoll_1.5.9.bb
++++ b/meta-oe/recipes-devtools/mbpoll/mbpoll_1.5.10.bb
+@@ -9,7 +9,7 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=1ebbd3e34237af26da5dc08a4e440464"
+ DEPENDS = "libmodbus (>=3.1.4)"
  
--- 
-2.34.1
-
+ SRC_URI = "git://github.com/epsilonrt/mbpoll;protocol=https;branch=master;tag=v${PV}"
+-SRCREV = "3e02539dc215fab9ead7067626659292c1a021ff"
++SRCREV = "01e0e2a78e426afc439509767355ec16fcd56635"
+ 
+ UPSTREAM_CHECK_GITTAGREGEX = "^v(?P<pver>\d+(\.\d+)+)$"
+ 
