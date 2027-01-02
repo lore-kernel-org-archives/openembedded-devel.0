@@ -1,65 +1,65 @@
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12280.1798908057381460759
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.12278.1798908054432805065
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 02 Jan 2027 08:40:57 -0800
+ Sat, 02 Jan 2027 08:40:54 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=zudKCj/y;
- spf=pass (domain: gmail.com, ip: 74.125.82.173, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38adbe81e8dso11140787eec.1
-        for <openembedded-devel@lists.openembedded.org>; Sat, 02 Jan 2027 08:40:57 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=pGWr2rPk;
+ spf=pass (domain: gmail.com, ip: 74.125.82.174, mailfrom: raj.khem@gmail.com)
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38ab58f2d41so22164357eec.0
+        for <openembedded-devel@lists.openembedded.org>; Sat, 02 Jan 2027 08:40:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798908057; x=1799512857; darn=lists.openembedded.org;
+        d=gmail.com; s=20260707; t=1798908054; x=1799512854; darn=lists.openembedded.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=6LtTIxno8KdLHdu1G7eSKjaAmi5ea2CfiNOiSlvRIKY=;
-        b=zudKCj/yCy+sFOL43c4hIuwRk78hzv0dKi0GPkp+iUXxzpR1JM5vUSvhWG74c4VB2O
-         rHOZyaFdIjjbVQwg2HTcWVoUUWX4CEayC5G+bybm6dlvtPhiZFPFjtn3pYfDj7PrRJSY
-         /HHBu36SRXA5yobFDBIO+BZmM+HnCaKnDC1yyZbSDiRXcqju5WKFsKiqKYAzpLXoyHSR
-         yW5j/8xiW7qt0qpnF9o3ZtQJwBRm1cZkl+rW1tJTc7dQcO3rO8aXdxROFPYA04ovYnd2
-         hJYI2S7/kyRLdtxgYSIt4E8clDQF+N++jb9G7yI9SbhGAtPhdkoSy9mgFemdlo8IWWgn
-         tZFw==
+        bh=wtxa4ntMoZ/Q1Jls7/VYdyPQftqpY2LyZqCqxqaYm6g=;
+        b=pGWr2rPk13r8h34e5RxN/i48unw6zbtp/SzsYOJlHAwGfU05UmgAh9VuN2TfWEX1Ef
+         EJFPtjo45aaCagcWUVTcAUNctkEYtr9aBCIP+EwV6uKA+jkP5kPotQbCb0HgxvUokTKT
+         Euuytd/UAHVsx0Eaxl7Y83Z3qZj0AX1NGLgEDAUce2bIFzL0KFCQdpPuyPOdK9Y7KKdo
+         kp50XQ/TWAHqZuQPtGhBgQ6baSGqt9Kp1XNlxUlJvxBCRCeockuCE8dWZoSI9mtpyLkb
+         OMayn5Z69H5K1fM4+wiGamxjCwvDCY5Z/ZTeP/O30BsomZyATcIG2FZ0CdI4ikz8FFru
+         UgNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798908057; x=1799512857;
+        d=1e100.net; s=20260707; t=1798908054; x=1799512854;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=6LtTIxno8KdLHdu1G7eSKjaAmi5ea2CfiNOiSlvRIKY=;
-        b=Hk3vD7q/pvy4fPJZFc+Md2CJegrgbxAEC7YhPX1osXUvMt25MPGBnb+WuAUhn4FRru
-         3ZmXJPX4CZe1LikT2HK2A7zPulm1qadeaah394YGzB7HxBSHL0zH9UjuYdIbtVAYJ+od
-         +aservFS8EDs22Ug9noyoXR+UpKC2xhydVlVSeHlVTNgj5hc0pbbVt9rj5+oIwt7mr9R
-         X7xVdbMKR1Mh+hak6B9X8W6nLIAM6SF8L3vuaL99XSnWl1eyLuk7h14P/vb+CloW+YWP
-         aTHoeJ/BgtGJIsle9PNVwgr0jr/JX+67AEePy7ONpnQQoO4WUotN9vUxRn5hjdNGiW4x
-         oZcA==
-X-Gm-Message-State: AB4q+uGsIXRAJUO8G0NeUNq+zkAbDh5D6buZKmnugmxu9MqsU6m57Cmd
-	YZSyHk5D262Jh+a9j5qhuegDex4Jo0JZYpu8xjyC2Wq2I4OuQhZZ+foCFUwbOOHRxv8=
-X-Gm-Gg: AZFdTZejgN23O+u/Ntkj52dQ3H06SDg888psmYnrNIn8pfHPVVUOCaV7SV8PLDe0m6/
-	9JTz3SfBTVdL+cdycxQUCHl+xdPowv5J9rsILQsW5LURoJxPuwJSBfklkrL7ODxcK1nhFBEaYYE
-	jWtRRJ8eCyFzS7lHsTCsTauBW6LOBEf36kdnOudy0A48fxNRu+c4ztr5tqNFMGgyJdPizF2Fd9v
-	hAzl930WEME5xLj1N6Zb9KA5/cMPst9VAQLgiX/OO9wd0qA0dcpzB/80zr1TMj9B0g+0UIks3RT
-	B+LfhWiNP+JiS40wWOyoSb3JlaHq0igAvu1aRqCjLMmMwKMe75c4g731hr3N+BFIgVjGNZUYhAF
-	p7erxRIbO+AsYplMz9hCPQau3XjbUAX+2fuYfVC0GoAZhM/Egv0ivnommvLJ7ugaBc79WI9HCVF
-	9x9wXvIO3zbiNk/tUv7tmj0hx/A0r3jvOxk0OVtiuGNBmLbr+WBwAaFxPtPUnJB8gR4Xl/Hf1Eg
-	sgF+ubtRuPpGDs7ORU9z8spTgsQfw2MruUAhvnzwNoPG7qw/QJBRZLgp9lSU6wiGSzoh3cH2hCP
-	76gTRm0zie3O3xQ/A+xFaa8TQW5wN+VhgXgvyvPb4WWnE0BodzWAKIq3wbBrhc4trYukLqDK44h
-	AgrA1M3l6wbg/8mFzS5U8Z+ZMTUZiNlzJ46uXRG0cmJqjgFWieIoykioqTK1SZTJSjkVTS+DJJX
-	sVUjqbUvyMDG6BEluLMeAzWLMrl2SZ98u/9iMusuOhf8egsK1Z2Dt4Y4XA/j9sgiDkgRCRby1ub
-	i6+MJpFYwR5G13Byw3qIl/sC+La6Yh/+DZIHq/5lKDkG0JsmQMelxah2JXkKMWcGb7ztAWiGWt/
-	JL3RmslkV0I58f4nX7bDVJlhJw==
-X-Received: by 2002:a05:7300:434b:b0:386:b745:ac60 with SMTP id 5a478bee46e88-38b27831528mr50565382eec.18.1798908056633;
-        Sat, 02 Jan 2027 08:40:56 -0800 (PST)
+        bh=wtxa4ntMoZ/Q1Jls7/VYdyPQftqpY2LyZqCqxqaYm6g=;
+        b=CCREtdkj3tXNHgCDZTSaMmTJKeB9b5qbrhXEaU71NpanWbTYhlgkKpwwni8qq803F8
+         H5ztn1C4FUKN+4p2qLj7Xy3P2DfJZu+b6D8c9mVkEpvsF6fIV9tWtsfN88vtyx00PtRx
+         brfMvwUCI2L41WFiwG7O1Sd/Uo1UU438vN3eswWl8Ts7vnlhWF6em+qzD8DW2vzZKRqQ
+         sVno6pHsnutZ3NpQYNvcA/sWr9troE8svRv7bk0/i0hJEfTLQyar/UFaqypGkjcdGD3X
+         081tMNQAM9CpYk8CNbqNkkg9IDjcIxryN1GibZeDBkHFrZrqz+E+DU49C5MYn8eIkRVW
+         /88Q==
+X-Gm-Message-State: AB4q+uE/KHqLGGZ+QTJKpTddNbhWqC64NcZEvw+IrPaKxtt3cWYnLr4v
+	KPJ7DpWqgpgs3oj7u95hvow4cnS+sei46zgRaNNBPBP4VsYGsmU1EjIT6k3EX2ZQ9C8=
+X-Gm-Gg: AZFdTZdQi3ITQcianDURm7gIe2Vn11yBq4Bo/ktAGgyktsFTGHpznQzVYInJUJ0kVOz
+	i0j48wOzKqfd7kOnKB80db9Fn3bKkAV/q2rEQD3gHNZktzSNje+fEVCERvo1iNZ8tH9/JUsVvaN
+	k3GSlOLPDSiMUfTFU9u5kYWKZ+ctIrusM4ZLX5DfHAuLt88k08m6PkSfkTpxxzmW4Yf7NFBsqh1
+	QEwXmoyp9tDLca4wBCbDWF+L7LGyjEjZdhNakKlLU+wgJq6qWG/CGQoJUNYk+gWxNSkr3M+r/CZ
+	vRWG+atpLlSTFMLU2fJMPZc/UNvNnHApUz2BqBPQR3igl0uIVj8KQtwLhrVUGdOvWRVnZj8U8t/
+	/hme5e7v+WwfcciRvLllw3c4fP/aH1D36a/pPFDh9GZjirxma6sUruOv3w9xwJM5n8T3qkfQSqe
+	IFSKB+b+yjygsJOdxbalxAfPHZW/hahUDELQjutwm8QP3GTfdvMtnojaefzRtjZhBLTQIfLsoWt
+	TV+bKE0jXpYMo7W766naRNzfhd6ngrzC986tr+45I3tZmLRWywKEb2MmJ8j42OwZgNvK0STzjZa
+	KV/H7VUEbnYj/XX+o63LUbOfIg1Bd4vHnhaQj8LsHNoJs0PCW0o0V6Fx9dWpFxPAhgn8x7EOBZx
+	xliM1jBjHfiNSQKYlmsl6H34UsqRxCLz5Zbt+AbeOmbkbcU5EIRu8DeW31Wi5IaBVTs1r21KVni
+	t0QwVvQTp4JrGelAoSgnlFEgVlVIYZNjvRepuRltN0K5kgzNOIepGwJQJmRlD6geMA/Oq/oSIUO
+	jpIgLZfVtXmzx0ruZCBlY48t85zxLffCTMfqt+vAsz5x4MkzhbTu/2axcGhO5jqr9Guda34rAI3
+	P3YmGvoSCOi8P4EZNoCXSZrhvQ==
+X-Received: by 2002:a05:7022:798:b0:1c4:a969:1554 with SMTP id a92af1059eb24-1c9b7db106dmr49424287c88.30.1798908053672;
+        Sat, 02 Jan 2027 08:40:53 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm125714029c88.1.2027.01.02.08.40.55
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm125714029c88.1.2027.01.02.08.40.52
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 08:40:56 -0800 (PST)
+        Sat, 02 Jan 2027 08:40:53 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-oe][PATCH 4/6] libconfuse: Upgrade 3.4 -> 3.5
-Date: Sat,  2 Jan 2027 08:40:49 -0800
-Message-ID: <20270102164051.3684371-5-khem.raj@oss.qualcomm.com>
+Subject: [meta-oe][PATCH 1/6] fluentbit: Upgrade 5.2.2 -> 5.2.3
+Date: Sat,  2 Jan 2027 08:40:46 -0800
+Message-ID: <20270102164051.3684371-2-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20270102164051.3684371-1-khem.raj@oss.qualcomm.com>
 References: <20270102164051.3684371-1-khem.raj@oss.qualcomm.com>
@@ -67,39 +67,38 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
 X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 02 Jan 2027 16:41:04 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135267
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135264
 Content-Type: text/plain; charset="utf-8"
 
-- A file that ends inside a /* comment is a parse error now.
-- New CFG_OCTETS() for binary values, CFGF_IGNORE_ERRORS to continue
-  after an invalid value and CFGF_NO_MULTILINE to reject newlines in
-  quoted strings.
-- cfg_parse() and include() of a directory fail with EISDIR instead of
-  ending the program.
-- Fix a crash with sections named "root", and valid numbers that were
-  rejected because of a stale errno.
-- cfg_print() escapes $ in strings and quotes in section titles.
-- Fix the build with flex 2.6.9 and later.
+Bug fixes only:
+- in_tail: size the buffer of a tag composed with tag_regex from its
+  content, it could be too small.
+- HTTP/2: check the read offset of request and response bodies.
+- UTF-8: reject overlong sequences and recover after invalid input.
+- out_es, out_opensearch: fix the role session name with STS.
+- out_loki: don't retry after an oversized HTTP 400 response.
+- Fix memory leaks on error paths in several plugins.
+- cmetrics is updated to 2.4.1.
 
 Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
 ---
- .../libconfuse/{libconfuse_3.4.bb => libconfuse_3.5.bb}         | 2 +-
+ .../fluentbit/{fluentbit_5.2.2.bb => fluentbit_5.2.3.bb}        | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
- rename meta-oe/recipes-support/libconfuse/{libconfuse_3.4.bb => libconfuse_3.5.bb} (85%)
+ rename meta-oe/recipes-extended/fluentbit/{fluentbit_5.2.2.bb => fluentbit_5.2.3.bb} (99%)
 
-diff --git a/meta-oe/recipes-support/libconfuse/libconfuse_3.4.bb b/meta-oe/recipes-support/libconfuse/libconfuse_3.5.bb
-similarity index 85%
-rename from meta-oe/recipes-support/libconfuse/libconfuse_3.4.bb
-rename to meta-oe/recipes-support/libconfuse/libconfuse_3.5.bb
-index 3d23fde23f..4acf4a3843 100644
---- a/meta-oe/recipes-support/libconfuse/libconfuse_3.4.bb
-+++ b/meta-oe/recipes-support/libconfuse/libconfuse_3.5.bb
-@@ -3,7 +3,7 @@ LICENSE = "ISC"
- LIC_FILES_CHKSUM = "file://LICENSE;md5=42fa47330d4051cd219f7d99d023de3a"
+diff --git a/meta-oe/recipes-extended/fluentbit/fluentbit_5.2.2.bb b/meta-oe/recipes-extended/fluentbit/fluentbit_5.2.3.bb
+similarity index 99%
+rename from meta-oe/recipes-extended/fluentbit/fluentbit_5.2.2.bb
+rename to meta-oe/recipes-extended/fluentbit/fluentbit_5.2.3.bb
+index d277944154..19d2edeef1 100644
+--- a/meta-oe/recipes-extended/fluentbit/fluentbit_5.2.2.bb
++++ b/meta-oe/recipes-extended/fluentbit/fluentbit_5.2.3.bb
+@@ -17,7 +17,7 @@ DEPENDS = "\
+ "
+ DEPENDS:append:libc-musl = " fts"
  
- SRC_URI = "https://github.com/libconfuse/libconfuse/releases/download/v${PV}/confuse-${PV}.tar.gz"
--SRC_URI[sha256sum] = "d98a793f4cafc1b3c18e2509ba54f6cb9ac6291b181bcda152dc987cb78f43ec"
-+SRC_URI[sha256sum] = "180f7f09deaee63a24668f99410b0258e5b2eba2398aa1e6c552bdfb5e59ddb5"
- 
- UPSTREAM_CHECK_URI = "https://github.com/libconfuse/libconfuse/releases"
- UPSTREAM_CHECK_REGEX = "releases/tag/v(?P<pver>\d+(\.\d+)+)"
+-SRCREV = "959d430e1bf106ce359efd04da1feb0a394e138c"
++SRCREV = "1a94cb0704f2694389c660e9f7d7add793d6abe1"
+ SRC_URI = "\
+     git://github.com/fluent/fluent-bit.git;branch=5.2;protocol=https;tag=v${PV} \
+     file://0001-lib-Do-not-use-private-makefile-targets-in-CMakelist.patch \
