@@ -1,105 +1,87 @@
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
- by mx.groups.io with SMTP id smtpd.msgproc02-g2.12276.1798908051523468760
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+ by mx.groups.io with SMTP id smtpd.msgproc01-g2.12328.1798908049732510322
  for <openembedded-devel@lists.openembedded.org>;
- Sat, 02 Jan 2027 08:40:51 -0800
+ Sat, 02 Jan 2027 08:40:49 -0800
 Authentication-Results: mx.groups.io;
- dkim=pass header.i=@gmail.com header.s=20260707 header.b=AoS4o8hp;
- spf=pass (domain: gmail.com, ip: 74.125.82.172, mailfrom: raj.khem@gmail.com)
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38431138772so11107723eec.1
-        for <openembedded-devel@lists.openembedded.org>; Sat, 02 Jan 2027 08:40:51 -0800 (PST)
+ dkim=pass header.i=@gmail.com header.s=20260707 header.b=LaGz7ay+;
+ spf=pass (domain: gmail.com, ip: 74.125.82.44, mailfrom: raj.khem@gmail.com)
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso15560123c88.0
+        for <openembedded-devel@lists.openembedded.org>; Sat, 02 Jan 2027 08:40:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798908051; x=1799512851; darn=lists.openembedded.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7B5OcP2WiSufF90yMakQWNsyzrjmypDRXSzQnQfflrI=;
-        b=AoS4o8hpgGX9vrVXelrLZqSJBhyTVNd5diveo8A9pp2cETA60cw2KMzOk1n4vfPiEj
-         DoYstQCi1UYQA19wODK6ydEiXflVCbSfmcBmWyBdMdPbQorkM//WkQ/5hO7rMz8qJ25+
-         UurtiS3SJ9HpgzH30PLgFw4Z2ffPPmEzGsSsHJk9q9DzvYgRv9yU7zDkxF1qsBt5HiEQ
-         OX+f9oc0PLtDiKdrBMymOSz+9Frv1muZw7q6WM7gPy7Csdyixrec40011BL5Ne5jSSfC
-         Ds2oD1jq0IUkCeSgeflXb1pNDNeLA85OuvrDgLY232P4kX1IPN4QUqlykZW1BoEtkM4M
-         8uOA==
+        d=gmail.com; s=20260707; t=1798908049; x=1799512849; darn=lists.openembedded.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vAaQqPF4nkCDOKHGNWe8St+uH0SbIuPBJxbsdaFCcu4=;
+        b=LaGz7ay+yGB/lpSxNmjKflEr9J+dO0chWZK0fhO/5p70TXZaPj0k+JKmckpG+holTF
+         eVet7hFII3R6m/JN8sfoGl4JQV9mR7ebfN/S6DL8Cai0paA85SBpW1r3luLINLQ0Umub
+         sQDo30qJT8aVvxx3C/c0m67Wh8sKMECwPwAJnVfGE+eeKOsYIqBLihBtCprjHH4bFtXz
+         FvgJjqniBiU8/NK0s3BjNmMJPw5tx3/gZy5JVt7LUGra7Ewve2rLvaa/8gaVHxRfKFao
+         HTAbwbthWngYa+zInbwK2SLiNnQKQx5W4Iw6wDJJlnBmY1UWPjjVDp7HeF77boKoV6Mj
+         bcJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798908051; x=1799512851;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=7B5OcP2WiSufF90yMakQWNsyzrjmypDRXSzQnQfflrI=;
-        b=bBRguz2qzFOkQYKTtSONqJ+BzTu2yAfbQo55PoDDJovd9RdL1gF5HoBNOxp/OlL1gO
-         E0d6yXuHqZBck/dSa8xthniBfpccT+P+/a1djivN4lPcsZ8gUL+64ONeOYZyhCoRGOZU
-         hZaBG8mL7SGFVw33wIkDgJ88Wr7qu7wspHimqWI5rO6dctORPLB1jXpWNlsfmJ3y5ec/
-         WzIHMhwrs7VgxNHRZkRIqQ8oCi/g7wqo6huVicxKjClT0umxZ0Uf+bZwkMZc+cHqaT0c
-         Cc1Pn+0lK2l0dQkLxPPwAUeM0ol+TsrqqH90e1Qkr/YJW4SDUIRvkZ/RDNKefJ51W8v1
-         8oKw==
-X-Gm-Message-State: AB4q+uHgKYe3SGTgI9OjC9fQlcWQQAk79Wyh9CqB/59+gSFBQUo+/l7E
-	9p0UM8rHrX3IE9Sd3W+pyj89M4y7eC7c+JqqmFStk1HRx4hxXPjPgATNm6zYoleNDGg=
-X-Gm-Gg: AZFdTZdJHCnPkXLbCnG0no9QjeDaGSwPW7wXSAIoQKAnbsOupVV7wS6qSzg3clWU4iH
-	wINPWaSI0WJDmGTHow6AohlUsjbPVIEjM99VeHn4KhTeZ933UvXvrxg/AK5gdX/eyYLg53Fip7c
-	UQ4HVowdvxn4PpXftHrIY8bd1Z/zeqhvGxd1YrBfjq+MwAW2H+/xSmBjzm6tnYQm2yZmMgY+IDw
-	tY3tKO9kGZmtQDydDcLu4fk+ReCWwMCBbmqGDZoszpS4fZwNo52betNxeHa74A73DlkopVADooj
-	LCVM/HZNjnKUtC4BGaA4Xjh27pss/P2rbBJ5SqDP7tRKnxLBLkePvvnCmGXJZMsltHqZqo+EaCd
-	9w8Uqx9RlUH3KyEma6jLWY44nYj5X7+wqYnV3IAHBH5/qJzyTaUcLJQ94WYBvHK/S3yFOl1vNMa
-	2+TWsa1rOVqIsmIf1qJppDOgNQvndrkRKIJ/SsbnhxuJjVx0Alg8cwU511gPzz9sDlA34leB03+
-	iJDdm7zcpTdj1CVI+i7xzQWv2OQxZ0aWfVeh0ZJ2lOqyYX7ltKxSIRImmr20wwoPFRddQ2iUuM8
-	8XigMnimDWWkh9SW4ZNmBOJ1YHTRn15Oz+fCg/lnIfTn7AMxzdlR/hBQ9p417eFdNaQaPaldIWq
-	wAv/PKlBnDTytuDSwgVEj+61uQMyzzzFIhtbJ+F30M/yEB0XBSlB3VUjMsvhq/dvqXQATJFpCZJ
-	gWqXX8C004DhaekIeUlsEDLja5u1yiJ1TMwzOEcNqXBflMXfrVO0rU+JWCyJYgoqq99supc/yWG
-	NYg3ctkyk/w+NlkZSB1gHLlE3UImdqZUYIrpTVV9FrenlyBjhzFsu03hDoE2obxNtvax0EVaj+r
-	1DOnWXBeNRTO0NEAKfT74e2aXA==
-X-Received: by 2002:a05:7300:fd13:b0:382:c1cf:163b with SMTP id 5a478bee46e88-38b27a91a5cmr54930138eec.32.1798908050794;
-        Sat, 02 Jan 2027 08:40:50 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798908049; x=1799512849;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:to
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vAaQqPF4nkCDOKHGNWe8St+uH0SbIuPBJxbsdaFCcu4=;
+        b=d1a7nULVZdmWaGM5AQAztUU/KZ/OxbnKdebf/eNWCGYiV2sOHDC1QInAYZahHb6ZP1
+         ET6bREFAkWCX/7RMlv1ysVLkpTBBLy/dPdYBcbKNZrMVnsCsJ8Iwbe83CuUz7s5rFDdb
+         s5FTBF4NXYWsvo6qfu6kFlgg/P7KF3+y8HLsZzIJpv91bb2Xsaf0gfsPsGeveL2E0LVw
+         ZjEq/3Xxlckj9ZWQVbzgNbeNNh6g8Tn3cydcSyHbegV3eBCEkWwoRkwSESOwop8TpLQ9
+         LB3Hf13h3VU9rWiESibWiQldXOk8IK5EogKFBhUbFyYNVDdvNXdtVTEhEiyKg3Whj5li
+         3EgQ==
+X-Gm-Message-State: AB4q+uEXU/x8fJA+8ZWfgHiaFrDXOEsV/DG7IWgE1RU5S45+922pqLKY
+	63gPst1EOA2HcBmdwK6ZAogqJ4kPDNSs5ELIJU/V0US8eOMrbrhyTxlf6D2G9kYDU8g=
+X-Gm-Gg: AZFdTZcAGou1dKhODChjY6uDsrfysUd35mNtNX6qPtWfCQKYaxeEsxQx0+tEl05MdbZ
+	OuunGGyy2/k7+2WdikubpzUAaBgtPJm3A9LrsYL8fAD+LYtN9vrf+vu1gAlFig+Zf+yNlh6AE34
+	dquRigPL/fJuC2AYHogyehmXlT+LqYfjSVzdgbM/LKAqrQw7HZdXUiJ2xw9EZr5dxACUMiiC3Gj
+	bpDI75JmVJlpQ/6S85YBR2iLZjlc/Lu6zTwT0xte2HEmgWwcMmLz3Dc7k9BhWinF1Aak7RdExk2
+	7lDRhjK6GQqLAnbrbQdTvFaRj58ZEPctOKE7iOrlfaXcCUs+urCwbbVfT7dz3b4p1gZlgVlADsF
+	aLkfRyq5E6mQDoCDwoVeFLqPQLsN8LQTqIgHmc7mXle9y/yaLjnPpbggd2Y4+u88QbpQ8a1cz3q
+	Phf1Dk3KKptJhfH26m6mQ3HOKAwbZ0Ap/S882CL++ccvdu3yfQU1K7gZOactCgTSLZnawJDkjdo
+	0EjyBm1nXWJNHbHMkdRwOLAwIGobdfKREgYn64znVN0wo42qTuLFa6tqnlTuOLBn7BeDbUALTrS
+	T7KyVgq4AYRCSpMmi4Y8hwisJwYDVSBzTdkbYHu9K+ajEIUzonaQ2Edqi2vqEwo3ILcw8fuxO4S
+	lc8aO80OGUaQ1A128Xuboc7hJyby79P0gfvin7m9J/riVBJAy91IqbtfKindo53++ROMWKTg46D
+	94phu7sgd7KsgyUN1tpyT/EX05T2i8r8SQS/cpUS0c3UriEChhE04XJxIY35+Ukx2TKiUeoOHs7
+	DaOvo+06P63uDIVkEiQUPKDdS1iQI9Kr40Vb6VNbPMnXl+ejlchmN/QptG2UYNVhSKbdSIIdHkq
+	WBV4lwL4GOiiEsW4FYIMUXE2RpM=
+X-Received: by 2002:a05:7300:7c18:b0:38d:6507:30ee with SMTP id 5a478bee46e88-38d650733d4mr24608436eec.29.1798908048786;
+        Sat, 02 Jan 2027 08:40:48 -0800 (PST)
 Return-Path: <raj.khem@gmail.com>
 Received: from apollo.tail3ccdd3.ts.net ([147.160.63.35])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm110895340eec.11.2027.01.02.08.40.49
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm110895340eec.11.2027.01.02.08.40.47
         for <openembedded-devel@lists.openembedded.org>
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 08:40:50 -0800 (PST)
+        Sat, 02 Jan 2027 08:40:48 -0800 (PST)
 From: Khem Raj <raj.khem@gmail.com>
 X-Google-Original-From: Khem Raj <khem.raj@oss.qualcomm.com>
 To: openembedded-devel@lists.openembedded.org
-Subject: [meta-networking][PATCH 2/2] ot-daemon: Upgrade 2026.12.0 -> 2027.01.0
-Date: Sat,  2 Jan 2027 08:40:46 -0800
-Message-ID: <20270102164046.3684345-3-khem.raj@oss.qualcomm.com>
+Subject: [meta-networking][PATCH 0/2] Upgrades for ot-br-posix and ot-daemon
+Date: Sat,  2 Jan 2027 08:40:44 -0800
+Message-ID: <20270102164046.3684345-1-khem.raj@oss.qualcomm.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20270102164046.3684345-1-khem.raj@oss.qualcomm.com>
-References: <20270102164046.3684345-1-khem.raj@oss.qualcomm.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 List-Id: <openembedded-devel.lists.openembedded.org>
-X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 02 Jan 2027 16:40:52 -0000
-X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135262
+X-Webhook-Received: from 45-33-107-173.ip.linodeusercontent.com [45.33.107.173] by lin-tor-korg-lkml-alma10-1 with HTTPS for <openembedded-devel@lists.openembedded.org>; Sat, 02 Jan 2027 16:40:53 -0000
+X-Groupsio-URL: https://lists.openembedded.org/g/openembedded-devel/message/135260
 Content-Type: text/plain; charset="utf-8"
 
-- C++17 is the default language standard.
-- DNS client: check the source, destination and question of responses.
-- SNTP client: check the source of responses, randomize the timestamp.
-- UDP: pick ephemeral ports at random.
-- Border routing: ignore invalid and overlapping route prefixes.
-- Messages: fix an integer overflow when resizing or prepending.
-- CoAP: fix a leak in block-wise responses.
-- MeshCoP: admit DTLS sessions only after the cookie was verified.
+Both move to the 2027.01.0 releases, which make C++17 the default and
+harden the checks of DNS and SNTP responses.
 
-Mbed TLS did not change.
+Built for qemux86-64 with glibc and musl, and with clang and gcc. The
+programs start, but were not tested with a Thread radio.
 
-Signed-off-by: Khem Raj <khem.raj@oss.qualcomm.com>
----
- .../{ot-daemon_2026.12.0.bb => ot-daemon_2027.01.0.bb}          | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Khem Raj (2):
+  ot-br-posix: Upgrade 2026.12.0 -> 2027.01.0
+  ot-daemon: Upgrade 2026.12.0 -> 2027.01.0
+
+ ...sable-nonnull-compare-warning-on-gcc.patch |  4 ++--
+ .../ot-br-posix/default-cxx-std.patch         | 22 +++++++++----------
+ ..._2026.12.0.bb => ot-br-posix_2027.01.0.bb} | 10 ++++-----
+ ...on_2026.12.0.bb => ot-daemon_2027.01.0.bb} |  2 +-
+ 4 files changed, 18 insertions(+), 20 deletions(-)
+ rename meta-networking/recipes-connectivity/openthread/{ot-br-posix_2026.12.0.bb => ot-br-posix_2027.01.0.bb} (91%)
  rename meta-networking/recipes-connectivity/openthread/{ot-daemon_2026.12.0.bb => ot-daemon_2027.01.0.bb} (96%)
 
-diff --git a/meta-networking/recipes-connectivity/openthread/ot-daemon_2026.12.0.bb b/meta-networking/recipes-connectivity/openthread/ot-daemon_2027.01.0.bb
-similarity index 96%
-rename from meta-networking/recipes-connectivity/openthread/ot-daemon_2026.12.0.bb
-rename to meta-networking/recipes-connectivity/openthread/ot-daemon_2027.01.0.bb
-index ddb6c681d6..2862d4bd44 100644
---- a/meta-networking/recipes-connectivity/openthread/ot-daemon_2026.12.0.bb
-+++ b/meta-networking/recipes-connectivity/openthread/ot-daemon_2027.01.0.bb
-@@ -15,7 +15,7 @@ SRC_URI = "git://github.com/openthread/openthread.git;protocol=https;branch=main
-            "
- 
- # Submodules (recursively) listed in .gitmodules, at the revisions v${PV} pins
--SRCREV_openthread = "bc967cb5ef3f9a5cc880d2327b1c7a222768bb99"
-+SRCREV_openthread = "0946f1b0894ddb52a22082da6d5f89eef50e32ec"
- # v3.6.8
- SRCREV_mbedtls = "82e69999f91126589a28b70dd75b69fbcabe2711"
- SRCREV_mbedtlsfw = "ced31491c5ec907a6be533512f19dc1779230ac1"
